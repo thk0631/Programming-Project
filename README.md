@@ -46,6 +46,6 @@ doctor는 로컬 경로·실행기·패키지 발견 여부를 JSON으로 출력
 4. src/autonomy/behavior.py와 tests/test_behavior.py: 판단 규칙과 기대 결과.
 5. docs/: 수업 근거, 환경, 테스트 계획, 결정/개발 이력, 출처.
 
-config/project.json과 config/scenarios/에는 미설정 초안이 있다. results/에는 실제 주행 데이터가 없다. scripts/는 실행 진입점이며 src/autonomy/는 외부 시뮬레이터 없이 검사하는 핵심 코드다. .git은 Git(파일 변경 이력을 관리하는 도구)의 로컬 저장소이며 아직 커밋(이력 저장 단위)과 GitHub 원격은 없다.
+config/project.json과 config/scenarios/에는 미설정 초안이 있다. results/에는 본체 주행 데이터가 없으며 1A 진단의 실제 JSON 증거는 docs/에 있다. scripts/는 실행 진입점이며 src/autonomy/는 외부 시뮬레이터 없이 검사하는 핵심 코드다. .git은 Git(파일 변경 이력을 관리하는 도구)의 로컬 저장소다. 2026-09-12 비공개 GitHub 원격에 첫 코드 커밋을 업로드했고 main이 origin/main을 추적한다. 자동 업로드는 설정하지 않았다.
 
 공식 참고: [CARLA0.9.15](https://carla.readthedocs.io/en/0.9.15/start_quickstart/), [ROS bridge](https://github.com/carla-simulator/ros-bridge), [ScenarioRunner](https://github.com/carla-simulator/scenario_runner). 확인한 범위와 미확인 항목은 docs/SOURCES_AND_LICENSES.md에 누적한다. 수업 PDF는 로컬에서만 참고했고 공개 저장소에 포함하지 않는다.

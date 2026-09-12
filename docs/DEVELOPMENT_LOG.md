@@ -123,3 +123,7 @@ passwd taeho만 실행하는 로컬 대화형 창 PID25384를 열었다. 비밀�
 ## 2026-09-12 GitHub 비공개 첫 업로드 준비
 사용자 요청으로 Programming-Project 비공개 저장소 생성/첫 커밋 업로드 승인 확보. 필수 문서·Git·lock 읽기, main/no commits/remote 및 작성자 없음 확인. GitHub connector/gh 없음. Browser 스킬로 사용 가능한 브라우저 확인: Codex 브라우저만 있으며 github.com/new에서 로그인 화면. 로그인 정보를 추정하거나 비밀번호/토큰을 수집하지 않았다.
 번들 Python -X utf8 -S scripts/run_tests.py:25개 PASS,0.219초. git ls-files --others --exclude-standard 기반 파일 크기 확인, 최대 약50KB. 대표 토큰/개인 키 패턴 rg -l 결과 없음(exit1은 일치 없음). README의 최신1A/1B 상태 보완, .gitignore MSI/WSL/VHD/VHDX 제외 추가. 문서/무시 규칙만 변경하고 기존 코드 보존. GitHub 생성·commit·push는 로그인 전 미실행, 자동 업로드 미설정. 사용자 로그인 후 기존 승인으로 계속.
+
+## 2026-09-12 GitHub 첫 코드 업로드 완료
+브라우저에서 thk0631/Programming-Project의 Private 표시와 사용자 초기 커밋27688627e0124ef295caa313d434482a81e1ec61(README만)을 확인했다. 저장소를 중복 생성하지 않았다. 기존 Git Credential Manager 인증으로 fetch exit0. 원격 초기 커밋에서 작성자 thk0631 및136639603+thk0631@users.noreply.github.com 확인, 이 저장소 로컬 설정만 적용.
+원격 초기 커밋을 부모로 main을 연결하고 read-tree로 index만 초기화해 로컬 파일 보존. README의 원격 과목 설명도 보존. 명시한 프로젝트 파일54개 stage, git diff --cached --check PASS. 첫 코드 커밋7ee5301 생성 및 push -u origin main exit0. 강제 push/이력 삭제/전역 작성자 변경 없음. LF/CRLF 경고는 Git 줄바꿈 안내이며 실패 아님. 후속 문서 커밋으로 업로드 완료 상태를 갱신한다. 1C/CARLA/WSL/ROS2/SR 실행 및 설정 변경 없음. 지속 자동 업로드는 미설정.
