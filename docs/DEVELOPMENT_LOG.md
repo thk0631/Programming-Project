@@ -1,5 +1,13 @@
 # 개발 이력 (누적)
 
+## 2026-09-13 노트북 인계 Git 사전 검토
+
+9/16까지 데스크톱 사용 불가·노트북 이동 결정 수신. main/origin/HEAD와 수정8·미추적5개, staged 없음·루트 lock 없음 확인. 원격 ls-remote exit128: HTTPS helper 부재, 원격 HEAD 미확인. README 오래된1C 미실행 수정 및 현재 문서 갱신. 전체1C JSON은 삭제 없이 Git 제외하고 작은 요약 생성. 출처 해시/샘플 수·결과 대조와 단위 테스트로 검증. 상세 GIT_HANDOFF_REVIEW.md. 새 기능/설치/CARLA 실행/stage/commit/push 없음.
+
+## 2026-09-13 Notion 진행 총정리·장비 이동 판단
+
+필수 문서·실제 미구현 본체 Adapter·1A/1B/1C 근거·Git 상태·결과22개 파일 대조. Notion 스킬 적용, 기존 과목 아래05/06 작성·재조회 및 허브/과거02~04 후속 갱신. 상세 HANDOFF_2026-09-13.md. Git 원격 읽기 조회는 HTTPS helper 부재로 실패, 로컬 조회는 정상. 새 테스트/시뮬레이션/설치/설정 변경/commit/push 없음. 실제 주행 우선이면 데스크톱 M1 후 이동, 문서/Python 우선이면 현시점 인계 후 이동 제안. 결정은 사용자 대기이며 설계/환경 전환 확정 아님.
+
 ## 2026-09-06 M0-1: 로컬 환경과 원본 확인
 
 작업 루트는 사용자 지정 로컬 Windows Codex 폴더. Get-Location/Get-ChildItem -Force 결과 비어 있었고 기존 AGENTS/프로젝트 파일 없음. 번들 Git rev-parse는 기존 저장소 없음(exit128)을 반환. 바로 위 폴더에는 Orientation.pdf(3,951,853 bytes), 요청 PPTX는 확인 범위에 없음. 전체 PC 검색/다른 폴더 수정 없음.
@@ -123,6 +131,15 @@ passwd taeho만 실행하는 로컬 대화형 창 PID25384를 열었다. 비밀�
 ## 2026-09-12 GitHub 비공개 첫 업로드 준비
 사용자 요청으로 Programming-Project 비공개 저장소 생성/첫 커밋 업로드 승인 확보. 필수 문서·Git·lock 읽기, main/no commits/remote 및 작성자 없음 확인. GitHub connector/gh 없음. Browser 스킬로 사용 가능한 브라우저 확인: Codex 브라우저만 있으며 github.com/new에서 로그인 화면. 로그인 정보를 추정하거나 비밀번호/토큰을 수집하지 않았다.
 번들 Python -X utf8 -S scripts/run_tests.py:25개 PASS,0.219초. git ls-files --others --exclude-standard 기반 파일 크기 확인, 최대 약50KB. 대표 토큰/개인 키 패턴 rg -l 결과 없음(exit1은 일치 없음). README의 최신1A/1B 상태 보완, .gitignore MSI/WSL/VHD/VHDX 제외 추가. 문서/무시 규칙만 변경하고 기존 코드 보존. GitHub 생성·commit·push는 로그인 전 미실행, 자동 업로드 미설정. 사용자 로그인 후 기존 승인으로 계속.
+
+## 2026-09-12 발표용 자료 확보·기록 방침
+
+사용자 제안에 따라 문서 방침 반영. 필수 문서/ARCHITECTURE/TEST_PLAN/types.py/behavior.py 및1A JSON 항목을 읽고 현재 자료형/순수 판단 함수/본체 adapter/Controller와1A 진단 경계를 확인. 시작 Git main...origin/main, 미커밋 변경·lock 출력 없음.
+PRESENTATION_EVIDENCE_PLAN.md 신규: 우선순위, 단계별 자료 확보, 설계/구현/검증 표기, 실제 렌더링 촬영, run_id/frame 기반 영상·로그 연결, 정량 그래프/결측/실패 보존, GUI 후순위, 저장 위치/대용량 원본 분리. AGENTS/PROJECT/ARCHITECTURE/TEST_PLAN/STATUS/NEXT_ACTIONS/DECISIONS 연결. 기능 코드/설정 변경 없음. 1C는 사용자 요청으로 보류. 문서 diff·공백 검사와 참조 파일 존재로 검증; unittest·CARLA·새 시각자료 제작 NOT_RUN. GitHub/Notion 갱신·commit/push 없음.
+
+## 2026-09-12 1C 승인·실행 완료
+
+WSL venv carla0.9.16 설치 exit0. Windows/WSL API 조회 성공, 방화벽 변경 없음. 신규 carla_wsl_probe.py로 Town02 차량 및 RGB320×180,300tick 반복3회 PASS. 초기1회 설정 문자열 비교 FAIL: None 시간 간격의 비정상 문자열 관측, 실제 속성 비교로 수정 후 재검증. 실패 원본 유지. 50tick 의도적 KeyboardInterrupt 정리 PASS, 자신의 서버 재시작 후300tick PASS. 서버 종료. PNG16장과 원본/통합 JSON 확보. 상세 D1_1C_RESULT.md. unittest 직접 호출 src경로 오류3개/exit1 후 기존 scripts/run_tests.py25개 PASS/exit0. 기존 문서 변경 보존, GitHub/Notion 업로드 없음. M1/ROS2/SR 미실행.
 
 ## 2026-09-12 GitHub 첫 코드 업로드 완료
 브라우저에서 thk0631/Programming-Project의 Private 표시와 사용자 초기 커밋27688627e0124ef295caa313d434482a81e1ec61(README만)을 확인했다. 저장소를 중복 생성하지 않았다. 기존 Git Credential Manager 인증으로 fetch exit0. 원격 초기 커밋에서 작성자 thk0631 및136639603+thk0631@users.noreply.github.com 확인, 이 저장소 로컬 설정만 적용.

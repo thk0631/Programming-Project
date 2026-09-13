@@ -1,5 +1,7 @@
 # 논리 구조와 M0 구현 경계
 
+2026-09-12 검증 추가: Windows CARLA↔WSL Python 경계의 진단 스크립트 차량 제어·RGB 스트림은 실제 검증됨(docs/D1_1C_RESULT.md). 본체 Adapter→Planner→Controller 폐루프와 ROS2/SR는 이 결과에 포함되지 않는다.
+
 현재 적용 (2026-09-10): 기본 추진 방향 A: CARLA + Python 직접 구현 + ROS2 + OpenSCENARIO. 목표와 스택 방향을 선택한 것이며 호환 버전·OS·설치 방식이나 실제 통합 성공을 확정한 것은 아니다.
 아래 흐름은 직접 구현 중심 A 방향의 설계로 유지한다. M0 자료형/핵심 로직과 외부 연결 경계를 보존한다. ROS2 통신과 OpenSCENARIO 실행의 구체 연결은 후속 호환성 조사/실제 검증 대상이다. 초기 Ground Truth와 최종 센서 인식 범위 판단을 분리한다. 미채택 B/Autoware용 연결을 구현했다고 주장하지 않는다.
 
@@ -14,6 +16,8 @@ Ego State + Observations + Route → World State Assembler → Behavior Planner 
 Logger / Evaluator는 각 단계의 상태·명령·사건·결과를 기록한다.
 
 ## 역할과 실제 구현
+
+발표 도식의 배지·선 표기는 [발표 자료 기록 방침](docs/PRESENTATION_EVIDENCE_PLAN.md)을 따른다. 아래 M0 구현 경계와 별도1A 진단 adapter를 구분하고, WorldState 자료형 구현을 실제 Assembler 완성으로 표시하지 않는다. ROS2/SR와 본체 제어 연결은 실제 검증 전까지 설계 표기다.
 
 | 모듈 | 역할 | M0 |
 |---|---|---|

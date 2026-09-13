@@ -8,11 +8,11 @@
 
 기본 추진 방향 A: CARLA + Python 직접 구현 + ROS2 + OpenSCENARIO. 목표와 스택 방향을 선택한 것이며 호환 버전·OS·설치 방식이나 실제 통합 성공을 확정한 것은 아니다. Autoware는 현재 기본 구성에 포함하지 않는다. M0 완료 유지, 실제 CARLA/ROS2/OpenSCENARIO 통합은 아직 미실행이다.
 
-학부 프로그래밍 프로젝트. 현재 **M0 완료, D1 준비 단계 1A·1B 완료, 1C 미실행**이다.
+학부 프로그래밍 프로젝트. 현재 **M0 완료 / 1A PASS / 1B PASS / 1C PASS / M1 직접 경로 추종 미착수**이다. 2026-09-16까지 데스크톱을 사용할 수 없어 노트북으로 인계 준비 중이다. 이번에는 새 기능·설치를 진행하지 않으며 커밋/push는 사용자 확인 대기다.
 
-가능한 것: Python 자료형, 작은 행동 판단 함수, 기본 수치 지표, JSON 설정 검사, 환경 점검, 순수 Python 단위 테스트. 별도 진단 스크립트로 Windows CARLA0.9.16 차량 생성·가속·정지·정리 시험(1A)을 통과했다. WSL2 Ubuntu22.04와 Python3.10 가상환경 준비(1B)도 완료했다. Windows↔WSL 연결(1C), 본체 경로 추종 제어기, 센서 인식, ROS2 송수신, OpenSCENARIO 실행은 미완료다. 연결 진단을 직접 판단하는 폐루프 완성으로 보지 않는다.
+가능한 것: Python 자료형, 작은 행동 판단 함수, 기본 수치 지표, JSON 설정 검사, 환경 점검, 순수 Python 단위 테스트. 별도 진단으로 Windows CARLA 차량 제어(1A), WSL2 Ubuntu/Python 준비(1B), Windows↔WSL 제어·RGB·반복·중단 정리·재시작 연결(1C)을 검증했다. 본체 경로 추종 제어기, 센서 인식, ROS2 송수신, OpenSCENARIO 실행은 미완료다. 연결 진단을 직접 판단하는 폐루프 완성으로 보지 않는다.
 
-실제 결과: [1A Windows 시험](docs/D1_1A_RESULT.md), [1B 설치·검증](docs/D1_1B_RESULT.md), [1B 최종 상태](docs/D1_1B_FINAL_RESULT.json). 과거 기록의 미실행 표기는 당시 상태이며 최신 상태는 STATUS.md를 따른다.
+실제 결과: [1A Windows 시험](docs/D1_1A_RESULT.md), [1B 설치·검증](docs/D1_1B_RESULT.md), [1B 최종 상태](docs/D1_1B_FINAL_RESULT.json), [1C 결과](docs/D1_1C_RESULT.md), [1C 작은 요약](docs/D1_1C_SUMMARY.json), [노트북 인계](docs/GIT_HANDOFF_REVIEW.md). 과거 기록의 미실행 표기는 당시 상태이며 최신 상태는 STATUS.md를 따른다. 노트북에서는 아래 데스크톱 절대 경로를 복사하지 말고 실제 Python 실행기를 먼저 확인한다.
 
 현재 Windows 프로젝트 루트: `C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex`. 다른 PC에서는 이 저장소를 내려받은 폴더를 루트로 사용한다.
 
