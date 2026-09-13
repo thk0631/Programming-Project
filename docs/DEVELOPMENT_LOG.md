@@ -1,5 +1,9 @@
 # 개발 이력 (누적)
 
+## 2026-09-13 승인된16개 파일 커밋·push
+
+사용자 확인 후 게시 승인 수신. 허용된 실행 환경의 git ls-remote exit0, 원격 main=f1c04a3으로 로컬 기준과 일치. 설치/인증 수집/설정 변경 없이 이전 helper 오류 해소. 명시한16개만 stage, staged 목록 완전 일치 및 diff --check exit0. ca5518f 생성 및 git push origin main exit0. 전체 원본/설치파일 제외 유지, M1 구현 없음. 직전25개 테스트 PASS 이후 코드 변경 없어 반복 실행하지 않음. 게시 완료 기록은 같은 승인 파일 내 후속 커밋으로 게시한다.
+
 ## 2026-09-13 노트북 인계 Git 사전 검토
 
 9/16까지 데스크톱 사용 불가·노트북 이동 결정 수신. main/origin/HEAD와 수정8·미추적5개, staged 없음·루트 lock 없음 확인. 원격 ls-remote exit128: HTTPS helper 부재, 원격 HEAD 미확인. README 오래된1C 미실행 수정 및 현재 문서 갱신. 전체1C JSON은 삭제 없이 Git 제외하고 작은 요약 생성. 출처 해시/샘플 수·결과 대조와 단위 테스트로 검증. 상세 GIT_HANDOFF_REVIEW.md. 새 기능/설치/CARLA 실행/stage/commit/push 없음.
