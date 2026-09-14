@@ -53,10 +53,11 @@ class ConfigAdapterTests(unittest.TestCase):
 
     def test_adapter_never_fakes_success(self):
         adapter = CarlaAdapter()
-        for call in (adapter.connect, adapter.read_ego, adapter.read_observations,
-                     lambda: adapter.apply_control(None), adapter.close):
-            with self.assertRaises(NotImplementedError):
+        for call in (adapter.read_ego, adapter.read_observations,
+                     lambda: adapter.apply_control(None)):
+            with self.assertRaises(RuntimeError):
                 call()
+        self.assertTrue(adapter.close()['ok'])
 
     def test_import_does_not_load_carla_or_ros(self):
         code = "import sys; sys.path.insert(0, 'src'); import autonomy.behavior; import autonomy.adapters.carla_adapter; assert 'carla' not in sys.modules and 'rclpy' not in sys.modules"

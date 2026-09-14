@@ -1,5 +1,17 @@
 # 개발 이력 (누적)
 
+## 2026-09-13 M1 계획 구체화
+
+필수 문서와 types/behavior/본체 adapter/config/시험 계획 대조. 기존20km/h 초기속도 표기와 정지 출발 의미 분리, 종점 감속·정지 유지·관측 실패 구분을 구현 과제로 확인. 공식 CARLA 동기화/센서 문서 확인. M1_MINIMUM_PLAN.md 작성 및 현재 상태/다음 행동/시험/결정 기록 연결. 기존 미커밋 문서 보존. 이번 새 코드/단위 테스트/실제 CARLA 시험/서버 조작/설치/commit/push 없음. 문서 참조와 diff 검사로 확인.
+
+## 2026-09-13 사용자 요청 렌더링 창 열람
+
+기존 서버 부재 확인 후 CARLA를 -windowed -ResX=1280 -ResY=720 -quality-level=Low -nosound -carla-rpc-port=2000 -NoSplash로 실행, PID10672. 읽기 API exit0,0.9.16/Town10HD_Opt/frame640/no_rendering_mode=False. Computer Use로 실제 도시 화면 확인 및 전면 표시. 사용자 열람을 위해 종료하지 않음. 새 차량/제어/M1/설치/시스템 변경 없음. 원격제어 가능 여부 정정은 문제 해결 사례로 포함하지 않음. 이번 검증은 API/화면 확인이며 단위 테스트 재실행 없음.
+
+## 2026-09-13 작업 환경 안내 정정 및 계획 재확인
+
+사용자가 월요일~수요일 원격제어로 데스크톱 사용 가능하다고 정정했다. 운영 전제 변경으로만 기록하며 문제 해결 사례에 포함하지 않는다. 필수 문서/Git/기존 M1 계획 확인 후 현재 문서 정정. 시작 미커밋/루트 lock 출력 없음. M1은 직접 경로 추종 폐루프와 로그·렌더링 증거가 다음 목표. 이번 코드/설치/CARLA/단위 테스트 실행 없음, 문서 diff 검사로 검증. 원격제어 자체 검증이나 GitHub/Notion 갱신 없음.
+
 ## 2026-09-13 승인된16개 파일 커밋·push
 
 사용자 확인 후 게시 승인 수신. 허용된 실행 환경의 git ls-remote exit0, 원격 main=f1c04a3으로 로컬 기준과 일치. 설치/인증 수집/설정 변경 없이 이전 helper 오류 해소. 명시한16개만 stage, staged 목록 완전 일치 및 diff --check exit0. ca5518f 생성 및 git push origin main exit0. 전체 원본/설치파일 제외 유지, M1 구현 없음. 직전25개 테스트 PASS 이후 코드 변경 없어 반복 실행하지 않음. 게시 완료 기록은 같은 승인 파일 내 후속 커밋으로 게시한다.
@@ -148,3 +160,147 @@ WSL venv carla0.9.16 설치 exit0. Windows/WSL API 조회 성공, 방화벽 변�
 ## 2026-09-12 GitHub 첫 코드 업로드 완료
 브라우저에서 thk0631/Programming-Project의 Private 표시와 사용자 초기 커밋27688627e0124ef295caa313d434482a81e1ec61(README만)을 확인했다. 저장소를 중복 생성하지 않았다. 기존 Git Credential Manager 인증으로 fetch exit0. 원격 초기 커밋에서 작성자 thk0631 및136639603+thk0631@users.noreply.github.com 확인, 이 저장소 로컬 설정만 적용.
 원격 초기 커밋을 부모로 main을 연결하고 read-tree로 index만 초기화해 로컬 파일 보존. README의 원격 과목 설명도 보존. 명시한 프로젝트 파일54개 stage, git diff --cached --check PASS. 첫 코드 커밋7ee5301 생성 및 push -u origin main exit0. 강제 push/이력 삭제/전역 작성자 변경 없음. LF/CRLF 경고는 Git 줄바꿈 안내이며 실패 아님. 후속 문서 커밋으로 업로드 완료 상태를 갱신한다. 1C/CARLA/WSL/ROS2/SR 실행 및 설정 변경 없음. 지속 자동 업로드는 미설정.
+
+## 2026-09-14 중단된 M1 개발 이력 사후 복원
+
+사용자 요청으로 새 개발을 중단하고 fa7a84e HEAD와 working tree(조사 시작 수정9/신규11)를 비교했다. M1 본체는 HEAD에 없으며 미커밋 상태다. 현재 소스, 실행 manifest/result/samples, 같은 작업의 이전 commandExecution/fileChange 기록을 구분하여 docs/M1_DEVELOPMENT_RECONSTRUCTION_2026-09-14.md 및 M1_HISTORY_EVIDENCE_2026-09-14.json에 정리했다. 사후 추출한 대화 도구 출력은 당시 저장 원본과 구별한다.
+
+10km/h는723표본/최종 result 없음과 method JSON 직렬화 예외(H). 20km/h 첫 시험은 MAE0.501891 및 시점복원 FAIL, 수정 후 개발1회 MAE0.147175/종점0.249642/정리 PASS. 원본 재계산 일치. Controller의 이전 내용은 메모리에서 역패치해 당시 해시 일치 확인. bool 구독값 처리·PI 누적 초기화 조건·시점 수치 비교의 이유와 한계를 기록했다. 마지막 의도적 충돌 진단은 이벤트 frame214145/상대144/정리 PASS이며 정상 주행 성과와 분리한다. 지도 최종 복원·초기 서버 종료 원인 미확인, 마지막 서버 도구 출력 CARLA_EXIT=0 확인.
+
+현재 runner는 마지막 PASS 해시와 다르고 CLI/테스트도 이후 보강됨. 기존31개/32개 시험 PASS는 H에서 확인, 현재34개 시험 재실행은 하지 않음. 최종 정상3/편차2/중단1 및 PASS 실행의 저장 영상은 미완료. 감사 중 읽기 재계산 명령의 manifest 키 가정 오류(exit1)를 로그 목표값 사용으로 정정(exit0); 원본 영향 없음. 이번에는 상태 문서와 감사 기록만 작성하고 소스·설정·시험 원본 보존, CARLA/설치/시스템 설정/commit/push 없음. STATUS/NEXT_ACTIONS의 미착수 표기를 과거로 보존하고 개발 시험 진행 상태로 정정했다.
+
+## 2026-09-14 M1 재개 범위 계획
+사용자 이력 검토 완료 후 필수 문서·Git/HEAD/lock을 읽기 확인. docs/M1_RESUME_SCOPE.md 작성, STATUS/NEXT_ACTIONS 갱신. A 준비검증부터 단계별 제안, 정상3/편차2/중단1 및 촬영 조건 고정, 직선/곡선·지도 복원·중단 방식의 검증 경계 명시. 코드·설정 수정/테스트/CARLA/설치/commit/push 없음. HEAD fa7a84e 유지. 계획 문서만 검토하고 실행은 보류.
+
+## 2026-09-14 M1 재개 A — 기존 시험 실행과 정적 검토
+
+Windows Python3.12.14에서 기존 실행기 -B -X utf8 -S scripts/run_tests.py:34개 PASS/0.233초/exit0. 마지막 PI 및 평가 회귀 시험2개도 실행 확인. runner/CLI 직접 테스트는 기존 suite에 없음. 종료 finally의 지연 충돌 판정, 진단 증거의 PASS 조건 미연결, 정리/JSON 예외, CLI 입력과 해시/실제 속도 인자 기록 보완 목록을 docs/M1_RESUME_A_RESULT.md에 기록. 이는 정적 검토이며 CARLA 장애 재현은 아님. 이전 감사의 보호 대상269개 해시 일치. 코드·설정·기존 테스트 수정/설치/CARLA/commit/push 없음. STATUS/NEXT 갱신, B/C 전 최소 보완안 검토 권장.
+
+## 2026-09-14 C 전 최소 수정·회귀 시험안
+
+필수 문서·Git 상태·runner/CLI/Adapter를 읽고 M1_PRE_C_FIX_PLAN.md 작성. 종료 지연 충돌의 최종 판정, 진단 유효성 검사와 과거 증거 한계, 정리/저장 오류 누적, CLI 경계 입력, CARLA 없는 R01~R14 회귀 시험 구체화. 소스3개·신규 시험2개를 제안하되 구현하지 않음. Controller/경로/평가 기준 유지. STATUS/NEXT 갱신. 코드·설정 수정/테스트 실행/CARLA/설치/commit/push 없음. 기존34개 PASS는 A 당시 실측으로 구분.
+
+## 2026-09-14 C 전 최소 보강 구현·회귀 검증
+
+사용자 승인으로 runner.py/m1_adapter.py close/run_m1.py와 신규 test_m1_runner.py/test_m1_cli.py 구현. 먼저 대역 회귀 시험으로47개 중 실패5·오류2(0.435초,exit1)를 확인하고 종료 판정·정리·진단·CLI 보강 후47개 PASS, 확장62개 PASS, 마지막 부분 로그 쓰기 실패까지63개 PASS(0.775초,exit0). 전체 최종 출력은 M1_PRE_C_TEST_EVIDENCE.json, 설명/시험 매핑은 M1_PRE_C_FIX_RESULT.md. 주행 평가 대역 사용을 명시하고 실제 CARLA 성과로 분류하지 않음.
+
+마지막 충돌·close 이벤트를 최종 판정에 반영, 제동/정리/저장 오류 단계별 보존, 무효 진단은 연결 전 차단, 수동 중단과 계획 주입을 명시적 flag로 구별. prepare/listen/callback/Controller/route/evaluation 변경 없음. manifest 저장 재배치로 실제 cruise override도 저장 전에 반영된 작은 계획 차이를 보고서에 기록. 기존 감사269개 중 승인 소스3개만 변경/266개 일치. 기존 진단 JSON 새 검사 PASS는 읽기 검증이며 현재 코드의 실제 접촉 검증은 아님. 설치/CARLA/WSL 실행/commit/push 없음. HEAD fa7a84e, staged 변경 없음. B/C 실측 보류.
+
+## 2026-09-14 승인된 C 개발 주행1회·지도 복원 실패와 복구
+
+WSL 시작 후 Ubuntu22.04.5/Python3.10.12/carla0.9.16/게이트웨이172.29.80.1/스왑4GiB 활성 확인. 기존 Windows CARLA0.9.16 렌더링 서버PID33056 시작, 초기Town10HD_Opt/차량·보행자·센서0 및 시작 설정/시점 저장. Town02에서 기존 run_m1.py --speed-kmh 10 --capture를1회 실행, exit0/PASS.724표본/MAE0.043415/종점0.249504/충돌0/정리PASS. PNG377장171.43MiB,362장 주행frame와시각 일치. 본체33파일 세션 전후 해시 동일, 과거 원본 보존.
+
+시작 지도 복원 요청에서30초timeout/세션exit1. 프로세스 및포트 부재·서버exit3 확인, 관련 Application 이벤트/로그 원인 근거 없음. 추가 주행 없이 서버1회 재시작PID2408, 기본Town10HD_Opt 확인 후 저장된 설정·날씨·시점 복구RECOVERED/exit0. 최초FAIL과복구를분리. 최종 재조회는 자동승인검토 모델용량초과로거부, 우회하지않고마지막확인18:55:02상태로보고. Windows/WSL Git표시차이원인미확인,설정변경없음. 상세 M1_C_2026-09-14_RESULT.md/SUMMARY.json,원본 results/m1/c-20260914-10kph-01. 최종반복/설치/commit/push없음. 주행한번완료,다음은지도전환/세션종료방침검토.
+
+## 2026-09-14 C 복원 실패 증거 분석·종료 방침 제안
+
+C 원본 helper/시작/결과/복구 JSON을 읽어 객체 정리 후 복원 구간의 timeout과 서버exit3을 대조했다. 호출별 단계/traceback이 없어 load_world 자체로 단정할 수 없는 한계를 M1_MAP_RESTORE_ANALYSIS.md에 명시. Town02 전용 운영·종료 시 불필요한 지도 재로드 생략을 미적용 제안으로 제시. D0 기존 로그 보강 후 필요할 때만 별도 승인 D1 빈 월드 왕복1회 제안. CARLA 접속/시험·코드 수정·설치·commit/push 없음. 과거 PASS/FAIL/RECOVERED 보존.
+
+
+## 2026-09-14 D0 결과 반영·Town02 전용 운영 계획
+
+CrashContext의 C PID33056/접근 위반과 C 결과 JSON을 읽기 재확인. D0 dump 시각18:52:06 및 Windows 이벤트 조회 결과는 직전 D0 확인으로 출처 구분. M1_TOWN02_OPERATION_PLAN.md 작성, STATUS/NEXT 및 기존 복원 분석에 최신 안내 추가. 주행별 Town02 정리/복원과 세션 종료 정책 분리, 정상3회+편차2회+수동 중단1회 유지, 지도 왕복 진단은 조건부 보류. 운영 계획은 미적용이며 Controller/경로/평가 수치 불변. 문서만 수정하고 테스트/CARLA/설치/commit/push 없음.
+
+
+## 2026-09-14 Town02 실행 전 준비안 구체화
+
+C helper/runner/CLI/adapter 정적 검토 후 신규5파일 및 P01~P12 검증안 작성. 고정IP/PID 및 종료 지도 재로드 제거, 전경 동일 프로세스 실행/읽기 전후검사/출력 오류 판정 책임 분리 제안. 수동 중단 원본 INTERRUPTED 정정,200MiB 주기검사 한계와 별도 종료 용량 확인 명시. 문서만 수정; 코드/설정/테스트 실행/CARLA/설치/commit/push 없음.
+
+
+## 2026-09-14 Town02 신규5파일 구현·오프라인 검증
+
+준비안 승인 후 시작PS/세션wrapper/읽기adapter/시험2개 구현. 기존33파일 C해시 불변. 초기87개→보강 후92개 unittest OK(2.177초), PS23검사 PASS. 모든 CARLA/서버 호출은 대역, PID123/exit3/disk full은 시험값. 실제 서버 실행/접속·WSL기동·설치·commit/push 없음. 상세 M1_TOWN02_PREFLIGHT_RESULT.md, 증거JSON. 최종 실측 승인 대기.
+
+
+## 2026-09-14 N1 실제 실행 승인 범위 정리
+
+현재 시작/세션 코드와 기존92개/PS23개 검증 기록 대조, 기존33+준비5파일 해시 일치 확인. N1 승인안 작성: 기존 서버 무조작, 새 서버 최대1회 및 준비 통과 시 정상 첫1회, 기존 합격 수치/촬영/정리·복원 유지. 실패 시 중지·제한된 기존 crash 자료 읽기만, 재시작·지도재로드·코드수정 제외. 현재 문서만 갱신, CARLA/WSL기동/시험/설치/commit/push 없음.
+
+
+## 2026-09-14 승인된 N1 준비 중 WSL 권한 오류로 중지
+
+PlanOnly exit0/프로세스·포트0/C59.52GiB·D133.31GiB 및38파일 해시 일치. wsl --list --verbose가 E_ACCESSDENIED 반환, WSL 단독 exit는 미수집(동일 셸 후속Python0). 사용자 실패시 중지 조건에 따라 권한상승/재조회/기동/시험 없이 종료. 서버시작0/주행0/N1 NOT_RUN. 원인 계층 미확인. 상태 문서/차단결과MD·JSON만 기록, 코드/설정/설치/commit/push 없음.
+
+
+## 2026-09-14 WSL E_ACCESSDENIED 읽기 진단
+
+동일 wsl --list --verbose/번들Python 비교: 제한환경4294967295/E_ACCESSDENIED, require_escalated 환경0/Ubuntu-22.04 Stopped WSL2. 출력UTF16LE·내부반환코드 직접수집. 기존 WslService Running. 실행 권한 경계 관련 실패로 좁혔고 정확한 Windows 접근 검사 원인은 미확인. WSL/CARLA 시작·설정/설치/N1재시도/코드/commit/push 없음.38파일 해시 동일. MD/JSON 증거와 상태 문서 기록.
+
+
+## 2026-09-14 N1 허용 권한 재개·PowerShell 직접 실행 차단
+
+기존 서버/포트0 및38파일 해시 통과. Ubuntu 실제시작/버전/주소/공간 통과. 셸 command-v는powershell 경로 반환, 이어 wsl --exec powershell.exe Get-Date는execvpe/No such file or directory/exit1. 사용자 조건대로 다른 방식 재시도 없이 중지. CARLA시작0/접속0/N1주행0, Ubuntu종료명령 없음. 코드/설치/설정/commit/push 없음. MD/JSON 증거 및 상태 갱신.
+
+
+## 2026-09-14 WSL→PowerShell 호출 경로 읽기 진단
+
+고정문자출력 비교4종: wsl직접basename exit1, 절대경로/셸/Python subprocess exit0. 현재 프로젝트와 같은 Python 실행 방식은 성공해 이전 차단이 Codex 준비 점검 방식에서 발생했음을 구분. 내부exec 탐색 원리 및 실제 서버 조회 전체는 미검증.38파일 불변. CARLA/N1재시도/코드/설정/설치/commit/push 없음. MD/JSON 근거와 상태 기록.
+
+
+## 2026-09-14 N1 서버1회 시작·시각 파싱 차단
+
+기존서버/포트0·38파일해시·환경/공간통과. 새서버PID22860 시작21:02:07,포트2000확인. 세션1회는Windows7자리소수초를Python3.10 fromisoformat이 거부하여exit1. API접속/runner/차량생성0,N1 NOT_RUN.21:03:30 PID응답확인후그대로유지. 실패 후코드/재시도/재시작/설정/설치/commit/push없음. 원본서버영수증과준비결과/오류발췌저장, 타임스탬프 회귀시험 공백 명시.
+
+
+## 2026-09-14 서버 생성 시각 최소 수정안
+
+실제영수증7자리 CreatedAt과 check_server/test코드 대조.2파일 변경안 및 T01~T12 계획 작성. 소수초를 자르지 않고 UTC초+100ns정수 비교, 잘못된입력 차단/PID·경로·포트검사 유지. 실제Python3.10과 기존전체시험을 후속검증으로 지정. 이번 문서만 갱신, 코드/시험/WSL/CARLA/N1재시도/설치/commit/push없음.38파일해시동일.
+
+
+## 2026-09-14 시각처리2파일 수정·105개 회귀
+
+Python3.10 실제7자리 fromisoformat 오류exit1 재현 후 parse_server_created_at 구현. UTC초+100ns정수 비교,명시적형식검증/오류라벨,기존식별검사유지. 신규13시험+기존92=105개 WSL12.202초/Windows2.959초 모두exit0. 승인2파일 외36개불변. 새해시증거 별도저장,기존원본보존. 서버/CARLA/N1/설치/설정/commit/push없음.
+
+
+## 2026-09-14 기존서버 처리·N1 재개 계획
+
+기존파일/영수증/시각수정결과를읽고현재38파일새해시일치확인. 기존PID22860은마지막관찰로만표시. 정확한소유권일치시재사용,없음/다른점유/상태불일치중지,새시작/종료/재시작제외하는N1정상1회승인안작성. 실제서버조회·CARLA접속/조작·WSL실행·N1재시도·코드수정·설치·commit/push없음.
+
+
+## 2026-09-14 기존서버재사용N1 준비 Exec format 오류
+
+소유권/38파일해시/환경공간통과후세션1회. Python subprocess의powershell.exe실행이Errno8/exit1로실패,API/주행0. 이전python-c성공과차이원인미확인. 실패후추가진단/재시도/서버시작종료재시작/코드설정설치commitpush없음. 결과문서/JSON/오류발췌보존.
+
+
+## 2026-09-14 새서버승인재개·동일Exec format차단
+
+사용자수동종료알림/이전exit0확인후새시작명시승인. PID2008새서버1회시작,셸경유세션1회exit1/Exec format. 실패후PID응답확인으로CARLA종료만의설명배제. API/주행0,N1 NOT_RUN. 서버유지,추가시도·코드/설정/설치/commit/push없음.38파일불변/원본증거및보고서보존.
+
+
+## 2026-09-14 WSLInterop 등록 부재 실측
+
+Python3.10/같은경로의성공·실패비교: 성공등록enabled/interpreter-init/MZ,실패등록부재. binfmt마운트및status존재하지만handler없음. 단순출력/실제check_server/절대경로함께errno8. import만의문제/호출방식만의설명수정. 관련설정/서비스읽기(systemdtrue,binfmt서비스조건skip),등록소실원인미확정. 서버조작/CARLA/N1/코드설정설치commitpush없음.38파일불변,진단MD/JSON보존.
+
+## 2026-09-14 Windows 측 서버 확인 분리 후 호출 사전 점검
+
+직전 승인 4파일 구현은 Windows 서버 확인/최종 판정과 WSL 담당 검증을 분리했다. 이번에는 새 PowerShell 7.6.5에서 관리 스크립트 로딩, 기존 WSL 환경·인수 전달·공간·코드 해시만 확인했다. 진단 명령 문자열 오류(exit1)는 명령 구성만 수정한 뒤 Windows/WSL 각각 exit0. 한글·공백·리터럴과 코드40파일 일치, 공간 기준 충족. CARLA 패키지는 메타데이터만 읽었으며 import하지 않았다. 서버 조회/조작·CARLA 접속·N1·코드/설정 변경·설치·commit/push 없음. 상세 M1_WINDOWS_CALL_PREFLIGHT_2026-09-14.md/JSON. 다음은 별도 승인된 기존 서버 신원 읽기 확인이며, N1은 NOT_RUN이다.
+
+## 2026-09-14 22:03:40 KST 기존 Windows 서버 신원 읽기 비교
+
+새 PowerShell7에서 기존 Get-M1ServerEvidence만 실행하여 종료 코드0/PASS. 기존 시작 기록과 PID2008, 생성 시각 2026-09-14T12:22:54.1647760Z, CARLA Shipping 실행 경로, 포트2000 소유자2008이 일치했다. 시작 기록 SHA256은 93993ac33e1cd28c5d01f1fba666411578756f4d19bb63b15228d3afd93886b1. 현재 지도·API 응답·주행은 조회하지 않았다. 서버 조작·WSL 호출·CARLA 접속·N1·코드/설정 변경·설치·commit/push 없음. 상세 M1_WINDOWS_SERVER_IDENTITY_2026-09-14.json. 상태/다음 행동 문서에 조회 시점과 검증 한계를 기록했다.
+## 2026-09-14 N1 준비 진단의 -S 옵션 오류로 중지
+
+승인된 기존 서버 재사용 N1 준비에서 코드40파일/서버 신원 검사가 먼저 통과했다. Codex가 작성한 읽기 진단 Python에 -S를 추가하여 site 초기화가 생략됐고, carla 메타데이터 조회가 PackageNotFoundError/exit1로 실패했다. 운영 Get-M1WorkerArguments의 -B -X utf8와 다른 진단 옵션을 쓴 작업 오류다. 직전 동일 가상환경에서 carla0.9.16 메타데이터를 확인했으므로 설치 제거로 단정하지 않는다. 사용자 조건대로 추가 시도 없이 중지. Windows 관리 스크립트 실행/실제 CARLA 접속/주행0, N1 NOT_RUN. 코드·설정·설치·서버 조작·commit/push 없음. 상세 M1_N1_SITE_PREFLIGHT_BLOCKED_2026-09-14.json. 다음 준비에는 운영과 동일한 옵션이 필요하다.
+## 2026-09-14 기존 서버 부재로 N1 재개 중지
+
+사용자가 진단 -S 제외 후 재개를 승인했다. 코드40파일 및 미사용 출력 경로 확인 후 Get-Process -Id 2008이 프로세스 없음으로 실패(exit1)했다. WSL 실행 전에 중지되어 -S 제외 후 패키지 재확인도 이번에는 수행하지 않았다. CARLA 접속/주행0, N1 NOT_RUN. 추가 조회/재시도/새 서버 시작/종료/재시작/코드·설정 변경/설치/commit/push 없음. 소멸 원인/시점 및 다른 서버 유무는 미확인. 상세 M1_N1_SERVER_ABSENT_2026-09-14.json.
+## 2026-09-14 새 서버1회/N1 세션1회: 실제 지도 불일치
+
+준비 PASS(기존 서버/포트0, 코드40파일, Python3.10.12/carla0.9.16, 공간). 새 서버 PID27484를 Town02 인수로1회 시작하고 기존 Windows 관리 스크립트를 정상1회 실행했다. WSL 실행 및 CARLA API 읽기 성공, 양쪽버전0.9.16. 실제 snapshot.map은 Town10HD_Opt여서 before_snapshot의 validate_snapshot에서 Session version/map mismatch/exit1. 버전은 일치하므로 직접 차단 원인은 지도 불일치다. drive_attempts0, 차량/센서 생성 및 촬영/주행0, N1 NOT_RUN(세션FAIL). 사후 Windows 서버 신원PASS. 지도전환/추가 API진단/재시도/재시작/코드·설정 변경/설치/commit/push 없음. Town02 인수가 실제지도에 반영되지 않은 원인은 아직 미확정. 원본 results/m1/n1-fresh-20260914-01 보존. 서버감독 세션84058은 서버 종료를 기다리며 유지한다.
+## 2026-09-14 Town02 명시적 준비 최소 구현
+
+사용자 승인으로 adapter/세션 호출/테스트3파일 변경. 준비 시에만 조건부 load_world('Town02') 최대1회, 반환 world 지도확인 후 기준 상태 저장. 예외/timeout/미확정 지도/기존 actor는 N1 차단. 주행 후 snapshot은 읽기 전용 유지. 관련56개, Windows/WSL 전체119개, PowerShell120+23검사 PASS. 코드37개 불변, 실제 서버/CARLA/N1/설치/설정/commit/push 없음. 새40파일 기준 M1_TOWN02_API_PREP_EVIDENCE.json, 상세 M1_TOWN02_API_PREP_RESULT.md. 과거 지도불일치 FAIL은 보존한다.
+## 2026-09-14 N1 준비 명령의 변수명 충돌
+
+코드40파일 기준 통과/Get-M1Environment 반환 뒤, 진단 $mode='NEW'가 기존 start_m1_town02.ps1의 Mode ValidateSet(PlanOnly,Start)와 충돌해 MetadataError/exit1. PowerShell 변수명 대소문자 비구분과 dot-source 범위를 고려하지 못한 Codex 진단 명령 오류다. 신원조회/WSL/CARLA/API 지도로드/N1/새서버시작0. 사용자 지시에 따라 수정 재시도 없이 중지. 코드/설정 변경/설치/commit/push 없음. 원문 M1_N1_MODE_PREFLIGHT_BLOCKED_2026-09-14.json 보존.
+## 2026-09-14 22:52 KST 직접 실행 경로 복구1회 PASS
+
+사용자 승인으로 scripts/run_m1_direct_recovery.py 및 tests/test_m1_direct_recovery.py만 신규 구현했다. 기존 Controller/Route/runner/평가/합격 기준/서버 시작 방식은 보존했다. WSL Python 관련17개 오프라인 시험 PASS(1.672s, exit0) 후 서버/포트 부재를 확인하고 기존 고정 스크립트로 서버PID19024 시작1회. 직접 Python 진입점으로 20km/h/동일 경로/capture=false 복구 시험1회 실행(exit0), 최종 N1과 구분한다. 초기 Town10HD_Opt → load_world('Town02') 1회 → Town02 확인 후 기준 저장 → 현재 runner → 저장/정리/복원 모두 PASS. MAE0.14895135197661208m/s, 종점0.2494585287075275m, 최종속도0,420샘플,충돌0. 마지막 성공 restoration, 예외없음, Town02 유지. 재시도/추가 코드 수정/설치/시스템 설정 변경/commit/push 없음. 상세 M1_DIRECT_RECOVERY_2026-09-14.md, 원본 results/m1/direct-recovery-20260914-01. 반복 안정성/최종 N1은 별도 승인과 검증이 필요하다.
+
+## 2026-09-14 직접 복구 이후 남은 M1 범위 정리
+
+기존 계획·실제 복구JSON·현재 진입점/runner/평가를 읽고 정상3회·편차2회·실제 수동 중단1회·원본 재계산/촬영 증거 마감을 유지했다. 복구PASS는 최종 묶음에 합산하지 않는다. 현재 직접 진입점은 capture=false/offset0/정상PASS 고정이므로 최종 검증용 인수/중단 별도 판정/촬영 결과 검사를 연결하는 최소 준비안이 먼저 필요하다. 관리 계층 재도입/Controller·Route·평가 변경은 제안하지 않았다. docs/M1_REMAINING_AFTER_DIRECT_RECOVERY.md, STATUS/NEXT를 문서로만 갱신. 코드 수정/테스트 실행/WSL기동/서버조회·조작/CARLA접속/설치/commit/push 없음. 실제 서버 현재 상태/공간은 미조회이며 과거PASS와 구분한다.
+
+## 2026-09-14 직접 복구 known-good 선별 로컬 커밋 준비
+
+사용자 승인으로 실제PASS 소스/설정 해시 일치를 확인하고 코드·테스트·문서 및 필수 충돌진단/작은 성공JSON4개를 선별했다. 관련Windows오프라인109개PASS(exit0), 코드/실행로직 변경이나 CARLA실행 없음. 설치물/venv/이미지/대용량로그/환경별서버영수증/Windows관리계층·과거진단은 제외한다. .gitignore 유지, 명시적 파일만 stage하며 로컬commit만 승인됨(push없음). 목록/한계는 M1_DIRECT_RECOVERY_KNOWN_GOOD.md. 결과의 과거HEAD/dirty는 당시 증거로 보존한다.
