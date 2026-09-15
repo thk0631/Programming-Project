@@ -1,4 +1,36 @@
-# 최신 상태 — N3 정상1회 PASS / 정상 반복3/3 PASS (2026-09-15 16:28 KST)
+# 최신 상태 — M1 정의 범위 검증 완료 (2026-09-15)
+
+M1 정의 범위 검증 완료: 정상3/3·초기 ±0.5m 편차2/2·실제 Ctrl+C1/1 PASS. Town02 약90m 거의 직선 경로·20km/h·Ground Truth·capture=true 범위이며 전체 자율주행 프로젝트 완료가 아니다. 곡선·신호·앞차·ROS2·OpenSCENARIO는 미검증이다.
+
+사용자 수동 ctrlc-02의 outer PASS/run INTERRUPTED/interrupt_check PASS/errors[] 확인. 로그141개·정상 PNG80장/목록80개 일치, evidence·cleanup·독립 restoration PASS, 충돌0. 마지막 사후 관측 Town02/false/null/rendered/자기 actor 없음. ctrlc-01의 핵심 중단 PASS·PNG90/목록89 outer FAIL은 보존한다. 실제 중단 시도2회 중 보완 후 필수검증1/1 PASS다.
+
+원본 재계산: ±편차 모두1.750000s 진입, +19.35s/-19.30s 완주까지 유지. 정상/편차5회 기존 평가와 일치. 신규19/전체85개 오프라인 PASS는 직전 작업 기록이며 이번 재실행 없음. 정상·편차는 보완 전 코드, Ctrl+C02는 보완 후 코드 검증이라는 경계를 유지한다. Controller/PID·Route·평가·config 불변. 상세 [최종 보고](docs/M1_FINAL_VALIDATION_2026-09-15.md), [발표 자료](docs/evidence/m1-final-2026-09-15/README.md).
+
+이번 마감은 기존 증거 읽기·CSV/그래프·문서·선별 백업이며 추가 CARLA/WSL 실행·기능 수정 없음. 이전 known-good c9ca5d5와 정상3/3 c237fd0을 보존한다. 아래 기록은 각 시점의 상태다.
+
+# 과거 상태 — Ctrl+C 촬영 일관성·사후 복원 보완 / 오프라인85개 PASS (2026-09-15)
+
+현재 main 기준 c237fd0을 보존하고 승인된 촬영 파일/목록 중단 처리와 evidence 실패 후 restoration 독립 확인만 수정했다. 신규19/19 및 기존66개 포함85/85 PASS(WSL Python3.10.12, exit0). 실제 CARLA 재시험/접속/서버 조작/설치/commit/push 없음. Controller/PID·Route·Behavior·주행 평가·config·합격 수치는 유지했고 runner는 촬영 목록 전달 두 곳만 변경했다. 상세 docs/M1_CTRLC_CAPTURE_FIX_2026-09-15.md.
+
+사용자 수동 manual-20260915-ctrlc-01: INTERRUPTED/핵심중단·제동호출·cleanup PASS, 로그161개/PNG90장/목록89개, 02326678.png 미등록으로 outer FAIL. runner 내부 복원 PASS이나 outer 사후 복원 조회는 evidence 오류 때문에 미실행이었다. 기존 FAIL 결과는 그대로 보존하며 Ctrl+C 전체1/1 PASS로 인정하지 않는다. 새 코드의 실제 검증은 NOT_RUN. 정상3/3 기존 증거와 수동 -0.5m PASS 결과는 보존하며 -0.5m 원본 횡오차 재계산/공식 편차 기록 마감은 이전 보류 항목이다. M1 전체 미완료.
+
+# 과거 상태 — -0.5m 서버 준비 PASS 후 주행 명령 승인 차단 / NOT_RUN (2026-09-15 17:38 KST)
+
+세 번째 사용자 승인 요청에서 기존코드불변 및 현재서버API읽기1회PASS(exit0): Town02/false/null/rendered/차량센서없음. initial JSON저장. 이어진 주행명령은 Selected model is at capacity 자동승인검토오류로실행전거부되어 runner/차량센서생성/주행0,성능미측정. 이전두차단은읽기도0이지만이번읽기조회는실행됐다는차이를보존한다. 추가시도/코드설정변경/commit/push없음. 정상3/3·편차1/2·-0.5m NOT_RUN·Ctrl+C0/1 유지.
+
+# 과거 상태 — -0.5m 준비 명령 자동 승인 검토 차단 / 주행 NOT_RUN (2026-09-15)
+
+후속 재개 승인에서도 동일한 자동 승인 검토 모델 용량 오류가 실행 전에 재발했다. 이번 후속 요청 CARLA접속/주행0이며 추가시도 없이 NOT_RUN 유지. 프로젝트/CARLA/Controller/Route/WSL 실패로 분류하지 않는다. 정상3/3·편차1/2·Ctrl+C0/1 유지.
+
+정상3/3 및+0.5m PASS 소스/설정/테스트 해시 동일 확인. WSL의 CARLA 읽기 명령이 실행 전 자동 승인 검토에서 Selected model is at capacity 오류로 거부됐다. 셸 종료코드나 CARLA/Controller 오류가 아니며 현재서버미조회, CARLA접속/주행0, 새CSV/실측JSON미생성. 재시도/우회/코드설정수정/commit/push없이중지. 상세 docs/M1_OFFSET_MINUS05_PREPARATION_BLOCKED_2026-09-15.md. 정상3/3·편차1/2·실제Ctrl+C0/1 유지.
+
+# 과거 상태 — +0.5m 편차 복구1회 PASS (2026-09-15 17:25 KST)
+
+정상3/3 기준점 c237fd0 코드/설정/합격기준 유지. 기존Town02서버에서 final-20260915-offset-plus05 20km/h/capture=true 실제1회PASS(exit0). 최초샘플+0.500000m, |횡오차|≤0.25m 최초관측1.750000s, 완주21.1s까지19.35s 연속유지. 내부개발기준PASS(수업공식기준아님). MAE0.14514310511102238m/s, 횡RMSE0.12935524464351458m, 종점0.2483868629910594m, 최종속도0/1초정지/충돌0. 226PNG·JSON·로그저장/cleanup/설정날씨시점복원PASS. 종료Town02/false/null/rendered. 전체횡오차CSV와복귀요약저장. 상세 docs/M1_OFFSET_PLUS05_2026-09-15_RESULT.md.
+
+정상3/3, 편차1/2(+0.5m만), 실제Ctrl+C0/1. -0.5m/중단/최종증거마감미완료·곡선미검증. 코드수정/재시도/추가주행/commit/push없음. M1전체완료아님.
+
+# 과거 상태 — N3 정상1회 PASS / 정상 반복3/3 PASS (2026-09-15 16:28 KST)
 
 기존 서버 API 준비 Town02/false/null/rendered/actor부재 PASS 후 설정 덮어쓰기·지도재로드 없이 final-20260915-N3 정상1회PASS(exit0). 20km/h/기존경로/편차0/capture=true, MAE0.15164052227183447m/s, 횡RMSE0.0011465962358197634m, 종점0.24880615989319976m, 최종속도0/1초정지PASS, 충돌0. 226PNG/108069587bytes, 주행일치211장. JSON/로그저장·cleanup·설정/날씨/시점복원PASS. 종료Town02/false/null/rendered/actor부재. N1/N2/N3 코드·config일치 및 기존사전기준3/3 PASS. 상세 docs/M1_N3_2026-09-15_RESULT.md.
 

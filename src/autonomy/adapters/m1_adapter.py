@@ -2,6 +2,7 @@
 import math
 import queue
 import time
+from ..capture_evidence import defer_capture_interrupt, validate_png
 from ..types import (ControlCommand,EgoState,Point,Stamp,Source,
                      LeadVehicleObservation,TrafficSignalObservation,Signal)
 
@@ -160,15 +161,25 @@ class CarlaAdapter:
         if self._sensors and not listening(self._sensors[0]):raise RuntimeError('Collision subscription lost')
         return list(self._collisions)
 
-    def save_images(self,folder):
-        saved=[]
+    def save_images(self,folder,inventory):
         while True:
             try:image=self._images.get_nowait()
             except queue.Empty:break
             name=f'{image.frame:08d}.png'
-            image.save_to_disk(str(folder/name))
-            saved.append({'frame':image.frame,'simulation_seconds':image.timestamp,'file':name})
-        return saved
+            path=folder/name
+            item={'frame':image.frame,'simulation_seconds':image.timestamp,'file':name}
+            if path.exists() or any(entry['file']==name for entry in inventory):
+                raise ValueError(f'Duplicate capture frame: {name}')
+            # The runner owns this list: no batch return can be lost on Ctrl+C.
+            with defer_capture_interrupt():
+                try:
+                    image.save_to_disk(str(path))
+                finally:
+                    # A completed file is registered even if the writer raises
+                    # KeyboardInterrupt after saving. Invalid files stay on disk
+                    # as failed evidence, never as a successful inventory entry.
+                    validate_png(path)
+                    inventory.append(item)
 
     def emergency_brake(self):
         if self._vehicle is not None:self._vehicle.apply_control(self._carla.VehicleControl(brake=1))

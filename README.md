@@ -8,9 +8,9 @@
 
 기본 추진 방향 A: CARLA + Python 직접 구현 + ROS2 + OpenSCENARIO. 목표와 스택 방향을 선택한 것이며 호환 버전·OS·설치 방식이나 실제 통합 성공을 확정한 것은 아니다. Autoware는 현재 기본 구성에 포함하지 않는다. M0 완료 유지. CARLA 직접 경로 추종 정상조건3/3 PASS이며 ROS2/OpenSCENARIO 통합은 미실행이다.
 
-학부 프로그래밍 프로젝트. 현재 **M0 완료 / 1A·1B·1C PASS / M1 정상조건 반복 검증3/3 PASS**이다(2026-09-15). 기존 데스크톱 D1에서 Town02의 약90m 거의 직선 경로를 20km/h, 편차0m, capture=true로 검증했다. ±0.5m 편차0/2, 실제 Ctrl+C0/1, 최종 그래프·발표 증거 마감과 곡선 경로 검증은 남아 있어 M1 전체 완료는 아니다.
+학부 프로그래밍 프로젝트. **M1 정의 범위 검증 완료: 정상3/3·초기 ±0.5m 편차2/2·실제 Ctrl+C1/1 PASS. Town02 약90m 거의 직선 경로·20km/h·Ground Truth·capture=true 범위이며 전체 자율주행 프로젝트 완료가 아니다. 곡선·신호·앞차·ROS2·OpenSCENARIO는 미검증이다.**
 
-오프라인 관련66/66 PASS 후 N1·N2 재시도·N3 실제 주행 모두 사전 기준을 충족했다. N2 최초 준비FAIL/주행0 기록도 보존한다. [9/15 일일 기록과 재현 안내](docs/DAILY_PROGRESS_2026-09-15.md), [3회 비교](docs/M1_N3_2026-09-15_RESULT.md), [작은 원본 JSON 사본·해시](docs/evidence/m1-normal-2026-09-15/manifest.json)를 참조한다. PNG678장과 원본 주행 JSONL은 로컬에 보존하며 GitHub에는 포함하지 않는다. 센서 인식·ROS2·OpenSCENARIO는 미완료다.
+[최종 M1 검증 보고](docs/M1_FINAL_VALIDATION_2026-09-15.md) · [발표 표·그래프·대표 CARLA 화면](docs/evidence/m1-final-2026-09-15/README.md) · [전체 정밀도·원본 해시](docs/evidence/m1-final-2026-09-15/summary.json). 정상/편차5회는 촬영 중단 보완 전 코드, Ctrl+C 재시험은 보완 후 코드에서 PASS했다. 관련 오프라인85/85 PASS 기록을 보존한다. 첫 N2 준비FAIL 및 Ctrl+C01 outer FAIL도 보존하며, 전체 PNG/JSONL은 로컬에 둔다. GitHub에는 대표 PNG2장과 작은 JSON/도표만 포함한다.
 
 실제 결과: [1A Windows 시험](docs/D1_1A_RESULT.md), [1B 설치·검증](docs/D1_1B_RESULT.md), [1B 최종 상태](docs/D1_1B_FINAL_RESULT.json), [1C 결과](docs/D1_1C_RESULT.md), [1C 작은 요약](docs/D1_1C_SUMMARY.json), [노트북 인계](docs/GIT_HANDOFF_REVIEW.md). 과거 기록의 미실행 표기는 당시 상태이며 최신 상태는 STATUS.md를 따른다. 노트북에서는 아래 데스크톱 절대 경로를 복사하지 말고 실제 Python 실행기를 먼저 확인한다.
 
@@ -24,7 +24,7 @@
 & 'C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -X utf8 -S scripts/run_tests.py
 ```
 
-`&`는 해당 실행 파일을 호출한다. `-X utf8`은 한글 출력 인코딩을 지정하고 `-S`는 추가 패키지 자동 로딩을 끄므로 표준라이브러리만으로 테스트할 수 있는지 확인한다. 테스트 개수는 코드 상태에 따라 달라진다. 이번 M1 관련66개 선택 회귀 명령과 기존 PASS 기록은 9/15 일일 기록을 따른다. `OK`와 종료 코드0을 확인한다. 테스트의 숫자는 mock(시험용 합성 입력)이며 실제 도로/시뮬레이터 주행 성과가 아니다.
+`&`는 해당 실행 파일을 호출한다. `-X utf8`은 한글 출력 인코딩을 지정하고 `-S`는 추가 패키지 자동 로딩을 끄므로 표준라이브러리만으로 테스트할 수 있는지 확인한다. 테스트 개수는 코드 상태에 따라 달라진다. M1 관련85개 선택 회귀의 기존 PASS 기록은 docs/M1_CTRLC_CAPTURE_FIX_2026-09-15.md를 따른다. `OK`와 종료 코드0을 확인한다. 테스트의 숫자는 mock(시험용 합성 입력)이며 실제 도로/시뮬레이터 주행 성과가 아니다.
 
 추가 점검 명령도 로컬에서 검증했다.
 
@@ -46,6 +46,6 @@ doctor는 로컬 경로·실행기·패키지 발견 여부를 JSON으로 출력
 4. src/autonomy/behavior.py와 tests/test_behavior.py: 판단 규칙과 기대 결과.
 5. docs/: 수업 근거, 환경, 테스트 계획, 결정/개발 이력, 출처.
 
-config/project.json과 config/scenarios/에는 미설정 초안이 있다. results/에는 본체 주행 데이터가 없으며 1A 진단의 실제 JSON 증거는 docs/에 있다. scripts/는 실행 진입점이며 src/autonomy/는 외부 시뮬레이터 없이 검사하는 핵심 코드다. .git은 Git(파일 변경 이력을 관리하는 도구)의 로컬 저장소다. 2026-09-12 비공개 GitHub 원격에 첫 코드 커밋을 업로드했고 main이 origin/main을 추적한다. 자동 업로드는 설정하지 않았다.
+config/project.json과 config/scenarios/에는 미설정 초안이 있다. results/에는 로컬 실제 M1 주행 원본이 있으며 GitHub에는 선별한 작은 증거만 보존한다. 1A 진단의 실제 JSON 증거는 docs/에 있다. scripts/는 실행 진입점이며 src/autonomy/는 외부 시뮬레이터 없이 검사하는 핵심 코드다. .git은 Git(파일 변경 이력을 관리하는 도구)의 로컬 저장소다. 2026-09-12 비공개 GitHub 원격에 첫 코드 커밋을 업로드했고 main이 origin/main을 추적한다. 자동 업로드는 설정하지 않았다.
 
 공식 참고: [CARLA0.9.15](https://carla.readthedocs.io/en/0.9.15/start_quickstart/), [ROS bridge](https://github.com/carla-simulator/ros-bridge), [ScenarioRunner](https://github.com/carla-simulator/scenario_runner). 확인한 범위와 미확인 항목은 docs/SOURCES_AND_LICENSES.md에 누적한다. 수업 PDF는 로컬에서만 참고했고 공개 저장소에 포함하지 않는다.

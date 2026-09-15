@@ -9,6 +9,7 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from autonomy.adapters.m1_session_adapter import SessionObserver, validate_snapshot, compare_snapshots, now
+from autonomy.capture_evidence import validate_png
 
 
 def save(path, value):
@@ -37,15 +38,7 @@ def check_evidence(output, stored, capture):
     frames = {s['frame']: s['simulation_seconds'] for s in samples}
     for item in images:
         path = folder/item['file']
-        with path.open('rb') as stream:
-            header = stream.read(24)
-            stream.seek(-12, 2)
-            end = stream.read()
-        if (header[:8] != b'\x89PNG\r\n\x1a\n' or header[12:16] != b'IHDR'
-                or int.from_bytes(header[16:20], 'big') != 640
-                or int.from_bytes(header[20:24], 'big') != 360
-                or end != b'\x00\x00\x00\x00IEND\xaeB\x60\x82'):
-            raise ValueError('Invalid or incomplete 640x360 PNG evidence')
+        validate_png(path)
         proof['image_bytes'] += path.stat().st_size
         if item['frame'] in frames:
             if abs(item['simulation_seconds'] - frames[item['frame']]) > 1e-6:
@@ -116,15 +109,26 @@ def execute(host, output, *, capture=False, offset=0, kind='recovery', observer=
             raise ValueError('Normal/offset driving evaluation failed')
         record['last_successful_stage'] = stage
         stage = 'capture_and_log_evidence'
-        record['evidence'] = check_evidence(output, stored, capture)
-        record['last_successful_stage'] = stage
+        try:
+            record['evidence'] = check_evidence(output, stored, capture)
+            record['evidence']['status'] = 'PASS'
+            record['last_successful_stage'] = stage
+        except (Exception, KeyboardInterrupt) as exc:
+            record['evidence'] = {'status': 'FAIL'}
+            record['errors'].append(dict(stage=stage, type=type(exc).__name__,
+                                         message=str(exc), traceback=traceback.format_exc()))
+        # Read-only postcheck still runs after evidence failure. It cannot erase
+        # that failure or turn the outer trial into PASS.
         stage = 'restoration'
+        record['restoration'] = {'status': 'FAIL', 'ok': False}
         record['after'] = observer.snapshot(host)
         record['restoration'] = compare_snapshots(record['before'], record['after'])
+        record['restoration']['status'] = 'PASS' if record['restoration']['ok'] is True else 'FAIL'
         if record['restoration']['ok'] is not True:
             raise ValueError('Town02 restoration mismatch')
         record['last_successful_stage'] = stage
-        record['status'] = 'PASS'
+        if not record['errors']:
+            record['status'] = 'PASS'
     except (Exception, KeyboardInterrupt) as exc:
         record['errors'].append(dict(stage=stage, type=type(exc).__name__,
                                      message=str(exc), traceback=traceback.format_exc()))

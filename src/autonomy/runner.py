@@ -156,7 +156,7 @@ def run(config,output,host,cruise_speed=None,offset=0,interrupt_at=None,capture=
                 stream.write(json.dumps(sample,allow_nan=False)+'\n')
                 stream.flush()
                 if capture:
-                    meta['images'].extend(adapter.save_images(output/'frames'))
+                    adapter.save_images(output/'frames',meta['images'])
                     if step%40==0 and sum(p.stat().st_size for p in (output/'frames').glob('*.png'))>200*1024**2:raise RuntimeError('Capture budget exceeded')
                 merge_collisions(meta,adapter.events())
                 if meta['collisions']:raise RuntimeError('Collision detected')
@@ -177,7 +177,7 @@ def run(config,output,host,cruise_speed=None,offset=0,interrupt_at=None,capture=
         for _ in range(10):
             adapter.tick()
             time.sleep(.05)
-            if capture:meta['images'].extend(adapter.save_images(output/'frames'))
+            if capture:adapter.save_images(output/'frames',meta['images'])
         merge_collisions(meta,adapter.events())
         stage='evaluation'
         meta['evaluation']=evaluate(samples,speed,offset)
