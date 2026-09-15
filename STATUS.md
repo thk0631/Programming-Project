@@ -1,4 +1,40 @@
-# 최신 상태 — 직접 주행 경로 복구 시험 1회 PASS (2026-09-14 22:52 KST)
+# 최신 상태 — N3 정상1회 PASS / 정상 반복3/3 PASS (2026-09-15 16:28 KST)
+
+기존 서버 API 준비 Town02/false/null/rendered/actor부재 PASS 후 설정 덮어쓰기·지도재로드 없이 final-20260915-N3 정상1회PASS(exit0). 20km/h/기존경로/편차0/capture=true, MAE0.15164052227183447m/s, 횡RMSE0.0011465962358197634m, 종점0.24880615989319976m, 최종속도0/1초정지PASS, 충돌0. 226PNG/108069587bytes, 주행일치211장. JSON/로그저장·cleanup·설정/날씨/시점복원PASS. 종료Town02/false/null/rendered/actor부재. N1/N2/N3 코드·config일치 및 기존사전기준3/3 PASS. 상세 docs/M1_N3_2026-09-15_RESULT.md.
+
+기존N2 준비FAIL/설정변화미확정은보존. 코드·파라미터수정/추가시험/서버시작/commit/push 없음. ±0.5m/실제Ctrl+C 미실행, 곡선미검증, M1전체완료아님. N3 이후추가주행없이중지.
+
+# 과거 상태 — 새 서버 N2 재시도 정상1회 PASS (2026-09-15 16:20 KST)
+
+사용자 정정: PID23936의16:06:28 종료는 작업 관리자를 통한 사용자 직접 종료다. crash/원인 미확정 종료로 추적하지 않는다. N1 종료false/null→이전N2 준비true/0.05 변화는 별도 미확정 유지.
+
+production32파일/직접 테스트 N1 해시 유지, 고정 서버1회 시작PID7764. 최초Town10HD_Opt/false/null/rendered 확인 후 기존 Town02 load1회, 준비 후false/null/rendered 확인, 20km/h/편차0/capture=true N2 주행1회PASS(exit0). 실행ID final-20260915-N2-retry1. MAE0.20888095843919868m/s, 횡RMSE0.0011308887633574897m, 종점0.24749022318909206m, 최종속도0,충돌0. 227PNG/108152964bytes, 주행일치212장. 저장/cleanup/설정·날씨·시점복원PASS, 종료Town02/false/null 유지. 추가시도/코드·설정파일 수정/설치/commit/push 없음. 상세 docs/M1_N2_RETRY1_2026-09-15_RESULT.md. 정상2/3PASS, 이전 준비FAIL 보존, N3/편차/중단미실행, M1미완료.
+
+# 과거 상태 — N2 설정 차이 원인 미확정 / 현재 서버 조회 timeout (2026-09-15 16:12 이후)
+
+N1 종료 후 별도 API 관측 false/null과 N2 준비 true/0.05 차이를 확인했다. 현재 진입점의 N1 cleanup 이후에는 true를 적용하는 경로가 없으며 N2는 runner/지도로드0. 변경 주체는 기존 증거로 미확정. 현재 CARLA 프로세스 없음, 기존PID23936 종료관측16:06:28/exit1, 현재 API 읽기1회는 server_version에서30초 timeout/exit1. 현재 settings 미확인. 조건 미충족으로 코드·설정 수정/회귀 시험/N2 재시도/서버 시작·재시작/commit/push 없이 중지. production32파일 N1 해시 동일. 상세 docs/M1_N2_SETTINGS_DIAGNOSIS_2026-09-15.md. 정상1/3 PASS 유지, M1 미완료.
+
+# 과거 상태 — N2 준비 FAIL / 주행 NOT_RUN (2026-09-15 15:27 KST)
+
+N1 당시 production32파일/직접 테스트 해시 유지 후 N2 직접 진입점1회 실행(exit1). API/버전/Town02/actor부재 관측 성공, 기존 validate_snapshot에서 synchronous_mode=true로 차단(ValueError: Session must be asynchronous and rendered). N1 종료 관측은 false/null, N2는 true/0.05였다. 변경 주체/원인 미확정. 주행/차량센서생성0, 지도로드0, 재시도0. 결과 results/m1/final-20260915-N2/recovery-result.json 보존. 코드·설정 변경/테스트/서버 조작/commit/push 없음. 상세 docs/M1_N2_2026-09-15_RESULT.md. 정상1/3 PASS 유지, 이후 시험 중지. M1 전체 완료 아님.
+
+# 과거 상태 — 최종 정상 N1 1회 PASS (2026-09-15 14:48 KST)
+
+오프라인 66/66 PASS 코드 유지 후 final-20260915-N1 정상1회 PASS(exit0), 재시도0. 20km/h/기존 약90m 경로/편차0/capture=true. 초기 Town10HD_Opt에서 Town02 API load1회 후 지도 확정·기준 저장·주행·결과 저장·정리·복원 모두 PASS. MAE 0.10152602990836657m/s, 횡RMSE 0.0010950958758172919m, 종점0.24943991342758715m, 최종속도0, 충돌0. 225장/107181859bytes 저장, 주행과 frame/시각 일치210장. 차량·센서 부재 및 settings/weather/spectator 복원, Town02 유지 확인. 실행 전후 production32파일 및 직접 진입점 테스트 해시 동일. 코드 수정/설치/시스템 설정 변경/commit/push 없음. 상세 docs/M1_N1_2026-09-15_RESULT.md.
+
+M0 완료 유지. M1 최종 정상1/3 PASS이며 N2/N3·편차±0.5m·실제 Ctrl+C는 NOT_RUN. M1 전체 완료 아님. 이번 승인 범위 N1만 수행하고 추가 주행하지 않았다.
+
+# 과거 상태 — 테스트 stat 대역 보완 후 오프라인 66/66 PASS (2026-09-15)
+
+이번 코드 수정은 tests/test_m1_direct_recovery.py의 용량 초과 테스트 대역뿐이다. 실제 stat_result를 바탕으로 대상 PNG의 st_size만201MiB로 바꾸고 디렉터리/다른 파일 stat은 그대로 반환한다. 단독1/1 PASS(0.006s,exit0) 후 기존 WSL 관련66/66 PASS(7.701s,exit0). production(src/config/scripts)는 작업 전후 SHA256 전체 일치. 이전 오류 기록은 보존하며 이번 CARLA/N1/설치/시스템 변경/commit/push 없음. 실제 최종 검증은 여전히 NOT_RUN.
+
+# 과거 상태 — 최종 진입점 보완 후 오프라인 시험 오류로 중지 (2026-09-15)
+
+known-good main c9ca5d5 보존. 직접 진입점/관련 테스트2파일에 촬영·편차·수동 중단 구분과 증거 확인을 보완했다. Controller/Route/runner/평가/경로/합격 수치 불변. WSL 관련66개 시험 중65개 성공/1개 오류(exit1): 용량 초과 테스트의 Path.stat Mock이 st_mode 정수를 제공하지 않아 pathlib.glob에서 TypeError. 전체 회귀 PASS 아님. 실패 후 수정/재시험 없이 중지했으며 N1/N2/N3/편차/Ctrl+C 전부 NOT_RUN, CARLA 조회·시작·접속0. 상세 docs/M1_FINAL_ENTRY_OFFLINE_2026-09-15.md. commit/push/설치/시스템 변경 없음.
+
+# 과거 상태 — 직접 주행 경로 복구 시험 1회 PASS (2026-09-14 22:52 KST)
+
+23:30 기록 후속: 사용자 별도 승인으로 known-good c9ca5d5911b29b2323f18b3c79f614fb42ef0069를 GitHub main에 정상 push한 기록을 확인했다(origin/main reflog 23:23:47 KST, 앞선 원격 재조회 해시 일치). 현재 로컬 HEAD/origin/main도 동일하다. 이번 자동화는 원격 재조회·push·코드 수정·새 테스트·CARLA 실행 없이 문서만 갱신했다. 상세 docs/DAILY_PROGRESS_2026-09-14.md의 후속 절 참조. 최종 M1 검증 상태는 아래와 동일하다.
 
 후속 계획 정리: 정상 최종0/3·편차0/2·실제 수동 중단0/1을 남은 검증으로 유지한다. 복구 PASS를 최종 N1에 합산하지 않는다. 현 복구 진입점의 촬영off/편차0/정상 판정 고정 때문에 최종 검증용 최소 연결 준비가 먼저 필요하다. docs/M1_REMAINING_AFTER_DIRECT_RECOVERY.md에 정리했으며 이번에는 문서만 변경, 코드/테스트/WSL/CARLA/서버 조회·조작/commit/push 없음.
 

@@ -6,11 +6,11 @@
 
 개발 목표 (2026-09-10 반영): CARLA 환경에서 경로 추종·신호 대응·전방 차량 대응을 위한 판단·제어 로직을 직접 구현하고, ROS2와 OpenSCENARIO를 연동하여 반복 가능한 시나리오에서 직접 구현한 로직의 성능과 개선 효과를 정량적으로 평가한다.
 
-기본 추진 방향 A: CARLA + Python 직접 구현 + ROS2 + OpenSCENARIO. 목표와 스택 방향을 선택한 것이며 호환 버전·OS·설치 방식이나 실제 통합 성공을 확정한 것은 아니다. Autoware는 현재 기본 구성에 포함하지 않는다. M0 완료 유지, 실제 CARLA/ROS2/OpenSCENARIO 통합은 아직 미실행이다.
+기본 추진 방향 A: CARLA + Python 직접 구현 + ROS2 + OpenSCENARIO. 목표와 스택 방향을 선택한 것이며 호환 버전·OS·설치 방식이나 실제 통합 성공을 확정한 것은 아니다. Autoware는 현재 기본 구성에 포함하지 않는다. M0 완료 유지. CARLA 직접 경로 추종 정상조건3/3 PASS이며 ROS2/OpenSCENARIO 통합은 미실행이다.
 
-학부 프로그래밍 프로젝트. 현재 **M0 완료 / 1A PASS / 1B PASS / 1C PASS / M1 직접 경로 추종 미착수**이다. 2026-09-16까지 데스크톱을 사용할 수 없어 노트북으로 인계한다. 승인된16개 파일은 ca5518f로 커밋·push 완료했다. 새 기능·설치는 진행하지 않았다. 노트북에서는 최신 main과 STATUS.md/NEXT_ACTIONS.md부터 확인한다.
+학부 프로그래밍 프로젝트. 현재 **M0 완료 / 1A·1B·1C PASS / M1 정상조건 반복 검증3/3 PASS**이다(2026-09-15). 기존 데스크톱 D1에서 Town02의 약90m 거의 직선 경로를 20km/h, 편차0m, capture=true로 검증했다. ±0.5m 편차0/2, 실제 Ctrl+C0/1, 최종 그래프·발표 증거 마감과 곡선 경로 검증은 남아 있어 M1 전체 완료는 아니다.
 
-가능한 것: Python 자료형, 작은 행동 판단 함수, 기본 수치 지표, JSON 설정 검사, 환경 점검, 순수 Python 단위 테스트. 별도 진단으로 Windows CARLA 차량 제어(1A), WSL2 Ubuntu/Python 준비(1B), Windows↔WSL 제어·RGB·반복·중단 정리·재시작 연결(1C)을 검증했다. 본체 경로 추종 제어기, 센서 인식, ROS2 송수신, OpenSCENARIO 실행은 미완료다. 연결 진단을 직접 판단하는 폐루프 완성으로 보지 않는다.
+오프라인 관련66/66 PASS 후 N1·N2 재시도·N3 실제 주행 모두 사전 기준을 충족했다. N2 최초 준비FAIL/주행0 기록도 보존한다. [9/15 일일 기록과 재현 안내](docs/DAILY_PROGRESS_2026-09-15.md), [3회 비교](docs/M1_N3_2026-09-15_RESULT.md), [작은 원본 JSON 사본·해시](docs/evidence/m1-normal-2026-09-15/manifest.json)를 참조한다. PNG678장과 원본 주행 JSONL은 로컬에 보존하며 GitHub에는 포함하지 않는다. 센서 인식·ROS2·OpenSCENARIO는 미완료다.
 
 실제 결과: [1A Windows 시험](docs/D1_1A_RESULT.md), [1B 설치·검증](docs/D1_1B_RESULT.md), [1B 최종 상태](docs/D1_1B_FINAL_RESULT.json), [1C 결과](docs/D1_1C_RESULT.md), [1C 작은 요약](docs/D1_1C_SUMMARY.json), [노트북 인계](docs/GIT_HANDOFF_REVIEW.md). 과거 기록의 미실행 표기는 당시 상태이며 최신 상태는 STATUS.md를 따른다. 노트북에서는 아래 데스크톱 절대 경로를 복사하지 말고 실제 Python 실행기를 먼저 확인한다.
 
@@ -24,7 +24,7 @@
 & 'C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -X utf8 -S scripts/run_tests.py
 ```
 
-`&`는 해당 실행 파일을 호출한다. `-X utf8`은 한글 출력 인코딩을 지정하고 `-S`는 추가 패키지 자동 로딩을 끄므로 표준라이브러리만으로 테스트할 수 있는지 확인한다. 마지막에 `Ran 25 tests`와 `OK`, 종료 코드0이면 성공이다. 테스트의 숫자는 mock(시험용 합성 입력)이며 실제 도로/시뮬레이터 주행 성과가 아니다.
+`&`는 해당 실행 파일을 호출한다. `-X utf8`은 한글 출력 인코딩을 지정하고 `-S`는 추가 패키지 자동 로딩을 끄므로 표준라이브러리만으로 테스트할 수 있는지 확인한다. 테스트 개수는 코드 상태에 따라 달라진다. 이번 M1 관련66개 선택 회귀 명령과 기존 PASS 기록은 9/15 일일 기록을 따른다. `OK`와 종료 코드0을 확인한다. 테스트의 숫자는 mock(시험용 합성 입력)이며 실제 도로/시뮬레이터 주행 성과가 아니다.
 
 추가 점검 명령도 로컬에서 검증했다.
 

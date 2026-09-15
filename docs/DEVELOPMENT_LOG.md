@@ -304,3 +304,35 @@ Python3.10/같은경로의성공·실패비교: 성공등록enabled/interpreter-
 ## 2026-09-14 직접 복구 known-good 선별 로컬 커밋 준비
 
 사용자 승인으로 실제PASS 소스/설정 해시 일치를 확인하고 코드·테스트·문서 및 필수 충돌진단/작은 성공JSON4개를 선별했다. 관련Windows오프라인109개PASS(exit0), 코드/실행로직 변경이나 CARLA실행 없음. 설치물/venv/이미지/대용량로그/환경별서버영수증/Windows관리계층·과거진단은 제외한다. .gitignore 유지, 명시적 파일만 stage하며 로컬commit만 승인됨(push없음). 목록/한계는 M1_DIRECT_RECOVERY_KNOWN_GOOD.md. 결과의 과거HEAD/dirty는 당시 증거로 보존한다.
+
+## 2026-09-15 최종 M1 진입점 최소 보완·회귀 오류 중지
+
+사용자 승인으로 직접 복구 진입점과 관련 테스트2파일만 보완. 촬영bool/편차0±0.5/정상·중단 별도 판정/부분로그 및 이미지 증거 확인을 추가했다. Controller·Route·runner·평가·경로·합격 기준은 c9ca5d5와 동일. 기존 WSL 관련66개 회귀 시험은65성공/1오류,8.210s,exit1. 용량 초과 시험의 전역Path.stat Mock이 st_mode 정수를 제공하지 않아 glob에서 TypeError가 발생했다. 용량초과/손상PNG 분기의 실제 시험 완료를 주장하지 않는다. 실패 후 수정/재시험 없이 기록하고 CARLA/N1 이후 모든 실제 시험을 보류했다. 상세 M1_FINAL_ENTRY_OFFLINE_2026-09-15.md. commit/push/설치/설정 변경 없음.
+
+## 2026-09-15 stat 대역 단독 수정과 지정 회귀 검증
+
+사용자 승인 범위대로 tests/test_m1_direct_recovery.py의 stat 대역만 변경했다. 실제 stat_result 형식을 유지하고 PNG st_size만201MiB로 대체하며 나머지 stat은 실값 반환. 단독1/1 PASS(0.006s/exit0)→관련66/66 PASS(7.701s/exit0). production src/config/scripts 작업 전후 해시 일치. CARLA/N1/commit/push 없음. 상세 M1_FINAL_ENTRY_OFFLINE_2026-09-15.md 후속 기록.
+
+## 2026-09-15 14:48 KST 최종 정상 N1 1회 PASS
+
+사용자 N1만 승인에 따라 오프라인66/66 PASS 코드를 유지하고 기존 고정 서버 시작1회(PID23936), 직접 Python 정상 주행1회(exit0)를 수행했다. 초기 Town10HD_Opt→Town02 API load1회→실제지도 확인→기준 저장→20km/h/편차0/capture=true→저장/정리/복원 PASS. 실행ID final-20260915-N1, MAE0.10152602990836657m/s, 횡RMSE0.0010950958758172919m, 종점0.24943991342758715m, 최종속도0, 충돌0. 420샘플/225이미지(107181859bytes), 주행과 일치210이미지. 원본 로그 재계산 일치, 대표frame3145 화면 확인. 자기actor 삭제·설정/날씨/시점 복원·Town02 유지 PASS. production32파일/직접 테스트 실행 전후 해시 동일. 코드 수정/설치/시스템 설정 변경/commit/push/재시도 없음. 정상1/3 PASS이며 N2/N3/편차/중단은 NOT_RUN, M1 전체 완료 아님. 결과 상세 M1_N1_2026-09-15_RESULT.md, 원본 results/m1/final-20260915-N1. 이번 승인 범위대로 여기서 종료한다.
+
+## 2026-09-15 15:27 KST N2 준비 FAIL, 주행 NOT_RUN
+
+N1과 production32파일/직접 테스트 해시 일치 확인 후 동일20km/h/편차0/capture=true 조건으로 직접 진입점1회 실행(exit1). API/버전/Town02/actor부재 및 기준 상태 읽기 성공 뒤 validate_snapshot에서 synchronous_mode=true로 ValueError 발생. N1 종료false/null과 N2 시작true/0.05의 차이는 관측되지만 변경 원인 미확정. last_successful_stage=config, 실패town02_preparation, drive_attempts0, 지도로드0, 재시도0. 결과JSON은 results/m1/final-20260915-N2/recovery-result.json. 주행/촬영/cleanup·복원은 미실행. 실패 후 즉시 중지하고 코드·설정 변경/테스트/서버 조작/설치/commit/push 없음. 상세 M1_N2_2026-09-15_RESULT.md. 정상1/3 PASS 유지, N3 및 이후 미실행.
+
+## 2026-09-15 N2 settings 원인 진단: 미확정 및 서버 부재로 중지
+
+N1 run 환경/cleanup 및 종료 후 별도API settings, N2 before를 비교했다. false/null→true/0.05 차이는 확정하나 변경 주체 미확정. 전체 관련 Python/PowerShell과 tmp/결과 사본에서 설정 적용 경로를 조사했다. N1 close 후 직접 진입점에는 true 재적용 경로가 없고 N2는 지도로드/runner0. 현재 Windows CARLA 프로세스 없음과 기존감독기록 PID23936 종료관측16:06:28/exit1을 확인했다. 현재 읽기API1회는 server_version에서30초timeout/exit1, settings미조회. 코드원인 확인/서버 단독사용 확인 조건이 충족되지 않아 수정/회귀/N2재시도/서버조작/commit/push 없음. production32파일 해시 N1과 동일. 상세 M1_N2_SETTINGS_DIAGNOSIS_2026-09-15.md. 원인 추정으로 자동 비동기 설정 적용하지 않았다.
+
+## 2026-09-15 16:20 KST N2 새 서버 재시도1회 PASS 및 종료 원인 정정
+
+사용자가 PID23936 종료는 본인의 작업 관리자 직접 종료라고 확인하여 진단문서에 정정했다. N1 종료false/null→이전N2 준비true/0.05 변화는 별도 미확정 유지. N1 코드/테스트 해시 불변으로 고정 서버1회PID7764 시작, 지도로드 전 최초Town10HD_Opt/false/null/rendered를 읽어 저장하고 PASS 확인. 기존직접진입점에서 Town02 load1회→새지도/false/null 확인→정상주행1회PASS(exit0). ID final-20260915-N2-retry1, 20km/h/편차0/capture=true, MAE0.20888095843919868, 횡RMSE0.0011308887633574897, 종점0.24749022318909206, 최종속도0,충돌0. 425샘플/227PNG/108152964bytes, 주행일치212장. 원본재계산 및 대표frame8586 화면확인. 저장/cleanup/설정·날씨·시점복원PASS, Town02/false/null 유지. 코드·평가·합격기준 변경/테스트추가·실행/추가주행/설치/commit/push 없음. 이전실패보존, 정상2/3PASS이며 M1전체미완료. 상세 M1_N2_RETRY1_2026-09-15_RESULT.md.
+
+## 2026-09-15 16:28 KST N3 PASS, 정상 반복3/3
+
+N1기준 production32파일/직접테스트 해시 유지. 기존서버 단순API로 Town02/false/null/rendered/차량센서부재 확인 후 지도로드0/서버시작0/기준강제적용0으로 직접N3 정상1회PASS(exit0). ID final-20260915-N3, MAE0.15164052227183447, 횡RMSE0.0011465962358197634, 종점0.24880615989319976, 최종속도0/정지1초/충돌0. 423샘플/226PNG/108069587bytes, 주행일치211장. 저장/cleanup/설정날씨시점복원PASS, 종료Town02/false/null. 세실행 config/hashes일치, 원본MAE/RMSE재계산및정지조건확인, 대표frame201410 화면확인. 정상주행3/3 사전기준PASS. 이전N2준비FAIL과설정원인미확정은보존. 코드수정/파라미터조정/추가주행/편차/commit/push없음. M1전체미완료. 상세 M1_N3_2026-09-15_RESULT.md.
+
+## 2026-09-15 정상3/3 기준점 기록·백업 선별
+
+사용자 승인으로 기존실행JSON/코드해시/회귀기록을 읽어 정상3/3·편차0/2·실제Ctrl+C0/1을 확인했다. Notion9/15일일로그 생성 및 메인요약3/3반영,9/14과거기록보존. README/PROJECT/TEST_PLAN의 오래된 현재상태를 실제검증범위로 갱신했다. 진입점/테스트2개,상태문서,당일결과문서,작은원본JSON7사본과manifest 등23파일선별. PNG678장/원본JSONL/환경별서버기록/무관한과거진단/Windows관리wrapper제외,삭제없음. production해시유지,비밀정보패턴0/대용량0/사본불일치0/형식검사exit0. 기존66/66을재실행하지않고증거로보존. CARLA/추가주행/기능수정/설치없음. 커밋후원격이로컬조상인경우에만정상push하며실제결과는Notion/최종응답참조.
