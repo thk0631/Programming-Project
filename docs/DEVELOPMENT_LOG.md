@@ -435,3 +435,13 @@ Calibration N1 정지2D/3D MAE .079871/.404344, 주행 .059226/.103066; N2정지
 오프라인10종오류주입은전부정상상태차단·재초기화PASS. 한단계Controller민감도는종점~.25m부근명령이민감함을보여폐루프안정성을미검증으로남겼다. Windows/WSL 전체228/228(신규12포함)PASS. 보고서조립에서Point metadata(yaw)와Route generator입력2오류발생, 조립전용좌표선택/list전달수정후성공. 오류로그2개·성공로그보존, 주행/원본/Gate변경없음.
 
 새GT주행PNG1124장, 각run raw/JSON/CSV보존. 마지막00:09:31Town02/async/rendered/차량·센서없음,settings/weather/spectator복원PASS. M2-C판정CONDITIONAL:추천2D실제구현/회귀와첫invalid중단경로필요. N2현estimatorNO-GO. M2-B2변경미stage/미commit/미push,Notion·설치없음. [상세보고](M2_B2_ROBUSTNESS_2026-09-17.md), [실측표](M2_B2_MEASUREMENTS_2026-09-17.md), [통합증거](M2_B2_EVIDENCE_2026-09-17.json).
+
+## 2026-09-17 M2-C0 — 준비 구현 / 실제 센서 폐루프 NOT_RUN
+
+M2-B2 checkpoint 전 Windows/WSL228/228을 재확인하고16파일만 선별했다. STATUS 이전 야간2줄 및 unrelated 변경은 제외했다. 부분패치 CRLF 거부와 패치생성 후 cp949 진단출력 오류는 기록하고, LF 패치를 index에 적용한 뒤 cached검사/목록/통계/핵심차분 검토를 완료했다. `67cf6a750c32f65d1fb3ac22ce57aed5bdaf9dce`, `M2-B2 robustness shadow and entry gate validation`, 정상FFpush 및 remote main 일치. C0는 이후 별도 로컬 변경이다.
+
+실제 SensorEgoProvider를 2D수평차분으로 바꾸고 altitude-only는 속도를 올리지 않도록 했다. 과거3D 보고서/raw/고정기준은 불변이다. READY Gate/ABORT latch/기존Controller dry-run/독립집계 Entry CLI를 추가했다. 마지막정상state를 재사용하지 않으며 첫invalid 이후 정상센서가돌아와도정상명령은생성되지않는다. 실제CARLA/actuator연결없이M1의전제동값과같은후보만생성한다.
+
+신규36개 최초PASS, 추가예외/연속결측/재시작3개 포함 Windows267/267(4.186s), WSL267/267(20.458s) PASS. 공유provider 변경에 따른 새Shadow요약의3D 오인 명칭을차원중립키로바꾸고1개회귀추가: **최종 Windows268/268(4.955s), 신규40개 PASS**. 과거출력JSON은수정하지않았다.
+
+최종WSL268 명령은 자동승인검토가 `Selected model is at capacity`로 실행전거부했다. WSL/프로젝트 테스트FAIL이 아니며 **NOT_RUN**, 재시도/우회실행0. WSL267 결과는그때코드의PASS로만기록했다. 실제CARLA 접속·주행0, 설치·Notion수정0, C0 commit/push0. 다음은코드변경없이WSL최종268회귀확인1개다. [구현 보고](M2_C0_READINESS_2026-09-17.md), [작은 검증 증거](M2_C0_OFFLINE_EVIDENCE_2026-09-17.json).

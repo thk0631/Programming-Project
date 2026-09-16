@@ -1,3 +1,14 @@
+# 현재 다음 행동 — M2-C0 최종 WSL 회귀 확인 (2026-09-17)
+
+**다음 작업1개:** 승인서비스가 사용 가능할 때 현재 코드를 변경하지 않고 WSL 전체268개 회귀만 실행한다. 최종 Windows268 PASS, WSL은 직전267 PASS이며 마지막 요약 명칭 보완+신규1개를 포함한 실행은 capacity 차단으로 NOT_RUN이다.
+
+그 후 실제 sensor closed-loop 승인 범위를 따로 검토한다. C0는 후보 명령과 ABORT latch 구현만 끝났고 CARLA adapter 접합·실제 제동/정리·완주 검증은 아직 없다. 최초 실제 조건 N0만 허용하며 N1은 N0 반복 검증 후 별도 승인, N2는 제외한다. 고정 Entry/Completion 숫자와 M1 Controller/Route는 유지한다.
+
+다음 작업 시작 문장: “M2-C0 현재 코드를 변경하지 말고, 승인서비스로 차단됐던 WSL 전체268개 오프라인 회귀만 재개해 줘. CARLA 접속·주행·commit/push는 하지 마.”
+
+---
+아래는 이전 시점의 다음 행동을 보존한다.
+
 # 현재 다음 행동 — M2-C 조건부 진입 준비 검토 (2026-09-17 M2-B2 후속)
 
 **다음 작업1개:** [M2-B2 CONDITIONAL 보고](docs/M2_B2_ROBUSTNESS_2026-09-17.md)를 기준으로 **2D speed baseline 선택 및 READY/invalid/abort를 강제하는 M2-C 최소 진입점 변경안**을 검토한다. 현재3D provider와 기존M1 경로를 무단 변경하거나 센서 폐루프를 시작하지 않는다.

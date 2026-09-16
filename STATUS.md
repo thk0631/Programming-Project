@@ -1,3 +1,19 @@
+# 최신 상태 — M2-C0 Closed-loop Readiness Implementation (2026-09-17)
+
+**M2-C0 closed-loop readiness implemented; actual sensor closed-loop NOT_RUN.**
+
+- M2-B2 관련16파일만 `67cf6a750c32f65d1fb3ac22ce57aed5bdaf9dce` checkpoint 및 정상FFpush 완료. Windows/WSL228/228 재확인 후 기존 unrelated 변경을 제외했다.
+- 실제 Localization은 수평2D 차분 속도로 전환. z 위치와 원 timestamp/frame, 초기화·유효성 계약 유지. 과거3D 결과·B2 Gate 수치/파일 불변.
+- READY Gate 및 offline control dry-run 구현. INITIALIZING은 출발 금지, 첫 invalid는 같은 cycle에 INVALID→ABORT, 정상센서 복귀 후에도 ABORT 유지. stale EgoState cache/GT fallback/가짜환경관측 없음.
+- 기존 M1과 같은 throttle0/brake1/steer0 제동 후보만 생성. 실제 apply_control/CARLA 접속0회. 기존 Controller/Route/M1 runner·adapter/평가·경로·M1 테스트는 수정하지 않았다.
+- 신규40개 포함 Windows **268/268 PASS**. WSL은 요약 명칭 수정 전 **267/267 PASS**. 최종268은 자동승인검토 `Selected model is at capacity`로 명령 실행 전 차단되어 **NOT_RUN**, 우회/재시도 없음.
+- 최초 조건은 Town02/기존90m/20kmh/빈 도로/GNSS+IMU/동기20Hz/every-frame/N0. N1은 N0 반복 후 별도 승인, N2 제외. 실제 월드·센서 제동·정리 접합은 후속 미검증 항목이다.
+- 현재 C0는 미stage/미commit/미push, Notion·설치·CARLA 조작 없음. 다음1개: 변경 없는 현재 코드로 WSL 최종268회귀 확인.
+- [구현 보고](docs/M2_C0_READINESS_2026-09-17.md) / [검증 증거](docs/M2_C0_OFFLINE_EVIDENCE_2026-09-17.json).
+
+---
+아래는 M2-B2 완료 당시 기록이며 그때의3D/미커밋 상태를 소급 수정하지 않는다.
+
 # 최신 상태 — M2-B2 Robustness Shadow / Gate Freeze (2026-09-17)
 
 **M2-B2 robustness shadow and M2-C entry gate validation 수행 완료. M2-C 진입 제안 CONDITIONAL. 센서 폐루프 및 M2 전체 완료 아님.**

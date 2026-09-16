@@ -32,7 +32,7 @@ def summarize(rows, raw, route, collector, *, stationary=False):
                 initialization_time_s=(ready[0]['simulation_time_s']-rows[0]['simulation_time_s']) if ready else None,
                 collector=collector,percentile_method='linear interpolation at .95*(n-1)',
                 callback_latency_definition='arrival minus tick request monotonic time; includes simulation/RPC, not one-way network latency')
-    hpos=[];lon=[];lat=[];heading=[];age=[];fdiff=[];errors3=[];errors2=[];speed_rows=[]
+    hpos=[];lon=[];lat=[];heading=[];age=[];fdiff=[];provider_errors=[];errors2=[];speed_rows=[]
     location_checks=[]
     prev=None
     hint=0
@@ -50,7 +50,7 @@ def summarize(rows, raw, route, collector, *, stationary=False):
             heading.append(abs((ego['yaw_rad']-gt['yaw_rad']+math.pi)%(2*math.pi)-math.pi))
             age.append(row['simulation_time_s']-ego['stamp']['timestamp_s'])
             fdiff.append(row['simulation_frame']-ego['stamp']['frame'])
-            errors3.append(ego['speed_mps']-gt['speed_mps'])
+            provider_errors.append(ego['speed_mps']-gt['speed_mps'])
             location_checks.append(dict(frame=row['simulation_frame'],progress_m=projection.s,
                 gnss=[row['gnss'][k] for k in ('latitude','longitude','altitude')],
                 estimate=p,gt=t,horizontal_error_m=hpos[-1]))
@@ -67,7 +67,8 @@ def summarize(rows, raw, route, collector, *, stationary=False):
         prev=row
     result.update(horizontal_position_m=distribution(hpos),longitudinal_position_error_m=distribution(lon),
                   lateral_position_error_m=distribution(lat),heading_absolute_error_rad=distribution(heading),
-                  state_age_s=distribution(age),state_frame_difference=distribution(fdiff),speed_baseline_3d=error_metrics(errors3))
+                  state_age_s=distribution(age),state_frame_difference=distribution(fdiff),
+                  speed_baseline_provider=error_metrics(provider_errors))
     result['speed_comparison']={}
     for dim in ('2d','3d'):
         field='speed_'+dim

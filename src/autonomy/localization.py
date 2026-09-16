@@ -83,9 +83,10 @@ class SensorEgoProvider:
         dt = stamp.timestamp_s - old_stamp.timestamp_s
         if stamp.frame != old_stamp.frame + 1 or dt > self.timing.max_pair_interval_s:
             return self._reject('PAIR_GAP', origins)
-        # Magnitude of reference-point 3D displacement / actual sensor interval.
-        speed = math.dist((position.x_m, position.y_m, position.z_m),
-                          (old_position.x_m, old_position.y_m, old_position.z_m)) / dt
+        # M2-C0: horizontal reference-point displacement on the limited level route.
+        # Altitude stays in position; vertical noise must not inflate driving speed.
+        speed = math.hypot(position.x_m-old_position.x_m,
+                           position.y_m-old_position.y_m) / dt
         if not finite(speed):
             return self._reject('INVALID_SPEED', origins)
         ego = EgoState(position, speed, yaw, Stamp(Source.DERIVED, stamp.timestamp_s, stamp.frame, True))

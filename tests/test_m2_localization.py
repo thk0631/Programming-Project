@@ -46,11 +46,11 @@ class M2LocalizationTests(unittest.TestCase):
         self.feed()
         self.assertAlmostEqual(self.feed(2, .1).ego.speed_mps, 0)
 
-    def test_three_dimensional_reference_point_speed(self):
+    def test_horizontal_reference_point_speed_ignores_altitude(self):
         self.feed()
         result = self.feed(2, .15, Point(.3, 0, .4))
         self.assertEqual(result.status, 'READY')
-        self.assertAlmostEqual(result.ego.speed_mps, 5, places=6)
+        self.assertAlmostEqual(result.ego.speed_mps, 3, places=6)
 
     def test_original_measurement_time_and_source_preserved(self):
         self.feed()

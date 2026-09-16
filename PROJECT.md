@@ -1,3 +1,14 @@
+# M2-C0 준비 구현 — 2026-09-17
+
+**M2-C0 closed-loop readiness implemented; actual sensor closed-loop NOT_RUN.**
+
+M2-A는 오프라인 센서 계약, M2-B는 실제 센서 Shadow, M2-B2는 잡음 Shadow와 Entry/Completion 기준 고정, M2-C0는 2D 속도 및 READY/INVALID/ABORT 준비 구현이다. M0/M1의 GT 기반 완료 결과는 유지한다. 현재 주변 인지나 실제 센서 폐루프를 완료한 상태가 아니다.
+
+첫 센서 폐루프의 향후 범위는 Town02 기존 약90m 빈 도로, 20km/h, GNSS+IMU, 동기20Hz/every-frame, N0다. N1은 N0 반복 검증 후 별도 승인, N2는 현재 단순 차분의 stress 한계로 제외한다. C0에서는 실제 주행 없이 후보 명령만 검증했다. Windows268/268 PASS, WSL은 직전267/267 PASS 및 최종268 승인서비스 차단 NOT_RUN을 구분한다. [구현 보고](docs/M2_C0_READINESS_2026-09-17.md).
+
+---
+아래는 이전 단계의 목표·상태 기록으로 보존한다.
+
 # M2 범위 확정 및 M2-A 구현 — 2026-09-16 후속
 
 **M2: Sensor-based Ego-State / Localization Closed-loop Validation.** GNSS+IMU로 EgoState를 구성하고 동적 GT를 차량 판단 입력으로 사용하지 않은 상태에서 기존 Route/Controller로 제한된 빈 도로 폐루프를 검증한다. 실제 신호·앞차·차선 인지 및 RGB/LiDAR는 M3다. M2를 Perception 완료로 표현하지 않는다.

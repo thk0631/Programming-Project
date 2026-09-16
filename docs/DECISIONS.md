@@ -149,3 +149,13 @@ N0는 무잡음 통합 조건, N1/N2는 공식0.9.16 속성에 근거한 synthet
 Calibration seed42와 holdout1042 분리, 기존N0재사용+새7실행. 00:03:02 KST에 `config/m2_entry_gates_v1.json`을 freeze하고 00:04:10 이후 holdout을 각1회 평가했다. Entry(제한적 최초시도 조건)와 Completion(실제센서 폐루프 반복/편차/중단)은 별도다. Holdout 후 기준을 변경하지 않는다. Completion의 숫자/반복수는 이번 프로젝트의 제한 검증 설계이며 과목 공식기준 또는 신뢰도보장은 아니다.
 
 2D속도 추천은 calibration의 altitude noise 비교에서 도출했다. N0/N1 holdout에서 고정2D 기준PASS, N2 위치/속도FAIL. 운영영역 N0/N1 제한은 수집 전 선언했고 N2FAIL을 숨기지 않는다. 현재provider는3D 불변이므로 **CONDITIONAL**: 2D 선택구현/회귀+M2-C 중단진입점 검토 후에만 최초센서제어를 승인받는다. N2는 현차분방식으로NO-GO. 종점 민감도/무잡음compass의 한계로 센서 폐루프 성공을 선행 주장하지 않는다. [근거와 고정기준](M2_B2_ROBUSTNESS_2026-09-17.md).
+
+## 2026-09-17 M2-C0 — 제한된 2D baseline과 최초 invalid ABORT
+
+사용자 승인으로 M2-B2 16파일만 `67cf6a7` checkpoint 및 정상FFpush를 완료했다. 이후 C0는 별도 미커밋으로 유지한다. 실제 provider를 수평2D 차분으로 전환하되 z 위치·원시센서 시각·유효성 계약과 기존3D 실험 기록은 보존한다. 이는 평탄한 현재 M2 범위의 선택이며 모든 환경에서2D 우월성을 주장하지 않는다.
+
+첫 센서 폐루프의 준비 정책은 INITIALIZING 출발금지, 현재 센서 READY만 정상 제어 후보에 제공, 첫 invalid를 같은 cycle에 INVALID→ABORT로 기록하고 trial 끝까지 고정하는 것이다. 초기화 중 명백한 invalid도 보수적으로 중단한다. 이전 EgoState cache/최신frame 재표기/GT fallback/자동복귀는 없다. 새 trial은 새 provider/Gate/Controller로 시작한다.
+
+제동 후보는 기존 M1 emergency/stop과 동일한 throttle0/brake1/steer0이다. 이번에는 명령 생성만 검증했고 실제 적용하지 않는다. 기존 Route/Controller로 후보를 계산하는 순수 dry-run 모듈은 adapter/actuator를 받지 않으며 가짜 주변관측도 만들지 않는다.
+
+기존B2 Entry/Completion 숫자와 frozen파일은 유지한다. 새 Entry 검사기는 저장된 독립성능 근거를 확인하고 그 통과 여부만 arming에 사용한다. 첫 운영범위는 N0로 제한하고 N1은 N0 반복 검증 후 별도 승인, N2는 제외한다. B2의 후속N1 계획은 과거 설계로 보존한다. 실제 센서폐루프/물리제동/heading잡음/곡선 검증은 여전히 NOT_RUN. [C0 상세](M2_C0_READINESS_2026-09-17.md).
