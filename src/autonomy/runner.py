@@ -74,7 +74,7 @@ def save_result(output, meta):
         print(f'Result save failed at {output}: {type(exc).__name__}: {exc}', file=sys.stderr)
 
 
-def run(config,output,host,cruise_speed=None,offset=0,interrupt_at=None,capture=False):
+def run(config,output,host,cruise_speed=None,offset=0,interrupt_at=None,capture=False,*,adapter_factory=None):
     output.mkdir(parents=True,exist_ok=False)
     (output/'frames').mkdir()
     root=Path(__file__).resolve().parents[2]
@@ -89,7 +89,8 @@ def run(config,output,host,cruise_speed=None,offset=0,interrupt_at=None,capture=
             proc=subprocess.run(['git',*args],cwd=root,capture_output=True,text=True,timeout=5)
             meta[key]=proc.stdout.strip() if proc.returncode==0 else 'unavailable'
         except (OSError,subprocess.TimeoutExpired):meta[key]='unavailable'
-    adapter=CarlaAdapter()
+    # Default M1 path is unchanged; M2-B injects a GT adapter with a logging-only tap.
+    adapter=CarlaAdapter() if adapter_factory is None else adapter_factory()
     speed=cruise_speed if cruise_speed is not None else config['cruise_speed_mps']
     meta['cruise_speed_mps']=speed
     samples=[]

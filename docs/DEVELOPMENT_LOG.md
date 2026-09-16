@@ -409,3 +409,17 @@ PROJECT/ARCHITECTURE/STATUS/NEXT_ACTIONS와 docs의 DECISIONS/DEVELOPMENT_LOG/TE
 Windows 번들 Python3.12.14에서 신규39/39 PASS(0.009s,exit0) → 전체196/196 PASS(3.538s,exit0; 기존157+신규39). 실제 CARLA/WSL/센서 생성·주행·설치 없음. GT observer 반사실 비교와 import 경계, 센서만 사용하는 Route/fixed target/Controller 연결을 오프라인으로 확인했다. 실제 성능 수치·설치된 Town02 좌표 일치는 NOT_RUN이다. 데이터 출처·시간과 오류 초기화·장착 평면 가정·미구현 실제 harness를 명시했다.
 
 상태: M2-A sensor contract/offline foundation implemented; actual CARLA sensor validation NOT_RUN. 성능 Gate는 Shadow 분석 뒤 최종 시험 전에 freeze할 계획이며 수치를 확정하지 않았다. 다음1개는 정적 지도 좌표 교차검증과 최초 capture/Shadow 준비 범위 정리. commit/push·Notion 수정 없음. [상세 보고](M2_A_OFFLINE_2026-09-16.md).
+
+## 2026-09-16 M2-B — 실제 GNSS/IMU 수집과 Shadow 평가
+
+M2-A만16파일 선별: 기존9/15일일기록31줄·STATUS야간2줄·untracked43파일 제외. WSL Ubuntu22.04.5/Python3.10.12 신규39/전체196PASS, stagedcheck/파일크기/비밀정보확인 후 `9e6b800974f523308204367d9240f43cb545cc35` commit. remote main이 이전ba576cb이고 ancestor임을 확인해 정상FFpush, 최종local/remote일치. M2-B는 별도미커밋으로 유지한다.
+
+고정기존시작스크립트로 CARLA0.9.16 서버1회 시작(PID21468), Town02정적6지점변환최대오차9.319479e-10m. 새Shadow adapter/collector와오프라인분포계산을 추가했다. 기존runner는 선택적adapter_factory만 보완했고 GT제어/Route/Controller/평가기준 불변.
+
+실패도보존: 첫WSL테스트명령src경로누락→실행인수보완; 신규동일동작검사가wall_seconds까지동일비교하여214중1FAIL→wall시간만제외하여214PASS. 실제정지01 sensor_tick=.05에서두번째frame294075의GNSS/IMU모두누락,97READY/100,outerFAIL. 자기actor삭제·복원PASS. 결측값조작없이 매frame sensor_tick0으로보완, 신규19PASS→정지02 100쌍/99READY/누락0/복원PASS. 서버내부timer원인은추정이며직접확정하지않았다.
+
+23:24:47~23:25:30 KST, `m2b-20260916-shadow-01`: GT 제어20km/h 정상1회, capture225장, GNSS/IMU각430개. GT 주행 MAE .102470148m/s, 횡RMSE .001073284m, 종점 .247238221m, 최종속도0, 충돌0, PASS. 센서 위치RMSE 8.382039e-10m, 3D속도MAE .018451548m/s, max .507483724m/s, heading 평균오차1.645441e-7rad. valid429/430, age0, pair frame차이0, 초기화 .05s. 무잡음 역변환 자료이므로 현실 측위 성능으로 해석하지 않는다.
+
+2D/3D 동일428쌍비교MAE.018537247/.018491857m/s. 출발·종점감속의50ms해상도최적lag모두0frame이나subframe지연부재를뜻하지않는다. baseline과Performance Gate선택은유보. 위치·속도·heading시간CSV/단계별분포/입력해시를기록했다. 정적진단native객체를별도adapter로옮기고최종전체WSL216/216PASS;Windows전체216PASS. 실제주행manifest26소스·설정해시는현재와전부동일.
+
+정지실패/재시험/Shadow모두GNSS/IMU포함자기actor잔존0,settings/weather/spectator복원PASS,Town02/비동기/rendered유지. 센서추가후실제Ctrl+C시험은NOT_RUN. 이전M1실패·성공/9월과거계획은덮어쓰지않았다. 설치/Notion수정/M2-B commit·push없음. **M2-B actual GNSS/IMU capture and shadow validation completed; M2-C NOT_RUN.** [실제보고](M2_B_SHADOW_2026-09-16.md), [작은요약JSON](M2_B_SHADOW_EVIDENCE_2026-09-16.json).

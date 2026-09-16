@@ -1,3 +1,19 @@
+# 최신 상태 — M2-B 실제 센서 수집·Shadow 검증 완료 (2026-09-16)
+
+**M2-B actual GNSS/IMU capture and shadow validation completed. M2-C sensor closed-loop NOT_RUN; M2 전체 완료 아님.**
+
+- M2-A 전용16파일 commit `9e6b800974f523308204367d9240f43cb545cc35`, 정상 fast-forward push 후 remote main 일치 확인. 기존 일일문서31줄/STATUS 야간2줄/untracked43파일은 제외했다.
+- WSL Ubuntu22.04.5/Python3.10.12: M2-A39/전체196 PASS. M2-B 최종 전체 **216/216 PASS**. Windows 전체216 PASS도 확인.
+- Town02 정적6위치 교차검증 PASS. 실제 GNSS/IMU 수집: 정지01 누락으로 FAIL 보존 → sensor_tick=0.0 매frame 설정 → 정지02 100쌍 계약PASS → **M1 GT제어 Shadow 정상주행1회 완료**.
+- Shadow: GNSS/IMU430쌍, READY429/초기화1, 누락·중복·역순0, 20Hz. 위치RMSE8.382039e-10m, 기존3D speed MAE.018451548m/s, max.507483724m/s. **무잡음·거의 평탄한90m 개발자료이며 현실 측위 성능을 뜻하지 않는다.**
+- 기존 GT 주행 PASS: cruise MAE.102470148m/s, 횡RMSE.001073284m, 종점.247238221m, 최종속도0, collision0, 촬영225장. 차량/모든자기센서 cleanup·settings/weather/spectator 복원 PASS, Town02/false/null/rendered/잔존actor없음.
+- Sensor EgoState는 평가로그 전용. Controller/Route/Behavior/기존adapter/평가/config/M2-A estimator 불변; runner는 기본M1을 보존한 선택적adapter주입만 추가. M0/M1 과거완료범위 유지.
+- Performance Gate와2D/3D선택은 미확정. 센서추가후 실제Ctrl+C·유잡음·다중조건·센서제어는 NOT_RUN. M2-B 변경은 미커밋/미push, 설치·Notion수정 없음.
+- 다음1개: **M2-C 성능 Gate·운영조건·별도검증 데이터 계획 결정**. [실제 결과/실패/재현 보고](docs/M2_B_SHADOW_2026-09-16.md).
+
+---
+아래는 M2-B 수행 전 기록을 그대로 보존한다.
+
 # 최신 상태 — M2-A 오프라인 기반 구현 (2026-09-16 후속)
 
 체크포인트 전 추가 확인: 기존 WSL Ubuntu22.04.5/Python3.10.12에서도 신규39/39·전체196/196 PASS, exit0. 기본 sandbox E_ACCESSDENIED 후 승인된 권한으로 실행했으며 소스 수정 없음. 아래 WSL NOT_RUN은 최초 구현 당시 기록이다. 실제 센서 검증은 아직 NOT_RUN.

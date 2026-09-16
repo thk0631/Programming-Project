@@ -129,3 +129,13 @@ M0와 M1은 완료 상태로 유지한다. M1은 **Ground Truth 기반** Town02 
 정적 Route/map/georeference·spawn 설정·장착/차량 제원은 허용하지만 spawn 위치/yaw를 estimator 정답으로 주입하지 않는다. 동적 GT는 평가/로그로 분리한다. 별도 GT 감독 개입은 ABORTED/SUPERVISOR_INTERVENTION이며 성공이 아니다. Contract Gate는 지금 채택하고, Performance Gate 수치는 첫 Shadow 분석 후 최종 폐루프 시험 전에 freeze한다.
 
 이번 구현은 M2-A 순수 Python 센서 계약/좌표/초기화/차분/유효성/GT 분리까지다. 공식0.9.16 정적 좌표 프로파일을 명시하며 설치 지도와의 일치는 미검증이다. 수평/yaw-only 장착·동일 frame/time 쌍·명시적 timing 정책의 제한을 기록한다. 신규39/전체196 오프라인 PASS는 실제 센서/폐루프 완료가 아니다. [구현과 검증](M2_A_OFFLINE_2026-09-16.md).
+
+## 2026-09-16 M2-B — GT 제어와 센서 Shadow 평가 분리
+
+사용자 승인으로 M2-A만 독립 commit/push(`9e6b800`)하고 M2-B 실제 수집/Shadow까지 수행한다. 이번 GT 제어는 기존 M1 경로이며 센서계약·위치추정 검증을 위해 유지하는 명시적 시험조건이다. M2-C에서 GT 판단입력을 없애겠다는 기존 정보경계를 변경하지 않는다.
+
+선택적 adapter_factory로 원래 M1 기본경로를 보존하고, Shadow adapter는 기존 GT read_ego/read_observations/apply_control을 그대로 상속한다. 센서실패는 별도 기록하고 GT제어 입력 대체·종료판정에 사용하지 않는다. 센서값 기반 Behavior 연결/가짜환경관측은 추가하지 않았다.
+
+GNSS/IMU는 명시적 무잡음, 기준점장착, 초기 sensor_tick=.05에서 누락을 실제관측한 뒤 매frame0.0으로 전환했다. 월드dt=.05, 순수수집용TimingPolicy(.1,.1), callback대기2s는 이번 운영값일 뿐 성능합격값이 아니다. 누락FAIL은 보존하며 실제서버의 timer내부원인은 미확정으로 둔다.
+
+Town02 실제 좌표 교차검증, 정지 재검증, GT제어 Shadow1회가 완료됐다. 2D/3D속도는 비교만 했고 baseline자동채택/필터추가/Performance Gate 확정은 없다. M2-C 전에 노이즈·속도정의·과도응답max·age/초기화/valid공급률과 독립시험자료를 결정한다. [M2-B 상세](M2_B_SHADOW_2026-09-16.md). M2전체완료·실차성능을 주장하지 않는다.
