@@ -90,3 +90,42 @@ PNG 저장과 inventory 일괄 반환 사이의 Ctrl+C로 완료 파일이 미�
 ## 2026-09-15 — M1 완료 범위와 코드별 검증 경계
 
 약90m 거의 직선·20km/h·정상3회·±0.5m각1회·Ctrl+C보완후1회를 정의 범위 완료로 확정한다. 곡선/신호/앞차/ROS2/OpenSCENARIO로 일반화하지 않는다. 이전 Ctrl+CFAIL을 남기고 보완 전 성능시험과 보완 후 중단검증을 구분한다. Controller/Route/평가 및 합격 기준 변경 없이 기존 증거를 마감한다. 대표 캡처2장은 발표 근거로 선별하고 전체 PNG/raw는 로컬 보존한다. 상세 M1_FINAL_VALIDATION_2026-09-15.md.
+
+## 2026-09-16 — M1 보존 및 Sensor-first로 M2 이후 방향 전환
+
+### 배경과 확인된 사실
+
+M1 완료 후 정해진 경로의 GT 제어를 넘어서 차량이 직접 인지·판단하는 범위를 구체화할 필요가 생겼고, 9/15 야간에 Level 3-like/ODD/Scenario 구조를 논의했다. 9/16 조교 면담을 거쳐 기본 인지·판단·제어 완성을 먼저 두는 방향으로 재조정했다.
+
+M0와 M1은 완료 상태로 유지한다. M1은 **Ground Truth 기반** Town02 약90m 거의 직선·20km/h·정상3/3·±0.5m2/2·보완 후 Ctrl+C1/1 검증이다. 센서 기반 인지 검증으로 소급 재정의하지 않는다. 기존 실패·known-good 기준점과 성능 코드/합격 수치는 보존한다.
+
+### 조교 면담 의견 — 우리 결정과 구분
+
+수정 전사문과 요약에서 센서 기반 인지·판단·제어의 우선 완성, 범위 제한, GT의 평가 활용, 선택 근거·반복 실험·실패 분석에 대한 의견을 확인했다. 조교의 개인 조언을 수업 공식 요구나 인증 기준으로 취급하지 않는다. 반복 10회 등의 언급은 예시이며 확정된 필수 횟수가 아니다.
+
+### 사용자 승인에 따른 우리 설계 결정
+
+- 2026-09-16부터 M2 센서 입력/최소 인지·측위 → M3 센서 기반 신호·전방 차량 판단 → M4 ROS2 후 OpenSCENARIO/ScenarioRunner → M5 평가·재현성 마감 순서로 계획을 전환한다.
+- 기존 Adapter/WorldState/Behavior/MotionTarget/Controller를 유지하고 Perception/Localization을 추가한다. 새 센서 주행의 동적 GT는 평가·검증 경로로 분리한다.
+- Route와 Scenario를 구분한다. 미래 사건 정보가 Behavior 입력으로 유입되지 않도록 한다.
+- Level 3-like ODD/Takeover/Fallback은 삭제하지 않고 **Stretch Goal**로 이동한다.
+- Autoware는 핵심 로드맵에서 제외한다. 과거 검토는 보존하며 최종 선택 비교 아이디어로만 남긴다.
+- 다음 작업은 **M2 센서 입력 계약 및 최소 검증 기준 확정**이다. 이번 결정이 센서 설치·코드 구현 착수를 뜻하지 않는다.
+
+### 아직 미정인 후보
+
+구체 센서 조합·도입 순서, GNSS+IMU → RGB → LiDAR, LiDAR 채택, 인지/측위 알고리즘, 정적 지도/초기화 허용 경계, 반복 횟수, 지표 임계값은 미정이다. ODD Hard Constraint + Weighted Risk Score 구조는 후보로 유지하고 가중치·임계값·전환 시간은 확정하지 않는다.
+
+### 이력과 적용 범위
+
+9/15까지의 로드맵은 당시 계획으로 보존한다. 이 항목은 새 결정의 추가이며 과거 결정의 원문을 고쳐 쓰지 않는다. 현재 문서 앞부분의 최신 설명과 과거 본문을 날짜로 구분한다. 코드·테스트·설정·기존 결과 파일 변경 없이 로컬 문서만 갱신하며 CARLA/WSL/테스트/설치/commit/push/Notion 수정은 수행하지 않는다.
+
+근거: [수정 전사문](https://app.notion.com/p/3dd5985bbc7d8194be8bc0482df342d7), [면담 요약](https://app.notion.com/p/3dd5985bbc7d81dd9c10edb607d5b2d0), [면담 후 방향 정리](https://app.notion.com/p/3dd5985bbc7d8117a86eec1e96537dab). 상세 결정/후보 구분과 단계별 기준은 [9/16 로드맵](ROADMAP_SENSOR_FIRST_2026-09-16.md), [M2 계약 초안](M2_SENSOR_CONTRACT_PLAN.md)을 따른다.
+
+## 2026-09-16 후속 — M2 GNSS+IMU 범위와 Gate 분리 확정
+
+사용자 결정으로 M2는 Sensor-based Ego-State / Localization Closed-loop Validation이다. GNSS+IMU 센서값으로 EgoState를 만들고 기존 Route/Controller를 활용한다. RGB/LiDAR 실제 환경 인지·신호/앞차/차선·Behavior 관측 연결은 M3다. M2는 가짜 LeadVehicle/TrafficSignal을 만들지 않는 fixed cruise test harness 경로로 설계하며, M1 경로는 보존한다.
+
+정적 Route/map/georeference·spawn 설정·장착/차량 제원은 허용하지만 spawn 위치/yaw를 estimator 정답으로 주입하지 않는다. 동적 GT는 평가/로그로 분리한다. 별도 GT 감독 개입은 ABORTED/SUPERVISOR_INTERVENTION이며 성공이 아니다. Contract Gate는 지금 채택하고, Performance Gate 수치는 첫 Shadow 분석 후 최종 폐루프 시험 전에 freeze한다.
+
+이번 구현은 M2-A 순수 Python 센서 계약/좌표/초기화/차분/유효성/GT 분리까지다. 공식0.9.16 정적 좌표 프로파일을 명시하며 설치 지도와의 일치는 미검증이다. 수평/yaw-only 장착·동일 frame/time 쌍·명시적 timing 정책의 제한을 기록한다. 신규39/전체196 오프라인 PASS는 실제 센서/폐루프 완료가 아니다. [구현과 검증](M2_A_OFFLINE_2026-09-16.md).

@@ -367,3 +367,45 @@ M1 정의 범위 검증 완료: 정상3/3·초기 ±0.5m 편차2/2·실제 Ctrl+
 원본5회 성능 지표 재계산 일치, 모든7회 로그/PNG 구조 검토, 대표2장·SVG4종·작은 결과 JSON·해시를 선별했다. 추가 CARLA/WSL/주행/테스트/기능 수정 없음. 차트는 로컬 SVG를 PNG로 렌더하여 표시를 확인했다. 브라우저 file URL 미리보기는 정책상 차단되어 브라우저 검증으로 기록하지 않는다.
 
 소스 버전의 차이를 명시한다: 정상/편차는 촬영 보완 전, Ctrl+C02는 보완 후. Controller/PID/Route/평가/config/합격 수치 불변. N2 상태변화 실행 주체 미확정·사용자 PID23936 종료·서비스 차단 NOT_RUN은 별개로 보존한다. 상세 [최종 보고](M1_FINAL_VALIDATION_2026-09-15.md). 다음1개: 조교님께 이 결과와 제한 범위를 보여 주고 후속 통합 우선순위를 확인한다.
+
+## 2026-09-16 — M1 이후 설계 발전과 면담 반영 (회고 추가)
+
+아래는 9/16에 작성한 시간순 기록이다. 기존 9/15 로그를 수정한 것이 아니며, 설계 논의를 코드 구현·실제 검증으로 기록하지 않는다.
+
+### 1. 2026-09-15 M1 정의 범위 마감 — 실제 확인된 사실
+
+Town02 약90m 거의 직선·20km/h·GT 기반 Route/Controller 폐루프에서 정상3/3·±0.5m2/2·촬영 보완 후 Ctrl+C1/1 PASS를 확보했다. 정상/편차와 최종 중단 시험의 코드 버전 경계, Ctrl+C01 실패→보완→02 PASS, N2 상태 변화 미확정, 사용자 PID23936 종료와 서비스 차단 NOT_RUN을 그대로 보존한다. 이 성과를 센서 인지·전체 자율주행 완료로 확대하지 않는다.
+
+### 2. 2026-09-15 야간, 면담 전 — 설계 논의
+
+M1을 바탕으로 “경로를 따라가는 것에서 어떤 상황을 인지하고 판단하는 시스템으로 발전할 것인가”를 논의했다. Route와 Scenario의 책임 분리, 미래 사건 정보의 판단 유입 방지, Level 3-like ODD/Takeover/Fallback 상태 구조로 설계 후보가 발전했다. Hard Constraint + Weighted Risk Score, ODD 밖 중단/최소 위험 정지, 다양한 시나리오·반복 평가를 검토했지만 센서 구성·가중치·임계값이나 실제 구현은 확정하지 않았다. 당시 ROS2/OpenSCENARIO 중심 단계와 Autoware 선택 비교 논의도 그 시점의 계획으로 남긴다.
+
+근거: [면담 전 야간 설계 발전 기록](https://app.notion.com/p/3dd5985bbc7d814caa31f14aa3333437).
+
+### 3. 2026-09-16 조교 면담 — 발언과 의견
+
+면담 기록상 12:42 시작, 약24분56초 분량이다. 자동 전사보다 [수정 전사문](https://app.notion.com/p/3dd5985bbc7d8194be8bc0482df342d7)과 [면담 요약](https://app.notion.com/p/3dd5985bbc7d81dd9c10edb607d5b2d0)을 우선했다.
+
+조교는 기본 인지·판단·제어를 현실적인 범위에서 완성하고, 최종 센서 입력과 GT 정답 평가를 구분하며, 도구/기능 수보다 선택 근거·반복 검증·실패 원인 분석을 남기는 방향으로 의견을 제시했다. 다중 센서 통합과 Level 3 범위를 과도하게 잡는 난이도도 논의됐다. 반복 10회~더 많은 실험의 언급은 예시로 보존하며 공식 수업 최소 횟수로 채택하지 않았다. Autoware·Level 3 관련 발언도 개인 조언과 우리 프로젝트 결정으로 구분한다.
+
+### 4. 2026-09-16 면담 후 — 사용자 승인에 따른 설계 재조정
+
+면담 의견을 바탕으로 **우리 프로젝트의 결정**을 명시했다: M2 센서 입력/최소 Perception·Localization, M3 센서 기반 신호·앞차 Behavior, M4 ROS2 후 OpenSCENARIO/ScenarioRunner, M5 반복 평가·재현성·마감. Level 3-like는 Stretch로 이동하고 Autoware는 핵심 범위에서 제외한다. 기존 M0/M1 사실·실패·known-good·Controller/Route를 보존한다.
+
+센서 구성과 순서, LiDAR 채택, 알고리즘, 반복 10회, ODD 가중치·임계값은 확정하지 않았다. 다음1개는 **M2 센서 입력 계약 및 최소 검증 기준 확정**이다. 바로 설치하거나 구현하는 작업으로 넘어가지 않는다.
+
+### 5. 이번 로컬 문서 작업 — 수행 범위
+
+PROJECT/ARCHITECTURE/STATUS/NEXT_ACTIONS와 docs의 DECISIONS/DEVELOPMENT_LOG/TEST_PLAN을 갱신하고, [새 로드맵](ROADMAP_SENSOR_FIRST_2026-09-16.md)과 [M2 입력 계약 초안](M2_SENSOR_CONTRACT_PLAN.md)을 추가했다. 최신 설명과 당시 기록을 날짜·확정 수준으로 분리했다. 기존 9/15까지 본문을 보존하며 야간 정리의 미커밋 변경과 과거 진단 파일도 유지한다.
+
+코드·설정·기존 결과 변경, CARLA/WSL/테스트 실행, 설치, commit/push, Notion 수정은 하지 않았다. 과거 테스트 PASS 수치는 새로 실행한 결과가 아니다. 이번 검토는 문서 diff·원문 보존·변경 범위 확인이다.
+
+## 2026-09-16 후속 — M2-A 센서 계약/오프라인 기반 구현
+
+사용자가 GNSS+IMU 자기 상태/측위 기반 M2 범위를 확정했다. 환경 인지와 Behavior 연결은 M3로 넘기고, GT 평가/감독 경로와 sensor EgoState 경로를 분리한다. 초기 위치/yaw 정답 주입과 가짜 빈 도로 센서 관측은 금지했다. M0/M1 결과와 과거 후보 기록은 보존한다.
+
+공식 CARLA0.9.16 map API/GeoLocation/GeoReferenceParser/IMU 소스를 확인했고 구0.9.15와 투영식 차이가 있어 명시적 버전 프로파일로 제한했다. 신규4모듈(sensor_contract/sensor_coordinates/localization/ground_truth), 신규2테스트 파일을 추가했다. M1 Controller/Route/Behavior/types/runner/adapter/평가/config와 기존 tests는 수정하지 않았다.
+
+Windows 번들 Python3.12.14에서 신규39/39 PASS(0.009s,exit0) → 전체196/196 PASS(3.538s,exit0; 기존157+신규39). 실제 CARLA/WSL/센서 생성·주행·설치 없음. GT observer 반사실 비교와 import 경계, 센서만 사용하는 Route/fixed target/Controller 연결을 오프라인으로 확인했다. 실제 성능 수치·설치된 Town02 좌표 일치는 NOT_RUN이다. 데이터 출처·시간과 오류 초기화·장착 평면 가정·미구현 실제 harness를 명시했다.
+
+상태: M2-A sensor contract/offline foundation implemented; actual CARLA sensor validation NOT_RUN. 성능 Gate는 Shadow 분석 뒤 최종 시험 전에 freeze할 계획이며 수치를 확정하지 않았다. 다음1개는 정적 지도 좌표 교차검증과 최초 capture/Shadow 준비 범위 정리. commit/push·Notion 수정 없음. [상세 보고](M2_A_OFFLINE_2026-09-16.md).

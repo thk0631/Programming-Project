@@ -1,3 +1,42 @@
+# 최신 상태 — M2-A 오프라인 기반 구현 (2026-09-16 후속)
+
+체크포인트 전 추가 확인: 기존 WSL Ubuntu22.04.5/Python3.10.12에서도 신규39/39·전체196/196 PASS, exit0. 기본 sandbox E_ACCESSDENIED 후 승인된 권한으로 실행했으며 소스 수정 없음. 아래 WSL NOT_RUN은 최초 구현 당시 기록이다. 실제 센서 검증은 아직 NOT_RUN.
+
+**M2-A sensor contract/offline foundation implemented; actual CARLA sensor validation NOT_RUN.**
+- M0/M1 완료 결과 유지. M2 전체 완료·Perception 완료가 아니다.
+- M2는 GNSS+IMU 자기 상태/측위 폐루프 범위로 확정. 실제 RGB/LiDAR 환경 인지와 Behavior 연결은 M3.
+- 센서 계약·정적 좌표/yaw/장착 변환·차분 속도·sensor EgoState·별도 GT observer 구현. 실제 수집/주행 harness는 아직 없음.
+- Windows Python3.12.14 신규 **39/39**, 전체 **196/196 PASS**, exit0. WSL Python3.10 및 실제 CARLA 센서 시험은 NOT_RUN.
+- Contract Gate 채택. 성능 수치/노이즈/반복 수는 미정이며 Shadow 분석 후 최종 폐루프 시험 전에 freeze.
+- 다음1개: 정적 지도 변환 교차검증과 첫 센서 capture/Shadow 준비 범위 정리. 설치된 Town02와 좌표 프로파일 일치는 아직 미검증.
+- Controller/Route/Behavior/기존 adapter·runner/평가/config·기존 tests 불변. commit/push·Notion 수정 없음.
+
+[구현과 시험 기록](docs/M2_A_OFFLINE_2026-09-16.md). 아래는 이번 구현 전의 상태 기록이다.
+
+---
+
+
+# 최신 상태 — M1 완료 보존 / M2 센서 기반 최소 폐루프 설계 (2026-09-16)
+
+- **실제 검증:** M0 완료. M1은 Town02 약 90m 거의 직선·20km/h·Ground Truth 기반 Route/Controller 폐루프 검증이다. 정상 3/3, 초기 ±0.5m 편차 2/2, 촬영 보완 후 실제 Ctrl+C 1/1 PASS를 유지한다.
+- **현재 기준점:** 문서 갱신 시작 시 main HEAD는 `ba576cbe718f010590ea700585cfaf87afd84424`다. 기존 `c9ca5d5` 및 정상 반복 `c237fd0` 이력과 실패 결과를 보존한다.
+- **우리 설계 결정:** M2 이후는 Sensor-first. 기본 목표는 센서 기반 인지·판단·제어 → ROS2 → OpenSCENARIO / ScenarioRunner → 평가·재현성 마감이다. Level 3-like는 Stretch Goal, Autoware는 핵심 범위 밖이다.
+- **현재 다음 단계:** **M2 센서 기반 최소 폐루프 설계 — 센서 입력 계약 및 최소 검증 기준 확정.**
+- **미구현:** 실제 센서 기반 Perception / Localization과 sensor-derived WorldState 경로. 기존 RGB 촬영과 충돌 센서가 이 계층의 구현을 의미하지 않는다.
+- **미검증:** 곡선 경로, 실제 신호·전방 차량 대응, ROS2, OpenSCENARIO, ODD/Takeover/Fallback. M1 완료를 전체 자율주행 완료로 표현하지 않는다.
+- **후보/미정:** GNSS+IMU·RGB·LiDAR의 선택과 순서, 인지 알고리즘, 반복 횟수, ODD 수치. 반복 10회는 확정 기준이 아니다.
+
+이번 작업은 승인된 로컬 문서 갱신만 수행한다. 코드·설정 변경, CARLA/WSL/테스트 실행, 설치, commit/push, Notion 수정은 하지 않는다. 기존 85/85 등 테스트 수치는 과거 실행 결과이며 이번에 다시 실행한 결과가 아니다.
+
+근거 구분과 상세 계획: [9/16 로드맵](docs/ROADMAP_SENSOR_FIRST_2026-09-16.md), [M2 계약 초안](docs/M2_SENSOR_CONTRACT_PLAN.md). 실제 M1 수치와 소스 버전별 검증 경계는 [M1 최종 보고](docs/M1_FINAL_VALIDATION_2026-09-15.md)를 유지한다.
+
+---
+
+# 2026-09-15 마감 상태와 후속 관측 — 과거 원문 보존
+
+아래는 기존 기록이며 이번 문서 전환으로 삭제하거나 수정하지 않는다. 당시의 다음 단계 표기는 현재 NEXT_ACTIONS의 9/16 항목으로 이어진다.
+
+
 # 최신 상태 — M1 정의 범위 검증 완료 (2026-09-15)
 
 M1 정의 범위 검증 완료: 정상3/3·초기 ±0.5m 편차2/2·실제 Ctrl+C1/1 PASS. Town02 약90m 거의 직선 경로·20km/h·Ground Truth·capture=true 범위이며 전체 자율주행 프로젝트 완료가 아니다. 곡선·신호·앞차·ROS2·OpenSCENARIO는 미검증이다.

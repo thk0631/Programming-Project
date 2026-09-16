@@ -1,3 +1,58 @@
+# M2 범위 확정 및 M2-A 구현 — 2026-09-16 후속
+
+**M2: Sensor-based Ego-State / Localization Closed-loop Validation.** GNSS+IMU로 EgoState를 구성하고 동적 GT를 차량 판단 입력으로 사용하지 않은 상태에서 기존 Route/Controller로 제한된 빈 도로 폐루프를 검증한다. 실제 신호·앞차·차선 인지 및 RGB/LiDAR는 M3다. M2를 Perception 완료로 표현하지 않는다.
+
+현재는 **M2-A sensor contract/offline foundation implemented; actual CARLA sensor validation NOT_RUN**. 아래 최초 초안의 GNSS+IMU 미채택·M2 최소 Perception 표현은 이 후속 결정으로 구체화됐다. Contract Gate는 채택했고 성능 수치는 Shadow 분석 후 최종 시험 전에 freeze한다. M0/M1 사실·결과는 그대로다. [구현·검증 상세](docs/M2_A_OFFLINE_2026-09-16.md).
+
+---
+## 아래는 범위 확정 전 9/16 설계 기록
+
+
+# 프로젝트 최신 목표 — 2026-09-16 Sensor-first 전환
+
+> **적용 범위:** 아래는 M1 완료 이후의 새 계획이다. 2026-09-15까지의 계획과 검증 결과는 아래 과거 본문과 원래 결과 문서에 그대로 보존한다.
+
+## 근거와 확정 수준
+
+| 구분 | 내용 |
+|---|---|
+| 실제 확인된 사실 | M0 완료. M1은 Ground Truth(시뮬레이터 정답 상태) 기반 Route/Controller 폐루프 주행 검증이었다. |
+| 조교 면담 의견 | 센서 기반 인지·판단·제어를 우선 완성하고, 목표를 과도하게 넓히지 않으며, 선택 근거와 반복 실험·실패 분석을 남기자는 의견. 수업 공식 합격 규정으로 해석하지 않는다. |
+| 우리 설계 결정 | 9/16 사용자 승인에 따라 M2 이후를 Sensor-first(센서 입력 우선)로 전환한다. 기존 구조와 M1 기준점은 유지한다. |
+| 검토 중인 후보 | 구체 센서 조합·도입 순서·인지 알고리즘·반복 횟수·ODD 가중치와 임계값. GNSS+IMU → RGB → LiDAR 및 반복 10회는 확정 요구사항이 아니다. |
+
+## 최신 핵심 목표와 완료 범위
+
+CARLA 센서에서 얻은 관측을 처리해 자기 위치와 주변 상황을 추정하고, 그 결과로 판단·제어하는 모듈형 자율주행 시스템을 직접 구현한다. 서로 다른 시나리오에서 성능과 실패를 정량적으로 평가한다. 시뮬레이션 검증을 실차 안전 보장으로 표현하지 않는다.
+
+- **M0 완료:** 순수 Python 구조와 단위 테스트, 기존 개발환경 준비 결과를 유지한다.
+- **M1 정의 범위 검증 완료:** Town02 약 90m 거의 직선 경로, 20km/h, Ground Truth 기반 경로·속도 제어와 종점 정지. 정상 3/3, 초기 ±0.5m 편차 2/2, 보완 후 실제 Ctrl+C 1/1 PASS.
+- 정상·편차 시험은 촬영 중단 보완 전 코드, Ctrl+C 최종 시험은 보완 후 코드에서 검증됐다. 이 차이와 실패 이력을 보존한다. 상세 수치·합격 기준은 [M1 최종 검증](docs/M1_FINAL_VALIDATION_2026-09-15.md)을 따른다.
+- M1을 센서 기반 인지 검증으로 바꾸어 부르지 않는다. 곡선·신호·전방 차량·ROS2·OpenSCENARIO는 아직 실제 검증되지 않았다.
+
+## 기본 목표와 확장 목표
+
+| 단계 | 9/16부터 적용할 계획 | 현재 상태 |
+|---|---|---|
+| M2 | 실제 센서 입력, 최소 Perception(인지) / Localization(측위), 센서 기반 자기 상태, GT와 독립 비교 | 입력 계약과 최소 검증 기준을 정할 설계 단계 |
+| M3 | 센서 기반 신호·전방 차량 대응, Route와 Scenario 분리, 기존 Behavior 연결 | 계획 |
+| M4 | ROS2 통신 모듈화 후 OpenSCENARIO / ScenarioRunner 통합 | 계획, 버전·설치는 별도 검토 |
+| M5 | 반복·조건 변화 평가, 실패 분석, 재현 절차와 최종 문서·영상·코드 정리 | 계획. 기록 체계는 M2부터 적용 |
+| Stretch Goal | ODD Monitor, DEGRADED, TAKEOVER_REQUESTED, Fallback / Minimal Risk Stop | 기본 목표 안정화 이후 선택 확장 |
+
+Autoware는 핵심 로드맵에서 제외한다. 과거 검토 이력은 유지하며, 필요하면 최종 선택 비교 대상으로만 재검토한다. ODD(시스템이 동작하도록 정한 환경 범위)의 Hard Constraint + Weighted Risk Score는 후보 설계로 보존하며 수치를 확정하지 않는다.
+
+기존 Adapter → WorldState → Behavior → MotionTarget → Controller를 폐기하지 않는다. 센서 주행 경로에는 Perception/Localization을 추가하고, GT는 별도의 평가 경로로 분리한다. 센서 조합과 정적 지도·경로 정보의 허용 범위는 [M2 계약 초안](docs/M2_SENSOR_CONTRACT_PLAN.md)에서 다음 단계에 확정한다.
+
+근거·완료 조건·리스크는 [9/16 로드맵](docs/ROADMAP_SENSOR_FIRST_2026-09-16.md), 설계 변경 이력은 [결정 기록](docs/DECISIONS.md)을 참조한다.
+
+---
+
+# 2026-09-15까지의 프로젝트 설명과 계획 — 과거 원문 보존
+
+아래의 단계 번호·도입 순서·미구현 설명은 작성 당시 상태다. 현재 목표와 다음 작업은 위 9/16 계획이 우선하며, 과거 사실을 새 계획으로 소급 변경하지 않는다.
+
+
 # CARLA 기반 모듈형 자율주행 시스템 구현 및 시나리오 기반 성능 평가
 
 최신 상태(2026-09-15): M0/1A/1B/1C 완료 유지. M1 정의 범위 검증 완료: 정상3/3·초기 ±0.5m 편차2/2·실제 Ctrl+C1/1 PASS. Town02 약90m 거의 직선 경로·20km/h·Ground Truth·capture=true 범위이며 전체 자율주행 프로젝트 완료가 아니다. 곡선·신호·앞차·ROS2·OpenSCENARIO는 미검증이다. 상세 [최종 검증](docs/M1_FINAL_VALIDATION_2026-09-15.md). 월요일~수요일 원격제어 데스크톱 사용 가능 정보는 문제 해결 사례로 분류하지 않는다. D1 후속 통합 호환성은 별도 검증한다.
