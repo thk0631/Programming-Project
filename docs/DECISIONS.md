@@ -139,3 +139,13 @@ M0와 M1은 완료 상태로 유지한다. M1은 **Ground Truth 기반** Town02 
 GNSS/IMU는 명시적 무잡음, 기준점장착, 초기 sensor_tick=.05에서 누락을 실제관측한 뒤 매frame0.0으로 전환했다. 월드dt=.05, 순수수집용TimingPolicy(.1,.1), callback대기2s는 이번 운영값일 뿐 성능합격값이 아니다. 누락FAIL은 보존하며 실제서버의 timer내부원인은 미확정으로 둔다.
 
 Town02 실제 좌표 교차검증, 정지 재검증, GT제어 Shadow1회가 완료됐다. 2D/3D속도는 비교만 했고 baseline자동채택/필터추가/Performance Gate 확정은 없다. M2-C 전에 노이즈·속도정의·과도응답max·age/초기화/valid공급률과 독립시험자료를 결정한다. [M2-B 상세](M2_B_SHADOW_2026-09-16.md). M2전체완료·실차성능을 주장하지 않는다.
+
+## 2026-09-16~17 M2-B2 — Robustness Shadow와 Entry/Completion 분리
+
+사용자가 승인한 B2 범위에서 M2-B만14파일 `0d1e94d` checkpoint/정상FFpush. 기존unrelated 변경 제외. B2 자체는 미커밋으로 유지한다.
+
+N0는 무잡음 통합 조건, N1/N2는 공식0.9.16 속성에 근거한 synthetic profile로 정의했다. 실제GNSS 정확도를 뜻하지 않으며 compass는 accel/gyro noise 영향이 없는 것으로 공식구현을 확인했다. every-frame 센서/20Hz/동일frame-time쌍/2쌍초기화, 잘못된입력 첫tick에 정상 EgoState 금지와 baseline 재초기화를 운영계약으로 정했다. M2-C에서는 첫invalid 제동요청+ABORT, GT fallback/자동재개 없음으로 계획하되 실제 구현·검증은 아직 없다.
+
+Calibration seed42와 holdout1042 분리, 기존N0재사용+새7실행. 00:03:02 KST에 `config/m2_entry_gates_v1.json`을 freeze하고 00:04:10 이후 holdout을 각1회 평가했다. Entry(제한적 최초시도 조건)와 Completion(실제센서 폐루프 반복/편차/중단)은 별도다. Holdout 후 기준을 변경하지 않는다. Completion의 숫자/반복수는 이번 프로젝트의 제한 검증 설계이며 과목 공식기준 또는 신뢰도보장은 아니다.
+
+2D속도 추천은 calibration의 altitude noise 비교에서 도출했다. N0/N1 holdout에서 고정2D 기준PASS, N2 위치/속도FAIL. 운영영역 N0/N1 제한은 수집 전 선언했고 N2FAIL을 숨기지 않는다. 현재provider는3D 불변이므로 **CONDITIONAL**: 2D 선택구현/회귀+M2-C 중단진입점 검토 후에만 최초센서제어를 승인받는다. N2는 현차분방식으로NO-GO. 종점 민감도/무잡음compass의 한계로 센서 폐루프 성공을 선행 주장하지 않는다. [근거와 고정기준](M2_B2_ROBUSTNESS_2026-09-17.md).

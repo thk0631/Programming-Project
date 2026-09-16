@@ -1,3 +1,18 @@
+# 최신 상태 — M2-B2 Robustness Shadow / Gate Freeze (2026-09-17)
+
+**M2-B2 robustness shadow and M2-C entry gate validation 수행 완료. M2-C 진입 제안 CONDITIONAL. 센서 폐루프 및 M2 전체 완료 아님.**
+
+- M2-B 독립14파일 checkpoint `0d1e94dd46f37c893f0eff8c71ab89b5ac12b9ab`, 정상 FF push 및 remote 일치. 당시 Windows/WSL 각각216/216 PASS. unrelated 변경은 제외했다.
+- N0 기존 원본 재사용, N1/N2 calibration 정지·주행 각1회, seed1042 holdout N0 +.5m/N1 -.5m/N2 0m 각1회. 새 실제7회(정지2+GT제어5), sensor제어0회. 수집·GT주행·cleanup·복원 모두 성공, collision0, 자기actor 잔존0, Town02 유지.
+- 한국시간00:03:02에 Entry/Completion 기준 별도 freeze 후 holdout 평가1회씩. **추천2D 기준 N0/N1 PASS, N2 위치·속도 FAIL**. Holdout speed MAE .019052/.066697/.593770m/s. threshold 재조정·재시험 없음.
+- 2D baseline 추천. 현재 provider는3D 그대로이며 2D 선택 구현/회귀와 M2-C READY·invalid·abort 경로가 선행되어야 한다. N2 및 실제 heading noise/현실 GNSS/곡선은 검증범위 밖.
+- Windows/WSL 최종 오프라인228/228 PASS, 신규12개 포함. 오류주입10종 상태차단/속도기준 재초기화 PASS. Controller 민감도는 한단계 분석이며 종점 부근 취약 가능성을 남겼다.
+- M2-B2 변경은 미stage/미commit/미push, Notion·설치 없음. Controller/Route/기존M1runner·adapter/평가/localization/경로 불변. M0/M1 완료범위와 모든 과거 기록 유지.
+- [최종 보고](docs/M2_B2_ROBUSTNESS_2026-09-17.md) / [전 조건 실측 표](docs/M2_B2_MEASUREMENTS_2026-09-17.md) / [고정 기준](config/m2_entry_gates_v1.json).
+
+---
+아래는 M2-B 완료 당시 기록이며, 당시 미정/미커밋 상태를 소급 수정하지 않는다.
+
 # 최신 상태 — M2-B 실제 센서 수집·Shadow 검증 완료 (2026-09-16)
 
 **M2-B actual GNSS/IMU capture and shadow validation completed. M2-C sensor closed-loop NOT_RUN; M2 전체 완료 아님.**

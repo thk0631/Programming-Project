@@ -9,6 +9,7 @@ from .m1_adapter import CarlaAdapter
 from ..sensor_contract import GnssMeasurement, ImuMeasurement, SimulationClock
 from ..sensor_coordinates import MapGeoReference, PlanarMount, PROFILE
 from ..localization import SensorEgoProvider, TimingPolicy
+from ..shadow_profiles import attributes, specification
 
 
 def write_json(path, value):
@@ -112,8 +113,9 @@ class SensorTap:
 
 class M2ShadowAdapter(CarlaAdapter):
     """Inherits read_ego/read_observations/apply_control unchanged from M1."""
-    def __init__(self, folder):
+    def __init__(self, folder, *, profile='N0', seed=42):
         super().__init__()
+        self.noise_spec = specification(profile,seed)
         self.shadow_folder = folder
         self.tap = None
         self.shadow_errors = []
@@ -129,10 +131,10 @@ class M2ShadowAdapter(CarlaAdapter):
         for kind, name in (('gnss','sensor.other.gnss'),('imu','sensor.other.imu')):
             bp = self._world.get_blueprint_library().find(name)
             # Every simulation frame; avoid a separate sensor timer phase at spawn.
-            attrs = {'sensor_tick':'0.0','noise_seed':'42'}
-            for attr in bp:
-                if attr.id.startswith('noise_') and attr.id != 'noise_seed':attrs[attr.id]='0.0'
-            for key,value in attrs.items():bp.set_attribute(key,value)
+            attrs = attributes(self.noise_spec['profile'],kind,self.noise_spec['seed'])
+            for key,value in attrs.items():
+                if not bp.has_attribute(key):raise ValueError(f'Unsupported sensor attribute: {name}/{key}')
+                bp.set_attribute(key,value)
             sensor = self._world.spawn_actor(bp,self._carla.Transform(),attach_to=self._vehicle)
             # Register ownership BEFORE listen, including partial prepare failure.
             self._sensors.append(sensor)
@@ -143,7 +145,7 @@ class M2ShadowAdapter(CarlaAdapter):
                               mounting=dict(x=0,y=0,z=0,pitch=0,yaw=0,roll=0)))
         write_json(self.shadow_folder/'sensor-settings.json',dict(map=geo.map_id,georeference=asdict(geo),sensors=specs,
                    timing_policy=asdict(provider.timing),callback_wait_s=self.tap.wait_s,
-                   control_source='unchanged M1 Ground Truth',noise_scope='explicit zero-noise capture baseline'))
+                   control_source='unchanged M1 Ground Truth',noise_spec=self.noise_spec))
         environment['sensor_ids'] = [s.id for s in self._sensors]
         environment['shadow_sensor_ids'] = self.shadow_sensor_ids
         return environment

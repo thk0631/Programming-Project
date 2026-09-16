@@ -1,3 +1,16 @@
+# 현재 다음 행동 — M2-C 조건부 진입 준비 검토 (2026-09-17 M2-B2 후속)
+
+**다음 작업1개:** [M2-B2 CONDITIONAL 보고](docs/M2_B2_ROBUSTNESS_2026-09-17.md)를 기준으로 **2D speed baseline 선택 및 READY/invalid/abort를 강제하는 M2-C 최소 진입점 변경안**을 검토한다. 현재3D provider와 기존M1 경로를 무단 변경하거나 센서 폐루프를 시작하지 않는다.
+
+N0/N1 holdout은 사후2D 기준PASS이나 실제2D provider 미구현, 첫invalid 제동/ABORT 실제 미검증이다. N2는 현 단순 차분으로 NO-GO. `config/m2_entry_gates_v1.json` 고정값은 유지하며 Entry와 실제 Completion을 혼동하지 않는다. 센서제어 실제 시험은 후속 승인 범위에서만 수행한다.
+
+Git 기준점은 M2-B `0d1e94d`(push완료). 이번B2 source/test/docs/config와 기존unrelated 변경은 모두 로컬에 보존되어 있다. 다음 commit은 B2 범위 별도검토가 필요하다.
+
+다음 작업 시작 문장: “M2-B2의 고정 Gate와 CONDITIONAL 결과를 기준으로 2D baseline 및 M2-C READY/invalid/abort 진입점의 최소 변경안을 정리해 줘. 아직 실제 센서 폐루프는 실행하지 마.”
+
+---
+아래는 이전 시점의 다음 행동을 보존한다.
+
 # 현재 다음 행동 — M2-C 진입 전 성능 Gate·운영조건 결정 (2026-09-16 M2-B 후속)
 
 **다음 작업1개:** [M2-B 실제 Shadow 보고](docs/M2_B_SHADOW_2026-09-16.md)의 무잡음 위치·속도·heading·시간 분포와 감속 max오차를 검토해 M2-C Performance Gate, 센서노이즈/속도정의, 별도검증 데이터·중단조건을 결정한다. 아직 sensor-derived EgoState로 제어하지 않는다.

@@ -423,3 +423,15 @@ M2-A만16파일 선별: 기존9/15일일기록31줄·STATUS야간2줄·untracked
 2D/3D 동일428쌍비교MAE.018537247/.018491857m/s. 출발·종점감속의50ms해상도최적lag모두0frame이나subframe지연부재를뜻하지않는다. baseline과Performance Gate선택은유보. 위치·속도·heading시간CSV/단계별분포/입력해시를기록했다. 정적진단native객체를별도adapter로옮기고최종전체WSL216/216PASS;Windows전체216PASS. 실제주행manifest26소스·설정해시는현재와전부동일.
 
 정지실패/재시험/Shadow모두GNSS/IMU포함자기actor잔존0,settings/weather/spectator복원PASS,Town02/비동기/rendered유지. 센서추가후실제Ctrl+C시험은NOT_RUN. 이전M1실패·성공/9월과거계획은덮어쓰지않았다. 설치/Notion수정/M2-B commit·push없음. **M2-B actual GNSS/IMU capture and shadow validation completed; M2-C NOT_RUN.** [실제보고](M2_B_SHADOW_2026-09-16.md), [작은요약JSON](M2_B_SHADOW_EVIDENCE_2026-09-16.json).
+
+## 2026-09-16~17 M2-B2 — noisy Shadow / gate freeze / holdout
+
+M2-B 독립14파일을 Windows/WSL 각216/216으로 재확인하고, cached check/차분/비밀정보·크기 확인 후 `0d1e94dd46f37c893f0eff8c71ab89b5ac12b9ab` commit, 정상FFpush·remote일치를 확인했다. 기존 STATUS 야간2줄/9월15일daily31줄/과거untracked43개/야간9월16일daily는 포함하지 않았다.
+
+신규 잡음profile/분포분석/seed·freeze 보호/오류주입·민감도 코드 추가. N0는 기존무잡음원본, N1 low synthetic, N2 stress synthetic로 분리. GNSS각축std2.225mm/22.255mm,altstd.02/.2m; IMUcompass에noise가적용되지않는제한도기록했다. 새 실제7회(정지2/GT제어5)는코드/Controller조정없이모두수집·주행·저장·정리·복원성공. 실제재시도0, sensor closed-loop0. 정지N2실행부터한국시간9/17로넘어갔으며결과의실제시각과원래runID모두보존했다.
+
+Calibration N1 정지2D/3D MAE .079871/.404344, 주행 .059226/.103066; N2정지 .801590/4.046634, 주행 .531563/2.475066m/s. 2D추천/현재3Dprovider유지. 00:03:02 gatefreeze(SHA256 fffc8a598ccaa418ceac958fd524beb4ad36646218dfa6ddfc21bc5c3b5ee044), 이후seed1042 holdout3회각1회평가. N0+.5 PASS/MAE.019052, N1-.5 PASS/.066697, N2 0m위치·속도FAIL/.593770. 최종Gate수치재조정/holdout재시험없음.
+
+오프라인10종오류주입은전부정상상태차단·재초기화PASS. 한단계Controller민감도는종점~.25m부근명령이민감함을보여폐루프안정성을미검증으로남겼다. Windows/WSL 전체228/228(신규12포함)PASS. 보고서조립에서Point metadata(yaw)와Route generator입력2오류발생, 조립전용좌표선택/list전달수정후성공. 오류로그2개·성공로그보존, 주행/원본/Gate변경없음.
+
+새GT주행PNG1124장, 각run raw/JSON/CSV보존. 마지막00:09:31Town02/async/rendered/차량·센서없음,settings/weather/spectator복원PASS. M2-C판정CONDITIONAL:추천2D실제구현/회귀와첫invalid중단경로필요. N2현estimatorNO-GO. M2-B2변경미stage/미commit/미push,Notion·설치없음. [상세보고](M2_B2_ROBUSTNESS_2026-09-17.md), [실측표](M2_B2_MEASUREMENTS_2026-09-17.md), [통합증거](M2_B2_EVIDENCE_2026-09-17.json).
