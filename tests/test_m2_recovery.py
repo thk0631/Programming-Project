@@ -72,7 +72,8 @@ class RecoveryPersistenceTests(unittest.TestCase):
         adapter=Mock();adapter.close.return_value={'ok':True,'collisions':[]}
         value=dict(status='COMPLETED',sensor_finish=True,errors=[],collisions=[],images=[],sample_count=1,
                    evaluation={'pass':True})
-        def fake_drive(adapter,config,output,*args):
+        def fake_drive(adapter,config,output,*args,**kwargs):
+            self.assertEqual(kwargs,{'offset':0})
             output.mkdir();(output.parent/'sensors').mkdir()
             (output.parent/'sensors/collector.json').write_text('{}')
             return copy.deepcopy(value),[]

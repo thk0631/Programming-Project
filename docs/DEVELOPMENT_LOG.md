@@ -531,3 +531,19 @@ min/mean/max/표준편차를계산했고핵심주행지표는세run동일했다.
 
 최종: M2-C2 N0 sensor closed-loop repeated validation 3/3 PASS.
 다음1개: 결과검토후다음센서폐루프검증범위하나결정. ±편차/N1/fault/Ctrl+C 자동진행없음.
+
+
+## 2026-09-17 — M2-C3 N0 초기 횡편차 복구
+
+# 최신 상태 — M2-C3 N0 ±0.5m 복구 2/2 PASS (2026-09-17)
+
+**M2-C3 N0 ±0.5m sensor closed-loop recovery 2/2 PASS**
+
+- C2 경량5파일 checkpoint1940813 / normal FF push 완료. C2 checkpoint의 실행코드는77c3523과 동일.
+- offset0 고정 진입점을 기존 spawn-offset 기능에 최소 연결한 뒤 관련38/Windows326/WSL326 PASS. Controller/Route/Localization/평가/센서설정 불변. 두 실제run 동일 코드,각1회PASS/exit0,재시도0.
+- 실제 GT와 sensor 초기 ±0.5m를 별도 확인. 5초 이내 band 진입/연속1초 이상/완주까지 유지. sensor·GT 독립 정지≥1초,충돌0,저장·cleanup·복원PASS,잔존actor0.
+- C3 변경/결과 미commit·미push. 최초FAIL/retry01/C2 원본해시 보존. N1/N2/fault/Ctrl+C/곡선/Notion0. M2 전체완료 아님.
+- [상세 비교·수치](docs/M2_C3_N0_OFFSET_VALIDATION_2026-09-17.md). 다음1개: C3 결과를 검토하고 N1 진입 전 위험과 다음 검증 범위를 결정한다.
+
+
+실제 GT 복구 시각: +0.5m=1.850000028s, -0.5m=1.850000028s; 내부 기준,공식 수업 기준 아님. Route를 옮기지 않고 spawn만 법선방향 이동했다. 새 실제 실행은 총2회이며 추가시험 없이 중지했다.

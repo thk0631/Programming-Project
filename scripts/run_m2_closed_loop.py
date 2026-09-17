@@ -39,7 +39,9 @@ def persist_top_result(output, record):
             print(json.dumps(record,allow_nan=False),file=sys.stderr)
 
 
-def execute(host, output, *, observer=None, factory=None):
+def execute(host, output, *, offset=0, observer=None, factory=None):
+    if type(offset) not in (int, float) or offset not in (0, -.5, .5):
+        raise ValueError('M2 N0 spawn offset must be 0 or +/-0.5 m')
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     record=dict(run_id=output.name,kind='M2-C1 FIRST SENSOR CLOSED LOOP N0',status='FAIL',
                 errors=[],drive_attempts=0,started_at=now(),host=host,port=2000,
@@ -62,7 +64,7 @@ def execute(host, output, *, observer=None, factory=None):
         if config['map']!='Town02' or config['dt']!=.05 or abs(config['cruise_speed_mps']-20/3.6)>1e-12:
             raise ValueError('Operating condition mismatch')
         record['collision_proof']=diagnostic_proof(DIAGNOSTIC_PATH,'Town02')
-        record['condition']=dict(map='Town02',speed_kmh=20,offset_m=0,capture=True,profile='N0',
+        record['condition']=dict(map='Town02',speed_kmh=20,offset_m=offset,capture=True,profile='N0',
             seed=2042,dt=.05,sensor_tick=0,speed_estimator='2D',route_sha256=scope['route_file_sha256'])
         record['hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('src','scripts','config') for p in sorted((ROOT/folder).rglob('*'))
@@ -79,7 +81,7 @@ def execute(host, output, *, observer=None, factory=None):
         adapter.connect(host)
         record['drive_attempts']=1
         write_json(output/'started.json',record)
-        result,rows=drive(adapter,config,output/'run',assessment,frozen_path)
+        result,rows=drive(adapter,config,output/'run',assessment,frozen_path,offset=offset)
         record['run_status']=result['status']
         record['sensor_stop']=result.get('sensor_stop')
         record['gt_stop']=result.get('gt_stop')
@@ -153,8 +155,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--host',required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--offset',type=float,choices=(0,-.5,.5),default=0,
+                   help='Spawn displacement along the fixed Route normal, in metres')
     a=p.parse_args()
-    r=execute(a.host,a.output)
+    r=execute(a.host,a.output,offset=a.offset)
     print(json.dumps(r,allow_nan=False),flush=True)
     return 0 if r['status']=='FIRST_RUN_PASS' else 1
 

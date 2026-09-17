@@ -1,3 +1,16 @@
+# 최신 상태 — M2-C3 N0 ±0.5m 복구 2/2 PASS (2026-09-17)
+
+**M2-C3 N0 ±0.5m sensor closed-loop recovery 2/2 PASS**
+
+- C2 경량5파일 checkpoint1940813 / normal FF push 완료. C2 checkpoint의 실행코드는77c3523과 동일.
+- offset0 고정 진입점을 기존 spawn-offset 기능에 최소 연결한 뒤 관련38/Windows326/WSL326 PASS. Controller/Route/Localization/평가/센서설정 불변. 두 실제run 동일 코드,각1회PASS/exit0,재시도0.
+- 실제 GT와 sensor 초기 ±0.5m를 별도 확인. 5초 이내 band 진입/연속1초 이상/완주까지 유지. sensor·GT 독립 정지≥1초,충돌0,저장·cleanup·복원PASS,잔존actor0.
+- C3 변경/결과 미commit·미push. 최초FAIL/retry01/C2 원본해시 보존. N1/N2/fault/Ctrl+C/곡선/Notion0. M2 전체완료 아님.
+- [상세 비교·수치](docs/M2_C3_N0_OFFSET_VALIDATION_2026-09-17.md). 다음1개: C3 결과를 검토하고 N1 진입 전 위험과 다음 검증 범위를 결정한다.
+
+---
+아래는 당시 상태 기록을 그대로 보존한다.
+
 # 최신 상태 — M2-C2 N0 반복 센서 폐루프 3/3 PASS (2026-09-17)
 
 **M2-C2 N0 sensor closed-loop repeated validation 3/3 PASS**
