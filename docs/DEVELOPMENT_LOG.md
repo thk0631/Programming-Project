@@ -445,3 +445,64 @@ M2-B2 checkpoint 전 Windows/WSL228/228을 재확인하고16파일만 선별했�
 신규36개 최초PASS, 추가예외/연속결측/재시작3개 포함 Windows267/267(4.186s), WSL267/267(20.458s) PASS. 공유provider 변경에 따른 새Shadow요약의3D 오인 명칭을차원중립키로바꾸고1개회귀추가: **최종 Windows268/268(4.955s), 신규40개 PASS**. 과거출력JSON은수정하지않았다.
 
 최종WSL268 명령은 자동승인검토가 `Selected model is at capacity`로 실행전거부했다. WSL/프로젝트 테스트FAIL이 아니며 **NOT_RUN**, 재시도/우회실행0. WSL267 결과는그때코드의PASS로만기록했다. 실제CARLA 접속·주행0, 설치·Notion수정0, C0 commit/push0. 다음은코드변경없이WSL최종268회귀확인1개다. [구현 보고](M2_C0_READINESS_2026-09-17.md), [작은 검증 증거](M2_C0_OFFLINE_EVIDENCE_2026-09-17.json).
+
+
+## 2026-09-17 C0 checkpoint 및 C1 첫 실제 N0 FAIL
+
+C0 후속 WSL268/268 PASS(19.534s) 확인, 관련16파일 c783acb 정상FFpush. C1 연결3파일+테스트1파일 구현. 테스트 대역 import/필드누락2건 보존 후 Windows/WSL282 PASS. 최초 sensor closed-loop1회 INITIALIZING1/READY880/invalid0, 센서 명령 재계산 차이0. 종점정지 자체는 관측됐지만 C1 종료·평가로그의 hint누락으로18m에 진행률이 고정돼 capture예산초과 FAIL. 에이전트 SIGINT는 cleanup 이후 evidence검사에 도착해 outerJSON 미생성. cleanup/독립복원 PASS. 실제시험 후 코드수정/재시도0, C1 commit/push0. 상세 docs/M2_C1_FIRST_RUN_2026-09-17.md.
+
+
+## 2026-09-17 마지막 작업: C1 termination/evidence recovery 미완료 및 종료 정리
+
+센서 hint는 C0 control.hint 재사용, GT hint 별도 유지, capture budget controlled FAIL, post-processing KeyboardInterrupt 및 top JSON 저장 보완. 새8개 포함 Windows290실행/285PASS/5FAIL(정확한0 기대1,JSON tuple/list4) 후 사용자 중지 원칙에 따라 코드 수정/재시험0, WSL/replay NOT_RUN. 실제CARLA 재주행/API접속0. 최초FAIL원본 등472개 hash일치,450PNG/inventory보존. CARLA26344 정상창닫기exit0/감시10420exit0, WSL이미Stopped. 종료 신원검사 시각 정밀도·날짜자료형2차단은 읽기 진단 후원래Ticks일치로 해소했으며 강제종료없음. commit/push/삭제/Notion없음. 다음1개: 현재 recovery 실패/미검증 지점부터 재개한다. 실제 C1 retry는 아직 수행하지 않는다. 상세 docs/M2_C1_RECOVERY_2026-09-17.md.
+
+### 2026-09-17 C1 recovery 후속: 회귀 PASS, 추가 replay probe 미완료
+
+- 기존5실패를 tests/test_m2_recovery.py의 목표속도 기대값 및 JSON-aware 전체 비교로만 수정. production/설정56파일 해시 불변.
+- 실패5/5 → recovery8/8 → Windows290/290 → WSL Ubuntu22.04.5/Python3.10.12 290/290 순차 PASS(exit0).
+- 최초 raw replay PASS: sensor progress89.760490m,segment44,endpoint0.248093m,target0,20cycle 정지,426cycle 종료. 최초 실제 FAIL을 PASS로 소급하지 않음.
+- 추가 GT hint probe도426cycle 종료 및 sensor control trace 동일. 그러나 새 보조 검증35행의 tuple/list 직접 비교에서 AssertionError(exit1). 후속 capture 종료/persistence probe assertion 미실행. 자동 수정·재실행 없이 중지했다.
+- 원본 보호472파일 SHA256 불일치0, 실제 CARLA 실행/접속0, retry NOT_RUN, commit/push/Notion0.
+- 자료: results/m2/m2c1-recovery-20260917-02 및 docs/M2_C1_RECOVERY_2026-09-17.md 후속 절.
+- 다음1개: 추가 replay 보조 검증의 직렬화 비교 오류와 미검증 assertion부터 재개한다. 실제 C1 retry는 아직 수행하지 않는다.
+
+### 2026-09-17 C1 recovery 최종 후속: 오프라인 검증 완료
+
+- 보조 probe의 tuple/list 비교를 JSON 정규화 전체 비교로 수정. 과거 실패 probe/로그는 남기고 새 결과03 디렉터리에 분리. production/설정/기존 테스트75파일 해시 불변.
+- probe PASS → recovery8/8 → Windows290/290 → WSL290/290 PASS(exit0).
+- raw replay426cycle/20cycle 정지/progress89.760490m. GT hint399회 교란에도 sensor trace/종료 동일. 종료 후 capture 호출0. 원본 종료 프레임까지223PNG/105,422,026bytes로200MiB 이내.
+- top-level JSON 생성·parse·전체 비교 PASS. 최초 cleanup/독립 before-after 복원 결과를 출처와 함께 기록. 신규 실제 cleanup/촬영 검증으로 표현하지 않음.
+- 최초 FAIL 보호472개 해시 일치. actual CARLA 접속/재주행0, retry NOT_RUN, commit/push/Notion0.
+- 상태: M2-C1 first run FAIL preserved; termination/evidence recovery offline validated; retry NOT_RUN.
+- 다음1개: M2-C1 최초 FAIL의 termination/evidence 복구 결과를 검토한 뒤, 동일 N0 조건의 C1 retry1회를 수행한다.
+
+### 2026-09-17 M2-C1 N0 retry01 — 실제 실행 PASS / 사후 종합 확인 미완료
+
+- recovery working tree 그대로 실제 sensor closed-loop1회, Windows/WSL290 PASS 기록 및 최초472해시 보존 확인 후 실행. 코드/설정 변경0, GT fallback0.
+- runtime FIRST_RUN_PASS/exit0, sensor progress89.760490m,426cycle에서20cycle정지 종료. READY425/426,invalid0,GT종점0.248093m/속도0/충돌0.223PNG/inventory일치/105,133,083bytes,cleanup·복원PASS.
+- 보조 사후 분석 exact float 비교가 Windows재계산/WSL저장값의 최대2.78e-16 차이로 실패. 판정항목은동일. 수정·재실행 없이1차진단후중지.
+- 기존20cycle정지PASS와정지샘플관측span0.95s를구별. 연속≥1s를확인했다고표현하지않음. 종합FAIL/POSTRUN_VERIFICATION_INCOMPLETE,rawPASS는그대로보존.
+- 신규보고 docs/M2_C1_RETRY01_2026-09-17.md. 결과 results/m2/m2c1-20260917-N0-retry01, 진단은별도 -audit 폴더. 추가주행/commit/push/Notion0.
+- 다음1개: 사후 수치 비교 오류와20주기정지/연속1초실측의판정차이를검토한다. 추가주행·코드수정은아직수행하지않는다.
+
+### 2026-09-17 C1 validation semantics: 오프라인 보완
+
+- 기존 raw와 합산 경로를 비교: Windows 기본 합산은 최대2.78e-16 차이, 순차 누적은 WSL 저장값과 exact. WSL 기본/순차 재계산 모두 exact. 로그 값 변조가 아님을 확인했다.
+- 비교 helper: 명시된 물리 지표 float만 abs1e-15/rel1e-14, frame/status/failure kind/배열 구조는 exact. 첫 Windows 후처리에서 재계산 progress exact 비교 FAIL(최대4.26e-14m)을 기록한 뒤 progress에만 abs1e-13m 적용. 이전 실패 디렉터리 보존.
+- StopDuration 후보 구현: timestamp 차이≥1.0s, 조건 이탈 reset, 누락 frame 연속성 중단/역행·NaN 거부. 실제 live C1 종료 전환은 아직 미적용.
+- 신규20/20, Windows310/310(5.840s), WSL310/310(25.831s), 양쪽 raw 후처리/legacy replay PASS.
+- retry01의20샘플은0.9500000141561031s. 이후 raw 없음. 원본 runtime PASS/assessment FAIL을 그대로 보존하고 연속1초 PASS로 소급하지 않았다.
+- 실제 CARLA 접속·재주행/commit/push/Notion0. 상세 docs/M2_C1_VALIDATION_SEMANTICS_2026-09-17.md.
+- 다음1개: elapsed-time 후보를 M2-C 센서 종료와 독립 GT 평가에 연결하는 최소 범위를 검토한다. 실제 재주행은 하지 않는다.
+
+
+### 2026-09-17 C1 stop-duration integration
+
+사용자 승인에 따라 sensor 종료와 독립 GT 평가를 elapsed≥1초로 연결했다. sample 수는 진단이고 정지 이탈/비유효 상태는 hold를 reset한다. 시간 ULP 허용(최대1ps)만 적용. M1 평가 및 Controller/Localization/Route/힌트/예산 불변.
+
+신규12개 포함32/32 → recovery22/22 → Windows322/322 → WSL collection322/322 PASS, 모두exit0. retry01 sensor/GT20샘플·0.9500000141561031초는 새 stop-duration FAIL. 과거 결과는 수정하지 않고 별도 JSON에 재평가. 보호720개 해시 일치, CARLA 접속/재주행/commit/push/Notion0. 상세 M2_C1_STOP_DURATION_INTEGRATION_2026-09-17.md.
+
+다음1개: 통합 결과 검토 후 동일 N0 실제 C1 retry1회 범위 승인.
+
+
+종료 전 후속 확인: 기존 서버 감시 로그에 PID23632 EXIT_OBSERVED가 추가됨. 이전101바이트 해시가 현재 로그 prefix와 정확히 일치한다. 최종 보호719/720 동일+감시로그1개 append, 최초 FAIL472개 및 실제 retry 원본 불변. 종료 주체/원인 미확정, 이번 작업 서버 조작0. 오프라인 회귀 결과와 분리해 기록한다.

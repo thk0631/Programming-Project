@@ -159,3 +159,23 @@ Calibration seed42와 holdout1042 분리, 기존N0재사용+새7실행. 00:03:02
 제동 후보는 기존 M1 emergency/stop과 동일한 throttle0/brake1/steer0이다. 이번에는 명령 생성만 검증했고 실제 적용하지 않는다. 기존 Route/Controller로 후보를 계산하는 순수 dry-run 모듈은 adapter/actuator를 받지 않으며 가짜 주변관측도 만들지 않는다.
 
 기존B2 Entry/Completion 숫자와 frozen파일은 유지한다. 새 Entry 검사기는 저장된 독립성능 근거를 확인하고 그 통과 여부만 arming에 사용한다. 첫 운영범위는 N0로 제한하고 N1은 N0 반복 검증 후 별도 승인, N2는 제외한다. B2의 후속N1 계획은 과거 설계로 보존한다. 실제 센서폐루프/물리제동/heading잡음/곡선 검증은 여전히 NOT_RUN. [C0 상세](M2_C0_READINESS_2026-09-17.md).
+
+
+## 2026-09-17 C1 최초 N0 접합 및 실패 후 중지
+
+사용자 승인에 따라 C0 센서 후보 명령을 실제 actuator에 연결하되 GT는 독립평가/실패감독만 사용. DERIVED는 sensor-derived 상태이며 원본 SENSOR와 구분해 기록한다. 실제1회 이후 중지. 종료·로그 hint누락/예산초과/사후결과저장누락의 첫 FAIL을 보존하며 Controller/Route/Gate 변경이나 budget완화로 숨기지 않는다. 센서 종료·로그 hint공유, GT평가 독립hint, 사후 중단 결과저장 보완은 수정 후보/미구현이다. 물리 종점정지가 관측됐어도 정상 종료·저장 실패를 FIRST_RUN_PASS 또는 M2완료로 기록하지 않는다.
+
+### 2026-09-17 검증 의미 구분 — 수치 재계산과 정지 duration
+
+확인 사실: 기존 M1/C1 종료·평가는20개 정지샘플을 사용했다. 20Hz의20샘플 timestamp span은0.95s이며 연속1초와 다르다. retry01 실제 raw span도0.950000014s다. 과거 기록은 소급 수정하지 않는다.
+
+이번 적용: 후처리 numeric comparison은 명시적 물리량 tolerance를 쓰고 이산 필드는 exact 유지한다. 지표 abs1e-15/rel1e-14, 지도 좌표 차분의 재계산 progress만 abs1e-13m. 성능 threshold나 원시값은 바꾸지 않는다.
+
+후보/권고: 이후 M2-C의 정지 성공은 timestamp 차이≥1.0s로 하고 sample count는 진단으로 둔다. StopDuration은 오프라인 구현/검증됐지만 실제 C1 종료·GT 평가 연결은 아직 적용하지 않았으며 후속 검토 대상이다. 센서 종료와 GT 평가 상태는 분리한다. 자세한 근거·테스트는 M2_C1_VALIDATION_SEMANTICS_2026-09-17.md에 기록했다.
+
+
+### 2026-09-17 승인 결정 — M2-C elapsed-time stop criterion
+
+앞 절의 후보가 이번 사용자 승인으로 확정됐다. 이후 M2-C 성공 판정은 sensor-derived timestamp에서 stop threshold 이하 및 기존 종점 조건이 연속1초 유지되는 기준이다. GT는 별도 timer로 평가만 한다. sample count는 진단이며 기존 M1/M2 결과를 소급 재판정해 덮어쓰지 않는다. retry01의0.95초는 새 기준 FAIL로 별도 기록한다.
+
+표현 오차는 timestamp/duration/required의 ULP 합(최대1ps)만 허용한다. 임계값·물리 성능 허용범위 변경이 아니다. 연결 구현 및 Windows/WSL322개 오프라인 PASS, 실제 새 retry NOT_RUN. 상세 M2_C1_STOP_DURATION_INTEGRATION_2026-09-17.md.

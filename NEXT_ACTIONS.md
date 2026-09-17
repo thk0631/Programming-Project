@@ -1,3 +1,70 @@
+# 다음 시작 행동 — elapsed-time 통합 결과 검토 (2026-09-17)
+
+**elapsed-time 통합 결과를 검토한 뒤 동일 N0 조건의 실제 C1 retry 1회 범위를 승인한다. 승인 전 실제 주행은 하지 않는다.**
+
+sensor/GT 독립 elapsed≥1초 연결 및 Windows/WSL322/322 PASS. retry01은20샘플·0.950000014초이므로 새 기준 FAIL, 원본 보존. 새 코드의 실제 추가 cycle/촬영 종료/정리·복원은 미실행. 기존 서버 감시 로그에 종료 관측이 추가됐으므로 승인된 실제 retry 전 서버 준비 상태 확인도 필요하다. docs/M2_C1_STOP_DURATION_INTEGRATION_2026-09-17.md 참조.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
+# 다음 시작 행동 — elapsed-time 후보 연결 범위 검토 (2026-09-17)
+
+**elapsed-time 후보를 M2-C의 센서 종료 및 독립 GT 평가에 연결하는 최소 변경 범위를 검토한다. 실제 재주행은 아직 하지 않는다.**
+
+수치 비교/StopDuration 후보/후처리/Windows·WSL310개 검증은 PASS. 기존 live 종료는 아직20샘플 기준이다. 연결 시 센서 timestamp 차이≥1.0s, 조건 이탈 reset, sample count 진단, GT 타이머 분리를 유지할 것. M1 과거 결과/평가를 변경하지 않는다. retry01은0.950000014s로 연속1초 PASS로 올릴 수 없으며 후속 raw도 없다. 이번 단계의 새 actual run은0회다. docs/M2_C1_VALIDATION_SEMANTICS_2026-09-17.md 참조.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
+# 다음 시작 행동 — retry 사후 판정 검토 (2026-09-17)
+
+**사후 수치 비교 오류와20주기정지/연속1초실측의 판정 차이를 검토한다. 추가 주행이나 코드 수정은 아직 수행하지 않는다.**
+
+retry01 실제 주행은 raw FIRST_RUN_PASS/exit0이나 보조 분석의 exact float 비교 오류와 연속1초 실측 미확인으로 종합 검증은 미완료다. 수치 차이는 최대2.78e-16, 기존 판정 항목은 동일. 기존20cycle 계약은 통과했고 정지 샘플 timestamp span은0.95s다. 기준을 임의 변경하거나 FAIL 원본을 덮어쓰지 않는다. docs/M2_C1_RETRY01_2026-09-17.md 및 retry-assessment.json을 먼저 검토할 것. 실제 추가 retry/반복/±편차/N1/fault는 NOT_RUN.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
+# 다음 시작 행동 — recovery 검토 후 동일 N0 retry (2026-09-17 최종 후속)
+
+**M2-C1 최초 FAIL의 termination/evidence 복구 결과를 검토한 뒤, 동일 N0 조건의 C1 retry 1회를 수행한다.**
+
+이번 작업에서 실제 retry는 NOT_RUN. probe/recovery8개/Windows290개/WSL290개 모두 PASS하고 원본472파일 해시가 일치했다. 실제 재주행은 별도 승인 후 진행하며, 실제 촬영 callback queue drain·종료/cleanup·복원·최상위 저장을 확인해야 한다. 오프라인 PNG 예산 확인은 원본의 종료 프레임까지인223장에 대한 분석이며 실제 새 촬영 결과가 아니다. 상세는 recovery 보고서 최종 후속 절과 results/m2/m2c1-recovery-20260917-03/recovery-result.json.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
+# 다음 시작 행동 — 추가 replay 검증 보조 코드 확인 (2026-09-17 후속)
+
+**추가 replay 보조 검증의 직렬화 비교 오류와 미검증 assertion부터 재개한다. 실제 C1 retry는 아직 수행하지 않는다.**
+
+기존5실패/recovery8개/Windows290개/WSL290개는 모두 PASS. 기본 raw replay도 PASS했다. 추가 offline-isolation-probe.py의35행에서 메모리 tuple과 JSON list를 직접 비교해 중단됐다. 실행 코드의 실패로 단정하지 않으며 촬영 종료·top-level persistence의 뒤따르는 probe 확인은 미완료다. 보조 비교만 검토한 뒤 별도 output으로 미검증 항목을 확인할 것. 현재 원본472개 해시 일치, production 코드 불변. 상세는 recovery 보고서 후속 절을 참조한다.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
+# 다음 시작 행동 — recovery 미완료 지점 재개 (2026-09-17 종료 인계)
+
+**현재 recovery 실패/미검증 지점부터 재개한다. 실제 C1 retry는 아직 수행하지 않는다.**
+
+먼저 새 Windows 회귀5실패(종점 경계 target의 정확한0 기대1건, JSON tuple/list 비교4건)를 검토한다. 오늘은 자동 수정/재시험을 하지 않았다. WSL 전체 회귀와 최초 C1 raw offline replay는 아직 NOT_RUN이다. 모든 기준·기존 실패원본을 유지한다.
+
+상세: docs/M2_C1_RECOVERY_2026-09-17.md. 실제 CARLA 재시도·N1/N2·튜닝으로 넘어가지 않는다.
+
+---
+아래는 당시 다음 행동을 보존한다.
+
+# 다음 행동 — C1 최초 실패의 최소 수정안 검토 (2026-09-17)
+
+실제 시험1회는 FAIL이며 자동 수정/재시도를 하지 않았다. C0 센서 Controller는 종점 정지했지만 새 C1 종료·기록 경로의 projection hint 누락으로 종료하지 못했다. 촬영예산 초과와 사후 SIGINT의 outer결과 저장 누락도 보존한다.
+
+**다음 작업1개:** 센서 종료/실제 target 로그에 순차 hint를 공유하고 GT평가에는 독립 hint를 유지하는 최소 변경안과 사후 검사 중단에도 결과 저장을 보장하는 회귀 시험안을 검토한다. 현재 코드를 즉시 바꾸거나 CARLA 재실행하지 않는다.
+
+다음 작업 시작 문장: “C1 첫 실패 원본을 기준으로 projection hint와 사후 결과 저장의 최소 수정안·다중 구간 회귀 시험안을 정리해 줘. 아직 실제 주행은 하지 마.”
+
+---
+아래는 과거 다음 행동을 보존한다.
+
 # 현재 다음 행동 — M2-C0 최종 WSL 회귀 확인 (2026-09-17)
 
 **다음 작업1개:** 승인서비스가 사용 가능할 때 현재 코드를 변경하지 않고 WSL 전체268개 회귀만 실행한다. 최종 Windows268 PASS, WSL은 직전267 PASS이며 마지막 요약 명칭 보완+신규1개를 포함한 실행은 capacity 차단으로 NOT_RUN이다.
