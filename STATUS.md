@@ -1,3 +1,23 @@
+# C4 결과 승인 / C5 실행 준비 — 2026-09-17
+
+C4 N1 첫 주행 PASS 유지. audit 범위 수정 및 seed 전달 준비 검증 완료: Windows/WSL339/339 PASS. C5 R2 seed3042 / R3 seed4042는 사전 고정, 현재 NOT_RUN. 상세 docs/M2_C5_PREFLIGHT_2026-09-17.md.
+
+---
+아래는 당시 기록을 보존한다.
+
+# 최신 상태 — M2-C4 N1 최초 센서 폐루프 (2026-09-17)
+
+**M2-C4 first N1 synthetic-noise sensor closed-loop run PASS; repeated N1 validation NOT_RUN**
+
+- N1 canonical B2 설정·holdout Gate 재확인,seed2042는C2와동일. profile전달/허용목록/표기만최소연결,Windows/WSL333/333 PASS.
+- actual1회/exit0,INITIALIZING1/READY434/invalid0/GTfallback0. 순항MAE0.396179m/s,횡RMSE0.001206m,종점0.249077m,충돌0.
+- Sensor정지1.000000015s/GT1.350000020s,PNG227/107705888bytes,저장·cleanup·복원PASS,잔존actor0.
+- 보조역사해시검사는승인된m2_readiness profile변경1건으로FAIL. 원본검사를보존하고읽기대조로raw증거불변/실행후코드불변을확인. [상세](docs/M2_C4_N1_FIRST_RUN_2026-09-17.md).
+- N1한번의가능성확인뿐이며반복/heading잡음/실제fault/Ctrl+C/곡선미검증. M2전체완료아님. commit/push/Notion0.
+
+---
+아래는당시상태기록을그대로보존한다.
+
 # 최신 안내 — 팀 공유 milestone / C3 보존 (2026-09-17)
 
 **M2-C3 N0 ±0.5m sensor closed-loop recovery 2/2 PASS 유지. M2 전체 완료 아님.**

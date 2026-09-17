@@ -54,7 +54,7 @@ class OffsetEntryTests(unittest.TestCase):
             if text:args+=['--offset',text]
             with self.subTest(text=text),patch.object(sys,'argv',args),patch.object(cli,'execute',return_value={'status':'FIRST_RUN_PASS'}) as run:
                 self.assertEqual(cli.main(),0)
-                run.assert_called_once_with('offline',Path('unused'),offset=expected)
+                run.assert_called_once_with('offline',Path('unused'),offset=expected,profile='N0',seed=2042)
 
 
 if __name__=='__main__':unittest.main()

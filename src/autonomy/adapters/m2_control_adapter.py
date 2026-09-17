@@ -46,9 +46,15 @@ class ControlTap(SensorTap):
 
 
 class M2ControlAdapter(CarlaAdapter):
-    def __init__(self, folder):
+    def __init__(self, folder, *, profile='N0', seed=2042):
+        if profile not in ('N0', 'N1'):
+            raise ValueError('Only N0/N1 closed-loop profiles are supported')
+        if type(seed) is not int or not 0 <= seed <= 2147483647:
+            raise ValueError('Noise seed must be a non-negative signed 32-bit integer')
         super().__init__()
         self.folder = folder
+        self.profile = profile
+        self.seed = seed  # Default preserves C2/C3/C4; C5 varies only this input.
         self.tap = None
         self.provider = None
 
@@ -61,7 +67,7 @@ class M2ControlAdapter(CarlaAdapter):
         specs = []
         for kind, name in (('gnss', 'sensor.other.gnss'), ('imu', 'sensor.other.imu')):
             bp = self._world.get_blueprint_library().find(name)
-            for key, value in attributes('N0', kind, 2042).items():
+            for key, value in attributes(self.profile, kind, self.seed).items():
                 if not bp.has_attribute(key):
                     raise ValueError(f'Unsupported sensor attribute: {name}/{key}')
                 bp.set_attribute(key, value)
@@ -71,7 +77,7 @@ class M2ControlAdapter(CarlaAdapter):
             specs.append(dict(kind=kind, type_id=name, sensor_id=sensor.id,
                               attributes=dict(sensor.attributes), mounting='identity'))
         write_json(self.folder/'sensor-settings.json', dict(map=geo.map_id,
-            georeference=asdict(geo), sensors=specs, noise_spec=specification('N0', 2042),
+            georeference=asdict(geo), sensors=specs, noise_spec=specification(self.profile, self.seed),
             control_origin='SENSOR GNSS+IMU; computed EgoState stamp DERIVED',
             gt_role='independent evaluation and spectator display only'))
         environment['sensor_ids'] = [s.id for s in self._sensors]

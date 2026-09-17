@@ -1,4 +1,4 @@
-"""C1 ONE N0 sensor-only drive. No retries, server manager or automatic extension."""
+"""ONE N0/N1 sensor-only drive. No retries, server manager or automatic extension."""
 import argparse
 from dataclasses import asdict
 import hashlib
@@ -15,6 +15,7 @@ from autonomy.adapters.m2_shadow_adapter import write_json
 from autonomy.m2_entry import assess_entry, load_frozen
 from autonomy.m2_closed_loop import drive, localization_metrics
 from autonomy.shadow_robustness import check_gates
+from autonomy.shadow_profiles import specification
 from autonomy.runner import diagnostic_proof, DIAGNOSTIC_PATH
 from run_m1_direct_recovery import check_evidence
 from autonomy.capture_evidence import defer_capture_interrupt
@@ -39,11 +40,16 @@ def persist_top_result(output, record):
             print(json.dumps(record,allow_nan=False),file=sys.stderr)
 
 
-def execute(host, output, *, offset=0, observer=None, factory=None):
+def execute(host, output, *, offset=0, profile='N0', seed=2042, observer=None, factory=None):
+    if type(seed) is not int or not 0 <= seed <= 2147483647:
+        raise ValueError('Noise seed must be a non-negative signed 32-bit integer')
+    if profile not in ('N0', 'N1') or (profile == 'N1' and offset != 0):
+        raise ValueError('N0 or first N1 normal offset=0 trial required')
     if type(offset) not in (int, float) or offset not in (0, -.5, .5):
         raise ValueError('M2 N0 spawn offset must be 0 or +/-0.5 m')
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
-    record=dict(run_id=output.name,kind='M2-C1 FIRST SENSOR CLOSED LOOP N0',status='FAIL',
+    record=dict(run_id=output.name,kind=('M2-C4 FIRST SENSOR CLOSED LOOP N1' if profile=='N1'
+                else 'M2-C1 FIRST SENSOR CLOSED LOOP N0'),status='FAIL',
                 errors=[],drive_attempts=0,started_at=now(),host=host,port=2000,
                 repeated_validation='NOT_RUN',sensor_control=True,
                 control_origin='GNSS/IMU SENSOR -> DERIVED EgoState; no GT fallback')
@@ -53,7 +59,7 @@ def execute(host, output, *, offset=0, observer=None, factory=None):
         record['errors'].append(dict(stage=where,type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc()))
     try:
         frozen_path=ROOT/'config/m2_entry_gates_v1.json';frozen=load_frozen(frozen_path)
-        assessment=assess_entry(frozen_path,ROOT/'results/m2/m2b2-holdout-N0-analysis/metrics.json')
+        assessment=assess_entry(frozen_path,ROOT/f'results/m2/m2b2-holdout-{profile}-analysis/metrics.json',profile=profile)
         record['entry']=asdict(assessment)
         if not assessment.passed:raise ValueError(f'Entry evidence blocked: {assessment.reasons}')
         scope=json.loads((ROOT/'config/m2_c0_scope.json').read_text(encoding='utf-8'))
@@ -64,8 +70,9 @@ def execute(host, output, *, offset=0, observer=None, factory=None):
         if config['map']!='Town02' or config['dt']!=.05 or abs(config['cruise_speed_mps']-20/3.6)>1e-12:
             raise ValueError('Operating condition mismatch')
         record['collision_proof']=diagnostic_proof(DIAGNOSTIC_PATH,'Town02')
-        record['condition']=dict(map='Town02',speed_kmh=20,offset_m=offset,capture=True,profile='N0',
-            seed=2042,dt=.05,sensor_tick=0,speed_estimator='2D',route_sha256=scope['route_file_sha256'])
+        record['condition']=dict(map='Town02',speed_kmh=20,offset_m=offset,capture=True,profile=profile,
+            seed=seed,dt=.05,sensor_tick=0,speed_estimator='2D',route_sha256=scope['route_file_sha256'])
+        record['noise_spec']=specification(profile,seed)
         record['hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('src','scripts','config') for p in sorted((ROOT/folder).rglob('*'))
             if p.is_file() and p.suffix in ('.py','.json')}
@@ -77,7 +84,7 @@ def execute(host, output, *, offset=0, observer=None, factory=None):
         if before['settings']['fixed_delta_seconds'] is not None:raise ValueError('Unexpected baseline delta')
         record['last_successful_stage']=stage
         stage='sensor_drive'
-        adapter=(factory or M2ControlAdapter)(output/'sensors')
+        adapter=(factory or (lambda folder: M2ControlAdapter(folder,profile=profile,seed=seed)))(output/'sensors')
         adapter.connect(host)
         record['drive_attempts']=1
         write_json(output/'started.json',record)
@@ -120,7 +127,7 @@ def execute(host, output, *, offset=0, observer=None, factory=None):
                 try:
                     collector=json.loads((output/'sensors/collector.json').read_text())
                     metrics=localization_metrics(rows,collector,record.get('cleanup',{}),
-                        record.get('restoration',{}),result['status']=='COMPLETED')
+                        record.get('restoration',{}),result['status']=='COMPLETED',profile=profile,seed=seed)
                     write_json(output/'localization-metrics.json',metrics)
                     record['localization_gate']=check_gates(metrics,frozen)
                     record['evaluation']=result.get('evaluation')
@@ -155,10 +162,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--host',required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--profile',choices=('N0','N1'),default='N0',help='Existing B2 profile; N1 normal offset=0 only')
+    p.add_argument('--seed',type=int,default=2042,help='GNSS and IMU noise seed; default preserves C4')
     p.add_argument('--offset',type=float,choices=(0,-.5,.5),default=0,
                    help='Spawn displacement along the fixed Route normal, in metres')
     a=p.parse_args()
-    r=execute(a.host,a.output,offset=a.offset)
+    r=execute(a.host,a.output,offset=a.offset,profile=a.profile,seed=a.seed)
     print(json.dumps(r,allow_nan=False),flush=True)
     return 0 if r['status']=='FIRST_RUN_PASS' else 1
 

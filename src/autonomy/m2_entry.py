@@ -37,16 +37,16 @@ def _finite_tree(value):
 def assess_entry(frozen_path, metrics_path, *, profile='N0'):
     """Read saved aggregate validation evidence, not a live GT control input.
 
-    B2 check_gates is reused without changing any thresholds. C0 restricts the
-    first operational condition to N0 even though B2 also evaluated N1.
+    B2 check_gates is reused without changing any thresholds. C4 admits N1
+    with its own matching holdout evidence; N2 remains excluded.
     """
     checks = {}; reasons = []
     try:
         frozen = load_frozen(frozen_path)
         metric = json.loads(Path(metrics_path).read_text(encoding='utf-8'))
         if not _finite_tree(metric):raise ValueError('Non-finite evidence')
-        if profile != 'N0' or metric['noise']['profile'] != profile:
-            raise ValueError('First M2-C condition is N0 only; N1 requires later approval')
+        if profile not in ('N0', 'N1') or metric['noise']['profile'] != profile:
+            raise ValueError('N0/N1 matching holdout profile required; N2 excluded')
         if metric['noise']['seed'] not in frozen['holdout_seeds']:
             raise ValueError('Independent holdout evidence required')
         if metric['gate_sha256'] != FROZEN_SHA256:

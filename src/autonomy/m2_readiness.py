@@ -103,8 +103,8 @@ class SensorControlDryRun:
     def __init__(self, provider, route, controller, assessment, frozen_path, start_clock):
         if (type(assessment) is not EntryAssessment or not assessment.passed
                 or not assessment.checks or not all(value is True for _,value in assessment.checks)
-                or assessment.profile != 'N0' or assessment.gate_sha256 != FROZEN_SHA256):
-            raise ValueError('N0 Entry evidence must pass before dry-run arming')
+                or assessment.profile not in ('N0', 'N1') or assessment.gate_sha256 != FROZEN_SHA256):
+            raise ValueError('N0/N1 Entry evidence must pass before dry-run arming')
         if type(provider) is not SensorEgoProvider or type(controller) is not Controller or type(route) is not Route:
             raise TypeError('Explicit sensor provider and existing Controller required')
         self.provider, self.route, self.controller = provider, route, controller

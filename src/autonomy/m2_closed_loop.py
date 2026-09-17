@@ -1,4 +1,4 @@
-"""One N0 sensor closed-loop; C0 candidates actuated, GT only logged/supervised."""
+"""One sensor closed-loop; C0 candidates actuated, GT only logged/supervised."""
 from dataclasses import asdict
 import hashlib
 import json
@@ -72,7 +72,7 @@ def check_capture_budget(folder):
     return used
 
 
-def localization_metrics(rows, collector, cleanup, restoration, completed):
+def localization_metrics(rows, collector, cleanup, restoration, completed, *, profile='N0', seed=2042):
     ready = [r for r in rows if r['localization']['status']=='READY']
     pos=[]; yaw=[]; speed=[]; age=[]; frames=[]; stops=[]
     for r in ready:
@@ -95,7 +95,7 @@ def localization_metrics(rows, collector, cleanup, restoration, completed):
         collector_contract='PASS' if ready and not invalid and not any(collector['counts'].values()) else 'FAIL',
         cleanup_ok=cleanup.get('ok'), restoration_ok=restoration.get('ok'),
         capture_status='COMPLETED' if completed else 'INCOMPLETE',
-        noise={'profile':'N0','seed':2042}, speed_reference='independent GT 3D velocity magnitude')
+        noise={'profile':profile,'seed':seed}, speed_reference='independent GT 3D velocity magnitude')
     return metric
 
 

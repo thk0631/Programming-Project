@@ -558,3 +558,44 @@ README와 docs/00_START_HERE~06_TEAM_WORKFLOW를 추가/정리했다. M1 GT → 
 원본 상세 문서·과거 FAIL/PASS는 수정하지 않았다. GitHub에서 접근 가능한 tracked 보고서만 안내 링크로 사용하고,로컬 C1 개별 보고서 및 raw 증거는 임의 추가하지 않았다. 신규 clone의 실제 실행에는 로컬 Entry/충돌 증거가 필요하다는 제약과 미확정 팀 리뷰/권한/원본백업 규칙을 남겼다.
 
 다음 기술 검증은 N1 synthetic noise/offset0 sensor closed-loop1회이며 NOT_RUN이다. 현재 N0 고정 경로의 최소 연결·회귀 범위는 다음에 검토한다. 이번 안내문서는 별도 `Add team onboarding and M2 progress guide` commit으로 보존한다.
+
+
+## 2026-09-17 — C4 N1 최초 센서 폐루프1회
+
+# 최신 상태 — M2-C4 N1 최초 센서 폐루프 (2026-09-17)
+
+**M2-C4 first N1 synthetic-noise sensor closed-loop run PASS; repeated N1 validation NOT_RUN**
+
+- N1 canonical B2 설정·holdout Gate 재확인,seed2042는C2와동일. profile전달/허용목록/표기만최소연결,Windows/WSL333/333 PASS.
+- actual1회/exit0,INITIALIZING1/READY434/invalid0/GTfallback0. 순항MAE0.396179m/s,횡RMSE0.001206m,종점0.249077m,충돌0.
+- Sensor정지1.000000015s/GT1.350000020s,PNG227/107705888bytes,저장·cleanup·복원PASS,잔존actor0.
+- 보조역사해시검사는승인된m2_readiness profile변경1건으로FAIL. 원본검사를보존하고읽기대조로raw증거불변/실행후코드불변을확인. [상세](docs/M2_C4_N1_FIRST_RUN_2026-09-17.md).
+- N1한번의가능성확인뿐이며반복/heading잡음/실제fault/Ctrl+C/곡선미검증. M2전체완료아님. commit/push/Notion0.
+
+
+N0대비noise만변경했다. 기존고정Gate/Controller/Localization/정지/복원알고리즘불변. 보조audit FAIL을수정하거나재실행하지않고별도근거로승인된코드변경과raw보존을구분했다. 다음은결과검토이며반복/N1편차/N2/fault/Ctrl+C는실행하지않았다.
+
+
+## 2026-09-17 C4 checkpoint / C5 준비
+
+
+
+과거 보호목록은 raw 증거와 live source/config가 섞여 있었다. 승인된 m2_readiness.py의 N0/N1 허용목록 변경을 raw 손상처럼 판정한 것이 직접 원인이다. 기존 digest를 바꾸지 않고 2,120개 증거와 7개 개발 파일을 분리했다. 증거 변경 0; 개발 파일의 과거 차이는 Git diff로 보고하며, 테스트 후 실행 코드 해시는 별도로 동결한다. 소스 변경 검사를 없애지 않는다.
+
+새 scripts/evidence_scope.py는 unknown 경로도 보호하고, raw 누락/변경 또는 실행 후 코드 변경이면 실패한다. scripts/assess_m2_n1.py는 C4 사후 판정을 그대로 재사용하며 이 분리를 적용한다. C4 원본 audit는 덮어쓰지 않는다.
+
+## Seed 전달 준비
+
+기존 진입점/adapter/metrics에 있던 seed 2042 고정을 기본값 2042인 명시적 인자로 전달한다. CLI --seed → condition/noise_spec → GNSS/IMU attributes → 평가 metadata로 이어진다. seed 외 noise amplitude, estimator, Controller, Route, elapsed stop, READY/ABORT 및 고정 Gate는 변경하지 않는다. 전체 주행 함수와 주요 알고리즘의 AST/본문 불변을 확인했다.
+
+R1=C4 seed2042, R2=3042, R3=4042를 실행 전에 확정한다. R2 실패 시 R3는 NOT_RUN. 실제 R2/R3 결과는 이 checkpoint에 포함하지 않는다. 현재 준비 시점 R2/R3 NOT_RUN.
+
+## 오프라인 회귀
+
+- audit 및 profile/seed: 13/13 PASS
+- Windows Python 3.12.14: 339/339 PASS, 5.170초, exit0
+- WSL Ubuntu22.04.5 Python3.10.12: 339/339 PASS, 28.876초, exit0
+- C4 canonical B2 N1 definition 및 frozen Gate 불변
+- 모든 원본 digest 보존, 새로운 보호 구분만 생성
+
+C4 상세 보고/경량 summary/239파일 manifest를 보존한다. PNG/raw 로그는 Git에 넣지 않는다. 다른 기존 modified/untracked는 제외한다.
