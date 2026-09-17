@@ -1,3 +1,16 @@
+# 최신 안내 — 팀 공유 milestone / C3 보존 (2026-09-17)
+
+**M2-C3 N0 ±0.5m sensor closed-loop recovery 2/2 PASS 유지. M2 전체 완료 아님.**
+
+- C3 관련9파일 checkpoint `aeed1e0c351b356d04559e85859a25e681fc2c8f` / `M2-C3 validate N0 lateral offset recovery`, 정상FF push 후 local/remote main 일치.
+- Windows/WSL326/326 PASS 로그와 시험 당시 코드·테스트 해시 일치를 확인했다. 이번 안내 작업에서 코드/테스트 수정·테스트 재실행·CARLA/WSL 실행·Notion수정0.
+- README와 docs/00~06에 팀원용 안내 계층을 추가했다. 기존 상세 기록/FAIL/PASS/원본을 보존하고,새 clone에 로컬 raw 증거가 없다는 한계를 명시한다.
+- 현재 요약은 [CURRENT_STATUS](docs/03_CURRENT_STATUS.md),처음 읽기는 [START_HERE](docs/00_START_HERE.md).
+- 다음 기술 검증: **N1 synthetic noise 조건에서 정상 offset0 sensor closed-loop 1회**. 아직 NOT_RUN. 현재 N0 고정 진입점의 최소 연결 범위와 중단 조건을 먼저 확인해야 한다. 이번에는 구현·실행하지 않았다.
+
+---
+아래는 당시 상태 기록을 그대로 보존한다.
+
 # 최신 상태 — M2-C3 N0 ±0.5m 복구 2/2 PASS (2026-09-17)
 
 **M2-C3 N0 ±0.5m sensor closed-loop recovery 2/2 PASS**

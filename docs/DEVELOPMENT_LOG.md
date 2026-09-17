@@ -547,3 +547,14 @@ min/mean/max/표준편차를계산했고핵심주행지표는세run동일했다.
 
 
 실제 GT 복구 시각: +0.5m=1.850000028s, -0.5m=1.850000028s; 내부 기준,공식 수업 기준 아님. Route를 옮기지 않고 spawn만 법선방향 이동했다. 새 실제 실행은 총2회이며 추가시험 없이 중지했다.
+
+
+## 2026-09-17 — C3 checkpoint와 팀원용 중간 milestone 안내
+
+C3 승인 후 관련9파일만 `aeed1e0c351b356d04559e85859a25e681fc2c8f`로 commit/push했다. 기존 unrelated 변경은 제외하고 Windows/WSL326/326 PASS 당시 코드/테스트 hash와 현재 상태가 같음을 확인했다. 이번 작업은 테스트·CARLA·WSL 재실행,코드/테스트 변경,Notion수정 없이 기록만 수행했다.
+
+README와 docs/00_START_HERE~06_TEAM_WORKFLOW를 추가/정리했다. M1 GT → 조교 면담/팀 Sensor-first 결정 → M2 Shadow/잡음Gate → C1 FAIL/복구/정지 의미 → retry02 → C2 정상3/3 → C3 편차2/2의 이유와 근거를 연결했다. GT의 평가 역할과 기존 중단 감독을 함께 명시하며 M2전체 완료·현실정확도·N1 폐루프 성공을 주장하지 않는다.
+
+원본 상세 문서·과거 FAIL/PASS는 수정하지 않았다. GitHub에서 접근 가능한 tracked 보고서만 안내 링크로 사용하고,로컬 C1 개별 보고서 및 raw 증거는 임의 추가하지 않았다. 신규 clone의 실제 실행에는 로컬 Entry/충돌 증거가 필요하다는 제약과 미확정 팀 리뷰/권한/원본백업 규칙을 남겼다.
+
+다음 기술 검증은 N1 synthetic noise/offset0 sensor closed-loop1회이며 NOT_RUN이다. 현재 N0 고정 경로의 최소 연결·회귀 범위는 다음에 검토한다. 이번 안내문서는 별도 `Add team onboarding and M2 progress guide` commit으로 보존한다.

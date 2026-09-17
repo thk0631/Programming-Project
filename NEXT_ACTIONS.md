@@ -1,3 +1,14 @@
+# 다음 기술 작업 — N1 단일 센서 폐루프 검증 (2026-09-17)
+
+**N1 synthetic noise 조건에서 정상 offset0 sensor closed-loop 1회. 현재 NOT_RUN.**
+
+C2 N0 정상3/3 및 C3 ±0.5m2/2 중간 milestone은 보존했다. 현재 M2 실행 진입점/Entry 검사/센서 adapter는 N0 고정이므로,N1 실행 전 최소 연결 변경 범위·고정profile/seed·회귀·중단 조건을 검토한다. 기존 N0 명령에 없는 CLI 인자를 추가한 것처럼 안내하거나 N1 시험으로 부르지 않는다. 이번 문서 정리에서 N1 구현·실행은 하지 않았다.
+
+팀원은 [README](README.md) → [START_HERE](docs/00_START_HERE.md) → [구조](docs/01_PROJECT_OVERVIEW.md) → [발전 과정](docs/02_PROGRESS_TIMELINE.md) → [현재 상태](docs/03_CURRENT_STATUS.md)를 먼저 읽는다.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
 # 다음 시작 행동 — C3 편차 복구 결과 검토 (2026-09-17)
 
 **C3 ±0.5m 2/2 결과를 검토하고 N1 진입 전 위험과 다음 검증 범위를 결정한다. 승인 없는 추가 실제 주행은 하지 않는다.**
