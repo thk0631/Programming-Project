@@ -1,3 +1,21 @@
+# 다음 시작 행동 — N0 3/3 결과 검토 (2026-09-17)
+
+**N0 3/3 결과를 검토하고 다음 센서 폐루프 검증 범위 하나를 결정한다. 자동 추가 주행은 하지 않는다.**
+
+기존retry02 + R2/R3 각각1회 모두PASS. 동일checkpoint77c3523,조건/코드불변. Sensor/GT각1.0000000149011612초,세run저장·cleanup·복원PASS. 이번결과미commit/미push. 센서폐루프±편차/N1/fault/Ctrl+C/곡선은미검증이다. docs/M2_C2_N0_REPEATED_VALIDATION_2026-09-17.md부터검토한다.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
+# 다음 시작 행동 — retry02 결과 검토 (2026-09-17)
+
+**retry02 결과를 검토하고 동일 N0 조건 반복 검증의 범위를 결정한다. 자동 추가 주행은 하지 않는다.**
+
+checkpoint77c3523push완료,actualretry02한번RETRY_PASS. sensor/GT각1.0000000149011612s,427cycle,PNG223,저장·cleanup·복원PASS. 새결과는미commit/미push. 동일코드반복/N1/편차/Ctrl+C/fault확장NOT_RUN. docs/M2_C1_RETRY02_2026-09-17.md부터확인한다.
+
+---
+아래는 당시 다음 행동을 그대로 보존한다.
+
 # 다음 시작 행동 — elapsed-time 통합 결과 검토 (2026-09-17)
 
 **elapsed-time 통합 결과를 검토한 뒤 동일 N0 조건의 실제 C1 retry 1회 범위를 승인한다. 승인 전 실제 주행은 하지 않는다.**

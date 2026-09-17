@@ -1,3 +1,31 @@
+# 최신 상태 — M2-C2 N0 반복 센서 폐루프 3/3 PASS (2026-09-17)
+
+**M2-C2 N0 sensor closed-loop repeated validation 3/3 PASS**
+
+- checkpoint `77c3523a49637405115e2685adc1b1aacfa2e7c0` 코드/조건 유지. 기존 retry02=R1 보존 후 R2/R3를 각각1회 실행하여 둘 다 PASS/exit0. 추가 실행2회,재시도0.
+- 각 INITIALIZING1/READY426/invalid0/GTfallback0,progress89.760490m/segment44/427cycle. Sensor·GT 각각1.0000000149011612초 정지.
+- 세 run의 순항MAE0.394492799m/s,횡RMSE0.001288763m,종점0.248092725m,최종속도0/충돌0. N0 고정조건 내 핵심 run 간 변동0,현실환경 일반화 금지.
+- 각 PNG223/목록일치/200MiB이내/JSON저장/cleanup/복원PASS/잔존actor0. R2→R3 상태비교PASS,새 process·provider·hint·timer,센서ID분리확인.
+- 최초FAIL/retry01FAIL/R1PASS 원본 해시 보존. 이번commit/push/Notion0,실행코드변경0. [비교 보고서](docs/M2_C2_N0_REPEATED_VALIDATION_2026-09-17.md).
+- 다음1개: N0 3/3 결과를 검토하고 다음 센서 폐루프 검증 범위 하나를 결정한다. ±편차/N1/fault/Ctrl+C 자동진행 없음. M2 전체완료 아님.
+
+---
+아래는 당시 상태 기록을 그대로 보존한다.
+
+# 최신 상태 — C1 N0 retry02 elapsed-time 실제 검증 PASS (2026-09-17)
+
+**M2-C1 N0 retry02 PASS with elapsed-time stop validation; repeated validation NOT_RUN**
+
+- checkpoint17파일 `77c3523a49637405115e2685adc1b1aacfa2e7c0`, normal FF push/local remote일치. Windows/WSL322/322재확인. unrelated/과거run증거제외.
+- 실제retry02정확히1회/exit0/종합RETRY_PASS. INITIALIZING1/READY426/invalid0/GTfallback0,progress89.760490m,segment44,427cycle종료.
+- sensor와독립GT각각21샘플·**1.0000000149011612s**,elapsed기준충족후종료. speedMAE0.394493m/s,lateralRMSE0.001289m,endpoint0.248093m,finalspeed0,collision0.
+- PNG223/inventory223/105,231,063bytes,저장/cleanup/복원PASS,잔존actor0,Town02/async/rendered유지. finalizer기존큐drain은유지되며추가bytes0.
+- 최초FAIL472개/retry01원본236개보존. 이번결과·보고서는미commit/미push,Notion0,추가주행0. [상세](docs/M2_C1_RETRY02_2026-09-17.md).
+- 다음1개: retry02결과를검토하고동일N0반복검증범위를결정한다. M2전체완료가아니다.
+
+---
+아래는 당시 상태 기록을 그대로 보존한다.
+
 # 최신 상태 — C1 elapsed-time 정지 기준 통합 (2026-09-17)
 
 **M2-C1 elapsed-time stop criterion integrated and offline validated; actual retry NOT_RUN**

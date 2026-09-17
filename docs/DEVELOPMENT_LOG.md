@@ -506,3 +506,28 @@ C0 후속 WSL268/268 PASS(19.534s) 확인, 관련16파일 c783acb 정상FFpush. 
 
 
 종료 전 후속 확인: 기존 서버 감시 로그에 PID23632 EXIT_OBSERVED가 추가됨. 이전101바이트 해시가 현재 로그 prefix와 정확히 일치한다. 최종 보호719/720 동일+감시로그1개 append, 최초 FAIL472개 및 실제 retry 원본 불변. 종료 주체/원인 미확정, 이번 작업 서버 조작0. 오프라인 회귀 결과와 분리해 기록한다.
+
+
+### 2026-09-17 C1 N0 retry02 — elapsed-time 실제 검증 PASS
+
+Windows/WSL322/322재확인후C1관련17파일만77c3523checkpoint/normalFFpush. sandboxHTTPS helper조회실패는승인된Git실행권한으로읽기조회성공,설치·설정변경없음. 기존unrelated/과거FAIL·run원본제외.
+
+기존고정launcher서버1회PID16000,초기Town10HD_Opt에서기존APIload1회Town02준비. 이후코드변경없이retry02정확히1회. 센서제어427cycle,READY426/invalid0,progress89.760490/segment44. sensor/GT독립21샘플·1.0000000149011612초. runtimeFIRST_RUN_PASS/exit0,별도원본재계산RETRY_PASS/failure_kind=null.
+
+speedMAE0.394493,lateralRMSE0.001289,endpoint0.248093,finalspeed0,collision0. PNG223/105231063bytes/목록일치,topJSON/cleanup/복원PASS,actor0,Town02async/rendered. 종료이후촬영frame0,기존finaldrain호출추가bytes0. 최초FAIL472/retry01원본236파일해시일치. 실제추가주행/실행코드수정/결과commit·push/Notion0. 서버종료원인추정안함. 상세M2_C1_RETRY02_2026-09-17.md.
+
+M2-C1 N0 retry02 PASS with elapsed-time stop validation; repeated validation NOT_RUN
+
+다음1개: retry02결과를검토하고동일N0반복검증범위를결정한다.
+
+
+### 2026-09-17 M2-C2 N0 반복 센서 폐루프 검증 3/3 PASS
+
+R1 retry02 원본235개 및 상세/평가/manifest 보존. HEAD77c3523을 유지해 동일 코드 조건을 명확히 했으며 결과용 commit/push는 생략했다. 기존 서버16000 재사용, Town02/async/rendered/actor0 확인 후 R2를1회 실행했다. 독립 판정PASS·콜백정리·복원·새 초기화 확인 후 R3도1회 실행해PASS. 추가시험0,코드수정0,Notion0.
+
+각INITIALIZING1/READY426/invalid0/GTfallback0,427cycle,progress89.760490/segment44. Sensor/GT각1.0000000149011612초. 순항MAE0.394492799,횡RMSE0.001288763,종점0.248092725,속도0,충돌0. 각PNG223/목록일치/예산이내/JSON/cleanup/복원PASS,actor0. 독립Python과새센서ID,R2after→R3before동일snapshot으로상태유출미관찰.
+
+min/mean/max/표준편차를계산했고핵심주행지표는세run동일했다. N0고정조건반복성만의미하며현실센서강건성으로일반화하지않는다. 최초FAIL/retry01FAIL/R1PASS과거원본유지. 상세M2_C2_N0_REPEATED_VALIDATION_2026-09-17.md,경량M2_C2_N0_SUMMARY_2026-09-17.json.
+
+최종: M2-C2 N0 sensor closed-loop repeated validation 3/3 PASS.
+다음1개: 결과검토후다음센서폐루프검증범위하나결정. ±편차/N1/fault/Ctrl+C 자동진행없음.
