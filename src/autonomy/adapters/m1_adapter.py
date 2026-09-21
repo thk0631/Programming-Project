@@ -4,6 +4,7 @@ import queue
 import time
 from ..capture_evidence import defer_capture_interrupt, validate_png
 from ..final_capture import CaptureLedger
+from .route_map_validation import validate_route_map
 from ..types import (ControlCommand,EgoState,Point,Stamp,Source,
                      LeadVehicleObservation,TrafficSignalObservation,Signal)
 
@@ -73,13 +74,8 @@ class CarlaAdapter:
         stops=[]
         for signal in traffic.filter('traffic.traffic_light*'):stops.extend(signal.get_stop_waypoints())
         self._route_lanes={(p['road_id'],p['lane_id']) for p in config['route']}
-        for p in config['route']:
-            loc=c.Location(x=p['x_m'],y=-p['y_m'],z=p['z_m'])
-            wp=self._road_map.get_waypoint(loc,project_to_road=False)
-            if (wp is None or wp.is_junction or wp.road_id!=p['road_id'] or wp.lane_id!=p['lane_id']
-                    or wp.transform.location.distance(loc)>.15 or abs(wp.lane_width-p['lane_width_m'])>.05):
-                raise RuntimeError('Route map mismatch')
-            if any(loc.distance(stop.transform.location)<8 for stop in stops):raise RuntimeError('Signal boundary near route')
+        self.metadata['route_map_validation']=validate_route_map(
+            self._road_map,config['route'],c.Location,stops)
         p=config['route'][0]
         transform=c.Transform(c.Location(x=p['x_m']-math.sin(p['yaw_rad'])*offset,
             y=-(p['y_m']+math.cos(p['yaw_rad'])*offset),z=p['z_m']+.5),c.Rotation(yaw=-math.degrees(p['yaw_rad'])))

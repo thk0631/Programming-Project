@@ -16,8 +16,8 @@ def now():
     return datetime.now().astimezone().isoformat()
 
 
-def validate_snapshot(data):
-    if (data['client_version'], data['server_version'], data['map']) != ('0.9.16', '0.9.16', 'Town02'):
+def validate_snapshot(data, *, expected_map='Town02'):
+    if (data['client_version'], data['server_version'], data['map']) != ('0.9.16', '0.9.16', expected_map):
         raise ValueError('Session version/map mismatch')
     if set(data['actors']) != {'vehicle.*', 'walker.*', 'sensor.*'} or any(data['actors'].values()):
         raise ValueError('Session actors remain')
@@ -30,9 +30,9 @@ def validate_snapshot(data):
         raise ValueError('Invalid numeric snapshot')
 
 
-def compare_snapshots(before, after):
-    validate_snapshot(before)
-    validate_snapshot(after)
+def compare_snapshots(before, after, *, expected_map='Town02'):
+    validate_snapshot(before, expected_map=expected_map)
+    validate_snapshot(after, expected_map=expected_map)
     distance = math.sqrt(sum((before['view']['location'][k] - after['view']['location'][k])**2
                              for k in ('x', 'y', 'z')))
     angle = max(abs((before['view']['rotation'][k] - after['view']['rotation'][k] + 180) % 360 - 180)
@@ -40,7 +40,7 @@ def compare_snapshots(before, after):
     checks = {'settings': before['settings'] == after['settings'],
               'weather': all(abs(before['weather'][k] - after['weather'][k]) < 1e-5 for k in WEATHER),
               'position_error_m': distance, 'angle_error_deg': angle,
-              'map': before['map'] == after['map'] == 'Town02'}
+              'map': before['map'] == after['map'] == expected_map}
     checks['ok'] = checks['settings'] and checks['weather'] and checks['map'] and distance < .001 and angle < .001
     return checks
 

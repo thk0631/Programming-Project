@@ -99,7 +99,7 @@ def localization_metrics(rows, collector, cleanup, restoration, completed, *, pr
     return metric
 
 
-def drive(adapter, config, output, assessment, frozen_path, *, offset=0, sleep=time.sleep):
+def drive(adapter, config, output, assessment, frozen_path, *, offset=0, sleep=time.sleep, expected_map='Town02'):
     """Single attempt. Adapter cleanup is ALWAYS owned by caller, including prepare failure."""
     route=Route([Point(p['x_m'],p['y_m'],p['z_m']) for p in config['route']])
     result=dict(status='FAIL', errors=[], collisions=[], images=[], sample_count=0,
@@ -110,7 +110,7 @@ def drive(adapter, config, output, assessment, frozen_path, *, offset=0, sleep=t
     try:
         result['environment']=adapter.prepare(config,offset,True)
         env=result['environment']
-        if (env['map']!='Town02' or env['client_version']!='0.9.16' or env['server_version']!='0.9.16'
+        if (env['map']!=expected_map or env['client_version']!='0.9.16' or env['server_version']!='0.9.16'
                 or env['collision_listening'] is not True):raise ValueError('Environment mismatch')
         start=adapter.clock()
         control=SensorControlDryRun(adapter.provider,route,Controller(env['wheelbase_m'],env['max_steer_rad']),
