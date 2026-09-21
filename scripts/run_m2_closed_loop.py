@@ -41,7 +41,7 @@ def persist_top_result(output, record):
             print(json.dumps(record,allow_nan=False),file=sys.stderr)
 
 
-def execute(host, output, *, offset=0, profile='N0', seed=2042, observer=None, factory=None):
+def execute(host, output, *, offset=0, profile='N0', seed=2042, observer=None, factory=None, driver=None):
     if type(seed) is not int or not 0 <= seed <= 2147483647:
         raise ValueError('Noise seed must be a non-negative signed 32-bit integer')
     if profile not in ('N0', 'N1') or (profile == 'N1' and offset != 0):
@@ -89,7 +89,7 @@ def execute(host, output, *, offset=0, profile='N0', seed=2042, observer=None, f
         adapter.connect(host)
         record['drive_attempts']=1
         write_json(output/'started.json',record)
-        result,rows=drive(adapter,config,output/'run',assessment,frozen_path,offset=offset)
+        result,rows=(driver or drive)(adapter,config,output/'run',assessment,frozen_path,offset=offset)
         record['run_status']=result['status']
         record['sensor_stop']=result.get('sensor_stop')
         record['gt_stop']=result.get('gt_stop')
