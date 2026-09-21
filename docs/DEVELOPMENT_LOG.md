@@ -684,3 +684,9 @@ M2 COMPLETE를 유지하고 별도 Town04 mild curve 실제1회 PASS를 사용�
 README/온보딩/현재 목표·상태/다음 작업과 [새 M3 설계](M3_SCOPE_MULTI_RADAR_2026-09-21.md), 결정 기록만 갱신했다. 모델·센서 사양·지연·gap/TTC·밀도·반복수는 미정이고 Side RGB/LiDAR는 근거 후 재검토다. M2 완료와 curve 실제1회 PASS 및 과거 FAIL/PASS는 변경하지 않았다. 코드·CARLA/API·센서 생성·설치·학습·새 테스트·WSL·Notion 작업은 하지 않았다. 다음 실제 구현 후보는 M3-A 관측/WorldState 계약의 오프라인 기반 하나이며 후속 승인 전이다.
 
 문서 검토: 대상 Markdown10개 내 상대경로167개 존재 및 코드 fence 균형 확인, diff whitespace 검사 통과. 코드/설정/테스트/스크립트와 작업 전 unrelated를 포함한146파일 SHA256 불변 확인. 기존398/398은 과거 시험이며 이번에는 새 테스트를 실행하지 않았다. unrelated 일일기록/51개 untracked와 raw evidence는 선별 대상에서 제외한다.
+
+## 2026-09-21 — M3-A 관측 계약 / WorldState 오프라인 기반
+
+main/73c7a2adfe1db4796d718c06d1c1e763064c1a00에서 사용자 첨부 구현 요청에 따라 시작했다. 시작 local/remote main 일치, staged0, 기존 unrelated modified1/untracked52를 확인하고 보존했다. 새 m3_world.py는 기존 WorldState 하위 타입과 조립 함수를 제공하며 출처·원 측정 시각·coverage·차선별 앞뒤옆·gap/속도 부호를 검사한다. 필수 실패는 예외로 차단하고 UNKNOWN 신호는 기존 Behavior의 보수적 정지 판단에 남긴다. 기존 types/Behavior/Localization/Controller/Route/runner는 변경하지 않았다.
+
+신규 초기48 PASS 후 교차slot 시계 모순과 GT 입력/import 경계 검토를 추가했고 최종50/50 PASS. 관련187/187, Windows3.12.14 전체448/448, WSL Ubuntu22.04.5/Python3.10.12 전체448/448 PASS(exit0). 실제 RGB/Radar/GT 생산자 연결은 미구현이고 CARLA/API/센서생성/모델설치/주행0. M2 및 곡선 성공 이력은 유지한다. [결과](M3_A_OFFLINE_2026-09-21.md), 로그 results/m3/m3a-offline-20260921/. 이번 변경은 미stage/미commit/미push이며 Notion 수정0이다.

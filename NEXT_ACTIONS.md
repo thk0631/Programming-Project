@@ -1,3 +1,10 @@
+# 다음 행동 — M3-B 전방 Shadow 계약 검토
+
+**M3-A 결과를 검토한 뒤, M3-B Front RGB + Front Radar Shadow의 입력·기록·평가 계약을 확정한다.** M3-A 신규50/관련187/Windows·WSL전체448 PASS이며 실제 RGB/Radar Perception은 NOT_RUN / NOT_IMPLEMENTED다. 센서 장착/coverage, 필수 source, association/geometry, callback 시간 처리와 Shadow 지표를 먼저 정한다. 실제 센서·CARLA·모델 설치는 아직 진행하지 않는다. [오프라인 결과와 미결정 항목](docs/M3_A_OFFLINE_2026-09-21.md).
+
+---
+아래는 M3-A 구현 전의 다음 작업 기록이다.
+
 # 다음 행동 — M3-A 관측 계약의 오프라인 기반 (설계 변경 후, 구현 승인 전)
 
 **다음 실제 구현 작업 하나: M3-A의 lane-relative Observation/WorldState 계약과 부재·실패·시간·출처·앞뒤 간격/속도 부호의 오프라인 테스트 기반을 구현한다.** 이번에는 [RGB + Multi-Radar / Route-driven lane-change 설계](docs/M3_SCOPE_MULTI_RADAR_2026-09-21.md)만 갱신했으며 실제 구현은 후속 승인 전이다. 센서 생성·모델 설치·CARLA·M3-B 이후 실행을 먼저 시작하지 않는다. M2 COMPLETE 및 Town04 mild curve 실제1회 PASS는 유지한다.

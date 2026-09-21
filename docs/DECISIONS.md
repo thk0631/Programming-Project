@@ -216,3 +216,9 @@ Core는 신호·앞차 대응 외에 Route를 수행하기 위한 인접 1개 �
 기존 GNSS+IMU에 Front RGB + Front/Left/Right/Rear Radar를 추가하는 **기본 센서 방향만 채택**했다. RGB 의미 식별, Radar 거리/시선 방향 상대속도, 정적 Route/Map과 sensor EgoState의 차선 관련성으로 역할을 나눈다. Side RGB/LiDAR는 필요를 보여주는 Shadow 근거 후 재검토한다. GT는 평가·중단 전용 감독으로 분리하며 동적 객체 정답을 Behavior에 전달하지 않는다.
 
 M3-A~G는 계약 → 전방 Shadow → 신호 → 앞차 → 측후방 Shadow → 차선변경 → 결합 검증이다. 이후 회전 기능 검증을 거쳐 M4 ROS2/OpenSCENARIO와 M5 기능별 반복/통합 Route로 연결한다. 상태 enum, maneuver 경로 생성·이동 중 보호정책, 모델/학습, 센서 사양, association/지연, gap/TTC, 밀도/반복수/roundabout은 아직 미정이다. 구현·실험 완료가 아닌 설계 결정이며 [상세 계획](M3_SCOPE_MULTI_RADAR_2026-09-21.md)에 기록한다.
+
+## 2026-09-21 — M3-A 최소 계약 구현 결정
+
+기존 자료형·판단 규칙 변경 대신 별도 LaneRelativeWorldState(WorldState 하위 타입)와 assemble_world를 추가한다. current lead를 재사용하고 좌/우 front/rear/side를 분리한다. 유효 부재는 coverage와 원 SENSOR 근거가 필요하며 required invalid는 WorldState 없이 예외를 반환한다. UNKNOWN 신호는 GREEN이 아니다. gap은 비음수 차선축 차체 clearance, target−ego 상대속도 및 간격 감소 positive closing helper를 고정한다. 실제 Radar geometry 변환은 미구현이다.
+
+원 MeasurementOrigin을 재사용하고 DERIVED도 SENSOR 근거 및 독립 source 요구사항을 검증한다. 대표 stamp는 최신 원 측정이며 모든 기여 측정의 age/skew를 검사한다. 시간 정책은 명시적 인자로 받고 실측 수치를 고정하지 않는다. 선택적 측면 미제공은 None이지 빈 차선이 아니며, 조립기는 수신 이력 관리나 실제 lane-change 판단을 하지 않는다. 생산자가 거짓 source로 표시하는 GT까지 인증하는 구조는 아니므로 후속 실제 데이터 흐름 감사가 필요하다. [구현/검증 범위](M3_A_OFFLINE_2026-09-21.md).

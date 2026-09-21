@@ -1,3 +1,12 @@
+# 최신 구현 상태 — M3-A 오프라인 기반 (2026-09-21)
+
+**M3-A observation contract and lane-relative WorldState offline foundation PASS**
+
+신규50/50, 관련187/187, Windows Python3.12.14 전체448/448, WSL Ubuntu22.04.5/Python3.10.12 전체448/448 PASS. 기존 자료형과 Behavior를 재사용하는 별도 조립 경계에서 부재/실패·차선 slot·출처/GT 격리·명시적 age/skew 정책을 검증했다. **Actual RGB/Radar perception = NOT_RUN / NOT_IMPLEMENTED**; 실제 runner 연결/차선변경 판단은 미구현이다. M2 COMPLETE와 Town04 mild curve 실제1회 PASS 유지. [M3-A 상세](docs/M3_A_OFFLINE_2026-09-21.md).
+
+---
+아래는 M3-A 구현 전까지의 공식 상태 및 이력이다.
+
 # 공식 현재 상태 — M2 정의 범위 완료 (2026-09-21)
 
 **M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE**
