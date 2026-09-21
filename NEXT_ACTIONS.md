@@ -1,3 +1,10 @@
+# 다음 행동 — M3-B2 callback/ingress/drain 오프라인 경계
+
+**B2 연결 사전 계약을 검토한 뒤, callback bridge + bounded ingress + shutdown/drain coordinator의 순수 Python 오프라인 기반을 구현·검증한다.** B1 두 checkpoint는 push 완료. 실제 Front RGB/Radar 수집 NOT_RUN, actual timing tolerance NOT_YET_DEFINED다. 실제 센서 생성·runner 실행은 아직 시작하지 않는다. [B2 설계·남은 운영 결정](docs/M3_B2_ACTUAL_SENSOR_CONNECTION_PREFLIGHT_2026-09-22.md).
+
+---
+아래는 B2 사전 계약 검토 전의 다음 작업 기록이다.
+
 # 다음 행동 — M3-B2 실제 Front 센서 연결 사전 계약 검토
 
 **M3-B1 오프라인 결과를 검토한 뒤, M3-B2 Front RGB/Radar actual attachment의 장착·수집/저장 window·callback/drain 종료 순서를 확정한다.** 신규61/관련255/Windows·WSL전체509 PASS이며 실제 센서 수집/인지 NOT_RUN, 실제 timing tolerance NOT_YET_DEFINED다. B0와 B1 결과는 사용자 승인되었으며 B1 코드·문서 checkpoint를 분리 보존한다. [B1 결과 및 남은 결정](docs/M3_B1_SHADOW_COLLECTOR_OFFLINE_2026-09-22.md). 아직 actor 생성이나 실제 CARLA 실행을 시작하지 않는다.

@@ -706,3 +706,9 @@ main/local/remote c413a3cfe9a961dfcb1e560394dc26f4fb7c1960와 staged0에서 읽�
 ## 2026-09-22 — M3-B1 checkpoint 승인
 
 사용자 승인 후 기존61/255/509/509 검증 로그·현재 source hash 일치를 확인하고 코드3개를 d2a1bf6081b07330c6d65d95a49dc89be04a3c34로 commit/push했다. B1 문서/상태5개는 별도 checkpoint로 보존한다. unrelated modified1/untracked52와 raw는 제외하며 새 테스트/WSL/CARLA/모델/Notion 작업은 수행하지 않는다. 다음은 B2 실제 센서 연결 전 계약을 문서로 검토하는 단계다.
+
+## 2026-09-22 — M3-B1 checkpoint 완료 및 B2 연결 사전 계약
+
+B1 코드3개 d2a1bf6081b07330c6d65d95a49dc89be04a3c34, 문서/상태5개 dcb2dea33f7af51fa6cf1505873ac9db3a7f6f31를 각각 commit/push했다. 기존 신규61/관련255/Windows509/WSL509 로그와 source hash 일치를 확인했으며 새 테스트·WSL은 실행하지 않았다. 기존 unrelated modified1/untracked52와 raw는 제외했다.
+
+B2는 [연결 사전 계약](M3_B2_ACTUAL_SENSOR_CONNECTION_PREFLIGHT_2026-09-22.md)만 작성했다. B1 lock 범위, 기존 prepare의20 tick, close의stop/destroy/cleanup tick, CARLA0.9.16 stop/unsubscribe 소스를 읽었다. 작은 ingress+단일consumer, clock-domain 분리, partial-start/active callback/seal/drain 경계, 짧은 연속 raw window 및 empty-road bring-up을 추천했다. 실제 API/actor/코드 변경/테스트/모델/Notion0. B2 문서·NEXT_ACTIONS·본 로그 변경만 미commit/미push이며 actual collection NOT_RUN이다. 다음은 callback/ingress/drain 오프라인 경계 구현 하나다.
