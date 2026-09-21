@@ -74,7 +74,7 @@ Camera/LiDAR 조합과 알고리즘은 미정이다. M2는 Route + 목표속도 
 
 - [M2 공식 완료 요약](M2_COMPLETE_2026-09-21.md): A/B/B2/C0~C6의 보고서와 실제 결과 연결
 - [설계 결정 기록](DECISIONS.md): 면담 의견·프로젝트 결정·미정 후보 구분
-- [현재 상태](03_CURRENT_STATUS.md): 완료 범위와 Town04 곡선 NOT_RUN
+- [현재 상태](03_CURRENT_STATUS.md): M2 완료 범위와 별도 Town04 완만한 곡선 실제1회 PASS
 - [타임라인](02_PROGRESS_TIMELINE.md): 최초 FAIL, recovery, session incident, 재감사 이력
 
-GitHub에는 경량 근거를 보존하며 대용량 원본 PNG/JSONL은 로컬에 있다. 로컬에만 있는 미커밋 curve 준비·분석을 공개된 실행 기능으로 간주하지 않는다.
+GitHub에는 curve 코드·검증 보고서·경량 근거를 보존하며 대용량 원본 PNG/JSONL은 로컬에 있다. [Curve checkpoint](CURVE_CHECKPOINT_2026-09-21.md)는 최초 차단과 실제1회 PASS를 구분한다.

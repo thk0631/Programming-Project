@@ -200,3 +200,9 @@ C5 checkpoint 이후 추가 검증을 늘리지 않고 C6 단일 availability lo
 C6 actual sensor availability loss→INVALID/ABORT/물리정지/lifecycle와 live final capture accounting PASS를 마지막 실제근거로 사용자정의 M2 완료범위를 닫는다. M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE. Entry Gate만으로완료한것이아니라 A/B/B2/C의누적검증과사용자범위확정에근거한다.
 
 N1±0.5m,별도M2 Ctrl+C,curve route,N2 actual closed-loop,multiple dropout types는 out of M2 completion requirement / optional·future extension. 과거NOT_RUN/후보표는지우지않는다. 현재한계는Town02거의직선/합성noise/대표packet loss1종이며현실GNSS·heading잡음·모든fault·실차·Level3를주장하지않는다. 다음은M3최소Perception/Behavior범위설계,구현미착수. docs/M2_COMPLETE_2026-09-21.md 참조.
+
+## 2026-09-21 — 정적 route-map 검사 의미 변경 (사용자 승인 범위)
+
+canonical road/lane/s가 있는 경로는 같은 주소의 get_waypoint_xodr 중심선과 저장위치/heading을 비교한다. 기존0.15m 위치허용치를 늘리지 않는다. nearest get_waypoint의 동일차선 along-track sampling 차이는 진단에남기며 canonical 위치오류와분리한다. identity/폭/비junction/방향/s/order도검사한다. 모든점에s가없는legacy만기존nearest거리검사를유지;partial/invalidmetadata는fallback없이거부한다.
+
+이는 정적 준비검사만의 변경이며 Route projection/Controller/Localization/기존M2주행기준변경이아니다. 별도Town04N0 단일곡선시범PASS를M2완료조건의소급변경또는모든곡선일반화로해석하지않는다. 근거/사전기준: docs/CURVE_CANONICAL_PREFLIGHT_2026-09-21.md;결과: docs/CURVE_SMOKE_RETRY_2026-09-21.md.

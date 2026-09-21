@@ -47,9 +47,14 @@ Entry Gate는 센서 제어 진입 전 기준이다. N0/N1 holdout 통과와 N2 
 
 [최초 실패와 복구](M2_C1_RECOVERY_2026-09-17.md), [정지 시간 의미 보완](M2_C1_STOP_DURATION_INTEGRATION_2026-09-17.md), [C5 재감사](M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md), [C6 결과](M2_C6_SENSOR_LOSS_2026-09-21.md)에 상세 증거를 보존한다.
 
-## M2 완료 이후: 별도 Town04 curve smoke 준비
+## M2 완료 이후: 별도 Town04 curve smoke 실제1회 PASS
 
-경로 선정과 정적 분석은 진행했으나 차량 생성 전 route-map preflight에서 차단돼 **actual driving NOT_RUN**이다. 진행 방향 역조회 차이가 주원인이라는 분석이며 곡선 추종 성능 실패가 아니다. 의미 개선은 미구현이고 M2 완료는 유지한다. Curve 준비·상세 분석은 아직 미커밋이며, 이번 온보딩 갱신이 curve checkpoint를 대신하지 않는다. [현재 상태](03_CURRENT_STATUS.md#curve-status)
+1. 최초 `curve-20260921-Town04-N0-01`은 차량 생성 전 route-map preflight에서 차단됐다. **actual driving NOT_RUN/control cycle0** 원본 판정은 유지한다.
+2. 61점 분석에서 동일road/lane이 확인됐고, 최대0.512542m 차이는 주로 along-track 역조회 sampling 차이였다.
+3. 같은 road/lane/s 중심선과 비교하도록 정적검사를 개선했다. 위치0.15m는 그대로이며 Controller/Localization/Route 추종은 변경하지 않았다. 신규22/22,curve포함29/29,관련143/143,Windows/WSL398/398 PASS.
+4. `curve-20260921-Town04-N0-02`: Town04 road45/lane-4,127.578m/27.568°,N0/20km/h에서 **실제1회 CURVE SMOKE PASS**. sensor/GT연속정지·충돌0·촬영·cleanup/복원·server exit0 확인.
+
+M2 COMPLETE 유지. 더 급한 곡선·반복/N1 곡선·교차로회전·원형교차로는 미검증이다. [실패→분석→성공 및 checkpoint](CURVE_CHECKPOINT_2026-09-21.md), [현재 상태](03_CURRENT_STATUS.md#curve-status). 이번 checkpoint에서는 새 테스트·주행 없이 기존 결과를 보존했다.
 
 아래는 이전 시점의 안내 원문이다. 과거 NOT_RUN·다음 작업을 당시 기록으로 보존하며, 처음 읽는 팀원은 펼치지 않아도 된다.
 

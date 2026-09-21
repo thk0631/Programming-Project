@@ -1,3 +1,24 @@
+# 다음 행동 — M3 최소 범위 설계 검토 (curve checkpoint 후)
+
+**M3 신호·전방차량 Perception/Behavior 최소 범위 설계.** 이번 작업은 승인된 curve 코드/결과 checkpoint 보존까지만 수행했다. M2 COMPLETE 유지, Town04 완만한 곡선 실제1회 PASS. M3 구현·추가curve/N1/roundabout 실행은 시작하지 않는다. [checkpoint](docs/CURVE_CHECKPOINT_2026-09-21.md).
+
+---
+아래는 작성 당시의 다음 작업 기록이다.
+
+# 다음 행동 — 별도 Curve Smoke 실제1회 PASS 검토 (2026-09-21)
+
+**Town04 단일 곡선 PASS 결과와 canonical preflight 변경사항을 검토한다.** [결과](docs/CURVE_SMOKE_RETRY_2026-09-21.md). M2 COMPLETE 유지. 기존 Controller/Route tuning 없이 실제1회 PASS했으며 추가curve/N1/M3/commit/push는 자동 진행하지 않는다.
+
+---
+아래는 당시 다음 작업 기록으로 보존한다.
+
+# 다음 행동 — 별도 Curve Smoke 준비 실패 검토 (2026-09-21)
+
+**Town04 차로 중심선의 CARLA 왕복조회와 기존 0.15m 준비 검사 불일치 결과를 검토한다.** 자동 수정·재시도는 하지 않는다. M2 COMPLETE는 유지하며 Controller/Route tuning이 필요하다는 주행 증거는 없다. [결과](docs/CURVE_SMOKE_RESULT_2026-09-21.md).
+
+---
+아래 M3 계획은 유지하되 이번 별도 시험 결과 검토를 먼저 한다.
+
 # 다음 작업 — M3 설계 검토 (2026-09-21)
 
 **M3 신호·전방차량 Perception/Behavior 최소 범위 설계.**

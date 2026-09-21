@@ -5,7 +5,7 @@
 ## 현재 실행 전 알아야 할 것
 
 - 실제 검증 환경은 Windows CARLA 0.9.16 + WSL Ubuntu 22.04.5 / Python 3.10.12였다. 다른 PC에서 동일 동작을 확인한 것은 아니다.
-- M2 최종 C6 코드의 Windows/WSL 369/369 PASS 기록이 있다. 미커밋 curve 준비 코드의 376/376 기록과 구분한다. 새 실행에서는 선택한 commit의 수집·실행 수와 종료 코드를 확인해야 한다.
+- M2 최종 C6 코드의 Windows/WSL 369/369 PASS 기록이 있다. 이후 curve preflight 개선의 398/398 및 실제곡선1회 PASS는 [별도 checkpoint](CURVE_CHECKPOINT_2026-09-21.md)로 구분한다. 새 실행에서는 선택한 commit의 수집·실행 수와 종료 코드를 확인해야 한다.
 - 현재 [M2 진입점](../scripts/run_m2_closed_loop.py)은 N0/N1 profile과 seed를 선택할 수 있다. 아래 C3 당시의 ‘N0 전용’ 설명은 **과거 상태**다. 현재 인자·지원 조합은 source를 먼저 읽고 판단한다.
 - 실제 실행은 fresh-session-per-run 정책과 승인된 시험 범위, 새 run ID/output, 독립 전후 상태 확인·cleanup·복원·전용 서버 종료를 함께 관리한다.
 - [고정 Entry Gate](../config/m2_entry_gates_v1.json)의 profile별 holdout 근거와 collision diagnostic 등 로컬 증거가 필요하다. Git clone만으로 이 raw 자료가 제공되지 않으며 없는 증거를 우회·합성해 실행하면 안 된다.

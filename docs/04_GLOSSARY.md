@@ -70,7 +70,7 @@ N은 개발단계가 아니라 시험조건이다. 현재 [canonical profile](..
 | MotionTarget | Controller에 전달하는 목표 속도·경로 관련 목표. 가속·조향 액추에이터 명령 자체와 구별 |
 | Controller | 자기 상태와 목표를 받아 조향·가속·제동 명령을 계산하는 제어기 |
 | Adapter | CARLA 객체와 프로젝트 내부 자료형을 변환하는 경계 |
-| Route | 따라갈 정적 경로. M2 실제 검증은 Town02 거의 직선 약 90m; Town04 곡선은 정적 준비·분석만 완료 |
+| Route | 따라갈 정적 경로. M2 실제 검증은 Town02 거의 직선 약 90m; 별도 Town04 완만한 곡선 약127.6m 실제1회 PASS |
 | Scenario | 초기조건·신호·앞차·기상 등 사건과 조건. 미래 정보를 Behavior에 정답으로 주는 통로가 아님 |
 | Yaw / heading | 수평면에서 차량이 향하는 방향. 내부 단위 rad |
 | Along-track / cross-track | 경로 진행 방향 / 경로의 좌우 횡방향 성분. 단순 점 사이 거리와 구별 |

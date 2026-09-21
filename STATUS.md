@@ -2,6 +2,12 @@
 
 **M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE**
 
+사용자 승인된 별도 상태: **CURVE SMOKE PASS — actual CARLA curved-road closed-loop validation completed once**. **Actual mild curved-road driving: verified once on Town04.**
+
+최신 별도 Curve Smoke(2026-09-21 22:20 KST): **CURVE SMOKE PASS**, `curve-20260921-Town04-N0-02` 실제1회. 정적검사를 road/lane/s canonical XODR 중심선 비교로 수정(0.15m 유지), Windows/WSL398/398 PASS 후 기존61점/기존Controller·Localization·Route로 주행했다. lateral RMSE0.017424m/max0.025765m,endpoint0.248094m,Sensor/GT정지각1.000000015s,충돌0. 292PNG/125,533,392bytes 최종집계·cleanup/독립복원PASS,전용server exit0. M2완료유지/M3미착수/추가주행0. [새 결과](docs/CURVE_SMOKE_RETRY_2026-09-21.md). 아래 첫시도FAIL/NOT_RUN은 당시 기록으로 보존한다.
+
+별도 확장 Curve Smoke(2026-09-21): **CURVE SMOKE FAIL — prepare / Route map mismatch; actual driving NOT_RUN**. Town04 road45/lane-4,127.578m/27.568도 후보를 정했지만 차량 생성 전 기존 지도 왕복조회 거리검사에서 중단됐다. 실행 진입1회/제어0회/재시도0회. cleanup/독립복원PASS,전용서버exit0. M2 완료 상태와 과거결과는 유지한다. [별도 보고](docs/CURVE_SMOKE_RESULT_2026-09-21.md).
+
 사용자가 C6 결과와 현재 M2 완료 범위를 승인했다. Town02 약90m 거의 직선/20km/h에서 GNSS+IMU sensor-derived 폐루프 N0 정상3/3, N0±0.5m2/2, N1서로다른seed3/3, 단일 GNSS packet loss의 INVALID→ABORT 안전중단을 실제 검증했다. C6 runtime ABORTED / test PASS18/18, GT정지1.000000015s,충돌0. 새 live final counter는 C6에서73장/33,537,084bytes 실제일치 PASS,cleanup/복원/전용server정상종료PASS.
 
 | 단계 | 공식 상태 |
@@ -13,7 +19,7 @@
 | M4 | ⬜ ROS2 / OpenSCENARIO 미완료 |
 | M5 | ⬜ repeated evaluation / reproducibility / final submission 최종마감 전 |
 
-M5 관련 반복시험/기록은 누적해 왔으나 최종제출단계 완료는 아니다. 현실GNSS성능/heading noise/모든fault/곡선·일반도로/실차/Level3는 주장하지 않는다. 최초C1 FAIL,retry01의0.95초,C5 R3 runtimePASS/최초auditFAIL/재감사PASS와 PID11004 원인미확정세션사건을 보존한다.
+M5 관련 반복시험/기록은 누적해 왔으나 최종제출단계 완료는 아니다. 현실GNSS성능/heading noise/모든fault/일반 곡선·일반도로/실차/Level3는 주장하지 않는다. 최초C1 FAIL,retry01의0.95초,C5 R3 runtimePASS/최초auditFAIL/재감사PASS와 PID11004 원인미확정세션사건을 보존한다.
 
 N1±0.5m,별도M2 Ctrl+C,curve,N2 actual closed-loop,multiple dropout types는 **out of M2 completion requirement / optional·future extension**이다. NOT_RUN 사실을 완료로 바꾸지 않으며 M2 마감의 미충족 필수요건으로 다루지 않는다.
 

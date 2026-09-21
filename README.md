@@ -93,12 +93,12 @@ flowchart LR
 
 ## 곡선도로는 어디까지 됐나?
 
-**Town04 경로 선정·정적 분석은 완료했지만 실제 곡선 주행은 `NOT_RUN`입니다.** 첫 시도는 차량 생성 전 경로-지도 preflight에서 차단됐습니다. 분석상 차이는 주로 along-track(진행 방향) 역조회 차이이며, 곡선 추종 성능 실패가 아닙니다. 기존 거리 검사의 곡선 적용 의미 개선이 남아 있습니다. **M2 완료는 유지합니다.** [곡선 준비 상태와 근거 범위](docs/03_CURRENT_STATUS.md#curve-status)를 참고하세요.
+**Town04의 완만한 곡선 구간에서 기존 Route/Controller/Localization을 tuning 없이 사용해 실제 sensor closed-loop 주행을 1회 검증했습니다.** road45/lane-4의 약127.6m·heading 변화27.6° 구간이며, **M2 COMPLETE는 유지합니다.** 최초 시도는 차량 생성 전 preflight에서 차단됐고, 정적 경로 검사를 같은 road/lane/s 중심선 비교로 개선한 뒤 별도 실행에서 PASS했습니다. [실제 결과](docs/CURVE_SMOKE_RETRY_2026-09-21.md)와 [실패→분석→성공 이력](docs/CURVE_CHECKPOINT_2026-09-21.md)을 보존합니다. 더 급한 곡선·반복 검증·N1 곡선·교차로 회전·원형교차로는 미검증입니다.
 
 ## Not Yet Verified / Planned — 앞으로 할 것
 
 - 실제 센서 기반 traffic-light perception, lead-vehicle perception과 대응 Behavior.
-- 실제 곡선 주행 및 좌·우회전, 주변 교통을 포함한 최종 통합 시나리오.
+- 더 급한 곡선·곡선 반복/N1 검증 및 좌·우회전, 주변 교통을 포함한 최종 통합 시나리오.
 - ROS2 통신과 OpenSCENARIO 시나리오 통합.
 
 현재 결과는 **현실 GNSS 성능, heading noise 강건성, 모든 sensor fault, 일반 도로·실차 안전 또는 Level 3 달성**을 보장하지 않습니다. N1 ±0.5m·별도 M2 Ctrl+C·N2 실제 폐루프·다중 dropout 유형은 M2 필수 완료 조건 밖의 선택 확장입니다.

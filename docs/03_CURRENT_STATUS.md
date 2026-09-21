@@ -19,26 +19,28 @@
 
 C6는 READY 상태 주행 중 GNSS packet 하나를 차단해 MISSING_MEASUREMENT → INVALID → ABORT → 고정 안전제동 → 실제 정지를 확인했다. **한 번의 실제 safety test에서 18/18 항목 PASS**, runtime ABORTED다. GT fallback·stale 재사용·충돌 0, 결과·촬영 저장·cleanup·settings/weather/spectator 복원 PASS. 새 live final capture counter도 C6에서 실제 검증됐다.
 
-**오프라인 검증은 별개:** M2 최종 C6 코드의 신규 12/12·Windows/WSL 369/369 PASS 기록이 있다. 이후 미커밋 curve 준비 코드에는 관련 7개를 포함한 376/376 PASS 기록이 있지만 실제 곡선 주행 PASS를 뜻하지 않는다. 이번 문서 작업에서는 테스트나 CARLA를 실행하지 않았다.
+**오프라인 검증은 별개:** M2 최종 C6 코드의 신규12/12·Windows/WSL369/369 기록과, 이후 curve preflight 개선의 신규22/22·curve포함29/29·관련143/143·Windows/WSL398/398 PASS를 구분한다. 별도 실제곡선1회 PASS는 아래 실제 실행 근거다. 이번 checkpoint 작업에서는 기존 로그·source hash만 확인했고 테스트나 CARLA를 실행하지 않았다.
 
 [공식 M2 완료 범위와 수치](M2_COMPLETE_2026-09-21.md), [발전 과정과 실패 보존](02_PROGRESS_TIMELINE.md)을 기준으로 해석한다. 현실 GNSS 정확도·heading noise 강건성·모든 fault·일반 도로·실차·Level 3 달성은 주장하지 않는다.
 
 ## Implemented but not actually validated — 구현과 실제 검증의 간격
 
 - 기존 순수 Python Behavior 규칙은 구현·오프라인 시험 이력이 있다. 실제 환경 센서에서 나온 신호·앞차 관측을 연결한 판단·제어는 아직 검증하지 않았다.
-- Town04 curve 조사·smoke harness는 로컬에서 준비됐지만 실제 추종은 아래처럼 NOT_RUN이다. 공유 main에 준비 코드가 모두 게시된 것으로 간주하지 않는다.
+- Town04 완만한 곡선 하나의 실제 검증은 완료했지만, 더 급한 곡선·반복/N1 곡선·교차로 회전·원형교차로 검증은 없다.
 
 <a id="curve-status"></a>
 
-### Town04 curve: 정적 분석 완료 / 실제 주행 NOT_RUN
+### Town04 curve: 실제 완만한 곡선 1회 검증
 
-- road 45 / lane -4, 약 127.6m·heading 변화 약 27.6° 경로를 선정했다.
-- 첫 시도는 차량 생성 전 **route-map preflight BLOCKED/FAIL**, 실제 control cycle 0이다.
-- 61/61점이 같은 road/lane. 최대 cross-track 약 0.65mm이며 큰 mismatch는 주로 along-track 역조회 sampling 차이다.
-- 경로가 기하학적으로 타당해 보인다는 정적 분석이다. 실제 Controller 곡선 추종 성공·실패는 판정하지 않았다.
-- 기존 Euclidean preflight의 곡선 적용 의미 개선은 **아직 구현·검증하지 않았다**. M2 COMPLETE와 별도 확장이다.
+**Actual mild curved-road driving: verified once on Town04.** M2 COMPLETE 유지.
 
-근거인 로컬 `CURVE_SMOKE_RESULT_2026-09-21.md`, `CURVE_ROUTE_MAP_ANALYSIS_2026-09-21.md`는 아직 미커밋이다. 현재 main의 README에 분석 요약이 반영돼 있으며 상세 문서의 GitHub 링크는 게시 후 연결한다.
+- road45/lane-4,61점,127.578m,heading 변화27.568°,N0/20km/h에서 기존 Route/Controller/Localization tuning 없이 실제1회 PASS.
+- `curve-20260921-Town04-N0-02`: READY564/INVALID0/GTfallback0,순항MAE0.392691m/s,lateral RMSE0.017424m/max0.025765m,endpoint0.248094m.
+- Sensor/GT정지각1.000000015s,collision0,PNG/inventory292/292,125,533,392bytes,cleanup/복원PASS,최종Town04/async/null/rendered/actor0,server exit0.
+- 최초 `-01`은 차량 생성 전 preflight 차단/control0/actual driving NOT_RUN이었다. 이 FAIL을 삭제하거나 소급 PASS로 변경하지 않는다.
+- 분석 후 정적검사를 같은 road/lane/s 중심선 비교로 바꿨으며 기존0.15m를 확대하지 않았다. 이 단일 성공이 일반 곡선 능력 전체 검증은 아니다.
+
+[실제 결과](CURVE_SMOKE_RETRY_2026-09-21.md) · [최초 차단](CURVE_SMOKE_RESULT_2026-09-21.md) · [정적 분석](CURVE_ROUTE_MAP_ANALYSIS_2026-09-21.md) · [checkpoint/경량 evidence](CURVE_CHECKPOINT_2026-09-21.md).
 
 ## Planned — 앞으로 설계할 것
 

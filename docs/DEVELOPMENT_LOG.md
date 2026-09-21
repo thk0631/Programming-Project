@@ -543,7 +543,7 @@ min/mean/max/표준편차를계산했고핵심주행지표는세run동일했다.
 - offset0 고정 진입점을 기존 spawn-offset 기능에 최소 연결한 뒤 관련38/Windows326/WSL326 PASS. Controller/Route/Localization/평가/센서설정 불변. 두 실제run 동일 코드,각1회PASS/exit0,재시도0.
 - 실제 GT와 sensor 초기 ±0.5m를 별도 확인. 5초 이내 band 진입/연속1초 이상/완주까지 유지. sensor·GT 독립 정지≥1초,충돌0,저장·cleanup·복원PASS,잔존actor0.
 - C3 변경/결과 미commit·미push. 최초FAIL/retry01/C2 원본해시 보존. N1/N2/fault/Ctrl+C/곡선/Notion0. M2 전체완료 아님.
-- [상세 비교·수치](docs/M2_C3_N0_OFFSET_VALIDATION_2026-09-17.md). 다음1개: C3 결과를 검토하고 N1 진입 전 위험과 다음 검증 범위를 결정한다.
+- [상세 비교·수치](M2_C3_N0_OFFSET_VALIDATION_2026-09-17.md). 다음1개: C3 결과를 검토하고 N1 진입 전 위험과 다음 검증 범위를 결정한다.
 
 
 실제 GT 복구 시각: +0.5m=1.850000028s, -0.5m=1.850000028s; 내부 기준,공식 수업 기준 아님. Route를 옮기지 않고 spawn만 법선방향 이동했다. 새 실제 실행은 총2회이며 추가시험 없이 중지했다.
@@ -569,7 +569,7 @@ README와 docs/00_START_HERE~06_TEAM_WORKFLOW를 추가/정리했다. M1 GT → 
 - N1 canonical B2 설정·holdout Gate 재확인,seed2042는C2와동일. profile전달/허용목록/표기만최소연결,Windows/WSL333/333 PASS.
 - actual1회/exit0,INITIALIZING1/READY434/invalid0/GTfallback0. 순항MAE0.396179m/s,횡RMSE0.001206m,종점0.249077m,충돌0.
 - Sensor정지1.000000015s/GT1.350000020s,PNG227/107705888bytes,저장·cleanup·복원PASS,잔존actor0.
-- 보조역사해시검사는승인된m2_readiness profile변경1건으로FAIL. 원본검사를보존하고읽기대조로raw증거불변/실행후코드불변을확인. [상세](docs/M2_C4_N1_FIRST_RUN_2026-09-17.md).
+- 보조역사해시검사는승인된m2_readiness profile변경1건으로FAIL. 원본검사를보존하고읽기대조로raw증거불변/실행후코드불변을확인. [상세](M2_C4_N1_FIRST_RUN_2026-09-17.md).
 - N1한번의가능성확인뿐이며반복/heading잡음/실제fault/Ctrl+C/곡선미검증. M2전체완료아님. commit/push/Notion0.
 
 
@@ -654,3 +654,23 @@ m2c6-20260921-sensor-dropout-abort-01: READY99회 후 cycle101/frame25046 GNSS �
 사용자가 C6 PASS를 승인하고 M2의 현재정의범위 COMPLETE를 확정했다. runtime ABORTED는 의도한 sensor-loss safety path,test판정은PASS로유지한다. C6코드/테스트4파일을 a3886e6d486098a5e6228e2e9bd2fc66080f199d로선별commit/정상push;핵심Localization/Controller/Route/센서모델/합격기준은그대로다. 기존12/12·Windows/WSL369/369로그와코드hash를확인했으며 이번마감새테스트/주행/WSL0.
 
 공식 docs/M2_COMPLETE_2026-09-21.md와 C6경량결과/87파일manifest,상태문서를 별도결과checkpoint로보존한다. 과거최초C1/retry01/R3audit FAIL,PID11004 incident,unrelated52파일은보존. Gitcheckpoint완료후Notion에공식반영하고재조회한다. M3는구현하지않고최소범위설계검토만다음작업으로둔다.
+
+## 2026-09-21 — 별도 Curve Smoke 준비 실패, M2 완료 유지
+
+사용자 승인 별도 Town04 곡선 시범시험. 최소 지도guard 선택/정적후보조사/harness 추가,신규7 및 Windows/WSL376 PASS. 실제lane centerline108후보에서 road45 lane-4/127.578m/27.568도 선택. freshPID7260,explicitTown04load1회,baseline/preflightPASS.
+
+실행진입1회가 prepare에서 Route map mismatch로FAIL. 차량생성0/제어0/PNG0. get_waypoint 왕복조회 첫불일치0.315054m>기존0.15m,동일road/lane/폭/비junction. 61점중34점 불일치,대부분종방향차이. Controller/Localization/실제곡선추종성능은미검증. 실패후기준완화/코드수정/재주행0. cleanup/독립복원PASS,Town04/async/null/rendered/actor0,server정상exit0/포트0. 결과원본/정적상단뷰/해시보존,상세 docs/CURVE_SMOKE_RESULT_2026-09-21.md. M2 COMPLETE 유지,commit/push/Notion0. 다음은 준비검사의정적지도정합성결과검토1개.
+
+## 2026-09-21 22:23 KST — canonical preflight 및 Town04 실제곡선1회 PASS
+
+사용자 승인으로 기존 road45/lane-4/s380..500/61점 원본을 그대로 사용했다. 정적 route-map 검사를 같은 road/lane/s의 XODR 중심선과 비교하도록 최소 수정하고, 기존 위치0.15m/폭0.05m를 유지했다. nearest 역조회 along/cross 차이는 진단으로 남겼다. Controller/Localization/Route tracking/lookahead/gains/stop/센서 설정 불변. 신규22+기존curve7=29/29,관련143/143,Windows/WSL398/398 PASS. WSL 최초 E_ACCESSDENIED는 실행전권한차단이며 승인호출PASS. 설치map offline Town02 46/Town04 61점 및오류변형거부 확인.
+
+fresh PID26020 → Town10HD_Opt async → explicitTown04 load1회 → 독립async/null/rendered/actor0 → curve-20260921-Town04-N0-02 정확히1회. READY564/INITIALIZING1/INVALID0/GTfallback0,127.329652m(segment59)까지진행,endpoint0.248094m/finalspeed0.000141449m/s,Sensor/GT연속정지각1.000000015s. 순항MAE0.392691m/s,lateralRMSE0.017424m/max0.025765m,충돌0. 292PNG/125,533,392bytes live counter/ledger/inventory/files일치PASS. cleanup/독립복원PASS,raw/resultJSON보존. 마지막 control16504/이미지16503(10Hz촬영),종료후stray0. 최초camera간격3frame1회 이후2frame290회도기록.
+
+서버숨김창으로 CloseMainWindow=false가나와 PID소유UnrealWindow에 WM_CLOSE 정상종료메시지전송;force종료없음/22:22:09 exit0/포트0. 실제주행추가0. 기존curve원본20해시불변,실행source96해시불변,unrelated보존. 기존첫FAIL을덮어쓰지않고 docs/CURVE_SMOKE_RETRY_2026-09-21.md에별도기록. M2 COMPLETE유지,M3미착수,commit/push/Notion0. 다음은이번결과와검사변경검토1개.
+
+## 2026-09-21 — 사용자 승인 Curve Smoke PASS checkpoint
+
+M2 COMPLETE를 유지하고 별도 Town04 mild curve 실제1회 PASS를 사용자 승인 상태로 확정했다. 최초preflight FAIL/control0/NOT_RUN → along-track 분석 → canonical road/lane/s 검사 → 별도retry PASS 이력을 모두 보존한다. 현재source96개/기존22·29·143·Windows/WSL398 PASS로그를 확인한 뒤 curve 코드·테스트9개를 1aa201d77878f09cd1e6db50ce6437792675b568로commit/정상push했다. staged check에서 test_curve_smoke.py 마지막빈줄1개를 정리했고 AST동일/전후hash를 기록했다. 새 테스트·CARLA·WSL기동0.
+
+두 번째결과checkpoint에는 다섯curve보고서와 checkpoint요약,정적route/CSV/SVG/경량JSON·해시,상태/온보딩갱신만선별한다. 최초FAIL·M2원본·292PNG/raw로그·unrelated는변경하지않는다. M2보호2,452개/curve323개hash확인. 최종상태 CURVE SMOKE PASS — actual CARLA curved-road closed-loop validation completed once. 일반곡선전체검증은아니며 sharper/repeated/N1 curve/intersection/roundabout 미검증. 다음은M3최소설계검토이고구현은시작하지않는다. Notion수정0.
