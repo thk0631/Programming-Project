@@ -1,3 +1,10 @@
+# 다음 행동 — M3-B2 실제 Front 센서 연결 사전 계약 검토
+
+**M3-B1 오프라인 결과를 검토한 뒤, M3-B2 Front RGB/Radar actual attachment의 장착·수집/저장 window·callback/drain 종료 순서를 확정한다.** 신규61/관련255/Windows·WSL전체509 PASS이며 실제 센서 수집/인지 NOT_RUN, 실제 timing tolerance NOT_YET_DEFINED다. B0와 B1 결과는 사용자 승인되었으며 B1 코드·문서 checkpoint를 분리 보존한다. [B1 결과 및 남은 결정](docs/M3_B1_SHADOW_COLLECTOR_OFFLINE_2026-09-22.md). 아직 actor 생성이나 실제 CARLA 실행을 시작하지 않는다.
+
+---
+아래는 B1 구현 전의 다음 작업 기록이다.
+
 # 다음 행동 — M3-B 전방 Shadow raw collector 오프라인 기반
 
 **M3-B0 추천 설계를 검토한 뒤, Front RGB/Radar raw packet·정적 장착 metadata·원 frame/timestamp를 보존하는 독립 Shadow collector의 오프라인 기반을 구현한다.** 아직 구현/actor 추가는 시작하지 않았다. 기존 M2 current-frame 수집기와 Camera history를 분리하고 bounded queue·capture window·원본/평가 경계를 먼저 다룬다. mount/spec은 조건부 추천, 실제 Camera/Radar tolerance는 NOT_YET_DEFINED다. [B0 설계와 미결정 항목](docs/M3_B0_FRONT_SENSOR_SHADOW_DESIGN_2026-09-22.md).

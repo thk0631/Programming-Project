@@ -1,3 +1,12 @@
+# 최신 구현 상태 — M3-B1 raw Shadow collector 오프라인 기반 (2026-09-22)
+
+**M3-B1 Front RGB/Radar raw Shadow collector offline foundation PASS**
+
+원 frame/timestamp와 별도 arrival time, same-frame late pairing, bounded history/퇴거·중복·공백복구 진단, image persistence 분리를 순수 Python으로 구현했다. 신규61/61·관련255/255·Windows Python3.12.14 전체509/509·WSL Ubuntu22.04.5/Python3.10.12 전체509/509 PASS(exit0). 추가 경계검토 중1 FAIL은 B1 시간순서 보존 scalar로 보완했고 원 실패 로그를 보존했다. **Actual Front RGB/Radar CARLA collection = NOT_RUN**, actual perception NOT_RUN/NOT_IMPLEMENTED, actual timing tolerance NOT_YET_DEFINED. M3-A/M2/Curve 결과 유지. [B1 결과](docs/M3_B1_SHADOW_COLLECTOR_OFFLINE_2026-09-22.md). B0 문서 checkpoint push 완료. B1 결과는 사용자 승인되었고 코드 checkpoint d2a1bf6081b07330c6d65d95a49dc89be04a3c34 push 완료, 문서/상태는 별도 checkpoint로 보존한다.
+
+---
+아래는 M3-B1 이전 단계의 기록이다.
+
 # 최신 구현 상태 — M3-A 오프라인 기반 (2026-09-21)
 
 **M3-A observation contract and lane-relative WorldState offline foundation PASS**

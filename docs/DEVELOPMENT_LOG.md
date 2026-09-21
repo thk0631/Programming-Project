@@ -696,3 +696,13 @@ main/73c7a2adfe1db4796d718c06d1c1e763064c1a00에서 사용자 첨부 구현 요�
 main/local/remote c413a3cfe9a961dfcb1e560394dc26f4fb7c1960와 staged0에서 읽기 검토했다. M3-A 오프라인 PASS는 유지한다. 기존 chase RGB와 전방 인지 카메라를 분리하고, Front만 대상으로 장착/spec 후보·좌표/원 측정 계약·검출/association·gap/radial 변환·시간/GT 경계·Shadow 시나리오/지표를 정리했다. CARLA0.9.16 공식 Radar 소스의 속도 부호와 GPU camera 지연 의미도 읽었다. 기존 결과에 ego box/roof 정적 치수가 없어 mount는 조건부 추천이다.
 
 기존 adapter의 타 차량/신호 거부 및 M2 current-frame collector를 그대로 재사용할 수 없는 연결 과제를 명시했다. actual Camera/Radar tolerance NOT_YET_DEFINED, perception NOT_RUN/NOT_IMPLEMENTED. [B0 설계](M3_B0_FRONT_SENSOR_SHADOW_DESIGN_2026-09-22.md)와 NEXT_ACTIONS만 추가/갱신하는 문서 작업이다. 새 테스트/WSL/CARLA/API/센서/모델/코드/Notion/commit/push0. 다음 구현 후보는 독립 raw collector 오프라인 기반 하나이며 후속 승인 전이다.
+
+## 2026-09-22 — M3-B0 checkpoint 및 M3-B1 raw collector 오프라인 구현
+
+승인된 B0 Markdown3개만 b422422e2e8f3cec172ebbbbbb7d97c78b3dafc3로 commit/push하고 local/remote 일치·staged0 확인 후 B1을 구현했다. m3_raw.py와 m3_shadow_collector.py는 원 SENSOR stamp·arrival time·정적 config 참조와 bounded frame pairing을 분리하며 영상저장/인지/GT/WorldState/제어를 하지 않는다. 기존 M1/M2/M3-A 코드는 변경하지 않았다.
+
+신규58 PASS 후 퇴거된 history의 측정 시간순서 검토에서 60 PASS/1 FAIL을 확인했다. high-frame timestamp를 payload와 별도로 보존하는 B1 내부 최소 보완 후 신규61/관련255/Windows509/WSL509 PASS(exit0). 실패/성공 로그는 results/m3/m3b1-offline-20260922/에 각각 보존했다. Actual Front RGB/Radar CARLA collection NOT_RUN, actual perception NOT_RUN/NOT_IMPLEMENTED, actual timing tolerance NOT_YET_DEFINED. 이번 WSL은 오프라인 회귀만이며 CARLA/API/센서생성/모델설치/Notion0. [B1 보고서](M3_B1_SHADOW_COLLECTOR_OFFLINE_2026-09-22.md). B1 변경은 미commit/미push로 사용자 검토 대기, 다음은 M3-B2 실제 연결 사전 계약 검토 하나다.
+
+## 2026-09-22 — M3-B1 checkpoint 승인
+
+사용자 승인 후 기존61/255/509/509 검증 로그·현재 source hash 일치를 확인하고 코드3개를 d2a1bf6081b07330c6d65d95a49dc89be04a3c34로 commit/push했다. B1 문서/상태5개는 별도 checkpoint로 보존한다. unrelated modified1/untracked52와 raw는 제외하며 새 테스트/WSL/CARLA/모델/Notion 작업은 수행하지 않는다. 다음은 B2 실제 센서 연결 전 계약을 문서로 검토하는 단계다.

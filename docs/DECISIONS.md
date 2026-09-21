@@ -222,3 +222,7 @@ M3-A~G는 계약 → 전방 Shadow → 신호 → 앞차 → 측후방 Shadow �
 기존 자료형·판단 규칙 변경 대신 별도 LaneRelativeWorldState(WorldState 하위 타입)와 assemble_world를 추가한다. current lead를 재사용하고 좌/우 front/rear/side를 분리한다. 유효 부재는 coverage와 원 SENSOR 근거가 필요하며 required invalid는 WorldState 없이 예외를 반환한다. UNKNOWN 신호는 GREEN이 아니다. gap은 비음수 차선축 차체 clearance, target−ego 상대속도 및 간격 감소 positive closing helper를 고정한다. 실제 Radar geometry 변환은 미구현이다.
 
 원 MeasurementOrigin을 재사용하고 DERIVED도 SENSOR 근거 및 독립 source 요구사항을 검증한다. 대표 stamp는 최신 원 측정이며 모든 기여 측정의 age/skew를 검사한다. 시간 정책은 명시적 인자로 받고 실측 수치를 고정하지 않는다. 선택적 측면 미제공은 None이지 빈 차선이 아니며, 조립기는 수신 이력 관리나 실제 lane-change 판단을 하지 않는다. 생산자가 거짓 source로 표시하는 GT까지 인증하는 구조는 아니므로 후속 실제 데이터 흐름 감사가 필요하다. [구현/검증 범위](M3_A_OFFLINE_2026-09-21.md).
+
+## 2026-09-22 — M3-B1 raw collection 경계와 bounded history
+
+M2 current-frame 측위 provider는 유지하고 Front RGB/Radar collector를 별도 순수 Python 모듈로 둔다. 원 simulation Stamp와 client arrival-monotonic을 섞지 않으며 raw same-frame pair는 아직 time-valid perception 관측이 아니다. Configurable frame-window/history와 bounded recent diagnostics만 보존하고, 두 stream 중 한쪽에서 퇴거된 frame은 재연결하지 않는다. missing gaps는 잠정/늦은 복구/미해결로 구분한다. 영상 payload/reference collection과 disk persistence는 분리한다. 이 운영 경계는 센서 실측 성능 Gate를 확정한 것이 아니다. 상세 의미·단위검증·미검증은 [B1 결과](M3_B1_SHADOW_COLLECTOR_OFFLINE_2026-09-22.md)에 남긴다.
