@@ -179,3 +179,10 @@ Calibration seed42와 holdout1042 분리, 기존N0재사용+새7실행. 00:03:02
 앞 절의 후보가 이번 사용자 승인으로 확정됐다. 이후 M2-C 성공 판정은 sensor-derived timestamp에서 stop threshold 이하 및 기존 종점 조건이 연속1초 유지되는 기준이다. GT는 별도 timer로 평가만 한다. sample count는 진단이며 기존 M1/M2 결과를 소급 재판정해 덮어쓰지 않는다. retry01의0.95초는 새 기준 FAIL로 별도 기록한다.
 
 표현 오차는 timestamp/duration/required의 ULP 합(최대1ps)만 허용한다. 임계값·물리 성능 허용범위 변경이 아니다. 연결 구현 및 Windows/WSL322개 오프라인 PASS, 실제 새 retry NOT_RUN. 상세 M2_C1_STOP_DURATION_INTEGRATION_2026-09-17.md.
+
+
+### 2026-09-17 승인 결정 — cycle capture와 final evidence 집계 분리
+
+기존 capture_bytes는 마지막cycle시점합계로보존하고소급rename/rewrite하지않는다. final drain후 final_capture_bytes/file_count와commit별장부를기록하고inventory및실제PNG합과대조한다. 최종budget200MiB는final값으로판정하며기존cycle조기차단도유지한다.
+
+R3의기존최종livecounter는미기록이므로불변PNGpayload로재구성한장부를별도reaudit에만남긴다. 원본runtime PASS/최초audit FAIL/수정semantics reaudit PASS를분리하며새코드실제실행으로위장하지않는다. 사용자가승인한조건을충족한오프라인재감사에따라C5 3-seed PASS를인정한다. 성능threshold·주행알고리즘은변경하지않는다. 상세 M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md.

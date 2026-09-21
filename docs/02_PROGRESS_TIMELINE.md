@@ -1,3 +1,20 @@
+# 2026-09-21 추가 기록 — C3 이후 C5까지
+
+| 단계 | 확인된 결과 | 해석과 제한 |
+|---|---|---|
+| C4 | N1 seed2042 실제 센서 폐루프 PASS | synthetic noise이며 현실 센서 정확도 검증이 아님 |
+| C5 R2 | seed3042 PASS | 명시적 Town02 준비 후 실행; 세션 사건은 별도 기록 |
+| C5 R3 | seed4042 runtime FIRST_RUN_PASS / 최초 audit FAIL | 마지막 cycle byte와 final drain byte를 같은 시점으로 비교한 오류 |
+| C5 재감사 | 불변 원본으로 corrected offline re-audit48/48 PASS; 세 seed3/3 PASS 인정 | 최초 audit FAIL 유지. 새 live counter는 실제 CARLA NOT_RUN |
+| 9/21 checkpoint | 코드·테스트와 경량 결과를 분리 보존 | 기존357/357 로그·코드해시 확인만 수행, 새 테스트/주행 없음 |
+
+Repeated unexpected sync, 복구 후 관측 불일치, PID11004 UI hang와21:07KST 수동 종료는 root cause unresolved인 세션 사건이다. CARLA 버그나 N1 성능 FAIL로 확정하지 않는다. 다음은 **M2 완료 기준 검토 및 추가 검증 필요 여부 결정**이며 M2 전체 완료는 아직 확정하지 않는다.
+
+[C5 최종 근거](M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md) / [checkpoint 분류](M2_C5_CHECKPOINT_2026-09-21.md).
+
+---
+아래는 C3까지의 발전 기록 원문이다. 당시 NOT_RUN과 다음 작업을 소급 수정하지 않는다.
+
 # 프로젝트가 지금 구조에 이르기까지
 
 읽는 시간: 약 5분. 결과뿐 아니라 **왜 다음 단계가 필요했는지**를 설명한다. 과거 FAIL/PASS와 당시 설계는 보존한다.

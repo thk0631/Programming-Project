@@ -1,3 +1,44 @@
+# 다음 행동 — M2 완료 기준 검토 (2026-09-21)
+
+**M2 완료 기준 검토 및 추가 검증 필요 여부 결정.**
+
+C5 세 seed 3/3 PASS와 최초 audit FAIL 이력은 보존한다. 새 live final capture counter의 실제 CARLA 검증은 NOT_RUN이다. 센서 이상 시 안전 중단, Ctrl+C/lifecycle, 새 counter 검증의 필요 범위를 우선 검토하고 N1 편차·곡선을 임의로 필수화하지 않는다. 이는 검토 후보이며 실제 시험 승인이 아니다. [checkpoint 및 후보 분류](docs/M2_C5_CHECKPOINT_2026-09-21.md).
+
+---
+아래는 당시 다음 작업 기록으로 보존한다.
+
+# 다음 행동 — C5 완료 기준점 범위 검토
+
+**C5 final-capture 재감사와 세 seed 3/3 PASS 결과를 검토한 뒤, checkpoint에 포함할 코드·테스트·경량 증거 범위를 결정한다.**
+
+원본 R3 runtime PASS / 최초 audit FAIL / corrected re-audit PASS를 함께 보존한다. 새 final counter는 offline 검증357/357까지이며 실제 CARLA NOT_RUN. 자동 commit/push·추가 주행·Notion 수정은 하지 않는다. [보고서](docs/M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md).
+
+---
+아래는 당시 기록을 보존한다.
+
+# 다음 행동 — R3 final-drain 감사 의미 검토
+
+**R3 종료 frame의 정상 PNG와 `capture_bytes` 차이를 검토하고, cycle/final byte 집계와 final-drain 판정의 최소 보완 범위를 정한다. 실제 재주행하지 않는다.**
+
+R3 runtime PASS / 사후 감사 FAIL 원본을 유지하며 전체 C5 3/3 확정은 보류한다. 상세: [R3 보고서](docs/M2_C5_R3_ISOLATED_2026-09-17.md). 전용 서버는 정상 종료됐다. 자동 수정·주행·commit/push·Notion은 하지 않는다.
+
+---
+아래는 당시 기록을 보존한다.
+
+# 다음 행동 — C5 서버 상태 읽기 전용 진단
+
+C4 종료false/null과 C5 두 차례 준비true/.05의 차이를 기존 기록·프로세스 정보로 읽기 전용 진단한다. 설정 덮어쓰기나 R2 재시도는 하지 않는다. 15:35 재확인에서도 조건은 미해소다.
+
+---
+아래는 당시 기록을 보존한다.
+
+# C5 재개 전 읽기 전용 상태 변화 확인 — 2026-09-17
+
+C4 종료false/null과 C5 준비true/.05 사이 world settings 변경 원인을 읽기 전용으로 확인한다. 원인·소유상태 검토 전 설정 덮어쓰기나 R2 재시도는 하지 않는다.
+
+---
+아래는 당시 기록을 보존한다.
+
 # C5 N1 서로 다른 seed 반복검증 — 2026-09-17
 
 checkpoint 보존 후 R2 seed3042를 1회 실행하고, 모든 기준 PASS 시에만 R3 seed4042를 1회 실행한다. 추가 시험은 하지 않는다.

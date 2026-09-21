@@ -1,3 +1,50 @@
+# 현재 상태 — C5 선별 checkpoint 보존 (2026-09-21)
+
+**M2-C5 N1 synthetic-noise sensor closed-loop 3/3 PASS across distinct seeds**. M2 전체 완료는 아직 확정하지 않는다.
+
+R3 original runtime `FIRST_RUN_PASS` / original auxiliary audit `FAIL` / corrected offline re-audit `PASS`를 모두 보존한다. **new live final capture counter actual CARLA validation = NOT_RUN**. PID11004 unexpected sync·복구 불일치·UI hang 후 수동 종료는 원인 미확정 session incident이며 성능 FAIL과 분리한다.
+
+9/17 검증 코드·테스트 87개 해시 일치와 기존 15/15·72/72·Windows/WSL357/357·재감사48/48 PASS 기록을 읽어 확인했다. 새 테스트·WSL·CARLA 실행 없이 코드 checkpoint `bcfedb58bdf5084ad43fbb1ba03c2b6daa27a916`를 commit/push했다. 코드·결과 문서는 별도 checkpoint로 보존한다. 다음은 **M2 완료 기준 검토 및 추가 검증 필요 여부 결정**이다. [선별 기록](docs/M2_C5_CHECKPOINT_2026-09-21.md).
+
+---
+아래는 작성 당시 기록이며 소급 변경하지 않는다.
+
+# 최신 상태 — C5 final-capture 오프라인 재감사 완료 (2026-09-17)
+
+**M2-C5 N1 synthetic-noise sensor closed-loop 3/3 PASS across distinct seeds**
+
+R1 seed2042 / R2 seed3042 / R3 seed4042를 확정한다. R3 원본 runtime FIRST_RUN_PASS 및 최초 auxiliary audit FAIL은 그대로 보존했다. cycle byte와 final-drain byte 집계를 분리한 corrected offline re-audit48/48 PASS, PNG/inventory225/225·최종107,143,770bytes·budget PASS·종료 이후 frame0·원본hash불변을 확인했다.
+
+신규15/15,관련72/72,Windows/WSL357/357 PASS. R3 당시 live final counter는 미기록이므로 재감사 장부는 불변PNG에서 오프라인 재구성한 값임을 명시한다. 새 live counter/finalizer는 **실제 CARLA NOT_RUN**, 이번 접속/주행0. M2 전체 완료 아님. 이전 session incident는 원인 미확정으로 분리 유지한다. commit/push/Notion 없음. [재감사 보고](docs/M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md).
+
+---
+아래는 당시 기록을 보존한다.
+
+# 최신 상태 — C5 R3 전용 세션 실행 / 사후 감사 보류 (2026-09-17)
+
+R1(seed2042), R2(seed3042)에 이어 R3(seed4042)를 **실제 1회** 수행했다. R3 runtime `FIRST_RUN_PASS`, Sensor/GT 연속 정지 1.000000015s/1.050000016s, Entry Gate·주행·PNG/inventory·cleanup·복원 PASS. 그러나 사후 감사 39개 중 `final_drain_no_extra_bytes` 1개 FAIL: 종료 frame8100 PNG 1장(480,477 bytes)이 final drain에서 저장돼 마지막 cycle의 `capture_bytes`와 최종 합계가 다르다. **C5 전체 3/3 최종 PASS는 아직 확정하지 않는다.** 원본 runtime PASS와 audit FAIL 모두 보존.
+
+SessionObserver snapshot id/frame/time 관측만 보완; 신규3/3, Windows/WSL342/342 PASS. Controller/Localization/Route/Gate 불변. 전용 CARLA PID29180은 독립 사후 async/null/rendered/actor0 확인 후 정상 종료(exit0), 포트 해제. 추가 주행·수정 재시도·commit/push·Notion 없음. M2 전체 완료 아님.
+
+기존 PID11004 unexpected sync/in-place recovery 불일치 및 21:07KST UI hang 후 사용자 수동 종료는 별도 session incident(원인 미확정)로 유지. 상세: [R3 보고서](docs/M2_C5_R3_ISOLATED_2026-09-17.md).
+
+---
+아래는 당시 기록을 보존한다.
+
+# C5 재개 확인 — 2026-09-17 15:35:53
+
+시작 상태 sync=true / fixed_delta=.05가 유지되어 준비 FAIL. 추가 주행0, R2/R3 NOT_RUN. 기존 audit/Windows·WSL339 PASS 코드 해시 불변 및 local/remote8fa8e16 일치 확인. 설정을 변경하지 않았으며 원인 주체는 미확정이다.
+
+---
+아래는 당시 기록을 보존한다.
+
+# M2-C5 준비 차단 / R2·R3 NOT_RUN — 2026-09-17
+
+C4 checkpoint 8fa8e16 정상FF push 및 local/remote일치. audit/seed13 PASS, Windows/WSL339/339 PASS. 실제R2준비에서Town02/actor0이나sync=true,delta=.05확인→시작검사FAIL. 추가주행0,설정변경0,원인미확정. 기존N1 R1 PASS만유지. M2-C5 3/3 PASS아님. docs/M2_C5_N1_BLOCKED_2026-09-17.md 참조.
+
+---
+아래는 당시 기록을 보존한다.
+
 # C4 결과 승인 / C5 실행 준비 — 2026-09-17
 
 C4 N1 첫 주행 PASS 유지. audit 범위 수정 및 seed 전달 준비 검증 완료: Windows/WSL339/339 PASS. C5 R2 seed3042 / R3 seed4042는 사전 고정, 현재 NOT_RUN. 상세 docs/M2_C5_PREFLIGHT_2026-09-17.md.

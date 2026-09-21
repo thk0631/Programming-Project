@@ -1,3 +1,20 @@
+# 현재 프로젝트 상태 — 2026-09-21 갱신
+
+**M2-C5 N1 synthetic-noise sensor closed-loop 3/3 PASS across distinct seeds**.
+
+M0/M1 완료 이력, M2-C2 N0 정상3/3 및 C3 N0 ±0.5m 2/2 PASS는 유지한다. C5는 N1 seed2042/3042/4042에서 성공했다. M2 전체 완료는 아직 확정하지 않았다. Town02 약90m 거의 직선·20km/h라는 범위 한계를 유지한다.
+
+- R3 runtime `FIRST_RUN_PASS`, 최초 auxiliary audit `FAIL`, corrected offline re-audit `PASS`를 구분한다. 최종 PNG/inventory225/225,107,143,770bytes,200MiB 이내다.
+- 기존 신규15/15·관련72/72·Windows/WSL357/357·재감사48/48 PASS 기록과 현재 코드 해시를 확인했다. 오늘 테스트나 CARLA는 실행하지 않았다.
+- **new live final capture counter actual CARLA validation = NOT_RUN**. 과거 R3는 불변 PNG로 재구성한 장부를 이용해 재감사했으며 당시 live counter 측정이 아니다.
+- N1 연결은 구현·실제 검증됐다. 현실 GNSS 정확도, compass heading noise 강건성, 서로 독립인 서버3세션을 검증했다는 뜻은 아니다.
+- PID11004의 unexpected sync·in-place recovery 불일치·UI hang/사용자 수동 종료는 별도 세션 사건으로 보존하며 원인은 미확정이다.
+
+다음 행동은 **M2 완료 기준 검토 및 추가 검증 필요 여부 결정**. [C5 최종 재감사](M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md), [선별 checkpoint](M2_C5_CHECKPOINT_2026-09-21.md), [NEXT_ACTIONS](../NEXT_ACTIONS.md)를 기준으로 읽는다.
+
+---
+아래는 9/17 C3 당시의 안내 원문이다. 아래의 N1 NOT_RUN·N0 전용 진입점 설명은 당시 상태이며 현재 상태는 위 내용을 따른다.
+
 # 현재 프로젝트 상태
 
 **2026-09-17 / M2-C3 N0 ±0.5m sensor closed-loop recovery 2/2 PASS**

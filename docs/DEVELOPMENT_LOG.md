@@ -599,3 +599,42 @@ R1=C4 seed2042, R2=3042, R3=4042를 실행 전에 확정한다. R2 실패 시 R3
 - 모든 원본 digest 보존, 새로운 보호 구분만 생성
 
 C4 상세 보고/경량 summary/239파일 manifest를 보존한다. PNG/raw 로그는 Git에 넣지 않는다. 다른 기존 modified/untracked는 제외한다.
+
+## 2026-09-17 C5 실제 실행 전 차단
+
+C4 checkpoint8fa8e16 push성공. R2 seed3042준비snapshot이sync=true/delta=.05로기존시작검사에서차단됐다. R2/R3주행0/NOT_RUN. C4종료false/null기록과다르나변경주체미확정. 설정/코드자동수정·재실행하지않음. [전체보고](M2_C5_N1_BLOCKED_2026-09-17.md).
+
+## 2026-09-17 15:35:53 재개 요청 후 재확인
+
+기존 audit 수정/checkpoint/339회귀를 중복 수행하지 않고 테스트 코드 hash와 원본2,120개 불변을 확인했다. main/local/remote는8fa8e16으로일치,staged0. 읽기전용API1회에서Town02/actor0이나sync=true,delta=.05,rendered 상태가 유지되어 기존 validate_snapshot에서exit1로차단됐다. R2 seed3042/R3 seed4042는여전히NOT_RUN,추가실제주행0. 코드·설정·서버변경0,추가commit/push/Notion0. 변경 주체는 미확정이다.
+
+동기20Hz는 실제주행 운영조건이며 시작전비동기baseline검사와 구분한다. 시작검사를 제거하거나 임의로baseline을 덮어쓰지 않았다. 새snapshot: results/m2/m2c5-20260917-N1-audit/preflight-R2-resume02.json, 판정: resume02-result.json. 이전차단결과는수정하지않았다. 실제측정없으므로R2/R3성능과N0 3회vsN1 3회통계는미확보.
+
+## 2026-09-17 C5 R3 fresh-session isolated run
+
+사용자가 승인한 R2 PASS 이후 R3 전용 세션 검증. SessionObserver에 snapshot identifier(episode ID 아님), frame, simulation timestamp 3필드만 추가했다. 신규3/3, Windows/WSL342/342 PASS 후 기존 launcher로 PID29180 1회 시작. fresh Town10HD_Opt/async/null/rendered/actor0에서 기존 explicit Town02 load 1회, 독립 관측/preflight PASS, N1 seed4042 주행 정확히1회.
+
+R3 runtime FIRST_RUN_PASS(exit0): Sensor 제어429회, invalid0,GT fallback0,collision0,progress89.763862829m,Sensor/GT stop1.000000015s/1.050000016s. PNG225/inventory225,107,143,770bytes,top-level JSON·cleanup·복원 PASS. 다만 기존 사후 감사(exit1) 39항목 중 final_drain_no_extra_bytes FAIL. 마지막 cycle capture_bytes106,663,293과 최종합 차이480,477bytes는 종료 frame8100 이미지1장과 일치. 종료 frame 이후 이미지0/손상·누락0. finalizer에서 큐의 완료이미지를 저장한 뒤 cycle byte기록은 갱신하지 않는 경로를 확인했다. 검사를 완화하거나 코드를 수정하지 않았고 C5 3/3 최종 확정은 보류했다.
+
+사후 독립 Town02/async/null/rendered/actor0 확인 후 전용 서버 정상창닫기. launcher가22:28:08.6098650KST exit0 확인,포트2000~2002 해제. shutdown 보조기록의 Process.ExitTime null 오류도 원본보존하고 launcher receipt로 종료 확인. 서버 종료 후 CARLA 접속0. R1/R2/R3 비교·기술통계는 별도 보고서에 기록하며 세 독립 서버 세션/현실 GNSS/heading noise 강건성으로 일반화하지 않는다.
+
+반복 unexpected sync, in-place recovery 불일치, PID11004 UI hang와 사용자의21:07수동종료는 성능 FAIL과 분리한 원인미확정 session incident다. 이후 fresh-session-per-run 운영을 적용했다. 이전 FAIL/BLOCKED 원본 유지,추가 주행0,commit/push/Notion0. [상세 보고](M2_C5_R3_ISOLATED_2026-09-17.md). 다음 행동1개: final-drain byte 집계/감사 의미를 검토한다.
+
+
+## 2026-09-17 C5 R3 final-capture semantics / offline re-audit
+
+원본 capture_bytes는 마지막 control cycle의 filesystem 합계이며 별도 최종 누적 counter가 없었음을 확인했다. row/sample flush → cycle save_images/합계 → sensor termination → close → final drain 순서에서 마지막 frame8100 PNG480,477bytes가 cycle합에 반영되지 않았다. 원본106,663,293bytes와 최종107,143,770bytes의 차이가 정확히 일치한다.
+
+저장 완료 commit별 장부와 final drain 후 최종byte/count를 추가하고 PNG/inventory/장부/최종합 및200MiB 검사를 유지했다. cycle==final 비교를 올바른 시점의 final comparison으로 교체했다. 신규15/15,관련72/72,Windows/WSL357/357 PASS(exit0). 실제CARLA0.
+
+원본R3 runtime FIRST_RUN_PASS,최초audit FAIL,237개raw 및기존보고서보존. 보호267개와과거evidence2,359개hash불변. 재감사48/48 PASS: PNG/inventory225/225,107,143,770bytes,종료이후frame0. 당시livecounter는NOT_RECORDED이므로재구성장부임을명시했다. C5 distinct seeds2042/3042/4042 3/3 PASS 확정.28지표통계불변. 새finalizer의실제CARLA검증은NOT_RUN,과거run의소급코드검증주장없음. session incident 원인미확정은별도유지.
+
+[별도 재감사 보고](M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md). commit/push/Notion0,다음행동은C5 checkpoint범위검토1개.
+
+## 2026-09-21 C5 선별 checkpoint 보존
+
+9/17 이후 별도 개발·실행 결과 없이 당시 코드/테스트87개 해시와 기존15/72/357/357 PASS 및재감사48/48 PASS 기록을 확인했다. 새 테스트·WSL·CARLA·Notion은 실행하지 않았다. 기존 증거2,359개/R3보호267개 해시불변을 확인했다.
+
+관측 metadata와final capture 코드/테스트9개를 `bcfedb58bdf5084ad43fbb1ba03c2b6daa27a916` (`Fix final capture accounting and session observation metadata`)로 commit/정상push했다. 주행알고리즘·Localization·Route·합격기준 변경0. 두 번째 checkpoint는 C5 문서/경량 증거14개로 분리한다. raw/자동기록/과거unrelated 파일은 제외·원본보존한다. R3 runtime PASS/최초audit FAIL/corrected PASS, 새counter actual CARLA NOT_RUN 및원인미확정session incident를 유지한다. 상세 목록·증거·후보분류: [checkpoint 기록](M2_C5_CHECKPOINT_2026-09-21.md).
+
+현재 C5 세 seed3/3 PASS이나 M2 전체완료는 미확정. 다음 행동1개는 M2 완료 기준 검토 및 추가 검증 필요 여부 결정이다. 필수후보(dropout/stale,Ctrl+C/lifecycle,새counter 실제검증)와선택(N1편차),현재범위불필요(곡선)를 제안했으며 실제시험을 승인·수행한 것은 아니다.
