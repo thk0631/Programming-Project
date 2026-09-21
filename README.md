@@ -1,52 +1,106 @@
 # CARLA 기반 모듈형 자율주행 프로젝트
 
-**센서 입력에서 자기 상태와 주변 상황을 추정하고, 직접 구현한 판단·제어를 반복 가능한 CARLA 시나리오에서 정량 평가하는 프로젝트입니다.**
+CARLA의 GNSS/IMU와 향후 환경 센서를 이용해 **Localization(측위)–Perception(주변 인지)–Behavior(행동 판단)–Control(차량 제어)**을 모듈형으로 직접 구현하고, 반복 가능한 시나리오에서 주행 성능과 안전 동작을 정량 검증하는 프로젝트입니다.
 
-## 현재 목표와 milestone
+**2026-09-21 현재: M2 완료.** 센서로 자기 상태를 추정해 제한된 경로를 실제 주행하는 부분까지 검증했습니다. 환경 센서 기반 신호·앞차 인지와 대응은 **M3 계획**이며 아직 실제 통합 구현·검증하지 않았습니다.
 
-현재 M2의 목표는 GNSS+IMU로 구성한 EgoState(자기 차량 상태)를 이용한 제한 경로 폐루프 검증입니다. 이후 센서 기반 신호·전방 차량 대응, ROS2와 OpenSCENARIO 통합을 계획합니다.
+## 처음 참여한 팀원이라면
 
-**2026-09-17: M2-C3 N0 초기 ±0.5m 복구 2/2 PASS.** CARLA N0 무잡음·Town02 약90m 거의 직선·20km/h 조건에서 센서 기반 실제 주행 정상3/3과 좌우 편차 복구를 확인했습니다. **M2 전체 완료는 아닙니다.**
+현재 개발 중인 프로젝트입니다. 당분간은 실행이나 코드 수정보다 **프로젝트의 목적·구조·진행상황을 이해하는 용도**로 저장소를 살펴보면 됩니다. 다음 순서로 읽어 주세요.
 
-## 핵심 구조
+1. **이 README** — 무엇을 만들고 어디까지 검증했는지
+2. [00_START_HERE](docs/00_START_HERE.md) — 기본 개념과 용어
+3. [01_PROJECT_OVERVIEW](docs/01_PROJECT_OVERVIEW.md) — 모듈 구조와 정보 경계
+4. [02_PROGRESS_TIMELINE](docs/02_PROGRESS_TIMELINE.md) — 개발 과정과 실패·재검증 이력
+5. [03_CURRENT_STATUS](docs/03_CURRENT_STATUS.md) — 현재 검증 범위와 남은 단계
+
+`00`·`01` 안내에는 M2-C3 당시 설명이 남아 있고, 누적 기록에는 과거 NOT_RUN/FAIL도 보존돼 있습니다. 현재 완료 여부는 이 README와 `03_CURRENT_STATUS`의 **최신 날짜 구역**을 기준으로 읽어 주세요.
+
+## 최종적으로 만들려는 것
+
+지정 Route(경로)의 직선·곡선 주행을 기반으로 좌·우회전, 신호등 대응, 전방 차량 추종·감속·정지로 확장하고, 통제된 주변 교통이 있는 반복 시나리오에서 성능과 실패 원인을 비교하는 것이 목표입니다. **현재 검증한 약 90m 경로가 최종 목표의 전부는 아닙니다.**
+
+원형교차로는 통합 최종 시나리오의 선택 후보이며 확정 핵심 범위가 아닙니다. 센서 구성과 세부 시나리오는 단계별로 설계합니다.
+
+## 현재 milestone
+
+| 단계 | 목표 | 상태 |
+|---|---|---|
+| M0 | Project / pure-Python foundation | ✅ 완료 |
+| M1 | GT-based Route / Controller validation | ✅ 정의 범위 완료 |
+| M2 | Sensor-based EgoState / Localization closed-loop validation | ✅ 정의 범위 완료 |
+| M3 | Signal / Lead-Vehicle Perception & Behavior | ⬜ 설계·구현 예정 |
+| M4 | ROS2 / OpenSCENARIO | ⬜ 통합 예정 |
+| M5 | Repeated evaluation / integrated final validation | ⬜ 최종 통합 평가 예정 |
+
+반복 평가와 기록은 이미 단계마다 수행했지만 M5 전체 완료는 아닙니다. 당장은 **팀원의 프로젝트 이해와 저장소 공유 준비**를 우선하며, 다음 기술 단계는 M3 최소 범위 설계 검토입니다.
+
+## Verified — 실제 검증한 것
+
+**M2 완료 범위는 CARLA 0.9.16 / Town02 / 약 90m 거의 직선 / 목표 20km/h입니다.** 폐루프(closed-loop)는 차량 움직임이 다음 센서 측정과 제어 명령으로 이어지는 실제 실행을 뜻합니다.
+
+- GNSS+IMU에서 만든 **sensor-derived EgoState(자기 위치·속도·방향)**로 실제 차량 제어.
+- **N0 무잡음 정상조건 3/3 PASS**, **N0 ±0.5m 초기 편차 복구 2/2 PASS**.
+- **N1 synthetic-noise 서로 다른 seed 3/3 PASS**. 프로젝트가 정의한 합성 잡음 조건입니다.
+- GNSS packet loss → `MISSING_MEASUREMENT → INVALID → ABORT` → **throttle 0 / brake 1 / steer 0 안전정지**, 실제 CARLA 시험 PASS.
+- GT(Ground Truth, 시뮬레이터 정답 상태)는 정상 제어 입력과 분리해 평가·로그에 사용. **GT fallback 0**. 별도 GT 감독은 위험 시 중단만 요청하며 운전을 대신하지 않습니다.
+- 독립 Sensor/GT 정지 시간, 충돌, 촬영·결과 저장, 차량·센서 정리와 settings/weather/spectator 복원을 검증했습니다. 센서 손실 시험은 **runtime ABORTED / test PASS**입니다.
+
+M1의 GT 기반 정상·편차·Ctrl+C 검증과 실패·보완 이력도 그대로 보존합니다. 상세 수치는 [M2 공식 완료 보고서](docs/M2_COMPLETE_2026-09-21.md)에서 확인할 수 있습니다.
+
+## 현재 구조와 다음 구조
+
+### CURRENT — M2까지 실제 검증
 
 ```mermaid
 flowchart LR
     S[CARLA GNSS + IMU] --> L[Localization]
     L --> E[Sensor-derived EgoState]
-    E --> R[고정 Route / 목표 계산]
+    E --> R[Route / MotionTarget]
     R --> C[Controller]
     C --> V[CARLA Vehicle]
     V --> S
     V --> G[Ground Truth]
-    G --> A[독립 Evaluation / Log]
-    P[Camera·LiDAR / Perception / Behavior] -. M3 계획 .-> C
+    G --> A[Independent Evaluation / Log]
 ```
 
-그림은 개념 요약입니다. 현재 GT는 정상 제어 입력에 들어가지 않으며, 별도 감독 경로는 위험 시 **ABORT만** 요청합니다. READY 검사·Sensor/GT 경계와 M3 목표 구조는 [구조 안내](docs/01_PROJECT_OVERVIEW.md)에 있습니다.
+개념 요약입니다. 실제 제어 진입에는 READY 검사가 있으며, 입력이 유효하지 않으면 정상 제어를 중단합니다. GT 감독의 중단 전용 경계는 [구조 안내](docs/01_PROJECT_OVERVIEW.md)에 설명돼 있습니다.
 
-## 검증된 것과 남은 것
+### NEXT — M3 계획, 실제 센서 통합 미구현
 
-| 실제 검증됨 | 아직 해당 범위에서 미검증 |
-|---|---|
-| M1 GT 기반 기본 제어·편차·중단 처리 | 현실 GNSS 정확도·실차 안전 |
-| M2 N0 센서 폐루프 정상3/3,±0.5m2/2 | N1 센서 폐루프,곡선,실제 센서 fault/Ctrl+C |
-| 독립1초 정지·충돌0·증거 저장·cleanup·복원 | 센서 기반 신호·앞차,ROS2,OpenSCENARIO,Level3-like |
+```mermaid
+flowchart LR
+    S[Camera / Other Environment Sensors] -.-> P[Perception]
+    P -.-> W[WorldState]
+    E[Sensor-derived EgoState] -.-> W
+    W -.-> B[Behavior]
+    B -.-> T[MotionTarget]
+    T -.-> C[Existing Controller]
+```
 
-B2의 N1 Shadow 평가와 N1 센서 폐루프는 다릅니다. 최초 C1 FAIL과 retry01 FAIL도 보존했습니다. [현재 수치](docs/03_CURRENT_STATUS.md) · [실패부터 재검증까지](docs/02_PROGRESS_TIMELINE.md).
+기존 순수 Python Behavior 규칙은 있지만, 실제 환경 센서의 관측을 연결한 신호·앞차 대응은 아직 구현·검증 전입니다. Camera/LiDAR 등 구체 센서 조합은 설계 단계에서 결정합니다.
 
-## 처음 왔다면 — 30분 안내
+## 곡선도로는 어디까지 됐나?
 
-1. 이 README
-2. [00_START_HERE — 기본 개념](docs/00_START_HERE.md)
-3. [01_PROJECT_OVERVIEW — 현재 구조와 상세 증거](docs/01_PROJECT_OVERVIEW.md)
-4. [02_PROGRESS_TIMELINE — 발전 과정](docs/02_PROGRESS_TIMELINE.md)
-5. [03_CURRENT_STATUS — 검증/미검증/다음 작업](docs/03_CURRENT_STATUS.md)
+**Town04 curve smoke test는 준비됐지만 실제 곡선 주행은 `NOT_RUN`입니다.** road 45 / lane -4의 약 127.6m, heading 변화 약 27.6° 구간을 선정했습니다. 첫 시도는 차량 생성 전 route-map preflight(경로와 지도 정합성의 사전 검사)에서 차단됐으며, 제어 주기는 0회입니다. **곡선 추종 성능이 실패한 결과가 아닙니다.**
 
-찾아보기: [용어 사전](docs/04_GLOSSARY.md) · [실행 안내](docs/05_HOW_TO_RUN.md) · [팀 작업 규칙](docs/06_TEAM_WORKFLOW.md).
+정적 분석에서는 61/61점의 road/lane이 같고, 최대 횡방향 차이는 약 0.65mm였습니다. mismatch는 주로 along-track(진행 방향) 역조회 차이입니다. 기존 거의 직선에서 검증한 Euclidean 거리 검사의 곡선 적용 의미를 개선해야 하며, **수정·재검증은 아직 하지 않았습니다. M2 완료 상태는 유지합니다.**
 
-기존 상세 보고서는 그대로 유지합니다. GitHub에는 경량 문서·요약을, PNG/raw 로그 전체는 로컬에 보존합니다. [상세 증거 지도](docs/01_PROJECT_OVERVIEW.md)에서 단계별 보고서로 이동할 수 있습니다.
+상세 분석 문서 `docs/CURVE_ROUTE_MAP_ANALYSIS_2026-09-21.md`와 curve 준비 코드는 현재 로컬 미커밋 상태입니다. GitHub에 게시되지 않은 문서의 링크는 아직 제공하지 않습니다.
 
-## 다음 기술 작업
+## Not Yet Verified / Planned — 앞으로 할 것
 
-**N1 synthetic noise 조건에서 정상 offset0 sensor closed-loop 1회 — 아직 NOT_RUN.** 현재 진입점은 N0 고정이므로 최소 연결 범위·진입 조건을 검토한 뒤 진행합니다. [NEXT_ACTIONS](NEXT_ACTIONS.md).
+- 실제 센서 기반 traffic-light perception, lead-vehicle perception과 대응 Behavior.
+- 실제 곡선 주행 및 좌·우회전, 주변 교통을 포함한 최종 통합 시나리오.
+- ROS2 통신과 OpenSCENARIO 시나리오 통합.
+
+현재 결과는 **현실 GNSS 성능, heading noise 강건성, 모든 sensor fault, 일반 도로·실차 안전 또는 Level 3 달성**을 보장하지 않습니다. N1 ±0.5m·별도 M2 Ctrl+C·N2 실제 폐루프·다중 dropout 유형은 M2 필수 완료 조건 밖의 선택 확장입니다.
+
+## 더 자세히 보고 싶을 때
+
+- [M1 최종 검증](docs/M1_FINAL_VALIDATION_2026-09-15.md) — GT 기반 제어의 완료 범위
+- [M2 공식 완료](docs/M2_COMPLETE_2026-09-21.md) — 단계별 결과와 상세 보고서 연결
+- [C5 재감사](docs/M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md) — 최초 audit FAIL 보존과 재감사 PASS
+- [C6 센서 손실 안전중단](docs/M2_C6_SENSOR_LOSS_2026-09-21.md) — 의도한 ABORT와 실제 안전정지
+
+GitHub에는 경량 문서·요약을 보존하고 전체 PNG/raw 로그는 로컬 증거로 관리합니다. 당장 실행할 필요는 없으며, 필요할 때 [실행 안내](docs/05_HOW_TO_RUN.md)를 참고하세요.
