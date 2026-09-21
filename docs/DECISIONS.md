@@ -186,3 +186,17 @@ Calibration seed42와 holdout1042 분리, 기존N0재사용+새7실행. 00:03:02
 기존 capture_bytes는 마지막cycle시점합계로보존하고소급rename/rewrite하지않는다. final drain후 final_capture_bytes/file_count와commit별장부를기록하고inventory및실제PNG합과대조한다. 최종budget200MiB는final값으로판정하며기존cycle조기차단도유지한다.
 
 R3의기존최종livecounter는미기록이므로불변PNGpayload로재구성한장부를별도reaudit에만남긴다. 원본runtime PASS/최초audit FAIL/수정semantics reaudit PASS를분리하며새코드실제실행으로위장하지않는다. 사용자가승인한조건을충족한오프라인재감사에따라C5 3-seed PASS를인정한다. 성능threshold·주행알고리즘은변경하지않는다. 상세 M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md.
+
+
+## 2026-09-21 — M2 마지막 실제 검증 범위 제한 (사용자 결정)
+
+C5 checkpoint 이후 추가 검증을 늘리지 않고 C6 단일 availability loss→INVALID/ABORT를 마지막 실제 시험으로 채택했다. 새 live final capture counter도 이 실행에서 함께 검증한다. 별도 M2 Ctrl+C는 NOT_RUN/optional(M1 실제Ctrl+C, M2 정상복원 반복, C6 비정상종료lifecycle을 근거로 제외). N1±0.5m는optional,곡선은현재제한M2범위밖. 이전 필수/후보 분류 문서는 당시 제안으로 보존한다.
+
+시험전 기준은 docs/M2_C6_SENSOR_LOSS_PLAN_2026-09-21.md, 실제결과는 docs/M2_C6_SENSOR_LOSS_2026-09-21.md. C6 PASS 자체로 M2 전체완료를 자동선언하지 않는다. 다음은 사용자와 완료여부 검토다.
+
+
+## 2026-09-21 — M2 공식 완료 확정 (사용자 승인)
+
+C6 actual sensor availability loss→INVALID/ABORT/물리정지/lifecycle와 live final capture accounting PASS를 마지막 실제근거로 사용자정의 M2 완료범위를 닫는다. M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE. Entry Gate만으로완료한것이아니라 A/B/B2/C의누적검증과사용자범위확정에근거한다.
+
+N1±0.5m,별도M2 Ctrl+C,curve route,N2 actual closed-loop,multiple dropout types는 out of M2 completion requirement / optional·future extension. 과거NOT_RUN/후보표는지우지않는다. 현재한계는Town02거의직선/합성noise/대표packet loss1종이며현실GNSS·heading잡음·모든fault·실차·Level3를주장하지않는다. 다음은M3최소Perception/Behavior범위설계,구현미착수. docs/M2_COMPLETE_2026-09-21.md 참조.

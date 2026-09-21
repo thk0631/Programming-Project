@@ -1,3 +1,27 @@
+# 공식 현재 상태 — M2 정의 범위 완료 (2026-09-21)
+
+**M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE**
+
+사용자가 C6 결과와 현재 M2 완료 범위를 승인했다. Town02 약90m 거의 직선/20km/h에서 GNSS+IMU sensor-derived 폐루프 N0 정상3/3, N0±0.5m2/2, N1서로다른seed3/3, 단일 GNSS packet loss의 INVALID→ABORT 안전중단을 실제 검증했다. C6 runtime ABORTED / test PASS18/18, GT정지1.000000015s,충돌0. 새 live final counter는 C6에서73장/33,537,084bytes 실제일치 PASS,cleanup/복원/전용server정상종료PASS.
+
+| 단계 | 공식 상태 |
+|---|---|
+| M0 | ✅ 완료 |
+| M1 | ✅ GT-based Route/Controller validation |
+| M2 | ✅ Sensor-based Ego-State / Localization closed-loop validation |
+| M3 | ⬜ Signal / lead-vehicle Perception & Behavior 미착수 |
+| M4 | ⬜ ROS2 / OpenSCENARIO 미완료 |
+| M5 | ⬜ repeated evaluation / reproducibility / final submission 최종마감 전 |
+
+M5 관련 반복시험/기록은 누적해 왔으나 최종제출단계 완료는 아니다. 현실GNSS성능/heading noise/모든fault/곡선·일반도로/실차/Level3는 주장하지 않는다. 최초C1 FAIL,retry01의0.95초,C5 R3 runtimePASS/최초auditFAIL/재감사PASS와 PID11004 원인미확정세션사건을 보존한다.
+
+N1±0.5m,별도M2 Ctrl+C,curve,N2 actual closed-loop,multiple dropout types는 **out of M2 completion requirement / optional·future extension**이다. NOT_RUN 사실을 완료로 바꾸지 않으며 M2 마감의 미충족 필수요건으로 다루지 않는다.
+
+다음 행동은 **M3 신호·전방차량 Perception/Behavior 최소 범위 설계**뿐이다. M3 구현·Camera/LiDAR·새CARLA주행은 시작하지 않는다. [공식 마감 요약](M2_COMPLETE_2026-09-21.md).
+
+---
+아래는 당시 기록이며 소급 변경하지 않는다.
+
 # 현재 프로젝트 상태 — 2026-09-21 갱신
 
 **M2-C5 N1 synthetic-noise sensor closed-loop 3/3 PASS across distinct seeds**.

@@ -1,3 +1,16 @@
+# 2026-09-21 공식 마감 — C6 PASS → M2 COMPLETE
+
+1. C5 코드/결과 checkpoint 후 사용자가 마지막 실제 검증을 단일 availability loss로 제한했다.
+2. C6 신규12/12,Windows/WSL369/369 PASS 뒤 전용fresh server에서 N0/seed2042 정상READY99회→cycle101 GNSS packet1개 차단→같은cycle INVALID/ABORT→고정안전제동→GT1.000000015초정지. runtime ABORTED/test18/18 PASS,충돌0.
+3. 새 live final counter/ledger/inventory/PNG73장·33,537,084bytes 실제일치. cleanup/복원/사후async/null/actor0/전용server exit0. 기존 C5 당시 NOT_RUN은 과거 사실로 보존한다.
+4. 사용자가 **M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE**를 확정했다. N1편차/별도Ctrl+C/곡선/N2폐루프/다중fault는완료요건밖선택확장이다.
+5. C6코드·테스트4파일 checkpoint a3886e6 정상push 후 경량증거/완료기록을 별도commit으로 보존한다. 이번마감은 새시험/주행없이 기록만 수행한다.
+
+M0/M1완료유지,M2완료,M3/M4/M5완료아님. 다음은 **M3 신호·전방차량 Perception/Behavior 최소 범위 설계**이며 구현미착수다. [공식 요약](M2_COMPLETE_2026-09-21.md).
+
+---
+아래는 당시 기록을 보존한다.
+
 # 2026-09-21 추가 기록 — C3 이후 C5까지
 
 | 단계 | 확인된 결과 | 해석과 제한 |

@@ -638,3 +638,19 @@ R3 runtime FIRST_RUN_PASS(exit0): Sensor 제어429회, invalid0,GT fallback0,col
 관측 metadata와final capture 코드/테스트9개를 `bcfedb58bdf5084ad43fbb1ba03c2b6daa27a916` (`Fix final capture accounting and session observation metadata`)로 commit/정상push했다. 주행알고리즘·Localization·Route·합격기준 변경0. 두 번째 checkpoint는 C5 문서/경량 증거14개로 분리한다. raw/자동기록/과거unrelated 파일은 제외·원본보존한다. R3 runtime PASS/최초audit FAIL/corrected PASS, 새counter actual CARLA NOT_RUN 및원인미확정session incident를 유지한다. 상세 목록·증거·후보분류: [checkpoint 기록](M2_C5_CHECKPOINT_2026-09-21.md).
 
 현재 C5 세 seed3/3 PASS이나 M2 전체완료는 미확정. 다음 행동1개는 M2 완료 기준 검토 및 추가 검증 필요 여부 결정이다. 필수후보(dropout/stale,Ctrl+C/lifecycle,새counter 실제검증)와선택(N1편차),현재범위불필요(곡선)를 제안했으며 실제시험을 승인·수행한 것은 아니다.
+
+
+## 2026-09-21 — C6 실제 availability loss 1회 PASS
+
+C5 checkpoint 승인 후 사용자가 M2 마지막 실제 검증을 단일 sensor availability loss로 제한했다. 기존 정상 drive를 유지하고 시험용 GNSS packet 경계/drop 및 고정제동 관측 harness를 추가했다. 사전 계획 고정→신규12/12→Windows/WSL369/369 PASS→fresh session1회→기존 Town02 load1회→실제1회 순서로 진행했다.
+
+m2c6-20260921-sensor-dropout-abort-01: READY99회 후 cycle101/frame25046 GNSS 입력1개 차단, 동일cycle MISSING_MEASUREMENT/INVALID→ABORT. runtime ABORTED / test PASS18/18. throttle0/brake1/steer0 실제적용 확인,GT정지1.0000000149011612s,최종0m/s,충돌0. live final counter/ledger/inventory/PNG73장·33,537,084bytes 일치. cleanup/복원/독립post PASS,PID25964 10:36:23KST 정상종료exit0/포트해제. 과거원본2359개/R3증거267개/unrelated52개 불변.
+
+정상 완주 evaluation 및 정상 Localization Gate의 미충족 표기는 보존하고 기대 ABORT의 별도 사전 안전기준으로 판정했다. 새 live counter 실제PASS는C6부터이며 C5 과거NOT_RUN을 수정하지 않는다. 추가실험/commit/push/Notion0. M2 완료는 사용자 검토 대기. 상세 docs/M2_C6_SENSOR_LOSS_2026-09-21.md.
+
+
+## 2026-09-21 — C6 checkpoint 및 M2 공식 마감
+
+사용자가 C6 PASS를 승인하고 M2의 현재정의범위 COMPLETE를 확정했다. runtime ABORTED는 의도한 sensor-loss safety path,test판정은PASS로유지한다. C6코드/테스트4파일을 a3886e6d486098a5e6228e2e9bd2fc66080f199d로선별commit/정상push;핵심Localization/Controller/Route/센서모델/합격기준은그대로다. 기존12/12·Windows/WSL369/369로그와코드hash를확인했으며 이번마감새테스트/주행/WSL0.
+
+공식 docs/M2_COMPLETE_2026-09-21.md와 C6경량결과/87파일manifest,상태문서를 별도결과checkpoint로보존한다. 과거최초C1/retry01/R3audit FAIL,PID11004 incident,unrelated52파일은보존. Gitcheckpoint완료후Notion에공식반영하고재조회한다. M3는구현하지않고최소범위설계검토만다음작업으로둔다.

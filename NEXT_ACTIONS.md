@@ -1,3 +1,21 @@
+# 다음 작업 — M3 설계 검토 (2026-09-21)
+
+**M3 신호·전방차량 Perception/Behavior 최소 범위 설계.**
+
+M2는 사용자 승인으로 현재 정의 범위 COMPLETE다. 이번에는 기록·checkpoint만 마감하며 Camera/LiDAR 구현이나 CARLA 주행을 시작하지 않는다. 선택확장을 M2 필수시험으로 다시 늘리지 않는다. [M2 공식 요약](docs/M2_COMPLETE_2026-09-21.md).
+
+---
+아래는 당시 다음 작업 기록이며 소급 변경하지 않는다.
+
+# 다음 행동 — M2 최종 완료 여부 검토 (2026-09-21)
+
+**C6 결과를 검토하고 현재 정의 범위에서 M2 최종 완료 여부를 결정한다.**
+
+[검증 보고](docs/M2_C6_SENSOR_LOSS_2026-09-21.md): 실제 GNSS packet loss→INVALID/ABORT 및 live final capture accounting PASS. runtime ABORTED와 시험 PASS를 구분한다. 전용 서버는 종료됐다. 추가 실험·M3·commit/push·Notion을 자동 진행하지 않는다. 별도 Ctrl+C는NOT_RUN/optional,N1편차optional,곡선범위밖이라는 최신 사용자 결정을 적용하며 아래 과거 제안은 보존한다.
+
+---
+아래는 당시 다음 작업 기록으로 보존한다.
+
 # 다음 행동 — M2 완료 기준 검토 (2026-09-21)
 
 **M2 완료 기준 검토 및 추가 검증 필요 여부 결정.**

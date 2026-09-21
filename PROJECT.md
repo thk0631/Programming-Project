@@ -1,3 +1,14 @@
+# 최신 milestone — M2 공식 완료 (2026-09-21)
+
+**M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE**
+
+M0/M1 이력 보존. 제한된 Town02 거의직선 약90m/20km/h에서 실제 GNSS+IMU EgoState 센서폐루프 N0정상3/3·N0편차2/2·N1세seed3/3 및 대표 GNSS packet loss INVALID/ABORT 안전중단을 검증했다. 주변 인지/일반도로/실차/모든fault 완료는 아니다. [공식 완료 범위](docs/M2_COMPLETE_2026-09-21.md).
+
+다음은 M3 신호·전방차량 Perception/Behavior 최소 범위 설계이며 구현은 아직 시작하지 않는다. M4 ROS2/OpenSCENARIO와 M5 정량평가·재현성·최종제출 방향은 유지한다.
+
+---
+아래는 작성 당시 단계별 기록이며 소급 변경하지 않는다.
+
 # M2-C0 준비 구현 — 2026-09-17
 
 **M2-C0 closed-loop readiness implemented; actual sensor closed-loop NOT_RUN.**
