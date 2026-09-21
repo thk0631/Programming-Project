@@ -690,3 +690,9 @@ README/온보딩/현재 목표·상태/다음 작업과 [새 M3 설계](M3_SCOPE
 main/73c7a2adfe1db4796d718c06d1c1e763064c1a00에서 사용자 첨부 구현 요청에 따라 시작했다. 시작 local/remote main 일치, staged0, 기존 unrelated modified1/untracked52를 확인하고 보존했다. 새 m3_world.py는 기존 WorldState 하위 타입과 조립 함수를 제공하며 출처·원 측정 시각·coverage·차선별 앞뒤옆·gap/속도 부호를 검사한다. 필수 실패는 예외로 차단하고 UNKNOWN 신호는 기존 Behavior의 보수적 정지 판단에 남긴다. 기존 types/Behavior/Localization/Controller/Route/runner는 변경하지 않았다.
 
 신규 초기48 PASS 후 교차slot 시계 모순과 GT 입력/import 경계 검토를 추가했고 최종50/50 PASS. 관련187/187, Windows3.12.14 전체448/448, WSL Ubuntu22.04.5/Python3.10.12 전체448/448 PASS(exit0). 실제 RGB/Radar/GT 생산자 연결은 미구현이고 CARLA/API/센서생성/모델설치/주행0. M2 및 곡선 성공 이력은 유지한다. [결과](M3_A_OFFLINE_2026-09-21.md), 로그 results/m3/m3a-offline-20260921/. 이번 변경은 미stage/미commit/미push이며 Notion 수정0이다.
+
+## 2026-09-22 — M3-B0 Front RGB/Radar Shadow 설계
+
+main/local/remote c413a3cfe9a961dfcb1e560394dc26f4fb7c1960와 staged0에서 읽기 검토했다. M3-A 오프라인 PASS는 유지한다. 기존 chase RGB와 전방 인지 카메라를 분리하고, Front만 대상으로 장착/spec 후보·좌표/원 측정 계약·검출/association·gap/radial 변환·시간/GT 경계·Shadow 시나리오/지표를 정리했다. CARLA0.9.16 공식 Radar 소스의 속도 부호와 GPU camera 지연 의미도 읽었다. 기존 결과에 ego box/roof 정적 치수가 없어 mount는 조건부 추천이다.
+
+기존 adapter의 타 차량/신호 거부 및 M2 current-frame collector를 그대로 재사용할 수 없는 연결 과제를 명시했다. actual Camera/Radar tolerance NOT_YET_DEFINED, perception NOT_RUN/NOT_IMPLEMENTED. [B0 설계](M3_B0_FRONT_SENSOR_SHADOW_DESIGN_2026-09-22.md)와 NEXT_ACTIONS만 추가/갱신하는 문서 작업이다. 새 테스트/WSL/CARLA/API/센서/모델/코드/Notion/commit/push0. 다음 구현 후보는 독립 raw collector 오프라인 기반 하나이며 후속 승인 전이다.

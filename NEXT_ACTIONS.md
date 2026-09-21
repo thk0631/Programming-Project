@@ -1,3 +1,10 @@
+# 다음 행동 — M3-B 전방 Shadow raw collector 오프라인 기반
+
+**M3-B0 추천 설계를 검토한 뒤, Front RGB/Radar raw packet·정적 장착 metadata·원 frame/timestamp를 보존하는 독립 Shadow collector의 오프라인 기반을 구현한다.** 아직 구현/actor 추가는 시작하지 않았다. 기존 M2 current-frame 수집기와 Camera history를 분리하고 bounded queue·capture window·원본/평가 경계를 먼저 다룬다. mount/spec은 조건부 추천, 실제 Camera/Radar tolerance는 NOT_YET_DEFINED다. [B0 설계와 미결정 항목](docs/M3_B0_FRONT_SENSOR_SHADOW_DESIGN_2026-09-22.md).
+
+---
+아래는 B0 설계 검토 전의 다음 작업 기록이다.
+
 # 다음 행동 — M3-B 전방 Shadow 계약 검토
 
 **M3-A 결과를 검토한 뒤, M3-B Front RGB + Front Radar Shadow의 입력·기록·평가 계약을 확정한다.** M3-A 신규50/관련187/Windows·WSL전체448 PASS이며 실제 RGB/Radar Perception은 NOT_RUN / NOT_IMPLEMENTED다. 센서 장착/coverage, 필수 source, association/geometry, callback 시간 처리와 Shadow 지표를 먼저 정한다. 실제 센서·CARLA·모델 설치는 아직 진행하지 않는다. [오프라인 결과와 미결정 항목](docs/M3_A_OFFLINE_2026-09-21.md).
