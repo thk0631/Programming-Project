@@ -1,3 +1,21 @@
+# 실행이 필요할 때 참고할 안내
+
+기준: **2026-09-21 / M2 완료**. 지금 팀원의 첫 과제는 [브리핑 읽기](00_START_HERE.md)다. 이 문서는 실행을 시작하라는 지시가 아니며 이번 온보딩 작업에서는 테스트·WSL·CARLA를 실행하지 않았다.
+
+## 현재 실행 전 알아야 할 것
+
+- 실제 검증 환경은 Windows CARLA 0.9.16 + WSL Ubuntu 22.04.5 / Python 3.10.12였다. 다른 PC에서 동일 동작을 확인한 것은 아니다.
+- M2 최종 C6 코드의 Windows/WSL 369/369 PASS 기록이 있다. 미커밋 curve 준비 코드의 376/376 기록과 구분한다. 새 실행에서는 선택한 commit의 수집·실행 수와 종료 코드를 확인해야 한다.
+- 현재 [M2 진입점](../scripts/run_m2_closed_loop.py)은 N0/N1 profile과 seed를 선택할 수 있다. 아래 C3 당시의 ‘N0 전용’ 설명은 **과거 상태**다. 현재 인자·지원 조합은 source를 먼저 읽고 판단한다.
+- 실제 실행은 fresh-session-per-run 정책과 승인된 시험 범위, 새 run ID/output, 독립 전후 상태 확인·cleanup·복원·전용 서버 종료를 함께 관리한다.
+- [고정 Entry Gate](../config/m2_entry_gates_v1.json)의 profile별 holdout 근거와 collision diagnostic 등 로컬 증거가 필요하다. Git clone만으로 이 raw 자료가 제공되지 않으며 없는 증거를 우회·합성해 실행하면 안 된다.
+- 오프라인 suite 진입점은 [run_tests.py](../scripts/run_tests.py)다. 구체 Python·WSL·host 경로는 실행 환경을 확인한 후 사용한다. 아래 과거 명령의 계정·경로를 팀원에게 요구하지 않는다.
+
+현재 필요한 작업은 [현재 상태](03_CURRENT_STATUS.md)를 기준으로 정한다. M2는 완료됐고 N1 첫 실행을 다시 할 단계가 아니다. 아래 명령은 기록용이며 기존 output을 그대로 재사용하지 않는다.
+
+<details>
+<summary>C3 당시 실행 안내 원문 — 현재 명령으로 그대로 실행하지 말 것</summary>
+
 # 실행 전에 읽을 안내
 
 이 문서는 현재 저장소의 실제 진입점을 설명한다. **팀원 첫 단계는 문서 읽기와 오프라인 테스트다.** 이번 문서 정리에서는 CARLA·WSL·테스트를 실행하거나 설치하지 않았다.
@@ -64,3 +82,5 @@ CLI는 `--host`, `--output`, `--offset`(0,+0.5,−0.5; 기본0)을 받는다. �
 결과는 새 output 아래 `result.json`, `run/result.json`, `run/samples.jsonl`, `run/control-cycles.jsonl`, `run/frames/`, `sensors/`에 남는다. 기준 위반·중단·미실행을 서로 구분한다.
 
 **다음 기술 검증은 N1 synthetic noise/offset0 센서 폐루프1회이며 아직 NOT_RUN이다.** 현재 CLI는 N0 전용이므로 최소 연결 변경 범위와 회귀·진입 조건을 먼저 확인할 예정이다. 이 문서는 N1 구현이나 실행 완료를 뜻하지 않는다.
+
+</details>

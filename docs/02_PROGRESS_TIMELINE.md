@@ -1,3 +1,61 @@
+# 프로젝트 발전 과정 — M1에서 M2 완료까지
+
+기준: **2026-09-21**. GT는 Ground Truth(시뮬레이터 정답), closed-loop는 실제 제어 결과가 다음 입력으로 돌아오는 폐루프다. M2-C5 같은 단계와 N1 같은 잡음 조건은 [표기 사전](04_GLOSSARY.md)에 구분돼 있다.
+
+## 방향을 바꾼 분기점: 2026-09-16 조교 면담
+
+```mermaid
+flowchart TD
+    A[M1 GT 기반 제어 완료] --> B[GT 입력만으로는 센서 기반 주행을 검증할 수 없음]
+    B --> C[9월16일 조교 면담]
+    C --> D[팀 결정: Sensor-first / Level 3-like는 Stretch]
+    D --> E[M2-A 센서 계약 / 오프라인 기반]
+    E --> F[M2-B / B2 실제 Shadow / 잡음 / Entry Gate]
+    F --> G[M2-C0 준비 / C1 최초 실패와 recovery]
+    G --> H[C2 N0 반복 / C3 초기 편차]
+    H --> I[C4 최초 N1 / C5 세 seed 반복]
+    I --> J[C6 센서 손실 / 안전중단]
+    J --> K[M2 정의 범위 COMPLETE]
+```
+
+면담에서는 센서 기반 인지·판단·제어를 실제로 완성하고, 범위를 제한하며 선택 근거·실패 분석을 남기는 방향을 논의했다. **Sensor-first 순서, GNSS+IMU 채택, Level 3-like의 Stretch 이동과 Autoware 핵심 범위 제외는 면담 이후 팀의 설계 결정**이다. 조교의 개인 조언을 공식 수업 합격 기준으로 바꾸지 않는다. [결정 근거](DECISIONS.md)
+
+## 시간순으로 읽는 검증 범위
+
+| 시점·단계 | 실제로 넓어진 범위 | 다음 단계가 필요했던 이유 |
+|---|---|---|
+| 9/15까지 M1 | GT 기반 정상·편차·Ctrl+C 검증 완료 | 센서 오차를 포함한 입력 경로는 아직 없었음 |
+| 9/16 면담 이후 M2-A | 센서 계약·좌표·시간·기본 추정의 오프라인 기반 | 실제 CARLA 측정으로 계약을 확인해야 했음 |
+| M2-B / B2 | 실제 GNSS/IMU Shadow 비교, N0/N1/N2 합성 잡음, Entry Gate 고정 | Shadow는 센서가 운전한 결과가 아님. 2D 속도와 중단 준비 필요 |
+| C0 / C1 | 준비 구현 후 실제 센서 제어 시작; 종료·증거 문제 발견과 recovery | 물리적으로 도착해도 종료·저장 실패면 전체 PASS가 아님 |
+| C2 / C3 | N0 정상 3/3, 초기 ±0.5m 복구 2/2 | 무잡음 정상 출발 이외의 입력·초기조건 확인 |
+| C4 / C5 | N1 낮은 합성 잡음, 서로 다른 seed 2042/3042/4042에서 3/3 | 잡음 조건의 가능성과 실행 간 변동을 확인 |
+| 9/21 C6 | GNSS packet loss → INVALID/ABORT → 실제 안전정지, 시험 18/18 PASS | 마지막 필수 검증인 입력 가용성 상실과 비정상 종료 경로 확인 |
+| 9/21 M2 공식 마감 | 사용자 승인으로 제한된 센서 자기 상태/측위 폐루프 검증 COMPLETE | 다음은 M3 신호·앞차 인지/판단 최소 범위 설계 |
+
+Entry Gate는 센서 제어 진입 전 기준이다. N0/N1 holdout 통과와 N2 Shadow 미달을 보존했으며, 이후 실제 폐루프 결과와 혼동하지 않는다. 세 번의 N1 성공은 합성 잡음의 작은 표본이지 현실 센서 성능 보장이 아니다.
+
+## 숨기지 않는 실패와 별도 세션 사건
+
+| 사건 | 당시 결과와 후속 처리 |
+|---|---|
+| 최초 C1 | 센서 제어는 종점까지 갔지만 진행률 기록·termination/evidence 오류로 전체 FAIL. Sensor/GT projection hint 분리와 증거·저장 보완 후 별도 실행 |
+| retry01 | 물리 주행 성공과 별개로 20샘플이 약 0.95초였음. 독립 timestamp 기준 연속 1초로 전환한 retry02에서 PASS; 이전 FAIL 유지 |
+| PID 11004 세션 | 예상 밖 sync baseline 반복, 복구 후 조회 불일치, UI hang 후 9/17 21:07 KST 사용자 종료. 원인 미확정, 성능 FAIL과 분리; 이후 fresh-session-per-run |
+| C5 R3 | runtime FIRST_RUN_PASS / 최초 auxiliary audit FAIL / corrected offline re-audit PASS. cycle 시점 bytes와 final-drain 이후 bytes를 혼동한 감사 문제. 원본 FAIL 보존 |
+| C6 | 의도한 runtime ABORTED / safety test PASS. 새 live final capture counter도 이때 최초 실제 검증 완료 |
+
+[최초 실패와 복구](M2_C1_RECOVERY_2026-09-17.md), [정지 시간 의미 보완](M2_C1_STOP_DURATION_INTEGRATION_2026-09-17.md), [C5 재감사](M2_C5_FINAL_CAPTURE_REAUDIT_2026-09-17.md), [C6 결과](M2_C6_SENSOR_LOSS_2026-09-21.md)에 상세 증거를 보존한다.
+
+## M2 완료 이후: 별도 Town04 curve smoke 준비
+
+경로 선정과 정적 분석은 진행했으나 차량 생성 전 route-map preflight에서 차단돼 **actual driving NOT_RUN**이다. 진행 방향 역조회 차이가 주원인이라는 분석이며 곡선 추종 성능 실패가 아니다. 의미 개선은 미구현이고 M2 완료는 유지한다. Curve 준비·상세 분석은 아직 미커밋이며, 이번 온보딩 갱신이 curve checkpoint를 대신하지 않는다. [현재 상태](03_CURRENT_STATUS.md#curve-status)
+
+아래는 이전 시점의 안내 원문이다. 과거 NOT_RUN·다음 작업을 당시 기록으로 보존하며, 처음 읽는 팀원은 펼치지 않아도 된다.
+
+<details>
+<summary>이전 작성 시점의 누적 기록 펼치기 — 현재 상태와 구분</summary>
+
 # 2026-09-21 공식 마감 — C6 PASS → M2 COMPLETE
 
 1. C5 코드/결과 checkpoint 후 사용자가 마지막 실제 검증을 단일 availability loss로 제한했다.
@@ -82,3 +140,5 @@ retry01 사후 재계산의 최대 약2.8×10⁻¹⁶ 차이는 부동소수점 
 - C3 복구 기준은 공식 수업 기준이 아닌 내부 비교 기준이다.
 
 관련 근거는 [상세 증거 지도](01_PROJECT_OVERVIEW.md), 현재 수치는 [CURRENT_STATUS](03_CURRENT_STATUS.md), 다음 행동은 [NEXT_ACTIONS](../NEXT_ACTIONS.md)에서 확인한다. 조교 면담 의견·우리 결정·미정 후보는 [DECISIONS](DECISIONS.md)에 구분되어 있다.
+
+</details>

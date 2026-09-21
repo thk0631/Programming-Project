@@ -1,3 +1,56 @@
+# 현재 프로젝트 상태 — 2026-09-21
+
+**M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE**
+
+현재 큰 단계는 아래와 같다. GT는 시뮬레이터 정답, N0/N1은 잡음 시험조건, C0~C6는 M2 내부 checkpoint다. [표기·용어 기준](04_GLOSSARY.md)을 참고한다.
+
+| Milestone | 목표 | 상태 |
+|---|---|---|
+| M0 | Project / pure-Python foundation | ✅ |
+| M1 | GT-based Route / Controller validation | ✅ |
+| M2 | Sensor-based EgoState / Localization closed-loop validation | ✅ |
+| M3 | Signal / Lead-Vehicle Perception & Behavior | ⬜ |
+| M4 | ROS2 / OpenSCENARIO | ⬜ |
+| M5 | Repeated evaluation / integrated final validation | ⬜ |
+
+## Verified — 실제 검증한 범위
+
+**실제 CARLA:** Town02 약 90m 거의 직선·20km/h, GNSS+IMU에서 계산한 EgoState로 실제 폐루프 제어를 수행했다. N0 무잡음 정상 3/3, N0 ±0.5m 복구 2/2, N1 낮은 합성 잡음의 서로 다른 seed 3/3 PASS다. GT는 정상 제어 입력과 분리했다.
+
+C6는 READY 상태 주행 중 GNSS packet 하나를 차단해 MISSING_MEASUREMENT → INVALID → ABORT → 고정 안전제동 → 실제 정지를 확인했다. **한 번의 실제 safety test에서 18/18 항목 PASS**, runtime ABORTED다. GT fallback·stale 재사용·충돌 0, 결과·촬영 저장·cleanup·settings/weather/spectator 복원 PASS. 새 live final capture counter도 C6에서 실제 검증됐다.
+
+**오프라인 검증은 별개:** M2 최종 C6 코드의 신규 12/12·Windows/WSL 369/369 PASS 기록이 있다. 이후 미커밋 curve 준비 코드에는 관련 7개를 포함한 376/376 PASS 기록이 있지만 실제 곡선 주행 PASS를 뜻하지 않는다. 이번 문서 작업에서는 테스트나 CARLA를 실행하지 않았다.
+
+[공식 M2 완료 범위와 수치](M2_COMPLETE_2026-09-21.md), [발전 과정과 실패 보존](02_PROGRESS_TIMELINE.md)을 기준으로 해석한다. 현실 GNSS 정확도·heading noise 강건성·모든 fault·일반 도로·실차·Level 3 달성은 주장하지 않는다.
+
+## Implemented but not actually validated — 구현과 실제 검증의 간격
+
+- 기존 순수 Python Behavior 규칙은 구현·오프라인 시험 이력이 있다. 실제 환경 센서에서 나온 신호·앞차 관측을 연결한 판단·제어는 아직 검증하지 않았다.
+- Town04 curve 조사·smoke harness는 로컬에서 준비됐지만 실제 추종은 아래처럼 NOT_RUN이다. 공유 main에 준비 코드가 모두 게시된 것으로 간주하지 않는다.
+
+<a id="curve-status"></a>
+
+### Town04 curve: 정적 분석 완료 / 실제 주행 NOT_RUN
+
+- road 45 / lane -4, 약 127.6m·heading 변화 약 27.6° 경로를 선정했다.
+- 첫 시도는 차량 생성 전 **route-map preflight BLOCKED/FAIL**, 실제 control cycle 0이다.
+- 61/61점이 같은 road/lane. 최대 cross-track 약 0.65mm이며 큰 mismatch는 주로 along-track 역조회 sampling 차이다.
+- 경로가 기하학적으로 타당해 보인다는 정적 분석이다. 실제 Controller 곡선 추종 성공·실패는 판정하지 않았다.
+- 기존 Euclidean preflight의 곡선 적용 의미 개선은 **아직 구현·검증하지 않았다**. M2 COMPLETE와 별도 확장이다.
+
+근거인 로컬 `CURVE_SMOKE_RESULT_2026-09-21.md`, `CURVE_ROUTE_MAP_ANALYSIS_2026-09-21.md`는 아직 미커밋이다. 현재 main의 README에 분석 요약이 반영돼 있으며 상세 문서의 GitHub 링크는 게시 후 연결한다.
+
+## Planned — 앞으로 설계할 것
+
+가장 가까운 프로젝트 관리 작업은 팀원 이해·저장소 공유 준비다. **다음 기술 작업은 M3 신호·전방차량 Perception/Behavior 최소 범위 설계**이며 아직 구현하지 않는다. 실제 센서 조합·인지 알고리즘을 결정한 뒤 진행한다.
+
+ROS2/OpenSCENARIO와 최종 주변 교통 통합 시나리오는 M4/M5 계획이다. N1 편차·별도 M2 Ctrl+C·N2 실제 폐루프·다중 dropout·curve는 M2 완료를 막는 미충족 요건이 아니라 선택 확장이다. 차선 변경·추월은 현재 기본 범위 밖이다.
+
+현재 안내는 여기까지다. 아래 과거 문구는 작성 시점의 상태를 보존하며 최신 판정으로 읽지 않는다.
+
+<details>
+<summary>이전 시점의 상태 기록 펼치기 — C6 이전 NOT_RUN 포함</summary>
+
 # 공식 현재 상태 — M2 정의 범위 완료 (2026-09-21)
 
 **M2 — Sensor-based Ego-State / Localization closed-loop validation COMPLETE**
@@ -87,3 +140,5 @@ Town02 약90m·20km/h·GNSS+IMU·N0·sync20Hz·2D 속도·capture=true. 다음�
 현실 GNSS 정확도·N1 폐루프 robustness·곡선·신호·앞차·실제 센서 fault·ROS2·OpenSCENARIO·Level 3-like는 검증 성과에 포함하지 않는다. N2는 현재 단순 estimator의 stress 한계로 운영 범위에서 제외한다.
 
 C3 checkpoint: `aeed1e0c351b356d04559e85859a25e681fc2c8f`. 최초 C1 FAIL과 retry01 FAIL은 보존되어 있다. 변경 과정은 [발전 기록](02_PROGRESS_TIMELINE.md), 세부 누적 상태는 [STATUS](../STATUS.md), 다음 행동은 [NEXT_ACTIONS](../NEXT_ACTIONS.md)를 읽는다.
+
+</details>

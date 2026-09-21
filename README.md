@@ -14,7 +14,18 @@ CARLA의 GNSS/IMU와 향후 환경 센서를 이용해 **Localization(측위)–
 4. [02_PROGRESS_TIMELINE](docs/02_PROGRESS_TIMELINE.md) — 개발 과정과 실패·재검증 이력
 5. [03_CURRENT_STATUS](docs/03_CURRENT_STATUS.md) — 현재 검증 범위와 남은 단계
 
-`00`·`01` 안내에는 M2-C3 당시 설명이 남아 있고, 누적 기록에는 과거 NOT_RUN/FAIL도 보존돼 있습니다. 현재 완료 여부는 이 README와 `03_CURRENT_STATUS`의 **최신 날짜 구역**을 기준으로 읽어 주세요.
+상세 실험 보고서는 처음부터 전부 읽지 않아도 됩니다. 현재 상태는 `03_CURRENT_STATUS`, 낯선 표기는 [용어 사전](docs/04_GLOSSARY.md), 과거 실패·재검증은 `02_PROGRESS_TIMELINE`에서 확인하세요.
+
+## 프로젝트 표기법 — Quick Reference
+
+| 표기 | 의미 |
+|---|---|
+| M0~M5 | 프로젝트의 큰 개발 milestone |
+| M2-A/B/B2/C… | M2 내부 개발·검증 subphase |
+| C0~C6 | M2-C 센서 폐루프 계열의 순차 checkpoint. C0는 실행 전 준비 |
+| N0~N2 | 센서 잡음 시험조건. 개발단계 번호가 아님 |
+
+**M2-C5 N1** = M2 센서 기반 주행의 C5 반복검증에서 N1 synthetic-noise 조건을 사용했다는 뜻입니다. [단계·잡음·용어의 상세 정의](docs/04_GLOSSARY.md)를 참고하세요.
 
 ## 최종적으로 만들려는 것
 
@@ -82,11 +93,7 @@ flowchart LR
 
 ## 곡선도로는 어디까지 됐나?
 
-**Town04 curve smoke test는 준비됐지만 실제 곡선 주행은 `NOT_RUN`입니다.** road 45 / lane -4의 약 127.6m, heading 변화 약 27.6° 구간을 선정했습니다. 첫 시도는 차량 생성 전 route-map preflight(경로와 지도 정합성의 사전 검사)에서 차단됐으며, 제어 주기는 0회입니다. **곡선 추종 성능이 실패한 결과가 아닙니다.**
-
-정적 분석에서는 61/61점의 road/lane이 같고, 최대 횡방향 차이는 약 0.65mm였습니다. mismatch는 주로 along-track(진행 방향) 역조회 차이입니다. 기존 거의 직선에서 검증한 Euclidean 거리 검사의 곡선 적용 의미를 개선해야 하며, **수정·재검증은 아직 하지 않았습니다. M2 완료 상태는 유지합니다.**
-
-상세 분석 문서 `docs/CURVE_ROUTE_MAP_ANALYSIS_2026-09-21.md`와 curve 준비 코드는 현재 로컬 미커밋 상태입니다. GitHub에 게시되지 않은 문서의 링크는 아직 제공하지 않습니다.
+**Town04 경로 선정·정적 분석은 완료했지만 실제 곡선 주행은 `NOT_RUN`입니다.** 첫 시도는 차량 생성 전 경로-지도 preflight에서 차단됐습니다. 분석상 차이는 주로 along-track(진행 방향) 역조회 차이이며, 곡선 추종 성능 실패가 아닙니다. 기존 거리 검사의 곡선 적용 의미 개선이 남아 있습니다. **M2 완료는 유지합니다.** [곡선 준비 상태와 근거 범위](docs/03_CURRENT_STATUS.md#curve-status)를 참고하세요.
 
 ## Not Yet Verified / Planned — 앞으로 할 것
 

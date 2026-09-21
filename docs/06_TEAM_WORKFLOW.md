@@ -2,6 +2,8 @@
 
 이 문서는 현재 저장소의 증거 보존 원칙을 팀 참여용으로 정리한 작업 방식이다. GitHub branch protection이나 PR 승인 규칙이 서버에 설정되어 있다고 주장하지 않는다. 팀원 역할·검토자·권한은 아직 합의가 필요하며 이름을 임의 배정하지 않는다.
 
+지금 팀원은 우선 [브리핑](00_START_HERE.md)을 읽고 프로젝트를 이해하면 된다. 아래 규칙은 향후 직접 수정할 때 적용한다.
+
 ## 변경을 시작할 때
 
 1. [CURRENT_STATUS](03_CURRENT_STATUS.md), [NEXT_ACTIONS](../NEXT_ACTIONS.md), [AGENTS](../AGENTS.md)를 읽는다.
@@ -39,6 +41,6 @@
 | Git 운영 | branch 이름,main 직접 push 예외,GitHub protection 적용 여부 |
 | 실제 시험 소유권 | CARLA 실행 예약,동시 작업 방지,실행 중 중단 연락 |
 | 증거 공유 | 로컬 원본 백업·접근 권한·manifest 전달·새 PC 실행 전제 |
-| 다음 기술 범위 | N1 단일 실행 전 최소 연결 변경·회귀·중단 기준 검토 |
+| 다음 기술 범위 | M3 신호·전방차량 Perception/Behavior 최소 범위 설계; 구현은 별도 결정 |
 
-이번 안내 작업은 코드/테스트/시스템 설정·GitHub 보호 규칙·Notion을 변경하지 않았다. 다음 기술 목표는 [CURRENT_STATUS](03_CURRENT_STATUS.md)의 N1 단일 검증이며 자동 실행하지 않는다.
+이번 안내 작업은 코드/테스트/시스템 설정·GitHub 보호 규칙·Notion을 변경하지 않았다. 현재 M2는 완료됐고 다음 기술 작업은 [CURRENT_STATUS](03_CURRENT_STATUS.md)의 M3 설계 검토다. 당장은 팀원 이해와 저장소 공유 준비가 우선이며 기술 작업을 자동 실행하지 않는다.

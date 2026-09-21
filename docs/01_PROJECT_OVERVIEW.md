@@ -1,76 +1,80 @@
 # 프로젝트 구조와 정보 경계
 
-기준: 2026-09-17 / M2-C3. 실선은 현재 경로, 점선은 확장 계획 또는 별도 감독 경계다. 코드가 존재하는 것과 실제로 검증한 것을 구분한다.
+기준: **2026-09-21 / M2 완료**. 이 문서는 모듈 역할과 데이터 흐름을 설명한다. 개발 순서는 [타임라인](02_PROGRESS_TIMELINE.md), 단계·GT·closed-loop 표기는 [용어 사전](04_GLOSSARY.md)을 참고한다.
 
-## 현재 실제 검증된 센서 폐루프
+## Before — M1의 GT 기반 제어
+
+M1은 CARLA Ground Truth(GT, 시뮬레이터 정답 상태) → EgoState → Route/Controller → Vehicle 경로였다. 센서 오차를 분리하고 제어 기반을 먼저 검증했다. 이 성과를 센서 인지 검증으로 소급해 부르지 않는다. [M1 결과](M1_FINAL_VALIDATION_2026-09-15.md)
+
+## Current — Verified through M2
+
+GNSS/IMU에서 계산한 EgoState가 실제 제어 입력이다. Closed-loop(폐루프)는 명령의 결과가 다음 센서 입력에 반영되는 구조다.
 
 ```mermaid
 flowchart TD
     Vehicle[CARLA Vehicle] --> Sensors[CARLA GNSS + IMU]
     Sensors --> Adapter[Adapter: raw sensor 계약]
-    Adapter --> Localization[Localization: 좌표·yaw·2D 속도]
+    Adapter --> Localization[Localization: 좌표 / yaw / 2D 속도]
     Localization --> Ego[Sensor-derived EgoState]
     Ego --> Gate[READY / INVALID / ABORT]
-    Gate --> Route[고정 Route 투영·목표 계산]
-    Static[정적 지도·기존 Route] --> Route
-    Route --> Controller[기존 Controller]
+    Gate --> Route[정적 Route 투영 / MotionTarget 계산]
+    Static[정적 지도 / Route] --> Route
+    Route --> Controller[Controller]
     Controller --> Vehicle
     Vehicle --> GT[Ground Truth]
     GT --> Evaluation[독립 Evaluation / Log]
     Ego --> Evaluation
-    GT -. 중단만 가능 .-> Supervisor[GT Supervisor]
+    GT -. 중단만 요청 .-> Supervisor[GT Supervisor]
     Supervisor -. 개입 시 ABORT .-> Vehicle
 ```
 
-개념적으로 `GNSS/IMU → Localization → EgoState → Route → Controller → Vehicle`이다. 실제로 Route는 지오메트리와 투영 결과를 제공하고, 실행 경로가 속도 목표(MotionTarget)를 계산하여 기존 Controller에 전달한다. Route 자체가 차량을 구동하는 객체는 아니다.
+Route는 경로와 투영 결과를 제공한다. 실행 경로가 MotionTarget(속도·경로 관련 목표)을 구성해 Controller에 전달한다. Route 자체가 액추에이터 명령을 내리는 객체는 아니다.
 
-| 경계 | 허용되는 정보 | 금지되는 혼입 |
+| 모듈 | 맡는 일 | 현재 검증 경계 |
 |---|---|---|
-| Sensor → Localization | GNSS/IMU 측정, 원래 timestamp/frame, 정적 georeference·장착 정보 | 매 frame GT 위치를 넣어 보정 |
-| EgoState → 정상 제어 | 현재 유효 센서 추정 위치·속도·yaw, 정적 Route·목표속도 | GT fallback, 이전 상태를 최신 frame으로 위장 |
-| GT → 평가 | 실제 위치·속도·yaw·횡오차·종점·충돌 | Sensor 제어용 projection hint/timer를 갱신 |
-| GT → 감독 | 위험을 감지하면 중단 요청 | 정상 주행이나 성공 종료를 대신 결정 |
+| Adapter | CARLA 센서와 내부 자료형 사이 변환·actor 관리 | 실제 GNSS/IMU 수집·정리 |
+| Localization | 위치·속도·방향 추정 | 정적 지도 좌표 변환, GNSS 수평 차분속도, compass yaw |
+| EgoState / readiness | 시각·frame·출처·유효성 전달 및 정상 제어 진입 판단 | 준비 전 출발 금지, READY 상실 후 중단 |
+| Route / MotionTarget | 정적 경로와 목표 계산 | Town02 거의 직선 및 초기 편차 복구 |
+| Controller | 조향·가속·제동 계산 | N0 무잡음 / N1 합성 잡음 조건의 실제 제어 |
+| Evaluation | GT와 센서·실제 주행·종료 증거 평가 | 제어용 상태와 별도 경로 |
 
-GT의 기본 역할은 **Evaluation only — 정상 판단·제어 입력이 아님**이다. 다만 현재 실제 코드에는 독립 ABORT 감독도 있다. 이를 숨기고 “GT 접근이 전혀 없다”고 설명하면 안 된다. supervisor가 개입한 실행은 자율주행 성공으로 기록하지 않는다.
+### 제어와 평가를 섞지 않는 규칙
 
-초기 센서 준비 전에는 출발하지 않는다. READY 이후 첫 INVALID는 ABORT 요청으로 이어지며 마지막 정상 EgoState를 재사용하지 않는다. 이는 첫 센서 폐루프용 보수적인 시험 정책이며 완성된 실차 안전 기능이 아니다.
+| 경계 | 허용 | 금지 |
+|---|---|---|
+| Sensor → Localization | 원래 timestamp/frame, 측정값, 정적 지도·장착 정보 | 매 frame GT 위치로 보정, spawn 정답을 초기 추정값으로 주입 |
+| EgoState → 정상 제어 | 현재 READY 센서 상태, 정적 Route·목표속도 | GT fallback, 과거 상태에 최신 frame을 붙여 재사용 |
+| GT → 평가 | 실제 위치·속도·yaw·횡오차·종점·충돌 | 센서 제어의 projection hint나 종료 timer 갱신 |
+| GT → 감독 | 위험 시 중단 요청 | 정상 운전이나 성공 종료를 대신 결정 |
 
-## 확장할 목표 구조 — M3 이후 계획
+GT는 **정상 제어 입력이 아닌 평가·로그와 중단 전용 감독용**이다. GT 접근이 전혀 없다는 뜻은 아니다. 감독 개입은 정상 자율주행 성공으로 기록하지 않는다.
+
+Entry Gate는 실제 센서 제어 진입 전의 고정 기준이며 M2 완료 판정 자체가 아니다. 실행 중에는 READY(정상 상태 제공 가능) 이후 첫 INVALID(누락 등 계약 위반)가 같은 cycle의 ABORT로 이어진다. C6에서 GNSS packet 하나를 끊어 고정 안전제동과 실제 정지까지 확인했다. 모든 fault의 안전성까지 검증한 것은 아니다.
+
+## Next — Planned in M3
 
 ```mermaid
 flowchart LR
-    S[Camera / LiDAR 후보] -.-> P[Perception]
+    S[Camera / Environment Sensors] -.-> P[Perception]
     P -. 주변 관측 .-> W[WorldState]
     E[Sensor-derived EgoState] -. 자기 상태 .-> W
     W -.-> B[Behavior / Decision]
     B -.-> T[MotionTarget]
-    T -.-> C[Controller]
+    T -.-> C[Existing Controller]
 ```
 
-Camera/LiDAR의 구체 조합과 인지 알고리즘은 아직 확정하지 않았다. M3의 목표는 센서 기반 신호·전방 차량 대응이다. 기존 WorldState/Behavior/MotionTarget 구조를 활용할 계획이며, 현재 M2는 이를 우회하는 명시적인 제한 시험 경로다. “빈 도로이므로 센서가 앞차 없음·신호 없음을 관측했다”는 가짜 관측을 만들지 않는다.
+점선은 **실제 환경 센서 통합 미구현 계획**이다. Perception은 신호·앞차를 해석하고, WorldState는 자기 상태와 주변 관측을 모으며, Behavior는 관측에 따른 행동·속도 제약을 결정한다. 기존 순수 Python 규칙 코드는 있지만 실제 환경 센서로 검증한 것은 아니다.
 
-**Route와 Scenario:** Route는 어디로 갈지 정의한다. Scenario는 신호·앞차·초기 편차·기상 등 조건과 사건을 정의한다. 미래 시나리오 정보를 Behavior에 정답처럼 주지 않는다. 동일 코드에 서로 다른 조건을 적용하는 것이 평가 목표다.
+Camera/LiDAR 조합과 알고리즘은 미정이다. M2는 Route + 목표속도 + Controller의 명시적 시험 경로이며, 빈 도로라는 이유로 ‘앞차 없음’을 센서 관측처럼 만들어 Behavior에 넣지 않았다. M3에서도 대상 없음과 관측 실패를 구별한다.
 
-## 다음 통합 단계
+**Route는 어디로 갈지, Scenario는 어떤 사건·조건을 시험할지** 정의한다. 미래 신호나 앞차 사건을 Behavior에 정답으로 주지 않는다. 이 경계를 유지한 뒤 M4의 ROS2 통신·OpenSCENARIO 통합, M5의 최종 반복 평가를 진행할 계획이다.
 
-- M4: ROS2 통신 모듈화 후 OpenSCENARIO/ScenarioRunner 통합. 현재 실제 통합 미검증.
-- M5: 반복·조건 변화·실패 분석·재현 절차·최종 자료 정리. 기록은 이미 진행 중이며 M5 전체 완료가 아니다.
-- Stretch: ODD 감시·Takeover·Fallback. 기본 목표 이후의 선택 확장이다. Autoware는 핵심 범위에서 제외했다.
+## 상세 증거가 필요할 때
 
-## 안내와 상세 증거를 연결하는 지도
+- [M2 공식 완료 요약](M2_COMPLETE_2026-09-21.md): A/B/B2/C0~C6의 보고서와 실제 결과 연결
+- [설계 결정 기록](DECISIONS.md): 면담 의견·프로젝트 결정·미정 후보 구분
+- [현재 상태](03_CURRENT_STATUS.md): 완료 범위와 Town04 곡선 NOT_RUN
+- [타임라인](02_PROGRESS_TIMELINE.md): 최초 FAIL, recovery, session incident, 재감사 이력
 
-| 알고 싶은 것 | GitHub에 포함된 상세 문서 |
-|---|---|
-| GT 기반 M1이 무엇을 검증했나 | [M1 최종 검증](M1_FINAL_VALIDATION_2026-09-15.md) |
-| 면담 후 왜 Sensor-first가 되었나 | [결정 기록](DECISIONS.md), [9/16 로드맵](ROADMAP_SENSOR_FIRST_2026-09-16.md) |
-| 센서 계약·좌표·기본 추정 | [M2-A](M2_A_OFFLINE_2026-09-16.md) |
-| 실제 센서와 GT의 Shadow 비교 | [M2-B](M2_B_SHADOW_2026-09-16.md) |
-| 합성 잡음·독립 holdout·Gate | [M2-B2](M2_B2_ROBUSTNESS_2026-09-17.md) |
-| 2D 속도·입력 이상 중단 준비 | [M2-C0](M2_C0_READINESS_2026-09-17.md) |
-| 최초 C1 실패와 후속 복구 | [Recovery 누적 기록](M2_C1_RECOVERY_2026-09-17.md) |
-| retry01 수치 비교와 0.95초 문제 | [판정 의미 보완](M2_C1_VALIDATION_SEMANTICS_2026-09-17.md) |
-| 센서/GT 독립 1초 정지 적용 | [Elapsed-time 통합](M2_C1_STOP_DURATION_INTEGRATION_2026-09-17.md) |
-| retry02 최초 완전 PASS와 정상 반복 | [C2 보고서](M2_C2_N0_REPEATED_VALIDATION_2026-09-17.md), [C2 요약](M2_C2_N0_SUMMARY_2026-09-17.json) |
-| 양쪽 초기 편차 복구 | [C3 보고서](M2_C3_N0_OFFSET_VALIDATION_2026-09-17.md), [C3 요약](M2_C3_N0_SUMMARY_2026-09-17.json) |
-
-상세 문서는 작성 당시 상태와 후속 기록을 누적한 자료다. 맨 위의 오래된 NOT_RUN/FAIL 문구만으로 현재를 판단하지 말고, 날짜·후속 절과 [현재 상태](03_CURRENT_STATUS.md)를 함께 읽는다. GitHub에는 경량 보고서를, 전체 PNG/JSONL/실행 manifest는 로컬 `results/`에 보존한다. 신규 clone에 원본이 자동 포함되지 않는다. 로컬 전용 C1 최초/개별 retry 보고서도 이번 팀 안내 commit에 임의 포함하지 않았다.
+GitHub에는 경량 근거를 보존하며 대용량 원본 PNG/JSONL은 로컬에 있다. 로컬에만 있는 미커밋 curve 준비·분석을 공개된 실행 기능으로 간주하지 않는다.
