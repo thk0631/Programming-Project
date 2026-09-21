@@ -80,7 +80,7 @@ C6의 **18/18 PASS는 한 번의 실제 시험에서 확인한 18개 항목**이
 | M0 | Project / pure-Python foundation | ✅ |
 | M1 | GT-based Route / Controller validation | ✅ |
 | M2 | Sensor-based EgoState / Localization closed-loop validation | ✅ |
-| M3 | Signal / Lead-Vehicle Perception & Behavior | ⬜ |
+| M3 | Signal / Lead / Route-driven lane-change Perception & Behavior | ⬜ 설계, 구현 전 |
 | M4 | ROS2 / OpenSCENARIO | ⬜ |
 | M5 | Repeated evaluation / integrated final validation | ⬜ |
 
@@ -106,9 +106,9 @@ M2-A는 센서 계약·오프라인 측위 기반, M2-B는 실제 GNSS/IMU Shado
 
 Town04의 완만한 곡선 약127.6m에서 **기존 Route/Controller/Localization을 tuning 없이 사용한 실제 sensor closed-loop 1회가 PASS**했다. 최초 시도는 차량 생성 전 preflight에서 차단됐고, 종방향 역조회 sampling 차이 분석 → 같은 road/lane/s 중심선 비교로 검사 의미 개선 → 별도 실행 PASS 순서다. 최초 FAIL/NOT_RUN은 그대로 보존한다. 더 급한 곡선·반복/N1 곡선·교차로 회전·원형교차로는 미검증이며 M2 COMPLETE는 유지한다. [결과와 이력](CURVE_CHECKPOINT_2026-09-21.md)을 참고한다.
 
-M3에서는 Camera 등 환경 센서에서 신호·전방 차량을 인지하고, 기존 Behavior(행동 판단) 구조와 연결하는 최소 범위를 설계할 예정이다. ‘앞차 없음’과 ‘관측 실패’를 구별하는 것도 포함한다. **센서 조합·인지 알고리즘은 아직 확정하지 않았고 M3 구현은 시작하지 않았다.**
+2026-09-21 사용자가 최종 목표를 구체화해 **기존 GNSS+IMU + 전방 RGB + 전·좌·우·후방 Radar**를 기본 M3 설계로 채택했다. 전방 신호·앞차 인식부터 검증하고, 측후방 인식과 Route가 요구하는 인접 1개 차선변경으로 확장한다. ‘대상 없음’과 ‘관측 실패’를 구별한다. **Planned이며 M3 구현·설치·실제 센서 검증은 시작하지 않았다.** 사양·모델·gap 기준은 미정이고 Side RGB/LiDAR는 필요 시 재검토한다.
 
-최종 통합 방향은 직선 → 곡선 → 좌·우회전 → 신호 대응 → 앞차 추종·감속·정지 → 통제된 주변 교통 → 반복 시나리오 평가다. 원형교차로는 도전적인 최종 시나리오 후보이지 확정 필수 기능이 아니다. 차선 변경·추월은 현재 기본 범위 밖이다.
+최종 Core는 직선·곡선 → 앞차 추종/감속/정지 → 신호 → Route-required lane change → 우회전 → moderate traffic → lane change → 좌회전 → 곡선 → 목적지다. 차선변경은 회전을 준비하는 인접 1개 차선 이동이며, 교차로 안에서 도는 Turn과 다르다. 추월·여러 차선 동시 이동은 제외한다. 단일 차선 원형교차로는 Strong Goal(필수 아님), 높은 교통밀도와 복잡한 gap 상호작용은 Stretch다. 이는 면담 후 **사용자의 후속 목표 결정**이지 조교의 공식 요구가 아니다. [M3-A~G와 미정 항목](M3_SCOPE_MULTI_RADAR_2026-09-21.md)을 참고한다.
 
 ## 6. GitHub에서는 무엇부터 읽나?
 

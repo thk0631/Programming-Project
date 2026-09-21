@@ -29,9 +29,9 @@ CARLA의 GNSS/IMU와 향후 환경 센서를 이용해 **Localization(측위)–
 
 ## 최종적으로 만들려는 것
 
-지정 Route(경로)의 직선·곡선 주행을 기반으로 좌·우회전, 신호등 대응, 전방 차량 추종·감속·정지로 확장하고, 통제된 주변 교통이 있는 반복 시나리오에서 성능과 실패 원인을 비교하는 것이 목표입니다. **현재 검증한 약 90m 경로가 최종 목표의 전부는 아닙니다.**
+**Core 목표 — Planned:** 지정 Route(경로)를 따라 직선·완만한 곡선 → 앞차 추종·감속·정지 → RED 정지/GREEN 재출발 → 회전을 준비하는 인접 1개 차선변경 → 좌·우회전 → moderate traffic(통제된 중간 교통량) → 목적지 정지로 확장합니다. 기능별 반복 평가와 최종 통합 시연을 구분합니다. **현재 검증한 약 90m 경로가 최종 목표의 전부는 아닙니다.**
 
-원형교차로는 통합 최종 시나리오의 선택 후보이며 확정 핵심 범위가 아닙니다. 센서 구성과 세부 시나리오는 단계별로 설계합니다.
+단일 차선 원형교차로의 양보·진입·지정 출구는 **Strong Goal(필수 아님)**, 높은 교통밀도·복잡한 동시 간격 판단은 **Stretch**입니다. 추월·다차선 연속 이동은 기본 범위에서 제외합니다. [2026-09-21 목표·M3 설계 변경](docs/M3_SCOPE_MULTI_RADAR_2026-09-21.md)은 사용자 결정이며 과거 완료 범위를 바꾸지 않습니다.
 
 ## 현재 milestone
 
@@ -40,11 +40,11 @@ CARLA의 GNSS/IMU와 향후 환경 센서를 이용해 **Localization(측위)–
 | M0 | Project / pure-Python foundation | ✅ 완료 |
 | M1 | GT-based Route / Controller validation | ✅ 정의 범위 완료 |
 | M2 | Sensor-based EgoState / Localization closed-loop validation | ✅ 정의 범위 완료 |
-| M3 | Signal / Lead-Vehicle Perception & Behavior | ⬜ 설계·구현 예정 |
+| M3 | Signal / Lead / Route-driven lane-change Perception & Behavior | ⬜ 설계, 구현 전 |
 | M4 | ROS2 / OpenSCENARIO | ⬜ 통합 예정 |
 | M5 | Repeated evaluation / integrated final validation | ⬜ 최종 통합 평가 예정 |
 
-반복 평가와 기록은 이미 단계마다 수행했지만 M5 전체 완료는 아닙니다. 당장은 **팀원의 프로젝트 이해와 저장소 공유 준비**를 우선하며, 다음 기술 단계는 M3 최소 범위 설계 검토입니다.
+반복 평가와 기록은 이미 단계마다 수행했지만 M5 전체 완료는 아닙니다. 다음 구현 후보는 M3-A의 관측 계약·WorldState·유효성/시간 정합 오프라인 기반이며, 아직 구현을 시작하지 않았습니다.
 
 ## Verified — 실제 검증한 것
 
@@ -81,7 +81,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    S[Camera / Other Environment Sensors] -.-> P[Perception]
+    S[Front RGB + Front/Left/Right/Rear Radar] -.-> P[Perception / Fusion]
     P -.-> W[WorldState]
     E[Sensor-derived EgoState] -.-> W
     W -.-> B[Behavior]
@@ -89,7 +89,7 @@ flowchart LR
     T -.-> C[Existing Controller]
 ```
 
-기존 순수 Python Behavior 규칙은 있지만, 실제 환경 센서의 관측을 연결한 신호·앞차 대응은 아직 구현·검증 전입니다. Camera/LiDAR 등 구체 센서 조합은 설계 단계에서 결정합니다.
+기존 순수 Python Behavior 규칙은 있지만, 실제 환경 센서 관측의 연결은 미구현입니다. **GNSS+IMU 유지 + 전방 RGB + 전·좌·우·후방 Radar**를 기본 설계로 채택했습니다. 전방 신호·앞차부터 검증하고, 이후 측후방 Shadow와 Route-driven lane change로 진행합니다. 센서 사양·모델·gap 기준은 미정이며 Side RGB/LiDAR는 필요 시 재검토할 후보입니다. 차선변경·회전의 경로 연결도 향후 설계 대상입니다.
 
 ## 곡선도로는 어디까지 됐나?
 
@@ -97,7 +97,7 @@ flowchart LR
 
 ## Not Yet Verified / Planned — 앞으로 할 것
 
-- 실제 센서 기반 traffic-light perception, lead-vehicle perception과 대응 Behavior.
+- 실제 센서 기반 신호·앞차·측후방 인식, Route-driven 인접 1개 차선변경과 대응 Behavior.
 - 더 급한 곡선·곡선 반복/N1 검증 및 좌·우회전, 주변 교통을 포함한 최종 통합 시나리오.
 - ROS2 통신과 OpenSCENARIO 시나리오 통합.
 

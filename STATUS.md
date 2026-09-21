@@ -15,7 +15,7 @@
 | M0 | ✅ 완료 |
 | M1 | ✅ GT-based Route/Controller validation |
 | M2 | ✅ Sensor-based Ego-State / Localization closed-loop validation |
-| M3 | ⬜ Signal / lead-vehicle Perception & Behavior 미착수 |
+| M3 | ⬜ Signal / lead / Route-driven lane-change Perception & Behavior 설계, 구현 전 |
 | M4 | ⬜ ROS2 / OpenSCENARIO 미완료 |
 | M5 | ⬜ repeated evaluation / reproducibility / final submission 최종마감 전 |
 
@@ -23,7 +23,7 @@ M5 관련 반복시험/기록은 누적해 왔으나 최종제출단계 완료�
 
 N1±0.5m,별도M2 Ctrl+C,curve,N2 actual closed-loop,multiple dropout types는 **out of M2 completion requirement / optional·future extension**이다. NOT_RUN 사실을 완료로 바꾸지 않으며 M2 마감의 미충족 필수요건으로 다루지 않는다.
 
-다음 행동은 **M3 신호·전방차량 Perception/Behavior 최소 범위 설계**뿐이다. M3 구현·Camera/LiDAR·새CARLA주행은 시작하지 않는다. [공식 마감 요약](docs/M2_COMPLETE_2026-09-21.md).
+2026-09-21 후속 사용자 결정으로 **GNSS+IMU 유지 + 전방 RGB + 전·좌·우·후방 Radar**를 M3 기본 설계로 채택했다. Route 수행용 인접 1개 차선변경과 이후 좌/우회전·moderate traffic은 최종 Core, 단일 차선 roundabout은 Strong Goal(필수 아님)이다. **Planned / M3 구현·실제 검증 NOT_RUN**이며 사양·알고리즘·gap 기준은 미정이다. 다음 구현 후보는 M3-A 관측/WorldState 계약의 오프라인 기반 하나다. 이번에는 문서만 갱신했다. [새 설계](docs/M3_SCOPE_MULTI_RADAR_2026-09-21.md), [M2 공식 마감](docs/M2_COMPLETE_2026-09-21.md).
 
 ---
 아래는 당시 기록이며 소급 변경하지 않는다.

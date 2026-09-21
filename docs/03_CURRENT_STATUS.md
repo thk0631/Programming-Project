@@ -9,7 +9,7 @@
 | M0 | Project / pure-Python foundation | ✅ |
 | M1 | GT-based Route / Controller validation | ✅ |
 | M2 | Sensor-based EgoState / Localization closed-loop validation | ✅ |
-| M3 | Signal / Lead-Vehicle Perception & Behavior | ⬜ |
+| M3 | Signal / Lead / Route-driven lane-change Perception & Behavior | ⬜ 설계, 구현 전 |
 | M4 | ROS2 / OpenSCENARIO | ⬜ |
 | M5 | Repeated evaluation / integrated final validation | ⬜ |
 
@@ -44,9 +44,9 @@ C6는 READY 상태 주행 중 GNSS packet 하나를 차단해 MISSING_MEASUREMEN
 
 ## Planned — 앞으로 설계할 것
 
-가장 가까운 프로젝트 관리 작업은 팀원 이해·저장소 공유 준비다. **다음 기술 작업은 M3 신호·전방차량 Perception/Behavior 최소 범위 설계**이며 아직 구현하지 않는다. 실제 센서 조합·인지 알고리즘을 결정한 뒤 진행한다.
+2026-09-21 사용자 결정으로 **GNSS+IMU 유지 + 전방 RGB + 전·좌·우·후방 Radar**를 M3 기본 설계로 채택했다. 모두 Planned이며 실제 추가 센서·M3 구현은 아직 없다. 전방 Shadow/신호/앞차 → 측후방 Shadow → Route-driven 인접 1개 차선변경 → 결합 검증의 M3-A~G로 진행할 계획이다. 사양·모델·gap/시간 기준은 미정이다. 다음 구현 후보 하나는 **M3-A 관측/WorldState 계약과 유효성·시간·출처·앞뒤 간격/속도 부호의 오프라인 기반**이다. [최신 설계와 결정 범위](M3_SCOPE_MULTI_RADAR_2026-09-21.md).
 
-ROS2/OpenSCENARIO와 최종 주변 교통 통합 시나리오는 M4/M5 계획이다. N1 편차·별도 M2 Ctrl+C·N2 실제 폐루프·다중 dropout·curve는 M2 완료를 막는 미충족 요건이 아니라 선택 확장이다. 차선 변경·추월은 현재 기본 범위 밖이다.
+최종 Core에는 Route-required lane change와 이후 좌/우회전·moderate traffic·종점 정지를 포함한다. 추월/다차선 동시 이동은 제외한다. 단일 차선 roundabout의 양보/진입/지정 출구는 Strong Goal(필수 아님), 높은 밀도·복잡한 gap 상호작용은 Stretch다. M4 ROS2/OpenSCENARIO는 유지하고 M5는 기능별 반복평가와 통합 Route를 나눈다. N1 편차·별도 M2 Ctrl+C·N2 실제 폐루프·다중 dropout·curve의 기존 M2 선택 분류 및 M2 완료는 바꾸지 않는다.
 
 현재 안내는 여기까지다. 아래 과거 문구는 작성 시점의 상태를 보존하며 최신 판정으로 읽지 않는다.
 

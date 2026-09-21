@@ -206,3 +206,13 @@ N1±0.5m,별도M2 Ctrl+C,curve route,N2 actual closed-loop,multiple dropout type
 canonical road/lane/s가 있는 경로는 같은 주소의 get_waypoint_xodr 중심선과 저장위치/heading을 비교한다. 기존0.15m 위치허용치를 늘리지 않는다. nearest get_waypoint의 동일차선 along-track sampling 차이는 진단에남기며 canonical 위치오류와분리한다. identity/폭/비junction/방향/s/order도검사한다. 모든점에s가없는legacy만기존nearest거리검사를유지;partial/invalidmetadata는fallback없이거부한다.
 
 이는 정적 준비검사만의 변경이며 Route projection/Controller/Localization/기존M2주행기준변경이아니다. 별도Town04N0 단일곡선시범PASS를M2완료조건의소급변경또는모든곡선일반화로해석하지않는다. 근거/사전기준: docs/CURVE_CANONICAL_PREFLIGHT_2026-09-21.md;결과: docs/CURVE_SMOKE_RETRY_2026-09-21.md.
+
+## 2026-09-21 — M3 최종 목표와 RGB + Multi-Radar 설계 채택
+
+근거는 사용자가 구체화한 후속 통합 목표다. 조교 면담의 직접 요구사항으로 소급하지 않는다. M0/M1/M2 완료 및 별도 Town04 mild curve 실제1회 PASS와 과거 실패 기록은 유지한다.
+
+Core는 신호·앞차 대응 외에 Route를 수행하기 위한 인접 1개 차선 이동, 이후 좌/우회전·moderate traffic·종점 정지를 포함한다. 추월·한 번에 여러 차선 이동·공격적 간격 승인은 제외한다. 단일 차선 roundabout 양보/진입/지정 출구는 Strong Goal(필수 아님), 높은 밀도와 복잡한 동시 gap 상호작용은 Stretch다. 기존 Level 3-like Stretch와 Autoware 핵심범위 제외도 유지한다.
+
+기존 GNSS+IMU에 Front RGB + Front/Left/Right/Rear Radar를 추가하는 **기본 센서 방향만 채택**했다. RGB 의미 식별, Radar 거리/시선 방향 상대속도, 정적 Route/Map과 sensor EgoState의 차선 관련성으로 역할을 나눈다. Side RGB/LiDAR는 필요를 보여주는 Shadow 근거 후 재검토한다. GT는 평가·중단 전용 감독으로 분리하며 동적 객체 정답을 Behavior에 전달하지 않는다.
+
+M3-A~G는 계약 → 전방 Shadow → 신호 → 앞차 → 측후방 Shadow → 차선변경 → 결합 검증이다. 이후 회전 기능 검증을 거쳐 M4 ROS2/OpenSCENARIO와 M5 기능별 반복/통합 Route로 연결한다. 상태 enum, maneuver 경로 생성·이동 중 보호정책, 모델/학습, 센서 사양, association/지연, gap/TTC, 밀도/반복수/roundabout은 아직 미정이다. 구현·실험 완료가 아닌 설계 결정이며 [상세 계획](M3_SCOPE_MULTI_RADAR_2026-09-21.md)에 기록한다.

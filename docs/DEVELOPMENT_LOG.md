@@ -674,3 +674,13 @@ fresh PID26020 → Town10HD_Opt async → explicitTown04 load1회 → 독립asyn
 M2 COMPLETE를 유지하고 별도 Town04 mild curve 실제1회 PASS를 사용자 승인 상태로 확정했다. 최초preflight FAIL/control0/NOT_RUN → along-track 분석 → canonical road/lane/s 검사 → 별도retry PASS 이력을 모두 보존한다. 현재source96개/기존22·29·143·Windows/WSL398 PASS로그를 확인한 뒤 curve 코드·테스트9개를 1aa201d77878f09cd1e6db50ce6437792675b568로commit/정상push했다. staged check에서 test_curve_smoke.py 마지막빈줄1개를 정리했고 AST동일/전후hash를 기록했다. 새 테스트·CARLA·WSL기동0.
 
 두 번째결과checkpoint에는 다섯curve보고서와 checkpoint요약,정적route/CSV/SVG/경량JSON·해시,상태/온보딩갱신만선별한다. 최초FAIL·M2원본·292PNG/raw로그·unrelated는변경하지않는다. M2보호2,452개/curve323개hash확인. 최종상태 CURVE SMOKE PASS — actual CARLA curved-road closed-loop validation completed once. 일반곡선전체검증은아니며 sharper/repeated/N1 curve/intersection/roundabout 미검증. 다음은M3최소설계검토이고구현은시작하지않는다. Notion수정0.
+
+## 2026-09-21 — M3 목표 확장 및 설계 문서 갱신
+
+시작 branch main / HEAD 5510e41623f5b45f8ba08700232763c024642f16, staged0. 사용자가 전방 신호/앞차 중심의 앞선 설계를 도시형 최종 Route에 맞춰 확장했다. 회전 준비용 인접 1개 차선변경·좌/우회전·moderate traffic은 Core, 단일 차선 roundabout은 Strong Goal, 높은 밀도·복잡한 gap 상호작용은 Stretch로 구분했다.
+
+기존 GNSS+IMU + 전방 RGB + 전/좌/우/후방 Radar를 Planned 기본 방향으로 기록했다. M3-A~G는 전방 검증과 측후방 Shadow/차선변경을 순서대로 배치한다. 범용 객체 프레임워크는 추가하지 않으며 관측 부재/실패·원 시각/출처·차선 관계·GT 평가 분리를 설계했다. 기존 정적 Route만으로 차선변경/회전 경로가 자동 생성되지 않는다는 연결 과제도 명시했다.
+
+README/온보딩/현재 목표·상태/다음 작업과 [새 M3 설계](M3_SCOPE_MULTI_RADAR_2026-09-21.md), 결정 기록만 갱신했다. 모델·센서 사양·지연·gap/TTC·밀도·반복수는 미정이고 Side RGB/LiDAR는 근거 후 재검토다. M2 완료와 curve 실제1회 PASS 및 과거 FAIL/PASS는 변경하지 않았다. 코드·CARLA/API·센서 생성·설치·학습·새 테스트·WSL·Notion 작업은 하지 않았다. 다음 실제 구현 후보는 M3-A 관측/WorldState 계약의 오프라인 기반 하나이며 후속 승인 전이다.
+
+문서 검토: 대상 Markdown10개 내 상대경로167개 존재 및 코드 fence 균형 확인, diff whitespace 검사 통과. 코드/설정/테스트/스크립트와 작업 전 unrelated를 포함한146파일 SHA256 불변 확인. 기존398/398은 과거 시험이며 이번에는 새 테스트를 실행하지 않았다. unrelated 일일기록/51개 untracked와 raw evidence는 선별 대상에서 제외한다.

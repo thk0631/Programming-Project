@@ -4,7 +4,9 @@
 
 M0/M1 이력 보존. 제한된 Town02 거의직선 약90m/20km/h에서 실제 GNSS+IMU EgoState 센서폐루프 N0정상3/3·N0편차2/2·N1세seed3/3 및 대표 GNSS packet loss INVALID/ABORT 안전중단을 검증했다. 주변 인지/일반도로/실차/모든fault 완료는 아니다. [공식 완료 범위](docs/M2_COMPLETE_2026-09-21.md).
 
-다음은 M3 신호·전방차량 Perception/Behavior 최소 범위 설계이며 구현은 아직 시작하지 않는다. M4 ROS2/OpenSCENARIO와 M5 정량평가·재현성·최종제출 방향은 유지한다.
+2026-09-21 사용자 후속 결정: 최종 Core는 지정 Route의 직선·곡선, 앞차 추종/감속/정지, 신호 대응, 회전 준비용 인접 1개 차선변경, 좌/우회전, moderate traffic, 종점 정지다. 단일 차선 roundabout은 Strong Goal(필수 아님), 높은 교통밀도/복잡한 gap 상호작용은 Stretch다. 추월·한 번에 여러 차선 이동은 제외한다.
+
+**M3 기본 설계 채택 / Planned:** 기존 GNSS+IMU + Front RGB + Front/Left/Right/Rear Radar. 전방 신호·앞차부터 검증하고 측후방 Shadow → Route-driven lane change로 확장한다. 센서 사양/모델/association/latency/gap 수치는 미정이며 구현·설치는 시작하지 않았다. [최신 M3-A~G 및 통합 목표](docs/M3_SCOPE_MULTI_RADAR_2026-09-21.md). M4 ROS2/OpenSCENARIO는 유지하고 M5는 기능별 반복 정량평가와 최종 통합 Route로 나눈다. M2 완료와 별도 Town04 mild curve 실제1회 PASS, 아래 과거 계획은 그대로 보존한다.
 
 ---
 아래는 작성 당시 단계별 기록이며 소급 변경하지 않는다.

@@ -56,19 +56,22 @@ Entry Gate는 실제 센서 제어 진입 전의 고정 기준이며 M2 완료 �
 
 ```mermaid
 flowchart LR
-    S[Camera / Environment Sensors] -.-> P[Perception]
+    S[Front RGB + Front/Left/Right/Rear Radar] -.-> P[Perception / Fusion]
     P -. 주변 관측 .-> W[WorldState]
     E[Sensor-derived EgoState] -. 자기 상태 .-> W
-    W -.-> B[Behavior / Decision]
-    B -.-> T[MotionTarget]
+    R[Static lane map / Upcoming route maneuver] -.-> W
+    W -.-> B[Behavior / maneuver permission]
+    B -.-> T[Planned maneuver path / MotionTarget]
     T -.-> C[Existing Controller]
 ```
 
-점선은 **실제 환경 센서 통합 미구현 계획**이다. Perception은 신호·앞차를 해석하고, WorldState는 자기 상태와 주변 관측을 모으며, Behavior는 관측에 따른 행동·속도 제약을 결정한다. 기존 순수 Python 규칙 코드는 있지만 실제 환경 센서로 검증한 것은 아니다.
+점선은 **실제 환경 센서 통합 미구현 계획**이다. RGB는 신호색/전방 객체 의미를, Radar는 거리/시선 방향 상대속도를 제공하는 역할로 나눈다. Fusion은 센서 간 측정을 연결하고 현재 차선 lead 및 좌/우 차선 nearest front/rear/alongside 관계를 정리한다. WorldState는 EgoState·관측·Route maneuver를 모으며 Behavior는 속도 제한과 maneuver 승인을 결정한다. 기존 순수 Python 규칙은 있지만 실제 주변 센서 연결·차선변경·회전은 구현되지 않았다.
 
-Camera/LiDAR 조합과 알고리즘은 미정이다. M2는 Route + 목표속도 + Controller의 명시적 시험 경로이며, 빈 도로라는 이유로 ‘앞차 없음’을 센서 관측처럼 만들어 Behavior에 넣지 않았다. M3에서도 대상 없음과 관측 실패를 구별한다.
+2026-09-21 **Front RGB + Front/Left/Right/Rear Radar**를 사용자 승인 기본 방향으로 채택했다. Side RGB/LiDAR는 Shadow 근거가 필요할 때의 후보이며 센서 사양·모델·association·지연/gap 기준은 미정이다. M2는 Route + 목표속도 + Controller의 명시적 경로였으며 가짜 부재 관측을 만들지 않았다. M3도 미관측/연결 실패를 '빈 차선'으로 처리하지 않는다. Radar 반사점 거리/속도는 경로상 범퍼 간격/상대속도와 구분한다.
 
-**Route는 어디로 갈지, Scenario는 어떤 사건·조건을 시험할지** 정의한다. 미래 신호나 앞차 사건을 Behavior에 정답으로 주지 않는다. 이 경계를 유지한 뒤 M4의 ROS2 통신·OpenSCENARIO 통합, M5의 최종 반복 평가를 진행할 계획이다.
+기존 Route는 정적 경로 투영이다. 인접 차선으로 이어지는 경로와 교차로 회전 궤적은 앞으로 설계·검증해야 하며, 같은 Controller를 재사용한다고 이 기능이 이미 존재하는 것은 아니다. Lane change는 회전 준비용 인접 1개 차선 이동, Turn은 교차로에서의 방향 전환이다. [계약·WorldState·Behavior·M3-A~G 설계](M3_SCOPE_MULTI_RADAR_2026-09-21.md)를 따른다.
+
+**Route는 어디로 갈지, Scenario는 어떤 사건·조건을 시험할지** 정의한다. 동적 GT 객체 상태·미래 신호나 앞차 사건을 Behavior에 정답으로 주지 않는다. M4 ROS2 → OpenSCENARIO 방향은 유지하고 M5는 기능별 반복 정량평가와 최종 통합 Route 두 층으로 진행한다. 좌/우회전은 차선변경 안정화 이후의 Core 기능 검증, 단일 차선 roundabout은 Strong Goal(필수 아님)이다.
 
 ## 상세 증거가 필요할 때
 
