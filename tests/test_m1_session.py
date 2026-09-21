@@ -248,6 +248,8 @@ class SessionTests(unittest.TestCase):
         transform=SimpleNamespace(location=SimpleNamespace(x=0,y=0,z=0),
                                   rotation=SimpleNamespace(pitch=0,yaw=0,roll=0))
         world=SimpleNamespace(get_map=lambda:SimpleNamespace(name='Carla/Maps/Town02'),
+            get_snapshot=lambda:SimpleNamespace(id=12,frame=34,timestamp=SimpleNamespace(
+                elapsed_seconds=1.25,delta_seconds=.05,platform_timestamp=1700000000.5)),
             get_actors=lambda:SimpleNamespace(filter=lambda p:[]),get_settings=lambda:settings,
             get_weather=lambda:SimpleNamespace(**dict.fromkeys(WEATHER,0)),
             get_spectator=lambda:SimpleNamespace(get_transform=lambda:transform))
@@ -468,6 +470,10 @@ class Town02PreparationTests(unittest.TestCase):
                                     rotation=SimpleNamespace(pitch=0,yaw=0,roll=0))
         # No spawn, tick or write methods: accidental mutation immediately fails.
         return SimpleNamespace(
+            get_snapshot=lambda: read('snapshot', SimpleNamespace(id=11 if label=='old' else 22,
+                frame=123 if label=='old' else 4, timestamp=SimpleNamespace(
+                    elapsed_seconds=6.15 if label=='old' else .2,
+                    delta_seconds=.05,platform_timestamp=1700000000.125))),
             get_map=lambda: read('map', SimpleNamespace(name='/Game/Carla/Maps/'+map_name)),
             get_actors=lambda: read('actors', SimpleNamespace(filter=lambda p:
                 [SimpleNamespace(id=1)] if occupied and p == 'vehicle.*' else [])),
@@ -553,6 +559,30 @@ class Town02PreparationTests(unittest.TestCase):
     def test_default_snapshot_never_loads(self):
         data=self.observer.snapshot('offline')
         self.assertEqual(data['map'],'Town10HD_Opt')
+        self.client.load_world.assert_not_called()
+
+    def test_snapshot_metadata_preserves_values_and_json_types(self):
+        data=self.observer.snapshot('offline')
+        expected={'id':11,'frame':123,'timestamp':{'elapsed_seconds':6.15,
+            'delta_seconds':.05,'platform_timestamp':1700000000.125}}
+        self.assertEqual(data['simulation_snapshot'],expected)
+        self.assertEqual(json.loads(json.dumps(data))['simulation_snapshot'],expected)
+        self.assertNotIn('episode_id',data['simulation_snapshot'])
+        self.assertEqual(self.order.count('old.snapshot'),1)
+
+    def test_snapshot_after_load_uses_new_world(self):
+        data=self.observer.snapshot('offline',prepare_town02=True)
+        self.assertEqual(data['simulation_snapshot']['id'],22)
+        self.assertEqual(data['simulation_snapshot']['frame'],4)
+        self.assertNotIn('old.snapshot',self.order)
+        self.assertLess(self.order.index('load.Town02'),self.order.index('new.snapshot'))
+
+    def test_snapshot_failure_is_recorded_and_propagated(self):
+        self.old.get_snapshot=Mock(side_effect=TimeoutError('snapshot unavailable'))
+        with self.assertRaisesRegex(TimeoutError,'snapshot unavailable'):
+            self.observer.snapshot('offline')
+        self.assertEqual(self.observer.events[-1]['stage'],'snapshot')
+        self.assertFalse(self.observer.events[-1]['ok'])
         self.client.load_world.assert_not_called()
 
 

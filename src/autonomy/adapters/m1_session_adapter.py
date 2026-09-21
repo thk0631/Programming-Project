@@ -113,6 +113,12 @@ class SessionObserver:
         transform = call('view', spectator.get_transform)
         view = {'location': {k: getattr(transform.location, k) for k in ('x', 'y', 'z')},
                 'rotation': {k: getattr(transform.rotation, k) for k in ('pitch', 'yaw', 'roll')}}
+        snapshot = call('snapshot', world.get_snapshot)
+        # Snapshot identifier, NOT an episode ID. Observation only: never tick/wait.
+        simulation_snapshot = {'id': snapshot.id, 'frame': snapshot.frame,
+            'timestamp': {k: getattr(snapshot.timestamp, k) for k in
+                ('elapsed_seconds', 'delta_seconds', 'platform_timestamp')}}
         return {'observed_at': now(), 'client_version': cv, 'server_version': sv,
                 'map': map_name, 'actors': actors, 'settings': settings,
-                'weather': weather_values, 'view': view}
+                'weather': weather_values, 'view': view,
+                'simulation_snapshot': simulation_snapshot}

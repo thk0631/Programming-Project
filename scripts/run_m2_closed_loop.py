@@ -19,6 +19,7 @@ from autonomy.shadow_profiles import specification
 from autonomy.runner import diagnostic_proof, DIAGNOSTIC_PATH
 from run_m1_direct_recovery import check_evidence
 from autonomy.capture_evidence import defer_capture_interrupt
+from autonomy.final_capture import finalize_capture
 
 
 
@@ -111,6 +112,18 @@ def execute(host, output, *, offset=0, profile='N0', seed=2042, observer=None, f
                         adapter.save_images(output/'run/frames',result['images'])
                     if record['cleanup'].get('ok') is not True:raise ValueError('Cleanup failed')
                 except (Exception,KeyboardInterrupt) as exc:error('cleanup_or_final_capture',exc)
+                if result is not None:
+                    try:
+                        # Historical capture_bytes remains the last cycle scan.
+                        # This counter is frozen only AFTER close and final drain.
+                        final=finalize_capture(adapter,output/'run/frames',result,
+                            last_frame=rows[-1]['simulation_frame'] if rows else None)
+                        record['final_capture']=final
+                    except (Exception,KeyboardInterrupt) as exc:
+                        record['final_capture']={'status':'FAIL'}
+                        error('final_capture_accounting',exc)
+                    for key in ('final_capture_bytes','final_capture_file_count'):
+                        if key in result:record[key]=result[key]
             if before is not None:
                 try:
                     after=observer.snapshot(host)

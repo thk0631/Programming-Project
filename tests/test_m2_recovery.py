@@ -14,6 +14,7 @@ from autonomy.types import Point, EgoState, Stamp, Source
 from test_m2_closed_loop import FakeAdapter, CONFIG
 from test_m2_readiness import assessment, FROZEN
 from test_m1_session import snapshot
+from test_m1_capture_interrupt import png_bytes
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import run_m2_closed_loop as cli
@@ -70,11 +71,15 @@ class RecoveryPersistenceTests(unittest.TestCase):
         observer=Mock(events=[]);before=snapshot();before['settings']['fixed_delta_seconds']=None
         observer.snapshot.side_effect=[before,before]
         adapter=Mock();adapter.close.return_value={'ok':True,'collisions':[]}
-        value=dict(status='COMPLETED',sensor_finish=True,errors=[],collisions=[],images=[],sample_count=1,
+        image=dict(file='00000001.png',frame=1,simulation_seconds=.05)
+        size=len(png_bytes())
+        adapter.capture_ledger_snapshot.return_value=dict(bytes=size,file_count=1,entries=[dict(image,bytes=size)])
+        value=dict(status='COMPLETED',sensor_finish=True,errors=[],collisions=[],images=[image],sample_count=1,
                    evaluation={'pass':True})
         def fake_drive(adapter,config,output,*args,**kwargs):
             self.assertEqual(kwargs,{'offset':0})
             output.mkdir();(output.parent/'sensors').mkdir()
+            (output/'frames').mkdir();(output/'frames'/image['file']).write_bytes(png_bytes())
             (output.parent/'sensors/collector.json').write_text('{}')
             return copy.deepcopy(value),[]
         with tempfile.TemporaryDirectory() as tmp, patch.object(cli,'assess_entry',return_value=assessment()), \

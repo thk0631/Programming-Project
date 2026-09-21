@@ -3,6 +3,7 @@ import math
 import queue
 import time
 from ..capture_evidence import defer_capture_interrupt, validate_png
+from ..final_capture import CaptureLedger
 from ..types import (ControlCommand,EgoState,Point,Stamp,Source,
                      LeadVehicleObservation,TrafficSignalObservation,Signal)
 
@@ -29,6 +30,7 @@ class CarlaAdapter:
         self._sensors=[]
         self._events=queue.Queue()
         self._images=queue.Queue()
+        self._capture_ledger=CaptureLedger()
         self._snapshot=None
         self._collisions=[]
         self.metadata={}
@@ -180,6 +182,10 @@ class CarlaAdapter:
                     # as failed evidence, never as a successful inventory entry.
                     validate_png(path)
                     inventory.append(item)
+                    self._capture_ledger.record_completed(path,item)
+
+    def capture_ledger_snapshot(self):
+        return self._capture_ledger.snapshot()
 
     def emergency_brake(self):
         if self._vehicle is not None:self._vehicle.apply_control(self._carla.VehicleControl(brake=1))

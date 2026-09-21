@@ -13,6 +13,7 @@ from analyze_m2_c1_semantics import measurement_paths
 from run_m1_direct_recovery import check_evidence
 from evidence_scope import audit_protection
 from autonomy.shadow_profiles import specification
+from autonomy.final_capture import audit_final_capture
 
 def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
 def lines(path):return [json.loads(s) for s in path.read_text(encoding='utf-8').splitlines()]
@@ -45,6 +46,7 @@ evaluation_diff=compare_records(top['evaluation'],evaluation,numeric_paths=measu
 evidence=check_evidence(folder,run,True)
 pngs=list((folder/'run/frames').glob('*.png'));image_bytes=sum(p.stat().st_size for p in pngs)
 last_frame=cycles[-1]['simulation_frame'];last_progress=cycles[-1]['control']['route']
+final_capture=audit_final_capture(folder/'run/frames',run['images'],run['capture_ledger'],last_frame=last_frame)
 ready=[r for r in cycles if r['localization']['status']=='READY']
 initial=[r for r in cycles if r['localization']['status']=='INITIALIZING']
 preserved=read(audit/'before.json')
@@ -79,7 +81,9 @@ checks=dict(runtime_pass=top['status']=='FIRST_RUN_PASS' and run['status']=='COM
         and len({i['file'] for i in run['images']})==len(run['images']),
     budget=image_bytes<=200*1024**2,
     no_post_termination_frames=all(i['frame']<=last_frame for i in run['images']),
-    final_drain_no_extra_bytes=run['capture_bytes']==image_bytes,
+    final_capture_consistent=(run['final_capture_bytes']==top['final_capture_bytes']==final_capture['final_capture_bytes']
+        and run['final_capture_file_count']==top['final_capture_file_count']==final_capture['final_capture_file_count']
+        and run['final_capture']==top['final_capture']==final_capture),
     cleanup=top['cleanup']['ok'] and top['cleanup']['actors_absent'],
     restoration=top['restoration']['ok'],actors_absent=not any(after['actors'].values()),
     final_environment=after['map']=='Town02' and after['settings']['synchronous_mode'] is False
@@ -118,14 +122,15 @@ report=dict(run_id=folder.name,status='RETRY_PASS' if all(checks.values()) else 
         post_termination_frame_count=sum(i['frame']>last_frame for i in run['images']),
         final_drain_bytes=image_bytes-run['capture_bytes'],
         capture_call_note='Drive breaks at sensor termination. Existing finalizer calls save_images once to drain already received queue; no total-call-zero claim.'),
-    cleanup=top['cleanup'],restoration=top['restoration'],after=after,
+    final_capture=final_capture,cleanup=top['cleanup'],restoration=top['restoration'],after=after,
     numeric_comparison=dict(abs_tol=1e-15,rel_tol=1e-14,metric_differences=metric_diff,evaluation_differences=evaluation_diff),
     protection_scope=scope,changed_originals=changed,changed_code=code_changed,actual_drive_attempts=1,repeated_validation='INDIVIDUAL_RUN_ASSESSMENT',fresh_state_checks=fresh_checks)
 parsed=[]
 for p in folder.rglob('*.json'):read(p);parsed.append(str(p.relative_to(folder)))
 report['parsed_json_files']=parsed
 target=audit/(run_id+'-assessment.json')
-target.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+with target.open('x',encoding='utf-8') as stream:
+    stream.write(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False))
 assert read(target)==report
 print(json.dumps(report,ensure_ascii=False,indent=2))
 raise SystemExit(0 if report['status']=='RETRY_PASS' else 1)
