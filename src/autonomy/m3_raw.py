@@ -6,7 +6,7 @@ client clock. An image reference is opaque: integrity/persistence belongs to the
 future evidence writer, not this contract. Declared source is not authentication.
 """
 from dataclasses import dataclass
-from math import pi
+from math import cos, pi
 
 from .sensor_contract import SimulationClock, stamp_error
 from .types import Stamp, finite
@@ -109,18 +109,40 @@ class FrontRadarPacket:
     detections: tuple[RadarDetection, ...]
 
 
+# CARLA RadarDetection carries float32 depth/angles. Allow a small rounding
+# budget for their projection, NOT an added sensor reach (57.3 um at 60 m).
+RADAR_FORWARD_ABS_TOL_M = 1e-6
+RADAR_FORWARD_REL_TOL = 8 * 2**-23
+
+
 def radar_detection_error(point, range_m):
-    """Same strict B1 rules; expose first failed field without relaxing limits."""
+    """CARLA 0.9.16: Range bounds ray endpoint X, depth is radial hit distance.
+
+    range_m comes from validated RadarSpec. Angles are sensor-local radians;
+    no route, mounting rotation or GT participates. Full FOV footprint checks
+    are outside this depth contract; forward-facing rays are required.
+    """
     if type(point) is not RadarDetection:
         return ('detection', 'INVALID_TYPE')
     for field in ('depth_m', 'azimuth_rad', 'altitude_rad', 'velocity_mps'):
         value = getattr(point, field)
         if not finite(value):
             return (field, 'NONFINITE' if type(value) is float else 'INVALID_NUMERIC_TYPE')
-    for field, low, high in (('depth_m', 0, range_m), ('azimuth_rad', -pi, pi),
+    if point.depth_m < 0:
+        return ('depth_m', 'OUT_OF_RANGE')
+    for field, low, high in (('azimuth_rad', -pi, pi),
                              ('altitude_rad', -pi/2, pi/2)):
         if not low <= getattr(point, field) <= high:
             return (field, 'OUT_OF_RANGE')
+    # FOV is strictly < 180 degrees in RadarSpec: orthogonal/backward rays
+    # cannot reach a finite forward endpoint. Do not divide by near-zero cos.
+    for field in ('azimuth_rad', 'altitude_rad'):
+        if abs(getattr(point, field)) >= pi/2:
+            return (field, 'NON_FORWARD_RAY')
+    forward_depth = point.depth_m * cos(point.altitude_rad) * cos(point.azimuth_rad)
+    tolerance = max(RADAR_FORWARD_ABS_TOL_M, RADAR_FORWARD_REL_TOL * range_m)
+    if not 0 <= forward_depth <= range_m + tolerance:
+        return ('depth_m', 'OUT_OF_RANGE')
     return None
 
 

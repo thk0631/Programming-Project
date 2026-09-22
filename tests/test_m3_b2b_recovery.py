@@ -50,7 +50,10 @@ class RejectionDiagnosticsTests(unittest.TestCase):
         return d
 
     def test_negative_depth(self):self.reject('depth',-1.,'OUT_OF_RANGE')
-    def test_range_exceeded(self):self.reject('depth',configs()[1].spec.range_m+.001,'OUT_OF_RANGE')
+    def test_range_exceeded(self):
+        # Default fixture points off-axis; use its ray endpoint, not radial 60 m.
+        endpoint=configs()[1].spec.range_m/(math.cos(.1)*math.cos(.02))
+        self.reject('depth',endpoint+.001,'OUT_OF_RANGE')
     def test_azimuth_outside_pi(self):self.reject('azimuth',math.pi+.001,'OUT_OF_RANGE')
     def test_altitude_outside_half_pi(self):self.reject('altitude',math.pi/2+.001,'OUT_OF_RANGE')
     def test_invalid_velocity_type(self):self.reject('velocity','bad','INVALID_NUMERIC_TYPE')
@@ -64,10 +67,10 @@ class RejectionDiagnosticsTests(unittest.TestCase):
         with self.assertRaises(BridgeError) as c:
             extract_packet('radar',Radar(detections=[p]),configs()[1],100,max_image_bytes=32,max_detections=8)
         self.assertEqual('depth_m',c.exception.diagnostic['failed_field'])
-    def test_inclusive_edges_and_signed_speed_unchanged(self):
+    def test_inclusive_depth_edges_and_signed_speed_unchanged(self):
         for depth in (0.,configs()[1].spec.range_m):
-            for az in (-math.pi,math.pi):
-                for alt in (-math.pi/2,math.pi/2):
+            for az in (-.1,0.,.1):
+                for alt in (-.02,0.,.02):
                     self.assertIsNone(radar_detection_error(RadarDetection(depth,az,alt,-1000.),configs()[1].spec.range_m))
     def test_no_arbitrary_repr(self):
         class Bad:
@@ -89,11 +92,17 @@ class RejectionDiagnosticsTests(unittest.TestCase):
         s=session(ip=policy(event_samples=1));send(s,'radar',measurement=Radar(detections=[point(depth=-1)]))
         for _ in range(5):send(s)
         self.assertEqual('depth_m',s.summary()['failure_context']['diagnostic']['failed_field'])
-    def test_original_validator_decisions_identical(self):
+    def test_original_validator_grid_changes_only_for_geometry(self):
         values=(None,True,'x',float('nan'),float('inf'),-100.,-math.pi,-math.pi/2,0.,math.pi/2,math.pi,60.,60.001)
         for d,a,h,v in itertools.product(values,repeat=4):
             old=(not all(map(finite,(d,a,h,v))) or not 0<=d<=60 or not -math.pi<=a<=math.pi or not -math.pi/2<=h<=math.pi/2)
-            self.assertEqual(old,radar_detection_error(RadarDetection(d,a,h,v),60) is not None)
+            new=radar_detection_error(RadarDetection(d,a,h,v),60) is not None
+            if old != new:
+                # Original 13**4 grid has no valid oblique angles: its only
+                # changes are rejection of formerly accepted non-forward rays.
+                self.assertFalse(old)
+                self.assertTrue(new)
+                self.assertTrue(abs(a)>=math.pi/2 or abs(h)>=math.pi/2)
 
 
 class PartialFinalizationTests(unittest.TestCase):
