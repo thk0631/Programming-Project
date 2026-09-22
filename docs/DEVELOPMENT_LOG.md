@@ -818,3 +818,13 @@ B3B0 Markdown4개만 9e939361c2600a5ec62b5c5f68dcb450ed61ebf1로 선별 commit/p
 raw2517/차량후보253/nonvehicle2264, 차량confidence0.050054~0.262711이며 대표영상 배경오탐확인. AccuracyNOT_VERIFIED,productionconfidenceNOT_DEFINED. 환경보존보조검사는 before freeze --all / after기본freeze 옵션차이로최초exit1; 별도동일옵션검사PASS,원실패보존. DINO구조/OpenCVfallback/unoptimized경고기록. B2B16+16+42파일/unrelated53개hash불변.
 
 **RF-DETR Nano offline inference benchmark PASS; CARLA vehicle detection accuracy NOT_VERIFIED.** B3B1미commit/미push·staged0. 이번CARLA/API/actor/newscene/Behavior/fallback/Notion0. 자정이후는문서및보존검사만수행했다. 다음결정하나는 single-lead Shadow detector처리주기/latest-frame정책 승인이다. [상세결과](M3_B3B1_RFDETR_NANO_BENCHMARK_2026-09-22.md).
+
+## 2026-09-23 — B3B1 checkpoint / M3-B3B2 scheduler offline foundation
+
+기존22/424/Windows·WSL770 PASS 기록과 sourcehash를 확인한 후 B3B1 코드3개 d2de46fed046038d8f6764b45b837841968c0cd8, Markdown5개 4360cfed610404f036d38c0fb0bf0bbd6e23ec87을 선별 commit/push했다. 문서 staged diff check는 보고서의 Markdown trailing spaces만 최초 exit2였고 공백만 정리 후 PASS했다. 프로젝트 테스트 FAIL은 아니다. Weights/venv/raw/unrelated는 제외했다.
+
+새 m3_detector_scheduler.py와 test_m3_detector_scheduler.py를 추가했다. Model-independent B3A backend 기반으로 measurement-frame cadence, 단일 worker/pending1개, 상태 분리, 원stamp/monotonic 진단, warm-up, bounded history, shutdown cancellation/timeout/late-result seal을 구현했다. 기존 production source/tests/config 및 실제 adapter는 수정하지 않았다. Accepted RGB의 actual runner handoff와 Radar paired-frame retention은 후속 설계가 필요하며 이번에 연결했다고 주장하지 않는다.
+
+신규 최초41/41(0.156s), 미완료 active frame 진단 보완 후41/41(0.152s), 관련446/446, Windows Python3.12.14 전체811/811(6.005s), WSL Ubuntu22.04.5/Python3.10.12 전체811/811(40.828s), 모두exit0/collection=execution. 테스트 최초실패0/기존기대값완화0. 실제100ms 초과 fake 지연 중 pending peak1/49개superseded/101과201만처리한 case는 backlog 정책의 단위검증이며 actual RF-DETR/CARLA 처리율 검증이 아니다. 로그/환경/보존 검사는 results/m3/m3b3b2-scheduler-20260923에 별도로 남긴다.
+
+**M3-B3B2 detector scheduling/latest-frame offline foundation PASS. Actual single-lead vehicle detection Shadow = NOT_RUN.** 이번CARLA/API/actual추론/새모델다운로드/positive scene/association/Behavior/Notion0. B3B2미commit/미push·staged0. 다음 작업 하나는 A안 기반 single-lead detector Shadow actual runner의 최소 연결·실행 전 계약을 설계하고 승인받는 것이다. [보고서](M3_B3B2_DETECTOR_SCHEDULER_OFFLINE_2026-09-23.md).

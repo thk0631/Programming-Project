@@ -1,3 +1,12 @@
+# 다음 행동 — single-lead detector Shadow actual runner 연결 설계
+
+**A안 기반 single-lead detector Shadow actual runner의 최소 연결·실행 전 계약을 설계하고 승인받는다.** 격리 perception venv의 runner+단일 worker를 우선 추천하며 accepted RGB handoff, warm-up 입력/횟수, drain timeout, bounded retention/persistence, simulation clock publication 및 CARLA 의존성을 먼저 확정한다. 실제 환경 연결·설치·주행은 아직 시작하지 않는다.
+
+B3B2 신규41/관련446/Windows·WSL전체각811 PASS. Actual single-lead vehicle detection Shadow=NOT_RUN. B1의 paired Radar payload는 즉시 제거되므로 향후 association에는 원 Camera frame F에 대응하는 bounded history가 필요하다. 최신 Radar 대체·association/gap/speed/Behavior 구현은 포함하지 않는다. [오프라인 결과와 미결정 사항](docs/M3_B3B2_DETECTOR_SCHEDULER_OFFLINE_2026-09-23.md).
+
+---
+아래는 B3B2 구현 전의 다음 행동 기록이다.
+
 # 다음 행동 — single-lead Shadow의 detector 처리 정책 검토
 
 **single-lead Shadow에 사용할 detector 처리 주기와 최신 frame 처리 정책을 승인한다.** 추천 검토안은 warm-up 완료 후 detector10Hz + latest-frame(최신1장만 대기)이며 아직 구현하지 않았다. 단독 stored-image 평균24.200ms/P95 50.042ms/max58.044ms 결과이므로 CARLA 동시20Hz를 보장하지 않는다.

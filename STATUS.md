@@ -1,3 +1,14 @@
+# 최신 구현 — M3-B3B2 detector scheduler offline foundation (2026-09-23 KST)
+
+**M3-B3B2 detector scheduling/latest-frame offline foundation PASS. Actual single-lead vehicle detection Shadow = NOT_RUN.** Camera every-frame20Hz는 그대로 두고 armed measurement frame 기준 stride2의 nominal10Hz eligibility, 단일 비동기 worker와 pending1개 latest-frame 교체, 원 frame/time 보존, bounded 결과/진단, warm-up 분리 및 제한시간 shutdown/seal을 구현했다. 실제 adapter 연결·association·production confidence 확정은 하지 않았다.
+
+신규41/41, 관련446/446, Windows Python3.12.14·WSL Ubuntu22.04.5/Python3.10.12 전체각811/811 PASS(exit0). fake backend 오프라인 검증이며 actual CARLA 동시 처리율을 증명하지 않는다. B1은 pairing 후 payload를 제거하므로 향후 Radar frame F association에는 별도 bounded retention이 필요하다. 첫 actual 환경은 perception venv runner+worker(A안)를 추천하며 아직 설치·연결하지 않았다.
+
+B3B1 코드 `d2de46fed046038d8f6764b45b837841968c0cd8`, 문서 `4360cfed610404f036d38c0fb0bf0bbd6e23ec87` commit/push 완료. 새 B3B2는 미commit/미push·staged0. M2 COMPLETE/curve1회PASS/B2B raw actualPASS 유지. 이번 CARLA/API/모델다운로드/실제추론/Notion0. [정책·테스트·환경 비교](docs/M3_B3B2_DETECTOR_SCHEDULER_OFFLINE_2026-09-23.md).
+
+---
+아래 B3B1 미commit 및 scheduler 미구현 표현은 당시 상태다.
+
 # 최신 검증 — M3-B3B1 RF-DETR Nano offline benchmark (측정 2026-09-22 / 기록 09-23 KST)
 
 **RF-DETR Nano offline inference benchmark PASS. CARLA vehicle detection accuracy NOT_VERIFIED.** 별도 WSL Python3.10.12 venv에 rfdetr1.10.1/torch2.10.0+cu128/vision0.25.0+cu128를 설치하고 공식Nano weight1개를 검증했다. RTX4060Ti CUDA:0 FP32 actual inference, 기존 empty-road BGRA22/22장→B3A conversion PASS, 총105calls/exception0. 실제 input384×384, bbox원1280×720/frame/time보존. CARLA/API/new scene/Behavior/Notion0.

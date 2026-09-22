@@ -278,3 +278,13 @@ RF-DETR Nano candidate만 별도 WSL inference venv에 설치했다(rfdetr1.10.1
 B3A로 전달할 bbox는 wrapper가 이미 원영상1280×720으로 복원하므로 재scale/clipping/NMS하지 않는다. 실제network384×384/CUDA FP32 eval. sparse COCO car3/motorcycle4/bus6/truck8만 명시적 VEHICLE mapping, source SENSOR 원stamp 유지/결과DERIVED. collection0.05는 수집 전 고정한 값이며 production threshold가 아니다.
 
 22개 empty-road에서253차량후보와 배경오탐을 관찰했다. 설치/추론/interface PASS를 accuracy PASS로 표현하지 않는다. warmup 후 steady44회 mean24.200/P95 50.042/max58.044ms; every-frame20Hz live 보장 안 함. 다음에는10Hz+latest-frame 정책을 검토하되 아직 구현/확정하지 않는다. Positive Shadow 이전 production 채택/threshold확정/association/Behavior 진행 없음. Fallback은 미설치, Primary candidate유지.
+
+## 2026-09-23 — M3-B3B2 detector scheduling / latest-frame offline policy
+
+Camera sensor_tick=0/20Hz raw 수집은 유지하고, detector는 armed measurement frame을 기준으로 stride2 nominal10Hz eligibility를 사용한다. Callback 횟수나 global 홀짝에 의존하지 않는다. 단일 inference worker + pending1개 latest-frame mailbox, 교체된 frame은 SUPERSEDED_BY_NEWER, 미실행/성공후보0/후보존재/실행실패를 구분한다. Confidence는 B3A CandidatePolicy 인자로 유지하고 production threshold는 미확정이다.
+
+원 Camera frame/time과 monotonic enqueue/start/end를 분리한다. Warm-up 결과는 Shadow 통계에서 제외한다. 종료는 신규수락 중지→pending취소→active 제한시간 대기→seal이며, timeout은 FAILED/DRAIN_TIMEOUT 및 미완료frame으로 남기고 late result로 성공 판정을 바꾸지 않는다. Python thread 강제종료를 보장하지 않는다. 결과/event/duration history는 각각 명시적 용량으로 제한한다.
+
+B1 collector는 pairing 후 RGB/Radar payload를 제거한다. 따라서 현재 history만으로 늦게 끝난 Camera F의 Radar F 조회를 보장하지 못한다. 향후 association은 같은 session/config/frame F의 bounded retention과 B2D eligibility를 사용해야 하며 최신 Radar로 대체하지 않는다. 이번에는 retention/association을 새로 구현하지 않았다.
+
+첫 actual Shadow 환경은 기존 project venv를 바꾸지 않는 perception venv runner+worker(A안)를 추천한다. 별도 process IPC(B안)는 실패 격리가 낫지만 복사/프로토콜/종료 관리가 추가된다. 아직 환경 연결/설치/actual 실행은 승인·수행하지 않았다. 신규41/관련446/Windows·WSL각811 PASS, actual single-lead Shadow NOT_RUN. [상세 정책](M3_B3B2_DETECTOR_SCHEDULER_OFFLINE_2026-09-23.md).
