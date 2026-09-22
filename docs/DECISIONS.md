@@ -241,6 +241,14 @@ B1 history와 별도 count/known-raw-byte ingress credit을 두고 변환 중 ca
 
 정상 final과 실패 partial은 별개다. worker join/센서 seal/quiescence 후 미소비 payload를 명시적 discarded_on_failure로 기록하고, collector accepted/pair와 이미 저장된 evidence만 보존한다. 정상 finish 또는 writer 성공을 만들어내지 않는다. primary failure와 후속 오류, sensor finalization/actor cleanup/world restoration/external server lifecycle을 구분한다. [오프라인33/전체631 PASS 및 실제 미검증](M3_B2B_RECOVERY_2026-09-22.md). 실제 재실행은 별도 승인 후 동일조건1회만 검토한다.
 
+## 2026-09-22 — M3-B3A: 모델 독립 2D 후보 계약
+
+기존 B1 FrontRgbPacket과 source/frame/time/identity 계약을 그대로 사용한다. Packed BGRA bytes는 불변이며 별도 RGB/BGR 버퍼로 변환한다. reference 해결은 명시적 loader 책임으로 두고 자동 파일접근/모델별 resize·letterbox는 추가하지 않는다.
+
+BBox는 원영상 픽셀의 반열림 [x1,x2)×[y1,y2), finite/positive area/in-bounds를 요구한다. out-of-frame은 이번에는 reject하며 implicit clipping하지 않는다. malformed detection이 하나라도 있으면 전체batch FAILURE로 후보를 보류한다. 정상 class/confidence 제외로 candidates0인 SUCCESS와 구분한다.
+
+class mapping/confidence/channel order/byte·count cap은 명시적 config이며 production class set/threshold는 미확정이다. test threshold0.5를 실제 성능기준으로 채택하지 않는다. Camera stamp는 원측정이고 monotonic inference start/end는 별도 clock이다. GT/source mismatch는 거부하지만 출처 위장 인증은 범위 밖이다. 실제 detector/거리·속도/association/WorldState·Behavior 연결 없음. [신규55/관련369/Windows·WSL748 PASS](M3_B3A_VEHICLE_DETECTION_INTERFACE_OFFLINE_2026-09-22.md).
+
 ## 2026-09-22 — M3-B2D: raw validity와 startup-derived eligibility 분리
 
 사용자가 승인한 no-predecessor 정책을 별도 오프라인 wrapper로 구현한다. 기존 B1 collector의 raw acceptance/geometry와 finite radial field 검사는 유지하며, 같은 session_reference/sensor_id/config_reference의 accepted 측정 중 더 작은 frame/time이 있어야 STARTUP_ELIGIBLE이다. 없으면 STARTUP_NO_PREDECESSOR로 속도 파생 관측 생성을 보류한다. raw packet 삭제·clamp·임의 N회 warm-up·속도 크기 임계값은 추가하지 않는다.

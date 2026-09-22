@@ -1,3 +1,14 @@
+# 최신 구현 — M3-B3A Front RGB 2D 차량 후보 인터페이스 (2026-09-22)
+
+**M3-B3A Front RGB vehicle-candidate detection interface offline foundation PASS.** 기존 Camera raw 계약을 재사용하고 immutable BGRA→별도 RGB/BGR, 원영상 bbox/identity/frame/time, 명시적 class/confidence, SUCCESS/FAILURE와 정상 후보0 구분을 구현했다. fake backend 신규55/관련369/Windows·WSL전체각748/748 PASS(exit0). 저장된 실제BGRA22개는 shape/channel/hash만 확인했으며 detector를 호출하지 않았다.
+
+**Actual vehicle detector inference = NOT_IMPLEMENTED / NOT_RUN.** 실제 성능/association/gap/speed/Behavior/live 연결은 미검증이다. Actual Radar longitudinal relative-speed accuracy=NOT_VERIFIED, B2D offline PASS/B2B actual raw PASS/M2 COMPLETE/curve1회PASS 유지.
+
+B2D 코드 `f970486a0a1b044b86ba4b1d09960417d47134ce`, 문서 `66d818b76a3ba6d5eb150446f1b44d636aaf2737` commit/push 완료. B3A는 미commit/미push·staged0, 이번CARLA/API/모델설치·다운로드/Notion0. [계약·검증·한계](docs/M3_B3A_VEHICLE_DETECTION_INTERFACE_OFFLINE_2026-09-22.md).
+
+---
+아래는 B2D 최초 보고 당시의 기록이며 미commit 표현은 당시 상태다.
+
 # 최신 구현 — M3-B2D Radar startup validity 오프라인 기반 (2026-09-22)
 
 **M3-B2D Radar startup velocity validity offline foundation PASS.** 기존 raw packet/finite velocity/geometry 유효성과 startup-derived eligibility를 분리했다. 같은 session·sensor·config에서 더 작은 frame/time의 accepted Radar measurement가 없으면 STARTUP_NO_PREDECESSOR로 파생 관측을 보류한다. 첫 raw packet 삭제·clamp 없음, 늦은 RGB pairing에도 원래 판정을 유지하고 재생성 시 새 instance로 초기화한다.

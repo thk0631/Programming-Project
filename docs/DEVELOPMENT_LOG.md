@@ -790,3 +790,13 @@ FrontRGB/Radar각457callback/457accepted,457pairs,19,606detections. rawdepth>60m
 최종 **M3-B2D Radar startup velocity validity offline foundation PASS**. **Actual Radar longitudinal relative-speed accuracy = NOT_VERIFIED**. B2D live통합NOT_RUN, 이번CARLA/API/actor/detector설치/Notion0, B2D미commit/미push·staged0. 과거B2B raw actualPASS/M2 COMPLETE/curve1회PASS 유지. Startup 원인NOT_CONFIRMED도 유지한다. [결과 보고](M3_B2D_RADAR_STARTUP_VALIDITY_2026-09-22.md).
 
 다음 Perception 첫 구현 작업 하나는 저장된 Front RGB 기반 최소 차량 후보 검출 Shadow 인터페이스의 오프라인 구현이다. 착수 시 모델/알고리즘·설치 범위를 확정하며 이번에는 진행하지 않는다.
+
+## 2026-09-22 — B2D checkpoint / M3-B3A vehicle-candidate interface offline
+
+기존 신규39/관련330/Windows·WSL693 PASS sourcehash와 현재 파일 일치 확인 후 B2D 코드·테스트·경량fixture3개 f970486a0a1b044b86ba4b1d09960417d47134ce, Markdown5개 66d818b76a3ba6d5eb150446f1b44d636aaf2737을 선별 commit/push했다. 실제 local/remote main 일치, staged0, unrelated modified1/untracked52 제외. B2D 실제 relative-speed NOT_VERIFIED는 유지한다.
+
+신규 m3_vehicle_detection.py와 test_m3_vehicle_detection.py를 추가했다. 기존 RGB raw validation을 재사용해 BGRA shape/stride/immutable/reference 경계, 별도 RGB/BGR 버퍼, 모델 독립 batch/candidate/provenance/진단 계약을 구현했다. Bbox는 원영상 반열림, out-of-frame reject, malformed는 전체batch FAILURE, class/confidence 정상필터링과 구분. 실제 detector/모델/NMS/resize/association/GT평가/Behavior 구현 없음. 기존 raw/collector/ingress/측위/제어/경로/테스트 수정0.
+
+신규55/55(0.008s), 관련369/369, Windows Python3.12.14 전체748/748(5.823s), WSL Ubuntu22.04.5/Python3.10.12 전체748/748(40.268s), 모두exit0. 최초실패0/기존기대값완화0. 저장된 actual B2B BGRA22개81,100,800bytes는 원본 hash/shape/channel/frame/time만 읽기검증했다. 실제 detector 호출0이며 영상의 차량부재 성능검증이 아니다. 로그/환경/이미지검사/sourcehash는 results/m3/m3b3a-offline-20260922에 별도로 남긴다.
+
+**M3-B3A Front RGB vehicle-candidate detection interface offline foundation PASS; Actual vehicle detector inference = NOT_IMPLEMENTED / NOT_RUN.** B2B actual raw PASS/B2D offline PASS/M2 COMPLETE/curve1회PASS 유지. B3A미commit/미push·staged0. 이번CARLA/API/actor/설치/모델다운로드/Notion0. 다음 작업 하나는 lightweight pretrained 차량 detector 후보를 비교·선택하기 위한 요구사항 확정이며 이번에 모델을 선택하지 않았다. [상세 보고](M3_B3A_VEHICLE_DETECTION_INTERFACE_OFFLINE_2026-09-22.md).

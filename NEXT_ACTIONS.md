@@ -1,3 +1,12 @@
+# 다음 행동 — 실제 차량 detector 후보 선택을 위한 요구사항 확정
+
+**Lightweight pretrained 차량 detector 후보를 비교하고 하나를 선택하기 위한 요구사항을 확정한다.** 대상 class, 라이선스/의존성, CPU/GPU·허용 지연, 입력크기/원영상 좌표 역변환, 실패/timeout 정책과 평가자료 범위를 먼저 정한다. 이번에는 모델을 선택·설치·다운로드·추론하지 않았다. 실제 confidence threshold는 모델+CARLA lead Shadow 평가 후 정하며 unittest0.5를 production 기준으로 쓰지 않는다.
+
+B3A 신규55/관련369/Windows·WSL전체각748 PASS. Actual vehicle detector inference=NOT_IMPLEMENTED/NOT_RUN이며 Radar association/gap/speed/Behavior/live 연결은 자동 진행하지 않는다. [오프라인 결과와 미결정 사항](docs/M3_B3A_VEHICLE_DETECTION_INTERFACE_OFFLINE_2026-09-22.md).
+
+---
+아래는 B3A 착수 전의 다음 행동 기록이다.
+
 # 다음 행동 — 저장된 Front RGB 기반 차량 후보 검출 Shadow 인터페이스
 
 **다음 Perception 단계의 첫 구현 작업은 저장된 Front RGB를 입력으로 하는 최소 차량 후보 검출 Shadow 인터페이스의 오프라인 구현이다.** 착수 시 모델/알고리즘·설치 범위를 먼저 확정한다. 이번 B2D에서는 시작하지 않았으며 Radar association/gap/longitudinal conversion/Behavior를 자동 포함하지 않는다.
