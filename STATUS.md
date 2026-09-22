@@ -1,3 +1,14 @@
+# 최신 실제 검증 — M3-B2B raw Shadow bring-up PASS (2026-09-22)
+
+사용자 승인 후 성공 run의 경량 보고/상태만 `Record M3-B2B actual raw sensor bring-up` checkpoint로 보존한다. 아래 미commit 표현은 최초 보고 당시 상태다. 다음 단계는 원본만 읽는 M3-B2C Radar startup velocity 의미 분석이며 구현/실제 재실행은 포함하지 않는다.
+
+**M3-B2B ACTUAL RAW SENSOR BRING-UP PASS. Actual Front RGB/Radar raw Shadow collection verified.** `m3b2b-20260922-front-empty-geometry-03` 실제1회에서 Camera view/ego sensor control426cycles,Front각457accepted/457pairs/19,606Radar detections/정상FINAL을 검증했다. raw depth>60m303개 모두 forward range검사PASS,reject0. BGRA22개81,100,800bytes 집계일치/cleanup·독립Town02 async/null/rendered/actor0 복원/전용serverexit0. 두 과거BLOCKED 원본 유지.
+
+Radar 계약 코드 `7c9e76faa6cd350c0677f6fa9add6124373bc76c`, 문서 `e445899367b7bfcbbf70b809bdb7e4ac455a4e3e` push 완료. 기존654 PASS sourcehash일치 확인, 이번 suite재실행 없음. 새 actual결과 미commit/미push. 첫 Radar packet velocity 과도값은 원본 보존·원인미확정으로 별도 기록한다. detector/신호인지/association/gap/longitudinal relative speed/환경센서Behavior는 미검증이며 이번 PASS로 확대하지 않는다. M2 COMPLETE/curve1회PASS 유지. [실제 수집 결과](docs/M3_B2B_GEOMETRY_BRINGUP_2026-09-22.md).
+
+---
+아래는 actual 재검증 전의 기록이다.
+
 # 최신 오프라인 보완 — M3-B2B-V Radar depth 계약 (2026-09-22)
 
 **M3-B2B Radar depth validation contract corrected and offline verified.** CARLA0.9.16의 radial depth와 forward range를 구분하여 전방 성분 상한 검사로 수정했다. actual tuple regression 포함 신규23/관련307/Windows·WSL전체각654/654 PASS(exit0). 진단/PARTIAL/cleanup 경로 및 제어·측위·경로·센서 사양 변경 없음.

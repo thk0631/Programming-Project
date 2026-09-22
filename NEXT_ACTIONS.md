@@ -1,3 +1,10 @@
+# 다음 행동 — 실제 raw Radar velocity 의미 검토
+
+**저장된 첫 packet velocity 과도값과 이후 radial velocity의 부호·좌표 의미를 오프라인으로 검토한다.** actual raw Shadow bring-up은1회PASS했지만 첫 frame의 큰 finite velocity를 포함하여 raw를 longitudinal speed나 Behavior 입력으로 해석하는 단계는 미검증이다. 추가run/필터/association/detector 구현으로 자동 진행하지 않는다. [실제 결과와 남은 경계](docs/M3_B2B_GEOMETRY_BRINGUP_2026-09-22.md).
+
+---
+아래는 actual bring-up 전의 다음 작업 기록이다.
+
 # 다음 행동 — 새 Radar 계약 검토 및 actual bring-up1회 승인 여부 결정
 
 **Radar geometry 계약 수정과 오프라인 결과를 검토하여 동일 B2B actual bring-up1회 승인 여부를 결정한다.** 신규23/관련307/Windows·WSL654 PASS지만 실제 Front 수집 완료는 NOT_VERIFIED다. 두 과거 BLOCKED는 유지하며 승인 전 추가 실행·detector/association/Behavior 진행 없음. [수정 계약과 근거](docs/M3_B2B_RADAR_DEPTH_CONTRACT_2026-09-22.md).

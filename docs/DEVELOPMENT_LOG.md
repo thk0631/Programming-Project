@@ -756,3 +756,15 @@ fresh PID15944에서 최초 Town10HD_Opt async baseline → explicit Town02 load
 actual offending tuple은 validator/bridge/collector에서 PASS, 같은 각도의 ray endpoint+1mm와 negative/NaN/Inf/invalid angle/type/identity는 FAIL 검증. 신규23/관련307 PASS; Windows Python3.12.14 전체654/654(5.763s), WSL Ubuntu22.04.5/Python3.10.12 전체654/654(39.347s), 모두exit0, 이번 최초 테스트 실패0. 이전28,561조합과 확장3,780조합의 판정 차이를 geometry/rounding/non-forward로 분류했다. 과거 원본각16파일 hash불변, 과거BLOCKED/제어0/최초TypeError/두번째PARTIAL 보존.
 
 [새 계약 보고](M3_B2B_RADAR_DEPTH_CONTRACT_2026-09-22.md). 최종 M3-B2B Radar depth validation contract corrected and offline verified; Actual Front RGB/Radar raw collection remains NOT_VERIFIED. 실제CARLA/API/actor/commit/push/Notion0. M2 COMPLETE/curve1회PASS 유지. 다음 행동은 결과 검토 후 동일 B2B actual bring-up1회 승인 여부 결정 하나다.
+
+## 2026-09-22 — M3-B2B geometry contract checkpoint / actual raw Shadow PASS
+
+Radar 계약 코드/테스트3개7c9e76faa6cd350c0677f6fa9add6124373bc76c 및 관련Markdown6개e445899367b7bfcbbf70b809bdb7e4ac455a4e3e를 각각commit/push했다. 기존654 PASS source109개 hash일치 확인, unrelated modified1/untracked52 보존. 이번 새 테스트/코드변경 없음.
+
+process/port0 확인→canonical fresh PID29156(14:35:11KST)→실제Town10HD_Opt async→explicit Town02 load1회→독립async/null/rendered/actor0→m3b2b-20260922-front-empty-geometry-03를14:36:13~14:37:08 정확히1회 실행했다. static30tick 수집 이후 실제 Camera preview를 확인·승인하고 ego sensor control로 진행했다. INITIALIZING1/READY426/INVALID0/GTfallback0,progress89.760997m,endpoint0.247585m,Sensor/GT stop각1.000000015s,충돌0.
+
+FrontRGB/Radar각457callback/457accepted,457pairs,19,606detections. rawdepth>60m303개 모두geometryPASS,forwardmax59.999565m,reject0. 정상FINAL/드레인0pending/22BGRA81,100,800bytes집계일치/전체90,221,375bytesbudgetPASS/JSON12parsePASS. cleanup/독립settings·weather·spectator복원PASS,postactor0,전용server14:37:44 exit0/port0. 중복unsubscribe warning4줄은 원콘솔에 보존했고예외/잔존actor0이다.
+
+최초Radarframe13461의40detections에서rawvelocity2122.156~3070.814m/s가 관측됐고 이후값은-6.127133~0.000980m/s다. 원본값삭제/필터/새합격기준추가없음. 원인미확정이며raw수집PASS와속도/Perception의미검증을구분한다. [상세결과](M3_B2B_GEOMETRY_BRINGUP_2026-09-22.md). 기존두BLOCKED각16hash불변. runtime원본RUNTIME_PASS_PENDING_SERVER_EXIT를수정하지않고별도final-assessment에서serverexit까지결합해PASS기록.
+
+최종M3-B2B ACTUAL RAW SENSOR BRING-UP PASS; Actual Front RGB/Radar raw Shadow collection verified. M2 COMPLETE/curve1회PASS 유지. 새로운actual결과미commit/미push,Notion0,추가run0,Perception구현0. 다음행동하나는저장된rawRadar의시작packetvelocity과도값과radialvelocity부호·좌표의미를오프라인으로검토하는것이다.
