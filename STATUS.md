@@ -1,3 +1,12 @@
+# 최신 분석 — M3-B2C Radar startup velocity 의미 검토 (2026-09-22)
+
+**M3-B2B ACTUAL RAW SENSOR BRING-UP PASS 유지. M3-B2C Radar startup velocity semantics reviewed offline; root cause unconfirmed.** 성공 기록4개는 `7babf32245993e134a3ca314052c2cbeadace02b`로 commit/push했다. 기존457 Radar packet/19,606detections 분석에서 수천 m/s는 frame13461/time18.691299077123404s의 첫40개에만 존재한다. 이후456packet 범위 -6.127133~0.000980m/s. 정지GNSS/phase와 공식 위치차분 구현은 startup transient 가설을 지지하지만 Radar measurement transform/서버 PrevLocation 미기록으로 원인 확정 불가.
+
+Raw 필터/값변경/추가actual/API/WSL/새테스트/Perception 구현 없음. Velocity만 startup validity를 분리하는 방향은 **제안**이며 미구현이다. 이번 분석 문서/파생자료는 미commit/미push. M2 COMPLETE/curve1회PASS 유지. [B2C 분석·분포·근거](docs/M3_B2C_RADAR_VELOCITY_REVIEW_2026-09-22.md).
+
+---
+아래는 B2B 성공 당시의 기록이다.
+
 # 최신 실제 검증 — M3-B2B raw Shadow bring-up PASS (2026-09-22)
 
 사용자 승인 후 성공 run의 경량 보고/상태만 `Record M3-B2B actual raw sensor bring-up` checkpoint로 보존한다. 아래 미commit 표현은 최초 보고 당시 상태다. 다음 단계는 원본만 읽는 M3-B2C Radar startup velocity 의미 분석이며 구현/실제 재실행은 포함하지 않는다.

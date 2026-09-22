@@ -1,3 +1,10 @@
+# 다음 행동 — Radar startup velocity validity 계약 설계
+
+**Radar raw 보존과 velocity-derived observation의 startup validity를 분리하는 오프라인 계약을 설계·검토한다.** B2C에서 첫 packet만 큰 속도인 사실은 확인했지만 위치 초기화 원인은 미확정이다. C안(velocity만 startup-invalid)이 추천 후보이며 N값/해제조건은 아직 정하지 않았다. 추가actual run·필터·detector/association 구현은 시작하지 않는다. [분석 및 후속 정책 비교](docs/M3_B2C_RADAR_VELOCITY_REVIEW_2026-09-22.md).
+
+---
+아래는 B2C 분석 전의 다음 행동 기록이다.
+
 # 다음 행동 — 실제 raw Radar velocity 의미 검토
 
 **저장된 첫 packet velocity 과도값과 이후 radial velocity의 부호·좌표 의미를 오프라인으로 검토한다.** actual raw Shadow bring-up은1회PASS했지만 첫 frame의 큰 finite velocity를 포함하여 raw를 longitudinal speed나 Behavior 입력으로 해석하는 단계는 미검증이다. 추가run/필터/association/detector 구현으로 자동 진행하지 않는다. [실제 결과와 남은 경계](docs/M3_B2B_GEOMETRY_BRINGUP_2026-09-22.md).

@@ -768,3 +768,13 @@ FrontRGB/Radar각457callback/457accepted,457pairs,19,606detections. rawdepth>60m
 최초Radarframe13461의40detections에서rawvelocity2122.156~3070.814m/s가 관측됐고 이후값은-6.127133~0.000980m/s다. 원본값삭제/필터/새합격기준추가없음. 원인미확정이며raw수집PASS와속도/Perception의미검증을구분한다. [상세결과](M3_B2B_GEOMETRY_BRINGUP_2026-09-22.md). 기존두BLOCKED각16hash불변. runtime원본RUNTIME_PASS_PENDING_SERVER_EXIT를수정하지않고별도final-assessment에서serverexit까지결합해PASS기록.
 
 최종M3-B2B ACTUAL RAW SENSOR BRING-UP PASS; Actual Front RGB/Radar raw Shadow collection verified. M2 COMPLETE/curve1회PASS 유지. 새로운actual결과미commit/미push,Notion0,추가run0,Perception구현0. 다음행동하나는저장된rawRadar의시작packetvelocity과도값과radialvelocity부호·좌표의미를오프라인으로검토하는것이다.
+
+## 2026-09-22 — B2B 성공 checkpoint / M3-B2C startup velocity offline review
+
+승인된 성공 기록 Markdown4개만 `7babf32245993e134a3ca314052c2cbeadace02b` / `Record M3-B2B actual raw sensor bring-up`로 commit/push했고 remote main 일치 확인. 초기 sandbox의 Git HTTPS helper 조회 실패는 권한 범위 내 정상 Git 환경에서 조회/push하여 해결했으며 프로젝트 실행 실패가 아니다. unrelated modified1/untracked52는 제외했다.
+
+기존 geometry-03의457packet/19,606detections를 읽고 packet별 min/mean/P5/P50/P95/max/maxabs 및 첫40개 tuple/frame/time을 별도 CSV/JSON으로 기록했다(14:57:31KST 집계, 분석exit0). 큰 속도는 첫 frame13461/time18.691299077123404s의40개뿐,2122.156006~3070.813721m/s. 다음456packet -6.127133~0.000980m/s. static30개GNSS 수평위치 동일,첫frameGT속도/measurement Radar transform/서버PrevLocation은 미기록. 공식Radar.cpp의위치차분구조와현재raw복사경로를확인했으며startup transient는가장강한가설이나확정하지않았다.
+
+같은frameGT speed>1m/s의372packet/14,789detection은모두음수로source부호와일치하는정황. hitID/target별GT가없어물체별속도정확도검증은아니다. 첫20분포/기록한계/후속A~D 비교는 [B2C 보고서](M3_B2C_RADAR_VELOCITY_REVIEW_2026-09-22.md). C안velocity만startup-invalid를추천하되미구현/N값미정. IMUframe13462의기존accel과도값도참고로남겼고범위확장하지않았다.
+
+실제CARLA/API/WSL/새테스트/production변경/필터/Notion0. raw원본에쓰기없음,새분석은별도results/m3/m3b2c-velocity-review-20260922에저장. 이번분석기록은미commit/미push. 다음행동은Radar raw와velocity-derived observation의startup validity를분리하는오프라인계약설계1개다.
