@@ -1,3 +1,14 @@
+# 최신 구현 — M3-B2D Radar startup validity 오프라인 기반 (2026-09-22)
+
+**M3-B2D Radar startup velocity validity offline foundation PASS.** 기존 raw packet/finite velocity/geometry 유효성과 startup-derived eligibility를 분리했다. 같은 session·sensor·config에서 더 작은 frame/time의 accepted Radar measurement가 없으면 STARTUP_NO_PREDECESSOR로 파생 관측을 보류한다. 첫 raw packet 삭제·clamp 없음, 늦은 RGB pairing에도 원래 판정을 유지하고 재생성 시 새 instance로 초기화한다.
+
+신규39/관련330/Windows Python3.12.14·WSL Ubuntu22.04.5/Python3.10.12 전체각693/693 PASS(exit0). 실제 원본457 Radar packet replay에서 첫1개 보류/후속456개 eligible, raw 판정·값 불변. **Actual Radar longitudinal relative-speed accuracy = NOT_VERIFIED.** live ingress 연결/실제 B2D 통합은 NOT_RUN이며 Perception/association/Behavior 미구현이다. 기존 B2B actual raw PASS/M2 COMPLETE/curve1회PASS 유지.
+
+B2C 문서 checkpoint `b961e3ab20c5e5eeb4d5316db317415afc82e3f1` commit/push 완료. 이후 B2D는 미commit/미push·staged0, 이번 CARLA/API/actor0·Notion0. [규칙·검증·한계](docs/M3_B2D_RADAR_STARTUP_VALIDITY_2026-09-22.md).
+
+---
+아래는 B2C 분석 당시의 기록이며 미구현/미commit 표현은 당시 상태다.
+
 # 최신 분석 — M3-B2C Radar startup velocity 의미 검토 (2026-09-22)
 
 **M3-B2B ACTUAL RAW SENSOR BRING-UP PASS 유지. M3-B2C Radar startup velocity semantics reviewed offline; root cause unconfirmed.** 성공 기록4개는 `7babf32245993e134a3ca314052c2cbeadace02b`로 commit/push했다. 기존457 Radar packet/19,606detections 분석에서 수천 m/s는 frame13461/time18.691299077123404s의 첫40개에만 존재한다. 이후456packet 범위 -6.127133~0.000980m/s. 정지GNSS/phase와 공식 위치차분 구현은 startup transient 가설을 지지하지만 Radar measurement transform/서버 PrevLocation 미기록으로 원인 확정 불가.

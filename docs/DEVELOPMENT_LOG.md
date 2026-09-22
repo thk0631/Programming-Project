@@ -778,3 +778,15 @@ FrontRGB/Radar각457callback/457accepted,457pairs,19,606detections. rawdepth>60m
 같은frameGT speed>1m/s의372packet/14,789detection은모두음수로source부호와일치하는정황. hitID/target별GT가없어물체별속도정확도검증은아니다. 첫20분포/기록한계/후속A~D 비교는 [B2C 보고서](M3_B2C_RADAR_VELOCITY_REVIEW_2026-09-22.md). C안velocity만startup-invalid를추천하되미구현/N값미정. IMUframe13462의기존accel과도값도참고로남겼고범위확장하지않았다.
 
 실제CARLA/API/WSL/새테스트/production변경/필터/Notion0. raw원본에쓰기없음,새분석은별도results/m3/m3b2c-velocity-review-20260922에저장. 이번분석기록은미commit/미push. 다음행동은Radar raw와velocity-derived observation의startup validity를분리하는오프라인계약설계1개다.
+
+## 2026-09-22 — B2C checkpoint / M3-B2D startup validity offline foundation
+
+사용자 승인으로 B2C Markdown4개만 b961e3ab20c5e5eeb4d5316db317415afc82e3f1 (Record M3-B2C Radar startup velocity analysis)로 commit/push했다. DECISIONS에는 당시 B2C 변경이 없어 제외했다. unrelated modified1/untracked52 및 raw evidence는 포함하지 않았다.
+
+기존 B1 collector를 재사용하는 m3_radar_startup.py, 신규 unittest39개, actual 첫5packet/202detections fixture를 추가했다. raw validity/finite field/startup eligibility 분리, 같은generation의 더 작은 accepted frame/time 확인, 늦은 RGB pairing의 원래 판정 보존, 새instance reset을 검증했다. 기존 source/테스트111파일 hash불변이며 기존654 PASS 대상109파일도 불변이다. live ingress/adapter/M3-A/Controller/Localization/Route 및 기존 기대값 변경0.
+
+최초 신규39/39(0.019s), 관련330/330, Windows Python3.12.14 전체693/693(5.752s), WSL Ubuntu22.04.5/Python3.10.12 전체693/693(39.548s), 모두exit0. 최초실패0. 기존914 rawpacket replay는 Radar457/19,606detections 중 첫1개 STARTUP_NO_PREDECESSOR, 후속456개 STARTUP_ELIGIBLE,457pair/raw상태/값 모두동일. 최초BLOCKED16/진단BLOCKED16/성공42파일 및 unrelated53파일 hash불변 확인. 별도 results/m3/m3b2d-offline-20260922에 로그/replay/sourcehash/verification을 남겼다.
+
+최종 **M3-B2D Radar startup velocity validity offline foundation PASS**. **Actual Radar longitudinal relative-speed accuracy = NOT_VERIFIED**. B2D live통합NOT_RUN, 이번CARLA/API/actor/detector설치/Notion0, B2D미commit/미push·staged0. 과거B2B raw actualPASS/M2 COMPLETE/curve1회PASS 유지. Startup 원인NOT_CONFIRMED도 유지한다. [결과 보고](M3_B2D_RADAR_STARTUP_VALIDITY_2026-09-22.md).
+
+다음 Perception 첫 구현 작업 하나는 저장된 Front RGB 기반 최소 차량 후보 검출 Shadow 인터페이스의 오프라인 구현이다. 착수 시 모델/알고리즘·설치 범위를 확정하며 이번에는 진행하지 않는다.

@@ -1,3 +1,12 @@
+# 다음 행동 — 저장된 Front RGB 기반 차량 후보 검출 Shadow 인터페이스
+
+**다음 Perception 단계의 첫 구현 작업은 저장된 Front RGB를 입력으로 하는 최소 차량 후보 검출 Shadow 인터페이스의 오프라인 구현이다.** 착수 시 모델/알고리즘·설치 범위를 먼저 확정한다. 이번 B2D에서는 시작하지 않았으며 Radar association/gap/longitudinal conversion/Behavior를 자동 포함하지 않는다.
+
+B2D 신규39/관련330/Windows·WSL전체각693 PASS. 저장된 실제457 Radar packet으로 startup 전환 정책을 검증했으므로 이를 다시 보기 위한 actual bring-up 반복은 제안하지 않는다. Actual Radar longitudinal relative-speed accuracy=NOT_VERIFIED, live startup boundary 통합=NOT_RUN. [결과와 남은 경계](docs/M3_B2D_RADAR_STARTUP_VALIDITY_2026-09-22.md).
+
+---
+아래는 B2D 착수 전의 다음 행동 기록이다.
+
 # 다음 행동 — Radar startup velocity validity 계약 설계
 
 **Radar raw 보존과 velocity-derived observation의 startup validity를 분리하는 오프라인 계약을 설계·검토한다.** B2C에서 첫 packet만 큰 속도인 사실은 확인했지만 위치 초기화 원인은 미확정이다. C안(velocity만 startup-invalid)이 추천 후보이며 N값/해제조건은 아직 정하지 않았다. 추가actual run·필터·detector/association 구현은 시작하지 않는다. [분석 및 후속 정책 비교](docs/M3_B2C_RADAR_VELOCITY_REVIEW_2026-09-22.md).
