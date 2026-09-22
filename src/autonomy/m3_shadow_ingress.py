@@ -55,6 +55,7 @@ class CallbackResult:
     frame: int | None
     status: str
     reason: str | None = None
+    diagnostic: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,7 @@ class ShadowIngress:
         self._state = Lifecycle.CREATED
         self._stop_marked = self._collector_finished = self._finish_attempted = False
         self._failure = None
+        self._failure_context = None
         self._counts = Counter()
         self._sequence = self._active = self._occupied = self._bytes = 0
         self._peak_packets = self._peak_bytes = self._max_consumed = 0
@@ -109,9 +111,10 @@ class ShadowIngress:
             self._counts[result.reason] += 1
         return result
 
-    def _fail(self, reason):
+    def _fail(self, reason, context=None):
         if self._failure is None:
             self._failure = reason
+            self._failure_context = context
         self._condition.notify_all()
 
     def start(self):
@@ -197,9 +200,10 @@ class ShadowIngress:
                 return self._event(CallbackResult(seq, kind, frame, 'ENQUEUED'))
         except Exception as exc:
             error = str(exc) if isinstance(exc, BridgeError) else 'MALFORMED_MEASUREMENT'
+            detail = getattr(exc, 'diagnostic', None)
             with self._condition:
-                self._fail(error)
-                return self._event(CallbackResult(seq, kind, frame, 'REJECTED', error))
+                self._fail(error, dict(stage='callback_conversion', frame=frame, kind=kind, diagnostic=detail))
+                return self._event(CallbackResult(seq, kind, frame, 'REJECTED', error, detail))
         finally:
             if admitted:
                 with self._condition:
@@ -276,7 +280,8 @@ class ShadowIngress:
             return ConsumedPacket(metadata, result, selected)
         except Exception as exc:
             with self._condition:
-                self._fail(str(exc) if isinstance(exc, IngressError) else 'CONSUMER_FAILURE')
+                self._fail(str(exc) if isinstance(exc, IngressError) else 'CONSUMER_FAILURE',
+                           dict(stage='consumer', frame=envelope.packet.stamp.frame if envelope else None))
                 if envelope is not None:
                     self._counts['consumer_failed_packets'] += 1
                     self._event(CallbackResult(envelope.sequence, envelope.kind, envelope.packet.stamp.frame,
@@ -359,10 +364,37 @@ class ShadowIngress:
         finally:
             self._consumer_lock.release()
 
+    def finalize_failure(self, reason='ADAPTER_FAILURE'):
+        """Quiescent failure-only handoff after worker join; never normal finish.
+
+        Queued, unconsumed payloads are explicitly counted/discarded, not accepted.
+        Writer state is observed, not retried. Existing accepted evidence survives.
+        """
+        if not self._consumer_lock.acquire(blocking=False):
+            raise IngressError('CONSUMER_STILL_RUNNING')
+        try:
+            with self._condition:
+                if self._state is not Lifecycle.SEALED or self._active:
+                    raise IngressError('SEAL_AND_QUIESCENCE_REQUIRED')
+                self._fail(reason)
+                while self._queue:
+                    item = self._queue.popleft()
+                    self._occupied -= 1
+                    self._bytes -= item.size
+                    self._counts['discarded_on_failure'] += 1
+                    self._event(CallbackResult(item.sequence, item.kind, item.packet.stamp.frame,
+                                              'DISCARDED_ON_FAILURE', self._failure))
+            return dict(summary_kind='PARTIAL', successful_finalization=False,
+                        primary_failure=self._failure, failure_context=self._failure_context,
+                        ingress=self.summary(), collector=self.collector.summary(),
+                        evidence=self.evidence.summary())
+        finally:
+            self._consumer_lock.release()
+
     def summary(self):
         # No collector lock while admission is held; no payloads in this snapshot.
         with self._condition:
-            return dict(state=self._state.value, failure=self._failure, active_callbacks=self._active,
+            return dict(state=self._state.value, failure=self._failure, failure_context=self._failure_context, active_callbacks=self._active,
                 quiescent=self._active == 0, queued_packets=len(self._queue), occupied_packets=self._occupied,
                 reserved_payload_bytes=self._bytes, peak_packets=self._peak_packets, peak_bytes=self._peak_bytes,
                 final_clock=asdict(self._final_clock) if self._final_clock else None,

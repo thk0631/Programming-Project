@@ -109,6 +109,21 @@ class FrontRadarPacket:
     detections: tuple[RadarDetection, ...]
 
 
+def radar_detection_error(point, range_m):
+    """Same strict B1 rules; expose first failed field without relaxing limits."""
+    if type(point) is not RadarDetection:
+        return ('detection', 'INVALID_TYPE')
+    for field in ('depth_m', 'azimuth_rad', 'altitude_rad', 'velocity_mps'):
+        value = getattr(point, field)
+        if not finite(value):
+            return (field, 'NONFINITE' if type(value) is float else 'INVALID_NUMERIC_TYPE')
+    for field, low, high in (('depth_m', 0, range_m), ('azimuth_rad', -pi, pi),
+                             ('altitude_rad', -pi/2, pi/2)):
+        if not low <= getattr(point, field) <= high:
+            return (field, 'OUT_OF_RANGE')
+    return None
+
+
 def raw_packet_error(packet, config, clock, *, max_image_bytes, max_radar_detections):
     """Validate without rejecting past frames by age or changing their stamps."""
     if not isinstance(clock, SimulationClock) or not clock.valid():
@@ -142,11 +157,6 @@ def raw_packet_error(packet, config, clock, *, max_image_bytes, max_radar_detect
         if type(packet.detections) is not tuple or len(packet.detections) > max_radar_detections:
             return 'INVALID_RADAR_PACKET'
         for point in packet.detections:
-            if (type(point) is not RadarDetection
-                    or not all(map(finite, (point.depth_m, point.azimuth_rad,
-                                           point.altitude_rad, point.velocity_mps)))
-                    or not 0 <= point.depth_m <= config.spec.range_m
-                    or not -pi <= point.azimuth_rad <= pi
-                    or not -pi / 2 <= point.altitude_rad <= pi / 2):
+            if radar_detection_error(point, config.spec.range_m):
                 return 'INVALID_RADAR_DETECTION'
     return None
