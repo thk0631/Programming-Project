@@ -1,3 +1,21 @@
+# 최신 구현 — M3-B2B-R 오프라인 진단/실패 종료 보완 (2026-09-22)
+
+**M3-B2B recovery diagnostics and failure-finalization offline foundation PASS.** Radar 거부 field/value/index·원 frame/time의 strict-JSON 진단, primary/secondary failure 구분, 정상 FINAL과 실패 PARTIAL 및 cleanup 의미 분리를 구현했다. 기존 packet-level 거부·범위 기준·mount/spec/queue/window/제어 알고리즘 유지. 신규33/33, B2A66/B1 61/M3-A50 및 관련회귀, Windows/WSL전체각631/631 PASS(exit0).
+
+**Actual Front RGB/Radar raw collection remains NOT_VERIFIED.** 최초 frame17892의 offending value는 미기록이라 여전히 미확정. 최초 BLOCKED/제어0/secondary TypeError 원본 보존. 이번 CARLA/API/재실행0, commit/push0, staged0. [복구 결과](docs/M3_B2B_RECOVERY_2026-09-22.md). M2 COMPLETE/curve1회 PASS 유지.
+
+---
+아래는 최초 B2B actual 시도 결과이며 판정을 변경하지 않는다.
+
+# 최신 실제 시도 — M3-B2B Front raw bring-up BLOCKED (2026-09-22)
+
+**M3-B2B ACTUAL RAW SENSOR BRING-UP BLOCKED; actual driving NOT_RUN.** Front RGB/Radar actor 생성·각19 callback, 각18 packet/18 pair 수신 후 정지 준비 frame17892에서 INVALID_RADAR_DETECTION으로 중단했다. 제어0회/재시도0회. 거부값 세부 field는 미기록이며 원인 미확정. collector finalization 미완료와 후처리 TypeError를 보존했다. actor 제거/독립 Town02 async/null/rendered/actor0 복원 성공, 전용 server exit0. 인지 검증 PASS가 아니다.
+
+B2A checkpoint 코드 `f538f21b1ef496fcfacb0e99dd9a675e1c6b0d76`, 문서 `1dfd2d2450abe8f9628e49c39357b19db72729a9` push 완료. 이후 B2B 신규23/관련321/Windows·WSL전체각598 PASS 뒤 실제 시도1회. B2B 코드·문서·결과는 미commit/미push. M2 COMPLETE/curve 실제1회 PASS 유지. [B2B 결과와 실패 경계](docs/M3_B2B_RAW_BRINGUP_2026-09-22.md).
+
+---
+아래 B2A 시점의 NOT_RUN/미commit 문구는 당시 기록이다.
+
 # 최신 구현 상태 — M3-B2A callback/ingress/drain 오프라인 기반 (2026-09-22)
 
 **M3-B2A callback / ingress / shutdown-drain offline foundation PASS**

@@ -722,3 +722,19 @@ B2는 [연결 사전 계약](M3_B2_ACTUAL_SENSOR_CONNECTION_PREFLIGHT_2026-09-22
 최초 신규60 PASS 후 동시성/종료 경계6개 추가로 최종66/66 PASS(0.043s), 관련255/255 PASS(1.047s), Windows3.12.14 전체575/575 PASS(6.071s), WSL Ubuntu22.04.5/Python3.10.12 전체575/575 PASS(37.363s), 모든 exit0. 실패0이며 순서별 원 로그·source hash는 results/m3/m3b2a-offline-20260922/에 보존한다. 기존 보호149개 및 B1 source/test3개 hash 일치. B2A는 미commit/미push·staged0이다.
 
 최종 M3-B2A callback / ingress / shutdown-drain offline foundation PASS. Actual Front RGB/Radar CARLA collection NOT_RUN, actual timing tolerance NOT_YET_DEFINED. M2 COMPLETE/curve 실제1회 PASS를 변경하지 않는다. [B2A 결과](M3_B2A_SENSOR_INGRESS_DRAIN_OFFLINE_2026-09-22.md). 다음은 B2A 결과를 검토하여 첫 actual empty-road 수집의 운영 계약·adapter 연결 범위를 확정하는 작업 하나다.
+
+## 2026-09-22 — B2A checkpoint 및 B2B 실제 정지 raw 수집 중단
+
+B2A 코드4개 f538f21b1ef496fcfacb0e99dd9a675e1c6b0d76, 문서5개 1dfd2d2450abe8f9628e49c39357b19db72729a9를 각각 commit/push했다. 기존 unrelated modified1/untracked52 제외, main/remote 일치. B2B 신규 adapter/writer/runner/test와 사전 운영 계약을 추가했고 기존 제어/측위/경로/B1/B2A 알고리즘은 변경하지 않았다. 신규23/관련321/Windows598/WSL598 PASS, 모두 exit0 및 source hash 기록 후 실제 시도했다.
+
+13:31:21 KST 전용 PID7560 시작, 최초 Town10HD_Opt async baseline 확인 후 기존 Observer로 explicit Town02 load1회. 13:32:48~51 run m3b2b-20260922-front-empty-01는 정지 prepare에서 Radar frame17892 INVALID_RADAR_DETECTION으로 중단했다. RGB/Radar actor 생성과 각19callbacks/accepted18,18same-frame pairs, staticBGRA2개7,372,800bytes 수신. 거부된 packet의 세부 값은 미기록이므로 근본 원인 미확정. ingress failure 뒤 정상 finish 미완료/진단 callback1개 잔존/final=None 후처리TypeError도 보존했다. actual control cycles0, actual driving NOT_RUN. 실패 후 source 수정/실제재시도0.
+
+actor 제거와 settings/weather/view복원·독립 Town02 async/null/rendered/actor0 확인. Front finalization 실패 때문에 종합cleanup은 PASS로 쓰지 않는다. 서버는 PID 한정 정상 창닫기로13:33:53 exit0/port0. 최초 보조 조회 import 경로 오류(API호출 전)와 수정도 별도 실행관리 이력으로 남겼다. [B2B 상세](M3_B2B_RAW_BRINGUP_2026-09-22.md). 보호149개 및 검증된 B2B sourcehash 불변. B2B는 미commit/미push, Notion0. 다음 행동은 Radar 거부 진단과 failed-ingress 종료/후처리 보존 경계의 오프라인 보완 범위 검토 하나다.
+
+## 2026-09-22 — M3-B2B-R diagnostics / failure finalization offline recovery
+
+사용자 승인 범위에서 Radar 거부 진단, failure-only partial, primary/secondary 오류 분리 및 cleanup 세분화를 구현했다. 최초 B2B 소스/보고서9개 사본과 hash는 별도 results/m3/m3b2br-offline-20260922/before에 보존했으며 새 checkpoint commit은 만들지 않았다. 원본 run의 BLOCKED/제어0/frame17892/각19callback·18accepted/18pair/후처리TypeError를 변경하지 않는다.
+
+공식 Radar.cpp 분석에서 depth≤range가 모든 ray hit에 보장되지 않을 가능성을 확인했으나 과거 offending value가 없어 원인은 미확정이다. validation threshold·packet rejection·사양·queue/window·제어/측위/경로는 유지했다. 최초 신규31개 중30PASS/1ERROR는 fake drive의 run 하위폴더 미생성으로 결과 저장이 막힌 경계였다. 원 로그를 남기고 하위 결과 저장을 독립 보호했다. 최종신규33PASS(0.103s),B2A66/B1 61/M3-A50/B2B23/capture15/coordinates12/localization27/shadow20PASS. Windows631/631(6.638s),WSL631/631(39.296s),모두exit0.
+
+[복구 보고](M3_B2B_RECOVERY_2026-09-22.md). M3-B2B recovery diagnostics and failure-finalization offline foundation PASS; Actual Front RGB/Radar raw collection remains NOT_VERIFIED. 이번 CARLA/API/actor/재주행0,commit/push/Notion0. 다음 행동은 동일 B2B empty-road 진단 재실행1회 승인 여부 결정 하나다.

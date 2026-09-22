@@ -1,3 +1,17 @@
+# 다음 행동 — 동일 B2B 진단 재실행1회 승인 여부 결정
+
+**오프라인 보완 결과를 검토한 뒤 동일 B2B empty-road 진단 재실행1회 승인 여부를 결정한다.** 신규33/Windows·WSL전체631 PASS이나 actual raw collection NOT_VERIFIED. 기존 검사·사양·queue·window 유지로 재차 BLOCKED될 가능성이 있으며, 재발 시 offending field/value를 보존할 준비만 검증했다. 사용자 승인 전 CARLA 실행·detector/association 진행 없음. [복구 보고](docs/M3_B2B_RECOVERY_2026-09-22.md).
+
+---
+아래는 B2B-R 오프라인 보완 전의 다음 작업 기록이다.
+
+# 다음 행동 — B2B Radar 거부/종료 실패의 오프라인 보완 범위 검토
+
+**거부된 Radar 값의 원인별 진단과 failed-ingress 종료/후처리 보존 경계를 오프라인으로 보완할 범위를 검토한다.** 첫 실제 시도는 static prepare에서 INVALID_RADAR_DETECTION으로 BLOCKED, 실제 제어0회다. 거부값 세부사항 미기록, collector finish 미완료, final=null 후처리 오류를 보존했다. 코드 수정·재시도·detector/association은 자동 진행하지 않는다. [B2B 결과](docs/M3_B2B_RAW_BRINGUP_2026-09-22.md).
+
+---
+아래는 B2B 실제 시도 전의 다음 작업 기록이다.
+
 # 다음 행동 — 첫 actual empty-road Front 센서 수집 운영 계약 검토
 
 **M3-B2A 오프라인 결과를 검토하고, 첫 empty-road Front RGB/Radar bring-up의 운영 계약과 adapter 연결 범위를 확정한다.** mount/spec, count/byte/history/timeout cap, 선택 저장 window·deadline, tick publication, 실제 stop/partial-start cleanup, raw writer·전체 예산 연결이 남았다. 신규66/관련255/Windows·WSL전체575 PASS이며 실제 수집 NOT_RUN, actual timing tolerance NOT_YET_DEFINED다. 실제 actor 생성·CARLA 실행은 아직 시작하지 않는다. [B2A 결과와 미결정 사항](docs/M3_B2A_SENSOR_INGRESS_DRAIN_OFFLINE_2026-09-22.md).

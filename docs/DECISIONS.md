@@ -234,3 +234,9 @@ B1 history와 별도 count/known-raw-byte ingress credit을 두고 변환 중 ca
 종료 final frame/time을 마지막 published clock에 고정한 뒤 bounded late admission→stop marker→seal→in-flight quiescence→ingress drain→collector finish→writer drain 순서를 강제한다. after-final/after-seal을 구분하고 queue-empty만으로 finish하지 않는다. overflow/변환/B1/writer failure는 숨기지 않고 latch/전파한다. selected unpaired RGB도 writer에 전달하며 RGB raw count/byte budget과 receipt 검증은 실제 PNG/filesystem audit와 구분한다. 실제 stop RPC/partial-start cleanup·전체 disk budget은 후속 adapter 책임이다.
 
 [검증 및 미검증 범위](M3_B2A_SENSOR_INGRESS_DRAIN_OFFLINE_2026-09-22.md): 신규66/관련255/Windows·WSL575 PASS. Actual Front RGB/Radar CARLA collection NOT_RUN, actor/detector/association 미구현. fixture cap/time을 actual 성능기준으로 채택하지 않는다.
+
+## 2026-09-22 — B2B-R Radar 거부 증거 / failure-only partial 종료
+
+최초 actual frame17892 거부 원본에 offending value가 없어 원인을 확정하지 않는다. CARLA0.9.16 Radar.cpp의 trace endpoint/OutHit.Distance 구현은 depth≤configured range 가정에 의문을 제기하지만, 이번에는 판정 규칙을 완화하지 않는다. invalid detection 하나도 packet 전체 failure로 유지하고 first-failure field/value/index/frame/time을 strict JSON으로 보존한다.
+
+정상 final과 실패 partial은 별개다. worker join/센서 seal/quiescence 후 미소비 payload를 명시적 discarded_on_failure로 기록하고, collector accepted/pair와 이미 저장된 evidence만 보존한다. 정상 finish 또는 writer 성공을 만들어내지 않는다. primary failure와 후속 오류, sensor finalization/actor cleanup/world restoration/external server lifecycle을 구분한다. [오프라인33/전체631 PASS 및 실제 미검증](M3_B2B_RECOVERY_2026-09-22.md). 실제 재실행은 별도 승인 후 동일조건1회만 검토한다.
