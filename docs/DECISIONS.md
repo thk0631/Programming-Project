@@ -240,3 +240,9 @@ B1 history와 별도 count/known-raw-byte ingress credit을 두고 변환 중 ca
 최초 actual frame17892 거부 원본에 offending value가 없어 원인을 확정하지 않는다. CARLA0.9.16 Radar.cpp의 trace endpoint/OutHit.Distance 구현은 depth≤configured range 가정에 의문을 제기하지만, 이번에는 판정 규칙을 완화하지 않는다. invalid detection 하나도 packet 전체 failure로 유지하고 first-failure field/value/index/frame/time을 strict JSON으로 보존한다.
 
 정상 final과 실패 partial은 별개다. worker join/센서 seal/quiescence 후 미소비 payload를 명시적 discarded_on_failure로 기록하고, collector accepted/pair와 이미 저장된 evidence만 보존한다. 정상 finish 또는 writer 성공을 만들어내지 않는다. primary failure와 후속 오류, sensor finalization/actor cleanup/world restoration/external server lifecycle을 구분한다. [오프라인33/전체631 PASS 및 실제 미검증](M3_B2B_RECOVERY_2026-09-22.md). 실제 재실행은 별도 승인 후 동일조건1회만 검토한다.
+
+## 2026-09-22 — M3-B2B-V: Radar radial depth / forward range 의미 정정
+
+두 actual BLOCKED는 보존한다. CARLA0.9.16 Radar.cpp의 sensor-local endpoint X=Range와 OutHit.Distance radial depth를 근거로 기존 depth<=range를 forward=depth*cos(altitude)*cos(azimuth) 상한 검사로 교체한다. 나눗셈 없는 후보A 채택, epsilon=max(1e-6m,8*2^-23*range),60m에서0.000057220458984375m. 기존 finite/type/음수/identity/domain 검사 유지, FOV<180°의 전방 ray 성립 조건 abs(azimuth),abs(altitude)<pi/2 추가. configured elliptical FOV membership 전체 검사는 범위 밖으로 남긴다.
+
+기록 tuple depth60.12261199951172m의 forward59.72523525630811m는 epsilon 없이도 유효하다. 기존 actual 결과를 PASS로 바꾸지 않고 새 contract는 이후 실행에 적용한다. 신규23/관련307/Windows·WSL전체각654 PASS. actual raw collection NOT_VERIFIED, actual/API0, commit/push0. [계약 상세와 source](M3_B2B_RADAR_DEPTH_CONTRACT_2026-09-22.md).

@@ -738,3 +738,21 @@ actor 제거와 settings/weather/view복원·독립 Town02 async/null/rendered/a
 공식 Radar.cpp 분석에서 depth≤range가 모든 ray hit에 보장되지 않을 가능성을 확인했으나 과거 offending value가 없어 원인은 미확정이다. validation threshold·packet rejection·사양·queue/window·제어/측위/경로는 유지했다. 최초 신규31개 중30PASS/1ERROR는 fake drive의 run 하위폴더 미생성으로 결과 저장이 막힌 경계였다. 원 로그를 남기고 하위 결과 저장을 독립 보호했다. 최종신규33PASS(0.103s),B2A66/B1 61/M3-A50/B2B23/capture15/coordinates12/localization27/shadow20PASS. Windows631/631(6.638s),WSL631/631(39.296s),모두exit0.
 
 [복구 보고](M3_B2B_RECOVERY_2026-09-22.md). M3-B2B recovery diagnostics and failure-finalization offline foundation PASS; Actual Front RGB/Radar raw collection remains NOT_VERIFIED. 이번 CARLA/API/actor/재주행0,commit/push/Notion0. 다음 행동은 동일 B2B empty-road 진단 재실행1회 승인 여부 결정 하나다.
+
+## 2026-09-22 — B2B diagnostic rerun 1회, raw depth 범위 거부 재현
+
+사용자 승인으로 code/tests checkpoint 41ff4357e1bdc48cd39a7fa83ebcf26d482bc2d6, 첫 BLOCKED/복구 문서 checkpoint 390a974ce89aa0cd01530582b91a6e49bc2ee39a를 선별 commit/push했다. unrelated modified1/untracked52와 raw evidence 제외. 기존 Windows/WSL631 PASS source hash 일치 확인, suite 재실행 없음.
+
+fresh PID15944에서 최초 Town10HD_Opt async baseline → explicit Town02 load1회 → 독립 async/null/rendered/actor0 확인 후 14:06:30~32 KST m3b2b-20260922-front-empty-diagnostic-02를 정확히1회 실행했다. static frame14316/index38/40의 depth60.12261199951172m > range60m가 INVALID_RADAR_DETECTION을 일으켰다. 초과량0.12261199951171875m, 정확한 tuple/source/frame/time을 보존했다. 실제제어0회/Camera view 승인NOT_REACHED. validator/사양/queue/window/제어코드 수정 및 추가재실행 없음.
+
+각19callbacks/18accepted,18pair/710detections,accepted gap/duplicate/out-of-order/overflow0. 이번에는 callback38/38 및 PARTIAL이 저장됐고 이전 TypeError는 재발하지 않았다. 정상 FINAL은 없고 secondary finalization 두 항목과 종합cleanup ok=false를 유지한다. CARLA actor 제거와 독립 world/settings/weather/view복원은 성공했으며 전용server14:07:29 exit0/port0. 최초16파일 hash 불변. 새 run/분석/보고서는 미commit/미push, Notion0. [진단 재실행 보고](M3_B2B_DIAGNOSTIC_RERUN_2026-09-22.md).
+
+최종 M3-B2B ACTUAL RAW SENSOR BRING-UP BLOCKED; actual driving NOT_RUN. M2 COMPLETE/curve1회 PASS 유지. 다음 판단 하나는 CARLA radial depth와 configured range의 의미를 검토하여 validation contract 최소 수정안을 결정하는 것이다.
+
+## 2026-09-22 — M3-B2B-V Radar geometry 계약 수정 / offline validation
+
+사용자 승인 범위에서 m3_raw.py의 공유 depth validator만 수정했다. 기존 radial depth<=range 대신 sensor-local forward 상한을 검사하며 float32 projection용 epsilon 및 비전방 ray guard를 명시했다. bridge/ingress/adapter/runner/실패 PARTIAL/cleanup 코드는 변경하지 않았다. 기존 recovery 테스트3개의 계약 기대값을 갱신하고 신규 geometry 테스트23개를 추가했다.
+
+actual offending tuple은 validator/bridge/collector에서 PASS, 같은 각도의 ray endpoint+1mm와 negative/NaN/Inf/invalid angle/type/identity는 FAIL 검증. 신규23/관련307 PASS; Windows Python3.12.14 전체654/654(5.763s), WSL Ubuntu22.04.5/Python3.10.12 전체654/654(39.347s), 모두exit0, 이번 최초 테스트 실패0. 이전28,561조합과 확장3,780조합의 판정 차이를 geometry/rounding/non-forward로 분류했다. 과거 원본각16파일 hash불변, 과거BLOCKED/제어0/최초TypeError/두번째PARTIAL 보존.
+
+[새 계약 보고](M3_B2B_RADAR_DEPTH_CONTRACT_2026-09-22.md). 최종 M3-B2B Radar depth validation contract corrected and offline verified; Actual Front RGB/Radar raw collection remains NOT_VERIFIED. 실제CARLA/API/actor/commit/push/Notion0. M2 COMPLETE/curve1회PASS 유지. 다음 행동은 결과 검토 후 동일 B2B actual bring-up1회 승인 여부 결정 하나다.

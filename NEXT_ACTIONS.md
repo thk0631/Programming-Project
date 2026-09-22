@@ -1,3 +1,17 @@
+# 다음 행동 — 새 Radar 계약 검토 및 actual bring-up1회 승인 여부 결정
+
+**Radar geometry 계약 수정과 오프라인 결과를 검토하여 동일 B2B actual bring-up1회 승인 여부를 결정한다.** 신규23/관련307/Windows·WSL654 PASS지만 실제 Front 수집 완료는 NOT_VERIFIED다. 두 과거 BLOCKED는 유지하며 승인 전 추가 실행·detector/association/Behavior 진행 없음. [수정 계약과 근거](docs/M3_B2B_RADAR_DEPTH_CONTRACT_2026-09-22.md).
+
+---
+아래는 계약 수정 전의 다음 작업 기록이다.
+
+# 다음 행동 — Radar depth/range validation contract 의미 검토
+
+**CARLA Radar의 radial depth와 configured range 의미를 검토하여 validation contract의 최소 수정안을 결정한다.** 진단 재실행1회는 static frame14316 depth60.1226119995m > range60m에서 BLOCKED, 실제 제어0회다. raw tuple·PARTIAL을 확보했고 actor/world복원·server exit0을 확인했다. 아직 validator 수정이나 추가 재실행은 진행하지 않는다. [실제 진단 결과](docs/M3_B2B_DIAGNOSTIC_RERUN_2026-09-22.md).
+
+---
+아래는 진단 재실행 전의 다음 작업 기록이다.
+
 # 다음 행동 — 동일 B2B 진단 재실행1회 승인 여부 결정
 
 **오프라인 보완 결과를 검토한 뒤 동일 B2B empty-road 진단 재실행1회 승인 여부를 결정한다.** 신규33/Windows·WSL전체631 PASS이나 actual raw collection NOT_VERIFIED. 기존 검사·사양·queue·window 유지로 재차 BLOCKED될 가능성이 있으며, 재발 시 offending field/value를 보존할 준비만 검증했다. 사용자 승인 전 CARLA 실행·detector/association 진행 없음. [복구 보고](docs/M3_B2B_RECOVERY_2026-09-22.md).

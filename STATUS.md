@@ -1,3 +1,21 @@
+# 최신 오프라인 보완 — M3-B2B-V Radar depth 계약 (2026-09-22)
+
+**M3-B2B Radar depth validation contract corrected and offline verified.** CARLA0.9.16의 radial depth와 forward range를 구분하여 전방 성분 상한 검사로 수정했다. actual tuple regression 포함 신규23/관련307/Windows·WSL전체각654/654 PASS(exit0). 진단/PARTIAL/cleanup 경로 및 제어·측위·경로·센서 사양 변경 없음.
+
+**Actual Front RGB/Radar raw collection remains NOT_VERIFIED.** 두 실제 BLOCKED/제어0 원본은 그대로 보존한다. 이번 actual/API/actor0, 미commit/미push·staged0. M2 COMPLETE/curve1회 PASS 유지. [새 계약과 검증](docs/M3_B2B_RADAR_DEPTH_CONTRACT_2026-09-22.md).
+
+---
+아래는 새 계약 적용 전의 실제 진단 기록이다.
+
+# 최신 실제 진단 — M3-B2B diagnostic rerun BLOCKED (2026-09-22)
+
+**M3-B2B ACTUAL RAW SENSOR BRING-UP BLOCKED; actual driving NOT_RUN.** 승인된 진단 재실행1회 `m3b2b-20260922-front-empty-diagnostic-02`에서 static frame14316의 Radar depth60.1226119995m가 기존 range60m contract를 위반했다. 제어0회. primary/raw tuple·PARTIAL·callback38/38 보존, 이전 TypeError 재발 없음. 정상 FINAL 미완료 및 secondary finalization 항목2개는 유지한다. actor 제거/독립 Town02 async/null/rendered/actor0 복원 PASS, 전용server exit0.
+
+코드 checkpoint `41ff4357e1bdc48cd39a7fa83ebcf26d482bc2d6`, 첫 BLOCKED/복구 문서 `390a974ce89aa0cd01530582b91a6e49bc2ee39a` push 완료. 기존 Windows/WSL631 PASS source hash 일치 확인; 새 테스트 실행 없음. 이번 rerun 결과는 미commit/미push. 최초 원본 불변, validator/사양 변경 없음. M2 COMPLETE/curve1회 PASS 유지. [진단 재실행 보고](docs/M3_B2B_DIAGNOSTIC_RERUN_2026-09-22.md).
+
+---
+아래는 진단 재실행 전까지의 기록이다.
+
 # 최신 구현 — M3-B2B-R 오프라인 진단/실패 종료 보완 (2026-09-22)
 
 **M3-B2B recovery diagnostics and failure-finalization offline foundation PASS.** Radar 거부 field/value/index·원 frame/time의 strict-JSON 진단, primary/secondary failure 구분, 정상 FINAL과 실패 PARTIAL 및 cleanup 의미 분리를 구현했다. 기존 packet-level 거부·범위 기준·mount/spec/queue/window/제어 알고리즘 유지. 신규33/33, B2A66/B1 61/M3-A50 및 관련회귀, Windows/WSL전체각631/631 PASS(exit0).
