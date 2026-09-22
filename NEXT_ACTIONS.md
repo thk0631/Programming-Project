@@ -1,3 +1,10 @@
+# 다음 행동 — unified single-lead Shadow runner offline 연결
+
+**B3B3 추천 계약을 검토한 뒤 unified environment preflight + single-lead Shadow runner의 최소 offline 연결을 구현한다.** Perception venv에 carla0.9.16 추가는 설치 계획만 작성했으므로 별도 승인 전 설치하지 않는다. A안/lead exact-ID allowlist/static RGB warm-up/동일frame GT평가/결과writer와8초 관측범위를 먼저 고정한다. Actual single-lead Shadow는 계속NOT_RUN이며 offline 회귀 및 별도 actual 승인 전 CARLA를 실행하지 않는다. [연결 설계와 필수 선행사항](docs/M3_B3B3_SINGLE_LEAD_SHADOW_RUNNER_PREFLIGHT_2026-09-23.md).
+
+---
+아래는 B3B3 설계 전의 다음 행동 기록이다.
+
 # 다음 행동 — single-lead detector Shadow actual runner 연결 설계
 
 **A안 기반 single-lead detector Shadow actual runner의 최소 연결·실행 전 계약을 설계하고 승인받는다.** 격리 perception venv의 runner+단일 worker를 우선 추천하며 accepted RGB handoff, warm-up 입력/횟수, drain timeout, bounded retention/persistence, simulation clock publication 및 CARLA 의존성을 먼저 확정한다. 실제 환경 연결·설치·주행은 아직 시작하지 않는다.

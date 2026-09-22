@@ -828,3 +828,13 @@ raw2517/차량후보253/nonvehicle2264, 차량confidence0.050054~0.262711이며 
 신규 최초41/41(0.156s), 미완료 active frame 진단 보완 후41/41(0.152s), 관련446/446, Windows Python3.12.14 전체811/811(6.005s), WSL Ubuntu22.04.5/Python3.10.12 전체811/811(40.828s), 모두exit0/collection=execution. 테스트 최초실패0/기존기대값완화0. 실제100ms 초과 fake 지연 중 pending peak1/49개superseded/101과201만처리한 case는 backlog 정책의 단위검증이며 actual RF-DETR/CARLA 처리율 검증이 아니다. 로그/환경/보존 검사는 results/m3/m3b3b2-scheduler-20260923에 별도로 남긴다.
 
 **M3-B3B2 detector scheduling/latest-frame offline foundation PASS. Actual single-lead vehicle detection Shadow = NOT_RUN.** 이번CARLA/API/actual추론/새모델다운로드/positive scene/association/Behavior/Notion0. B3B2미commit/미push·staged0. 다음 작업 하나는 A안 기반 single-lead detector Shadow actual runner의 최소 연결·실행 전 계약을 설계하고 승인받는 것이다. [보고서](M3_B3B2_DETECTOR_SCHEDULER_OFFLINE_2026-09-23.md).
+
+## 2026-09-23 — B3B2 checkpoint / B3B3 single-lead runner preflight 설계
+
+기존B3B2 final-preservation과현재source/doc해시가일치하고41/446/Windows·WSL811 collected=executed PASS기록을확인했다(재시험0). 코드2개7fb7622c7c62592535db74b6be58f6d8fea29f99,Markdown5개aa0ad72c8335a7c5beba28bcd30a1910f090c8c3를각각 staged list/diff/check/stat 확인후commit/push했다. 실제remote main일치/staged0,unrelatedmodified1/untracked52/raw/weights/venv 제외.
+
+00:57:12~00:57:19KST 두WSLvenv의metadata/import/CUDA가시성을읽었다. perception에는carla가없어unified환경BLOCKED; project에는carla0.9.16만있고ML미설치인원래분리를확인했다. 두환경의autonomy.__file__은동일workingtree,Python3.10.12/CPython3.10ABI동일. torch2.10.0+cu128/vision0.25.0+cu128/rfdetr1.10.1/CUDA12.8·RTX4060Ti 확인. model생성/추론/socket접속/설치없음. 기존inference-freeze에기록된76개버전도현재metadata와일치한다. 진단process exit0은증거저장성공이며unifiedPASS는아니다.
+
+Source 검토로 prepare의 traffic0 전제, supervisor의 모든 다른 차량 차단, raw consumer의 RGB payload handoff 부재를 확인했다. 같은 frame의 GT 보관, output 지속 저장 경계, lead 소유권과 cleanup도 설계에 반영했다. 정적 Town02.xodr/기존 route/bbox로 lead 진행 가능 길이를 계산하고8초 관측 window를 추천했다. 도로조회 API는 사용하지 않았다. 이번 보고서/STATUS/NEXT_ACTIONS/DECISIONS/DEVELOPMENT_LOG만 수정했으며 실행코드/설정/테스트/README 변경0.
+
+B3B3 design reviewed; unified environment preflight BLOCKED by missing CARLA client; Actual single-lead vehicle detection Shadow NOT_RUN. 새로운suite/CARLA/API/actor/모델추론/설치/다운로드/association/Behavior/Notion0. B3B3미commit/미push·staged0. 다음하나는계약검토후 unified environment preflight + single-lead Shadow runner 최소offline연결구현이다. [상세보고](M3_B3B3_SINGLE_LEAD_SHADOW_RUNNER_PREFLIGHT_2026-09-23.md).

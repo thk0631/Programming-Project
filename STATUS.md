@@ -1,3 +1,12 @@
+# 최신 설계 — M3-B3B3 single-lead Shadow runner preflight (2026-09-23 KST)
+
+**설계 정리 완료; unified environment import preflight BLOCKED: perception venv에 carla 미설치. Actual single-lead vehicle detection Shadow = NOT_RUN.** 동일 source의 프로젝트/torch/torchvision/rfdetr import 및 CUDA 가시성은 확인했고, 추가 의존성은 carla0.9.16 한 개로 좁혔다. 설치/모델 생성·추론/CARLA/API/새테스트0. A안 단일process, exact lead allowlist, actual static RGB warm-up10회, GT2D projection/동일frame평가, bounded 결과저장/종료를 설계했으며 아직 미구현이다.
+
+기존90m Route를 사용하는 첫 detector 관측은 lead가 road12 끝까지 진행하는 문제를 피하도록8초 window를 추천한다. 90m 완주나 FOLLOW 검증이 아니며 실행 전 사용자 검토 대상이다. B3B2 코드 `7fb7622c7c62592535db74b6be58f6d8fea29f99`, 문서 `aa0ad72c8335a7c5beba28bcd30a1910f090c8c3` commit/push 완료, 기존41/446/Windows·WSL811 PASS sourcehash일치. 새 B3B3 문서는 미commit/미push. [설계·환경·시나리오 제약](docs/M3_B3B3_SINGLE_LEAD_SHADOW_RUNNER_PREFLIGHT_2026-09-23.md).
+
+---
+아래 B3B2 미commit 표현은 당시 기록이다.
+
 # 최신 구현 — M3-B3B2 detector scheduler offline foundation (2026-09-23 KST)
 
 **M3-B3B2 detector scheduling/latest-frame offline foundation PASS. Actual single-lead vehicle detection Shadow = NOT_RUN.** Camera every-frame20Hz는 그대로 두고 armed measurement frame 기준 stride2의 nominal10Hz eligibility, 단일 비동기 worker와 pending1개 latest-frame 교체, 원 frame/time 보존, bounded 결과/진단, warm-up 분리 및 제한시간 shutdown/seal을 구현했다. 실제 adapter 연결·association·production confidence 확정은 하지 않았다.

@@ -288,3 +288,13 @@ Camera sensor_tick=0/20Hz raw 수집은 유지하고, detector는 armed measurem
 B1 collector는 pairing 후 RGB/Radar payload를 제거한다. 따라서 현재 history만으로 늦게 끝난 Camera F의 Radar F 조회를 보장하지 못한다. 향후 association은 같은 session/config/frame F의 bounded retention과 B2D eligibility를 사용해야 하며 최신 Radar로 대체하지 않는다. 이번에는 retention/association을 새로 구현하지 않았다.
 
 첫 actual Shadow 환경은 기존 project venv를 바꾸지 않는 perception venv runner+worker(A안)를 추천한다. 별도 process IPC(B안)는 실패 격리가 낫지만 복사/프로토콜/종료 관리가 추가된다. 아직 환경 연결/설치/actual 실행은 승인·수행하지 않았다. 신규41/관련446/Windows·WSL각811 PASS, actual single-lead Shadow NOT_RUN. [상세 정책](M3_B3B2_DETECTOR_SCHEDULER_OFFLINE_2026-09-23.md).
+
+## 2026-09-23 — M3-B3B3 unified runner / single-lead Shadow 설계
+
+승인된 A안은 격리 perception venv의 단일process runner+단일 inference worker다. 같은 repository ROOT/src를 사용하고 pip editable 설치나 project venv 복제는 하지 않는다. 실제 import 조사에서 perception의 project/torch/torchvision/rfdetr/CUDA는PASS, carla만ModuleNotFoundError. 추가계획은 carla0.9.16 CPython3.10 Linux wheel 하나이며 설치0. Unified import preflight는 아직BLOCKED다.
+
+기존 sensor ego 제어와 detector Shadow를 분리한다. Raw consumer의 accepted RGB handoff, 단일 scheduler clock owner, exact scenario lead ID allowlist/소유cleanup, static 실제RGB warm-up10회, same-frame GT2D projection, bounded result/event writer가 최소 후속 연결이다. Radar는raw만, association/Behavior/GT fallback 금지. Near-plane/화면clip/가림UNKNOWN을 구분하며 collection0.05와 production confidence/IoU 기준미정을 유지한다.
+
+저장된Town02 road12 길이176.700315812m/ego s45~135와 실제Lincoln bbox를 확인했다. Bumper gap30m의 lead는s79.892381668에서20km/h로 시작하면 약17.425428146초 뒤 road끝에 도달한다. 전체90m ego주행동안 단순lead경로가 유지된다고 가정하지 않는다. 첫 positive detector 관측은 기존90mgeometry의8초moving window 후 시험종료safe stop을 추천하며90m완주PASS로 표현하지 않는다. 이범위 및 load60/warm30/drain5초·storage/overlay상한은 사용자 검토와 offline 구현 전 고정대상이다. Actual scene은NOT_RUN.
+
+First Shadow PASS는 unified환경/동시CUDA/scheduler/registeredlead의 실제검출·동일frameGT비교자료/정상저장·안전정지·cleanup이며 detector production accuracy승인이 아니다. A안 native worker강제종료 불가와8GB concurrent VRAM은 여전히 위험이다. [설계/근거/미결정](M3_B3B3_SINGLE_LEAD_SHADOW_RUNNER_PREFLIGHT_2026-09-23.md).
