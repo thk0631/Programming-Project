@@ -1,3 +1,14 @@
+# 최신 구현 상태 — M3-B2A callback/ingress/drain 오프라인 기반 (2026-09-22)
+
+**M3-B2A callback / ingress / shutdown-drain offline foundation PASS**
+
+순수 Python bridge, count/byte bounded ingress, 단일 consumer, final-frame/late-window, in-flight callback quiescence, 선택 RGB writer handoff/accounting을 구현했다. 신규66/66·B1/M3-A/관련255/255·Windows Python3.12.14 및 WSL Ubuntu22.04.5/Python3.10.12 전체각575/575 PASS(exit0). 기존 M1/M2/M3-A/B1 알고리즘·기대값 변경 없음. **Actual Front RGB/Radar CARLA collection = NOT_RUN**; 실제 actor/RPC/파일 writer·detector/association 미구현, actual Camera/Radar timing tolerance NOT_YET_DEFINED. fake writer receipt 검증을 실제 파일 저장 PASS로 표현하지 않는다. [B2A 결과](docs/M3_B2A_SENSOR_INGRESS_DRAIN_OFFLINE_2026-09-22.md).
+
+B2 문서3개 checkpoint `ace8edc8cc6b566780f8e0088e7c5006d0a8d36e` push 완료. 이후 B2A 변경은 미commit/미push·staged0으로 사용자 검토 대기다. M2 COMPLETE 및 Town04 mild curve 실제1회 PASS 유지.
+
+---
+아래는 B2A 이전 단계의 기록이다.
+
 # 최신 구현 상태 — M3-B1 raw Shadow collector 오프라인 기반 (2026-09-22)
 
 **M3-B1 Front RGB/Radar raw Shadow collector offline foundation PASS**

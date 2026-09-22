@@ -712,3 +712,13 @@ main/local/remote c413a3cfe9a961dfcb1e560394dc26f4fb7c1960와 staged0에서 읽�
 B1 코드3개 d2a1bf6081b07330c6d65d95a49dc89be04a3c34, 문서/상태5개 dcb2dea33f7af51fa6cf1505873ac9db3a7f6f31를 각각 commit/push했다. 기존 신규61/관련255/Windows509/WSL509 로그와 source hash 일치를 확인했으며 새 테스트·WSL은 실행하지 않았다. 기존 unrelated modified1/untracked52와 raw는 제외했다.
 
 B2는 [연결 사전 계약](M3_B2_ACTUAL_SENSOR_CONNECTION_PREFLIGHT_2026-09-22.md)만 작성했다. B1 lock 범위, 기존 prepare의20 tick, close의stop/destroy/cleanup tick, CARLA0.9.16 stop/unsubscribe 소스를 읽었다. 작은 ingress+단일consumer, clock-domain 분리, partial-start/active callback/seal/drain 경계, 짧은 연속 raw window 및 empty-road bring-up을 추천했다. 실제 API/actor/코드 변경/테스트/모델/Notion0. B2 문서·NEXT_ACTIONS·본 로그 변경만 미commit/미push이며 actual collection NOT_RUN이다. 다음은 callback/ingress/drain 오프라인 경계 구현 하나다.
+
+## 2026-09-22 — B2 설계 checkpoint와 M3-B2A 오프라인 연결 기반
+
+시작 main dcb2dea33f7af51fa6cf1505873ac9db3a7f6f31. 사용자 승인 범위 B2 설계·NEXT_ACTIONS·본 로그3개만 ace8edc8cc6b566780f8e0088e7c5006d0a8d36e로 commit/push했다. local/remote 일치·staged0 확인 후 B2A를 구현했다. unrelated modified1/untracked52는 포함하지 않았다.
+
+새 bridge/ingress/evidence-handoff3모듈과 신규테스트1파일을 추가했다. callback에서 payload credit 예약/immutable 변환, published tick 기반 단일consumer, final frame/late window/active callback Condition 대기, B1 finish 이후 selected writer drain을 검증했다. 실제 writer/PNG/CARLA API/actor/detector/association/모델/GT evaluator/Notion은0회다. 기존 M1/M2/M3-A/B1 source/기대값 변경 없음.
+
+최초 신규60 PASS 후 동시성/종료 경계6개 추가로 최종66/66 PASS(0.043s), 관련255/255 PASS(1.047s), Windows3.12.14 전체575/575 PASS(6.071s), WSL Ubuntu22.04.5/Python3.10.12 전체575/575 PASS(37.363s), 모든 exit0. 실패0이며 순서별 원 로그·source hash는 results/m3/m3b2a-offline-20260922/에 보존한다. 기존 보호149개 및 B1 source/test3개 hash 일치. B2A는 미commit/미push·staged0이다.
+
+최종 M3-B2A callback / ingress / shutdown-drain offline foundation PASS. Actual Front RGB/Radar CARLA collection NOT_RUN, actual timing tolerance NOT_YET_DEFINED. M2 COMPLETE/curve 실제1회 PASS를 변경하지 않는다. [B2A 결과](M3_B2A_SENSOR_INGRESS_DRAIN_OFFLINE_2026-09-22.md). 다음은 B2A 결과를 검토하여 첫 actual empty-road 수집의 운영 계약·adapter 연결 범위를 확정하는 작업 하나다.

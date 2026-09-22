@@ -226,3 +226,11 @@ M3-A~G는 계약 → 전방 Shadow → 신호 → 앞차 → 측후방 Shadow �
 ## 2026-09-22 — M3-B1 raw collection 경계와 bounded history
 
 M2 current-frame 측위 provider는 유지하고 Front RGB/Radar collector를 별도 순수 Python 모듈로 둔다. 원 simulation Stamp와 client arrival-monotonic을 섞지 않으며 raw same-frame pair는 아직 time-valid perception 관측이 아니다. Configurable frame-window/history와 bounded recent diagnostics만 보존하고, 두 stream 중 한쪽에서 퇴거된 frame은 재연결하지 않는다. missing gaps는 잠정/늦은 복구/미해결로 구분한다. 영상 payload/reference collection과 disk persistence는 분리한다. 이 운영 경계는 센서 실측 성능 Gate를 확정한 것이 아니다. 상세 의미·단위검증·미검증은 [B1 결과](M3_B1_SHADOW_COLLECTOR_OFFLINE_2026-09-22.md)에 남긴다.
+
+## 2026-09-22 — M3-B2A callback admission / drain 오프라인 경계
+
+B1 history와 별도 count/known-raw-byte ingress credit을 두고 변환 중 callback·queued·consumer 처리 중 packet까지 포함한다. 단일 consumer만 B1을 변경하고 callback에서는 encoding/IO/GT를 하지 않는다. measurement Stamp는 고정하며 tick publication 이전 callback은 consumer에서 bounded wait한다. 실제 time tolerance를 고정하지 않는다.
+
+종료 final frame/time을 마지막 published clock에 고정한 뒤 bounded late admission→stop marker→seal→in-flight quiescence→ingress drain→collector finish→writer drain 순서를 강제한다. after-final/after-seal을 구분하고 queue-empty만으로 finish하지 않는다. overflow/변환/B1/writer failure는 숨기지 않고 latch/전파한다. selected unpaired RGB도 writer에 전달하며 RGB raw count/byte budget과 receipt 검증은 실제 PNG/filesystem audit와 구분한다. 실제 stop RPC/partial-start cleanup·전체 disk budget은 후속 adapter 책임이다.
+
+[검증 및 미검증 범위](M3_B2A_SENSOR_INGRESS_DRAIN_OFFLINE_2026-09-22.md): 신규66/관련255/Windows·WSL575 PASS. Actual Front RGB/Radar CARLA collection NOT_RUN, actor/detector/association 미구현. fixture cap/time을 actual 성능기준으로 채택하지 않는다.
