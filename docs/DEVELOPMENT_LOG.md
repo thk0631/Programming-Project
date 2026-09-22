@@ -1,5 +1,13 @@
 # 개발 이력 (누적)
 
+## 2026-09-22 — B3A checkpoint / M3-B3B0 detector selection
+
+B3A 기존 신규55/관련369/Windows·WSL각748 PASS 및 BGRA22개 input-contract 기록과 source hash를 확인했다. 새 테스트를 실행하지 않았다. 코드·테스트2개를 `107c1c8b071dfb6d909d6f6fa07a23d7df53d902`, 경량Markdown5개를 `9d4c932a68dd5fda717ce48949de930c3df25de1`로 각각 commit/push했다. actual remote main 일치/staged0을 확인했고 unrelated modified1/untracked52와 raw evidence는 제외했다.
+
+공식 YOLO26n/SSDLite320/RF-DETR Nano 자료를 조사했다. 설치 안정성·직접 구현 경계·license와 원영상 bbox 출력 관점에서 RF-DETR Nano primary, weights 조건 확인이 필요한 SSDLite320 fallback을 추천했다. 모델 성능은 직접 측정하지 않았고 공식 다른 GPU benchmark를 RTX4060Ti 지연으로 사용하지 않았다. WSL별도환경/native384/원영상좌표 복원/20Hz와 detector rate 분리/positive calibration+holdout 계획을 문서화했다.
+
+새 문서는 [B3B0 보고서](M3_B3B0_DETECTOR_SELECTION_2026-09-22.md), NEXT_ACTIONS/DECISIONS/이 기록에 한정한다. README/STATUS/production/test 수정0, 설치·weights/data다운로드·inference·CARLA/API·WSL기동·Notion0. B3B0 설계는 사용자 검토 전 미commit/미push로 남긴다. Actual vehicle detector inference=NOT_IMPLEMENTED/NOT_RUN, 다음 행동은 RF-DETR Nano 설치 범위 검토 및 승인 하나다.
+
 ## 2026-09-13 M1 계획 구체화
 
 필수 문서와 types/behavior/본체 adapter/config/시험 계획 대조. 기존20km/h 초기속도 표기와 정지 출발 의미 분리, 종점 감속·정지 유지·관측 실패 구분을 구현 과제로 확인. 공식 CARLA 동기화/센서 문서 확인. M1_MINIMUM_PLAN.md 작성 및 현재 상태/다음 행동/시험/결정 기록 연결. 기존 미커밋 문서 보존. 이번 새 코드/단위 테스트/실제 CARLA 시험/서버 조작/설치/commit/push 없음. 문서 참조와 diff 검사로 확인.

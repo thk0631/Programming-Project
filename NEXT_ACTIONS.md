@@ -1,3 +1,12 @@
+# 다음 행동 — RF-DETR Nano 설치 범위 검토 및 승인
+
+**Primary RF-DETR Nano와 WSL2 Python3.10 별도 inference 환경의 설치 범위를 검토한다.** 정확한 weights/license/의존성·CUDA 조합·용량·자동다운로드 경계를 확인한 뒤 승인된 설치와 offline smoke로 넘어간다. Fallback은 weights 이용조건 확인을 전제로 한 torchvision SSDLite320이다. [B3B0 비교와 측정 계획](docs/M3_B3B0_DETECTOR_SELECTION_2026-09-22.md).
+
+이번에는 공식 자료 조사·설계만 했다. 설치/weights 다운로드/inference/CARLA/새 테스트0. Actual vehicle detector inference=NOT_IMPLEMENTED/NOT_RUN. Camera20Hz와 detector rate, production confidence/latency 기준은 별도 benchmark 후 결정한다. association/Behavior 자동 진행 없음.
+
+---
+아래는 B3B0 후보 선택 전의 다음 행동 기록이다.
+
 # 다음 행동 — 실제 차량 detector 후보 선택을 위한 요구사항 확정
 
 **Lightweight pretrained 차량 detector 후보를 비교하고 하나를 선택하기 위한 요구사항을 확정한다.** 대상 class, 라이선스/의존성, CPU/GPU·허용 지연, 입력크기/원영상 좌표 역변환, 실패/timeout 정책과 평가자료 범위를 먼저 정한다. 이번에는 모델을 선택·설치·다운로드·추론하지 않았다. 실제 confidence threshold는 모델+CARLA lead Shadow 평가 후 정하며 unittest0.5를 production 기준으로 쓰지 않는다.

@@ -1,5 +1,13 @@
 # 결정 이력 (기존 기록을 삭제하지 않고 누적)
 
+## 2026-09-22 — M3-B3B0 detector 후보 추천 / 설치 미실행
+
+완성 가능성·라이선스·의존성·디버깅을 비교하여 Primary RF-DETR Nano(rfdetr1.10.1 검토 기준), Fallback torchvision SSDLite320 MobileNetV3 Large COCO_V1을 추천한다. RF Nano의 code/weights Apache-2.0과 SSDLite의 code BSD/weights별 조건 미확인을 구분한다. YOLO26n도 비교했으나 AGPL/Enterprise 배포 판단 부담을 반영했다. 추천은 실제 CARLA 적합성 검증이나 설치 실행 승인이 아니다.
+
+첫 역할은 RGB→원영상2D bbox만이며 car 필수, truck/bus/motorcycle desired다. Raw1280×720과 native384 inference를 분리하고 원좌표·frame/time을 유지한다. WSL Python3.10 별도 환경/PyTorch 기본 추론을 우선 제안한다. Camera20Hz와 detector20/10Hz 후보, raw수집threshold와 production confidence를 분리하며 canonical 값은 calibration/holdout 후 결정한다. Custom training/association/Behavior는 포함하지 않는다.
+
+[공식 출처·라이선스·환경·측정계획](M3_B3B0_DETECTOR_SELECTION_2026-09-22.md). 모델/weights 설치·다운로드·inference·새 테스트·CARLA·Notion0. 설계 문서는 미commit/미push이며 Actual vehicle detector inference=NOT_IMPLEMENTED/NOT_RUN이다.
+
 ## 2026-09-13 M1 계획 v1
 
 사용자 구체화 요청에 따라 본체 고정 경로 추종+종점 정지+로그/평가+렌더링 증거로 최소 범위를 정의했다. 기존 decide에는 종점 접근 감속이 없고 본체 adapter는 미구현이므로 두 경계를 명시. 제안 수치는 M1_MINIMUM_PLAN.md에 고정 전 목표로 기록, 실측 성공이나 수업 합격 기준으로 표시하지 않는다. 명목3회 외 좌우 편차2회/중단1회로 검증을 구분한다. M1 코드·설치 착수 없음.
