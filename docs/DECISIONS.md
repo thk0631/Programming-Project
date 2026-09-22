@@ -270,3 +270,11 @@ M3-A 타입은 확장하지 않는다. Geometry만 유효하고 velocity가 보�
 두 actual BLOCKED는 보존한다. CARLA0.9.16 Radar.cpp의 sensor-local endpoint X=Range와 OutHit.Distance radial depth를 근거로 기존 depth<=range를 forward=depth*cos(altitude)*cos(azimuth) 상한 검사로 교체한다. 나눗셈 없는 후보A 채택, epsilon=max(1e-6m,8*2^-23*range),60m에서0.000057220458984375m. 기존 finite/type/음수/identity/domain 검사 유지, FOV<180°의 전방 ray 성립 조건 abs(azimuth),abs(altitude)<pi/2 추가. configured elliptical FOV membership 전체 검사는 범위 밖으로 남긴다.
 
 기록 tuple depth60.12261199951172m의 forward59.72523525630811m는 epsilon 없이도 유효하다. 기존 actual 결과를 PASS로 바꾸지 않고 새 contract는 이후 실행에 적용한다. 신규23/관련307/Windows·WSL전체각654 PASS. actual raw collection NOT_VERIFIED, actual/API0, commit/push0. [계약 상세와 source](M3_B2B_RADAR_DEPTH_CONTRACT_2026-09-22.md).
+
+## 2026-09-23 기록 — 09-22 M3-B3B1 isolated RF-DETR offline benchmark
+
+RF-DETR Nano candidate만 별도 WSL inference venv에 설치했다(rfdetr1.10.1,torch2.10.0+cu128,vision0.25.0+cu128). 기존 project/system 환경 변경 없음. 공식Nano1개366,287,238bytes/MD5/SHA256 검증, inference 중 추가 network/model download 차단. 설치 provenance와 라이선스 범위는 [B3B1 보고서](M3_B3B1_RFDETR_NANO_BENCHMARK_2026-09-22.md)에 보존한다.
+
+B3A로 전달할 bbox는 wrapper가 이미 원영상1280×720으로 복원하므로 재scale/clipping/NMS하지 않는다. 실제network384×384/CUDA FP32 eval. sparse COCO car3/motorcycle4/bus6/truck8만 명시적 VEHICLE mapping, source SENSOR 원stamp 유지/결과DERIVED. collection0.05는 수집 전 고정한 값이며 production threshold가 아니다.
+
+22개 empty-road에서253차량후보와 배경오탐을 관찰했다. 설치/추론/interface PASS를 accuracy PASS로 표현하지 않는다. warmup 후 steady44회 mean24.200/P95 50.042/max58.044ms; every-frame20Hz live 보장 안 함. 다음에는10Hz+latest-frame 정책을 검토하되 아직 구현/확정하지 않는다. Positive Shadow 이전 production 채택/threshold확정/association/Behavior 진행 없음. Fallback은 미설치, Primary candidate유지.

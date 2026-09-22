@@ -1,3 +1,12 @@
+# 다음 행동 — single-lead Shadow의 detector 처리 정책 검토
+
+**single-lead Shadow에 사용할 detector 처리 주기와 최신 frame 처리 정책을 승인한다.** 추천 검토안은 warm-up 완료 후 detector10Hz + latest-frame(최신1장만 대기)이며 아직 구현하지 않았다. 단독 stored-image 평균24.200ms/P95 50.042ms/max58.044ms 결과이므로 CARLA 동시20Hz를 보장하지 않는다.
+
+RF-DETR Nano offline benchmark PASS, CUDA/B3A변환22/22·신규22/관련424/Win·WSL770 PASS. Primary candidate는 유지하되 production 확정 아님. collection confidence0.05와 production NOT_DEFINED를 구분하며 positive/negative Shadow calibration이 필요하다. CARLA vehicle detection accuracy NOT_VERIFIED. 이번 이후 설치/actual scene/association/Behavior/스케줄러로 자동 진행하지 않는다. [측정과 위험](docs/M3_B3B1_RFDETR_NANO_BENCHMARK_2026-09-22.md).
+
+---
+아래는 B3B1 실행 전의 다음 행동 기록이다.
+
 # 다음 행동 — RF-DETR Nano 설치 범위 검토 및 승인
 
 **Primary RF-DETR Nano와 WSL2 Python3.10 별도 inference 환경의 설치 범위를 검토한다.** 정확한 weights/license/의존성·CUDA 조합·용량·자동다운로드 경계를 확인한 뒤 승인된 설치와 offline smoke로 넘어간다. Fallback은 weights 이용조건 확인을 전제로 한 torchvision SSDLite320이다. [B3B0 비교와 측정 계획](docs/M3_B3B0_DETECTOR_SELECTION_2026-09-22.md).

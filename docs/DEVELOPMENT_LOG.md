@@ -808,3 +808,13 @@ FrontRGB/Radar각457callback/457accepted,457pairs,19,606detections. rawdepth>60m
 신규55/55(0.008s), 관련369/369, Windows Python3.12.14 전체748/748(5.823s), WSL Ubuntu22.04.5/Python3.10.12 전체748/748(40.268s), 모두exit0. 최초실패0/기존기대값완화0. 저장된 actual B2B BGRA22개81,100,800bytes는 원본 hash/shape/channel/frame/time만 읽기검증했다. 실제 detector 호출0이며 영상의 차량부재 성능검증이 아니다. 로그/환경/이미지검사/sourcehash는 results/m3/m3b3a-offline-20260922에 별도로 남긴다.
 
 **M3-B3A Front RGB vehicle-candidate detection interface offline foundation PASS; Actual vehicle detector inference = NOT_IMPLEMENTED / NOT_RUN.** B2B actual raw PASS/B2D offline PASS/M2 COMPLETE/curve1회PASS 유지. B3A미commit/미push·staged0. 이번CARLA/API/actor/설치/모델다운로드/Notion0. 다음 작업 하나는 lightweight pretrained 차량 detector 후보를 비교·선택하기 위한 요구사항 확정이며 이번에 모델을 선택하지 않았다. [상세 보고](M3_B3A_VEHICLE_DETECTION_INTERFACE_OFFLINE_2026-09-22.md).
+
+## 2026-09-23 기록 — 09-22 M3-B3B1 설치·저장영상 inference
+
+B3B0 Markdown4개만 9e939361c2600a5ec62b5c5f68dcb450ed61ebf1로 선별 commit/push했다. 이후 전용 WSL venv에 Nano만 설치, 기존 project venv freeze --all 불변. 준비 최초200MB임시상한은 공식weight366,287,238bytes와 달라 exit1; metadata로 동일Nano의 정확한 size/MD5를 확인해정정, 최초plan/실패를보존했다. 추가model0.
+
+새 dependency-free m3_rfdetr.py/test_m3_rfdetr.py와 별도 benchmark script를 추가했다. 신규22/관련424/Windows전체770(5.837s)/WSL전체770(41.437s) 모두collected=executed,exit0. 기존114source변경0. 23:59:15.390080~23:59:32.308664 KST(09-22)에 CUDA모델 load2.410800s/최초inference1517.785ms, warm-up10/같은frame50/22장×2=44를분리해총105calls,22/22입력B3A성공/exception0. actualmodel384×384/원bbox1280×720/원stamp보존, peakallocated160.441MiB/reserved186MiB. steadyimagesmean24.200/P9550.042/max58.044ms.
+
+raw2517/차량후보253/nonvehicle2264, 차량confidence0.050054~0.262711이며 대표영상 배경오탐확인. AccuracyNOT_VERIFIED,productionconfidenceNOT_DEFINED. 환경보존보조검사는 before freeze --all / after기본freeze 옵션차이로최초exit1; 별도동일옵션검사PASS,원실패보존. DINO구조/OpenCVfallback/unoptimized경고기록. B2B16+16+42파일/unrelated53개hash불변.
+
+**RF-DETR Nano offline inference benchmark PASS; CARLA vehicle detection accuracy NOT_VERIFIED.** B3B1미commit/미push·staged0. 이번CARLA/API/actor/newscene/Behavior/fallback/Notion0. 자정이후는문서및보존검사만수행했다. 다음결정하나는 single-lead Shadow detector처리주기/latest-frame정책 승인이다. [상세결과](M3_B3B1_RFDETR_NANO_BENCHMARK_2026-09-22.md).

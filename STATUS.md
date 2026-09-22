@@ -1,3 +1,14 @@
+# 최신 검증 — M3-B3B1 RF-DETR Nano offline benchmark (측정 2026-09-22 / 기록 09-23 KST)
+
+**RF-DETR Nano offline inference benchmark PASS. CARLA vehicle detection accuracy NOT_VERIFIED.** 별도 WSL Python3.10.12 venv에 rfdetr1.10.1/torch2.10.0+cu128/vision0.25.0+cu128를 설치하고 공식Nano weight1개를 검증했다. RTX4060Ti CUDA:0 FP32 actual inference, 기존 empty-road BGRA22/22장→B3A conversion PASS, 총105calls/exception0. 실제 input384×384, bbox원1280×720/frame/time보존. CARLA/API/new scene/Behavior/Notion0.
+
+신규22/관련424/Windows·WSL전체각770/770 PASS(exit0). 22장×2 steady 전체 평균24.200/P95 50.042/max58.044ms, 최초1517.785ms, peak allocated160.441MiB/reserved186MiB. collection threshold0.05에서 차량후보253개와 배경 오탐 확인; production confidence NOT_DEFINED. CARLA 동시 VRAM/20Hz 성능·positive detection accuracy는 미검증이며 production detector 확정은 아니다.
+
+B3B0 Markdown4개 checkpoint `9e939361c2600a5ec62b5c5f68dcb450ed61ebf1` commit/push 완료. B3B1 코드/통합script/테스트/기록은 미commit·미push·staged0. 기존source114/unrelated53/과거B2Bevidence74개 hash불변, 기존 project venv freeze불변. M2 COMPLETE/curve1회PASS/B2B raw actualPASS 유지. [환경·수치·최초 보조 실패·오탐·한계](docs/M3_B3B1_RFDETR_NANO_BENCHMARK_2026-09-22.md).
+
+---
+아래 B3A 및 이전 NOT_RUN/미commit 문구는 당시 기록이다. B3A checkpoint는 코드107c1c8b071dfb6d909d6f6fa07a23d7df53d902 / 문서9d4c932a68dd5fda717ce48949de930c3df25de1로 보존됐다.
+
 # 최신 구현 — M3-B3A Front RGB 2D 차량 후보 인터페이스 (2026-09-22)
 
 **M3-B3A Front RGB vehicle-candidate detection interface offline foundation PASS.** 기존 Camera raw 계약을 재사용하고 immutable BGRA→별도 RGB/BGR, 원영상 bbox/identity/frame/time, 명시적 class/confidence, SUCCESS/FAILURE와 정상 후보0 구분을 구현했다. fake backend 신규55/관련369/Windows·WSL전체각748/748 PASS(exit0). 저장된 실제BGRA22개는 shape/channel/hash만 확인했으며 detector를 호출하지 않았다.
