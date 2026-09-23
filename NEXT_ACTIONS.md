@@ -1,3 +1,11 @@
+# 다음 행동 — 저장된 association point의 최소 gap 추정 방식 검토
+
+**B4B 저장 point를 사용해 lead 거리 대표값 선택과 혼입 처리의 최소 방식을 검토한다.** Actual association은79frame 반복관측PASS지만 lead-matched bbox 내부824점 중822ambiguous이며 depth최대59.8m다. 그대로production gap/FOLLOW에입력하지않는다. 추가CARLA/새confidence/calibration/Behavior를자동진행하지않는다. [결과](docs/M3_B4B_ACTUAL_ASSOCIATION_2026-09-23.md).
+
+
+---
+아래는 B4B 이전 기록이다.
+
 # 다음 행동 — actual single-lead Radar-camera Shadow 1회
 
 **최소 association 결과를 검토한 뒤, 기존 fresh-session single-lead 조건에서 `--association`을 켜 actual Radar-camera Shadow 1회를 수행한다.** 이번 actual은 NOT_RUN이며 자동 실행하지 않는다. 원 Camera frame 대응 Radar point가 실제 vehicle bbox 안에 투영되는지와 UNIQUE/AMBIGUOUS/누락 수를 확인한다. 임시0.10은 association 입력에만 적용하고 raw0.05·제어·센서 조건은 유지한다. 신규36/M3관련552/Windows·WSL각950 PASS. [구현과 근거](docs/M3_B4A_MINIMAL_ASSOCIATION_2026-09-23.md).

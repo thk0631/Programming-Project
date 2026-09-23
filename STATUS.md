@@ -1,3 +1,13 @@
+# 최신 실제 결과 — M3-B4B Radar-camera association (2026-09-23)
+
+**M3-B4B ACTUAL RADAR-CAMERA ASSOCIATION SHADOW PASS.** Actual1회 / processed79 / same-frame Radar79 / missing0. GT-visible79 중 best positive-IoU candidate79개 모두 Radar evidence 있음(79/79); IoU≥0.5의73frame도73/73. 단 lead-matched bbox 내부824point 중822ambiguous/2unique로, production identity/gap/relative speed 정확도 검증은 아니다. Candidate0.10/raw0.05 유지.
+
+B4A checkpoint `85c79796380bb689a85e595e5d1d99f2b9ae2ba9` push/localremote일치. 신규시험0, 기존950 Windows/WSL sourcehash일치. Runtime18/18 PASS/exit0; INITIALIZING1/READY191/INVALID0/GTfallback0/collision0. Sensor/GT stop1.000000015/1.050000016s. Front/detector drain·새livecleanup exactowned8개absence·restoration·independentactor0·serverexit0. 원run57/기존B3B4원본55/unrelated53hash불변. M2 COMPLETE/curve1회PASS 유지. [수치·해석·overlay](docs/M3_B4B_ACTUAL_ASSOCIATION_2026-09-23.md). 이번결과미commit/미push/Notion0.
+
+
+---
+아래는 B4B 이전 기록이다.
+
 # 최신 상태 — M3-B4A minimal association (2026-09-23)
 
 **M3-B4A minimal Radar-camera association offline foundation PASS. Actual Radar-camera association Shadow = NOT_RUN.** Same-frame / polar→Cartesian / 정적 Radar→Camera 투영 / bbox 내부·겹침 AMBIGUOUS / bounded Radar64frame / B2D 원 startup eligibility 보존을 구현했다. Association 입력만 confidence0.10, detector raw0.05 유지. 기존 runner의 선택형 `--association` 및 final drain 로그 연결까지 mock 검증했다.
