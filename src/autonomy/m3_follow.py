@@ -1,5 +1,7 @@
 """First sensor FOLLOW integration; unchanged Behavior/Controller, no GT input."""
 from dataclasses import asdict
+from math import isfinite, ulp
+from struct import pack, unpack
 from .behavior import BehaviorConfig, decide
 from .controller import Controller, endpoint_target
 from .m2_readiness import brake_candidate
@@ -11,6 +13,30 @@ from .types import (Behavior, EgoState, MotionTarget, RouteProgress, Signal,
 # B4G observed publication age <=0.10s + nominal detector period0.10s
 # + one control period0.05s. Temporary first-run bound, not production latency.
 TIMING = ObservationTimingPolicy(max_age_s=.25, max_skew_s=.25)
+
+# Current 20Hz CARLA evidence uses float32(0.05) increments accumulated into
+# simulation timestamps. Five increments exceed nominal .25 by 3.72529 ns.
+# Scoped to FOLLOW observations; do not relax the shared Stamp contract.
+_STEP_REPRESENTATION_ERROR = abs(unpack('!f',pack('!f',.05))[0]-.05)
+
+
+def follow_stamp_fresh(stamp, clock):
+    if stamp.fresh(clock.timestamp_s,TIMING.max_age_s,clock.frame):
+        return True
+    if (type(stamp.frame) is not int or type(clock.frame) is not int
+            or type(stamp.timestamp_s) not in (int,float)
+            or type(clock.timestamp_s) not in (int,float)
+            or not isfinite(stamp.timestamp_s) or not isfinite(clock.timestamp_s)):
+        return False
+    ticks=clock.frame-stamp.frame
+    if not 0<=ticks<=5:
+        return False
+    age=clock.timestamp_s-stamp.timestamp_s
+    subtraction_error=min(1e-12,ulp(clock.timestamp_s)+ulp(stamp.timestamp_s)+ulp(age))
+    tolerance=ticks*_STEP_REPRESENTATION_ERROR+subtraction_error
+    # Timestamp remains authoritative. Frame delta only bounds representation
+    # allowance; it never replaces timestamp/provenance/future-frame validation.
+    return stamp.fresh(clock.timestamp_s,TIMING.max_age_s+tolerance,clock.frame)
 
 
 class SensorFollowControl:
@@ -39,7 +65,7 @@ class SensorFollowControl:
                 reason='INVALID_LEAD_OBSERVATION'
             elif obs.stamp.source not in (Source.SENSOR,Source.DERIVED) or len(stamps)<2 or any(s.source is not Source.SENSOR for s in stamps):
                 reason='NON_SENSOR_LEAD_LINEAGE'
-            elif not all(s.fresh(clock.timestamp_s,TIMING.max_age_s,clock.frame) for s in [obs.stamp,*stamps]):
+            elif not all(follow_stamp_fresh(s,clock) for s in [obs.stamp,*stamps]):
                 reason='STALE_OR_FUTURE_LEAD_OBSERVATION'
             elif max(s.timestamp_s for s in stamps)-min(s.timestamp_s for s in stamps)>TIMING.max_skew_s:
                 reason='LEAD_TIME_SKEW'

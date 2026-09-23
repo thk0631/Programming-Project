@@ -1,3 +1,10 @@
+# 최신 오프라인 결과 — D2 freshness 경계
+
+**D2 freshness boundary offline correction verified.** Frame3226→3231은5ticks이고age0.250000003725s는5×float32(0.05)다. 기존inclusive0.25s 경계의수치구현문제를국소수정했다. 단RGB3227 arrival186.8ms/ingress지연 및3228추론58.7ms도실측되어순수FLOAT_BOUNDARY로단정하지않는다. Timestamp기준/약3.725ns표현오차만허용,0.30s완화없음. 신규포함관련19/M3 674PASS,원60hash불변. OriginalD2FAIL/ABORTED·stopped-leadNOT_VERIFIED·sustainedFOLLOW PASS유지. CARLA/commit/push/Notion0. [진단](docs/M3_D2_FRESHNESS_DIAGNOSIS_2026-09-23.md).
+
+---
+아래는 이전 기록이다.
+
 # 최신 실제 결과 — M3-D sustained FOLLOW
 
 **M3-D SUSTAINED SENSOR-BASED FOLLOW PASS.** Actual1회, requested gap10m/실제9.997271m, observation10.000000149s. CRUISE82/FOLLOW115/startupwait3; 최장 연속FOLLOW109주기/5.400000080s. Validlead99/99, age최대0.15s<0.25s, stale/INVALID/GTfallback/collision0. 최소GTgap9.586026m, target4.429180–5.555556m/s. Stop/drain/cleanup/settings-weather-spectator복원/actor0/serverexit0. 신규·관련13/Windows전체1062PASS. 기존Behavior/Controller/Perception 불변; first-run checkpoint55aa525 push완료. 이번시나리오·결과 미commit.

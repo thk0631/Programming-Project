@@ -1,3 +1,10 @@
+# 다음 행동 — corrected D2 actual1회 승인 검토
+
+Freshness 경계 최소수정 결과를 검토한 뒤 동일시나리오 corrected D2 actual1회 진행 여부를 결정한다. 원FAIL유지,성공보장없음,실제지연은안전ABORT. 추가offline설계·튜닝·재주행을자동시작하지않는다.
+
+---
+아래는 이전 기록이다.
+
 # 다음 행동 — 센서 기반 앞차 정지 대응 범위 검토
 
 지속FOLLOW actual1회(연속5.40초) 결과 검토 후 **앞차 정지에 대한 sensor-based 감속·정지 검증의 최소 범위**를 결정한다. 이번 시나리오 종료 정지는 lead-stop Behavior 검증이 아니다. 추가 구현/실행은 아직 하지 않는다. 여러seed/반복 재현성은 M5로 미루며 gain튜닝·추가FOLLOW run을 자동 진행하지 않는다.

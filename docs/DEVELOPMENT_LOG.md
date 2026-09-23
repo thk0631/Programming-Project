@@ -934,3 +934,7 @@ Freshness0.25s=기존B4Gage0.10+detector0.10+control0.05. 초기gap12m로기존F
 - Validlead99, stale/INVALID/GTfallback/collision0, minGTgap9.586026m. Target변화와ego응답 확인; sustained undershoot1.409238m/s도 보존. Raw22/81,100,800bytes accounting일치, 전체104,280,619bytes. Drain/cleanup/restoration/actor0/서버PID24656 exit0/port해제PASS.
 - 원firstFOLLOW63+originalB4G63+correctedB4G63hash불변, 실행전source108hash일치. 공용evaluator의stale FOLLOW NOT_RUN문구와unsubscribe경고는원본보존/보고서에구분.
 - M3-D SUSTAINED SENSOR-BASED FOLLOW PASS; production NOT_VERIFIED; 반복검증M5유보. 이번새변경미commit/미push/Notion미수정. [상세](M3_D_SUSTAINED_FOLLOW_2026-09-23.md).
+
+## 2026-09-23 — D2 freshness boundary minimal offline diagnosis
+
+**D2 freshness boundary offline correction verified.** Frame3226→3231은5ticks이고age0.250000003725s는5×float32(0.05)다. 기존inclusive0.25s 경계의수치구현문제를국소수정했다. 단RGB3227 arrival186.8ms/ingress지연 및3228추론58.7ms도실측되어순수FLOAT_BOUNDARY로단정하지않는다. Timestamp기준/약3.725ns표현오차만허용,0.30s완화없음. 신규포함관련19/M3 674PASS,원60hash불변. OriginalD2FAIL/ABORTED·stopped-leadNOT_VERIFIED·sustainedFOLLOW PASS유지. CARLA/commit/push/Notion0. [진단](M3_D2_FRESHNESS_DIAGNOSIS_2026-09-23.md).
