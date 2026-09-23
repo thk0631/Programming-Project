@@ -26,6 +26,9 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
     window=None; ended=False; gt_hint=0
     follow_mode=getattr(adapter,"follow_control",False)
     follow=None; gate=None
+    stopped_lead=getattr(adapter,"stopped_lead",False)
+    response_sensor=StopDuration();response_gt=StopDuration();lead_stop=StopDuration()
+    follow_since=None;decel_checked=False
     try:
         env=adapter.prepare(config,0,True); result['environment']=env
         if env['map']!='Town02' or not env['collision_listening']:
@@ -47,6 +50,14 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
             for step in range(600):
                 stage='control'
                 if time.monotonic()-wall>180:raise TimeoutError('Shadow wall deadline')
+                if stopped_lead and window and not ended:
+                    from .m3_stopped_lead import DECEL_START_S
+                    prior=adapter.clock()
+                    if prior.timestamp_s-window.start.timestamp_s>=DECEL_START_S and not decel_checked:
+                        if follow_since is None or prior.timestamp_s-follow_since<2.:
+                            raise RuntimeError('D2 pre-deceleration continuous FOLLOW <2s; no schedule repair')
+                        decel_checked=True
+                    adapter.advance_lead_scenario(prior)
                 clock,g,i,raw=adapter.advance_sensors()
                 if follow_mode:
                     decision=gate.accept(adapter.provider.update(None if raw['collector_violation'] else g,None if raw['collector_violation'] else i,clock),clock)
@@ -71,7 +82,10 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                 if follow_mode:
                     command=brake_candidate(clock)
                     if not ended and decision.state=='READY':
+                        consumed_monotonic = time.monotonic()
                         command,behavior_record=follow.step(decision.ego,adapter.latest_sensor_lead,clock)
+                        behavior_record['timing'] = dict(getattr(adapter,'latest_sensor_lead_timing',None) or {},
+                            control_consumed_monotonic_s=consumed_monotonic)
                         if follow.abort_reason:
                             result.update(status='ABORTED',abort_reason=follow.abort_reason)
                             adapter.stop_observation(); ended=True
@@ -87,6 +101,10 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                                  input_ego=asdict(decision.ego) if decision.ego else None,applied=True),
                     progress=progress,phase='STOPPING' if ended else 'OBSERVATION' if window else 'INITIALIZING')
                 if follow_mode:row['follow']=behavior_record
+                if behavior_record and behavior_record['behavior']=='FOLLOW':
+                    if follow_since is None:follow_since=clock.timestamp_s
+                else:follow_since=None
+                if stopped_lead:row['lead_scenario']=adapter.scenario_request
                 controls.write(json_line(row));controls.flush()  # Persist BEFORE GT.
                 truth,margin,traffic=adapter.evaluation_snapshot()
                 if truth.stamp.frame!=clock.frame:raise RuntimeError('GT/control frame mismatch')
@@ -96,6 +114,16 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                 if follow_mode:
                     gt=adapter.gt_frames[clock.frame]
                     row['lead_evaluation']={k:gt[k] for k in ('longitudinal_gt_gap_m','ego_gt_speed_mps','lead_gt_speed_mps','gt_longitudinal_relative_speed_mps')}
+                if stopped_lead and window and not ended:
+                    # Evaluation only: never feed GT predicates to Behavior/command.
+                    from .m3_stopped_lead import STOP_S
+                    eligible=clock.timestamp_s-window.start.timestamp_s>=STOP_S
+                    active_follow=bool(behavior_record and behavior_record['behavior']=='FOLLOW'
+                        and behavior_record['observation_status']=='VALID_LEAD')
+                    lead_stop.update(clock.timestamp_s,clock.frame,eligible and row['lead_evaluation']['lead_gt_speed_mps']<=.2)
+                    response_sensor.update(clock.timestamp_s,clock.frame,eligible and active_follow and decision.ego.speed_mps<=.2)
+                    response_gt.update(clock.timestamp_s,clock.frame,eligible and active_follow and truth.speed_mps<=.2)
+                    row['response_stop_evaluation']=dict(sensor=response_sensor.summary(),ego_gt=response_gt.summary(),lead_gt=lead_stop.summary())
                 rows.append(row)
                 evaluations.write(json_line(row));evaluations.flush()
                 result['collisions']=adapter.events()
@@ -129,5 +157,8 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
         try:adapter.stop_observation()
         except Exception as exc:result['errors'].append(dict(stage='stop_observation',message=str(exc)))
         result.update(sample_count=len(rows),gt_stop=stop.summary(),sensor_stop=sensor_stop.summary())
+        if stopped_lead:
+            result['stopped_lead_response']=dict(sensor_stop=response_sensor.summary(),ego_gt_stop=response_gt.summary(),lead_gt_stop=lead_stop.summary(),
+                deceleration_precondition_passed=decel_checked,semantics='Only before window-end forced braking; evaluation does not feed ego control')
         if rows:result['final_gt_speed_mps']=rows[-1]['gt']['speed_mps']
     return result,rows

@@ -28,7 +28,7 @@ WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440
 
 
 class M3DetectorAdapter(M3FrontAdapter):
-    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False, sensor_lead_shadow=False,follow_control=False,initial_gap_m=None,observation_s=8.):
+    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False, sensor_lead_shadow=False,follow_control=False,initial_gap_m=None,observation_s=8.,stopped_lead=False):
         super().__init__(folder, front_folder)
         self.lead = None
         self.lead_collision = None
@@ -49,7 +49,12 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.follow_control = follow_control
         self.initial_gap_m = (12. if follow_control else 30.) if initial_gap_m is None else initial_gap_m
         self.observation_s = observation_s
+        self.stopped_lead = stopped_lead
+        self.scenario_start = None
+        self.scenario_request = None
+        self.record_capacity = 256 if stopped_lead else 128
         self.latest_sensor_lead = None
+        self.latest_sensor_lead_timing = None
         self.sensor_lead_shadow = sensor_lead_shadow
         self.sensor_egos = OrderedDict()
         self.sensor_lead_rows = []
@@ -76,9 +81,13 @@ class M3DetectorAdapter(M3FrontAdapter):
             if len(self.sensor_egos)>640:
                 raise RuntimeError('Sensor EgoState history bound exceeded')
         with self.bridge.lock:
+            scheduled = ()
             if self.scheduler is not None:
-                self.association.consume(self.scheduler.results())
+                scheduled = self.scheduler.results()
+                self.association.consume(scheduled)
+            result_timing = {r.detection.origin.stamp.frame:r for r in scheduled if r.detection.origin is not None}
             for a in self.association.records()[len(self.sensor_lead_rows):]:
+                assembly_start = time.monotonic()
                 f=a['camera_frame']; e=self.sensor_egos.get(f)
                 if e is None:
                     raise RuntimeError('Same-frame sensor EgoState missing; no GT/latest fallback')
@@ -94,8 +103,13 @@ class M3DetectorAdapter(M3FrontAdapter):
                 chosen=select_lead(packet,e,self.sensor_lead_route,self.front_configs[1].mounting,self.sensor_lead_corners,
                     lane_half_width_m=self.sensor_lead_lane_half_width,clock=self.sensor_lead_clock,max_age_s=3.2,minimum_support=6)
                 self.latest_sensor_lead = chosen
+                result = result_timing.get(f)
+                self.latest_sensor_lead_timing = dict(source_frame=f,
+                    detector_produced_monotonic_s=getattr(result,'produced_monotonic_s',None),
+                    assembly_start_monotonic_s=assembly_start,assembled_monotonic_s=time.monotonic())
                 self.sensor_lead_rows.append(dict(camera_frame=f,radar_frame=a.get('radar_frame'),
-                    timestamp_s=a['camera_timestamp_s'],sensor_ego=asdict(e),selection=asdict(chosen)))
+                    timestamp_s=a['camera_timestamp_s'],sensor_ego=asdict(e),selection=asdict(chosen),
+                    timing=self.latest_sensor_lead_timing))
 
     def after_ego_prepare(self):
         ego = self._vehicle
@@ -107,7 +121,9 @@ class M3DetectorAdapter(M3FrontAdapter):
         target = candidates[0]
         if target.is_junction or (wp.road_id,wp.lane_id) != (target.road_id,target.lane_id):
             raise MountBlocked('Lead spawn is not on the same unbranched lane')
-        continuation = target.next(20/3.6*self.observation_s + 5)
+        from ..m3_stopped_lead import lead_travel_m
+        distance = lead_travel_m() if self.stopped_lead else 20/3.6*self.observation_s
+        continuation = target.next(distance + 5)
         if len(continuation) != 1 or continuation[0].is_junction or (continuation[0].road_id,continuation[0].lane_id) != (wp.road_id,wp.lane_id):
             raise MountBlocked('Lead observation corridor is not a single lane')
         transform = target.transform
@@ -130,7 +146,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.startup = RadarStartupCollector(self.front_folder.parent.name,*configs,
             HistoryPolicy(16,16,128,RAW_BYTES,256))
         if self.association_enabled:
-            self.association = RadarCameraShadow(self.front_folder.parent.name,*configs)
+            self.association = RadarCameraShadow(self.front_folder.parent.name,*configs,record_capacity=self.record_capacity)
 
     def on_front_packet(self, item):
         # Called by the verified raw pipeline AFTER validation, never a callback.
@@ -261,7 +277,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         policy = CandidatePolicy('B3B4-collection-0.05-NOT-production',
             tuple((name,'VEHICLE') for name in ('car','motorcycle','bus','truck')),.05,'RGB',RAW_BYTES,300)
         self.scheduler = DetectorScheduler(self.front_configs[0],backend,policy,
-            SchedulingPolicy(2,.05,1024,128,128))
+            SchedulingPolicy(2,.05,1024,self.record_capacity,self.record_capacity))
         with self.bridge.lock:
             packet = self.bridge.latest
         if type(packet) is not FrontRgbPacket:
@@ -275,11 +291,27 @@ class M3DetectorAdapter(M3FrontAdapter):
 
     def start_observation(self, clock):
         window = self.bridge.start(self.scheduler,clock,self.observation_s)
+        self.scenario_start = clock.timestamp_s
         self.lead.apply_control(self._carla.VehicleControl())
         self.lead.enable_constant_velocity(self._carla.Vector3D(x=self.lead_kmh/3.6))
         self.lead_moving = True
         self.phase = 'SHADOW_OBSERVATION'
         return window
+
+    def advance_lead_scenario(self, clock):
+        # Scenario actuator only, never query ego/lead GT for the request.
+        from ..m3_stopped_lead import lead_request
+        elapsed=clock.timestamp_s-self.scenario_start
+        speed=lead_request(elapsed)
+        if speed>0:
+            self.lead.enable_constant_velocity(self._carla.Vector3D(x=speed))
+        else:
+            if self.lead_moving:
+                self.lead.disable_constant_velocity();self.lead_moving=False
+            self.lead.apply_control(self._carla.VehicleControl(throttle=0,brake=1,steer=0))
+        self.scenario_request=dict(request_timestamp_s=clock.timestamp_s,elapsed_s=elapsed,
+            requested_lead_speed_mps=speed,source='fixed scenario clock only')
+        return self.scenario_request
 
     def stop_observation(self):
         self.bridge.stop()

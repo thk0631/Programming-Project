@@ -1,6 +1,22 @@
+# 최신 실제 결과 — corrected D2 실제 지연으로 안전 중단
+
+**M3-D2 CORRECTED SENSOR-BASED STOPPED-LEAD RESPONSE FAIL / runtime ABORTED.** Corrected actual1회 `m3d2-20260923-stopped-lead-02`. Frame1633/source1628 age0.250000003725s는허용됐고,1634의6ticks/0.300000004470s는정상INVALID→ABORT. RGB1630 arrival287.333ms,다음결과는abort보다5.846ms늦어실제pipeline지연이다. FOLLOW123/CRUISE87,정상lead/ego정지NOT_REACHED;ABORT후stop hold1s/collision0/GTfallback0/cleanup복원actor0/serverexit0. Original60hash보존. Freshness checkpointbf15cfd push완료,관련94/Windows1073PASS. 추가완화·재시도없음. SustainedFOLLOW PASS유지,stopped-leadNOT_VERIFIED/M2 COMPLETE. [보고서](docs/M3_D2_CORRECTED_STOPPED_LEAD_2026-09-23.md).
+
+---
+아래는 이전 기록이다.
+
 # 최신 오프라인 결과 — D2 freshness 경계
 
 **D2 freshness boundary offline correction verified.** Frame3226→3231은5ticks이고age0.250000003725s는5×float32(0.05)다. 기존inclusive0.25s 경계의수치구현문제를국소수정했다. 단RGB3227 arrival186.8ms/ingress지연 및3228추론58.7ms도실측되어순수FLOAT_BOUNDARY로단정하지않는다. Timestamp기준/약3.725ns표현오차만허용,0.30s완화없음. 신규포함관련19/M3 674PASS,원60hash불변. OriginalD2FAIL/ABORTED·stopped-leadNOT_VERIFIED·sustainedFOLLOW PASS유지. CARLA/commit/push/Notion0. [진단](docs/M3_D2_FRESHNESS_DIAGNOSIS_2026-09-23.md).
+
+---
+아래는 이전 기록이다.
+
+# 최신 실제 결과 — M3-D2 stopped-lead response
+
+**M3-D2 SENSOR-BASED STOPPED-LEAD RESPONSE FAIL / runtime ABORTED.** Actual1회 m3d2-20260923-stopped-lead-01. Lead 감속 중 window+10.650s/frame3231에서 frame3226 관측age0.250000003725s가 기존0.25s를 초과해 INVALID→ABORT. Target4.795→2.606m/s/ego4.423→2.031m/s 감속은 확인했으나 lead정지 및 정상FOLLOW정지는 미완료다. Final/minGTgap6.295465/6.285480m,collision0,ABORTbrake1/stop hold1s,drain/cleanup/복원actor0/serverexit0. 새로운gain/threshold조정·재시도없음. [원인·원본·수치](docs/M3_D2_STOPPED_LEAD_2026-09-23.md).
+
+Sustained FOLLOW는 승인된 actual PASS로 유지한다. 현재ODD lead detection verified, gap/relative speed Shadow verified, sensor-only observation 및 CRUISE→FOLLOW/sustained actual verified; production car-following NOT_VERIFIED. Undershoot/여러seed반복은M5로유보. Sustained checkpoint a079634 push완료;D2새변경미commit. Lead-vehicle 전체1차완료는 아직 보류, M2 COMPLETE 유지.
 
 ---
 아래는 이전 기록이다.

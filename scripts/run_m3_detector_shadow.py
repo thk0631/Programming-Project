@@ -52,8 +52,12 @@ def environment_preflight():
     return result
 
 
-def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead_shadow=False,follow_control=False,initial_gap_m=None,observation_s=8.):
-    if observation_s not in (8.,10.) or (observation_s!=8. and not follow_control):
+def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead_shadow=False,follow_control=False,initial_gap_m=None,observation_s=8.,stopped_lead=False):
+    if stopped_lead and (not follow_control or observation_s!=18. or initial_gap_m!=10.):
+        raise ValueError("D2 requires fixed 18s/10m sensor FOLLOW")
+    if observation_s==18. and not stopped_lead:
+        raise ValueError("18s only for stopped-lead scenario")
+    if observation_s not in (8.,10.,18.) or (observation_s!=8. and not follow_control):
         raise ValueError('Only approved FOLLOW window change')
     if initial_gap_m is not None and (not follow_control or initial_gap_m not in (10.,12.)):
         raise ValueError('Only approved FOLLOW initial gaps')
@@ -100,6 +104,10 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
             passed=follow_gap-.5>3+(6.123-15/3.6)*TIMING.max_age_s+(6.123-15/3.6)**2/(2*2),
             limitation='kinematic planning check using known transient envelope and existing Behavior deceleration; not a braking guarantee; no GT gap input')
         if not record['gap_safety_preflight']['passed']:raise RuntimeError('FOLLOW planning margin failed')
+    if stopped_lead:
+        from autonomy.m3_stopped_lead import DECEL_START_S,DECEL_MPS2,STOP_S
+        record['condition']['stopped_lead_profile']=dict(decel_start_s=DECEL_START_S,decel_mps2=DECEL_MPS2,requested_zero_s=STOP_S,window_s=18.,restart=False)
+        record['condition']['association_record_capacity']=256
     observer=SessionObserver();adapter=None;before=None;result=None;rows=[];detections=[]
     def error(stage,exc):
         record['errors'].append(dict(stage=stage,type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc()))
@@ -119,7 +127,7 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
         record['source_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('src','scripts','config') for p in (ROOT/folder).rglob('*') if p.suffix in ('.py','.json')}
         write_json(output/'plan.json',record)
-        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association,gap_shadow=gap_shadow,sensor_lead_shadow=sensor_lead_shadow,follow_control=follow_control,initial_gap_m=initial_gap_m,observation_s=observation_s);adapter.connect(host)
+        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association,gap_shadow=gap_shadow,sensor_lead_shadow=sensor_lead_shadow,follow_control=follow_control,initial_gap_m=initial_gap_m,observation_s=observation_s,stopped_lead=stopped_lead);adapter.connect(host)
         record['actual_attempts']=1
         result,rows=drive_shadow(adapter,config,output/'run',assessment,gate,weights)
     except (Exception,KeyboardInterrupt) as exc:error('preflight_or_run',exc)
@@ -203,11 +211,19 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
             if follow_control:
                 active=[x for x in rows if x.get('follow') is not None]
                 states_follow=[x['follow']['behavior'] for x in active]
-                record['checks']['sensor_follow_entered']='FOLLOW' in states_follow and (observation_s==10. or 'CRUISE' in states_follow)
+                record['checks']['sensor_follow_entered']='FOLLOW' in states_follow and (observation_s in (10.,18.) or 'CRUISE' in states_follow)
                 if observation_s==10.:
                     record['continuous_follow_duration_s']=continuous_follow_duration(rows)
                     record['checks']['sustained_follow']=record['continuous_follow_duration_s']>=5.
                 record['checks']['perception_control_no_abort']=not any(x['follow']['abort_reason'] for x in active)
+                if stopped_lead:
+                    response=(result or {}).get('stopped_lead_response',{})
+                    record['checks']['lead_stop_before_finalization']=response.get('lead_gt_stop',{}).get('status')=='PASS'
+                    record['checks']['ego_sensor_stop_by_follow']=response.get('sensor_stop',{}).get('status')=='PASS'
+                    record['checks']['ego_gt_stop_by_follow']=response.get('ego_gt_stop',{}).get('status')=='PASS'
+                    record['checks']['stable_before_lead_decel']=response.get('deceleration_precondition_passed') is True
+                    record['checks']['positive_gap']=bool(active) and min(x['lead_evaluation']['longitudinal_gt_gap_m'] for x in active)>0
+                    record['checks']['lead_observation_remains_valid']=all(x['follow']['observation_status'] in ('WAITING','VALID_LEAD') for x in active)
             record['evidence_bytes_before_result']=sum(p.stat().st_size for p in output.rglob('*') if p.is_file())
             record['checks']['budget']=record['evidence_bytes_before_result']<TOTAL_BUDGET-1024*1024  # reserve result overhead
             if not record['errors'] and result and not result['errors'] and all(record['checks'].values()):
@@ -228,8 +244,9 @@ if __name__=='__main__':
     p.add_argument('--gap-shadow',action='store_true',help='Evaluation-only same-frame GT geometry; lead 15 km/h')
     p.add_argument('--sensor-lead-shadow',action='store_true')
     p.add_argument('--follow-control',action='store_true')
+    p.add_argument('--stopped-lead',action='store_true')
     p.add_argument('--initial-gap-m',type=float)
     p.add_argument('--observation-s',type=float,default=8.)
-    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association,gap_shadow=a.gap_shadow,sensor_lead_shadow=a.sensor_lead_shadow,follow_control=a.follow_control,initial_gap_m=a.initial_gap_m,observation_s=a.observation_s)
+    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association,gap_shadow=a.gap_shadow,sensor_lead_shadow=a.sensor_lead_shadow,follow_control=a.follow_control,initial_gap_m=a.initial_gap_m,observation_s=a.observation_s,stopped_lead=a.stopped_lead)
     print(json.dumps(dict(status=r['status'],run_id=r['run_id'],errors=r['errors'])),flush=True)
     raise SystemExit(0 if r['status']=='RUNTIME_PASS_PENDING_SERVER_EXIT' else 1)

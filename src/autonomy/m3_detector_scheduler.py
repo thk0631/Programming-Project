@@ -76,6 +76,7 @@ class ScheduledResult:
     completion_reference: SimulationClock  # Last caller-published simulation clock.
     age_frames_at_publication: int
     age_simulation_s_at_publication: float
+    produced_monotonic_s: float | None = None  # Diagnostic: just before result publication.
 
 
 @dataclass(frozen=True)
@@ -309,7 +310,7 @@ class DetectorScheduler:
                         self._counts['results_evicted'] += 1
                     self._results.append(ScheduledResult(response, job.enqueued_s, start, end, end-start,
                         self._clock, self._clock.frame-job.packet.stamp.frame,
-                        self._clock.timestamp_s-job.packet.stamp.timestamp_s))
+                        self._clock.timestamp_s-job.packet.stamp.timestamp_s,monotonic()))
                     self._durations.append(end-start)
                     self._duration_sum += end-start
                     self._duration_max = max(self._duration_max, end-start)

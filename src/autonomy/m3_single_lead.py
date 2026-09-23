@@ -33,11 +33,11 @@ class ObservationWindow:
     def __init__(self, start, duration_s=8.):
         if type(start) is not SimulationClock or not start.valid():
             raise ValueError('Invalid observation start')
-        if duration_s not in (8.,10.):raise ValueError("Only approved 8s/10s windows")
+        if duration_s not in (8.,10.,18.):raise ValueError("Only approved 8s/10s/18s windows")
         self.duration_s = duration_s
         self.start = start
         # Fixed eligible timeline frames, NOT selected on inference success.
-        self.overlay_frames = tuple(start.frame + n for n in ((2,42,82,122,158) if duration_s==8 else (2,52,102,152,198)))
+        self.overlay_frames = tuple(start.frame + n for n in ((2,42,82,122,158) if duration_s==8 else (2,52,102,152,198) if duration_s==10 else (2,142,222,302,358)))
 
     def ended(self, clock):
         elapsed = clock.timestamp_s - self.start.timestamp_s

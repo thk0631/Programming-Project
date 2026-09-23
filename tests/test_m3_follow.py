@@ -90,5 +90,8 @@ class FollowRunnerTests(unittest.TestCase):
             result,rows=drive_shadow(adapter,dict(route=[dict(x_m=0,y_m=0,z_m=0),dict(x_m=90,y_m=0,z_m=0)]),Path(d)/'run',None,None,None,sleep=lambda _:None)
         self.assertEqual([],result['errors']);self.assertEqual('COMPLETED_WINDOW',result['status'])
         active=[r['follow'] for r in rows if r.get('follow')]
+        times=[r['timing']['control_consumed_monotonic_s'] for r in active]
+        self.assertEqual(sorted(times),times)
+        self.assertTrue(all(isinstance(t,float) for t in times))
         self.assertIn('CRUISE',[r['behavior'] for r in active]);self.assertIn('FOLLOW',[r['behavior'] for r in active])
         self.assertTrue(any(r['observation']['gap_m']==8 and r['target']['speed_mps']<20/3.6 for r in active))

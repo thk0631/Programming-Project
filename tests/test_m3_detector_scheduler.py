@@ -86,6 +86,15 @@ class DetectorSchedulerTests(unittest.TestCase):
         self.assertEqual((20,10,10),(summary['counts']['camera_frames'],summary['counts']['eligible'],summary['counts']['processed']))
         self.assertEqual(list(range(101,121,2)),b.calls[2:])
 
+    def test_result_production_monotonic_after_inference(self):
+        s,_=self.make()
+        self.complete(s,101)
+        r=s.results()[0]
+        self.assertLessEqual(r.enqueued_monotonic_s,r.inference_start_monotonic_s)
+        self.assertLessEqual(r.inference_end_monotonic_s,r.produced_monotonic_s)
+        self.assertLessEqual(r.produced_monotonic_s,monotonic())
+        self.assertEqual(101,r.detection.origin.stamp.frame)
+
     def test_even_arm_anchor_not_global_odd(self):
         s,b=self.make(anchor=200)
         for f in range(200,206):

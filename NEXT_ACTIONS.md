@@ -1,6 +1,20 @@
+# 다음 행동 — D2 실제 관측 전달 지연 원인 검토
+
+저장된 corrected D2 frame1630 RGB 전달 지연과 control-side assembly/소비 및 catch-up 진행 경로를 진단한다. Inclusive0.25s 유지,추가완화·튜닝·actual retry·새기능은 자동 시작하지 않는다. 정상stopped-lead response는NOT_VERIFIED다.
+
+---
+아래는 이전 기록이다.
+
 # 다음 행동 — corrected D2 actual1회 승인 검토
 
 Freshness 경계 최소수정 결과를 검토한 뒤 동일시나리오 corrected D2 actual1회 진행 여부를 결정한다. 원FAIL유지,성공보장없음,실제지연은안전ABORT. 추가offline설계·튜닝·재주행을자동시작하지않는다.
+
+---
+아래는 이전 기록이다.
+
+# 다음 행동 — D2 freshness 경계와 관측 전달 지연 진단
+
+저장된 D2 frame3226–3231의 callback/publication/control consumption 시점과0.25초 freshness 경계를 읽기 전용으로 진단한다. 새기능·threshold완화·gain튜닝·actual retry는 자동 진행하지 않는다. D2는FAIL/ABORTED로보존하며 기존sustained FOLLOW PASS를유지한다.
 
 ---
 아래는 이전 기록이다.

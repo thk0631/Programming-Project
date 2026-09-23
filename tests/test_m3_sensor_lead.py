@@ -103,6 +103,11 @@ class SensorLeadTests(unittest.TestCase):
             adapter.consume_sensor_lead(ego,SimulationClock(1.,10))
             self.assertEqual(1,len(adapter.sensor_lead_rows))
             self.assertTrue(adapter.sensor_lead_rows[0]['selection']['observation']['stamp']['valid'])
+            timing=adapter.sensor_lead_rows[0]['timing']
+            self.assertEqual(10,timing['source_frame'])
+            self.assertLessEqual(timing['assembly_start_monotonic_s'],timing['assembled_monotonic_s'])
+            self.assertIsNone(timing['detector_produced_monotonic_s'])
+            self.assertEqual(timing,adapter.latest_sensor_lead_timing)
 
 
 class MinimumSupportTests(SensorLeadTests):
