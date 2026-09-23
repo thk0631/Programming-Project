@@ -1,3 +1,13 @@
+# 최신 상태 — M3-B4A minimal association (2026-09-23)
+
+**M3-B4A minimal Radar-camera association offline foundation PASS. Actual Radar-camera association Shadow = NOT_RUN.** Same-frame / polar→Cartesian / 정적 Radar→Camera 투영 / bbox 내부·겹침 AMBIGUOUS / bounded Radar64frame / B2D 원 startup eligibility 보존을 구현했다. Association 입력만 confidence0.10, detector raw0.05 유지. 기존 runner의 선택형 `--association` 및 final drain 로그 연결까지 mock 검증했다.
+
+신규36/M3관련552/Windows·WSL각950 PASS(exit0). GT 독립성 추가 fixture의 session 이름 차이 실패1개를 테스트에서 수정했고 최초 실패 로그를 보존했다. B3B4 원본55/unrelated53 hash 불변. M2 COMPLETE/curve1회PASS 유지. gap/상대속도/clustering/Behavior/과거 replay 없음. 미commit/미push/staged0, CARLA/API0. [최소 구현·검증·다음 actual 연결](docs/M3_B4A_MINIMAL_ASSOCIATION_2026-09-23.md).
+
+
+---
+아래는 B4A 이전 기록이다.
+
 # 승인된 B3B4 상태 / B3B5 offline analysis 진입 (2026-09-23)
 
 - Original B3B4 runtime/overall verdict = **FAIL** (internal window state COMPLETED_WINDOW와 구분).

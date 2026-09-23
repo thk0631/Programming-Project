@@ -17,13 +17,14 @@ from ..m3_shadow_collector import HistoryPolicy
 from ..m3_single_lead import DetectorBridge, project_bbox, unexpected_actors, evaluate_detection, json_line
 from ..m3_vehicle_detection import CandidatePolicy, DetectorMetadata
 from ..m3_cleanup_audit import cleanup_audit, CATEGORIES
+from ..m3_radar_camera import RadarCameraShadow
 
 
 WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d'
 
 
 class M3DetectorAdapter(M3FrontAdapter):
-    def __init__(self, folder, front_folder):
+    def __init__(self, folder, front_folder, *, association=False):
         super().__init__(folder, front_folder)
         self.lead = None
         self.lead_collision = None
@@ -37,6 +38,8 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.detector_final = None
         self.memory_records = []
         self.lead_initial = None
+        self.association_enabled = association
+        self.association = None
 
     def after_ego_prepare(self):
         ego = self._vehicle
@@ -70,6 +73,8 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.front_configs = configs
         self.startup = RadarStartupCollector(self.front_folder.parent.name,*configs,
             HistoryPolicy(16,16,128,RAW_BYTES,256))
+        if self.association_enabled:
+            self.association = RadarCameraShadow(self.front_folder.parent.name,*configs)
 
     def on_front_packet(self, item):
         # Called by the verified raw pipeline AFTER validation, never a callback.
@@ -81,6 +86,10 @@ class M3DetectorAdapter(M3FrontAdapter):
                 if len(self.radar_validity) >= 640:
                     raise RuntimeError('Radar diagnostic bound exceeded')
                 self.radar_validity.append(asdict(result.radar_velocity))
+                if self.association is not None:
+                    self.association.retain(item.packet,result.radar_velocity,clock=self.bridge.clock)
+            if self.association is not None and self.scheduler is not None:
+                self.association.consume(self.scheduler.results())
         self.bridge.consume(item.packet)
 
     def on_tick_snapshot(self):
@@ -263,6 +272,15 @@ class M3DetectorAdapter(M3FrontAdapter):
     def finalize_shadow(self):
         folder = self.front_folder.parent
         rows = []
+        # Called after close: detector joined and raw consumer drained. The final
+        # completed inference may not have been seen by a subsequent packet.
+        if self.association is not None:
+            with self.bridge.lock:
+                if self.scheduler is not None:
+                    self.association.consume(self.scheduler.results(),final=True)
+                with (folder/'radar-camera-association.jsonl').open('x') as stream:
+                    for row in self.association.records():stream.write(json_line(row))
+                write_json(folder/'radar-camera-summary.json',self.association.summary())
         if self.scheduler is not None:
             for item in self.scheduler.results():
                 frame = item.detection.origin.stamp.frame if item.detection.origin else None

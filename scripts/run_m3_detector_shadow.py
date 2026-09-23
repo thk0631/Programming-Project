@@ -38,7 +38,7 @@ def environment_preflight():
     return result
 
 
-def execute(host,output,weights):
+def execute(host,output,weights,*,association=False):
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     os.environ['HF_HUB_OFFLINE']='1';os.environ['TRANSFORMERS_OFFLINE']='1'
     record=dict(run_id=output.name,status='FAIL',errors=[],started_at=now(),actual_attempts=0,
@@ -47,6 +47,9 @@ def execute(host,output,weights):
             bumper_gap_m=30,dt_s=.05,sensor_tick_s=0,observation_s=8.,warmup_iterations=10,
             raw_collection_confidence=.05,gt_role='same-frame evaluation/supervision only',
             radar_role='raw + B2D startup only; no fusion',budget_bytes=TOTAL_BUDGET))
+    if association:
+        record['condition'].update(radar_role='same-frame Radar-camera bbox membership Shadow',
+            association_confidence=.10,association_history_frames=64)
     observer=SessionObserver();adapter=None;before=None;result=None;rows=[];detections=[]
     def error(stage,exc):
         record['errors'].append(dict(stage=stage,type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc()))
@@ -66,7 +69,7 @@ def execute(host,output,weights):
         record['source_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('src','scripts','config') for p in (ROOT/folder).rglob('*') if p.suffix in ('.py','.json')}
         write_json(output/'plan.json',record)
-        adapter=M3DetectorAdapter(output/'sensors',output/'front');adapter.connect(host)
+        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association);adapter.connect(host)
         record['actual_attempts']=1
         result,rows=drive_shadow(adapter,config,output/'run',assessment,gate,weights)
     except (Exception,KeyboardInterrupt) as exc:error('preflight_or_run',exc)
@@ -97,6 +100,8 @@ def execute(host,output,weights):
             except (Exception,KeyboardInterrupt) as exc:error('front_audit',exc)
             try:
                 detections=adapter.finalize_shadow()
+                if association and adapter.association is not None:
+                    record['association']=adapter.association.summary()
                 record['scheduler']=adapter.scheduler.summary() if adapter.scheduler else None
                 record['lead_initial']=adapter.lead_initial
                 record['memory']=adapter.memory_records
@@ -130,6 +135,11 @@ def execute(host,output,weights):
                 cleanup=record.get('cleanup',{}).get('ok') is True
                     and record.get('independent_cleanup',{}).get('cleanup_verdict')=='PASS',
                 restoration=record.get('restoration',{}).get('ok') is True)
+            if association:
+                a=record.get('association',{})
+                record['checks']['association_same_frame']=a.get('frames',0)>0 and a.get('frames')==counts.get('processed') and a.get('frame_status')=={'SUCCESS':a.get('frames')}
+                record['association_point_observed']=any(a.get('point_status',{}).get(s,0)>0 for s in ('UNIQUE','AMBIGUOUS'))
+                record['checks']['association_point_observed']=record['association_point_observed']
             record['evidence_bytes_before_result']=sum(p.stat().st_size for p in output.rglob('*') if p.is_file())
             record['checks']['budget']=record['evidence_bytes_before_result']<TOTAL_BUDGET-1024*1024  # reserve result overhead
             if not record['errors'] and result and not result['errors'] and all(record['checks'].values()):
@@ -146,6 +156,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--host',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--weights',type=Path,required=True)
-    a=p.parse_args();r=execute(a.host,a.output,a.weights)
+    p.add_argument('--association',action='store_true',help='Enable minimal same-frame Radar-camera Shadow only')
+    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association)
     print(json.dumps(dict(status=r['status'],run_id=r['run_id'],errors=r['errors'])),flush=True)
     raise SystemExit(0 if r['status']=='RUNTIME_PASS_PENDING_SERVER_EXIT' else 1)

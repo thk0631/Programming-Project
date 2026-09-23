@@ -1,3 +1,11 @@
+# 다음 행동 — actual single-lead Radar-camera Shadow 1회
+
+**최소 association 결과를 검토한 뒤, 기존 fresh-session single-lead 조건에서 `--association`을 켜 actual Radar-camera Shadow 1회를 수행한다.** 이번 actual은 NOT_RUN이며 자동 실행하지 않는다. 원 Camera frame 대응 Radar point가 실제 vehicle bbox 안에 투영되는지와 UNIQUE/AMBIGUOUS/누락 수를 확인한다. 임시0.10은 association 입력에만 적용하고 raw0.05·제어·센서 조건은 유지한다. 신규36/M3관련552/Windows·WSL각950 PASS. [구현과 근거](docs/M3_B4A_MINIMAL_ASSOCIATION_2026-09-23.md).
+
+
+---
+아래는 B4A 이전 기록이다.
+
 # 다음 행동 — M3-B3B5 offline confidence calibration
 
 **B3B4 immutable 79frame/4795candidate로 IoU0.3/0.5/0.7별 confidence sweep와 frame-level lead retention을 분석한다.** Temporary Shadow threshold 제안 또는 INSUFFICIENT_EVIDENCE로 구분하며 production threshold는 확정하지 않는다. CARLA/API/새 inference/association/Behavior/Notion은 하지 않는다.
