@@ -1,3 +1,10 @@
+# 다음 행동 — actual relative-speed Shadow 1회 검토
+
+**승인 후 gap=P10 / relative-speed=median으로 actual single-lead relative-speed Shadow 1회를 수행한다.** 같은 frame ego/lead GT velocity 벡터와 ego axis를 평가 전용으로 기록해 순간 종방향 상대속도와 직접 비교한다. 추가 offline milestone·FOLLOW는 시작하지 않는다. [임시 선택과 한계](docs/M3_B4E_RELATIVE_SPEED_2026-09-23.md).
+
+---
+아래는 완료된 이전 다음 행동이다.
+
 # 다음 행동 — 저장된 Radar radial velocity의 relative-speed 해석 검토
 
 **P10을임시Shadow후보로두고동일frame Radar radial velocity와GT속도로부호·투영관계를검토한다.** B4Dcorrected8s/79framePASS,minimum이상치보존,P10은production검증아님. 이번에는상대속도변환/FOLLOW/추가actual에착수하지않았다. [근거](docs/M3_B4D_CORRECTED_GAP_2026-09-23.md).

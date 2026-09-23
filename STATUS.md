@@ -1,3 +1,12 @@
+# 최신 상태 — M3-B4E relative-speed offline 검증
+
+**M3-B4E minimal relative-speed interpretation offline validation PASS.** 저장 B4D corrected 79 frame만 분석. Temporary gap=P10 유지; temporary relative-speed=eligible bbox raw radial velocity median. Scalar proxy MAE0.033187/RMSE0.052929/P950.104485/max0.207110m/s, 부호79/79. 실제 순간 GT velocity vector 미저장: scalar proxy와 position-derived interval reference를 분리했으며 production=NOT_VERIFIED/actual relative-speed Shadow=NOT_RUN. 신규11/관련243 PASS(exit0), CARLA/inference/Notion0. B4D checkpoint17e3307 main push 완료, B4E미commit.
+
+[수치·GT 한계·원본 보존](docs/M3_B4E_RELATIVE_SPEED_2026-09-23.md).
+
+---
+아래는 이전 단계 기록으로 보존한다.
+
 # 최신 실제 결과 — B4D corrected gap Shadow (2026-09-23)
 
 **M3-B4D CORRECTED ACTUAL GAP SHADOW PASS.** 새6m/s speed guard만제거(다른숫자교체없음),동일ego20/lead15조건actual1회8.000000119s완료. Processed79/GT79/Radar79/네후보79유효. Gapinitial29.997273→final26.182461m,min26.182461/max33.373403m. Collision/INVALID/GTfallback0,Sensor/GTstop1.000000015/1.050000016s,drain/cleanup/restoration/postactor0/serverexit0PASS.
