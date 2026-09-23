@@ -1,3 +1,24 @@
+# 다음 행동 — M3-B3B5 offline confidence calibration
+
+**B3B4 immutable 79frame/4795candidate로 IoU0.3/0.5/0.7별 confidence sweep와 frame-level lead retention을 분석한다.** Temporary Shadow threshold 제안 또는 INSUFFICIENT_EVIDENCE로 구분하며 production threshold는 확정하지 않는다. CARLA/API/새 inference/association/Behavior/Notion은 하지 않는다.
+
+---
+아래는 완료된 다음 행동 기록이다.
+
+# 다음 행동 — B3B4 corrected re-audit 검토
+
+**corrected re-audit를 검토하고 B3B4 checkpoint 보존 범위를 결정한다.** Original FAIL 보존 / corrected infrastructure PASS / 새 cleanup actual NOT_RUN을 구분한다. 재주행·추가모델·FP calibration·Radar association·FOLLOW·commit/push·Notion은 자동 진행하지 않는다. [재감사 결과](docs/M3_B3B4_CLEANUP_REAUDIT_2026-09-23.md).
+
+---
+아래는 이전 다음 행동 기록으로 보존한다.
+
+# 다음 행동 — B3B4 lead cleanup 판정 의미 검토
+
+**B3B4 원본FAIL과 independent actor0 증거를 검토하고, cached actor-description 조회 대신 생존 상태를 확인하는 cleanup 판정의 최소 offline 보완 범위를 결정한다.** 실제Shadow1회/positive79frame을 확보했으나 전체FAIL은 유지한다. 자동수정·재주행·confidence calibration·Radar association·FOLLOW·추가설치·commit/push·Notion은 진행하지 않는다. [결과와 근거](docs/M3_B3B4_SINGLE_LEAD_SHADOW_2026-09-23.md).
+
+---
+아래는 완료/차단 이전의 다음 행동 기록이다.
+
 # 다음 행동 — unified single-lead Shadow runner offline 연결
 
 **B3B3 추천 계약을 검토한 뒤 unified environment preflight + single-lead Shadow runner의 최소 offline 연결을 구현한다.** Perception venv에 carla0.9.16 추가는 설치 계획만 작성했으므로 별도 승인 전 설치하지 않는다. A안/lead exact-ID allowlist/static RGB warm-up/동일frame GT평가/결과writer와8초 관측범위를 먼저 고정한다. Actual single-lead Shadow는 계속NOT_RUN이며 offline 회귀 및 별도 actual 승인 전 CARLA를 실행하지 않는다. [연결 설계와 필수 선행사항](docs/M3_B3B3_SINGLE_LEAD_SHADOW_RUNNER_PREFLIGHT_2026-09-23.md).

@@ -298,3 +298,22 @@ B1 collector는 pairing 후 RGB/Radar payload를 제거한다. 따라서 현재 
 저장된Town02 road12 길이176.700315812m/ego s45~135와 실제Lincoln bbox를 확인했다. Bumper gap30m의 lead는s79.892381668에서20km/h로 시작하면 약17.425428146초 뒤 road끝에 도달한다. 전체90m ego주행동안 단순lead경로가 유지된다고 가정하지 않는다. 첫 positive detector 관측은 기존90mgeometry의8초moving window 후 시험종료safe stop을 추천하며90m완주PASS로 표현하지 않는다. 이범위 및 load60/warm30/drain5초·storage/overlay상한은 사용자 검토와 offline 구현 전 고정대상이다. Actual scene은NOT_RUN.
 
 First Shadow PASS는 unified환경/동시CUDA/scheduler/registeredlead의 실제검출·동일frameGT비교자료/정상저장·안전정지·cleanup이며 detector production accuracy승인이 아니다. A안 native worker강제종료 불가와8GB concurrent VRAM은 여전히 위험이다. [설계/근거/미결정](M3_B3B3_SINGLE_LEAD_SHADOW_RUNNER_PREFLIGHT_2026-09-23.md).
+
+
+## 2026-09-23 B3B4 실제 8초 Shadow 계약과 실패 판정 보존
+
+사용자 승인에 따라 관측시간은 session전체가 아니라 warmup10+ARMED후8.0 simulationseconds로 확정했다. Sensor/Controller unchanged, detector/Radar는Shadow only. Exact ownedlead ID만허용,평가GT는same-frame projection에한정. Confidence0.05/positive nonzeroIoU는수집·관찰용이며productionaccuracy합격수치가아니다. 고정대표frame5개,200MiB,실제1회,모델/devicefallback·retry금지. 상세기준은 [B3B4보고서](M3_B3B4_SINGLE_LEAD_SHADOW_2026-09-23.md).
+
+실행결과positive79frames를확보했지만lead잔존검사의API의미문제로cleanup.ok=false가나와전체FAIL유지. Independentactor0/설정복원과모순되는필드가있어도원본PASS로바꾸지않는다. 향후CARLA actor-description cache와live snapshot의구분을offline보완검토하되이번에는수정·재주행하지않는다. Scheduler inherited offline scope label도실제run증거와구분해기록했다. M2공식완료에는영향없음.
+
+
+## 2026-09-23 B3B4 cleanup 의미 보완 / immutable offline re-audit
+
+기존 destroy 이후 get_actor(None) 검사를 actor-description cache와 생존의 혼동으로 분리했다. 새 cleanup은 owned IDs/destroy 결과, current world enumeration, 독립 SessionObserver enumeration을 보존하며 예상 밖 actor도 FAIL이다. action 실패/absence 성공은 각각 기록하고 observer 누락은 UNVERIFIED. 실제 제어·Localization·Controller·Route·sensor/threshold 변경 없음.
+
+신규30/M3관련483/lifecycle134/Windows·WSL각881 PASS(exit0), immutable 원본55/55 유지하며 corrected re-audit25/25 PASS. 원본 overall FAIL/lead_absent=false와 원본보고서를 그대로 보존하고 corrected infrastructure PASS를 별도로 기록했다. lead139/child140 destroy bool은 직접 기록 부재이므로 실행 source SHA와 빈 오류목록의 추론이라고 명시한다. 독립 post actor0는 직접 관측근거다. 새 live cleanup actualNOT_RUN, 이번 CARLA/API/재주행/commit/push/Notion0. 후보4795개/positive79/79는 정확도검증이 아니다. [상세보고](M3_B3B4_CLEANUP_REAUDIT_2026-09-23.md).
+
+
+## 2026-09-23 B3B4 corrected verdict 승인 및 checkpoint
+
+사용자가 original overall FAIL / corrected cleanup PASS / infrastructure CORRECTED PASS / positive YES / new live verifier NOT_RUN / production accuracy NOT_VERIFIED의 분리를 승인했다. 코드·테스트11개는 3b72885323d6d558e08b4e09e7d0f566c648479a로 commit/push. 문서6개를 별도 checkpoint하며 raw55/weights/venv/unrelated53개는 제외한다. 실제 diff가 새 runner/adapter와 cleanup 모듈에 연결돼 두 code commit을 인위적으로 나누지 않았다. 기존881 Windows/WSL PASS sourcehash일치, source변경/재시험 없이 checkpoint. 후속 B3B5는 기존 JSONL만 재사용하는 offline calibration이며 실제주행/새 inference/production threshold 적용을 승인한 것이 아니다. 원본 보고서는 변경하지 않았다.

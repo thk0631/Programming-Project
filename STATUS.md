@@ -1,3 +1,39 @@
+# 승인된 B3B4 상태 / B3B5 offline analysis 진입 (2026-09-23)
+
+- Original B3B4 runtime/overall verdict = **FAIL** (internal window state COMPLETED_WINDOW와 구분).
+- Corrected cleanup re-audit = **PASS**.
+- B3B4 infrastructure verdict = **CORRECTED PASS**.
+- Positive vehicle detection observed = **YES**, visible processed79/79.
+- New cleanup verifier actual CARLA validation = **NOT_RUN**.
+- Production detector accuracy = **NOT_VERIFIED**.
+
+B3B4 구현+cleanup 보완 코드/tests11개 checkpoint `3b72885323d6d558e08b4e09e7d0f566c648479a` push 완료. 원본FAIL/report/manifest/evidence55개와 unrelated53개는 보존한다. 다음 승인 범위는 저장된79frame/4795candidate의 B3B5 confidence·unmatched candidate 분석이며, CARLA/새 inference/production threshold 적용은 하지 않는다.
+
+---
+아래는 checkpoint 이전 기록이다.
+
+# 최신 해석 — M3-B3B4 cleanup corrected offline re-audit (2026-09-23 KST)
+
+**Original overall FAIL preserved; corrected cleanup / infrastructure re-audit PASS.** 원본 `m3b3b4-20260923-single-lead-01` 55/55 hash 불변. 독립 post enumeration의 owned8개/잔존0, detector·sensor drain, intentional stop, collision0, restoration/server exit0를 재확인했다. lead139/child140 destroy bool은 원본에 직접 저장되지 않아 당시 실행 source/error log에 근거한 추론임을 명시한다.
+
+새 cleanup은 action과 world enumeration을 분리하고 독립 post도 요구한다. 신규30/M3관련483/lifecycle134/Windows·WSL각881 PASS, corrected audit25/25 PASS(exit0). **새 live cleanup verification actual CARLA = NOT_RUN**, 이번 API/재주행0. Actual positive detector79/79 관측은 유지하되 후보4795개의 FP/threshold 및 production accuracy는 미검증이다. 원본FAIL 보고서/JSON은 덮어쓰지 않았다. [상세·한계·증거](docs/M3_B3B4_CLEANUP_REAUDIT_2026-09-23.md).
+
+M2 COMPLETE / curve1회PASS 유지. 새 변경 미commit/미push, staged0, unrelated 보존.
+
+---
+아래는 원본 실행 당시 FAIL 기록이며 그대로 보존한다.
+
+# 최신 실제 결과 — M3-B3B4 single-lead detector Shadow (2026-09-23 KST)
+
+**M3-B3B4 SINGLE-LEAD DETECTOR SHADOW FAIL. Positive vehicle detection observed = YES.** Actual1회, warmup10회와8.000000119s 관측/안전정지 완료. RGB/Radar 각222frame 정상수신, window159RGB /eligible79/processed79/superseded0/failure0. GT VISIBLE79/positive79. INITIALIZING1/READY191/INVALID0/GTfallback0/collision0. 정확도/production confidence·IoU PASS는 아니다.
+
+전체FAIL 직접 조건은 신규lead cleanup 확인의 `get_actor(id) is None` 결과(`lead_absent=false`)다. 기존 actor cleanup·Front/detector drain·settings/weather/view restoration은PASS, 별도SessionObserver는Town02/async/null/rendered/actor0을 실제확인했다. CARLA0.9.16의actor-description cache를 생존검사로 오해한 경로가 source-supported 원인후보다. 원본FAIL을 바꾸거나 actual재시도/수정하지 않았다. 전용PID25676 정상종료exit0/port0.
+
+신규40/관련453/Windows·WSL전체각851 PASS 후 한 번만 실행. Perception venv에carla0.9.16만추가/project venv불변. B3B3문서 `b86c42c9b29c28dbc118e922e64d64e65321829f` commit/push완료; B3B4코드·결과미commit/staged0. M2 COMPLETE/curve1회PASS 유지. [사전기준·실행수치·실패분석](docs/M3_B3B4_SINGLE_LEAD_SHADOW_2026-09-23.md).
+
+---
+아래는 B3B4 전 설계 상태로 보존한다.
+
 # 최신 설계 — M3-B3B3 single-lead Shadow runner preflight (2026-09-23 KST)
 
 **설계 정리 완료; unified environment import preflight BLOCKED: perception venv에 carla 미설치. Actual single-lead vehicle detection Shadow = NOT_RUN.** 동일 source의 프로젝트/torch/torchvision/rfdetr import 및 CUDA 가시성은 확인했고, 추가 의존성은 carla0.9.16 한 개로 좁혔다. 설치/모델 생성·추론/CARLA/API/새테스트0. A안 단일process, exact lead allowlist, actual static RGB warm-up10회, GT2D projection/동일frame평가, bounded 결과저장/종료를 설계했으며 아직 미구현이다.

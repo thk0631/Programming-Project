@@ -838,3 +838,22 @@ raw2517/차량후보253/nonvehicle2264, 차량confidence0.050054~0.262711이며 
 Source 검토로 prepare의 traffic0 전제, supervisor의 모든 다른 차량 차단, raw consumer의 RGB payload handoff 부재를 확인했다. 같은 frame의 GT 보관, output 지속 저장 경계, lead 소유권과 cleanup도 설계에 반영했다. 정적 Town02.xodr/기존 route/bbox로 lead 진행 가능 길이를 계산하고8초 관측 window를 추천했다. 도로조회 API는 사용하지 않았다. 이번 보고서/STATUS/NEXT_ACTIONS/DECISIONS/DEVELOPMENT_LOG만 수정했으며 실행코드/설정/테스트/README 변경0.
 
 B3B3 design reviewed; unified environment preflight BLOCKED by missing CARLA client; Actual single-lead vehicle detection Shadow NOT_RUN. 새로운suite/CARLA/API/actor/모델추론/설치/다운로드/association/Behavior/Notion0. B3B3미commit/미push·staged0. 다음하나는계약검토후 unified environment preflight + single-lead Shadow runner 최소offline연결구현이다. [상세보고](M3_B3B3_SINGLE_LEAD_SHADOW_RUNNER_PREFLIGHT_2026-09-23.md).
+
+
+## 2026-09-23 M3-B3B4 unified single-lead Shadow — actual 1회, 전체 FAIL 보존
+
+B3B3 문서 checkpoint b86c42c9b29c28dbc118e922e64d64e65321829f commit/push. Perception venv에 carla0.9.16만 추가, 기존 ML/project venv 불변 확인. 최소 consumer bridge/lead scenario/GT2D evaluation/8초 window/종료 연결 구현. 신규40·관련453·Windows/WSL각851 PASS 후 actual `m3b3b4-20260923-single-lead-01` 1회 실행. staticwarmup10, observation8.000000119s, eligible/processed79/79, visible/positive79/79, rawRGB/Radar222/222. INITIALIZING1/READY191/INVALID0/GTfallback0/collision0, Sensor/GTstop1.000000015/1.050000016s.
+
+전체 FAIL 직접조건은 lead_absent=false(get_actor cached actor-description 조회). 독립post는Town02/async/null/rendered/actor0이며기존cleanup/restoration/drain PASS. 공식CARLAsource상cachedlookup이liveabsence검사가아닌것이강한설명. 원본FAIL유지,실행후코드수정/재주행0. 전용PID25676정상WM_CLOSEexit0/port0. Positive vehicle detection observed=YES와infrastructureFAIL분리,accuracy/threshold미검증. 원본55파일97,577,178bytes/200MiB이내. [고정기준·전체결과·원인·evidence](M3_B3B4_SINGLE_LEAD_SHADOW_2026-09-23.md). B3B4미commit/staged0/Notion0. 다음한가지:leadcleanup판정의offline보완범위검토.
+
+
+## 2026-09-23 B3B4 cleanup 의미 보완 / immutable offline re-audit
+
+기존 destroy 이후 get_actor(None) 검사를 actor-description cache와 생존의 혼동으로 분리했다. 새 cleanup은 owned IDs/destroy 결과, current world enumeration, 독립 SessionObserver enumeration을 보존하며 예상 밖 actor도 FAIL이다. action 실패/absence 성공은 각각 기록하고 observer 누락은 UNVERIFIED. 실제 제어·Localization·Controller·Route·sensor/threshold 변경 없음.
+
+신규30/M3관련483/lifecycle134/Windows·WSL각881 PASS(exit0), immutable 원본55/55 유지하며 corrected re-audit25/25 PASS. 원본 overall FAIL/lead_absent=false와 원본보고서를 그대로 보존하고 corrected infrastructure PASS를 별도로 기록했다. lead139/child140 destroy bool은 직접 기록 부재이므로 실행 source SHA와 빈 오류목록의 추론이라고 명시한다. 독립 post actor0는 직접 관측근거다. 새 live cleanup actualNOT_RUN, 이번 CARLA/API/재주행/commit/push/Notion0. 후보4795개/positive79/79는 정확도검증이 아니다. [상세보고](M3_B3B4_CLEANUP_REAUDIT_2026-09-23.md).
+
+
+## 2026-09-23 B3B4 corrected verdict 승인 및 checkpoint
+
+사용자가 original overall FAIL / corrected cleanup PASS / infrastructure CORRECTED PASS / positive YES / new live verifier NOT_RUN / production accuracy NOT_VERIFIED의 분리를 승인했다. 코드·테스트11개는 3b72885323d6d558e08b4e09e7d0f566c648479a로 commit/push. 문서6개를 별도 checkpoint하며 raw55/weights/venv/unrelated53개는 제외한다. 실제 diff가 새 runner/adapter와 cleanup 모듈에 연결돼 두 code commit을 인위적으로 나누지 않았다. 기존881 Windows/WSL PASS sourcehash일치, source변경/재시험 없이 checkpoint. 후속 B3B5는 기존 JSONL만 재사용하는 offline calibration이며 실제주행/새 inference/production threshold 적용을 승인한 것이 아니다. 원본 보고서는 변경하지 않았다.
