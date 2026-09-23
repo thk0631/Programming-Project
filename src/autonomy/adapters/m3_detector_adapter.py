@@ -18,6 +18,7 @@ from ..m3_single_lead import DetectorBridge, project_bbox, unexpected_actors, ev
 from ..m3_vehicle_detection import CandidatePolicy, DetectorMetadata
 from ..m3_cleanup_audit import cleanup_audit, CATEGORIES
 from ..m3_radar_camera import RadarCameraShadow
+from ..m3_gap_velocity_shadow import evaluate_frames, velocity_reference
 
 
 WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d'
@@ -137,7 +138,8 @@ class M3DetectorAdapter(M3FrontAdapter):
         return dict(ego_transform=pose(e),lead_transform=pose(l),ego_world_corners=ew,
             lead_world_corners=lw,ego_forward=forward,ego_front_bumper=boundary(ef),
             lead_rear_bumper=boundary(lr),bumper_position_semantics='longitudinal support planes on ego axis',
-            longitudinal_gt_gap_m=lr-ef,ego_gt_speed_mps=speed(ego),lead_gt_speed_mps=speed(lead))
+            longitudinal_gt_gap_m=lr-ef,ego_gt_speed_mps=speed(ego),lead_gt_speed_mps=speed(lead),
+            **velocity_reference(xyz(ego.get_velocity()),xyz(lead.get_velocity()),forward))
 
     def gap_safety_violation(self):
         if not self.gap_shadow:
@@ -324,6 +326,15 @@ class M3DetectorAdapter(M3FrontAdapter):
             write_json(folder/'scheduler-events.json',[asdict(e) for e in self.scheduler.events()])
         write_json(folder/'radar-startup-validity.json',self.radar_validity)
         write_json(folder/'gt-projection.json',list(self.gt_frames.values()))
+        if self.gap_shadow and self.association is not None:
+            # Post-drain evaluation only. GT selects the evaluation bbox, never
+            # controls the car or enters the sensor-only representative function.
+            corners=json.loads((self.front_folder/'config.json').read_text())['bounding_box_corners']
+            estimates,summary=evaluate_frames(self.association.records(),self.gt_frames,
+                self.front_configs[1].mounting,corners)
+            with (folder/'gap-relative-speed.jsonl').open('x') as stream:
+                for row in estimates:stream.write(json_line(row))
+            write_json(folder/'gap-relative-speed-summary.json',summary)
         self._overlays(rows)
         return rows
 

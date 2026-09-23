@@ -54,7 +54,9 @@ def execute(host,output,weights,*,association=False,gap_shadow=False):
             association_confidence=.10,association_history_frames=64)
     if gap_shadow:
         record['condition'].update(lead_kmh=15,gap_shadow=True,gt_gap_role='evaluation/safety only',
-            gap_supervisor_min_m=12,ego_supervisor_max_mps=None)
+            gap_supervisor_min_m=12,ego_supervisor_max_mps=None,
+            gap_estimator='P10 longitudinal clearance',relative_speed_estimator='median eligible raw radial velocity',
+            gt_velocity_role='same-frame world vectors; evaluation only')
         # Nominal kinematics only, not a new speed cap/braking guarantee.
         reserve=29.5-(20-15)/3.6*8
         record['gap_safety_preflight']=dict(initial_min_m=29.5,nominal_closure_m=(20-15)/3.6*8,
@@ -112,6 +114,8 @@ def execute(host,output,weights,*,association=False,gap_shadow=False):
             except (Exception,KeyboardInterrupt) as exc:error('front_audit',exc)
             try:
                 detections=adapter.finalize_shadow()
+                if gap_shadow:
+                    record['gap_relative_speed']=json.loads((output/'gap-relative-speed-summary.json').read_text())
                 if association and adapter.association is not None:
                     record['association']=adapter.association.summary()
                 record['scheduler']=adapter.scheduler.summary() if adapter.scheduler else None
@@ -152,6 +156,9 @@ def execute(host,output,weights,*,association=False,gap_shadow=False):
                 record['checks']['association_same_frame']=a.get('frames',0)>0 and a.get('frames')==counts.get('processed') and a.get('frame_status')=={'SUCCESS':a.get('frames')}
                 record['association_point_observed']=any(a.get('point_status',{}).get(s,0)>0 for s in ('UNIQUE','AMBIGUOUS'))
                 record['checks']['association_point_observed']=record['association_point_observed']
+            if gap_shadow:
+                comparison=record.get('gap_relative_speed',{})
+                record['checks']['gap_relative_speed_same_frame']=comparison.get('comparison_complete') is True and comparison.get('frames')==counts.get('processed')
             record['evidence_bytes_before_result']=sum(p.stat().st_size for p in output.rglob('*') if p.is_file())
             record['checks']['budget']=record['evidence_bytes_before_result']<TOTAL_BUDGET-1024*1024  # reserve result overhead
             if not record['errors'] and result and not result['errors'] and all(record['checks'].values()):

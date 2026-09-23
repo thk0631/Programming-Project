@@ -1,3 +1,10 @@
+# 다음 행동 — LeadVehicleObservation 최소 연결
+
+**GT를 판단 입력에서 제외하고 P10 gap + median relative speed를 LeadVehicleObservation에 최소 연결한다.** 이번 actual79frame 비교는 PASS이나 GT-best bbox는 평가 전용이다. Sensor-only in-path 선택과 source/frame/validity/freshness 경계를 유지한다. 이번 작업에서 FOLLOW 구현·실제 제어·추가run은 하지 않았다. [근거](docs/M3_B4F_ACTUAL_GAP_RELATIVE_SPEED_2026-09-23.md).
+
+---
+아래는 완료된 이전 다음 행동이다.
+
 # 다음 행동 — actual relative-speed Shadow 1회 검토
 
 **승인 후 gap=P10 / relative-speed=median으로 actual single-lead relative-speed Shadow 1회를 수행한다.** 같은 frame ego/lead GT velocity 벡터와 ego axis를 평가 전용으로 기록해 순간 종방향 상대속도와 직접 비교한다. 추가 offline milestone·FOLLOW는 시작하지 않는다. [임시 선택과 한계](docs/M3_B4E_RELATIVE_SPEED_2026-09-23.md).
