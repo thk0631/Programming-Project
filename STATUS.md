@@ -1,3 +1,12 @@
+# 최신 상태 — M3-B4C minimal gap offline calibration (2026-09-23)
+
+**INSUFFICIENT_EVIDENCE — same-frame GT gap 0/79, temporary estimator 미선정.** 기존79frame의 min/P10/P25/median clearance는79/79 계산 가능하나 lead 3D GT가 저장되지 않아 정확도 bias/MAE/RMSE/P95/max는 미측정이다. Initial29.997m를79frame GT로 재사용하지 않았다. UNIQUE-only1/79. 계산 기반 신규18/M3관련570/Windows·WSL각968 PASS(exit0). Actual CARLA/새 inference0. [결과와 누락 근거](docs/M3_B4C_GAP_CALIBRATION_2026-09-23.md).
+
+B4B checkpoint `2f5faef37a4fa2067418d92bc0d04d95b5f57146` push완료. B4B actual association PASS 유지; B4B57/B3B4원본55/unrelated53 hash불변. B4C 미commit/미push/staged0. M2 COMPLETE/curve1회PASS 유지. Actual gap Shadow 및 production gap estimator 미검증.
+
+---
+아래는 B4C 분석 전 기록이며 미commit/다음 행동 표현은 당시 상태다.
+
 # 최신 실제 결과 — M3-B4B Radar-camera association (2026-09-23)
 
 **M3-B4B ACTUAL RADAR-CAMERA ASSOCIATION SHADOW PASS.** Actual1회 / processed79 / same-frame Radar79 / missing0. GT-visible79 중 best positive-IoU candidate79개 모두 Radar evidence 있음(79/79); IoU≥0.5의73frame도73/73. 단 lead-matched bbox 내부824point 중822ambiguous/2unique로, production identity/gap/relative speed 정확도 검증은 아니다. Candidate0.10/raw0.05 유지.

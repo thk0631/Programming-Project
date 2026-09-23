@@ -333,3 +333,8 @@ B4A9개선별checkpoint85c79796380bb689a85e595e5d1d99f2b9ae2ba9 push; B3B5미커
 Processed79/same-frame79/missing0, GTbestpositiveIoU79 중 Radar evidence79(100%); IoU≥0.5 diagnostic73/73. 내부824점 중822ambiguous/2unique이므로uniqueidentity/productiongap검증아님. Rawdepthmean36.323/P95 37.913/max59.763m. Candidate ASSOCIATED50/AMBIGUOUS750/NO_RADAR_EVIDENCE643. Point전체3880, unique62/ambiguous902/unmatched2916. GT는사후평가전용.
 
 Runtime18/18/exit0, INITIALIZING1/READY191/INVALID0/GTfallback0/collision0, Sensor/GTstop1.000000015/1.050000016s, cleanup/restore/independentactor0/newliveownedIDverificationPASS/serverexit0. 원run57/기존B3B4원55/unrelated53hash불변. 보조audit Path/string TypeError1회만helper에서수정/기록; production수정·actual재시도0. M3-B4B ACTUAL RADAR-CAMERA ASSOCIATION SHADOW PASS. 결과미commit/미push/Notion0. 다음하나:저장point로최소gap대표값·혼입처리검토. [상세](M3_B4B_ACTUAL_ASSOCIATION_2026-09-23.md).
+
+
+## 2026-09-23 — M3-B4C GT 누락과 estimator 선택 보류
+
+Initial gap29.997m를79frame truth로 취급하지 않는다. GT-best Camera candidate는 평가용이며 production lead selection이 아니다. UNIQUE-only1/79로 기본안에 부적합. 822 ambiguous점은 겹침 flag를 보존하고 선택bbox 분석에 포함. Far-tail 확인만으로 min/P10 우위를 확정하지 않는다. 네 후보를 명시 선택 가능하게 두고 temporary 추천은 INSUFFICIENT_EVIDENCE. 다음 actual에는 same-frame GT bumper gap 평가 기록이 필요하다. [보고서](M3_B4C_GAP_CALIBRATION_2026-09-23.md).

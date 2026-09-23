@@ -1,3 +1,10 @@
+# 다음 행동 — same-frame GT gap 기록을 포함한 actual gap Shadow 계획 검토
+
+**평가 전용 same-frame GT bumper gap 기록을 최소 추가하는 actual single-lead gap Shadow 계획을 검토한다.** B4C는79frame의 sensor clearance를 계산했으나 GT0/79여서 temporary estimator를 선정하지 않았다. 추가 historical 복원/복잡한 offline milestone 없이 다음 승인 범위에서 GT와 네 후보 비교를 함께 확보하는 안이다. 이번 작업에서 adapter 수정·actual 실행은 하지 않았다. [근거](docs/M3_B4C_GAP_CALIBRATION_2026-09-23.md).
+
+---
+아래는 완료된 이전 다음 행동 기록이다.
+
 # 다음 행동 — 저장된 association point의 최소 gap 추정 방식 검토
 
 **B4B 저장 point를 사용해 lead 거리 대표값 선택과 혼입 처리의 최소 방식을 검토한다.** Actual association은79frame 반복관측PASS지만 lead-matched bbox 내부824점 중822ambiguous이며 depth최대59.8m다. 그대로production gap/FOLLOW에입력하지않는다. 추가CARLA/새confidence/calibration/Behavior를자동진행하지않는다. [결과](docs/M3_B4B_ACTUAL_ASSOCIATION_2026-09-23.md).
