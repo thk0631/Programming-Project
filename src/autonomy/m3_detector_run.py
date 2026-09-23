@@ -67,6 +67,9 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                 row['gt']=asdict(truth);row['evaluation']=sample;row['traffic']=traffic;rows.append(row)
                 evaluations.write(json_line(row));evaluations.flush()
                 result['collisions']=adapter.events()
+                if getattr(adapter,'gap_shadow',False) and adapter.gap_safety_violation():
+                    result.update(status='ABORTED',abort_reason='GAP_SHADOW_SAFETY_SUPERVISOR')
+                    adapter.emergency_brake();break
                 if decision.state=='ABORT':
                     result.update(status='ABORTED',abort_reason=decision.reason);break
                 if (result['collisions'] or margin<0 or abs(sample['cross_track_m'])>1 or sample['progress_m']<-.5

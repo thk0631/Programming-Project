@@ -24,7 +24,7 @@ WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440
 
 
 class M3DetectorAdapter(M3FrontAdapter):
-    def __init__(self, folder, front_folder, *, association=False):
+    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False):
         super().__init__(folder, front_folder)
         self.lead = None
         self.lead_collision = None
@@ -40,6 +40,8 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.lead_initial = None
         self.association_enabled = association
         self.association = None
+        self.gap_shadow = gap_shadow
+        self.lead_kmh = 15 if gap_shadow else 20
 
     def after_ego_prepare(self):
         ego = self._vehicle
@@ -111,8 +113,38 @@ class M3DetectorAdapter(M3FrontAdapter):
             lead_speed_mps=(velocity.x**2+velocity.y**2+velocity.z**2)**.5,
             camera_pose_source='frozen synchronous tick; snapshot lead + rigid camera transform',
             visibility_scope='geometric frustum only; no pixel occlusion inference')
+        if self.gap_shadow:
+            ego = self._snapshot.find(self._vehicle.id)
+            if ego is None:
+                raise RuntimeError('Same-frame ego GT snapshot missing')
+            self.gt_frames[self.clock().frame].update(self.gap_gt_record(ego, actor))
         if len(self.gt_frames) > 640:
             raise RuntimeError('GT diagnostic bound exceeded')
+
+    def gap_gt_record(self, ego, lead):
+        """Evaluation/supervision only; ActorSnapshots from the same world tick."""
+        e, l = ego.get_transform(), lead.get_transform()
+        def xyz(v): return (v.x, v.y, v.z)
+        def pose(t):
+            return dict(location_m=xyz(t.location), rotation_deg=(t.rotation.pitch,t.rotation.yaw,t.rotation.roll))
+        ew = [xyz(v) for v in self._vehicle.bounding_box.get_world_vertices(e)]
+        lw = [xyz(v) for v in self.lead.bounding_box.get_world_vertices(l)]
+        forward = xyz(e.get_forward_vector()); origin = xyz(e.location)
+        def longitudinal(p): return sum((v-o)*u for v,o,u in zip(p,origin,forward))
+        ef = max(map(longitudinal,ew)); lr = min(map(longitudinal,lw))
+        def boundary(s): return tuple(o+s*u for o,u in zip(origin,forward))
+        def speed(a): return sum(v*v for v in xyz(a.get_velocity()))**.5
+        return dict(ego_transform=pose(e),lead_transform=pose(l),ego_world_corners=ew,
+            lead_world_corners=lw,ego_forward=forward,ego_front_bumper=boundary(ef),
+            lead_rear_bumper=boundary(lr),bumper_position_semantics='longitudinal support planes on ego axis',
+            longitudinal_gt_gap_m=lr-ef,ego_gt_speed_mps=speed(ego),lead_gt_speed_mps=speed(lead))
+
+    def gap_safety_violation(self):
+        if not self.gap_shadow:
+            return False
+        gt = self.gt_frames[self.clock().frame]
+        # Evaluation-only conservative supervisor; never a cruise/gap input.
+        return gt['longitudinal_gt_gap_m'] <= 12
 
     def check_initial_lead(self):
         e = self._vehicle.get_transform(); l = self.lead.get_transform()
@@ -187,7 +219,7 @@ class M3DetectorAdapter(M3FrontAdapter):
     def start_observation(self, clock):
         window = self.bridge.start(self.scheduler,clock)
         self.lead.apply_control(self._carla.VehicleControl())
-        self.lead.enable_constant_velocity(self._carla.Vector3D(x=20/3.6))
+        self.lead.enable_constant_velocity(self._carla.Vector3D(x=self.lead_kmh/3.6))
         self.lead_moving = True
         self.phase = 'SHADOW_OBSERVATION'
         return window

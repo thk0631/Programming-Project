@@ -38,7 +38,9 @@ def environment_preflight():
     return result
 
 
-def execute(host,output,weights,*,association=False):
+def execute(host,output,weights,*,association=False,gap_shadow=False):
+    if gap_shadow and not association:
+        raise ValueError('Gap Shadow requires same-frame association')
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     os.environ['HF_HUB_OFFLINE']='1';os.environ['TRANSFORMERS_OFFLINE']='1'
     record=dict(run_id=output.name,status='FAIL',errors=[],started_at=now(),actual_attempts=0,
@@ -50,6 +52,16 @@ def execute(host,output,weights,*,association=False):
     if association:
         record['condition'].update(radar_role='same-frame Radar-camera bbox membership Shadow',
             association_confidence=.10,association_history_frames=64)
+    if gap_shadow:
+        record['condition'].update(lead_kmh=15,gap_shadow=True,gt_gap_role='evaluation/safety only',
+            gap_supervisor_min_m=12,ego_supervisor_max_mps=None)
+        # Nominal kinematics only, not a new speed cap/braking guarantee.
+        reserve=29.5-(20-15)/3.6*8
+        record['gap_safety_preflight']=dict(initial_min_m=29.5,nominal_closure_m=(20-15)/3.6*8,
+            ego_planned_mps=20/3.6,lead_planned_mps=15/3.6,
+            nominal_end_gap_m=reserve,existing_gap_supervisor_m=12,passed=reserve>12,
+            limitation='planned speeds only; existing gap/collision/lane/sensor supervision retained; no upper-speed guard')
+        if reserve<=12:raise RuntimeError('Gap Shadow nominal closing margin insufficient')
     observer=SessionObserver();adapter=None;before=None;result=None;rows=[];detections=[]
     def error(stage,exc):
         record['errors'].append(dict(stage=stage,type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc()))
@@ -69,7 +81,7 @@ def execute(host,output,weights,*,association=False):
         record['source_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('src','scripts','config') for p in (ROOT/folder).rglob('*') if p.suffix in ('.py','.json')}
         write_json(output/'plan.json',record)
-        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association);adapter.connect(host)
+        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association,gap_shadow=gap_shadow);adapter.connect(host)
         record['actual_attempts']=1
         result,rows=drive_shadow(adapter,config,output/'run',assessment,gate,weights)
     except (Exception,KeyboardInterrupt) as exc:error('preflight_or_run',exc)
@@ -157,6 +169,7 @@ if __name__=='__main__':
     p.add_argument('--host',required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--weights',type=Path,required=True)
     p.add_argument('--association',action='store_true',help='Enable minimal same-frame Radar-camera Shadow only')
-    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association)
+    p.add_argument('--gap-shadow',action='store_true',help='Evaluation-only same-frame GT geometry; lead 15 km/h')
+    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association,gap_shadow=a.gap_shadow)
     print(json.dumps(dict(status=r['status'],run_id=r['run_id'],errors=r['errors'])),flush=True)
     raise SystemExit(0 if r['status']=='RUNTIME_PASS_PENDING_SERVER_EXIT' else 1)

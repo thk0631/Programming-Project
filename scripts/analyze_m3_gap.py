@@ -62,7 +62,7 @@ def analyze(run, output):
     detections={d['camera_frame']:d for d in lines('detections.jsonl')}
     gt={r['frame']:r for r in load('gt-projection.json')}
     association=lines('radar-camera-association.jsonl')
-    assert len(association)==len(detections)==79
+    assert len(association)==len(detections)>0
     table=[]; point_table=[]; tails=[]; reasons=Counter()
     for a in association:
         frame=a['camera_frame'];d=detections[frame];truth=gt[frame]
@@ -75,6 +75,8 @@ def analyze(run, output):
         # Existing B4B has only 2D bbox + speed magnitude, never per-frame 3D GT.
         keys=('ego_world_corners','lead_world_corners','ego_forward')
         reference=gt_longitudinal_gap(*(truth[k] for k in keys)) if all(k in truth for k in keys) else None
+        if reference is not None and 'longitudinal_gt_gap_m' in truth:
+            assert math.isclose(reference,truth['longitudinal_gt_gap_m'],rel_tol=0,abs_tol=1e-9)
         if reference is None:reasons['SAME_FRAME_LEAD_3D_GEOMETRY_NOT_RECORDED']+=1
         all_clear=longitudinal_clearances([p['radar_local_xyz_m'] for p in hits],mount,corners)
         if all_clear:
@@ -85,16 +87,21 @@ def analyze(run, output):
                 max_adjacent_sorted_gap=max((b-a for a,b in zip(ordered,ordered[1:])),default=0),gt_gap_m=reference))
         for p,c in zip(hits,all_clear):
             point_table.append(dict(frame=frame,point_index=p['radar_detection_index'],clearance_m=c,
-                membership=p['status'],raw_depth_m=p['raw']['depth_m']))
+                membership=p['status'],raw_depth_m=p['raw']['depth_m'],
+                raw_radial_velocity_mps=p['raw']['velocity_mps'],
+                velocity_eligibility=a['radar_velocity_validity']))
         for subset in ('all_bbox_points','unique_only'):
             chosen=hits if subset=='all_bbox_points' else [p for p in hits if p['status']=='UNIQUE']
             for estimator in QUANTILES:
                 value=estimate_gap([p['radar_local_xyz_m'] for p in chosen],mount,corners,
                     estimator=estimator,camera_frame=frame,radar_frame=a['radar_frame'],
                     ambiguity_present=any(p['status']=='AMBIGUOUS' for p in chosen))
+                delta=value.gap_m-reference if value.gap_valid and reference is not None else None
                 table.append(dict(subset=subset,estimator=estimator,timestamp_s=a['camera_timestamp_s'],
                     selected_candidate_index=best['raw_detection_index'] if best else None,
-                    gt_best_iou=best_iou,**asdict(value),gt_gap_m=reference))
+                    gt_best_iou=best_iou,**asdict(value),gt_gap_m=reference,error_m=delta,
+                    abs_error_m=abs(delta) if delta is not None else None,
+                    ego_gt_speed_mps=truth.get('ego_gt_speed_mps'),lead_gt_speed_mps=truth.get('lead_gt_speed_mps')))
     comparisons=[]
     for subset in ('all_bbox_points','unique_only'):
         for estimator in QUANTILES:
@@ -107,7 +114,11 @@ def analyze(run, output):
                 error=errors([(r['gap_m'],r['gt_gap_m']) for r in valid]),
                 gap_distribution=distribution([r['gap_m'] for r in valid]),
                 cycle_change_distribution=distribution([r['absolute_change_m'] for r in jumps]),
-                largest_changes=sorted(jumps,key=lambda r:r['absolute_change_m'],reverse=True)[:3]))
+                largest_changes=sorted(jumps,key=lambda r:r['absolute_change_m'],reverse=True)[:3],
+                distance_bins=[dict(lower_m=lo,upper_m=hi,**errors(pairs))
+                    for lo,hi in ((0,20),(20,25),(25,30),(30,None))
+                    if (pairs := [(r['gap_m'],r['gt_gap_m']) for r in valid if r['gt_gap_m'] is not None
+                                  and lo<=r['gt_gap_m'] and (hi is None or r['gt_gap_m']<hi)])]))
     for name,rows in (('frame-estimates.csv',table),('points.csv',point_table),('tail-diagnostics.csv',tails)):
         with (output/name).open('w',newline='',encoding='utf-8') as f:
             if rows:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)

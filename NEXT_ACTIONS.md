@@ -1,3 +1,17 @@
+# 다음 행동 — 저장된 Radar radial velocity의 relative-speed 해석 검토
+
+**P10을임시Shadow후보로두고동일frame Radar radial velocity와GT속도로부호·투영관계를검토한다.** B4Dcorrected8s/79framePASS,minimum이상치보존,P10은production검증아님. 이번에는상대속도변환/FOLLOW/추가actual에착수하지않았다. [근거](docs/M3_B4D_CORRECTED_GAP_2026-09-23.md).
+
+---
+아래는완료된이전다음행동이다.
+
+# 다음 행동 — B4D safety supervisor 조건 검토
+
+**추가한6m/s상한이기존정상속도과도응답을차단한harness조건을검토한다.** Actual1회FAIL/45frame부분GT분석보존, 자동수정·재실행·relative-speed/FOLLOW확장없음. [직접원인과근거](docs/M3_B4D_ACTUAL_GAP_2026-09-23.md).
+
+---
+아래는이전다음행동기록이다.
+
 # 다음 행동 — same-frame GT gap 기록을 포함한 actual gap Shadow 계획 검토
 
 **평가 전용 same-frame GT bumper gap 기록을 최소 추가하는 actual single-lead gap Shadow 계획을 검토한다.** B4C는79frame의 sensor clearance를 계산했으나 GT0/79여서 temporary estimator를 선정하지 않았다. 추가 historical 복원/복잡한 offline milestone 없이 다음 승인 범위에서 GT와 네 후보 비교를 함께 확보하는 안이다. 이번 작업에서 adapter 수정·actual 실행은 하지 않았다. [근거](docs/M3_B4C_GAP_CALIBRATION_2026-09-23.md).

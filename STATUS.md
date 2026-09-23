@@ -1,3 +1,21 @@
+# 최신 실제 결과 — B4D corrected gap Shadow (2026-09-23)
+
+**M3-B4D CORRECTED ACTUAL GAP SHADOW PASS.** 새6m/s speed guard만제거(다른숫자교체없음),동일ego20/lead15조건actual1회8.000000119s완료. Processed79/GT79/Radar79/네후보79유효. Gapinitial29.997273→final26.182461m,min26.182461/max33.373403m. Collision/INVALID/GTfallback0,Sensor/GTstop1.000000015/1.050000016s,drain/cleanup/restoration/postactor0/serverexit0PASS.
+
+Minimum은frame9030에서−0.772536m과소추정/maxjump1.201775m으로채택보류. **Temporary Shadow 추천=P10 longitudinal clearance**(MAE0.027550/RMSE0.033880/P950.064769/max0.114139m),production=NOT_VERIFIED. 같은run평가용GT-bestbbox기준이며제어/leadselection연결없음. Originalgap-01FAIL/ABORTED/45frame기록62개hash보존. 관련102/WindowsWSL976PASS,이번수정3source파일만,미commit/staged0/Notion0. [전체비교·근거](docs/M3_B4D_CORRECTED_GAP_2026-09-23.md).
+
+---
+아래는최초FAIL및이전상태로보존한다.
+
+# 최신 실제 결과 — M3-B4D gap Shadow (2026-09-23)
+
+**M3-B4D ACTUAL GAP SHADOW FAIL / runtime ABORTED / actual1회.** 이번에추가한ego>6m/s safety supervisor가4.600000069s/frame15701에서6.028863942m/s를감지해중단. 당시gap30.255255m/collision0/INVALID0/association정상으로gap부족실패가아니다. 기존B4B성공run도max6.109467m/s였으므로기존과도응답을고려하지못한이번harness준비조건오류다. 기준수정·재주행없음.
+
+Same-frameGT/association45/45확보. 부분minimumMAE0.019951/RMSE0.025612/P950.052585/max0.078689m이나30m이상거리만확보되어temporary=INSUFFICIENT_EVIDENCE/production=NOT_VERIFIED. Cleanup/restoration/independentactor0/serverexit0PASS; 실제1s정지유지는미검증. 신규8포함관련102/Windows·WSL976PASS. B4Ccheckpoint2852c7bpush완료;B4D변경미commit/staged0. M2 COMPLETE/B4B PASS유지. [보고서](docs/M3_B4D_ACTUAL_GAP_2026-09-23.md).
+
+---
+아래는B4D실행전기록이다.
+
 # 최신 상태 — M3-B4C minimal gap offline calibration (2026-09-23)
 
 **INSUFFICIENT_EVIDENCE — same-frame GT gap 0/79, temporary estimator 미선정.** 기존79frame의 min/P10/P25/median clearance는79/79 계산 가능하나 lead 3D GT가 저장되지 않아 정확도 bias/MAE/RMSE/P95/max는 미측정이다. Initial29.997m를79frame GT로 재사용하지 않았다. UNIQUE-only1/79. 계산 기반 신규18/M3관련570/Windows·WSL각968 PASS(exit0). Actual CARLA/새 inference0. [결과와 누락 근거](docs/M3_B4C_GAP_CALIBRATION_2026-09-23.md).

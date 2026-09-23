@@ -338,3 +338,13 @@ Runtime18/18/exit0, INITIALIZING1/READY191/INVALID0/GTfallback0/collision0, Sens
 ## 2026-09-23 — M3-B4C GT 누락과 estimator 선택 보류
 
 Initial gap29.997m를79frame truth로 취급하지 않는다. GT-best Camera candidate는 평가용이며 production lead selection이 아니다. UNIQUE-only1/79로 기본안에 부적합. 822 ambiguous점은 겹침 flag를 보존하고 선택bbox 분석에 포함. Far-tail 확인만으로 min/P10 우위를 확정하지 않는다. 네 후보를 명시 선택 가능하게 두고 temporary 추천은 INSUFFICIENT_EVIDENCE. 다음 actual에는 same-frame GT bumper gap 평가 기록이 필요하다. [보고서](M3_B4C_GAP_CALIBRATION_2026-09-23.md).
+
+
+## 2026-09-23 — M3-B4D actual gap Shadow FAIL / harness guard
+
+B4C2852c7bcheckpoint push 후 same-frame GT 기록/lead15 mode 최소 추가。Actual1회4.6s에서새ego>6m/s감독ABORT(6.028864m/s, gap30.255255m). B4B정상max6.109467m/s이력을사전에반영하지못한harness조건오류; Controller/association성능실패아님. RuntimeFAIL/ABORTED원본보존, 재시도0. Partial45/45GT/association, minMAE0.019951m;30m이상만있어temporaryINSUFFICIENT_EVIDENCE. Cleanup/restoration/postactor0/serverexit0PASS, stop1s미검증. 관련102/WindowsWSL976PASS;fixture인자순서2error테스트수정로그보존. 원B4D55/B4B57/B3B4 55/unrelated53hash불변. 결과미commit/Notion0. 다음하나:6m/s감독조건검토. [보고서](M3_B4D_ACTUAL_GAP_2026-09-23.md).
+
+
+## 2026-09-23 — B4D corrected actual gap Shadow PASS
+
+6m/s신규상한은기존B4Bmax6.109467/M2N0max6.122784와충돌한harness제약이므로predicate제거/새숫자교체0. Adapter/runnerpreflight/test3파일만수정,관련102/WindowsWSL976PASS. Correctedgap-02actual1회8.000000119s/79Camera=Radar=GT,collisionINVALIDfallback0,stopdraincleanuprestorationactor0/serverexit0PASS. Originalgap-01FAIL62hash보존. Minimum−0.772536moutlier/maxjump1.201775로채택보류;P10MAE0.027550/RMSE0.033880/P950.064769/max0.114139m로temporaryShadow추천. Production/holdout아님,GT-bestbbox평가용. Gap26.182~33.373m,point1029전부ambiguous/startupeligible. 다음하나:저장radialvelocity의부호/투영검토. Actual추가0/relative-speed구현0/FOLLOW0/commitpush0/Notion0. [상세](M3_B4D_CORRECTED_GAP_2026-09-23.md).
