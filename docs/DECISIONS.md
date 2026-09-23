@@ -358,3 +358,24 @@ B4C2852c7bcheckpoint push 후 same-frame GT 기록/lead15 mode 최소 추가。A
 ## 2026-09-23 — M3-B4F actual gap + relative-speed Shadow
 
 **M3-B4F ACTUAL GAP + RELATIVE-SPEED SHADOW PASS.** Actual1회/8.000000119s/79 Camera=Radar=exact GT. P10 gap MAE0.027558/RMSE0.033897/P950.064769/max0.114139m; median relative-speed MAE0.033151/RMSE0.052912/P950.104473/max0.207109m/s, 부호79/79. Same-frame ego/lead GT velocity 벡터 평가 전용 기록. Collision/INVALID/GTfallback0, Sensor/GTstop1.000000015/1.050000016s, drain/cleanup/restoration/postactor0/serverexit0 PASS. 신규9/관련252/WindowsWSL996 PASS. B4Echeckpoint2a58354 push완료; B4F미commit. Production추정기NOT_VERIFIED/FOLLOW NOT_RUN, M2 COMPLETE유지. 전용PID24712 fresh→Town02명시load1회→19/19runtimePASS→independentasync/null/rendered/actor0→정상WM_CLOSEexit0. Source136hash/원FAIL55/corrected57/unrelated보존. 다음하나:GT-free LeadVehicleObservation 최소연결. [보고서](M3_B4F_ACTUAL_GAP_RELATIVE_SPEED_2026-09-23.md).
+
+## 2026-09-23 — B4G sensor-only 선택과 GT 평가 분리 / actual FAIL 보존
+
+GT 없는 typed selector로VehicleCandidate+same-frameRadar+sensorEgoState+정적Route/lane만 사용한다. Positive P10 nearest,1e-6m수치tie시confidence/support/index;geometry ambiguity유지/velocityeligible median. 정적map폭4m,기존Route.project재사용. Shadow age3.2s는64framehistory범위이며FOLLOW제어허용치가아니다. Validabsence와failure분리, GT evaluator는선택저장후읽고feedback없음. Actual79/79overlap만으로PASS하지않는다:frame7289의혼합지지/낮은IoU후보가3.832208m과소gap을생성했으므로성능FAIL/FOLLOW보류. 원runtime인프라PASS와최종성능판정분리, 자동수정·재주행없음. [근거](M3_B4G_SENSOR_ONLY_LEAD_2026-09-23.md).
+
+## 2026-09-23 — B4G NMS 단독 미채택
+
+Frame-local confidence-NMS(0.3/0.5/0.7)→기존nearestP10만시험했다. 실패후보는정상bbox와IoU0.047401,어떤후보와도max0.080552라강한중복이아니다. 따라서NMS가전반bbox정렬을개선해도frame7289거리이상치를제거하지못함. Threshold추가하향/새ad-hoc조건/GTfallback/추정기변경없이correctedselector선정과actual재시도준비를보류한다. NMSutility는offline분석에만있고runtime에는연결하지않음. [비교](M3_B4G_DUPLICATE_REPLAY_2026-09-23.md).
+
+## 2026-09-23 — B4G lane filter 단독 미채택
+
+Duplicate suppression=rejected as fix. Point-level corridor도nearhit가±2m안(offset−0.763361m)이어서해결하지못함. Far-tail제거만으로P10순위가달라져7289오차악화,7153에단일점후보선택새outlier. Lane폭축소/height/pixel/support-count/temporal조건을추가하지않고point-level lane relevance insufficient로기록. Estimator와productionselector는그대로유지. 다음후보는minimumRadar support/coherence gate하나이며이번에는구현하지않음. [근거](M3_B4G_POINT_LANE_REPLAY_2026-09-23.md).
+
+## 2026-09-23 — B4G temporary Shadow support≥6 추천
+
+Pointcount2~6만평가했다. ≥6이79/79retention과7289largefalse-near제거를함께충족하며평균/P95가B4F에근접. 다만max0.210600m는B4F0.114139m와동등하지않고same-run calibration이다. 더먼거리/가림의leadloss미검증이므로production기준아님. Gate는GT입력없으며기존bboxsupport를그대로세고P10/eligiblemedian불변. Duplicate suppression/lane filter/coherence동시적용0. Runtime연결/actual은다음승인후. [상세](M3_B4G_MIN_SUPPORT_2026-09-23.md).
+
+
+## 2026-09-23 — B4G support6 corrected actual Shadow
+
+**M3-B4G CORRECTED SENSOR-ONLY LEAD OBSERVATION SHADOW PASS.** Support6만runtime추가,actual1회8초/valid79/absence0/invalid0. GapMAE0.027588/RMSE0.036261/P950.071404/max0.139268m,relativeMAE0.033143m/s,maxgapjump0.530523m. 355candidate reject/GT overlap79;collision0/cleanup복원actor0/serverexit0. 관련651PASS,original63hash보존. Temporary support6 actual1회/production NOT_VERIFIED/FOLLOW NOT_RUN. Local checkpoint0068794;push자동승인차단/새변경미commit. [보고서](M3_B4G_CORRECTED_SENSOR_ONLY_LEAD_2026-09-23.md).

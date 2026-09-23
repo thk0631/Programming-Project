@@ -898,3 +898,24 @@ B4C2852c7bcheckpoint push 후 same-frame GT 기록/lead15 mode 최소 추가。A
 ## 2026-09-23 — M3-B4F actual gap + relative-speed Shadow
 
 **M3-B4F ACTUAL GAP + RELATIVE-SPEED SHADOW PASS.** Actual1회/8.000000119s/79 Camera=Radar=exact GT. P10 gap MAE0.027558/RMSE0.033897/P950.064769/max0.114139m; median relative-speed MAE0.033151/RMSE0.052912/P950.104473/max0.207109m/s, 부호79/79. Same-frame ego/lead GT velocity 벡터 평가 전용 기록. Collision/INVALID/GTfallback0, Sensor/GTstop1.000000015/1.050000016s, drain/cleanup/restoration/postactor0/serverexit0 PASS. 신규9/관련252/WindowsWSL996 PASS. B4Echeckpoint2a58354 push완료; B4F미commit. Production추정기NOT_VERIFIED/FOLLOW NOT_RUN, M2 COMPLETE유지. 전용PID24712 fresh→Town02명시load1회→19/19runtimePASS→independentasync/null/rendered/actor0→정상WM_CLOSEexit0. Source136hash/원FAIL55/corrected57/unrelated보존. 다음하나:GT-free LeadVehicleObservation 최소연결. [보고서](M3_B4F_ACTUAL_GAP_RELATIVE_SPEED_2026-09-23.md).
+
+## 2026-09-23 — M3-B4G sensor-only lead actual Shadow FAIL
+
+B4F f6165c7 checkpoint main push 후 sensor-only typed selector + 별도 GT evaluator 연결. 신규15/관련267/Windows·WSL1011 PASS; GT input/type/source 경계, same-frame sensor EgoState, nearest P10+route relevance, median/startup/absence/failure/tie 검증. Actual1회8.000000119s/79 validlead, overlap79/79이나frame7289 낮은IoU0.092453 bbox의5점에서19.689695m nearhit가P10을22.677373m로내림(GT26.509581m,error−3.832208m). GapMAE0.075827/RMSE0.432960/maxjump3.951513m;relativeMAE0.033145m/s. Infrastructure20/20 및stop/drain/cleanup/restoration/actor0/serverexit0 PASS, 최종selectionFAIL 분리. PID19632 fresh정상→Town02명시load1회→run1회→WM_CLOSEexit0; 추가run/튜닝0. B4F59/originalB4D55/correctedB4D57/unrelatedhash불변. B4G미commit/staged0/Notion0. 다음하나:저장frame7289의후보선택/relevance최소보완검토. [보고서](M3_B4G_SENSOR_ONLY_LEAD_2026-09-23.md).
+
+## 2026-09-23 — B4G duplicate suppression replay: no effective correction
+
+기존79frame no-suppression 전체selection exact재현. Confidence-ordered directNMS IoU0.3/0.5/0.7만비교,GT는evaluator전용. 문제candidate10↔GT-best1 bboxIoU0.047401/maxotherIoU0.080552로모든기준에서singleton유지. 셋모두gapmax3.832208m/frame7289선택동일. NMS0.3의GTIoU≥0.7은28→75frame으로개선하지만핵심outlier해소실패라채택안함. 신규8/관련275PASS(exit0),분석첫시도Routeyaw추가field TypeError는utility의xyz명시로해결. Productionselector/estimator변경0,actual/inference/commitpush/Notion0. OriginalFAIL원run63개hash보존. 다음하나:낮은IoU후보의혼합Radar지지구분최소기준검토. [보고서](M3_B4G_DUPLICATE_REPLAY_2026-09-23.md).
+
+## 2026-09-23 — B4G point-level lane relevance insufficient
+
+저장79frame/두규칙만비교,baseline79전체selection원본일치. SensorEgoState+정적Route+기존4m폭에서각Radar점투영. Frame7289nearhit clearance19.689695m/egox22.129597m/laneoffset−0.763361m로IN;far-tail만제거돼P10 22.677373→21.930454m/error−4.579127m. Bbox포함unique1166point중98제거,전체3992중1941제거. Frame7153에서support1 candidate31로바뀌어GTIoU0/maxerror6.435956m. OverallMAE0.165463/RMSE0.889480/P950.084302m,valid79/overlap78. 신규5포함관련133PASS(exit0),original63hash불변. Production/actual/inference/commitpush/Notion0. 다음하나:minimumRadar support/coherence gate검토(미구현). [보고서](M3_B4G_POINT_LANE_REPLAY_2026-09-23.md).
+
+## 2026-09-23 — B4G minimum support-only offline replay
+
+전체candidate1475개support/confidence/P10/selected집계;GT-best79개support min6/P57.9/P2510.5/median13/P7515/P9518.1/max22. 확정7289문제후보support5,lowIoU진단8개는support3~16으로GTidentity와구분. ≥2/3baseline동일,≥4/5outlier잔존,≥6은79/79lead유지하며7289candidate1/gap26.526934/error+0.017353m. GapMAE0.028157/RMSE0.039953/P950.066222/max0.210600m,relativeMAE0.033152m/s. 7153lanefilter실패는재현하지않고원래정상candidate8유지. 신규7포함관련135PASS(exit0),original63hash불변. Temporary Shadow minimum support6추천,production/runtime actual검증아님. 이번은utility/tests/docs만,actual/inference/commitpush/Notion0. 다음하나:승인후support6최소연결+correctedactual1회. [보고서](M3_B4G_MIN_SUPPORT_2026-09-23.md).
+
+
+## 2026-09-23 — B4G support6 corrected actual Shadow
+
+**M3-B4G CORRECTED SENSOR-ONLY LEAD OBSERVATION SHADOW PASS.** Support6만runtime추가,actual1회8초/valid79/absence0/invalid0. GapMAE0.027588/RMSE0.036261/P950.071404/max0.139268m,relativeMAE0.033143m/s,maxgapjump0.530523m. 355candidate reject/GT overlap79;collision0/cleanup복원actor0/serverexit0. 관련651PASS,original63hash보존. Temporary support6 actual1회/production NOT_VERIFIED/FOLLOW NOT_RUN. Local checkpoint0068794;push자동승인차단/새변경미commit. [보고서](M3_B4G_CORRECTED_SENSOR_ONLY_LEAD_2026-09-23.md).

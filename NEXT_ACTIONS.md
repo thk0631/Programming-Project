@@ -1,3 +1,10 @@
+# 다음 행동 — 최소 FOLLOW 연결과 안전 경계
+
+사용자 검토 후 sensor-only LeadVehicleObservation을 기존 FOLLOW에 최소 연결하고 control freshness/loss 안전 경계를 검증한다. 이번 실제 FOLLOW는 NOT_RUN.
+
+---
+아래는 이전 기록이다.
+
 # 다음 행동 — 최소support6 corrected B4G 1회 검증
 
 **승인 후 최소Radar support≥6만runtime에연결하고 corrected actual B4G sensor-only lead Shadow를정확히1회검증한다.** Runtime최소연결·회귀·preflight는아직미수행이며이번에는저장79frameoffline비교만했다. 추가coherence/중복제거/lanefilter/FOLLOW를함께넣지않는다. [근거](docs/M3_B4G_MIN_SUPPORT_2026-09-23.md).

@@ -61,7 +61,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         write_json(self.front_folder.parent/'sensor-lead-policy.json',dict(
             lane_width_m=wp.lane_width,road_id=wp.road_id,lane_id=wp.lane_id,
             geometry_source='static Route first point map query; sensor EgoState projection',
-            max_age_s=3.2,age_scope='existing 64-frame Shadow history bound; NOT a validated FOLLOW age',
+            minimum_radar_support=6,support_scope='temporary Shadow; production NOT_VERIFIED',max_age_s=3.2,age_scope='existing 64-frame Shadow history bound; NOT a validated FOLLOW age',
             rule='nearest positive P10; 1e-6 m numeric tie: confidence, support, frame-local index'))
 
     def consume_sensor_lead(self, ego=None, clock=None):
@@ -88,7 +88,7 @@ class M3DetectorAdapter(M3FrontAdapter):
                     tuple(LeadPoint(tuple(p['radar_local_xyz_m']),p['raw']['velocity_mps'],tuple(p['candidate_indices']),p['status']=='AMBIGUOUS') for p in a['points']),
                     eligible,a['reason'] if a['status']!='SUCCESS' else None)
                 chosen=select_lead(packet,e,self.sensor_lead_route,self.front_configs[1].mounting,self.sensor_lead_corners,
-                    lane_half_width_m=self.sensor_lead_lane_half_width,clock=self.sensor_lead_clock,max_age_s=3.2)
+                    lane_half_width_m=self.sensor_lead_lane_half_width,clock=self.sensor_lead_clock,max_age_s=3.2,minimum_support=6)
                 self.sensor_lead_rows.append(dict(camera_frame=f,radar_frame=a.get('radar_frame'),
                     timestamp_s=a['camera_timestamp_s'],sensor_ego=asdict(e),selection=asdict(chosen)))
 

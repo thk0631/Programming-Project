@@ -103,3 +103,22 @@ class SensorLeadTests(unittest.TestCase):
             adapter.consume_sensor_lead(ego,SimulationClock(1.,10))
             self.assertEqual(1,len(adapter.sensor_lead_rows))
             self.assertTrue(adapter.sensor_lead_rows[0]['selection']['observation']['stamp']['valid'])
+
+
+class MinimumSupportTests(SensorLeadTests):
+    def test_support_boundary(self):
+        for n in (5,6,7):
+            f=replace(self.frame,points=(P((22,0,0),-1,(0,),False),)*n)
+            r=self.choose(f,minimum_support=6)
+            self.assertEqual(n>=6,r.observation.exists)
+            self.assertTrue(r.observation.stamp.valid)
+    def test_near_rejected_far_selected(self):
+        f=replace(self.frame,candidates=self.frame.candidates+(C(1,'VEHICLE',.8,(0,0,10,10)),),
+            points=(P((12,0,0),-1,(0,),True),)*5+(P((22,0,0),-1,(1,),True),)*6)
+        r=self.choose(f,minimum_support=6)
+        self.assertEqual(1,r.candidate_index)
+        self.assertEqual(5,r.diagnostics['support_rejected'][0]['supporting_point_count'])
+    def test_failure_before_support(self):
+        r=self.choose(replace(self.frame,radar=None),minimum_support=6)
+        self.assertFalse(r.observation.stamp.valid)
+        self.assertEqual('MISSING_RADAR_FRAME',r.diagnostics['reason'])

@@ -1,3 +1,10 @@
+# 최신 실제 결과 — B4G corrected Shadow
+
+**M3-B4G CORRECTED SENSOR-ONLY LEAD OBSERVATION SHADOW PASS.** Support6만runtime추가,actual1회8초/valid79/absence0/invalid0. GapMAE0.027588/RMSE0.036261/P950.071404/max0.139268m,relativeMAE0.033143m/s,maxgapjump0.530523m. 355candidate reject/GT overlap79;collision0/cleanup복원actor0/serverexit0. 관련651PASS,original63hash보존. Temporary support6 actual1회/production NOT_VERIFIED/FOLLOW NOT_RUN. Local checkpoint0068794;push자동승인차단/새변경미commit. [보고서](docs/M3_B4G_CORRECTED_SENSOR_ONLY_LEAD_2026-09-23.md).
+
+---
+아래는 이전 기록이다.
+
 # 최신 오프라인 결과 — B4G minimum support 추천
 
 **Temporary Shadow minimum Radar support = 6 (offline recommendation).** Baseline/≥2~6만저장79frame재생. ≥6은validlead79/absence0/overlap79유지,frame7289오차−3.832208→+0.017353m. GapMAE0.028157/RMSE0.039953/P950.066222/max0.210600m. Frame7153은lanefilter없이기존정상선택유지. 신규7포함관련135PASS,original63hash불변. Gate는analysisutility에만존재/runtime미연결/correctedactual NOT_RUN/production NOT_VERIFIED. Duplicate suppression 및point-level lane relevance는insufficient로runtime미적용. OriginalB4GFAIL/M2 COMPLETE/B4F PASS유지.
