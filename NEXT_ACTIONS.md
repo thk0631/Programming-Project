@@ -1,3 +1,10 @@
+# 다음 행동 — FOLLOW 지속·반복검증 범위 결정
+
+기존 gain을 유지한 FOLLOW 지속·반복검증의 최소 범위를 결정한다. 이번 first integration은 PASS지만 FOLLOW37주기뿐이며 자동 추가실행·튜닝하지 않는다.
+
+---
+아래는 이전기록이다.
+
 # 다음 행동 — 최소 FOLLOW 연결과 안전 경계
 
 사용자 검토 후 sensor-only LeadVehicleObservation을 기존 FOLLOW에 최소 연결하고 control freshness/loss 안전 경계를 검증한다. 이번 실제 FOLLOW는 NOT_RUN.

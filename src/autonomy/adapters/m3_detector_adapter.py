@@ -28,7 +28,7 @@ WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440
 
 
 class M3DetectorAdapter(M3FrontAdapter):
-    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False, sensor_lead_shadow=False):
+    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False, sensor_lead_shadow=False,follow_control=False):
         super().__init__(folder, front_folder)
         self.lead = None
         self.lead_collision = None
@@ -46,6 +46,9 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.association = None
         self.gap_shadow = gap_shadow
         self.lead_kmh = 15 if gap_shadow else 20
+        self.follow_control = follow_control
+        self.initial_gap_m = 12. if follow_control else 30.
+        self.latest_sensor_lead = None
         self.sensor_lead_shadow = sensor_lead_shadow
         self.sensor_egos = OrderedDict()
         self.sensor_lead_rows = []
@@ -89,6 +92,7 @@ class M3DetectorAdapter(M3FrontAdapter):
                     eligible,a['reason'] if a['status']!='SUCCESS' else None)
                 chosen=select_lead(packet,e,self.sensor_lead_route,self.front_configs[1].mounting,self.sensor_lead_corners,
                     lane_half_width_m=self.sensor_lead_lane_half_width,clock=self.sensor_lead_clock,max_age_s=3.2,minimum_support=6)
+                self.latest_sensor_lead = chosen
                 self.sensor_lead_rows.append(dict(camera_frame=f,radar_frame=a.get('radar_frame'),
                     timestamp_s=a['camera_timestamp_s'],sensor_ego=asdict(e),selection=asdict(chosen)))
 
@@ -96,7 +100,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         ego = self._vehicle
         wp = self._road_map.get_waypoint(ego.get_transform().location)
         xs = [p.x for p in ego.bounding_box.get_local_vertices()]
-        candidates = wp.next(30. + max(xs)-min(xs))
+        candidates = wp.next(self.initial_gap_m + max(xs)-min(xs))
         if len(candidates) != 1:
             raise MountBlocked('Ambiguous lead lane continuation')
         target = candidates[0]
@@ -190,7 +194,9 @@ class M3DetectorAdapter(M3FrontAdapter):
             **velocity_reference(xyz(ego.get_velocity()),xyz(lead.get_velocity()),forward))
 
     def gap_safety_violation(self):
-        if not self.gap_shadow:
+        if not self.gap_shadow or getattr(self,'follow_control',False):
+            # 12m was a Shadow-only cruise guard. FOLLOW uses sensor Behavior
+            # safety; GT gap is logged for evaluation, never a target input.
             return False
         gt = self.gt_frames[self.clock().frame]
         # Evaluation-only conservative supervisor; never a cruise/gap input.
@@ -206,10 +212,10 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.lead_initial = dict(ego_id=self._vehicle.id,lead_id=self.lead_id,
             ego_blueprint=self._vehicle.type_id,lead_blueprint=self.lead.type_id,
             ego_road_lane=[ew.road_id,ew.lane_id],lead_road_lane=[lw.road_id,lw.lane_id],
-            bumper_gap_m=gap,requested_gap_m=30.,initial_condition_tolerance_m=.5,
+            bumper_gap_m=gap,requested_gap_m=self.initial_gap_m,initial_condition_tolerance_m=.5,
             frame=self.clock().frame,timestamp_s=self.clock().timestamp_s)
         write_json(self.front_folder.parent/'lead-initial.json',self.lead_initial)
-        if (ew.road_id,ew.lane_id) != (lw.road_id,lw.lane_id) or not 29.5 <= gap <= 30.5:
+        if (ew.road_id,ew.lane_id) != (lw.road_id,lw.lane_id) or not self.initial_gap_m-.5 <= gap <= self.initial_gap_m+.5:
             raise MountBlocked('Initial lead geometry outside predeclared condition')
 
     def gpu_sample(self, label):

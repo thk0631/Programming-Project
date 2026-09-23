@@ -1,0 +1,70 @@
+"""First sensor FOLLOW integration; unchanged Behavior/Controller, no GT input."""
+from dataclasses import asdict
+from .behavior import BehaviorConfig, decide
+from .controller import Controller, endpoint_target
+from .m2_readiness import brake_candidate
+from .m3_world import ObservationTimingPolicy
+from .m3_sensor_lead import LeadSelection
+from .types import (Behavior, EgoState, MotionTarget, RouteProgress, Signal,
+                    Source, Stamp, TrafficSignalObservation, WorldState)
+
+# B4G observed publication age <=0.10s + nominal detector period0.10s
+# + one control period0.05s. Temporary first-run bound, not production latency.
+TIMING = ObservationTimingPolicy(max_age_s=.25, max_skew_s=.25)
+
+
+class SensorFollowControl:
+    def __init__(self, route, controller):
+        self.route, self.controller = route, controller
+        self.hint = 0
+        self.started = None
+        self.seen = False
+        self.abort_reason = None
+        self.world = None
+
+    def step(self, ego, selection, clock):
+        if type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED):
+            raise TypeError('Only sensor-derived EgoState is accepted')
+        if type(selection) not in (LeadSelection, type(None)):
+            raise TypeError('Typed sensor selection only; no GT mapping')
+        if self.started is None:self.started=clock.timestamp_s
+        reason=None;age=None
+        if selection is None:
+            reason='MISSING_LEAD_OBSERVATION'
+        else:
+            obs=selection.observation; proof=selection.evidence
+            age=clock.timestamp_s-obs.stamp.timestamp_s
+            stamps=[o.stamp for o in proof.origins]
+            if not proof.coverage_valid or proof.invalid_reason or not obs.stamp.valid:
+                reason='INVALID_LEAD_OBSERVATION'
+            elif obs.stamp.source not in (Source.SENSOR,Source.DERIVED) or len(stamps)<2 or any(s.source is not Source.SENSOR for s in stamps):
+                reason='NON_SENSOR_LEAD_LINEAGE'
+            elif not all(s.fresh(clock.timestamp_s,TIMING.max_age_s,clock.frame) for s in [obs.stamp,*stamps]):
+                reason='STALE_OR_FUTURE_LEAD_OBSERVATION'
+            elif max(s.timestamp_s for s in stamps)-min(s.timestamp_s for s in stamps)>TIMING.max_skew_s:
+                reason='LEAD_TIME_SKEW'
+        waiting=selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
+        if self.abort_reason or reason:
+            if not waiting and not self.abort_reason:self.abort_reason=reason
+            target=MotionTarget(None,0.,True,Behavior.EMERGENCY_STOP,
+                (self.abort_reason or 'WAITING_FOR_FIRST_SENSOR_OBSERVATION',),
+                Stamp(Source.DERIVED,clock.timestamp_s,clock.frame,True))
+            command=brake_candidate(clock)
+        else:
+            self.seen=True
+            projection=self.route.project(ego.position,self.hint);self.hint=projection.segment
+            route=RouteProgress(self.route.at(projection.s+4.+.3*ego.speed_mps),
+                min(1.,max(0.,projection.s/self.route.length)),False,ego.stamp)
+            # Signal Behavior explicitly disabled for this single-lead scenario.
+            # This is a scenario scope declaration, NOT camera signal perception.
+            signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,ego.stamp)
+            self.world=WorldState(ego,selection.observation,signal,route,ego.stamp)
+            target=endpoint_target(decide(self.world,BehaviorConfig()),self.route.length-projection.s)
+            if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+            command=self.controller.step(ego,target,.05)
+        return command,dict(behavior=target.behavior.value,target=asdict(target),
+            observation_status='WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
+            observation=asdict(selection.observation) if selection else None,
+            observation_age_s=age,abort_reason=self.abort_reason,
+            controller_input_origin='SENSOR_ONLY',signal_mode='DISABLED_BY_SCENARIO',
+            freshness_bound_s=TIMING.max_age_s)
