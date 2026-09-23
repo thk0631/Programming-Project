@@ -19,13 +19,16 @@ from ..m3_vehicle_detection import CandidatePolicy, DetectorMetadata
 from ..m3_cleanup_audit import cleanup_audit, CATEGORIES
 from ..m3_radar_camera import RadarCameraShadow
 from ..m3_gap_velocity_shadow import evaluate_frames, velocity_reference
+from ..m3_sensor_lead import LeadCandidate, LeadPoint, SensorLeadFrame, select_lead
+from ..sensor_contract import MeasurementOrigin
+from ..types import Source, Stamp
 
 
 WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d'
 
 
 class M3DetectorAdapter(M3FrontAdapter):
-    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False):
+    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False, sensor_lead_shadow=False):
         super().__init__(folder, front_folder)
         self.lead = None
         self.lead_collision = None
@@ -43,6 +46,51 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.association = None
         self.gap_shadow = gap_shadow
         self.lead_kmh = 15 if gap_shadow else 20
+        self.sensor_lead_shadow = sensor_lead_shadow
+        self.sensor_egos = OrderedDict()
+        self.sensor_lead_rows = []
+        self.sensor_lead_clock = None
+
+    def configure_sensor_lead(self, route):
+        # Static map geometry and ego body geometry, never lead/GT state.
+        self.sensor_lead_route = route
+        p = route.points[0]
+        wp = self._road_map.get_waypoint(self._carla.Location(x=p.x_m,y=-p.y_m,z=p.z_m))
+        self.sensor_lead_lane_half_width = wp.lane_width/2
+        self.sensor_lead_corners = json.loads((self.front_folder/'config.json').read_text())['bounding_box_corners']
+        write_json(self.front_folder.parent/'sensor-lead-policy.json',dict(
+            lane_width_m=wp.lane_width,road_id=wp.road_id,lane_id=wp.lane_id,
+            geometry_source='static Route first point map query; sensor EgoState projection',
+            max_age_s=3.2,age_scope='existing 64-frame Shadow history bound; NOT a validated FOLLOW age',
+            rule='nearest positive P10; 1e-6 m numeric tie: confidence, support, frame-local index'))
+
+    def consume_sensor_lead(self, ego=None, clock=None):
+        if clock is not None:
+            self.sensor_lead_clock = clock
+        if ego is not None:
+            self.sensor_egos[ego.stamp.frame] = ego
+            if len(self.sensor_egos)>640:
+                raise RuntimeError('Sensor EgoState history bound exceeded')
+        with self.bridge.lock:
+            if self.scheduler is not None:
+                self.association.consume(self.scheduler.results())
+            for a in self.association.records()[len(self.sensor_lead_rows):]:
+                f=a['camera_frame']; e=self.sensor_egos.get(f)
+                if e is None:
+                    raise RuntimeError('Same-frame sensor EgoState missing; no GT/latest fallback')
+                camera=MeasurementOrigin(a['camera_sensor_id'],Stamp(Source.SENSOR,a['camera_timestamp_s'],f,True))
+                radar=MeasurementOrigin(a['radar_sensor_id'],Stamp(Source.SENSOR,a['radar_timestamp_s'],a['radar_frame'],True)) if 'radar_frame' in a else None
+                validity=a.get('radar_velocity_validity',{})
+                eligible=all(validity.get(k) is True for k in ('startup_eligible','raw_packet_valid','raw_velocity_field_valid')) and validity.get('stamp',{}).get('valid') is True
+                # The validated upstream VehicleCandidate contract only emits VEHICLE.
+                packet=SensorLeadFrame(camera,radar,
+                    tuple(LeadCandidate(c['raw_detection_index'],'VEHICLE',c['confidence'],tuple(c['bbox_xyxy_px'])) for c in a['candidates']),
+                    tuple(LeadPoint(tuple(p['radar_local_xyz_m']),p['raw']['velocity_mps'],tuple(p['candidate_indices']),p['status']=='AMBIGUOUS') for p in a['points']),
+                    eligible,a['reason'] if a['status']!='SUCCESS' else None)
+                chosen=select_lead(packet,e,self.sensor_lead_route,self.front_configs[1].mounting,self.sensor_lead_corners,
+                    lane_half_width_m=self.sensor_lead_lane_half_width,clock=self.sensor_lead_clock,max_age_s=3.2)
+                self.sensor_lead_rows.append(dict(camera_frame=f,radar_frame=a.get('radar_frame'),
+                    timestamp_s=a['camera_timestamp_s'],sensor_ego=asdict(e),selection=asdict(chosen)))
 
     def after_ego_prepare(self):
         ego = self._vehicle
@@ -315,6 +363,16 @@ class M3DetectorAdapter(M3FrontAdapter):
                 with (folder/'radar-camera-association.jsonl').open('x') as stream:
                     for row in self.association.records():stream.write(json_line(row))
                 write_json(folder/'radar-camera-summary.json',self.association.summary())
+        if self.sensor_lead_shadow:
+            self.consume_sensor_lead()
+            # Persist sensor decisions BEFORE the independent GT evaluator reads them.
+            with (folder/'sensor-lead-observations.jsonl').open('x') as stream:
+                for row in self.sensor_lead_rows:stream.write(json_line(row))
+            from ..m3_sensor_lead_evaluation import evaluate_sensor_leads
+            evaluated,summary=evaluate_sensor_leads(self.sensor_lead_rows,self.gt_frames)
+            with (folder/'sensor-lead-evaluation.jsonl').open('x') as stream:
+                for row in evaluated:stream.write(json_line(row))
+            write_json(folder/'sensor-lead-summary.json',summary)
         if self.scheduler is not None:
             for item in self.scheduler.results():
                 frame = item.detection.origin.stamp.frame if item.detection.origin else None

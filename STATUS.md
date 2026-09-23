@@ -1,3 +1,39 @@
+# 최신 오프라인 결과 — B4G minimum support 추천
+
+**Temporary Shadow minimum Radar support = 6 (offline recommendation).** Baseline/≥2~6만저장79frame재생. ≥6은validlead79/absence0/overlap79유지,frame7289오차−3.832208→+0.017353m. GapMAE0.028157/RMSE0.039953/P950.066222/max0.210600m. Frame7153은lanefilter없이기존정상선택유지. 신규7포함관련135PASS,original63hash불변. Gate는analysisutility에만존재/runtime미연결/correctedactual NOT_RUN/production NOT_VERIFIED. Duplicate suppression 및point-level lane relevance는insufficient로runtime미적용. OriginalB4GFAIL/M2 COMPLETE/B4F PASS유지.
+
+[분포·2~6비교·추천한계](docs/M3_B4G_MIN_SUPPORT_2026-09-23.md).
+
+---
+아래는 이전 분석 기록이다.
+
+# 최신 오프라인 결과 — B4G point-level lane relevance
+
+**point-level lane relevance insufficient.** 기존lane폭4m/±2m와sensorEgoState/Route projection만재사용한79frame비교. Frame7289 nearhit의route offset−0.763361m는corridor내부여서유지되고far-tail만제거돼P10오차−3.832208→−4.579127m로악화. Frame7153에도새6.435956m오차발생. Filter MAE0.165463/RMSE0.889480m,correctedselector미선정/actual준비보류. 신규5포함관련133PASS,original63hash불변,production/CARLA/inference/commitpush0. Duplicate suppression=rejected as fix. Original B4G FAIL/M2 COMPLETE/B4F PASS유지.
+
+[점별5+15표·79frame비교](docs/M3_B4G_POINT_LANE_REPLAY_2026-09-23.md).
+
+---
+아래는 이전 분석 기록이다.
+
+# 최신 오프라인 결과 — B4G duplicate suppression 비교
+
+**Duplicate suppression 0.3/0.5/0.7 replay 완료; 유효한 corrected selector 미선정.** 저장79frame baseline 전체selection동일 재현. 문제candidate10과GT-bestcandidate1의bbox IoU0.047401, 다른모든candidate와도max0.080552여서세threshold모두문제후보유지. Gap maxerror3.832208m해소실패,corrected actual준비보류. 신규8/관련275PASS,productionselector/P10/median변경0,CARLA/inference0. OriginalB4GFAIL/인프라20/20PASS/원run63hash보존. Temporary corrected selector=INSUFFICIENT_EVIDENCE, production=NOT_VERIFIED. M2 COMPLETE/B4F PASS유지.
+
+[79frame비교·원인·범위](docs/M3_B4G_DUPLICATE_REPLAY_2026-09-23.md).
+
+---
+아래는 이전 실제 실행 기록이다.
+
+# 최신 실제 결과 — M3-B4G sensor-only lead Shadow
+
+**M3-B4G SENSOR-ONLY LEAD OBSERVATION SHADOW FAIL.** Actual1회/8.000000119s/79 same-frame, valid lead79/absence0/invalid0. GT bbox overlap79/79이지만 frame7289의 혼합 Radar 지지 후보 선택으로 gap max error3.832208m/maxjump3.951513m; 안정적인 lead 선택 PASS 아님. Gap MAE0.075827/RMSE0.432960m, relative-speed MAE0.033145m/s. Runtime infrastructure20/20·collision/INVALID/fallback0·stop/drain/cleanup/restoration/postactor0/serverexit0은 PASS이며 원본 status를 덮어쓰지 않았다. 신규15/관련267/WindowsWSL1011 PASS. B4Fcheckpoint f6165c7 push완료; B4G미commit/staged0. Production estimators NOT_VERIFIED / FOLLOW NOT_RUN. M2 COMPLETE 및 curve1회PASS 유지.
+
+[실패 frame·수치·GT 격리·원본 보존](docs/M3_B4G_SENSOR_ONLY_LEAD_2026-09-23.md).
+
+---
+아래는 이전 단계 기록이다.
+
 # 최신 실제 결과 — M3-B4F gap + relative-speed Shadow
 
 **M3-B4F ACTUAL GAP + RELATIVE-SPEED SHADOW PASS.** Actual1회/8.000000119s/79 Camera=Radar=exact GT. P10 gap MAE0.027558/RMSE0.033897/P950.064769/max0.114139m; median relative-speed MAE0.033151/RMSE0.052912/P950.104473/max0.207109m/s, 부호79/79. Same-frame ego/lead GT velocity 벡터 평가 전용 기록. Collision/INVALID/GTfallback0, Sensor/GTstop1.000000015/1.050000016s, drain/cleanup/restoration/postactor0/serverexit0 PASS. 신규9/관련252/WindowsWSL996 PASS. B4Echeckpoint2a58354 push완료; B4F미commit. Production추정기NOT_VERIFIED/FOLLOW NOT_RUN, M2 COMPLETE유지.

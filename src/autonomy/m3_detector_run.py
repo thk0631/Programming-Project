@@ -27,6 +27,8 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
         env=adapter.prepare(config,0,True); result['environment']=env
         if env['map']!='Town02' or not env['collision_listening']:
             raise RuntimeError('Wrong environment or collision sensor')
+        if getattr(adapter,'sensor_lead_shadow',False):
+            adapter.configure_sensor_lead(route)
         stage='model_load_and_warmup'
         adapter.load_and_warm(weights)
         start=adapter.clock()
@@ -40,6 +42,8 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                 clock,g,i,raw=adapter.advance_sensors()
                 cycle=control.step(None if raw['collector_violation'] else g,None if raw['collector_violation'] else i,clock)
                 decision=cycle.decision
+                if getattr(adapter,'sensor_lead_shadow',False):
+                    adapter.consume_sensor_lead(decision.ego,clock)
                 if decision.state=='READY' and window is None:
                     window=adapter.start_observation(clock)
                     result['shadow_start']=asdict(clock)

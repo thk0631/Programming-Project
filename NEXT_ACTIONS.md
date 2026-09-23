@@ -1,3 +1,31 @@
+# 다음 행동 — 최소support6 corrected B4G 1회 검증
+
+**승인 후 최소Radar support≥6만runtime에연결하고 corrected actual B4G sensor-only lead Shadow를정확히1회검증한다.** Runtime최소연결·회귀·preflight는아직미수행이며이번에는저장79frameoffline비교만했다. 추가coherence/중복제거/lanefilter/FOLLOW를함께넣지않는다. [근거](docs/M3_B4G_MIN_SUPPORT_2026-09-23.md).
+
+---
+아래는 완료된 이전 다음 행동이다.
+
+# 다음 행동 — 최소 Radar support/coherence gate 검토
+
+**저장된 B4G evidence에서 minimum Radar support/coherence gate 하나를 검토한다.** Nearhit도기존lane corridor안이므로lane폭축소나추가조건을넣지않았다. 이번gate는아직구현하지않았으며correctedactual/FOLLOW는보류한다. [근거](docs/M3_B4G_POINT_LANE_REPLAY_2026-09-23.md).
+
+---
+아래는 완료된 이전 다음 행동이다.
+
+# 다음 행동 — 혼합 Radar 지지 후보 구분 기준 검토
+
+**저장된 frame7289에서 낮은-IoU 후보에 혼입된 Radar 지지를 sensor-only로 구분할 최소 선택 기준 하나를 검토한다.** Duplicate suppression만으로큰gap이상치가해소되지않아corrected actual/FOLLOW는보류한다. [근거](docs/M3_B4G_DUPLICATE_REPLAY_2026-09-23.md).
+
+---
+아래는 완료된 이전 다음 행동이다.
+
+# 다음 행동 — sensor-only lead 선택 이상치 검토
+
+**저장된 B4G frame7289의 혼합 Radar 지지를 허용한 후보 선택·route relevance의 최소 보완안을 검토한다.** Actual1회 결과를 보존했으며 자동 수정·재주행은 하지 않는다. FOLLOW closed-loop 진입은 보류한다. [원인과 근거](docs/M3_B4G_SENSOR_ONLY_LEAD_2026-09-23.md).
+
+---
+아래는 완료된 이전 다음 행동이다.
+
 # 다음 행동 — LeadVehicleObservation 최소 연결
 
 **GT를 판단 입력에서 제외하고 P10 gap + median relative speed를 LeadVehicleObservation에 최소 연결한다.** 이번 actual79frame 비교는 PASS이나 GT-best bbox는 평가 전용이다. Sensor-only in-path 선택과 source/frame/validity/freshness 경계를 유지한다. 이번 작업에서 FOLLOW 구현·실제 제어·추가run은 하지 않았다. [근거](docs/M3_B4F_ACTUAL_GAP_RELATIVE_SPEED_2026-09-23.md).

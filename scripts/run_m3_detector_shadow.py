@@ -38,7 +38,9 @@ def environment_preflight():
     return result
 
 
-def execute(host,output,weights,*,association=False,gap_shadow=False):
+def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead_shadow=False):
+    if sensor_lead_shadow and not gap_shadow:
+        raise ValueError('Sensor lead Shadow requires gap Shadow')
     if gap_shadow and not association:
         raise ValueError('Gap Shadow requires same-frame association')
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
@@ -64,6 +66,9 @@ def execute(host,output,weights,*,association=False,gap_shadow=False):
             nominal_end_gap_m=reserve,existing_gap_supervisor_m=12,passed=reserve>12,
             limitation='planned speeds only; existing gap/collision/lane/sensor supervision retained; no upper-speed guard')
         if reserve<=12:raise RuntimeError('Gap Shadow nominal closing margin insufficient')
+    if sensor_lead_shadow:
+        record['condition'].update(sensor_lead_shadow=True,lead_selection='sensor-only nearest positive P10 + Route relevance',
+            selection_gt_feedback=False,follow_control=False)
     observer=SessionObserver();adapter=None;before=None;result=None;rows=[];detections=[]
     def error(stage,exc):
         record['errors'].append(dict(stage=stage,type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc()))
@@ -83,7 +88,7 @@ def execute(host,output,weights,*,association=False,gap_shadow=False):
         record['source_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('src','scripts','config') for p in (ROOT/folder).rglob('*') if p.suffix in ('.py','.json')}
         write_json(output/'plan.json',record)
-        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association,gap_shadow=gap_shadow);adapter.connect(host)
+        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association,gap_shadow=gap_shadow,sensor_lead_shadow=sensor_lead_shadow);adapter.connect(host)
         record['actual_attempts']=1
         result,rows=drive_shadow(adapter,config,output/'run',assessment,gate,weights)
     except (Exception,KeyboardInterrupt) as exc:error('preflight_or_run',exc)
@@ -116,6 +121,8 @@ def execute(host,output,weights,*,association=False,gap_shadow=False):
                 detections=adapter.finalize_shadow()
                 if gap_shadow:
                     record['gap_relative_speed']=json.loads((output/'gap-relative-speed-summary.json').read_text())
+                if sensor_lead_shadow:
+                    record['sensor_lead']=json.loads((output/'sensor-lead-summary.json').read_text())
                 if association and adapter.association is not None:
                     record['association']=adapter.association.summary()
                 record['scheduler']=adapter.scheduler.summary() if adapter.scheduler else None
@@ -159,6 +166,9 @@ def execute(host,output,weights,*,association=False,gap_shadow=False):
             if gap_shadow:
                 comparison=record.get('gap_relative_speed',{})
                 record['checks']['gap_relative_speed_same_frame']=comparison.get('comparison_complete') is True and comparison.get('frames')==counts.get('processed')
+            if sensor_lead_shadow:
+                lead=record.get('sensor_lead',{})
+                record['checks']['sensor_lead_complete']=lead.get('frames')==counts.get('processed') and lead.get('invalid_frames')==0
             record['evidence_bytes_before_result']=sum(p.stat().st_size for p in output.rglob('*') if p.is_file())
             record['checks']['budget']=record['evidence_bytes_before_result']<TOTAL_BUDGET-1024*1024  # reserve result overhead
             if not record['errors'] and result and not result['errors'] and all(record['checks'].values()):
@@ -177,6 +187,7 @@ if __name__=='__main__':
     p.add_argument('--weights',type=Path,required=True)
     p.add_argument('--association',action='store_true',help='Enable minimal same-frame Radar-camera Shadow only')
     p.add_argument('--gap-shadow',action='store_true',help='Evaluation-only same-frame GT geometry; lead 15 km/h')
-    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association,gap_shadow=a.gap_shadow)
+    p.add_argument('--sensor-lead-shadow',action='store_true')
+    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association,gap_shadow=a.gap_shadow,sensor_lead_shadow=a.sensor_lead_shadow)
     print(json.dumps(dict(status=r['status'],run_id=r['run_id'],errors=r['errors'])),flush=True)
     raise SystemExit(0 if r['status']=='RUNTIME_PASS_PENDING_SERVER_EXIT' else 1)
