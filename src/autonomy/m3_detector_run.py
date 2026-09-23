@@ -50,6 +50,11 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
             for step in range(600):
                 stage='control'
                 if time.monotonic()-wall>180:raise TimeoutError('Shadow wall deadline')
+                if follow_mode and getattr(adapter,'sensor_lead_shadow',False):
+                    # Consume already-completed perception before another blocking
+                    # simulation advance. Keep the post-advance poll for arrivals
+                    # during tick/ego collection; never restamp old measurements.
+                    adapter.consume_sensor_lead(None,adapter.clock())
                 if stopped_lead and window and not ended:
                     from .m3_stopped_lead import DECEL_START_S
                     prior=adapter.clock()
