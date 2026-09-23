@@ -26,6 +26,20 @@ from autonomy.runner import diagnostic_proof,DIAGNOSTIC_PATH
 from run_m3_front_shadow import baseline,front_assessment
 
 
+def continuous_follow_duration(rows):
+    """Observed first-to-last simulation time, reset at every non-FOLLOW cycle."""
+    start=None; longest=0.
+    for row in rows:
+        if (row.get('follow') or {}).get('behavior')!='FOLLOW':
+            start=None
+            continue
+        timestamp=row['clock']['timestamp_s']
+        if start is None:
+            start=timestamp
+        longest=max(longest,timestamp-start)
+    return longest
+
+
 def environment_preflight():
     import carla
     import torch
@@ -38,7 +52,12 @@ def environment_preflight():
     return result
 
 
-def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead_shadow=False,follow_control=False):
+def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead_shadow=False,follow_control=False,initial_gap_m=None,observation_s=8.):
+    if observation_s not in (8.,10.) or (observation_s!=8. and not follow_control):
+        raise ValueError('Only approved FOLLOW window change')
+    if initial_gap_m is not None and (not follow_control or initial_gap_m not in (10.,12.)):
+        raise ValueError('Only approved FOLLOW initial gaps')
+    follow_gap=12. if initial_gap_m is None else initial_gap_m
     if follow_control and not sensor_lead_shadow:
         raise ValueError('FOLLOW requires sensor-only LeadVehicleObservation')
     if sensor_lead_shadow and not gap_shadow:
@@ -50,7 +69,7 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
     record=dict(run_id=output.name,status='FAIL',errors=[],started_at=now(),actual_attempts=0,
         positive_vehicle_detection_observed='NO',production_detector_accuracy='NOT_VERIFIED',
         condition=dict(map='Town02',profile='N0',seed=2042,ego_kmh=20,lead_kmh=20,offset_m=0,
-            bumper_gap_m=30,dt_s=.05,sensor_tick_s=0,observation_s=8.,warmup_iterations=10,
+            bumper_gap_m=30,dt_s=.05,sensor_tick_s=0,observation_s=observation_s,warmup_iterations=10,
             raw_collection_confidence=.05,gt_role='same-frame evaluation/supervision only',
             radar_role='raw + B2D startup only; no fusion',budget_bytes=TOTAL_BUDGET))
     if association:
@@ -73,12 +92,12 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
             selection_gt_feedback=False,follow_control=False)
     if follow_control:
         from autonomy.m3_follow import TIMING
-        record['condition'].update(follow_control=True,bumper_gap_m=12.,gap_supervisor_min_m=None,
+        record['condition'].update(follow_control=True,bumper_gap_m=follow_gap,gap_supervisor_min_m=None,
             signal_behavior='disabled scenario',freshness_s=TIMING.max_age_s,minimum_radar_support=6)
-        record['gap_safety_preflight']=dict(initial_min_m=11.5,follow_entry_gap_m=3+1.5*20/3.6,
+        record['gap_safety_preflight']=dict(initial_min_m=follow_gap-.5,follow_entry_gap_m=3+1.5*20/3.6,
             lead_kmh=15,standstill_gap_m=3,closure_during_age_m=(6.123-15/3.6)*TIMING.max_age_s,
             relative_braking_distance_m=(6.123-15/3.6)**2/(2*2),
-            passed=11.5>3+(6.123-15/3.6)*TIMING.max_age_s+(6.123-15/3.6)**2/(2*2),
+            passed=follow_gap-.5>3+(6.123-15/3.6)*TIMING.max_age_s+(6.123-15/3.6)**2/(2*2),
             limitation='kinematic planning check using known transient envelope and existing Behavior deceleration; not a braking guarantee; no GT gap input')
         if not record['gap_safety_preflight']['passed']:raise RuntimeError('FOLLOW planning margin failed')
     observer=SessionObserver();adapter=None;before=None;result=None;rows=[];detections=[]
@@ -100,7 +119,7 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
         record['source_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('src','scripts','config') for p in (ROOT/folder).rglob('*') if p.suffix in ('.py','.json')}
         write_json(output/'plan.json',record)
-        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association,gap_shadow=gap_shadow,sensor_lead_shadow=sensor_lead_shadow,follow_control=follow_control);adapter.connect(host)
+        adapter=M3DetectorAdapter(output/'sensors',output/'front',association=association,gap_shadow=gap_shadow,sensor_lead_shadow=sensor_lead_shadow,follow_control=follow_control,initial_gap_m=initial_gap_m,observation_s=observation_s);adapter.connect(host)
         record['actual_attempts']=1
         result,rows=drive_shadow(adapter,config,output/'run',assessment,gate,weights)
     except (Exception,KeyboardInterrupt) as exc:error('preflight_or_run',exc)
@@ -158,7 +177,7 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
                 sensor_control=states.get('READY',0)>0 and all(r['control']['input_origin']=='SENSOR' for r in rows if r['readiness']['state']=='READY'),
                 no_invalid=set(states)<= {'INITIALIZING','READY'},
                 intentional_stop=bool(result and result['status']=='COMPLETED_WINDOW' and result['gt_stop']['status']=='PASS' and result['sensor_stop']['status']=='PASS'),
-                eight_seconds=bool(result and 8.-1e-8<=result.get('observation_duration_s',0)<8.05),
+                observation_duration=bool(result and observation_s-1e-8<=result.get('observation_duration_s',0)<observation_s+.05),
                 collision=bool(result is not None and not result['collisions'] and not record.get('cleanup',{}).get('collisions')),
                 raw_front=record.get('front',{}).get('passed') is True,
                 warmup=scheduler.get('warmup_completed')==10,
@@ -184,7 +203,10 @@ def execute(host,output,weights,*,association=False,gap_shadow=False,sensor_lead
             if follow_control:
                 active=[x for x in rows if x.get('follow') is not None]
                 states_follow=[x['follow']['behavior'] for x in active]
-                record['checks']['sensor_follow_entered']='FOLLOW' in states_follow and 'CRUISE' in states_follow
+                record['checks']['sensor_follow_entered']='FOLLOW' in states_follow and (observation_s==10. or 'CRUISE' in states_follow)
+                if observation_s==10.:
+                    record['continuous_follow_duration_s']=continuous_follow_duration(rows)
+                    record['checks']['sustained_follow']=record['continuous_follow_duration_s']>=5.
                 record['checks']['perception_control_no_abort']=not any(x['follow']['abort_reason'] for x in active)
             record['evidence_bytes_before_result']=sum(p.stat().st_size for p in output.rglob('*') if p.is_file())
             record['checks']['budget']=record['evidence_bytes_before_result']<TOTAL_BUDGET-1024*1024  # reserve result overhead
@@ -206,6 +228,8 @@ if __name__=='__main__':
     p.add_argument('--gap-shadow',action='store_true',help='Evaluation-only same-frame GT geometry; lead 15 km/h')
     p.add_argument('--sensor-lead-shadow',action='store_true')
     p.add_argument('--follow-control',action='store_true')
-    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association,gap_shadow=a.gap_shadow,sensor_lead_shadow=a.sensor_lead_shadow,follow_control=a.follow_control)
+    p.add_argument('--initial-gap-m',type=float)
+    p.add_argument('--observation-s',type=float,default=8.)
+    a=p.parse_args();r=execute(a.host,a.output,a.weights,association=a.association,gap_shadow=a.gap_shadow,sensor_lead_shadow=a.sensor_lead_shadow,follow_control=a.follow_control,initial_gap_m=a.initial_gap_m,observation_s=a.observation_s)
     print(json.dumps(dict(status=r['status'],run_id=r['run_id'],errors=r['errors'])),flush=True)
     raise SystemExit(0 if r['status']=='RUNTIME_PASS_PENDING_SERVER_EXIT' else 1)

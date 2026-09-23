@@ -385,3 +385,7 @@ Pointcount2~6만평가했다. ≥6이79/79retention과7289largefalse-near제거�
 **M3-D FIRST SENSOR-BASED FOLLOW CLOSED-LOOP PASS.** Actual1회8초,CRUISE120→FOLLOW37cycles(frame6152/elapsed6.15s),validlead79/79,controlvalid157+startupwait3,stale/invalid/collision0. 기존Behavior/Controller불변,target5.5556→4.9144m/s,egoFOLLOW시작5.1608→마지막4.4198m/s. 정지포함minGTgap10.209499m,stop/drain/cleanup복원actor0/serverexit0. 신규9/전체1058PASS,원B4G두run126hash불변. B4Gcheckpoint e2cbbd7 push완료;M3-D미commit. FOLLOW37주기/undershoot관측으로production/장기안정성미검증. [보고서](M3_D_FIRST_FOLLOW_2026-09-23.md).
 
 Freshness0.25s=기존B4Gage0.10+detector0.10+control0.05. 초기gap12m로기존FOLLOW진입11.333m를통과하도록구성하고12mShadow-onlyGTguard는FOLLOW에서제외;기존collision/route감독유지. 신호는scenario-disabled이며sensor인식으로위장하지않음. Generic sensor-lead-summary의고정FOLLOW NOT_RUN문구는metadata불일치로원본보존/최종보고명시.
+
+## 2026-09-23 — M3-D sustained FOLLOW 범위 고정 및 완료 해석
+
+사용자 승인으로 first FOLLOW checkpoint55aa525를 선별 push했다. 추가 actual은 초기gap10m/window10s의 1회만 수행했고 기존 headway1.5s/stop3m/decel2m/s²/freshness0.25s 및 모든 추정·제어 알고리즘은 유지했다. 연속5초는 production 기준이 아닌 통합 관찰 목표이며 timestamp first-to-last로 판정했다. 실제 연속5.400000080s PASS로 M3 FOLLOW 1차 통합 완료 처리 가능, production 성능은 NOT_VERIFIED다. 여러seed/반복성은 M5로 유보한다. 다음 후보는 센서 기반 앞차 정지 대응이며 이번에는 실행하지 않는다. [상세](M3_D_SUSTAINED_FOLLOW_2026-09-23.md).

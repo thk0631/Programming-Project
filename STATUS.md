@@ -1,3 +1,12 @@
+# 최신 실제 결과 — M3-D sustained FOLLOW
+
+**M3-D SUSTAINED SENSOR-BASED FOLLOW PASS.** Actual1회, requested gap10m/실제9.997271m, observation10.000000149s. CRUISE82/FOLLOW115/startupwait3; 최장 연속FOLLOW109주기/5.400000080s. Validlead99/99, age최대0.15s<0.25s, stale/INVALID/GTfallback/collision0. 최소GTgap9.586026m, target4.429180–5.555556m/s. Stop/drain/cleanup/settings-weather-spectator복원/actor0/serverexit0. 신규·관련13/Windows전체1062PASS. 기존Behavior/Controller/Perception 불변; first-run checkpoint55aa525 push완료. 이번시나리오·결과 미commit.
+
+FOLLOW의 M3 1차 통합 완료로 처리 가능; **production car-following NOT_VERIFIED**. Sustained구간 undershoot최대1.409238m/s를 숨기지 않는다. 반복seed검증은M5로유보. M2 COMPLETE/M3전체미완료. [보고서](docs/M3_D_SUSTAINED_FOLLOW_2026-09-23.md).
+
+---
+아래는 이전 기록이다.
+
 # 최신 실제 결과 — M3-D first FOLLOW
 
 **M3-D FIRST SENSOR-BASED FOLLOW CLOSED-LOOP PASS.** Actual1회8초,CRUISE120→FOLLOW37cycles(frame6152/elapsed6.15s),validlead79/79,controlvalid157+startupwait3,stale/invalid/collision0. 기존Behavior/Controller불변,target5.5556→4.9144m/s,egoFOLLOW시작5.1608→마지막4.4198m/s. 정지포함minGTgap10.209499m,stop/drain/cleanup복원actor0/serverexit0. 신규9/전체1058PASS,원B4G두run126hash불변. B4Gcheckpoint e2cbbd7 push완료;M3-D미commit. FOLLOW37주기/undershoot관측으로production/장기안정성미검증. [보고서](docs/M3_D_FIRST_FOLLOW_2026-09-23.md).

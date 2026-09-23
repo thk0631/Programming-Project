@@ -925,3 +925,12 @@ B4F f6165c7 checkpoint main push 후 sensor-only typed selector + 별도 GT eval
 **M3-D FIRST SENSOR-BASED FOLLOW CLOSED-LOOP PASS.** Actual1회8초,CRUISE120→FOLLOW37cycles(frame6152/elapsed6.15s),validlead79/79,controlvalid157+startupwait3,stale/invalid/collision0. 기존Behavior/Controller불변,target5.5556→4.9144m/s,egoFOLLOW시작5.1608→마지막4.4198m/s. 정지포함minGTgap10.209499m,stop/drain/cleanup복원actor0/serverexit0. 신규9/전체1058PASS,원B4G두run126hash불변. B4Gcheckpoint e2cbbd7 push완료;M3-D미commit. FOLLOW37주기/undershoot관측으로production/장기안정성미검증. [보고서](M3_D_FIRST_FOLLOW_2026-09-23.md).
 
 Freshness0.25s=기존B4Gage0.10+detector0.10+control0.05. 초기gap12m로기존FOLLOW진입11.333m를통과하도록구성하고12mShadow-onlyGTguard는FOLLOW에서제외;기존collision/route감독유지. 신호는scenario-disabled이며sensor인식으로위장하지않음. Generic sensor-lead-summary의고정FOLLOW NOT_RUN문구는metadata불일치로원본보존/최종보고명시.
+
+## 2026-09-23 — M3-D sustained sensor-based FOLLOW
+
+- First-run checkpoint55aa52588380983f637e2435a0cd0156714ba627 commit/push 완료, raw/unrelated 제외.
+- Scenario-only gap/window 전달과 sustained elapsed-time 판정 보완. 신규·관련13/13, Windows1062/1062 PASS(exit0); WSL전체unit suite 재실행 없음.
+- 실제 run m3d-20260923-follow-sustained-01 정확히1회. Town02/N0/seed2042/ego20·lead15/실제초기간격9.997271m/window10.000000149s. FOLLOW115주기 중 연속109주기5.400000080s, CRUISE82, startupwait3. 중간 mode전환2회는 앞차초기출발/ego접근으로 설명되며 sustained중전환0.
+- Validlead99, stale/INVALID/GTfallback/collision0, minGTgap9.586026m. Target변화와ego응답 확인; sustained undershoot1.409238m/s도 보존. Raw22/81,100,800bytes accounting일치, 전체104,280,619bytes. Drain/cleanup/restoration/actor0/서버PID24656 exit0/port해제PASS.
+- 원firstFOLLOW63+originalB4G63+correctedB4G63hash불변, 실행전source108hash일치. 공용evaluator의stale FOLLOW NOT_RUN문구와unsubscribe경고는원본보존/보고서에구분.
+- M3-D SUSTAINED SENSOR-BASED FOLLOW PASS; production NOT_VERIFIED; 반복검증M5유보. 이번새변경미commit/미push/Notion미수정. [상세](M3_D_SUSTAINED_FOLLOW_2026-09-23.md).

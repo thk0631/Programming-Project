@@ -30,12 +30,14 @@ def unexpected_actors(vehicle_ids, walker_ids, lead_id):
 class ObservationWindow:
     duration_s = 8.0
 
-    def __init__(self, start):
+    def __init__(self, start, duration_s=8.):
         if type(start) is not SimulationClock or not start.valid():
             raise ValueError('Invalid observation start')
+        if duration_s not in (8.,10.):raise ValueError("Only approved 8s/10s windows")
+        self.duration_s = duration_s
         self.start = start
         # Fixed eligible timeline frames, NOT selected on inference success.
-        self.overlay_frames = tuple(start.frame + n for n in (2, 42, 82, 122, 158))
+        self.overlay_frames = tuple(start.frame + n for n in ((2,42,82,122,158) if duration_s==8 else (2,52,102,152,198)))
 
     def ended(self, clock):
         elapsed = clock.timestamp_s - self.start.timestamp_s
@@ -62,11 +64,11 @@ class DetectorBridge:
         with self.lock:
             self.clock = clock
 
-    def start(self, scheduler, clock):
+    def start(self, scheduler, clock, duration_s=8.):
         with self.lock:
             if self.window is not None or self.closed:
                 raise RuntimeError('No repeated observation')
-            self.window = ObservationWindow(clock)
+            self.window = ObservationWindow(clock,duration_s)
             # Anchor to an ACTUALLY measured frame/time, never predicted time.
             scheduler.arm(clock)
             self.scheduler = scheduler

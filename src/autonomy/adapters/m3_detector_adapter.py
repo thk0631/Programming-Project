@@ -28,7 +28,7 @@ WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440
 
 
 class M3DetectorAdapter(M3FrontAdapter):
-    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False, sensor_lead_shadow=False,follow_control=False):
+    def __init__(self, folder, front_folder, *, association=False, gap_shadow=False, sensor_lead_shadow=False,follow_control=False,initial_gap_m=None,observation_s=8.):
         super().__init__(folder, front_folder)
         self.lead = None
         self.lead_collision = None
@@ -47,7 +47,8 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.gap_shadow = gap_shadow
         self.lead_kmh = 15 if gap_shadow else 20
         self.follow_control = follow_control
-        self.initial_gap_m = 12. if follow_control else 30.
+        self.initial_gap_m = (12. if follow_control else 30.) if initial_gap_m is None else initial_gap_m
+        self.observation_s = observation_s
         self.latest_sensor_lead = None
         self.sensor_lead_shadow = sensor_lead_shadow
         self.sensor_egos = OrderedDict()
@@ -106,7 +107,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         target = candidates[0]
         if target.is_junction or (wp.road_id,wp.lane_id) != (target.road_id,target.lane_id):
             raise MountBlocked('Lead spawn is not on the same unbranched lane')
-        continuation = target.next(20/3.6*8 + 5)
+        continuation = target.next(20/3.6*self.observation_s + 5)
         if len(continuation) != 1 or continuation[0].is_junction or (continuation[0].road_id,continuation[0].lane_id) != (wp.road_id,wp.lane_id):
             raise MountBlocked('Lead observation corridor is not a single lane')
         transform = target.transform
@@ -273,7 +274,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.gpu_sample('after_warmup')
 
     def start_observation(self, clock):
-        window = self.bridge.start(self.scheduler,clock)
+        window = self.bridge.start(self.scheduler,clock,self.observation_s)
         self.lead.apply_control(self._carla.VehicleControl())
         self.lead.enable_constant_velocity(self._carla.Vector3D(x=self.lead_kmh/3.6))
         self.lead_moving = True
