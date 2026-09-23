@@ -1,0 +1,297 @@
+"""B3B4 one owned lead + RGB detector Shadow; all CARLA objects stay here."""
+from collections import OrderedDict
+from dataclasses import asdict
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import time
+
+from .m3_front_adapter import M3FrontAdapter, MountBlocked
+from .m2_shadow_adapter import write_json
+from ..m3_detector_scheduler import DetectorScheduler, SchedulingPolicy
+from ..m3_radar_startup import RadarStartupCollector
+from ..m3_raw import FrontRgbPacket
+from ..m3_raw_writer import WIDTH, HEIGHT, RAW_BYTES
+from ..m3_shadow_collector import HistoryPolicy
+from ..m3_single_lead import DetectorBridge, project_bbox, unexpected_actors, evaluate_detection, json_line
+from ..m3_vehicle_detection import CandidatePolicy, DetectorMetadata
+from ..m3_cleanup_audit import cleanup_audit, CATEGORIES
+
+
+WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d'
+
+
+class M3DetectorAdapter(M3FrontAdapter):
+    def __init__(self, folder, front_folder):
+        super().__init__(folder, front_folder)
+        self.lead = None
+        self.lead_collision = None
+        self.lead_id = None
+        self.lead_moving = False
+        self.bridge = DetectorBridge()
+        self.scheduler = self.startup = self.model = None
+        self.gt_frames = OrderedDict()
+        self.radar_validity = []  # Hard session cap below, no unbounded history.
+        self.model_record = {}
+        self.detector_final = None
+        self.memory_records = []
+        self.lead_initial = None
+
+    def after_ego_prepare(self):
+        ego = self._vehicle
+        wp = self._road_map.get_waypoint(ego.get_transform().location)
+        xs = [p.x for p in ego.bounding_box.get_local_vertices()]
+        candidates = wp.next(30. + max(xs)-min(xs))
+        if len(candidates) != 1:
+            raise MountBlocked('Ambiguous lead lane continuation')
+        target = candidates[0]
+        if target.is_junction or (wp.road_id,wp.lane_id) != (target.road_id,target.lane_id):
+            raise MountBlocked('Lead spawn is not on the same unbranched lane')
+        continuation = target.next(20/3.6*8 + 5)
+        if len(continuation) != 1 or continuation[0].is_junction or (continuation[0].road_id,continuation[0].lane_id) != (wp.road_id,wp.lane_id):
+            raise MountBlocked('Lead observation corridor is not a single lane')
+        transform = target.transform
+        transform.location.z += .5
+        bp = self._world.get_blueprint_library().find(ego.type_id)
+        bp.set_attribute('role_name','m3_single_lead_environment')
+        self.lead = self._world.spawn_actor(bp,transform)
+        self.lead_id = self.lead.id
+        self.expected_lead_lane = (target.road_id,target.lane_id)
+        self.lead.apply_control(self._carla.VehicleControl(brake=1))
+        collision = self._world.spawn_actor(self._world.get_blueprint_library().find('sensor.other.collision'),
+            self._carla.Transform(),attach_to=self.lead)
+        self.lead_collision = collision
+        self._sensors.append(collision)
+        collision.listen(lambda e:self._events.put(dict(frame=e.frame,timestamp_s=e.timestamp,
+            owner='scenario_lead',other_actor_id=e.other_actor.id)))
+
+    def on_front_configs(self, configs):
+        self.front_configs = configs
+        self.startup = RadarStartupCollector(self.front_folder.parent.name,*configs,
+            HistoryPolicy(16,16,128,RAW_BYTES,256))
+
+    def on_front_packet(self, item):
+        # Called by the verified raw pipeline AFTER validation, never a callback.
+        with self.bridge.lock:
+            result = self.startup.push(item.packet,clock=self.bridge.clock)
+            if result.collection.status == 'REJECTED':
+                raise RuntimeError('B2D mirror rejected accepted raw packet')
+            if result.radar_velocity:
+                if len(self.radar_validity) >= 640:
+                    raise RuntimeError('Radar diagnostic bound exceeded')
+                self.radar_validity.append(asdict(result.radar_velocity))
+        self.bridge.consume(item.packet)
+
+    def on_tick_snapshot(self):
+        self.bridge.publish_clock(self.clock())
+        if self.lead is None or len(self.front_sensors) != 2:
+            return
+        actor = self._snapshot.find(self.lead_id)
+        if actor is None:
+            raise RuntimeError('Owned lead absent from tick snapshot')
+        # World remains synchronous/frozen here: no next tick until this returns.
+        camera = self.front_sensors[0].get_transform()
+        vertices = [(v.x,v.y,v.z) for v in self.lead.bounding_box.get_world_vertices(actor.get_transform())]
+        projected = project_bbox(vertices,camera.get_inverse_matrix(),WIDTH,HEIGHT,90.)
+        velocity = actor.get_velocity()
+        wp = self._road_map.get_waypoint(actor.get_transform().location)
+        self.gt_frames[self.clock().frame] = dict(frame=self.clock().frame,
+            timestamp_s=self.clock().timestamp_s,lead_actor_id=self.lead_id,**projected,
+            lead_road_lane=[wp.road_id,wp.lane_id],
+            lead_speed_mps=(velocity.x**2+velocity.y**2+velocity.z**2)**.5,
+            camera_pose_source='frozen synchronous tick; snapshot lead + rigid camera transform',
+            visibility_scope='geometric frustum only; no pixel occlusion inference')
+        if len(self.gt_frames) > 640:
+            raise RuntimeError('GT diagnostic bound exceeded')
+
+    def check_initial_lead(self):
+        e = self._vehicle.get_transform(); l = self.lead.get_transform()
+        ew = self._road_map.get_waypoint(e.location); lw = self._road_map.get_waypoint(l.location)
+        f = e.get_forward_vector()
+        def longitudinal(vertex):
+            return (vertex.x-e.location.x)*f.x+(vertex.y-e.location.y)*f.y+(vertex.z-e.location.z)*f.z
+        gap = min(map(longitudinal,self.lead.bounding_box.get_world_vertices(l))) - max(map(longitudinal,self._vehicle.bounding_box.get_world_vertices(e)))
+        self.lead_initial = dict(ego_id=self._vehicle.id,lead_id=self.lead_id,
+            ego_blueprint=self._vehicle.type_id,lead_blueprint=self.lead.type_id,
+            ego_road_lane=[ew.road_id,ew.lane_id],lead_road_lane=[lw.road_id,lw.lane_id],
+            bumper_gap_m=gap,requested_gap_m=30.,initial_condition_tolerance_m=.5,
+            frame=self.clock().frame,timestamp_s=self.clock().timestamp_s)
+        write_json(self.front_folder.parent/'lead-initial.json',self.lead_initial)
+        if (ew.road_id,ew.lane_id) != (lw.road_id,lw.lane_id) or not 29.5 <= gap <= 30.5:
+            raise MountBlocked('Initial lead geometry outside predeclared condition')
+
+    def gpu_sample(self, label):
+        import torch
+        r = subprocess.run(['nvidia-smi','--query-gpu=memory.used,memory.total,utilization.gpu',
+                            '--format=csv,noheader,nounits'],capture_output=True,text=True,timeout=5)
+        item = dict(label=label,frame=self.clock().frame if self._snapshot else None,
+            torch_allocated_bytes=torch.cuda.memory_allocated(),torch_reserved_bytes=torch.cuda.memory_reserved(),
+            torch_peak_allocated_bytes=torch.cuda.max_memory_allocated(),torch_peak_reserved_bytes=torch.cuda.max_memory_reserved(),
+            nvidia_smi_exit=r.returncode,nvidia_smi_memory_mib_util_percent=r.stdout.strip(),error=r.stderr.strip())
+        self.memory_records.append(item)
+        write_json(self.front_folder.parent/'gpu-memory.json',self.memory_records)
+
+    def load_and_warm(self, weights):
+        import numpy as np
+        import torch
+        from rfdetr import RFDETRNano
+        from rfdetr.assets.coco_classes import COCO_CLASSES
+        from ..m3_rfdetr import RFDetrVehicleBackend
+        path = Path(weights)
+        if hashlib.sha256(path.read_bytes()).hexdigest() != WEIGHT_SHA256:
+            raise MountBlocked('Explicit pinned model weight mismatch')
+        if not torch.cuda.is_available():
+            raise MountBlocked('CUDA unavailable; no CPU fallback')
+        self.check_initial_lead()
+        self.gpu_sample('before_model_load')
+        start = time.monotonic()
+        self.model = RFDETRNano(pretrain_weights=str(path),device='cuda',resolution=384)
+        self.model.model.model.to('cuda').eval()
+        torch.cuda.synchronize()
+        self.model_record = dict(load_s=time.monotonic()-start,weight_sha256=WEIGHT_SHA256,
+            device=str(next(self.model.model.model.parameters()).device),precision='FP32 eager',resolution=384)
+        self.gpu_sample('after_model_load')
+        def predict(image):
+            array = np.frombuffer(image.pixels,dtype=np.uint8).reshape(image.origin.height,image.origin.width,3).copy()
+            with torch.inference_mode():
+                detected = self.model.predict(array,threshold=.05,include_source_image=False)
+            torch.cuda.synchronize()
+            return detected
+        backend = RFDetrVehicleBackend(predict,DetectorMetadata('rfdetr','RFDETRNano-384-fp32-eager',
+            'cuda:0','1.10.1',WEIGHT_SHA256),COCO_CLASSES)
+        policy = CandidatePolicy('B3B4-collection-0.05-NOT-production',
+            tuple((name,'VEHICLE') for name in ('car','motorcycle','bus','truck')),.05,'RGB',RAW_BYTES,300)
+        self.scheduler = DetectorScheduler(self.front_configs[0],backend,policy,
+            SchedulingPolicy(2,.05,1024,128,128))
+        with self.bridge.lock:
+            packet = self.bridge.latest
+        if type(packet) is not FrontRgbPacket:
+            raise MountBlocked('No validated actual static RGB warm-up input')
+        self.scheduler.start_warmup(packet,clock=self.clock(),iterations=10)
+        if not self.scheduler.wait_warmed(60):
+            raise RuntimeError('Actual static warm-up failed or timed out')
+        self.model_record['warmup'] = self.scheduler.summary()
+        write_json(self.front_folder.parent/'model-warmup.json',self.model_record)
+        self.gpu_sample('after_warmup')
+
+    def start_observation(self, clock):
+        window = self.bridge.start(self.scheduler,clock)
+        self.lead.apply_control(self._carla.VehicleControl())
+        self.lead.enable_constant_velocity(self._carla.Vector3D(x=20/3.6))
+        self.lead_moving = True
+        self.phase = 'SHADOW_OBSERVATION'
+        return window
+
+    def stop_observation(self):
+        self.bridge.stop()
+        if self.lead is not None:
+            if self.lead_moving:
+                self.lead.disable_constant_velocity()
+                self.lead_moving = False
+            self.lead.apply_control(self._carla.VehicleControl(brake=1))
+        self.phase = 'INTENTIONAL_WINDOW_STOP'
+
+    def evaluation_snapshot(self):
+        truth,margin,traffic = super().evaluation_snapshot()
+        other,walkers = unexpected_actors(traffic['other_vehicles'],traffic['walkers'],self.lead_id)
+        traffic.update(observed_vehicle_ids=traffic['other_vehicles'],allowed_vehicle_ids=[self.lead_id],
+                       other_vehicles=other,walkers=walkers)
+        if tuple(self.gt_frames[self.clock().frame]['lead_road_lane']) != self.expected_lead_lane:
+            raise RuntimeError('Owned scenario lead left the predeclared lane')
+        return truth,margin,traffic
+
+    def close(self):
+        errors = []
+        # Snapshot ownership BEFORE cleanup clears actor handles/registrations.
+        vehicle = getattr(self, '_vehicle', None)
+        owned = sorted({a.id for a in [vehicle,self.lead,*self._sensors] if a is not None})
+        requested = []
+        actions = []
+        try:
+            self.stop_observation()
+        except BaseException as exc:
+            errors.append('lead_stop: '+str(exc))
+        try:
+            if self.scheduler is not None:
+                self.detector_final = self.scheduler.finish(5)
+                write_json(self.front_folder.parent/'detector-shutdown.json',self.detector_final)
+                if self.detector_final['failure'] or self.detector_final['worker_alive']:
+                    errors.append('Detector drain failed')
+        except BaseException as exc:
+            errors.append('detector_drain: '+str(exc))
+        for label,actor in (('lead_collision',self.lead_collision),('lead',self.lead)):
+            if actor is None:continue
+            if label=='lead_collision':
+                try:actor.stop()
+                except BaseException as exc:errors.append(label+' stop: '+str(exc))
+            requested.append(actor.id)
+            try:
+                destroyed=bool(actor.destroy())
+            except BaseException as exc:
+                actions.append(dict(actor_id=actor.id,result=False,evidence='DESTROY_EXCEPTION',error=str(exc)))
+                errors.append(label+': '+str(exc))
+                continue
+            actions.append(dict(actor_id=actor.id,result=destroyed,evidence='DIRECT_DESTROY_RETURN'))
+            if not destroyed:errors.append(label+' destroy returned false')
+            if label=='lead_collision' and destroyed:
+                self._sensors.remove(actor);self.lead_collision=None
+        self.lead = None
+        try:base = super().close()
+        except Exception as exc:base=dict(ok=False,errors=['base_cleanup: '+str(exc)])
+        # Existing M1 cleanup owns the remaining actors; keep its exact returns.
+        accounted={r['actor_id'] for r in actions}
+        for actor_id in owned:
+            if actor_id in accounted:continue
+            key='destroy_'+str(actor_id);error_key='error_'+str(actor_id)
+            if key in base or error_key in base:requested.append(actor_id)
+            actions.append(dict(actor_id=actor_id,result=base.get(key,False if error_key in base else None),
+                                evidence='BASE_CLEANUP_RECORD',error=base.get(error_key)))
+        post=None;verification_error=None
+        try:
+            actors=self._world.get_actors()
+            post={kind:[a.id for a in actors.filter(kind)] for kind in CATEGORIES}
+        except Exception as exc:
+            verification_error=str(exc)
+        audit=cleanup_audit(owned,requested,actions,post,verification_error=verification_error)
+        base.update(lead_absent=(self.lead_id not in audit['owned_actor_ids_remaining'])
+                    if audit['owned_actor_ids_remaining'] is not None else None,
+                    detector_errors=errors,scenario_cleanup=audit)
+        base['ok'] = base['ok'] and audit['cleanup_verdict']=='PASS' and not errors
+        return base
+
+    def finalize_shadow(self):
+        folder = self.front_folder.parent
+        rows = []
+        if self.scheduler is not None:
+            for item in self.scheduler.results():
+                frame = item.detection.origin.stamp.frame if item.detection.origin else None
+                if frame not in self.gt_frames:
+                    raise RuntimeError('Missing same-frame GT evaluation')
+                rows.append(evaluate_detection(item,self.gt_frames[frame]))
+            with (folder/'detections.jsonl').open('x') as stream:
+                for row in rows:stream.write(json_line(row))
+            write_json(folder/'scheduler-events.json',[asdict(e) for e in self.scheduler.events()])
+        write_json(folder/'radar-startup-validity.json',self.radar_validity)
+        write_json(folder/'gt-projection.json',list(self.gt_frames.values()))
+        self._overlays(rows)
+        return rows
+
+    def _overlays(self, rows):
+        from PIL import Image, ImageDraw
+        folder = self.front_folder.parent/'overlays'; folder.mkdir(exist_ok=False)
+        by_frame = {r['camera_frame']:r for r in rows}
+        inventory = []
+        for frame,packet in sorted(self.bridge.overlays.items()):
+            im = Image.frombytes('RGBA',(WIDTH,HEIGHT),packet.payload,'raw','BGRA').convert('RGB')
+            draw = ImageDraw.Draw(im); gt = self.gt_frames[frame]; row = by_frame.get(frame)
+            if gt['bbox']:draw.rectangle(gt['bbox'],outline='cyan',width=3)
+            if row:
+                for c in row['candidates']:
+                    draw.rectangle(c['bbox_xyxy_px'],outline='yellow',width=2)
+                    draw.text(c['bbox_xyxy_px'][:2],f"{c['raw_label']} {c['confidence']:.3f}",fill='yellow')
+            draw.text((15,15),f"frame {frame} | GT cyan / RF-DETR yellow | {'PROCESSED' if row else 'NOT PROCESSED - no substituted frame'}",fill='white')
+            path = folder/f'{frame:08d}.png'; im.save(path)
+            inventory.append(dict(frame=frame,file=path.name,bytes=path.stat().st_size,
+                sha256=hashlib.sha256(path.read_bytes()).hexdigest(),processed=row is not None))
+        write_json(folder/'inventory.json',inventory)

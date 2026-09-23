@@ -331,6 +331,21 @@ class DetectorScheduler:
         with self._cv:
             return self._cv.wait_for(lambda: self._active is None and self._pending is None, timeout_s)
 
+    def request_stop(self):
+        """Seal scheduling admission without waiting for active inference.
+
+        The simulation owner can apply its stop command immediately. finish()
+        remains mandatory to join/seal results after physical stop observation.
+        """
+        with self._cv:
+            if not self._sealed:
+                self._phase = DetectorPhase.DRAINING
+                if self._pending is not None:
+                    self._counts['cancelled_pending'] += 1
+                    self._event(self._pending.packet, FrameStatus.CANCELLED, 'SHUTDOWN_BOUNDARY')
+                    self._pending = None
+                self._cv.notify_all()
+
     def finish(self, timeout_s):
         """Cancel pending, join active for a bounded time, seal. No thread kill.
 
@@ -340,14 +355,7 @@ class DetectorScheduler:
         self._valid_timeout(timeout_s)
         if self._thread is current_thread():
             raise RuntimeError('WORKER_CANNOT_JOIN_ITSELF')
-        with self._cv:
-            if not self._sealed:
-                self._phase = DetectorPhase.DRAINING
-                if self._pending is not None:
-                    self._counts['cancelled_pending'] += 1
-                    self._event(self._pending.packet, FrameStatus.CANCELLED, 'SHUTDOWN_BOUNDARY')
-                    self._pending = None
-                self._cv.notify_all()
+        self.request_stop()
         if self._thread:
             self._thread.join(timeout_s)
         with self._cv:

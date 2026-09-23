@@ -73,6 +73,7 @@ class ConsumedPacket:
     metadata: dict  # RGB payload omitted; Radar raw fields included.
     collection: object  # B1 CollectionResult; caller owns returned pair lifetime.
     evidence_selected: bool
+    packet: object = None  # Immutable validated packet; consumer-side Shadow handoff.
 
 
 class ShadowIngress:
@@ -277,7 +278,7 @@ class ShadowIngress:
             with self._condition:
                 self._counts['consumed'] += 1
                 self._max_consumed = max(self._max_consumed, packet.stamp.frame)
-            return ConsumedPacket(metadata, result, selected)
+            return ConsumedPacket(metadata, result, selected, envelope.packet)
         except Exception as exc:
             with self._condition:
                 self._fail(str(exc) if isinstance(exc, IngressError) else 'CONSUMER_FAILURE',

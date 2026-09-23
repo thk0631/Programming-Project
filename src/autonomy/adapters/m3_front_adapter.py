@@ -69,6 +69,18 @@ class M3FrontAdapter(M2ControlAdapter):
         if self.metadata_bytes>24*1024**2:raise RuntimeError('Front metadata budget exceeded')
         stream.write(line); stream.flush()
 
+    def after_ego_prepare(self):
+        """Optional scenario hook; the default raw-only runner is unchanged."""
+
+    def on_front_configs(self, configs):
+        """Optional consumer extension, configured before callbacks start."""
+
+    def on_front_packet(self, item):
+        """Validated immutable packet, sole consumer thread (never callback)."""
+
+    def on_tick_snapshot(self):
+        """Optional evaluation-only snapshot, before consumer tick publication."""
+
     def _consumer(self):
         try:
             with (self.front_folder/'packets.jsonl').open('x') as packets, (self.front_folder/'callbacks.jsonl').open('x') as callbacks:
@@ -88,6 +100,7 @@ class M3FrontAdapter(M2ControlAdapter):
                             evicted=[asdict(v) for v in item.collection.evicted])
                         self._line(packets,record)
                         self.front.drain_evidence(self.writer)
+                        self.on_front_packet(item)
                         continue
                     if self.finishing.is_set():
                         self.front_final=self.front.finish(self.writer)
@@ -105,6 +118,7 @@ class M3FrontAdapter(M2ControlAdapter):
     def prepare(self,config,offset=0,capture=True):
         # Disable only presentation chase capture; it is not a control input.
         env=super().prepare(config,offset,False)
+        self.after_ego_prepare()
         box=self._vehicle.bounding_box
         corners=[(p.x,p.y,p.z) for p in box.get_local_vertices()]
         specs=front_specs(corners)
@@ -134,6 +148,7 @@ class M3FrontAdapter(M2ControlAdapter):
             configs.append(cfg)
             info['sensors'].append(dict(kind=kind,actor_id=actor.id,type_id=name,
                 requested_attributes=attrs,actual_attributes=actual,mounting=asdict(cfg.mounting),config=asdict(cfg)))
+        self.on_front_configs(configs)
         self.writer=RawWriter(self.front_folder/'images')
         self.front=ShadowIngress(*configs,HistoryPolicy(16,16,128,RAW_BYTES,256),
             IngressPolicy(32,96*1024**2,128,64,.5,2.,5.),
@@ -175,6 +190,7 @@ class M3FrontAdapter(M2ControlAdapter):
     def tick(self):
         start=time.monotonic_ns()
         frame=super().tick()
+        self.on_tick_snapshot()
         if self.front is not None and not self.front_closed:
             self.front.publish_tick(self.clock(),request_monotonic_ns=start)
             self.wake.set()
