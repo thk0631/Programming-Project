@@ -55,6 +55,11 @@ class HandoffTests(unittest.TestCase):
         for r in active:
             self.assertEqual(r['clock']['frame']-1,r['follow']['observation']['stamp']['frame'])
             self.assertAlmostEqual(.05,r['follow']['observation_age_s'])
+            early=r['perception_consume']['early_cycle'];late=r['perception_consume']['pre_control']
+            self.assertLessEqual(early['start_monotonic_s'],early['end_monotonic_s'])
+            self.assertLessEqual(early['end_monotonic_s'],late['start_monotonic_s'])
+            self.assertLessEqual(late['end_monotonic_s'],r['follow']['observation_validation_started_monotonic_s'])
+            self.assertEqual(r['clock']['frame']-1,early['source_after'])
 
     def test_adapter_retains_history_but_latest_completed_is_control_input(self):
         from autonomy.adapters.m3_detector_adapter import M3DetectorAdapter

@@ -2,6 +2,7 @@
 from dataclasses import asdict
 from math import isfinite, ulp
 from struct import pack, unpack
+from time import monotonic
 from .behavior import BehaviorConfig, decide
 from .controller import Controller, endpoint_target
 from .m2_readiness import brake_candidate
@@ -55,6 +56,7 @@ class SensorFollowControl:
             raise TypeError('Typed sensor selection only; no GT mapping')
         if self.started is None:self.started=clock.timestamp_s
         reason=None;age=None
+        validation_started=monotonic()  # Diagnostic only; simulation age remains authoritative.
         if selection is None:
             reason='MISSING_LEAD_OBSERVATION'
         else:
@@ -93,4 +95,5 @@ class SensorFollowControl:
             observation=asdict(selection.observation) if selection else None,
             observation_age_s=age,abort_reason=self.abort_reason,
             controller_input_origin='SENSOR_ONLY',signal_mode='DISABLED_BY_SCENARIO',
-            freshness_bound_s=TIMING.max_age_s)
+            freshness_bound_s=TIMING.max_age_s,
+            observation_validation_started_monotonic_s=validation_started)

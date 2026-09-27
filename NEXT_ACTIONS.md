@@ -1,3 +1,10 @@
+# 다음 행동 — retry03 실패와 timing 결과 검토
+
+Early consume이 작동했으나6tick stale로중단된 retry03의 timing 결과를 검토하고 후속변경 여부를 결정한다. Freshness0.25s 유지,추가수정·actual재시도·새기능을자동시작하지않는다.
+
+---
+아래는 이전 기록이다.
+
 # 다음 행동 — D2 최소 handoff 수정의 실제 재검증 승인 검토
 
 저장 로그에 근거한 tick 전 완료 결과 소비 수정과 오프라인 결과를 검토하고 동일 D2 actual1회 승인 여부를 결정한다. 성공 보장 없음, freshness0.25s 유지. 자동 재주행·scheduler 변경·새 기능 없음.

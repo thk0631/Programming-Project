@@ -17,6 +17,17 @@ from .validation_semantics import StopDuration
 from .m3_single_lead import json_line
 
 
+def consume_perception_timed(adapter, ego, clock):
+    """Diagnostic only; do not wait, schedule work, or change measurement stamps."""
+    def source_frame():
+        selection=getattr(adapter,'latest_sensor_lead',None)
+        return selection.observation.stamp.frame if selection is not None else None
+    before=source_frame();start=time.monotonic()
+    adapter.consume_sensor_lead(ego,clock)
+    return dict(start_monotonic_s=start,end_monotonic_s=time.monotonic(),
+        reference_frame=clock.frame,source_before=before,source_after=source_frame())
+
+
 def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=time.sleep):
     result = dict(status='FAIL',errors=[],collisions=[],gt_fallback_count=0,stale_reuse_count=0,
         termination='intentional observation-window termination; NOT route completion',sample_count=0)
@@ -50,11 +61,12 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
             for step in range(600):
                 stage='control'
                 if time.monotonic()-wall>180:raise TimeoutError('Shadow wall deadline')
+                early_consume=pre_control_consume=None
                 if follow_mode and getattr(adapter,'sensor_lead_shadow',False):
                     # Consume already-completed perception before another blocking
                     # simulation advance. Keep the post-advance poll for arrivals
                     # during tick/ego collection; never restamp old measurements.
-                    adapter.consume_sensor_lead(None,adapter.clock())
+                    early_consume=consume_perception_timed(adapter,None,adapter.clock())
                 if stopped_lead and window and not ended:
                     from .m3_stopped_lead import DECEL_START_S
                     prior=adapter.clock()
@@ -70,7 +82,7 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                     cycle=control.step(None if raw['collector_violation'] else g,None if raw['collector_violation'] else i,clock)
                     decision=cycle.decision
                 if getattr(adapter,'sensor_lead_shadow',False):
-                    adapter.consume_sensor_lead(decision.ego,clock)
+                    pre_control_consume=consume_perception_timed(adapter,decision.ego,clock)
                 if decision.state=='READY' and window is None:
                     window=adapter.start_observation(clock)
                     result['shadow_start']=asdict(clock)
@@ -105,7 +117,9 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                     control=dict(input_origin='SENSOR' if decision.ego else None,command=asdict(command),
                                  input_ego=asdict(decision.ego) if decision.ego else None,applied=True),
                     progress=progress,phase='STOPPING' if ended else 'OBSERVATION' if window else 'INITIALIZING')
-                if follow_mode:row['follow']=behavior_record
+                if follow_mode:
+                    row['follow']=behavior_record
+                    row['perception_consume']=dict(early_cycle=early_consume,pre_control=pre_control_consume)
                 if behavior_record and behavior_record['behavior']=='FOLLOW':
                     if follow_since is None:follow_since=clock.timestamp_s
                 else:follow_since=None
