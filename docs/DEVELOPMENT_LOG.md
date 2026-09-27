@@ -972,3 +972,9 @@ M3 FOLLOW actual RPC 경계에monotonic_ns pacer만추가;M1/M2 default tick동�
 ## 2026-09-27 — 앞차 기능 제한된 1차 통합 완료 승인
 
 **M3 lead-vehicle function = LIMITED FIRST INTEGRATION COMPLETE.** 현재 ODD에서 sensor-only detection/selection, temporary gap/relative speed, CRUISE→FOLLOW, sustained FOLLOW, stopped-lead response actual verified. Normal stop은기존 sensor/GT≤0.2m/s 연속≥1s 기준이며 actual hold2.85s. Normal exact0 미도달(last0.0386m/s). Production following/estimators/selector, exact standstill, general real-time guarantee, multi-vehicle/occlusion/multiple-seed robustness NOT_VERIFIED. D2세FAIL보존. 다음범위는 Front RGB traffic-signal offline foundation이며 actual은자동실행하지않는다.
+
+## 2026-09-28 — 단일신호 RGB 오프라인 기반
+
+**Front RGB traffic-signal ROI/color foundation = OFFLINE VERIFIED (synthetic). Actual signal perception / RED stop / GREEN restart = NOT_RUN.** 기존TrafficSignalObservation/WorldState/Behavior/Camera packet/Route projection재사용,explicit ROI+HSV policy만신규구현;production thresholds없음. 신규17/M3관련702PASS. 실제저장single-lead image는신호calibration근거없음. Missing/UNKNOWN과validabsence분리/GTstate입력0. D2checkpointdb918fe push완료,앞차LIMITED FIRST INTEGRATION COMPLETE 및exact0/production한계유지. 이번코드/문서미commit,CARLA/Notion0. [상세](M3_SIGNAL_OFFLINE_2026-09-28.md).
+
+17tests 최초projection기대값오류1개수정후PASS,원로그보존. 실제HSVcalibration값은미선정;미확인/실패를absence로바꾸지않는다. 기존FOLLOW/Behavior/Controller수정0.

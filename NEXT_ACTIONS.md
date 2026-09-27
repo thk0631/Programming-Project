@@ -1,3 +1,10 @@
+# 다음 행동 — 단일 신호 Front RGB Shadow 범위 확정
+
+정적route/정지선/lamp ROI와평가용RED·YELLOW·GREEN label image를확보할최소Shadow범위를확정한다. 현재actualclosed-loop는준비미완료이며승인전CARLA실행없음.
+
+---
+아래는 이전 기록이다.
+
 # 다음 행동 — Front RGB 신호 최소 오프라인 기반
 
 기존 signal/type/Behavior/Route/RGB 경로를 재사용해 단일 relevant signal의 image-derived state 오프라인 기반을 준비한다. CARLA actual은별도승인전실행하지않는다.
