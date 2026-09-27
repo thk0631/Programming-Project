@@ -105,13 +105,17 @@ class CarlaAdapter:
         return dict(self.metadata)
 
     def tick(self):
-        frame=self._world.tick(10)
+        frame=self._request_tick()
         snapshot=self._world.get_snapshot()
         if snapshot.frame!=frame or (self._snapshot is not None and frame!=self._snapshot.frame+1):raise RuntimeError('Frame discontinuity')
         if abs(snapshot.timestamp.delta_seconds-.05)>1e-5:raise RuntimeError('Timestep changed')
         self._snapshot=snapshot
         self.follow_view()
         return frame
+
+    def _request_tick(self):
+        # Default M1/M2 semantics unchanged; M3 may pace this exact RPC boundary.
+        return self._world.tick(10)
 
     def follow_view(self):
         if self._vehicle is None:return

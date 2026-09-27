@@ -1,3 +1,17 @@
+# 다음 행동 — Front RGB 신호 최소 오프라인 기반
+
+기존 signal/type/Behavior/Route/RGB 경로를 재사용해 단일 relevant signal의 image-derived state 오프라인 기반을 준비한다. CARLA actual은별도승인전실행하지않는다.
+
+---
+이전 기록:
+
+# 다음 행동 — D2 PASS 및 앞차 기능 1차 완료 범위 검토
+
+기존≤0.2m/s 정지기준의 정상FOLLOW hold2.85s PASS를 검토하고 M3 앞차 기능의 제한된 1차 완료 범위를 확정한다. Normal exact0은 미도달이다. 추가튜닝·actual·신호구현을자동시작하지않는다.
+
+---
+아래는 이전 기록이다.
+
 # 다음 행동 — retry03 실패와 timing 결과 검토
 
 Early consume이 작동했으나6tick stale로중단된 retry03의 timing 결과를 검토하고 후속변경 여부를 결정한다. Freshness0.25s 유지,추가수정·actual재시도·새기능을자동시작하지않는다.

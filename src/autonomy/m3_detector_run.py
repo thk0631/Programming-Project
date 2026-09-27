@@ -120,6 +120,7 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                 if follow_mode:
                     row['follow']=behavior_record
                     row['perception_consume']=dict(early_cycle=early_consume,pre_control=pre_control_consume)
+                    row['exact_tick_timing']=getattr(adapter,'exact_tick_timing',None)
                 if behavior_record and behavior_record['behavior']=='FOLLOW':
                     if follow_since is None:follow_since=clock.timestamp_s
                 else:follow_since=None
@@ -166,7 +167,8 @@ def drive_shadow(adapter,config,output,assessment,frozen_path,weights,*,sleep=ti
                 if window and (clock.frame-window.start.frame) in (1,80,159):
                     adapter.gpu_sample('observation_'+str(clock.frame-window.start.frame))
                 if step%40==0:print(f"cycle={step} state={decision.state} phase={row['phase']}",flush=True)
-                sleep(max(0.,(step+1)*.05-(time.monotonic()-wall)))
+                if not follow_mode:
+                    sleep(max(0.,(step+1)*.05-(time.monotonic()-wall)))
             else:raise TimeoutError('Shadow simulation deadline')
     except (Exception,KeyboardInterrupt) as exc:
         result['errors'].append(dict(stage=stage,type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc()))

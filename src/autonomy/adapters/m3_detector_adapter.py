@@ -22,6 +22,7 @@ from ..m3_gap_velocity_shadow import evaluate_frames, velocity_reference
 from ..m3_sensor_lead import LeadCandidate, LeadPoint, SensorLeadFrame, select_lead
 from ..sensor_contract import MeasurementOrigin
 from ..types import Source, Stamp
+from ..m3_tick_pacing import TickPacer
 
 
 WEIGHT_SHA256 = 'd8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d'
@@ -59,6 +60,13 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.sensor_egos = OrderedDict()
         self.sensor_lead_rows = []
         self.sensor_lead_clock = None
+        self.tick_pacer = TickPacer() if follow_control else None
+
+    def _request_tick(self):
+        if self.tick_pacer is None:
+            return super()._request_tick()
+        frame, self.exact_tick_timing = self.tick_pacer.request(lambda: self._world.tick(10))
+        return frame
 
     def configure_sensor_lead(self, route):
         # Static map geometry and ego body geometry, never lead/GT state.

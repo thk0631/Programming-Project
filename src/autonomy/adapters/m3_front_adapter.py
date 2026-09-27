@@ -190,13 +190,16 @@ class M3FrontAdapter(M2ControlAdapter):
     def tick(self):
         start=time.monotonic_ns()
         frame=super().tick()
+        exact=getattr(self,'exact_tick_timing',None)
+        if exact is not None:start=exact['request_monotonic_ns']
         self.on_tick_snapshot()
         if self.front is not None and not self.front_closed:
             self.front.publish_tick(self.clock(),request_monotonic_ns=start)
             self.wake.set()
             if self.worker_error or self.front.summary()['failure']:
                 raise RuntimeError(self.worker_error or self.front.summary()['failure'])
-        self.ticks.append(dict(frame=frame,phase=self.phase,clock=asdict(self.clock()),request_monotonic_ns=start))
+        self.ticks.append(dict(frame=frame,phase=self.phase,clock=asdict(self.clock()),request_monotonic_ns=start,
+                               **({'exact_tick_timing':dict(exact)} if exact is not None else {})))
         return frame
 
     def close(self):
