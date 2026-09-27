@@ -1,3 +1,38 @@
+# Signal prepare isolation A — 2026-09-28
+
+**M3 SIGNAL PREPARE ISOLATION A PASS.** settling follow-view만OFF;20/20ticks8670–8689,skip20,spectatorRPC0,cleanup/restoration/postactor0/exit0. 새crash0. 원인미확정/timingconfound유지;signalRGB/HSV/RED-GREEN NOT_RUN. [report](docs/M3_SIGNAL_PREPARE03_ISOLATION_A_2026-09-28.md).
+
+---
+Historical records:
+
+# Prepare02 actual result — 2026-09-28
+
+**M3 SIGNAL PREPARE-ONLY SMOKE FAIL.** prepare02 static preflightPASS/group28,29,30/freezeSUCCESS; tick5432–5434,completeiterations2/20,3rdget_spectator10stimeout. PID24496 RenderThread2 accessviolation0x0/exit3;cleanupFAIL/postunverified. No retry;originalfailurespreserved. [report](docs/M3_SIGNAL_PREPARE02_2026-09-28.md).
+
+---
+Historical records:
+
+# Static target structure fix — 2026-09-28
+
+**PREPARE-SMOKE HARNESS FIX = OFFLINE VERIFIED.** list/tuple 구조만 정규화; 숫자·identity·필드비교유지/tolerance0. 신규6/prepare8/신호34/M3회귀719PASS. 원prepareFAIL/이전RenderThreadcrash유지,actual0. [report](docs/M3_SIGNAL_STRUCTURE_FIX_2026-09-28.md).
+
+---
+Historical records:
+
+# Prepare-only smoke 결과 — 2026-09-28
+
+**M3 SIGNAL PREPARE-ONLY SMOKE FAIL** — runner JSON/native tuple-list static-target comparison defect; prepare0/20ticks0/groupfreeze0/actors0. Server8900 normalexit0/postTown02asyncnullactor0. Previous RenderThread path not exercised; no retry. [report](docs/M3_SIGNAL_PREPARE_SMOKE_2026-09-28.md).
+
+---
+Historical records:
+
+# Latest signal Shadow attempt — 2026-09-28
+
+**M3 TRAFFIC-SIGNAL RGB SHADOW FAIL.** Actual attempt1 m3signal-20260928-shadow-01;Town02 road5/lane-1/light28 geometry selected. Prepare settling spectator RPC10s timeout,server PID14900 exit3. RGB/PhaseA/B0,HSV/holdout NOT_RUN;cleanup FAIL/post restoration NOT_VERIFIED. No retry. Foundation checkpoint78dc12d pushed;new9+signal17 tests26/M3 regression711PASS. M2 COMPLETE/lead limited integration unchanged. [report](docs/M3_SIGNAL_SHADOW_2026-09-28.md).
+
+---
+Previous records preserved:
+
 # 최신 오프라인 결과 — 신호 관측 최소 기반
 
 **Front RGB traffic-signal ROI/color foundation = OFFLINE VERIFIED (synthetic). Actual signal perception / RED stop / GREEN restart = NOT_RUN.** 기존TrafficSignalObservation/WorldState/Behavior/Camera packet/Route projection재사용,explicit ROI+HSV policy만신규구현;production thresholds없음. 신규17/M3관련702PASS. 실제저장single-lead image는신호calibration근거없음. Missing/UNKNOWN과validabsence분리/GTstate입력0. D2checkpointdb918fe push완료,앞차LIMITED FIRST INTEGRATION COMPLETE 및exact0/production한계유지. 이번코드/문서미commit,CARLA/Notion0. [상세](docs/M3_SIGNAL_OFFLINE_2026-09-28.md).

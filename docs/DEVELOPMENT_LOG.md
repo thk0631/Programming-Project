@@ -978,3 +978,33 @@ M3 FOLLOW actual RPC 경계에monotonic_ns pacer만추가;M1/M2 default tick동�
 **Front RGB traffic-signal ROI/color foundation = OFFLINE VERIFIED (synthetic). Actual signal perception / RED stop / GREEN restart = NOT_RUN.** 기존TrafficSignalObservation/WorldState/Behavior/Camera packet/Route projection재사용,explicit ROI+HSV policy만신규구현;production thresholds없음. 신규17/M3관련702PASS. 실제저장single-lead image는신호calibration근거없음. Missing/UNKNOWN과validabsence분리/GTstate입력0. D2checkpointdb918fe push완료,앞차LIMITED FIRST INTEGRATION COMPLETE 및exact0/production한계유지. 이번코드/문서미commit,CARLA/Notion0. [상세](M3_SIGNAL_OFFLINE_2026-09-28.md).
 
 17tests 최초projection기대값오류1개수정후PASS,원로그보존. 실제HSVcalibration값은미선정;미확인/실패를absence로바꾸지않는다. 기존FOLLOW/Behavior/Controller수정0.
+
+
+## 2026-09-28 — signal Shadow actual1회 준비 실패
+
+**M3 TRAFFIC-SIGNAL RGB SHADOW FAIL.** Actual attempt1 m3signal-20260928-shadow-01;Town02 road5/lane-1/light28 geometry selected. Prepare settling spectator RPC10s timeout,server PID14900 exit3. RGB/PhaseA/B0,HSV/holdout NOT_RUN;cleanup FAIL/post restoration NOT_VERIFIED. No retry. Foundation checkpoint78dc12d pushed;new9+signal17 tests26/M3 regression711PASS. M2 COMPLETE/lead limited integration unchanged. [report](M3_SIGNAL_SHADOW_2026-09-28.md).
+
+Zero-image server failure와perception accuracy를분리한다. No retry/repair. Dynamic state는evaluator/scenario만,control미연결.
+
+
+## 2026-09-28 — prepare-only preflight failure
+
+**M3 SIGNAL PREPARE-ONLY SMOKE FAIL** — runner JSON/native tuple-list static-target comparison defect; prepare0/20ticks0/groupfreeze0/actors0. Server8900 normalexit0/postTown02asyncnullactor0. Previous RenderThread path not exercised; no retry. [report](M3_SIGNAL_PREPARE_SMOKE_2026-09-28.md).
+JSON list/tuple 비교오류를servercrash와분리한다. 수정·재시도없음.
+
+
+## 2026-09-28 — static metadata serialization fix
+
+**PREPARE-SMOKE HARNESS FIX = OFFLINE VERIFIED.** list/tuple 구조만 정규화; 숫자·identity·필드비교유지/tolerance0. 신규6/prepare8/신호34/M3회귀719PASS. 원prepareFAIL/이전RenderThreadcrash유지,actual0. [report](M3_SIGNAL_STRUCTURE_FIX_2026-09-28.md).
+Container타입만동등하게만들고whole-dict gate를유지한다.
+
+
+## 2026-09-28 — prepare02 render-thread crash recurrence
+
+**M3 SIGNAL PREPARE-ONLY SMOKE FAIL.** prepare02 static preflightPASS/group28,29,30/freezeSUCCESS; tick5432–5434,completeiterations2/20,3rdget_spectator10stimeout. PID24496 RenderThread2 accessviolation0x0/exit3;cleanupFAIL/postunverified. No retry;originalfailurespreserved. [report](M3_SIGNAL_PREPARE02_2026-09-28.md).
+Same-class crash재현,exacttrigger미확정;센서/HSV문제로해석하지않는다.
+
+
+## 2026-09-28 — Prepare isolation A
+
+Actual exactly1;signal35+pacer8 offlinePASS. Prepare03no-follow20/20,skip20,postactor0/serverexit0PASS;historical22hashesunchanged. No retry/FullShadow/commit/push. [report](M3_SIGNAL_PREPARE03_ISOLATION_A_2026-09-28.md).

@@ -1,3 +1,38 @@
+# Signal prepare isolation A — 2026-09-28
+
+Candidate A 결과를 검토하고 settling-follow 생략을 유지한 Full Signal RGB Shadow의 별도1회 승인/범위를 결정한다. 자동실행하지 않는다. [report](docs/M3_SIGNAL_PREPARE03_ISOLATION_A_2026-09-28.md).
+
+---
+Historical records:
+
+# Prepare02 actual result — 2026-09-28
+
+새 crash stack과 RPC 경계를 읽기 전용 대조하여 다음 단일변수 prepare 격리안을 결정한다. Actual 재시도/FullShadow는자동실행하지않는다.
+
+---
+Historical records:
+
+# Static target structure fix — 2026-09-28
+
+동일조건 prepare-only actual1회 재검증 승인을 검토한다. 이번오프라인수정에서actual재시도는없었다. Full RGB Shadow는아직미준비.
+
+---
+Historical records:
+
+# Prepare-only smoke 결과 — 2026-09-28
+
+정적target JSON/native 비교 최소 수정과 round-trip regression 범위를 검토한다. 수정/실제prepare-only 재시도는 이번 실패 후 수행하지 않았다.
+
+---
+Historical records:
+
+# Next action — prepare RPC/server failure diagnosis
+
+저장 evidence에서 spectator RPC timeout / server exit3를 진단한다. 재실행·ROI/HSV tuning은 하지 않는다.
+
+---
+Previous records preserved:
+
 # 다음 행동 — 단일 신호 Front RGB Shadow 범위 확정
 
 정적route/정지선/lamp ROI와평가용RED·YELLOW·GREEN label image를확보할최소Shadow범위를확정한다. 현재actualclosed-loop는준비미완료이며승인전CARLA실행없음.
