@@ -1,3 +1,17 @@
+# Signal output ownership — 2026-09-28
+
+Sensor-output ownership fix를 검토하고 동일조건 Full Signal RGB Shadow actual1회 재검증 승인 여부를 결정한다. 자동실행하지 않는다. [report](docs/M3_SIGNAL_OUTPUT_OWNERSHIP_FIX_2026-09-28.md).
+
+---
+Historical records:
+
+# Full Signal Shadow 02 — 2026-09-28
+
+Signal harness의 sensor tap 전용 신규 하위디렉터리 분리와 실제 ControlTap 생성 offline regression을 최소 수정안으로 검토한다. 자동 actual 재시도하지 않는다. [report](docs/M3_SIGNAL_SHADOW02_2026-09-28.md).
+
+---
+Historical records:
+
 # Signal prepare isolation A — 2026-09-28
 
 Candidate A 결과를 검토하고 settling-follow 생략을 유지한 Full Signal RGB Shadow의 별도1회 승인/범위를 결정한다. 자동실행하지 않는다. [report](docs/M3_SIGNAL_PREPARE03_ISOLATION_A_2026-09-28.md).

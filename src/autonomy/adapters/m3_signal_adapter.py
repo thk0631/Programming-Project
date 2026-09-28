@@ -7,8 +7,17 @@ from ..m3_tick_pacing import TickPacer
 
 class SignalShadowAdapter(M2ControlAdapter):
  def __init__(self,folder):
-  super().__init__(folder);self.rgb=queue.Queue(maxsize=16);self.pacer=TickPacer();self.camera=None;self.signal=None;self.signal_saved=[];self.rgb_error=None
- def _request_tick(self):return self.pacer.request(lambda:self._world.tick(10))[0]
+  # Runner owns the existing root; ControlTap exclusively creates its sensors child.
+  super().__init__(folder/'sensors');self.rgb=queue.Queue(maxsize=16);self.pacer=TickPacer();self.camera=None;self.signal=None;self.signal_saved=[];self.rgb_error=None
+  self.follow_events=[];self.tick_timings=[]
+ def _request_tick(self):
+  frame,timing=self.pacer.request(lambda:self._world.tick(10))
+  self.tick_timings.append(dict(frame=frame,**timing));return frame
+ def follow_view(self):
+  # Operational mitigation for signal runs only, including settling and Phase A/B.
+  # Base prepare's initial spectator save and close restoration remain unchanged.
+  self.follow_events.append(dict(operation='FOLLOW_VIEW_SKIPPED',frame=self._snapshot.frame,
+                                monotonic_ns=time.monotonic_ns()))
  def inspect_target(self):
   candidates=[]
   for a in self._world.get_actors().filter('traffic.traffic_light*'):

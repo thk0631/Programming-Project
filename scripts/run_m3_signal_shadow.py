@@ -4,6 +4,7 @@ from pathlib import Path
 from dataclasses import asdict
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from autonomy.adapters.m3_signal_adapter import SignalShadowAdapter
+from autonomy.adapters.m3_signal_prepare_smoke import normalize_json_structure
 from autonomy.adapters.m1_session_adapter import SessionObserver,validate_snapshot,compare_snapshots,now
 from autonomy.m3_signal import stop_line_distance
 from autonomy.m3_signal_shadow import sensor_roi,phase_at,roi_pixels
@@ -21,7 +22,11 @@ def main():
  before=SessionObserver().snapshot('localhost');write(out/'preflight.json',before);validate_snapshot(before)
  if before['settings']['fixed_delta_seconds'] is not None:raise RuntimeError('Unexpected fixed delta')
  try:
-  adapter.connect();candidates=adapter.inspect_target();write(out/'candidates.json',candidates);target=candidates[0];write(out/'selected-target.json',target)
+  adapter.connect();candidates=adapter.inspect_target();write(out/'candidates.json',candidates)
+  expected=json.loads(Path('results/m3/m3signal-20260928-shadow-01/selected-target.json').read_text())
+  matches=[t for t in candidates if t['signal_id']==28]
+  if len(matches)!=1 or normalize_json_structure(matches[0])!=normalize_json_structure(expected):raise RuntimeError('Static target changed')
+  target=matches[0];write(out/'selected-target.json',target)
   cfg=dict(map='Town02',dt=.05,blueprint='vehicle.lincoln.mkz_2020',route=target['route'])
   # Existing route gate keeps full 8m stop-boundary exclusion; no bypass.
   write(out/'scenario.json',dict(config=cfg,stationary_seconds_per_state=3,transition_ticks=5,moving_seconds=4,moving_target_mps=2,stop_seconds_max=5))
@@ -43,7 +48,7 @@ def main():
    # Static signed stop distance along this straight validated route, sensor front bumper.
    distance=stop_line_distance(reference_route,reference_route.length,ego,adapter.front_bumper)
    roi=sensor_roi(target['lamp_world_points'],ego,RgbSpec(1280,720,90),im['frame'],im['timestamp'])
-   assembled=time.monotonic();pixels=roi_pixels(im['raw'],1280,roi)
+   assembly_start=time.monotonic();pixels=roi_pixels(im['raw'],1280,roi);assembled=time.monotonic()
    truth=adapter.gt()
    if distance<6:raise RuntimeError('Fixed stop-boundary safety margin')
    if adapter.events():raise RuntimeError('Collision')
@@ -54,7 +59,8 @@ def main():
    row=dict(cycle=cycle,frame=clock.frame,timestamp=clock.timestamp_s,**schedule,
        evaluator_actual_label=adapter.evaluator_label(),ego=asdict(ego),stop_line_distance_m=distance,
        roi=roi,roi_valid=roi is not None,roi_area=len(pixels),roi_pixels_rgb=pixels,
-       arrival_monotonic=im['arrival'],observation_created_monotonic=assembled,evaluation_monotonic=time.monotonic(),
+       arrival_monotonic=im['arrival'],assembly_start_monotonic=assembly_start,observation_created_monotonic=assembled,evaluation_monotonic=time.monotonic(),
+       camera_frame=im['frame'],camera_timestamp_s=im['timestamp'],simulation_age_s=clock.timestamp_s-im['timestamp'],
        gt_speed_mps=truth.speed_mps,sensor_speed_mps=ego.speed_mps)
    rows.append(row)
    if cycle in (15,35,55,75,95,115,135,155,175,185,215,255):
@@ -71,6 +77,8 @@ def main():
    result['drain_pending_frames']=adapter.finish_camera()
   except Exception as ex:result['errors'].append('drain: '+str(ex))
   result['cleanup']=adapter.close()
+  write(out/'follow-view.json',adapter.follow_events);write(out/'tick-timings.json',adapter.tick_timings)
+  result['signal_group_saved']=[dict(id=a.id,state=str(s),frozen=f,red=r,yellow=y,green=g) for a,s,f,r,y,g in adapter.signal_saved]
   write(out/'rows.json',rows);write(out/'inventory.json',inventory)
   try:
    post=SessionObserver().snapshot('localhost');write(out/'post.json',post);result['restoration']=compare_snapshots(before,post)

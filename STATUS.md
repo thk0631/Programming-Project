@@ -1,3 +1,17 @@
+# Signal output ownership — 2026-09-28
+
+**SIGNAL SENSOR-OUTPUT OWNERSHIP FIX = OFFLINE VERIFIED.** Signal adapter만 sensors child전달;exclusivecreation유지. 신규4/신호42/M3회귀727PASS,actual0. Shadow02FAIL/RGB·HSV NOT_RUN유지. [report](docs/M3_SIGNAL_OUTPUT_OWNERSHIP_FIX_2026-09-28.md).
+
+---
+Historical records:
+
+# Full Signal Shadow 02 — 2026-09-28
+
+**M3 TRAFFIC-SIGNAL RGB SHADOW FAIL.** shadow02 base settling20/20/skip20 후 SensorTap.mkdir의 existing result root 충돌(FileExistsError). GNSS/IMU/RGB 및 PhaseA/B/HSV NOT_RUN. Servercrash없음,cleanup/restoration/postactor0/exit0. 기존FAIL/PASS 이력유지. [report](docs/M3_SIGNAL_SHADOW02_2026-09-28.md).
+
+---
+Historical records:
+
 # Signal prepare isolation A — 2026-09-28
 
 **M3 SIGNAL PREPARE ISOLATION A PASS.** settling follow-view만OFF;20/20ticks8670–8689,skip20,spectatorRPC0,cleanup/restoration/postactor0/exit0. 새crash0. 원인미확정/timingconfound유지;signalRGB/HSV/RED-GREEN NOT_RUN. [report](docs/M3_SIGNAL_PREPARE03_ISOLATION_A_2026-09-28.md).

@@ -463,3 +463,13 @@ Same-class crash재현,exacttrigger미확정;센서/HSV문제로해석하지않�
 ## 2026-09-28 — Prepare isolation A
 
 CandidateA user-approved isolation changes only settling follow block. One PASS strengthens suspicion without proving necessity/causation;timingconfound and triggerNOT_CONFIRMED remain. No automatic FullShadow/CandidateB/C. [report](M3_SIGNAL_PREPARE03_ISOLATION_A_2026-09-28.md).
+
+
+## 2026-09-28 — Full Signal Shadow02 directory ownership failure
+
+Checkpoint8f9bad58ea9f0706cdb238027fb26fc30fcba056 push완료(signal16개/hunks만). DynamicfollowOFF runtime수정,신호38/M3회귀723PASS 후actual1회. Base20ticksPASS,ControlTap shared outputroot mkdir collisionFAIL;RGB0/HSVNOT_RUN. No servercrash/cleanup복원actor0/exit0. Auto retry/fixNO,원evidence31hash불변. Mockticktests가actualtapconstruction을검증하지않은공백명시. 다음하나:전용sensorchild directory+offlineconstructionregression검토. [보고서](M3_SIGNAL_SHADOW02_2026-09-28.md).
+
+
+## 2026-09-28 — Signal output ownership offline correction
+
+Runroot/selected는runner소유,sensors child는ControlTap exclusivecreation. SignalShadowAdapter의super folder만변경;M1/M2/SensorTap불변. 실제tapconstructor/writer 신규4/신호42/M3회귀727PASS,actual0;Shadow02FAIL/원본43hash보존. No commit/push. [report](M3_SIGNAL_OUTPUT_OWNERSHIP_FIX_2026-09-28.md).
