@@ -14,9 +14,12 @@ class BehaviorConfig:
     time_headway_s: float = 1.5
     signal_buffer_m: float = 2.0
     deceleration_mps2: float = 2.0
+    lead_enabled: bool = True
 
     def __post_init__(self) -> None:
-        values = vars(self)
+        if type(self.lead_enabled) is not bool:
+            raise ValueError('lead_enabled must be explicit boolean')
+        values = {k:v for k,v in vars(self).items() if k!='lead_enabled'}
         if any(not finite(v) or v <= 0 for v in values.values()):
             raise ValueError("behavior parameters must be positive and finite")
 
@@ -34,19 +37,21 @@ def decide(world: WorldState, config: BehaviorConfig = BehaviorConfig()) -> Moti
         # 시계가 잘못되면 출력도 유효하다고 표시하지 않는다.
         return MotionTarget(None, 0.0, True, Behavior.EMERGENCY_STOP,
                             ("invalid_clock",), Stamp(Source.DERIVED, 0.0, 0, False))
-    stamps = (world.stamp, ego.stamp, lead.stamp, signal.stamp, route.stamp)
+    if (config.lead_enabled and lead is None) or (not config.lead_enabled and lead is not None):
+        return stop('lead_scope_mismatch')
+    stamps = (world.stamp, ego.stamp, signal.stamp, route.stamp) + ((lead.stamp,) if lead is not None else ())
     if not all(s.fresh(now, config.max_age_s, frame) for s in stamps):
         return stop("invalid_or_stale_input")
-    flags = (lead.exists, lead.on_route, signal.relevant, route.finished)
+    flags = (signal.relevant, route.finished) + ((lead.exists,lead.on_route) if lead is not None else ())
     if any(type(flag) is not bool for flag in flags):
         return stop("invalid_flags")
     if (not ego.position.valid() or not finite(ego.speed_mps) or ego.speed_mps < 0
             or not finite(ego.yaw_rad) or not finite(route.progress)
             or not 0 <= route.progress <= 1):
         return stop("invalid_ego_or_route")
-    if not lead.exists and (lead.on_route or lead.gap_m is not None or lead.relative_speed_mps is not None):
+    if lead is not None and not lead.exists and (lead.on_route or lead.gap_m is not None or lead.relative_speed_mps is not None):
         return stop("inconsistent_absent_lead")
-    if lead.exists and (not finite(lead.gap_m) or lead.gap_m < 0 or not finite(lead.relative_speed_mps)):
+    if lead is not None and lead.exists and (not finite(lead.gap_m) or lead.gap_m < 0 or not finite(lead.relative_speed_mps)):
         return stop("invalid_lead")
     if not isinstance(signal.state, Signal):
         return stop("invalid_signal")
@@ -60,7 +65,7 @@ def decide(world: WorldState, config: BehaviorConfig = BehaviorConfig()) -> Moti
         return stop("missing_route_target")
 
     constraints = [(config.cruise_speed_mps, Behavior.CRUISE, "cruise_limit")]
-    if lead.exists and lead.on_route:
+    if lead is not None and lead.exists and lead.on_route:
         lead_speed = max(0.0, ego.speed_mps + lead.relative_speed_mps)
         room = max(0.0, lead.gap_m - config.standstill_gap_m)
         # 근거리에서는 움직이는 대상도 따라 출발하지 않도록 별도 0 제약.

@@ -44,8 +44,8 @@ function Write-M1Record {
 
 function Start-M1Process {
     param($Plan)
-    # The user requested a visible CARLA rendering window. No helper window is spawned.
-    Start-Process -FilePath $Plan.Executable -ArgumentList $Plan.Arguments -WorkingDirectory $Plan.WorkingDirectory -PassThru -ErrorAction Stop
+    # Preserve the successful dedicated-server launch window mode.
+    Start-Process -FilePath $Plan.Executable -ArgumentList $Plan.Arguments -WorkingDirectory $Plan.WorkingDirectory -PassThru -WindowStyle Hidden -ErrorAction Stop
 }
 
 function Invoke-M1Launcher {

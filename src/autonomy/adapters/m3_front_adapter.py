@@ -161,6 +161,13 @@ class M3FrontAdapter(M2ControlAdapter):
             actor.listen(lambda data,k=kind,b=bridge:self._callback(k,b,data))
         self.phase='FRONT_ARMED_STATIC'
         write_json(self.front_folder/'config.json',info)
+        self.complete_front_startup()
+        env['sensor_ids']=[s.id for s in self._sensors]
+        env['front_shadow']=info
+        return env
+
+    def complete_front_startup(self):
+        """Original B2B startup/review; stationary positive control overrides only this."""
         for _ in range(30):
             self.advance_sensors()  # Drain M2 raw callbacks, no GT or provider update.
             time.sleep(.05)
@@ -183,9 +190,6 @@ class M3FrontAdapter(M2ControlAdapter):
         if not gate.exists() or json.loads(gate.read_text()).get('passed') is not True:
             raise MountBlocked('Static Camera view not approved')
         self.phase='FRONT_ARMED_DRIVING'; self.prepare_complete=True
-        env['sensor_ids']=[s.id for s in self._sensors]
-        env['front_shadow']=info
-        return env
 
     def tick(self):
         start=time.monotonic_ns()

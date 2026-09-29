@@ -74,7 +74,7 @@ class CarlaAdapter:
         stops=[]
         for signal in traffic.filter('traffic.traffic_light*'):stops.extend(signal.get_stop_waypoints())
         self._route_lanes={(p['road_id'],p['lane_id']) for p in config['route']}
-        self.metadata['route_map_validation']=validate_route_map(
+        self.metadata['route_map_validation']=self.validate_prepared_route(
             self._road_map,config['route'],c.Location,stops)
         p=config['route'][0]
         transform=c.Transform(c.Location(x=p['x_m']-math.sin(p['yaw_rad'])*offset,
@@ -103,6 +103,9 @@ class CarlaAdapter:
         self._vehicle.apply_control(c.VehicleControl(brake=1))
         for _ in range(20):self.tick()
         return dict(self.metadata)
+
+    def validate_prepared_route(self,road_map,points,location_factory,stops):
+        return validate_route_map(road_map,points,location_factory,stops)
 
     def tick(self):
         frame=self._request_tick()

@@ -106,7 +106,7 @@ class RouteProgress:
 @dataclass(frozen=True)
 class WorldState:
     ego: EgoState
-    lead: LeadVehicleObservation
+    lead: LeadVehicleObservation | None  # None only with explicit scenario-disabled lead mode
     signal: TrafficSignalObservation
     route: RouteProgress
     stamp: Stamp
