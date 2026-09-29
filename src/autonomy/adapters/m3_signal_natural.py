@@ -82,7 +82,7 @@ class NaturalSignalAdapter(EmptyRoadRgbAdapter):
         for old in list(self.labels):
             if old<frame-64:del self.labels[old]
         actors=self._world.get_actors()
-        if any(a.id!=self._vehicle.id for a in actors.filter('vehicle.*')) or actors.filter('walker.*'):
+        if any(a.id not in (self._vehicle.id,*getattr(self,'scenario_vehicle_ids',())) for a in actors.filter('vehicle.*')) or actors.filter('walker.*'):
             raise RuntimeError('Unexpected dynamic traffic')
         if self._vehicle.is_at_traffic_light():
             relevant=self._vehicle.get_traffic_light()

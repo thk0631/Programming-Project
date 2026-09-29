@@ -47,8 +47,9 @@ def signal_sample(packet,ego,geometry,front,policy):
 
 
 class SignalControl:
-    def __init__(self,route,controller,geometry,front):
+    def __init__(self,route,controller,geometry,front,*,lead_enabled=False):
         self.route=route;self.controller=controller;self.geometry=geometry;self.front=front
+        self.lead_enabled=lead_enabled
         self.hint=0;self.last_frame=None;self.greens=0;self.abort=None;self.last_color=None
 
     def validate(self,sample,clock):
@@ -60,8 +61,13 @@ class SignalControl:
         if not follow_stamp_fresh(s,clock):return 'STALE_OR_FUTURE_SIGNAL'
         return None
 
-    def step(self,ego,sample,clock,*,armed=True,hold=False):
+    def step(self,ego,sample,clock,*,armed=True,hold=False,lead_selection=None):
         consumed=monotonic();error=self.validate(sample,clock)
+        lead_error=None
+        if self.lead_enabled:
+            from .m3_combined import validate_lead
+            lead_error=validate_lead(lead_selection,clock)
+            error=error or lead_error
         if ego.stamp.source not in (Source.SENSOR,Source.DERIVED) or not ego.stamp.fresh(clock.timestamp_s,.1,clock.frame):error='INVALID_SENSOR_EGO'
         if error:
             self.greens=0
@@ -81,11 +87,18 @@ class SignalControl:
             obs=replace(sample.observation,stop_line_distance_m=distance)
             if obs.state is Signal.GREEN and self.greens<2:obs=replace(obs,state=Signal.UNKNOWN)
             # None is explicit scenario-disabled lead, not a fabricated sensor absence.
-            world=WorldState(ego,None,obs,route,stamp)
-            raw_target=decide(world,BehaviorConfig(cruise_speed_mps=2.,lead_enabled=False))
+            world=WorldState(ego,lead_selection.observation if self.lead_enabled else None,obs,route,stamp)
+            raw_target=decide(world,BehaviorConfig(cruise_speed_mps=2.,lead_enabled=self.lead_enabled))
             target=endpoint_target(raw_target,self.route.length-proj.s)
             command=self.controller.step(ego,target,.05)
-        return command,dict(target=asdict(target),pre_endpoint_target=asdict(raw_target),
+        caps=None
+        if world is not None and self.lead_enabled:
+            no_signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,stamp)
+            caps=dict(request_mps=2.,
+                lead_effective_cap_mps=decide(replace(world,signal=no_signal),BehaviorConfig(cruise_speed_mps=2.)).speed_mps,
+                signal_effective_cap_mps=decide(replace(world,lead=None),BehaviorConfig(cruise_speed_mps=2.,lead_enabled=False)).speed_mps,
+                endpoint_effective_cap_mps=endpoint_target(replace(raw_target,speed_mps=2.),self.route.length-proj.s).speed_mps)
+        return command,dict(constraint_caps=caps,target=asdict(target),pre_endpoint_target=asdict(raw_target),
             signal=asdict(sample.observation) if sample else None,roi=sample.roi if sample else None,
             color_support=sample.support if sample else {},pose_stamp=asdict(sample.pose_stamp) if sample else None,
             current_distance_m=distance,current_distance_stamp=asdict(ego.stamp),
@@ -93,5 +106,7 @@ class SignalControl:
             source_age_s=clock.timestamp_s-sample.observation.stamp.timestamp_s if sample else None,
             produced_monotonic=sample.produced_monotonic if sample else None,consumed_monotonic=consumed,
             green_distinct_frames=self.greens,abort=self.abort,input_error=error,
-            lead_mode='DISABLED_BY_SCENARIO; no sensor absence supplied',progress_m=proj.s,
+            lead_mode='SENSOR_ENABLED' if self.lead_enabled else 'DISABLED_BY_SCENARIO; no sensor absence supplied',
+            lead=asdict(lead_selection.observation) if lead_selection else None,lead_error=lead_error,
+            lead_age_s=clock.timestamp_s-lead_selection.observation.stamp.timestamp_s if lead_selection else None,progress_m=proj.s,
             endpoint_remaining_m=self.route.length-proj.s,command=asdict(command))
