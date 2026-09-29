@@ -1,3 +1,10 @@
+# 다음 행동 — checkpoint 이후
+
+**선별 checkpoint 결과를 확인하고 다음 M3 검증 범위를 결정한다.** 추가actual·튜닝·새기능은 자동진행하지 않는다. [보존 범위/실행법](docs/M3_SIGNAL_CHECKPOINT_2026-09-29.md).
+
+---
+아래는 이전에 commit된 기록이며 현재 상태는 위 항목을 따른다:
+
 # Signal output ownership — 2026-09-28
 
 Sensor-output ownership fix를 검토하고 동일조건 Full Signal RGB Shadow actual1회 재검증 승인 여부를 결정한다. 자동실행하지 않는다. [report](docs/M3_SIGNAL_OUTPUT_OWNERSHIP_FIX_2026-09-28.md).

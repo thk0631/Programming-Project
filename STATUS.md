@@ -1,3 +1,10 @@
+# 승인된 신호 LIMITED ACTUAL PASS checkpoint — 2026-09-29
+
+M2 COMPLETE, 앞차 LIMITED FIRST INTEGRATION COMPLETE 유지. `m3signal-20260929-control-01`의 RGB 수집·이동ROI·정상RED정지·GREEN재출발은 단일접근로 LIMITED ACTUAL PASS. RED정지여유1.997588m와 GREEN후endpoint최종여유.745649m를 구분한다. 초기hold/첫GREEN확인대기/정상신호정지/endpoint정지는 별도다. 교차로통과·앞차+신호동시·다중신호/날씨/반복성·production·일반실시간 미검증, M3전체완료 아님. 과거FAIL 및 RenderThread exactrootcause NOT_CONFIRMED 유지. [checkpoint/실행법](docs/M3_SIGNAL_CHECKPOINT_2026-09-29.md).
+
+---
+아래는 이전에 commit된 기록이며 현재 상태는 위 항목을 따른다:
+
 # Signal output ownership — 2026-09-28
 
 **SIGNAL SENSOR-OUTPUT OWNERSHIP FIX = OFFLINE VERIFIED.** Signal adapter만 sensors child전달;exclusivecreation유지. 신규4/신호42/M3회귀727PASS,actual0. Shadow02FAIL/RGB·HSV NOT_RUN유지. [report](docs/M3_SIGNAL_OUTPUT_OWNERSHIP_FIX_2026-09-28.md).

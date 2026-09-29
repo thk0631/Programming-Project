@@ -1018,3 +1018,29 @@ Checkpoint8f9bad58ea9f0706cdb238027fb26fc30fcba056 push완료(signal16개/hunks�
 ## 2026-09-28 — Signal output ownership offline correction
 
 Runroot/selected는runner소유,sensors child는ControlTap exclusivecreation. SignalShadowAdapter의super folder만변경;M1/M2/SensorTap불변. 실제tapconstructor/writer 신규4/신호42/M3회귀727PASS,actual0;Shadow02FAIL/원본43hash보존. No commit/push. [report](M3_SIGNAL_OUTPUT_OWNERSHIP_FIX_2026-09-28.md).
+
+
+# Empty-road Front RGB positive control PASS — 2026-09-29
+
+`m3rgb-20260929-empty-road-positive-01`: 실제 B2B 성공 경로(M3FrontAdapter/RawWriter)를 재사용해 stationary startup30 + observation200 ticks 완료. RGB230/230, 관측200/200, gap0, nominal10s(실제 simulation10.000000149s). 첫 전체 BGRA frame15786부터 즉시 보존 및 preview 확인. Collision0, cleanup/restoration/post actor0 PASS, PID17084 정상 exit0/ports0. Actual1회, 신규4/관련195 PASS. 제한된 RGB known-good baseline 확보; 과거 신호 crash/hang 원인 미확정과 모든 FAIL은 유지. 과거 PID8144는 별도 승인 종료 완료. M2/앞차 완료 유지. 신호 RGB/HSV/RED-GREEN 검증으로 확대 해석하지 않는다. [보고서](M3_RGB_EMPTY_ROAD_POSITIVE_2026-09-29.md).
+
+결정: 신호 통합을 현재 성공한 original B2B camera/collector 경로 위에 최소 연결하는 방향을 우선한다. 이번 성공은 signal crash의 source-level root cause 해결을 증명하지 않는다. production 기본 capture semantics 유지, 첫 원본 저장은 sole consumer에서 즉시 수행하고 callback에 PNG/RPC를 추가하지 않았다. commit/push/Notion 및 두 번째 actual 없음.
+
+
+
+# B2B signal natural-cycle stationary collection — 2026-09-29
+
+**B2B-based signal RGB acquisition / natural-cycle color collection / sensor-pose ROI / temporary same-run HSV / lifecycle PASS.** `m3signal-20260929-b2b-natural-01`, actual1회, road15/lane1. RGB1230/1230(관측1200/1200), nominal60s, gap0. 신호 mutation0, 자연 RED920/YELLOW61/GREEN219(관측만), ROI1200/1200 및 대표lamp 시각정렬 확인. 임시HSV S≥.5/V≥.3, calibration587/587·holdout588/588 label일치. 같은run시간분할이며 exact server-state timing 독립입증/production 검증 아님. Collision/crash/timeout0, cleanup/복원/postactor0 PASS, PID11808 exit0/ports0. 기존 known-good 수집 경로/구성 유지, SignalRecoveryAdapter lifecycle 사용0. RED stop/GREEN restart closed-loop NOT_RUN, 과거 FAIL과 원인미확정 유지. [보고서](M3_SIGNAL_B2B_NATURAL_2026-09-29.md).
+
+결정: B2B camera/listen/collector/RawWriter 경로 그대로, 신호는 setter 없이 별도 consumer로 연결. 첫 원본 즉시저장,120tick full표본/색상대표/ROI budget 및 시간분할을 actual 전고정. 기존유지소스187hash불변. Offline227/227, 분석핵심2/2. 과거실패 인과원인 확정 금지. M2 및 앞차 limited integration 완료 유지. commit/push/Notion0.
+
+
+
+## 2026-09-29 — RGB signal limited closed-loop PASS
+
+NaturalSignalAdapter 수집기준 유지, shared frozen HSV/full policy, same-frame sensor ROI, inclusive.25s freshness, GREEN distinct2, 명시적lead disabled, 정확한등록신호만8m회피gate예외. 공용제어수식/gain변경0. Route/ROI/constructor검사 및 관련260/shared52/연결16 PASS, 실제1200frame+transition25 replayPASS. Actual control-01 한 번: RED정지여유1.997588m/hold20.4s, GREEN재출발1.251861m, 최종여유.745649m/속도0. Collision/INVALID/ABORT0, lifecycle/exit0PASS. 원본FAIL역사/production미검증 유지, commit/push/Notion0. 상세 및 정책/시간/원본경로: [M3_SIGNAL_CONTROL_2026-09-29](M3_SIGNAL_CONTROL_2026-09-29.md).
+
+
+## 2026-09-29 — 승인된 신호 성공 구성 선별 checkpoint
+
+단일접근로 LIMITED ACTUAL PASS만 보존. M2/앞차 기존완료 유지, M3전체완료 아님. 성공import의존성/config완결성 및 별도Git snapshot258tests/launcher23assertions PASS. 과거260/52/16은중복집합이며새actual0. 실패isolation/DX11/B3B5/autosave/raw/handoff제외. RED정지1.997588m와재출발후endpoint.745649m구분, RenderThread원인미확정/과거FAIL유지. [상세](M3_SIGNAL_CHECKPOINT_2026-09-29.md).
