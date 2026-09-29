@@ -1,3 +1,24 @@
+# 다음 행동 — RED 지배 시나리오 범위 확정
+
+**앞차의 이전 GREEN 교차로 선행 통과가 필요한지 검토하여, RED가 실제 지배하는 단일 시나리오의 승인 범위를 확정한다.** 현재 두차량모두정지선앞 배치는 FOLLOW가 먼저제한하므로 그대로RED검증추천불가. 오늘은 [설계메모](docs/M3_COMBINED_RED_PLAN_2026-09-30.md)까지만완료, 새actual/구현승인아님.
+
+---
+아래는 과거 next-action이며 현재 실행승인 아님:
+
+# 다음행동 하나 — 2026-09-30
+
+**앞차+신호 제한된 동시 통합 PASS와 정지기준·미검증 범위를 검토한 뒤 관련 변경의 선별 checkpoint 범위를 승인한다.** 이번actual1회완료, 추가actual/튜닝/새기능/commit자동진행없음. [상세](docs/M3_COMBINED_CORRECTED_2026-09-30.md).
+
+---
+아래는 당시 next-action 기록:
+
+# 다음 행동 하나 — 2026-09-29
+
+**새 통합 runner의 `apply()`를 기존 `apply_control()` 계약에 맞추고, 첫 정상 control cycle을 실행하는 최소 offline regression으로 검증한다.** 현재 FAIL 소스는 수정하지 않고 보존했다. 이번 actual1회 소진, 추가실행 자동진행 금지. [원인/범위](docs/M3_COMBINED_LEAD_SIGNAL_2026-09-29.md).
+
+---
+아래는 과거 next-action이며 현재 승인 아님:
+
 # 다음 행동 — checkpoint 이후
 
 **선별 checkpoint 결과를 확인하고 다음 M3 검증 범위를 결정한다.** 추가actual·튜닝·새기능은 자동진행하지 않는다. [보존 범위/실행법](docs/M3_SIGNAL_CHECKPOINT_2026-09-29.md).

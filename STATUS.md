@@ -1,3 +1,24 @@
+# 승인된 앞차 + 신호 통합 checkpoint — 2026-09-30
+
+M2 COMPLETE·앞차 LIMITED FIRST INTEGRATION COMPLETE·신호단독 LIMITED ACTUAL PASS 유지. GREEN+정지앞차보호2.000s/센서재출발2.165743m ACTUAL PASS. 시도/반환/완료647, STARTUP4/NORMAL643. MinGTgap2.982772m·final3.266706m, finalsensor.055545/GT.035078m/s: 기존정지기준충족이나exact0아님. Originalcombined01FAIL보존, RED+movinglead OFFLINE_ONLY/M3전체완료아님. 이번checkpoint actual0/tuning0. [보존/실행법](docs/M3_COMBINED_CHECKPOINT_2026-09-30.md).
+
+---
+아래는 당시 기록:
+
+# 앞차 + RGB 신호 동시 통합 — 2026-09-30
+
+**LIMITED ACTUAL PASS**, `m3combined-20260930-lead-signal-02`, actual1회. 호출계약수정/실제runner회귀59 Windows·WSL각PASS. 명령647반환/647완료(Startup4/Normal643), GREEN+정지앞차보호2.0s, sensor-only재출발GT2.165743m. MinGTgap2.982772m, egoline12.380887m/leadline4.214697m. 정상INVALID/ABORT/collision/GTdecision0, cleanup/복원/postactor0/exit0/ports0. 최종GTspeed.035078m/s는기존≤.2m/s≥1s정지기준PASS이며exact0미검증. Originalcombined01FAIL유지. RED+movinglead는OFFLINE_ONLY, M3전체완료아님. M2/앞차limited/신호단독PASS유지. [상세](docs/M3_COMBINED_CORRECTED_2026-09-30.md).
+
+---
+아래는 이전 기록:
+
+# 앞차 + 신호 첫 통합 actual — 2026-09-29
+
+**FAIL — 새 runner가 `apply_control()` 대신 없는 `apply()`를 호출.** `m3combined-20260929-lead-signal-01`: 첫 startup runtime tick11435 후 명령적용 전 중단, 정상주행/앞차정지보호/재출발 NOT_EXERCISED. RGB/Radar31각각, warmup10, detectorprocessed0. 기존 M2 COMPLETE·앞차 LIMITED FIRST INTEGRATION COMPLETE·신호단독 LIMITED ACTUAL PASS 유지. Windows/WSL 관련349/349각각 PASS이나 정상runner 첫cycle 계약검사 누락. Collision0, cleanup/복원/postactor0/serverexit0/ports0. Actual1회/자동수정·retry·commit·push·Notion0. [상세](docs/M3_COMBINED_LEAD_SIGNAL_2026-09-29.md).
+
+---
+아래는 이전 기록:
+
 # 승인된 신호 LIMITED ACTUAL PASS checkpoint — 2026-09-29
 
 M2 COMPLETE, 앞차 LIMITED FIRST INTEGRATION COMPLETE 유지. `m3signal-20260929-control-01`의 RGB 수집·이동ROI·정상RED정지·GREEN재출발은 단일접근로 LIMITED ACTUAL PASS. RED정지여유1.997588m와 GREEN후endpoint최종여유.745649m를 구분한다. 초기hold/첫GREEN확인대기/정상신호정지/endpoint정지는 별도다. 교차로통과·앞차+신호동시·다중신호/날씨/반복성·production·일반실시간 미검증, M3전체완료 아님. 과거FAIL 및 RenderThread exactrootcause NOT_CONFIRMED 유지. [checkpoint/실행법](docs/M3_SIGNAL_CHECKPOINT_2026-09-29.md).

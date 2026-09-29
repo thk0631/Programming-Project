@@ -499,3 +499,18 @@ NaturalSignalAdapter 수집기준 유지, shared frozen HSV/full policy, same-fr
 ## 2026-09-29 — 승인된 신호 성공 구성 선별 checkpoint
 
 단일접근로 LIMITED ACTUAL PASS만 보존. M2/앞차 기존완료 유지, M3전체완료 아님. 성공import의존성/config완결성 및 별도Git snapshot258tests/launcher23assertions PASS. 과거260/52/16은중복집합이며새actual0. 실패isolation/DX11/B3B5/autosave/raw/handoff제외. RED정지1.997588m와재출발후endpoint.745649m구분, RenderThread원인미확정/과거FAIL유지. [상세](M3_SIGNAL_CHECKPOINT_2026-09-29.md).
+
+
+## 2026-09-29 — 앞차+신호 최소통합 first actual FAIL
+
+동일immutableRGB fanout, lead_enabledTrue, 기존support6/P10/median/.25s/GREEN2/Behavior·Controller 유지. WSL기존perception 환경(Windows신호단독과차이)에서 freshactual1회. 새runner `a.apply`/기존adapter `apply_control` 불일치로 첫startupcycle중단. 과거renderer·perception실패아님. Windows/WSL관련349/349각PASS는전체runner계약을커버하지못함. RGB31/Radar31/warmup10까지실제확보, detectprocessed0/normalcombinedcontrolNOT_EXERCISED. Cleanup/복원/postactor0/normalexit0/ports0. 실패후소스수정·재실행0. 다음은호출계약최소수정+실제첫cycleoffline경계검증하나. 과거PASS·FAIL그대로. [상세](M3_COMBINED_LEAD_SIGNAL_2026-09-29.md).
+
+
+## 2026-09-30 — combined runner 호출계약 수정 및 제한된 통합 actual PASS
+
+없는apply→기존apply_control수정, 호출시도/반환/완료cycle분리및실패row/result보존. 실제runner/상속apply_control/Controller/JSONwriter를실행한3신규경계regression 포함관련59/59Windows·WSL각PASS. 기존source/config차이는runner1개, 신규test1개. 동일조건actual1회 m3combined-20260930-lead-signal-02:647명령/완료, GREEN정지앞차2s보호, GT2.165743m재출발, minGTgap2.982772m, normalINVALID/collision/GTdecision0. Cleanup/복원/post0/exit0/ports0. 최종GT속도.035078m/s로기존≤.2m/s≥1s기준만PASS, exact0/REDmovingleadactual/M3전체완료아님. Original01FAIL불변; commit/push/Notion0. [상세](M3_COMBINED_CORRECTED_2026-09-30.md).
+
+
+## 2026-09-30 — 승인된 combined 성공 구성 checkpoint와 RED 메모
+
+Combined원본FAIL/수정후LIMITEDACTUALPASS및미커밋의존코드9파일선별. 별도Git snapshot핵심32/32 PASS, importclosure53/config4가실행본과내용동일. 오늘actual/추론/tuning0. 현재두차량정지선앞배치로는lead가먼저제한하므로RED지배검증부적합; 이전GREEN에lead가선행통과하는대안은교차로진입등범위확정필요. [checkpoint](M3_COMBINED_CHECKPOINT_2026-09-30.md) / [1페이지메모](M3_COMBINED_RED_PLAN_2026-09-30.md).
