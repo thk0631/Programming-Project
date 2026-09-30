@@ -4,7 +4,7 @@ Rigid mounts use CARLA x-forward/y-right/z-up, metres; rotation pitch/yaw/roll
 degrees. Camera pixels use right/down. Pinhole projection assumes the existing
 undistorted Front RGB configuration (lens_k/lens_kcube=0).
 """
-from collections import Counter
+from collections import Counter,deque
 from dataclasses import asdict
 from math import cos, sin, radians, tan, isclose
 
@@ -68,6 +68,8 @@ class RadarCameraShadow:
         self._last_result = -1
         self._rows = []
         self.evicted = 0
+        self.candidate_trace_sink = None
+        self.candidate_trace_errors = deque(maxlen=4)
 
     def retain(self, packet, validity, *, clock):
         if type(packet) is not FrontRadarPacket:
@@ -144,7 +146,18 @@ class RadarCameraShadow:
             return failed('MEASUREMENT_TIME_MISMATCH')
         if any(c.origin != origin or c.backend != detection.backend for c in detection.candidates):
             return failed('CANDIDATE_PROVENANCE_MISMATCH')
-        candidates = [c for c in detection.candidates if c.valid and c.confidence >= ASSOCIATION_CONFIDENCE]
+        candidates = []
+        filter_trace=[]
+        for c in detection.candidates:
+            passed=c.valid and c.confidence >= ASSOCIATION_CONFIDENCE
+            if self.candidate_trace_sink is not None:
+                filter_trace.append(dict(raw_detection_index=c.raw_detection_index,category=c.category,
+                    raw_label=c.raw_label,confidence=c.confidence,bbox=c.bbox_xyxy_px,valid=c.valid,
+                    threshold=ASSOCIATION_CONFIDENCE,stage='ASSOCIATION_INPUT' if passed else 'CONFIDENCE_FILTERED' if c.valid else 'INVALID_CANDIDATE'))
+            if passed:candidates.append(c)
+        if self.candidate_trace_sink is not None:
+            try:self.candidate_trace_sink(origin.stamp.frame,filter_trace)
+            except Exception as exc:self.candidate_trace_errors.append(type(exc).__name__+': '+str(exc))
         row['candidates'] = [dict(raw_detection_index=c.raw_detection_index,
             bbox_xyxy_px=c.bbox_xyxy_px, confidence=c.confidence) for c in candidates]
         for index, point in enumerate(packet.detections):

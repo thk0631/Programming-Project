@@ -136,7 +136,7 @@ class CombinedAdapter(SignalControlAdapter):
         audit=cleanup_audit(owned,[a['actor_id'] for a in actions],actions,post,verification_error=error)
         base.update(scenario_cleanup=audit,detector_errors=errors);base['ok']=base['ok'] and not errors and audit['cleanup_verdict']=='PASS'
         # Immutable diagnostics, no GT correction to selector outputs.
-        write_json(self.output/'sensor-lead-observations.json',[dict(camera_frame=r['camera_frame'],radar_frame=r['radar_frame'],timestamp_s=r['timestamp_s'],observation=r['selection']['observation'],evidence=r['selection']['evidence'],candidate_index=r['selection']['candidate_index'],bbox=r['selection']['bbox'],timing=r['timing']) for r in self.sensor_lead_rows])
+        write_json(self.output/'sensor-lead-observations.json',[dict(camera_frame=r['camera_frame'],radar_frame=r['radar_frame'],timestamp_s=r['timestamp_s'],observation=r['selection']['observation'],evidence=r['selection']['evidence'],candidate_index=r['selection']['candidate_index'],bbox=r['selection']['bbox'],timing=r['timing'],diagnostics=r['selection']['diagnostics'],selector_trace_summary=r.get('selector_trace_summary')) for r in self.sensor_lead_rows])
         if self.association is not None:
             write_json(self.output/'association-summary.json',self.association.summary())
             event_frames={r['frame'] for r in self.event_writer.ledger}

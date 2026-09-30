@@ -118,6 +118,8 @@ class DetectorScheduler:
             'abandoned_active')})
         self._duration_sum = self._duration_max = 0.
         self._peak_pending = 0
+        self.completion_observer = None  # bounded reference handoff, never IO/inference
+        self.completion_observer_errors = deque(maxlen=4)
 
     def _event(self, packet, status, reason=None, *, retain=True):
         stamp = getattr(packet, 'stamp', None)
@@ -311,6 +313,10 @@ class DetectorScheduler:
                     self._results.append(ScheduledResult(response, job.enqueued_s, start, end, end-start,
                         self._clock, self._clock.frame-job.packet.stamp.frame,
                         self._clock.timestamp_s-job.packet.stamp.timestamp_s,monotonic()))
+                    if self.completion_observer is not None:
+                        try:self.completion_observer(job.packet,self._results[-1])
+                        except Exception as exc:
+                            self.completion_observer_errors.append(type(exc).__name__+': '+str(exc))
                     self._durations.append(end-start)
                     self._duration_sum += end-start
                     self._duration_max = max(self._duration_max, end-start)

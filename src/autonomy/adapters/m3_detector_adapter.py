@@ -108,8 +108,11 @@ class M3DetectorAdapter(M3FrontAdapter):
                     tuple(LeadCandidate(c['raw_detection_index'],'VEHICLE',c['confidence'],tuple(c['bbox_xyxy_px'])) for c in a['candidates']),
                     tuple(LeadPoint(tuple(p['radar_local_xyz_m']),p['raw']['velocity_mps'],tuple(p['candidate_indices']),p['status']=='AMBIGUOUS') for p in a['points']),
                     eligible,a['reason'] if a['status']!='SUCCESS' else None)
+                diagnostic=getattr(self,'lead_loss_evidence',None)
+                trace={} if diagnostic is not None else None
                 chosen=select_lead(packet,e,self.sensor_lead_route,self.front_configs[1].mounting,self.sensor_lead_corners,
-                    lane_half_width_m=self.sensor_lead_lane_half_width,clock=self.sensor_lead_clock,max_age_s=3.2,minimum_support=6)
+                    lane_half_width_m=self.sensor_lead_lane_half_width,clock=self.sensor_lead_clock,max_age_s=3.2,minimum_support=6,trace=trace)
+                if diagnostic is not None:diagnostic.selected(packet,e,a,trace,chosen)
                 self.latest_sensor_lead = chosen
                 result = result_timing.get(f)
                 self.latest_sensor_lead_timing = dict(source_frame=f,
@@ -118,6 +121,12 @@ class M3DetectorAdapter(M3FrontAdapter):
                 self.sensor_lead_rows.append(dict(camera_frame=f,radar_frame=a.get('radar_frame'),
                     timestamp_s=a['camera_timestamp_s'],sensor_ego=asdict(e),selection=asdict(chosen),
                     timing=self.latest_sensor_lead_timing))
+                if trace is not None:
+                    from collections import Counter
+                    self.sensor_lead_rows[-1]['selector_trace_summary']=dict(
+                        actual_route_sha256=trace['route']['sha256'],route_length_m=trace['route']['length_m'],
+                        input_candidates=trace['input_candidates'],input_points=trace['input_points'],
+                        stage_counts=dict(Counter(c['stage'] for c in trace['candidates'])),final=trace['final'])
 
     def after_ego_prepare(self):
         ego = self._vehicle
@@ -254,7 +263,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         self.memory_records.append(item)
         write_json(self.front_folder.parent/'gpu-memory.json',self.memory_records)
 
-    def load_and_warm(self, weights):
+    def load_and_warm(self, weights, *, inference_resolution=384):
         import numpy as np
         import torch
         from rfdetr import RFDETRNano
@@ -273,14 +282,17 @@ class M3DetectorAdapter(M3FrontAdapter):
         torch.cuda.synchronize()
         self.model_record = dict(load_s=time.monotonic()-start,weight_sha256=WEIGHT_SHA256,
             device=str(next(self.model.model.model.parameters()).device),precision='FP32 eager',resolution=384)
+        from ..m3_detector_input import DetectorInput
+        model_input = DetectorInput(self.model, torch, inference_resolution)
+        self.model_record['input_override'] = model_input.record
         self.gpu_sample('after_model_load')
         def predict(image):
             array = np.frombuffer(image.pixels,dtype=np.uint8).reshape(image.origin.height,image.origin.width,3).copy()
             with torch.inference_mode():
-                detected = self.model.predict(array,threshold=.05,include_source_image=False)
+                detected = model_input.predict(array)
             torch.cuda.synchronize()
             return detected
-        backend = RFDetrVehicleBackend(predict,DetectorMetadata('rfdetr','RFDETRNano-384-fp32-eager',
+        backend = RFDetrVehicleBackend(predict,DetectorMetadata('rfdetr',f'RFDETRNano-{inference_resolution}-fp32-eager',
             'cuda:0','1.10.1',WEIGHT_SHA256),COCO_CLASSES)
         policy = CandidatePolicy('B3B4-collection-0.05-NOT-production',
             tuple((name,'VEHICLE') for name in ('car','motorcycle','bus','truck')),.05,'RGB',RAW_BYTES,300)
@@ -294,6 +306,7 @@ class M3DetectorAdapter(M3FrontAdapter):
         if not self.scheduler.wait_warmed(60):
             raise RuntimeError('Actual static warm-up failed or timed out')
         self.model_record['warmup'] = self.scheduler.summary()
+        self.model_record['warmup_forward_calls'] = model_input.record['forward_calls']
         write_json(self.front_folder.parent/'model-warmup.json',self.model_record)
         self.gpu_sample('after_warmup')
 
