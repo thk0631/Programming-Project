@@ -1,3 +1,32 @@
+# RED512 checkpoint — 2026-10-01
+
+승인된 GREEN384 및 RED512 LIMITED ACTUAL PASS를 분리 보존. 공용384 유지, 명시적512는 이번 RED 구성에만 검증됨. M2 COMPLETE/앞차·신호 기존 제한적 완료 유지, M3 전체·production 미검증. 별도 Git snapshot 핵심52/52 PASS, 추가 actual/추론/튜닝0. [checkpoint·재개법](docs/M3_RED512_CHECKPOINT_2026-10-01.md).
+
+---
+이하 과거 기록이며 당시 next-action은 현재 승인이 아님:
+
+# RED + 움직이는 앞차 / detector512 LIMITED ACTUAL PASS — 2026-09-30
+
+`m3combined-20260930-red-moving-lead-512-01`, fresh actual1회. 기본384·모델생성384 유지, 이번predict512만변경. 관측506/506, 정상독립신호감속witness7samples/.300s,앞차변위.060059m,정상RED정지6.20s/예정제동후hold1.05s. MinGTgap5.589118/final6.562417m,정지선여유1.997512m. Collision/freshness/ABORT/GTdecision0(초기missing3은startuphold). Cleanup/복원/postactor0/exit0/ports0. 기존PASS·과거FAIL보존,production/M3전체완료아님. [상세](docs/M3_COMBINED_RED_512_2026-09-30.md).
+
+---
+이하 과거 기록:
+
+# RED + moving lead actual FAIL 보존 — 2026-09-30
+
+`m3combined-20260930-red-moving-lead-01`, actual1회. GREEN2 후6.000s에 frame10419 fresh lead selection이valid absence, control10420에서require_observed_lead 안전중단. STARTUP636/NORMAL0, RED접근·독립감속·정상정지 NOT_EXERCISED. Freshness/renderer실패아님, 후보탈락세부원인은저장자료부족으로NOT_CONFIRMED. Windows/WSL핵심각고유75PASS. Collision0, cleanup/복원/postactor0/서버exit0/ports0. M2·앞차limited·신호단독·기존GREEN통합PASS유지. Runtime소스재수정/재실행/commit/push없음. [상세](docs/M3_COMBINED_RED_ACTUAL_2026-09-30.md).
+
+---
+# RED 조합 최소 오프라인 준비 완료 — 2026-09-30
+
+GEOMETRY FEASIBLE / TIMING FEASIBLE_WITH_ASSUMPTIONS / OFFLINE CONNECTION VERIFIED / ACTUAL NOT_RUN. 이전자연GREEN에서lead1m/s, freshRED에서ego정상출발·lead.2m/s×16s 후보. Canonical인지route만road15 s1까지연장,ego경로불변. 신규10/관련고유75PASS. 실제검출/저속동역학/시간여유는미검증; actual별도승인. 기존GREEN통합/앞차/신호/M2판정과원본FAIL보존. [설계·표·검증](docs/M3_COMBINED_RED_PLAN_2026-09-30.md).
+
+---
+# RED 조합 설계 재검토 — 2026-09-30
+
+기존 통합 LIMITED ACTUAL PASS 유지. 로컬 XODR상 정지선은 road15 끝보다11.716m 앞이므로 lead의 선 이후 이동이 junction 진입을 반드시 뜻하지 않음을 확인했다. road15 내부 선행 이동을 우선 검토하되 시간창/인지 route 연장/가림 조건 미확정으로 actual READY 아님. 설계만 수행, source/config/test/actual/commit/push 변경 없음. [설계](docs/M3_COMBINED_RED_PLAN_2026-09-30.md).
+
+---
 # 승인된 앞차 + 신호 통합 checkpoint — 2026-09-30
 
 M2 COMPLETE·앞차 LIMITED FIRST INTEGRATION COMPLETE·신호단독 LIMITED ACTUAL PASS 유지. GREEN+정지앞차보호2.000s/센서재출발2.165743m ACTUAL PASS. 시도/반환/완료647, STARTUP4/NORMAL643. MinGTgap2.982772m·final3.266706m, finalsensor.055545/GT.035078m/s: 기존정지기준충족이나exact0아님. Originalcombined01FAIL보존, RED+movinglead OFFLINE_ONLY/M3전체완료아님. 이번checkpoint actual0/tuning0. [보존/실행법](docs/M3_COMBINED_CHECKPOINT_2026-09-30.md).

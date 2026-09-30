@@ -1,3 +1,32 @@
+# RED512 checkpoint — 2026-10-01
+
+다음 행동 하나: checkpoint 검토 후 후속 범위를 별도 승인한다. 승인된 GREEN384 및 RED512 LIMITED ACTUAL PASS를 분리 보존. 공용384 유지, 명시적512는 이번 RED 구성에만 검증됨. M2 COMPLETE/앞차·신호 기존 제한적 완료 유지, M3 전체·production 미검증. 별도 Git snapshot 핵심52/52 PASS, 추가 actual/추론/튜닝0. [checkpoint·재개법](docs/M3_RED512_CHECKPOINT_2026-10-01.md).
+
+---
+이하 과거 기록이며 당시 next-action은 현재 승인이 아님:
+
+# 다음 행동 — 2026-09-30
+
+**이번512 RED+움직이는 앞차 LIMITED ACTUAL PASS 검토 및 선별checkpoint 승인 여부 결정.** 추가actual/튜닝/commit·push 자동진행없음. 기본384유지. [보고서](docs/M3_COMBINED_RED_512_2026-09-30.md).
+
+---
+이하 과거 next-action은 현재 승인이 아님:
+
+# 다음 행동 — critical lead-loss 최소 진단 범위 검토
+
+저장된 frame10419의 candidate별 탈락근거가 누락된 범위를 확인하고 **진단기록만 최소 보완할지 승인**한다. 이번RED actual은1회FAIL로종료. Support/경로/freshness튜닝·추가actual 자동진행금지. [상세](docs/M3_COMBINED_RED_ACTUAL_2026-09-30.md).
+
+---
+# 다음 행동 — RED 후보의 조건부 actual 승인 검토
+
+road15내 두단계lead이동/ego freshRED출발 후보와 실제관측·시간모델 한계를 검토하여, 현재config로 actual최대1회를 별도승인할지 결정한다. 이번작업은offline까지만이며자동실행금지. [근거](docs/M3_COMBINED_RED_PLAN_2026-09-30.md).
+
+---
+# 다음 행동 — RED 단일 시나리오 준비 범위 승인
+
+road15 내부의 lead 정지선 이후 선행 이동, 인지용 corridor 보완, 자연주기·ego release 시간창의 최소 오프라인 준비 범위를 검토/승인한다. Junction 진입 및 actual은 별도 승인 전 수행하지 않는다. [필요 조건](docs/M3_COMBINED_RED_PLAN_2026-09-30.md).
+
+---
 # 다음 행동 — RED 지배 시나리오 범위 확정
 
 **앞차의 이전 GREEN 교차로 선행 통과가 필요한지 검토하여, RED가 실제 지배하는 단일 시나리오의 승인 범위를 확정한다.** 현재 두차량모두정지선앞 배치는 FOLLOW가 먼저제한하므로 그대로RED검증추천불가. 오늘은 [설계메모](docs/M3_COMBINED_RED_PLAN_2026-09-30.md)까지만완료, 새actual/구현승인아님.

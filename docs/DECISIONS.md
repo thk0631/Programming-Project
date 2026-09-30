@@ -514,3 +514,27 @@ NaturalSignalAdapter 수집기준 유지, shared frozen HSV/full policy, same-fr
 ## 2026-09-30 — 승인된 combined 성공 구성 checkpoint와 RED 메모
 
 Combined원본FAIL/수정후LIMITEDACTUALPASS및미커밋의존코드9파일선별. 별도Git snapshot핵심32/32 PASS, importclosure53/config4가실행본과내용동일. 오늘actual/추론/tuning0. 현재두차량정지선앞배치로는lead가먼저제한하므로RED지배검증부적합; 이전GREEN에lead가선행통과하는대안은교차로진입등범위확정필요. [checkpoint](M3_COMBINED_CHECKPOINT_2026-09-30.md) / [1페이지메모](M3_COMBINED_RED_PLAN_2026-09-30.md).
+
+
+## 2026-09-30 — RED 조합 최소 범위 설계 재검토
+
+현재 HEAD471bf10 및 저장 evidence/동일 SHA의 Town02 XODR을 읽기 전용 분석. road15 stop s11.7158635와 junction242 경계s0를 구분해 이전 “lead 선 이후 이동=교차로 진입 필수” 설명을 교정했다. road15 내부 이동 우선, 부족할 때만 road277 직진 junction 대안 별도 승인. 현재 lead 선경계 safety와 짧은 인지 route는 그대로 새시험에 적용할 수 없음; ego 제어route/Behavior/추정기는 보존. 가림/후보실패로 생긴 valid absence를 실제 없음/통합PASS로 간주하지 않는다. 기하·시야·자연주기/출발시간 미확정, actual READY 아님. 코드/설정/테스트/actual/commit/push/Notion0. 상세 M3_COMBINED_RED_PLAN_2026-09-30.md.
+
+## 2026-09-30 — RED 전용 최소 오프라인 연결
+
+자연GREEN lead1m/s→freshRED slow.2m/s×16s/ego2m/s출발 후보를 별도 config/subclass/runner로 구현. 차체전체road15 경계 및 brake예산, egoroute불변과인지route s1연장, 관측상실FAIL과strict cap판정. LocalMap/fullgate/실제runner경계포함 고유75PASS, actual0. 명목target비교일치이나 실제lead속도저하 sensitivity에서최대.5967m/s차이로동일trajectory보장못함; TIMING FEASIBLE_WITH_ASSUMPTIONS. 정확한표/실패test이력/미검증은 M3_COMBINED_RED_PLAN_2026-09-30.md. 기존GREEN성과·source·raw보존, commit/push/Notion0.
+
+
+## 2026-09-30 RED actual 단일 실행 / fresh lead-loss FAIL
+
+WSL/Windows 각고유75 핵심PASS 후 actual1회. Evaluator의3연속/0.10s/lead변위0.005m 및속도0.05m/s/ego sensor+GT와target감소근거를사전고정;0.2요청과종료hold는분리. Event4+sample13을7+10으로재배정,총byte불변. 실제bboxexact/초기gap검사및source/consume/명령시각기록. GREEN2후6.000s,source10419validabsence→control10420ABORT.636STARTUP완료/NORMAL0,RED성과미실행.선택탈락세부원인미확정;실패후runtime코드수정/재시도0.Cleanup/복원/postactor0/exit0/ports0.기존PASS유지.[상세](M3_COMBINED_RED_ACTUAL_2026-09-30.md).
+
+
+## 2026-09-30 — RED detector512 run-specific LIMITED ACTUAL PASS
+
+실행별detector-input512만허용하고공용기본384/모델생성384를유지했다. 공식predict shape override,새GPU동기화0. 이번제한적actual PASS를production/전체M3완료로승격하지않는다. [상세](M3_COMBINED_RED_512_2026-09-30.md).
+
+
+## 2026-10-01 — RED512 선별 checkpoint
+
+RED 준비·진단·512 override의 의존성을 함께 보존. 공용384 및 기존 제어/추정기 유지. 214 실행 source hash 일치, runtime closure57 동일(줄바꿈 구분), snapshot52/52 PASS. 과거 두 RED FAIL과 비교 분석은 별도 보고서로 보존. GREEN384와 RED512 LIMITED ACTUAL PASS를 전이하지 않음. Actual/추론/튜닝0. [검증·환경·한계·재개법](M3_RED512_CHECKPOINT_2026-10-01.md).
