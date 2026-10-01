@@ -1,3 +1,9 @@
+## 2026-10-02 — 도시 곡선 앞차 연구 checkpoint / PAUSED
+
+curve lead perception = RESEARCH / PAUSED. Oracle-width 결론 C를 승인하여 exact rear/side/heading 연구를 core ego-only 도시주행의 선결조건에서 제외한다. 연구 실패나 기존 PASS 재판정이 아니다. control_valid=False, production FOLLOW 연결 아님. Town02 도시 경로/RouteSignals/곡률/panel, split 수집, point/pose/image/surface/temporal/lateral/oracle prototype와 관련 검사·보고서를 보존한다. 실제 raw RGB/Radar 약1.65GB와 분석 입력은 results/m3에 로컬 보존하며 Git 백업 대상이 아니다. Oracle 대조164/200의 gap MAE .104490→.125980m, rear lateral MAE .082967→.100005m; 신규 영상 폭 관측/형상 유지 NOT_RUN. 기존 수집 COMPLETE와 각 실패/정상 종료 판정을 그대로 유지한다.
+
+다음 승인 범위: 앞차 없는 ego-only road5→junction188/road224 좌회전→road8 두 신호 live 구현·오프라인 준비. lead_enabled=False를 명시하며 실제 서버/주행은 사용자 화면 확인 후 별도 승인 전 NOT_RUN. Controller/성공 구성 유지, 신호 자연 주기. 이전 연구 next-action은 현재 실행 승인이 아니다.
+
 # 결정 이력 (기존 기록을 삭제하지 않고 누적)
 
 ## 2026-09-22 — M3-B3B0 detector 후보 추천 / 설치 미실행

@@ -1,3 +1,9 @@
+## 2026-10-02 — 도시 곡선 앞차 연구 checkpoint / PAUSED
+
+curve lead perception = RESEARCH / PAUSED. Oracle-width 결론 C를 승인하여 exact rear/side/heading 연구를 core ego-only 도시주행의 선결조건에서 제외한다. 연구 실패나 기존 PASS 재판정이 아니다. control_valid=False, production FOLLOW 연결 아님. Town02 도시 경로/RouteSignals/곡률/panel, split 수집, point/pose/image/surface/temporal/lateral/oracle prototype와 관련 검사·보고서를 보존한다. 실제 raw RGB/Radar 약1.65GB와 분석 입력은 results/m3에 로컬 보존하며 Git 백업 대상이 아니다. Oracle 대조164/200의 gap MAE .104490→.125980m, rear lateral MAE .082967→.100005m; 신규 영상 폭 관측/형상 유지 NOT_RUN. 기존 수집 COMPLETE와 각 실패/정상 종료 판정을 그대로 유지한다.
+
+다음 승인 범위: 앞차 없는 ego-only road5→junction188/road224 좌회전→road8 두 신호 live 구현·오프라인 준비. lead_enabled=False를 명시하며 실제 서버/주행은 사용자 화면 확인 후 별도 승인 전 NOT_RUN. Controller/성공 구성 유지, 신호 자연 주기. 이전 연구 next-action은 현재 실행 승인이 아니다.
+
 # RED512 checkpoint — 2026-10-01
 
 다음 행동 하나: checkpoint 검토 후 후속 범위를 별도 승인한다. 승인된 GREEN384 및 RED512 LIMITED ACTUAL PASS를 분리 보존. 공용384 유지, 명시적512는 이번 RED 구성에만 검증됨. M2 COMPLETE/앞차·신호 기존 제한적 완료 유지, M3 전체·production 미검증. 별도 Git snapshot 핵심52/52 PASS, 추가 actual/추론/튜닝0. [checkpoint·재개법](docs/M3_RED512_CHECKPOINT_2026-10-01.md).
