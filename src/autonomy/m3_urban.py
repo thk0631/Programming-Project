@@ -81,15 +81,15 @@ def straight_lead_guard(observation, route_yaw_change_rad, expected_lead=True):
     return None
 
 
-def constrained_target(world, curve_cap_mps, remaining_m, request_mps=20/3.6):
+def constrained_target(world, curve_cap_mps, remaining_m, request_mps=20/3.6, *, lead_enabled=True):
     if not math.isfinite(curve_cap_mps) or curve_cap_mps<0:
         raise ValueError('Invalid curvature cap')
-    cfg=BehaviorConfig(cruise_speed_mps=request_mps)
+    cfg=BehaviorConfig(cruise_speed_mps=request_mps,lead_enabled=lead_enabled)
     target=decide(world,cfg)
     # Diagnostic caps use the same policy operands, without clipping every cap
     # to cruise (that would falsely label GREEN/unlimited lead as binding).
     lead_cap=None
-    if target.behavior is not Behavior.EMERGENCY_STOP and world.lead.exists and world.lead.on_route:
+    if target.behavior is not Behavior.EMERGENCY_STOP and world.lead is not None and world.lead.exists and world.lead.on_route:
         room=max(0.,world.lead.gap_m-cfg.standstill_gap_m)
         speed=max(0.,world.ego.speed_mps+world.lead.relative_speed_mps)
         lead_cap=min(room/cfg.time_headway_s,math.sqrt(speed*speed+2*cfg.deceleration_mps2*room))
@@ -112,6 +112,6 @@ def constrained_target(world, curve_cap_mps, remaining_m, request_mps=20/3.6):
 def panel(ego, signal_id, signal, lead, target, caps, binding, mode):
     """Observational string only; caller prints outside callbacks, never onto model RGB."""
     return (f'{mode} speed={ego.speed_mps*3.6:.1f} target={target.speed_mps*3.6:.1f} km/h '
-            f'signal={signal_id}:{signal.state.value} lead={lead.exists} gap={lead.gap_m} '
+            f'signal={signal_id}:{signal.state.value} lead={"DISABLED" if lead is None else lead.exists} gap={None if lead is None else lead.gap_m} '
             f'caps_kmh='+str({k:None if v is None else round(v*3.6,2) for k,v in caps.items()})+
             ' reasons='+','.join(binding))
