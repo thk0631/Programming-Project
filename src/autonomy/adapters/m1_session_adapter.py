@@ -51,10 +51,19 @@ class SessionObserver:
         self._clock = clock
         self.events = []
 
-    def snapshot(self, host, *, prepare_town02=False):
+    def snapshot(self, host, *, prepare_town02=False, port=2000, rpc_timeout_s=30):
         """Prepare only before a trial; default/post-trial observation never loads a map."""
+        if not isinstance(host, str) or not host.strip():
+            raise ValueError('Session host must be a nonempty string')
+        if type(port) is not int or not 1 <= port <= 65535:
+            raise ValueError('Session port must be an integer in 1..65535')
+        if type(rpc_timeout_s) not in (int, float) or not math.isfinite(rpc_timeout_s) or rpc_timeout_s <= 0:
+            raise ValueError('Session RPC timeout must be finite and positive')
         deadline = self._clock() + 60
         client = None
+        # Local dispatch evidence, not proof of a real server connection.
+        self.connection = dict(requested=dict(host=host,port=port,rpc_timeout_s=rpc_timeout_s),
+                               client_arguments=None,applied_timeouts_s=[])
 
         def call(stage, operation):
             start = self._clock()
@@ -65,7 +74,9 @@ class SessionObserver:
                 if remaining <= 0:
                     raise TimeoutError('Session observation deadline')
                 if client is not None:
-                    client.set_timeout(min(30, remaining))
+                    timeout_s = min(rpc_timeout_s, remaining)
+                    client.set_timeout(timeout_s)
+                    self.connection['applied_timeouts_s'].append(timeout_s)
                 result = operation()
                 if self._clock() > deadline:
                     raise TimeoutError('Session observation deadline exceeded')
@@ -82,7 +93,8 @@ class SessionObserver:
         if factory is None:
             import carla
             factory = carla.Client
-        client = call('client', lambda: factory(host, 2000))
+        client = call('client', lambda: factory(host, port))
+        self.connection['client_arguments'] = dict(host=host,port=port)
         cv = call('client_version', client.get_client_version)
         sv = call('server_version', client.get_server_version)
         if prepare_town02 and (cv, sv) != ('0.9.16', '0.9.16'):

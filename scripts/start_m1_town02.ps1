@@ -2,7 +2,9 @@
 param(
     [ValidateSet('PlanOnly', 'Start')][string]$Mode = 'PlanOnly',
     [string]$InstallRoot = 'D:\CARLA\0.9.16',
-    [string]$OutputDirectory
+    [string]$OutputDirectory,
+    [ValidateSet('Default','DX11')][string]$Renderer = 'Default',
+    [switch]$CaptureLogs
 )
 
 Set-StrictMode -Version Latest
@@ -17,7 +19,7 @@ function Get-M1Environment {
 }
 
 function Get-M1LaunchPlan {
-    param([string]$Root, [hashtable]$Environment)
+    param([string]$Root, [hashtable]$Environment, [ValidateSet('Default','DX11')][string]$SelectedRenderer='Default')
     $exe = Join-Path $Root 'CarlaUE4\Binaries\Win64\CarlaUE4-Win64-Shipping.exe'
     $mapFile = Join-Path $Root 'CarlaUE4\Content\Carla\Maps\Town02.umap'
     $blocks = @()
@@ -26,9 +28,12 @@ function Get-M1LaunchPlan {
     if ($Environment.ProcessCount -gt 0) { $blocks += 'Existing CARLA process' }
     if ($Environment.PortCount -gt 0) { $blocks += 'CARLA port range occupied' }
     if ($Environment.CFree -lt 22GB -or $Environment.DFree -lt 25GB) { $blocks += 'Disk reserve not met' }
+    $arguments=@('/Game/Carla/Maps/Town02','-windowed','-ResX=1280','-ResY=720','-quality-level=Low','-nosound','-carla-rpc-port=2000','-NoSplash')
+    if ($SelectedRenderer -eq 'DX11') { $arguments += '-dx11' }
     return [pscustomobject]@{
         Executable=$exe; WorkingDirectory=$Root; MapEvidence=$mapFile
-        Arguments=@('/Game/Carla/Maps/Town02','-windowed','-ResX=1280','-ResY=720','-quality-level=Low','-nosound','-carla-rpc-port=2000','-NoSplash')
+        Arguments=$arguments; RequestedRenderer=$SelectedRenderer
+        Stdout=$null; Stderr=$null
         Blockers=$blocks; CanStart=($blocks.Count -eq 0)
         EngineLogCandidate=(Join-Path $env:LOCALAPPDATA 'CarlaUE4\Saved\Logs')
         DirectMapStart='NOT_RUN'; Environment=$Environment
@@ -44,13 +49,14 @@ function Write-M1Record {
 
 function Start-M1Process {
     param($Plan)
-    # Preserve the successful dedicated-server launch window mode.
-    Start-Process -FilePath $Plan.Executable -ArgumentList $Plan.Arguments -WorkingDirectory $Plan.WorkingDirectory -PassThru -WindowStyle Hidden -ErrorAction Stop
+    $options=@{FilePath=$Plan.Executable;ArgumentList=$Plan.Arguments;WorkingDirectory=$Plan.WorkingDirectory;PassThru=$true;ErrorAction='Stop';WindowStyle='Hidden'}
+    if ($Plan.Stdout) { $options.RedirectStandardOutput=$Plan.Stdout; $options.RedirectStandardError=$Plan.Stderr }
+    Start-Process @options
 }
 
 function Invoke-M1Launcher {
-    param([string]$Action='PlanOnly', [string]$Root, [string]$Output)
-    $plan = Get-M1LaunchPlan -Root $Root -Environment (Get-M1Environment)
+    param([string]$Action='PlanOnly', [string]$Root, [string]$Output, [ValidateSet('Default','DX11')][string]$SelectedRenderer='Default', [switch]$LogCapture)
+    $plan = Get-M1LaunchPlan -Root $Root -Environment (Get-M1Environment) -SelectedRenderer $SelectedRenderer
     if ($Action -eq 'PlanOnly') { return $plan }
     if ($Action -ne 'Start') { throw 'Invalid action' }
     if (-not $plan.CanStart) { throw ($plan.Blockers -join '; ') }
@@ -59,6 +65,10 @@ function Invoke-M1Launcher {
     if (Test-Path -LiteralPath $full) { throw 'Output already exists' }
     # No automatic stop/restart, including if recording fails after process creation.
     New-Item -ItemType Directory -Path $full -ErrorAction Stop | Out-Null
+    if ($LogCapture) {
+        $plan.Stdout=Join-Path $full 'stdout.log'; $plan.Stderr=Join-Path $full 'stderr.log'
+        $plan.Arguments += @('-log','-stdout','-FullStdOutLogOutput','-FORCELOGFLUSH',('-abslog="'+(Join-Path $full 'Unreal.log')+'"'))
+    }
     $record = [ordered]@{ State='PLANNED'; Plan=$plan; ObservedAt=[DateTimeOffset]::Now.ToString('o'); ExitCode=$null }
     Write-M1Record -Path (Join-Path $full 'server-plan.json') -Record $record
     $proc = $null
@@ -85,5 +95,5 @@ function Invoke-M1Launcher {
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
-    Invoke-M1Launcher -Action $Mode -Root $InstallRoot -Output $OutputDirectory | ConvertTo-Json -Depth 10
+    Invoke-M1Launcher -Action $Mode -Root $InstallRoot -Output $OutputDirectory -SelectedRenderer $Renderer -LogCapture:$CaptureLogs | ConvertTo-Json -Depth 10
 }

@@ -2,14 +2,15 @@
 import math,queue,time
 from dataclasses import asdict
 from .m2_control_adapter import M2ControlAdapter
-from .m1_adapter import CarlaAdapter
+from .m1_adapter import CarlaAdapter,listening
 from ..m3_tick_pacing import TickPacer
 
 class SignalShadowAdapter(M2ControlAdapter):
- def __init__(self,folder):
+ def __init__(self,folder,*,enable_rgb=True,listen_rgb=True):
   # Runner owns the existing root; ControlTap exclusively creates its sensors child.
-  super().__init__(folder/'sensors');self.rgb=queue.Queue(maxsize=16);self.pacer=TickPacer();self.camera=None;self.signal=None;self.signal_saved=[];self.rgb_error=None
-  self.follow_events=[];self.tick_timings=[]
+  super().__init__(folder/'sensors');self.rgb=queue.Queue(maxsize=16) if listen_rgb else None;self.pacer=TickPacer();self.camera=None;self.signal=None;self.signal_saved=[];self.rgb_error=None
+  self.listen_rgb=listen_rgb;self.rgb_listen_calls=0;self.rgb_callbacks=0
+  self.follow_events=[];self.tick_timings=[];self.enable_rgb=enable_rgb
  def _request_tick(self):
   frame,timing=self.pacer.request(lambda:self._world.tick(10))
   self.tick_timings.append(dict(frame=frame,**timing));return frame
@@ -50,16 +51,31 @@ class SignalShadowAdapter(M2ControlAdapter):
  def evaluator_label(self):return str(self.signal.get_state()).split('.')[-1].upper()
  def prepare(self,config,offset=0,capture=False):
   env=super().prepare(config,offset,False)
+  self.front_bumper=self._vehicle.bounding_box.location.x+self._vehicle.bounding_box.extent.x
+  if not self.enable_rgb:return env
   bp=self._world.get_blueprint_library().find('sensor.camera.rgb')
   for k,v in dict(image_size_x='1280',image_size_y='720',fov='90',sensor_tick='0',lens_k='0',lens_kcube='0').items():bp.set_attribute(k,v)
   c=self._carla;self.camera=self._world.spawn_actor(bp,c.Transform(c.Location(x=1.5,z=2)),attach_to=self._vehicle);self._sensors.append(self.camera)
+  if not self.listen_rgb:return env
   def callback(im):
+   self.rgb_callbacks+=1
    try:self.rgb.put_nowait(dict(frame=im.frame,timestamp=im.timestamp,arrival=time.monotonic(),raw=bytes(im.raw_data)))
    except Exception as ex:self.rgb_error=str(ex) or type(ex).__name__
-  self.camera.listen(callback)
-  self.front_bumper=self._vehicle.bounding_box.location.x+self._vehicle.bounding_box.extent.x
+  self.rgb_listen_calls+=1;self.camera.listen(callback)
   return env
+ def rgb_telemetry(self):
+  # Resolve binding values before publishing evidence; failures propagate normally.
+  camera=self.camera
+  alive=camera.is_alive
+  attributes=dict(camera.attributes)
+  if not all(isinstance(k,str) and isinstance(v,str) for k,v in attributes.items()):
+   raise TypeError('RGB attributes must be string pairs')
+  parent=camera.parent
+  return dict(actor_id=int(camera.id),parent_id=None if parent is None else int(parent.id),
+      alive=bool(alive() if callable(alive) else alive),listening=listening(camera),
+      listen_calls=int(self.rgb_listen_calls),callbacks=int(self.rgb_callbacks),attributes=attributes)
  def image(self,frame):
+  if not self.listen_rgb:raise RuntimeError('RGB listening disabled')
   deadline=time.monotonic()+2
   while time.monotonic()<deadline:
    if self.rgb_error:raise RuntimeError(self.rgb_error)
@@ -70,6 +86,7 @@ class SignalShadowAdapter(M2ControlAdapter):
  def safe(self):self._vehicle.apply_control(self._carla.VehicleControl(throttle=0,brake=1,steer=0))
  def gt(self):return CarlaAdapter.read_ego(self)
  def finish_camera(self):
+  if not self.listen_rgb:return []
   if self.camera is not None:self.camera.stop()
   pending=[]
   while not self.rgb.empty():pending.append(self.rgb.get_nowait()['frame'])

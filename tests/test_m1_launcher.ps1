@@ -23,6 +23,10 @@ Assert-M1 $plan.CanStart 'Clean plan blocked'
 Assert-M1 ($plan.Arguments[0] -eq '/Game/Carla/Maps/Town02') 'Map argument not first'
 Assert-M1 ($plan.Executable.StartsWith($script:fakeRoot)) 'Space/Unicode path damaged'
 Assert-M1 ($plan.Arguments -contains '-ResX=1280') 'Rendering size changed'
+$dx=Get-M1LaunchPlan -Root $script:fakeRoot -Environment $script:environment -SelectedRenderer DX11
+Assert-M1 ($dx.Arguments -contains '-dx11') 'DX11 not requested'
+Assert-M1 ($dx.Arguments -notcontains '-dx12') 'Conflicting renderer flags'
+Assert-M1 ($plan.Arguments -notcontains '-dx11') 'Default renderer changed'
 foreach ($case in @('ProcessCount','PortCount','CFree','DFree')) {
     $script:environment=@{ProcessCount=0;PortCount=0;CFree=30GB;DFree=40GB}
     $script:environment[$case]=if($case -like '*Free'){0}else{1}
