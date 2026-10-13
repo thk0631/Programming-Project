@@ -188,6 +188,33 @@ Test 'entry_live_replay_share_loop_no_server_launch_or_rpc' {
  Assert (@($calls|Where-Object {$_ -in @('Start-Process','Stop-Process','Invoke-Expression','python','carla')}).Count -eq 0)
 }
 
+Test 'process_diagnostics_preserve_null_and_do_not_invent_child_path' {
+ $p=[pscustomobject]@{ProcessId=12804;ParentProcessId=12884;Name='CarlaUE4-Win64-Shipping.exe';ExecutablePath=$null;CommandLine=$null;CreationDate=[datetime]::Parse('2026-10-12T07:51:41Z').ToUniversalTime()}
+ $r=ConvertTo-M3ProcessRecord $p
+ Assert ($r.Pid -eq 12804 -and $r.ParentPid -eq 12884)
+ Assert ($null -eq $r.Executable -and $null -eq $r.CommandLine)
+ Assert ($r.ExecutableStatus -eq 'NOT_RETURNED_BY_CIM' -and $r.CommandLineStatus -eq 'NOT_RETURNED_BY_CIM')
+ $p.ExecutablePath='D:/fixture/Carla.exe';$p.CommandLine='fixture -windowed'
+ $r=ConvertTo-M3ProcessRecord $p
+ Assert ($r.CommandLine -ceq 'fixture -windowed' -and $r.CommandLineStatus -eq 'RECORDED')
+ $p.Name='python.exe';$r=ConvertTo-M3ProcessRecord $p
+ Assert ($null -eq $r.CommandLine -and $r.CommandLineStatus -eq 'NOT_CAPTURED_OUTSIDE_CARLA')
+}
+Test 'saved_lane_failure_stays_blocked_no_child_whitelist' {
+ $base=Join-Path $root 'results/m3/m3lane-20261012-radar-static-01'
+ $rec=Read-M3Json ($base+'-server/server-started.json')
+ $sup=Read-M3Json ($base+'-checks/supervisor-start.json')
+ $pre=Read-M3Json ($base+'-checks/os-before-launch.json')
+ for($i=0;$i -le 5;$i++) {
+  $env=Read-M3Json ($base+'-checks/preparation-invocation/preparation/raw-observation-'+$i+'.json')
+  $oldResult=Read-M3Json ($base+'-checks/preparation-invocation/preparation/observation-'+$i+'.json')
+  $r=Get-M3PreparationAssessment $env.Snapshot $rec $sup $pre $enum $true
+  Assert ($r.Status -eq $oldResult.Status)
+  Assert (-not $r.ReadyForRpcProbe)
+  if($i -eq 5){Assert ($r.Reasons -contains 'UNEXPECTED_RELATED_PROCESS')}
+ }
+}
+
 $summary=[ordered]@{Total=$results.Count;Passed=@($results|Where-Object Status -eq 'PASS').Count;
  Failures=@($results|Where-Object Status -eq 'FAIL').Count;Errors=@($results|Where-Object Status -eq 'ERROR').Count;Skipped=0;
  UniqueIds=@($results.Id|Sort-Object -Unique).Count;Results=$results.ToArray();ActualServer=0;ActualClient=0;ActualRpc=0;ActualDrive=0}

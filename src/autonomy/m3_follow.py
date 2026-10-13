@@ -40,9 +40,27 @@ def follow_stamp_fresh(stamp, clock):
     return stamp.fresh(clock.timestamp_s,TIMING.max_age_s+tolerance,clock.frame)
 
 
+def lead_input_error(selection, clock):
+    """Existing FOLLOW observation checks, also used before trial acceleration."""
+    if selection is None:return 'MISSING_LEAD_OBSERVATION'
+    if type(selection) is not LeadSelection:raise TypeError('Typed sensor selection only; no GT mapping')
+    obs,proof=selection.observation,selection.evidence
+    stamps=[o.stamp for o in proof.origins]
+    if not proof.coverage_valid or proof.invalid_reason or not obs.stamp.valid:
+        return 'INVALID_LEAD_OBSERVATION'
+    if obs.stamp.source not in (Source.SENSOR,Source.DERIVED) or len(stamps)<2 or any(s.source is not Source.SENSOR for s in stamps):
+        return 'NON_SENSOR_LEAD_LINEAGE'
+    if not all(follow_stamp_fresh(s,clock) for s in [obs.stamp,*stamps]):
+        return 'STALE_OR_FUTURE_LEAD_OBSERVATION'
+    if max(s.timestamp_s for s in stamps)-min(s.timestamp_s for s in stamps)>TIMING.max_skew_s:
+        return 'LEAD_TIME_SKEW'
+    return None
+
+
 class SensorFollowControl:
-    def __init__(self, route, controller):
+    def __init__(self, route, controller, *, behavior_config=BehaviorConfig()):
         self.route, self.controller = route, controller
+        self.behavior_config = behavior_config
         self.hint = 0
         self.started = None
         self.seen = False
@@ -57,20 +75,8 @@ class SensorFollowControl:
         if self.started is None:self.started=clock.timestamp_s
         reason=None;age=None
         validation_started=monotonic()  # Diagnostic only; simulation age remains authoritative.
-        if selection is None:
-            reason='MISSING_LEAD_OBSERVATION'
-        else:
-            obs=selection.observation; proof=selection.evidence
-            age=clock.timestamp_s-obs.stamp.timestamp_s
-            stamps=[o.stamp for o in proof.origins]
-            if not proof.coverage_valid or proof.invalid_reason or not obs.stamp.valid:
-                reason='INVALID_LEAD_OBSERVATION'
-            elif obs.stamp.source not in (Source.SENSOR,Source.DERIVED) or len(stamps)<2 or any(s.source is not Source.SENSOR for s in stamps):
-                reason='NON_SENSOR_LEAD_LINEAGE'
-            elif not all(follow_stamp_fresh(s,clock) for s in [obs.stamp,*stamps]):
-                reason='STALE_OR_FUTURE_LEAD_OBSERVATION'
-            elif max(s.timestamp_s for s in stamps)-min(s.timestamp_s for s in stamps)>TIMING.max_skew_s:
-                reason='LEAD_TIME_SKEW'
+        reason=lead_input_error(selection,clock)
+        if selection is not None:age=clock.timestamp_s-selection.observation.stamp.timestamp_s
         waiting=selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
         if self.abort_reason or reason:
             if not waiting and not self.abort_reason:self.abort_reason=reason
@@ -87,7 +93,7 @@ class SensorFollowControl:
             # This is a scenario scope declaration, NOT camera signal perception.
             signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,ego.stamp)
             self.world=WorldState(ego,selection.observation,signal,route,ego.stamp)
-            target=endpoint_target(decide(self.world,BehaviorConfig()),self.route.length-projection.s)
+            target=endpoint_target(decide(self.world,self.behavior_config),self.route.length-projection.s)
             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
             command=self.controller.step(ego,target,.05)
         return command,dict(behavior=target.behavior.value,target=asdict(target),

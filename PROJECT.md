@@ -1,3 +1,25 @@
+## 2026-10-14 개발 종료 — 재개22까지 누적 Git 체크포인트
+
+마지막 공통 main `1a41596742b8e3f911b3768eb3d0894581fc3fce` 이후 M3 환경B·M4 ROS2/SR·공통 실행도구와 전체 문서·작은 재현 근거를 조사해 저장한다. 상세 분류·원본 보존·복원 조건은 `docs/GIT_CHECKPOINT_2026-10-14.md`와 `docs/checkpoints/2026-10-14/` 참조. push 결과는 후속 영수증으로 별도 확인하며, raw/모델/설치본은 LOCAL_ONLY 또는 EXTERNAL_DEPENDENCY/원격백업 NOT_VERIFIED이다. 과거 문서·실험 원본·V1 그대로 보존, 새 기능·실험·추론·시스템 변경 없음.
+
+최신 개발 상태: 재개22 WeatherGate **오프라인63 PASS / 실제 ClearNoon NOT_RUN**. 재개19 readback64/64 PASS·전체 FOLLOW NOT_PASSED, 재개20 분류소실 CONFIRMED, 재개21 주행날씨 UNKNOWN, RGB timeout·Unreal 근본원인 OPEN. ROS2 DDS 제한 PASS/CARLA–ROS2 통합 미완료, M3 부분완료·속도제어PAUSED/C1~3 FAIL/C4 actual NOT_VERIFIED·환경B NOT_READY 유지. 기본Baseline과 최종A/B·35km/h·90% 목표 불변.
+
+다음 하나: **M4 재개23 — ClearNoon 적용 후 단계별 readback과 초기 날씨 복원을 단일 실제시험으로 검증**. 새 승인 이후에만 진행하며 이번에는 실행하지 않는다.
+
+---
+
+## 2026-10-12 최신 — M4 실제 DDS 통신 검증 완료
+
+WSL Humble 설치 및 합성 센서 입력을 사용한 실제 두 프로세스 DDS 통신5사례PASS. 정상32명령·frame/time/source/validity 보존, 오류·소실 정지 확인. M4 전체와 CARLA–ROS2 통합은 미완료다. 다음은 별도 지시에 따른 ScenarioRunner/OpenSCENARIO 실행 구조·CARLA 비의존 시나리오 인터페이스 준비. 기존 M3/속도제어 보류 및 A/B·35km/h·90% 목표 유지. [실제 결과](docs/M4_ROS2_DDS_ACTUAL_2026-10-12.md), [활성V2](CHATGPT_HANDOFF_V2.md). 아래 과거 이력 보존.
+
+---
+
+## 2026-10-12 최신 우선순위 — M4 통신 계층 개발
+
+CARLA 장애 대응은 호출스택 수집 준비로 한정한다. M4 ROS2 thin wrapper 최소 코드와 오프라인30PASS 완료, ROS2 로컬 사용 불가로 실제 메시지 왕복/CARLA 통합은 NOT_RUN. 다음은 별도 승인한 ROS2 최소 환경 준비 및 CARLA 없는 통신 시험이다. ScenarioRunner/OpenSCENARIO 준비를 이어갈 계획이며 M4 전체 완료는 아니다. 기존 M3/속도제어 보류와 최종 A/B·35km/h·90% 목표 유지. 최신 상세는 [활성 V2](CHATGPT_HANDOFF_V2.md)와 [구현 보고서](docs/M4_ROS2_THIN_WRAPPER_2026-10-12.md) 참조. 아래 과거 이력 보존.
+
+---
+
 ## 2026-10-12 최신 — 속도제어 보류 / 환경 B 개발로 우선순위 전환
 
 사용자 결정: C4 actual 비교와 추가 속도제어 개발은 **PAUSED**, 완료가 아니다. C1/C2/C3 실제 성능FAIL, C4 오프라인92PASS·actual NOT_VERIFIED, overshoot OPEN, 기본Baseline 유지. 최종35km/h·대표환경A/B·정상IN_ODD 성공률90% 목표 유지. M0/M1/M2는 정의된 범위 완료, M3부분완료, M4 ROS2/ScenarioRunner·M5반복평가 미완료다.

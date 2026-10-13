@@ -8,8 +8,11 @@ Set-StrictMode -Version Latest
 function Read-PIContext([string]$Path) {
  $s=Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -DateKind String
  $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
- if($s.Scope -cne 'AUTHORIZED_PI_PILOT' -or $s.Root -ne $root -or $s.UserReady -isnot [bool] -or -not $s.UserReady -or
-    $s.RunId -cnotmatch '^m3pi-[a-z0-9-]+$' -or $s.Policy -notin @('baseline','candidate','candidate2','candidate3','candidate4')){throw 'SESSION_SCOPE'}
+ $lane=$s.Scope -ceq 'AUTHORIZED_LANE_RADAR_STATIC'
+ $identityOk=if($lane){$s.RunId -cmatch '^m3lane-[a-z0-9-]+$' -and $s.Policy -ceq 'lane_radar_static'}else{
+  $s.RunId -cmatch '^m3pi-[a-z0-9-]+$' -and $s.Policy -in @('baseline','candidate','candidate2','candidate3','candidate4')}
+ if($s.Scope -cnotin @('AUTHORIZED_PI_PILOT','AUTHORIZED_LANE_RADAR_STATIC') -or $s.Root -ne $root -or
+    $s.UserReady -isnot [bool] -or -not $s.UserReady -or -not $identityOk){throw 'SESSION_SCOPE'}
  foreach($pair in @(@('Checks','-checks'),@('Server','-server'),@('Raw',''))) {
   $expected=Join-Path $root ('results/m3/'+$s.RunId+$pair[1])
   if([IO.Path]::GetFullPath($s.($pair[0])) -ne [IO.Path]::GetFullPath($expected)){throw 'SESSION_PATH_MISMATCH'}
@@ -83,7 +86,8 @@ function Invoke-PIPrepare($s,[string]$Path) {
  if(@($before.Processes).Count -or @($before.Ports).Count){throw 'EXISTING_PROCESS_OR_PORT'}
  $budget=Split-Path $s.SourceManifest
  $n=@(Get-ChildItem -LiteralPath $budget -Filter 'server-attempt-*.json').Count
- if($n -ge 4){throw 'SERVER_BUDGET_EXHAUSTED'}
+ $limit=if($s.Scope -ceq 'AUTHORIZED_LANE_RADAR_STATIC'){1}else{4}
+ if($n -ge $limit){throw 'SERVER_BUDGET_EXHAUSTED'}
  Write-PINew (Join-Path $budget ('server-attempt-'+($n+1)+'.json')) @{RunId=$s.RunId;UTC=[DateTimeOffset]::UtcNow.ToString('o')}
  $p=Start-PISupervisor $s $Path
  $deadline=[DateTimeOffset]::UtcNow.AddSeconds(30)

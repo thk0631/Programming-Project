@@ -151,10 +151,21 @@ function Invoke-M3PreparationObservation($Receipt,$Supervisor,$Before,[type]$Enu
  }
 }
 
+function ConvertTo-M3ProcessRecord($Process) {
+ # Diagnostic fields only. A parent relationship never grants execution ownership.
+ # Restrict command-line capture to CARLA; unrelated Python arguments are not collected.
+ $capture=$Process.Name -like '*Carla*'
+ $command=if($capture){$Process.CommandLine}else{$null}
+ return @{Pid=$Process.ProcessId;ParentPid=$Process.ParentProcessId;Name=$Process.Name;
+  Executable=$Process.ExecutablePath;CreatedUTC=$Process.CreationDate.ToUniversalTime().ToString('o');
+  ExecutableStatus=if([string]::IsNullOrEmpty($Process.ExecutablePath)){'NOT_RETURNED_BY_CIM'}else{'RECORDED'};
+  CommandLine=$command;CommandLineStatus=if(-not $capture){'NOT_CAPTURED_OUTSIDE_CARLA'}elseif([string]::IsNullOrEmpty($command)){'NOT_RETURNED_BY_CIM'}else{'RECORDED'}}
+}
+
 function Get-M3LiveSnapshot([string]$ServerDirectory) {
  # Same read-only OS commands/error policy/fatal patterns as the historical helper.
  $processes=@(Get-CimInstance Win32_Process -Filter "Name LIKE '%Carla%' OR Name LIKE 'python%' OR Name LIKE 'CrashReport%'" -ErrorAction Stop | ForEach-Object {
-  @{Pid=$_.ProcessId;ParentPid=$_.ParentProcessId;Name=$_.Name;Executable=$_.ExecutablePath;CreatedUTC=$_.CreationDate.ToUniversalTime().ToString('o')}
+  ConvertTo-M3ProcessRecord $_
  })
  $ports=@(Get-NetTCPConnection -ErrorAction Stop | Where-Object {$_.LocalPort -in @(2000,2001,2002) -or $_.RemotePort -in @(2000,2001,2002)} | Select-Object LocalAddress,LocalPort,RemoteAddress,RemotePort,State,OwningProcess)
  $crashes=@(foreach($dir in @((Join-Path $env:LOCALAPPDATA 'CarlaUE4/Saved/Crashes'),'D:/CARLA/0.9.16/CarlaUE4/Saved/Crashes')) {

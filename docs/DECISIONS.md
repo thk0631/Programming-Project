@@ -1113,3 +1113,131 @@ Baseline 적분을 그대로 쓰는 명시적 출력정책 `near_target_rise_thr
 
 코드 체크포인트 `e99788835ff2b39ba2391293acfcf555d6285eb7`: 관련56개 소스/설정/테스트 선별커밋. HEAD 아카이브와 선별파일로 만든 별도 복원 작업사본에서 핵심62PASS/exit0, 커밋 내용과 검사사본 일치 확인. C4를 정식 성능PASS로 승격하지 않았다. 경량근거 `docs/checkpoints/M3_CHECKPOINT_2026-10-12.json`. GitHub main 사전조회는 기존HEAD8f9914a와일치했으며 아래 문서커밋 후 정상push 결과를 별도 기록한다. raw/영상/모델/환경/임시물은 로컬보존이며GitHub백업범위가 아니다. 새다차선코드는 이체크포인트와분리한다.
 
+
+
+## 2026-10-12 — 환경 B 최초 범위와 actual 차단
+
+속도제어 추가 후보/튜닝은 보류한다. 다차선 첫 범위는 평탄한 단일 직선의 같은방향 인접차선으로 제한하고 실제 지도 ID/폭/변경허용/차체를 검증한다. Town06 road40 lane−3→−4, 10km/h 목표, 5차 보간 경로를 채택했다. 검출 없음은 CLEAR가 아니며 목표 앞·옆·뒤 coverage/시간범위가 확인돼야 한다. 센서 producer 미구현 상태에서는 실제 실행을 NOT_READY로 유지하고 명시적 합성 MOCK만 검사한다. 이동 중 위험은 복귀 대신 경로 방향을 유지하며 제동하되 실제 안전성은 미검증으로 남긴다. Baseline/기존 소스 불변, 새 기능은 안정 체크포인트 이후 별도 미커밋. 상세 `docs/M3_LANE_CHANGE_OFFLINE_2026-10-12.md`.
+
+
+## 2026-10-12 — 환경 B 위험 관측 우선, 자유공간 허용 보류
+
+이번 lane−3→−4는 오른쪽 이동이다. 기존 좌측 연구의 미검증 거리/정체성 추정 대신 기존 raw 추출/강체좌표 변환만 재사용하고 오른쪽 Radar2개(+45/+135도)의 최소 위험 수집을 구현한다. 실제 자유공간 증거가 없으므로 CLEAR를 생산하지 않으며 빈 관측은UNKNOWN이다. 차량 진행방향 속도/충돌TTC는None, 단일점의 짧은 차분은 진단용으로 분리한다. 실제 Adapter는 합성 허용모드에 진입하지 않고full brake정지수집만 허용한다. 기존 속도정책·경로는 유지하고 실제 차선변경 승인 전에 센서 수신/가림/정체성·전체구간관측 근거를 먼저 검증한다.
+
+
+## 2026-10-12 — 정지 Radar 관측은 차량주행과 분리
+
+기존세션 도구에 명시적 정지scope와1회예산만 추가한다. 표적GT는 Adapter 독립평가에 격리한다. 빈공간UNKNOWN, 대응반사점없음NOT_DETECTED, 자료부족NOT_CONFIRMED, CLEAR불허. 당일준비답변 전 서버를시작하지 않는다.
+
+
+## 2026-10-12 — 정지관측 준비실패 후 반복실행 금지
+
+서버1회가준비중비정상종료했으므로센서미실행NOT_RUN과인프라실패를분리한다. 프로세스/포트해제는확인했으나정상종료PASS로승격하지않는다. 추가관련프로세스및비로컬TCP연결의원인은미확정이며별도진단범위에서확인한다. 이번추가시작/시스템변경없음.
+
+
+## 2026-10-12 — 확인되지 않은 자식 프로세스 허용 금지
+
+Windows/WER에서원서버fatal app exit기전은확인했으나추가PID역할/근본원인은미확정이다. 정상자식오탐으로추정해보호게이트를완화하지않는다. CARLA명령줄·조회누락기록만추가하며새실제실행은로그/스택확보계획과새승인후검토한다.
+
+
+## 2026-10-12 — M4 통신 분리 및 실제 차량 경계 유지
+
+새 메시지 정의로 코어를 다시 작성하지 않고 기존 dataclass→버전 명시 JSON→std_msgs/String의 최소 경계를 선택했다. Ego만으로 안전한 WorldState를 합성하지 않으며 기존 관측과 경로를 같이 전달한다. 독립 simulation clock·세션·synthetic 구분과 벽시계 timeout을 검사한다. 코어 오류/통신 소실은 invalid/full brake로 고정하고 새 세션 전 자동 재개하지 않는다. 실제 actuator를 연결하지 않아 이 통신 Node가 기존 M3 신호/속도제약/안전감독을 대체하지 않는다. ROS2 환경 미확인/미설치에 대해 오프라인 PASS를 실제 통합 PASS로 승격하지 않는다.
+
+CARLA 장애는 앱별 WER 수집 준비안만 작성하고 적용은 별도 승인 대상으로 남긴다. 같은 이름 자식 프로세스 역할이 불명확하므로 보호 검사 해제·Launcher 변경은 하지 않는다. 관련 보고서: M4_ROS2_THIN_WRAPPER_2026-10-12.md, CARLA_CRASH_CAPTURE_PREPARATION_2026-10-12.md.
+
+
+## 2026-10-12 — M4 실제 통신 검증과 실제 차량 통합 구분
+
+사용자 승인에 따라 기존 WSL에 Humble ros-base 및 필수 의존성만 설치하고 source/ROS_DOMAIN_ID42/ROS_LOCALHOST_ONLY1/RMW Fast DDS를 실행 프로세스에 한정했다. 실제 DDS5사례 PASS는 합성 센서 자료를 전달한 통신 계층 결과다. M3 신호·속도제약·독립 안전감독과 actuator를 우회 연결하지 않는다. 기존 .2초 watchdog/.05초 확인주기·오류고정 정책을 유지했다. 다음은 ScenarioRunner/OpenSCENARIO 최소 실행 구조와 CARLA 비의존 인터페이스, 실제 CARLA 통합은 서버 안정성 및 새 승인 이후다.
+
+
+## 2026-10-12 — ScenarioRunner 고정 버전과 단일 소유권
+
+0.9.16 호환 브랜치 대신 공식 릴리스태그 v0.9.16/94ff3b8af752bad2b9d464ad5105868906aa34c0을 고정한다. SR의 --agent/--openscenario 병용 금지에 따라 OSC external_control와 향후 동일 프로세스 callback 경계를 선택했다. 현재 구현은 proposal만 계산하고 실제진입은 NOT_READY 차단. SR이 World/차량/tick을 소유하며 기존 자체tick M3 runner 동시 실행 금지; borrowed-Ego 센서 lease와 독립 복원/안전감독은 다음 작업. 기존 인지 numpy2.2.6을 SR요구1.24.4로 강등하지 않고 격리 설치계획을 별도 검토한다. 기존 actual PASS는 배치 근거일 뿐 새 정지lead 시나리오 성공이 아니다. XSD PASS/runtime NOT_RUN 구분. 상세 M4_SCENARIO_INTERFACE_OFFLINE_2026-10-12.md.
+
+
+## 2026-10-12 — SR 공식 custom controller와 격리 의존성
+
+--agent/--openscenario 병용 대신 공식 AssignControllerAction module로 프로젝트 ScenarioController를 import한다. external_control의 빈 run_step을 제어연결 완료로 취급하지 않는다. SR World/차량/tick 소유, project 센서 lease 소유, 명령 proposal 전용의 경계를 유지한다. 실제 SensorEgoProvider의4origin 검증을 적용하며 센서코어는 수정하지 않는다. SR numpy1.24.4 환경을 별도 생성하고 기존 M3 numpy2.2.6 인지 환경을 강등하지 않는다. 추론은 기존 DetectorBackend 계약을 이용한 최소 별도worker 전달을 다음 실제통합 준비에 검토하며 범용 IPC는 만들지 않는다. 초기정지/18초 종료는 성공조건에서 제외, 접근1m/최종GTgap3m는 사전 확인 전 승인false. 실제 actuation·안전/복원 경계는 이번 오프라인 hook PASS와 구분한다. 상세 M4_SCENARIO_HOOK_OFFLINE_2026-10-12.md.
+
+
+## 2026-10-12 — 한 SR 세션의 센서코어·적용·독립 평가 경계
+
+공식OSC Controller를같은프로세스에등록하며 ML환경은합치지않고 원본RGB/출처를검증하는별도worker를사용한다. GT는독립배치/안전veto/평가에만두고, 유효absence에서도정지lead시험의가속은열지않는다. validlead를추적한초기CRUISE는접근에사용할수있으나 최종정지는FOLLOW·낮은목표속도·승인간격·정상적용을요구한다. 기존 기본20km/h/PI를바꾸지않고 승인된trial요청10km/h만BehaviorConfig로전달한다. SRManager tick에기존NO_CATCH_UP를연결하되공식초기batchtick까지동일pacing이라주장하지않는다. 서버준비영수증과외부종료근거없이실행/PASS를열지않는다. Windows관리자확인취소는별도실행차단이며코어/Radar실패로분류하지않는다. 상세 M4_SYSTEM_INTEGRATION_2026-10-12.md.
+
+## 2026-10-12 — 명시적 실행 승인과 사용자 실제 관찰 사실 분리
+
+사용자의 최신 지시에 따라 승인 범위 안의 실행에서 대화상 준비/관찰을 재질문하지 않는다. 실제 관찰은 NOT_CONFIRMED로 두며 같은RunId와 사용자지시SHA가 있는 명시적 면제만 승인경계에서 받는다. 기존 실행·수치·진단·센서·안전·소유권·OS권한 게이트와 기본 비실행을 유지한다. 재개03에서는 Windows가 두기존CARLA규칙 DeferToUser+주소제한을 거부해 부분WER를실제원복했다. 추가Edge정책변경은 이번적용범위에없어 미적용. 준비실패를성능FAIL로분류하지않고 동일Apply를반복하지않는다.
+## 2026-10-12 — M4 방화벽 Edge 순서와 실패 원값 보존
+
+기존 두 CARLA 규칙만 승인된 EdgeTraversalPolicy Block을 먼저 확인한 뒤 주소/포트를제한한다. 복원은 주소/포트 원상태 readback 후 DeferToUser, 마지막 앱WER 제거. 부분Apply실패는 같은관리자finally복구를 시도하고 프로세스종료시저장백업으로별도Restore한다. 실제04 적용·복원실검증PASS. 세션전제검사실패 원값 누락을 막기위해 snapshot을검증전에저장하며 검사는완화하지않는다. 부모/자식종료영수증파일명분리. 원인미확정상태의두번째서버는자동시작하지않는다.
+
+## 2026-10-12 M4 지도 검증의 단계 분리
+
+실제 읽기진단에서 버전은 양쪽0.9.16, 초기지도는Town10HD_Opt였고 공식 SR XOSC 로딩 전 Town02 guard가 차단했다. 초기 World는 정확한 버전·빈Actor·비동기/렌더링 조건으로 복원근거를 확보하고, 승인된 실제시험에서 공식 SR가 Town02를 로딩한 후 Actor 생성/base설정/tick 전에 Town02를 엄격히 확인한다. 기존 공통검사·정규화·Launcher/시나리오·평가기준은 완화하지 않는다. 이번 실제 load_world는0이며 수정후 실증은 별도 승인 대상. 이전 World복원 미확인을 소급변경하지 않는다.
+
+
+## 2026-10-12 M4 재개06 실행과 복원 경계
+
+새 승인 예산은 과거 소비기록과 분리하고, 센서/제어중단 후 인지워커를 먼저 닫아 공식 Actor정리 및 World복원 전에 종료하도록 조정했다. 제어·센서·평가기준 불변. 실제실행은 초기 수직낙하로 준비감독중단 후 서버ACCESS_VIOLATION/World복원 미확인까지 발생해 두번째서버를 시작하지 않는다. 부분기록으로 normal FOLLOW PASS를 만들지 않고 runtime result부재 및 Actor/World최종확인 누락을 그대로 보존한다. 다음은 미니덤프·저장로그 분석이며 단순 안전기준완화/맹목재시도 금지.
+
+
+## 2026-10-13 — M4 Actor 물리준비와 정상 센서제어의 검사시점 분리
+
+재개06은 공식spawn+0.2m 이후 최초tick에서 수직낙하를 정상정지lead위반으로 판정했다. actual Runner에는 두Actor≤0.2m/s 연속1s/준비제한2s 및 기존배치·차체범위 guard를 필수주입하고, 안정화 확인후 센서lease와 기존ReadinessGate를 시작한다. 준비 중 추가tick/수면/GT정상제어입력/기준완화0. 센서유효성·정상정지판정은 그대로다.
+
+공식Provider가 두차량을삭제하므로 Runner의 중복Ego삭제를 막고 미제거는오류로기록한다. map/settings/weather/view 최종복원은 runtime단일소유, 단계영수증과현재World재취득·기존비교로만성공을판정한다. 서버응답소실/원본부재를PASS로승격하지 않는다. 지형렌더링 충돌함수만확정했으므로 랜더러설정/좌표/물리/안전기준은추측변경하지않는다. [재개07 근거](M4_SYSTEM_INTEGRATION_2026-10-12.md).
+
+
+## 2026-10-13 — M4 재개08 무가속 경계와 실제 결과 분리
+
+사용자 승인에 따라 정상코어 진입을 막는 명시적 BRAKE_ONLY를 최종 API경계에 추가했다. 기존센서/ActorPreparation/안전/PI 기준은 유지. 실제안정화·센서PASS와 정상FOLLOW NOT_RUN, 최종Actor잔존0과 초기World복원 NOT_VERIFIED를 분리한다. 지도복원 중 같은 지형렌더링 함수위치 충돌이 재관측되어 추가실행 없이 예산종료. 렌더링우회/정리경고완화/자동재시작은 하지 않는다. 근본원인 OPEN, 다음은 새원본에 대한 오프라인 검토.
+
+
+## 2026-10-13 — M4 재개09: Town02 초기 실행 구조 준비 / native 충돌 원인 OPEN
+
+A안(M4 전용 초기Town02/동일World복원)을 다음 진단 구조로 선택한다. UE4 EngineIni 사본은 설치파일을 변경하지 않고 두 default map key만 바꾸며, 실제 초기map 확인 전 적용성공을 주장하지 않는다. Legacy기본·전체World복원계약 유지. Actor즉시잔존은PENDING, 같은World최종잔존은복원차단으로 구분한다. B추가sleep/tick은근거없어배제, C소유서버종료대체는복원계약변경이라미구현. Unreal유발원인OPEN/actual미실행. 상세는 docs/M4_SYSTEM_INTEGRATION_2026-10-12.md 재개09.
+
+
+## 2026-10-13 — M4 재개10: UAC 취소로 실제 진단 NOT_RUN
+
+재개10 요구에 맞춰 초기/공식 SR/Actor 생성/정리/설정 복원의 A~E World.id를 기록하고, 공급된 Client의 지도 전환 API는 시도 근거를 남긴 뒤 호출 전에 차단한다. 잘못된 초기 지도에서 Legacy fallback 없음. 이번 요청에서 금지한 저장 RGB 워밍업만 명시적으로 생략하며 기존 live 경로·기준은 유지한다. 이는 5개 오프라인 검사까지 통과했으나 UAC 취소로 실제 적용은 NOT_RUN이다. 권한 취소 후 미소비 서버 예산을 근거로 UAC 반복 요청하거나 실제 결과를 가정하지 않는다.
+
+
+## 2026-10-13 — M4 재개12: 종료코드 수정·동일 Town02 World 복원 PASS / 센서 준비·전체 Actor 정리 미완료
+
+성공한 관리자 작업은 명시exit0, 실제실패는자식code를보존하고 parent는별도PowerShell의code를수집한다. 실제Apply0/Restore0과Runtime1을구분한다. vehicle/walker/sensor0 및 settings/weather/view일치만으로 전체신규Actor0/전체환경복원을주장하지않는다. 추가ID116과워커timeout을새원본에따라미완료로기록하며 기존raw RESTORE_VERIFIED는조건범위를명시해보존한다.
+
+
+## 2026-10-13 — 재개13: 미확정 원인의 계측과 전체Actor 판정
+
+READY를 모델로드와 첫추론/센서readiness로 구분한다. 과거 시간기록 부족으로 warmup 생략을 원인확정하거나 자동복구하지 않는다. 동기detect 실패반환을 늦출 협조적추가대기는 도입하지 않고 기존fail-fast kill·정상EOF3초/fallback을 보존하며 시각/이유를 기록한다. 공식friction미등록코드만으로 역사적Actor116 정체를확정하지 않는다. unknown객체삭제0, 같은World 초기전체목록과최종typed목록을비교해 신규잔존/증거누락시전체정리PASS차단. settings/weather/view 복원은 독립판정으로 유지한다. 다음 actual은 별도승인한 BRAKE_ONLY 계측이며 정상FOLLOW나근본해결로승격하지 않는다.
+
+
+## 2026-10-13 — M4 재개15: 확인된 마찰 Actor 소유권·단일 정리 오프라인 보완
+
+재개14 실제spawn/미등록/잔존 근거에 따라 공식SR을 변경하지 않고 프로젝트PacedWorld가 확인된 ChangeRoadFriction 반환핸들만 별도소유한다. 공식type·code identity/파일경로·현재session/World/초기ID/Provider미중복 확인이 전제다. manager정리시도 후 finally에서 한 번처리하며 timeout/소유권불명은 추가RPC·삭제차단, 실패재시도0. destroy응답과 독립최종전체Actor잔존판정은 분리한다. 오프라인25PASS, actual NOT_RUN/후속별도승인. 과거실패·코어/센서/제어조건 불변.
+
+
+## 2026-10-13 — 재개18: 다음frame 제어확인과 단일 FOLLOW 종료owner
+
+CARLA0.9.16 get_control은 ActorSnapshot cache이므로 정상제어의 n요청/n+1확인(추가tick0)을 선택한다. 확인 전 다음가속·StopSample 누적을 금지하고 terminal brake도확인한다. 기존StopDuration/안전수치는 유지한다. FOLLOW_ACTIVE에서18초를 단일계산하고 원본보존 실행XOSC사본의 ActStop·StoryboardStop·EventStart18초를 false ParameterCondition으로 치환한다. 실제종료는 공식manager.stop_scenario만 사용하며 manager가cleanup한다. 보통StoryboardStop은 공식0.9.16에서criteria_조건으로만 수집됨을 확인했다. 정상stop후보와 전체PASS는별개다. 오프라인84PASS+공식parser/트리/manager대역PASS, actual NOT_RUN. 새실행허가나Legacy지도전환 허용을 추가하지 않았다.
+
+
+
+## 2026-10-14 — M4 재개22: 완전한 M3 실측 날씨와 단일 SR 호출 Adapter
+
+공식 OSC1.0/SR0.9.16 환경 파서는 fog_distance0.75를 fog_density100으로, wind를30으로 변환하고 M3의 전체14필드를 표현하지 못한다. 원본을 수정하지 않고 실행XOSC에 지원 환경정보를 명시하되, 프로젝트 PacedWorld가 검증된 공식 OSCWeatherBehavior의 최초 호출 하나를 완전한 M3 값으로 변환한다. 다른 초기 setter와 경쟁시키지 않는다. InitialWeather/InitialEnvironmentSettings 완료 및 적용후 get_weather 일치가 센서준비·정상제어의 필수조건이다. 추가 SR 호출/변경은 실패고정, 복원은 별도 기존 lifecycle이 저장한 실제 초기값으로 수행한다. 기존 평가기준·인지/제어는 변경하지 않는다. 오프라인 검증 완료이나 실제 CARLA 적용과 오분류 원인·개선은 미검증이다. 생성XOSC를 프로젝트 Adapter 없이 실행해서 동일 환경을 주장하지 않는다.
+
+
+## 2026-10-14 개발 종료 — 재개22까지 누적 Git 체크포인트
+
+마지막 공통 main `1a41596742b8e3f911b3768eb3d0894581fc3fce` 이후 M3 환경B·M4 ROS2/SR·공통 실행도구와 전체 문서·작은 재현 근거를 조사해 저장한다. 상세 분류·원본 보존·복원 조건은 `docs/GIT_CHECKPOINT_2026-10-14.md`와 `docs/checkpoints/2026-10-14/` 참조. push 결과는 후속 영수증으로 별도 확인하며, raw/모델/설치본은 LOCAL_ONLY 또는 EXTERNAL_DEPENDENCY/원격백업 NOT_VERIFIED이다. 과거 문서·실험 원본·V1 그대로 보존, 새 기능·실험·추론·시스템 변경 없음.
+
+최신 개발 상태: 재개22 WeatherGate **오프라인63 PASS / 실제 ClearNoon NOT_RUN**. 재개19 readback64/64 PASS·전체 FOLLOW NOT_PASSED, 재개20 분류소실 CONFIRMED, 재개21 주행날씨 UNKNOWN, RGB timeout·Unreal 근본원인 OPEN. ROS2 DDS 제한 PASS/CARLA–ROS2 통합 미완료, M3 부분완료·속도제어PAUSED/C1~3 FAIL/C4 actual NOT_VERIFIED·환경B NOT_READY 유지. 기본Baseline과 최종A/B·35km/h·90% 목표 불변.
+
+다음 하나: **M4 재개23 — ClearNoon 적용 후 단계별 readback과 초기 날씨 복원을 단일 실제시험으로 검증**. 새 승인 이후에만 진행하며 이번에는 실행하지 않는다.
+
+---
+

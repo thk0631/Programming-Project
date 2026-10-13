@@ -33,9 +33,11 @@ def now():
 
 def load_session(path):
     s = read(path)
-    if s['Scope'] != 'AUTHORIZED_PI_PILOT' or Path(s['Root']).resolve() != ROOT:
+    lane = s['Scope'] == 'AUTHORIZED_LANE_RADAR_STATIC'
+    if s['Scope'] not in ('AUTHORIZED_PI_PILOT','AUTHORIZED_LANE_RADAR_STATIC') or Path(s['Root']).resolve() != ROOT:
         raise ValueError('SESSION_ROOT_SCOPE')
-    if not re.fullmatch(r'm3pi-[a-z0-9-]+', s['RunId']) or s['Policy'] not in ('baseline', 'candidate', 'candidate2', 'candidate3', 'candidate4'):
+    if (not re.fullmatch(r'm3lane-[a-z0-9-]+' if lane else r'm3pi-[a-z0-9-]+', s['RunId'])
+            or s['Policy'] not in (('lane_radar_static',) if lane else ('baseline', 'candidate', 'candidate2', 'candidate3', 'candidate4'))):
         raise ValueError('SESSION_ID_POLICY')
     for key, suffix in (('Raw', ''), ('Checks', '-checks'), ('Server', '-server')):
         if Path(s[key]).resolve() != ROOT / 'results/m3' / (s['RunId'] + suffix):
@@ -92,6 +94,15 @@ def preparation_gate(s):
 
 def precheck(s):
     verify_sources(s); preparation_gate(s)
+    if s['Scope'] == 'AUTHORIZED_LANE_RADAR_STATIC':
+        entry = runpy.run_path(str(ROOT/'scripts/run_m3_lane_radar_static.py'))
+        r = dict(RunId=s['RunId'],status='BLOCKED_PRECHECK',spawn_calls=0,tick_calls=0)
+        try:
+            r.update(entry['prepare_map'](entry['load_inputs']()[0]));r['status']='PASS_MAP_ACTORS_ONLY'
+        except BaseException:
+            r['error']=traceback.format_exc()
+        write_json_new(Path(s['Checks'])/'server-precheck.json',r)
+        print(json.dumps(r,indent=2));return 0 if r['status']=='PASS_MAP_ACTORS_ONLY' else 1
     from autonomy.adapters.m1_session_adapter import SessionObserver, validate_snapshot
     from autonomy.adapters.pi_straight_map import validate_geometry
     out = Path(s['Checks']); observers = []
@@ -134,6 +145,8 @@ def precheck(s):
 
 
 def runner_arguments(s):
+    if s['Scope'] == 'AUTHORIZED_LANE_RADAR_STATIC':
+        return [str(ROOT/'scripts/run_m3_lane_radar_static.py'),'--output',s['Raw'],'--actual-authorized']
     return [str(ROOT / 'scripts/run_m3_pi_straight.py'), '--config',
             str(ROOT / f"config/m3_pi_straight_{s['Policy']}.json"), '--output', s['Raw'],
             '--actual-authorized', '--host', '127.0.0.1', '--port', '2000', '--connect-timeout', '30']
@@ -159,7 +172,7 @@ def admit_run(s):
 def claim_budget(s, kind):
     directory = Path(s['SourceManifest']).parent
     used = list(directory.glob(kind + '-attempt-*.json'))
-    if len(used) >= 4:
+    if len(used) >= (1 if s['Scope']=='AUTHORIZED_LANE_RADAR_STATIC' else 4):
         raise ValueError('ATTEMPT_BUDGET_EXHAUSTED')
     write_json_new(directory / f'{kind}-attempt-{len(used)+1}.json', dict(RunId=s['RunId'], UTC=now()))
 
