@@ -35,7 +35,7 @@ API=NS(__file__='EXPLICIT_TEST_DOUBLE',Location=lambda **kw:Vector(**kw),Rotatio
 
 
 def approved():
-    return {'run_id':'m4sr-test-only','scenario':'m4_town02_stationary_lead',
+    return {'approval_id':'m4-resume06','run_id':'m4sr-test-only','scenario':'m4_town02_stationary_lead',
             'execution_authorized':True,'observation_ready':True,'criteria_confirmed':True,
             'diagnostics_ready':True,'host':'172.28.48.1','port':2000,'dt_s':.05,'observation_s':18,
             'requested_speed_kmh':10.,'lead_ready_timeout_s':2.,

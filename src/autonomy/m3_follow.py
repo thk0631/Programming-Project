@@ -57,6 +57,10 @@ def lead_input_error(selection, clock):
     return None
 
 
+class ControlAdmissionError(RuntimeError):
+    """A transport owner denied entry; never reinterpret as a core failure/reset."""
+
+
 class SensorFollowControl:
     def __init__(self, route, controller, *, behavior_config=BehaviorConfig()):
         self.route, self.controller = route, controller
@@ -67,7 +71,7 @@ class SensorFollowControl:
         self.abort_reason = None
         self.world = None
 
-    def step(self, ego, selection, clock):
+    def step(self, ego, selection, clock, *, admission=None):
         if type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED):
             raise TypeError('Only sensor-derived EgoState is accepted')
         if type(selection) not in (LeadSelection, type(None)):
@@ -95,6 +99,7 @@ class SensorFollowControl:
             self.world=WorldState(ego,selection.observation,signal,route,ego.stamp)
             target=endpoint_target(decide(self.world,self.behavior_config),self.route.length-projection.s)
             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+            if admission is not None:admission.enter_step()
             command=self.controller.step(ego,target,.05)
         return command,dict(behavior=target.behavior.value,target=asdict(target),
             observation_status='WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',

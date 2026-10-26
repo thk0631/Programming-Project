@@ -24,7 +24,14 @@ class ScenarioSession:
                  sensor_factory, *, role='hero', expected_ego_id=None,
                  live_boundary_factory=None, actuation_approved=False,
                  requested_speed_mps=None, lead_ready_timeout_s=2., brake_only=False,
-                 diagnostic_complete=None, follow_complete=None, weather_gate=None):
+                 diagnostic_complete=None, follow_complete=None, weather_gate=None,
+                 backend='direct', offline_backend_factory=None):
+        if backend not in ('direct', 'offline_remote'):
+            raise ValueError('UNREGISTERED_SCENARIO_BACKEND')
+        if ((backend == 'direct' and offline_backend_factory is not None) or
+                (backend == 'offline_remote' and not callable(offline_backend_factory))):
+            raise ValueError('EXPLICIT_SINGLE_BACKEND_REQUIRED')
+        self.backend, self.offline_backend_factory = backend, offline_backend_factory
         if type(brake_only) is not bool or (brake_only and not callable(diagnostic_complete)):
             raise ValueError('BRAKE_ONLY_REQUIRES_COMPLETION_CALLBACK')
         self.brake_only,self.diagnostic_complete=brake_only,diagnostic_complete
@@ -100,7 +107,18 @@ def claim_session(session_id, actor, *, actuation_enabled=False):
 class ProposalLoop:
     def __init__(self, session, actor):
         self.session,self.actor=session,actor
-        self.bridge=load_stationary_lead_bridge(session.root,requested_speed_mps=session.requested_speed_mps)
+        if session.backend == 'direct':
+            self.bridge=load_stationary_lead_bridge(session.root,requested_speed_mps=session.requested_speed_mps)
+        else:
+            from .scenario_backend import OfflineScenarioBackend
+            from .scenario_dds import ScenarioDdsPeer
+            self.bridge=session.offline_backend_factory(session,actor.id)
+            if (type(self.bridge) not in (OfflineScenarioBackend, ScenarioDdsPeer) or
+                    self.bridge.offline_only is not True or
+                    self.bridge.binding.session_id != session.session_id or
+                    self.bridge.binding.world_id != session.world_id or
+                    self.bridge.binding.ego_id != actor.id or self.bridge.state != 'CREATED'):
+                raise ValueError('OFFLINE_BACKEND_SESSION_BINDING_MISMATCH')
         self.stream=(session.output/'commands.jsonl').open('x',encoding='utf8')
         self.lease=None;self.boundary=None;self.closed=False;self.last_clock=None;self.last_command=None
         self.normal_start=None
@@ -114,6 +132,7 @@ class ProposalLoop:
             self.actor_preparation=getattr(self.boundary,'preparation',None)
             if self.actor_preparation is None:self._start_sensors()
         except BaseException:
+            if session.backend == 'offline_remote':self.bridge.close('INITIALIZATION_EXCEPTION')
             self.stream.close()
             if self.lease:self.lease.close()
             if self.boundary:
@@ -131,6 +150,7 @@ class ProposalLoop:
         self.stream.write(json.dumps(row,allow_nan=False)+'\n');self.stream.flush()
 
     def _begin_stop(self,reason,clock):
+        if self.session.backend == 'offline_remote':self.bridge.abort(reason)
         # A boundary exception has already issued its priority brake. Keep that
         # request for next-frame verification rather than issue a duplicate.
         try:self.termination.begin_stop(reason,clock)
@@ -244,8 +264,12 @@ class ProposalLoop:
             if self.bridge.state=='CREATED':self.bridge.start()
             command,detail=self.bridge.observe(estimate,selection,clock)
             detail.update(sensors=sensor_detail,ego_estimate=asdict(estimate))
-            ready=(detail.get('observation_status')=='VALID_LEAD'
-                   and self.bridge.follow.world is not None and not self.bridge.follow.abort_reason)
+            if self.session.backend == 'direct':
+                ready=(detail.get('observation_status')=='VALID_LEAD'
+                       and self.bridge.follow.world is not None and not self.bridge.follow.abort_reason)
+            else:
+                ready=(self.bridge.ready and detail.get('state')=='RUNNING'
+                       and detail.get('observation_status')=='VALID_LEAD')
             self.record(clock,command,detail,estimate=estimate,selection=selection,ready=ready)
             if ready and self.normal_start is None:
                 self.normal_start=clock
@@ -280,10 +304,17 @@ class ProposalLoop:
             except Exception:pass  # Boundary records failed attempts; cleanup still required.
             try:boundary_cleanup=self.boundary.close()
             except Exception as exc:boundary_cleanup={'errors':[str(exc)]}
+        remote_cleanup=None
+        if self.session.backend == 'offline_remote':
+            # Stop accepting replies and close only the owned worker. Failure
+            # here must not skip sensor/SR/world cleanup owned by other layers.
+            try:remote_cleanup=self.bridge.close(reason)
+            except Exception as exc:remote_cleanup={'errors':[str(exc)]}
         try:
             cleanup=self.lease.close() if self.lease else {'errors':[],'status':'NOT_CREATED_BEFORE_PHYSICS_READY'}
         except Exception as exc:cleanup={'errors':[str(exc)]}
-        self.cleanup={'reason':reason,'sensors':cleanup,'core':self.bridge.close(reason),
+        self.cleanup={'reason':reason,'sensors':cleanup,
+                      'core':remote_cleanup if self.session.backend == 'offline_remote' else self.bridge.close(reason),
                       'follow_termination':self.termination.result if self.termination else None,
                       'boundary':boundary_cleanup,
                       'scenario_actors_destroyed_by_project':False,

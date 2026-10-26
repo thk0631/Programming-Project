@@ -13,7 +13,7 @@ from pathlib import Path
 from ..controller import Controller
 from ..behavior import BehaviorConfig
 from ..m2_readiness import brake_candidate
-from ..m3_follow import SensorFollowControl
+from ..m3_follow import SensorFollowControl, ControlAdmissionError
 from ..sensor_contract import EgoEstimate, SimulationClock
 from ..route import Route
 from ..types import EgoState, Point, Source, finite
@@ -107,7 +107,9 @@ class ScenarioCoreBridge:
                 {'state': self.state, 'reason': self.reason, 'applied': False,
                  'actuation_enabled': False, 'command_is_proposal': True})
 
-    def observe(self, estimate, selection, clock):
+    def observe(self, estimate, selection, clock, *, admission=None):
+        # Optional transport gate precedes last_clock, FOLLOW and Controller mutation.
+        if admission is not None:admission.enter_core()
         if self.state == 'CLOSED':
             raise RuntimeError('Session is closed')
         if self.state != 'RUNNING':
@@ -122,11 +124,11 @@ class ScenarioCoreBridge:
         if type(estimate) is not EgoEstimate or estimate.status != 'READY':
             return self._stop('EGO_NOT_READY', clock)
         try:
-            return self._observe_ready(estimate, selection, clock)
+            return self._observe_ready(estimate, selection, clock, admission=admission)
         except (AttributeError, TypeError, ValueError, OverflowError):
             return self._stop('MALFORMED_SENSOR_INPUT', clock)
 
-    def _observe_ready(self, estimate, selection, clock):
+    def _observe_ready(self, estimate, selection, clock, *, admission=None):
         ego = estimate.ego
         if (type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED)
                 or not ego.stamp.fresh(clock.timestamp_s, 0., clock.frame)
@@ -150,7 +152,12 @@ class ScenarioCoreBridge:
                                     .05,rel_tol=0,abs_tol=1e-7)):
             return self._stop('INVALID_EGO_LINEAGE', clock)
         try:
-            command, detail = self.follow.step(ego, selection, clock)
+            if admission is None:
+                command, detail = self.follow.step(ego, selection, clock)
+            else:
+                command, detail = self.follow.step(ego, selection, clock, admission=admission)
+        except ControlAdmissionError:
+            raise  # Latched by transport; do not reset or hide partial core state.
         except Exception as exc:
             return self._stop('CORE_EXCEPTION:'+type(exc).__name__, clock)
         if self.follow.abort_reason:

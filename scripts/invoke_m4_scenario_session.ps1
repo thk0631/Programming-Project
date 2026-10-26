@@ -186,6 +186,10 @@ if(-not $Execute){
 }
 $a=Read-Approval
 $initialMapProfile='Legacy'
+$registered=@('m4-resume06','m4-resume08','m4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
+$legacyReadOnly=$a.PSObject.Properties.Name -contains 'scope' -and $a.scope -ceq 'SESSION_IDENTITY_READ_ONLY' -and $a.run_id -ceq 'm4sr-20261012-session-diagnostic-05'
+if(-not $legacyReadOnly -and ($a.PSObject.Properties.Name -notcontains 'approval_id' -or $a.approval_id -cnotin $registered)){throw 'UNREGISTERED_APPROVAL_ID'}
+if($a.run_id -ceq 'm4sr-20261014-town02-clearnoon-follow-28' -and $a.approval_id -cne 'm4-resume28'){throw 'RESUME28_APPROVAL_RUN_MISMATCH'}
 if($a.PSObject.Properties.Name -contains 'initial_map_profile'){
  if($a.initial_map_profile -cnotin @('Legacy','M4Town02')){throw 'INVALID_INITIAL_MAP_PROFILE'}
  $initialMapProfile=$a.initial_map_profile
@@ -198,6 +202,36 @@ $resume12=$a.PSObject.Properties.Name -contains 'approval_id' -and $a.approval_i
 $resume14=$a.PSObject.Properties.Name -contains 'approval_id' -and $a.approval_id -ceq 'm4-resume14'
 $resume16=$a.PSObject.Properties.Name -contains 'approval_id' -and $a.approval_id -ceq 'm4-resume16'
 $resume19=$a.PSObject.Properties.Name -contains 'approval_id' -and $a.approval_id -ceq 'm4-resume19'
+$resume23=$a.PSObject.Properties.Name -contains 'approval_id' -and $a.approval_id -ceq 'm4-resume23'
+$resume26=$a.PSObject.Properties.Name -contains 'approval_id' -and $a.approval_id -ceq 'm4-resume26'
+$resume28=$a.PSObject.Properties.Name -contains 'approval_id' -and $a.approval_id -ceq 'm4-resume28'
+if($resume28){
+ $required=@{scope='FOLLOW';initial_map_profile='M4Town02';run_id='m4sr-20261014-town02-clearnoon-follow-28';
+  max_server_starts=1;max_driving_attempts=1;normal_driving_authorized=$true;saved_rgb_warmup_iterations=0;
+  same_world_required=$true;weather_gate_required=$true;max_map_loads=0;max_map_reloads=0;max_automatic_retries=0;tick_owner='SCENARIO_RUNNER'}
+ foreach($key in $required.Keys){
+  if($a.PSObject.Properties.Name -notcontains $key -or $null -eq $a.$key){throw 'RESUME28_EXACT_FOLLOW_SCOPE_REQUIRED'}
+  $value=$a.$key;$expected=$required[$key]
+  $validType=if($expected -is [int]){$value -is [int] -or $value -is [long]}else{$value.GetType() -eq $expected.GetType()}
+  if(-not $validType -or $value -cne $expected){throw 'RESUME28_EXACT_FOLLOW_SCOPE_REQUIRED'}
+ }
+ if($a.requested_speed_kmh -ne 10){throw 'RESUME28_REQUEST_SPEED_REQUIRED'}
+ $fixed=@{initial_gap_min_m=9.5;initial_gap_max_m=10.5;approach_m=1.;minimum_safe_gap_m=2.;final_gap_min_m=2.5;final_gap_max_m=4.5}
+ foreach($k in $fixed.Keys){if($a.criteria.$k -ne $fixed[$k]){throw 'RESUME28_FIXED_CRITERIA_REQUIRED'}}
+}
+if($resume23 -or $resume26){
+ # Prepared dispatch is not an approval receipt; Read-Approval/Assert-Diagnostics still gate execution.
+ $required=@{scope='BRAKE_ONLY';initial_map_profile='M4Town02';
+  run_id=$(if($resume26){'m4sr-20261014-town02-clearnoon-brake-only-26'}else{'m4sr-20261014-town02-clearnoon-brake-only-23'});max_server_starts=1;
+  max_driving_attempts=0;max_positive_throttle_applications=0;
+  normal_driving_authorized=$false;saved_rgb_warmup_iterations=0}
+ foreach($key in $required.Keys){
+  if($a.PSObject.Properties.Name -notcontains $key -or $null -eq $a.$key){throw 'RESUME23_EXACT_BRAKE_ONLY_SCOPE_REQUIRED'}
+  $value=$a.$key;$expected=$required[$key]
+  $validType=if($expected -is [int]){$value -is [int] -or $value -is [long]}else{$value.GetType() -eq $expected.GetType()}
+  if(-not $validType -or $value -cne $expected){throw 'RESUME23_EXACT_BRAKE_ONLY_SCOPE_REQUIRED'}
+ }
+}
 if($resume19){
  if($a.scope -cne 'FOLLOW' -or $initialMapProfile -cne 'M4Town02' -or
     $a.run_id -cne 'm4sr-20261013-town02-follow-19' -or
@@ -217,8 +251,8 @@ if($resume11 -and (-not $brakeOnly -or $initialMapProfile -cne 'M4Town02' -or
     $a.run_id -cne 'm4sr-20261013-town02-brake-only-11')){throw 'RESUME11_EXACT_SCOPE_REQUIRED'}
 if($resume10 -and (-not $brakeOnly -or $initialMapProfile -cne 'M4Town02' -or
     $a.run_id -cne 'm4sr-20261013-town02-brake-only-10')){throw 'RESUME10_EXACT_SCOPE_REQUIRED'}
-$brakeRun=if($resume16){'m4sr-20261013-town02-brake-only-16'}elseif($resume14){'m4sr-20261013-town02-brake-only-14'}elseif($resume12){'m4sr-20261013-town02-brake-only-12'}elseif($resume11){'m4sr-20261013-town02-brake-only-11'}elseif($resume10){'m4sr-20261013-town02-brake-only-10'}else{'m4sr-20261013-brake-only-08'}
-if($brakeOnly -and ($a.approval_id -cnotin @('m4-resume08','m4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16') -or $a.max_server_starts -ne 1 -or
+$brakeRun=if($resume26){'m4sr-20261014-town02-clearnoon-brake-only-26'}elseif($resume23){'m4sr-20261014-town02-clearnoon-brake-only-23'}elseif($resume16){'m4sr-20261013-town02-brake-only-16'}elseif($resume14){'m4sr-20261013-town02-brake-only-14'}elseif($resume12){'m4sr-20261013-town02-brake-only-12'}elseif($resume11){'m4sr-20261013-town02-brake-only-11'}elseif($resume10){'m4sr-20261013-town02-brake-only-10'}else{'m4sr-20261013-brake-only-08'}
+if($brakeOnly -and ($a.approval_id -cnotin @('m4-resume08','m4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume23','m4-resume26') -or $a.max_server_starts -ne 1 -or
     $a.max_positive_throttle_applications -ne 0 -or $a.normal_driving_authorized -ne $false -or
     $a.run_id -cne $brakeRun)){throw 'BRAKE_ONLY_APPROVAL_SCOPE'}
 $ApprovalPath=[IO.Path]::GetFullPath($ApprovalPath)
@@ -229,6 +263,9 @@ $server=Join-Path $root ('results/m4/'+$a.run_id+'-server')
 $raw=Join-Path $root ('results/m4/'+$a.run_id)
 $budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/execution-budget'
 if($readOnlyDiagnostic){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-05/execution-budget'}
+elseif($resume28){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-28/execution-budget'}
+elseif($resume26){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-26/execution-budget'}
+elseif($resume23){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-23/execution-budget'}
 elseif($resume19){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-19/execution-budget'}
 elseif($resume16){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-16/execution-budget'}
 elseif($resume14){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-14/execution-budget'}
@@ -262,7 +299,7 @@ $before=Get-M3LiveSnapshot $server
 if(@($before.Processes).Count -or @($before.Ports).Count){throw 'EXISTING_PROCESS_OR_PORT'}
 if(-not(Test-Path -LiteralPath $budget)){New-Item -ItemType Directory -Path $budget|Out-Null}
 $attempts=@(Get-ChildItem -LiteralPath $budget -Filter 'server-attempt-*.json').Count
-if(($readOnlyDiagnostic -or $brakeOnly -or $resume19) -and $attempts -ge 1){throw 'DIAGNOSTIC_SINGLE_SERVER_START_CONSUMED'}
+if(($readOnlyDiagnostic -or $brakeOnly -or $resume19 -or $resume28) -and $attempts -ge 1){throw 'DIAGNOSTIC_SINGLE_SERVER_START_CONSUMED'}
 if($attempts -ge 2){throw 'MAXIMUM_TWO_SERVER_STARTS'}
 if(Test-Path -LiteralPath (Join-Path $budget 'runtime-attempt.json')){throw 'SINGLE_RUNTIME_ATTEMPT_CONSUMED_NO_AUTOMATIC_RETRY'}
 if($attempts -gt 0 -and ($a.PSObject.Properties.Name -notcontains 'recovery_confirmed' -or $a.recovery_confirmed -ne $true -or

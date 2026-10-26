@@ -18,11 +18,13 @@ from .scenario_lifecycle import (LifecycleJournal, restore_world, actor_removal_
                                  validate_initial_map_profile, record_world_boundary, SameWorldClient)
 
 SR_COMMIT='94ff3b8af752bad2b9d464ad5105868906aa34c0'
+REGISTERED_APPROVALS=('m4-resume06','m4-resume08','m4-resume10','m4-resume11',
+    'm4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
 
 
 def same_world_session(approval):
     return approval.get('approval_id') in (
-        'm4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19')
+        'm4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
 
 
 def approval_data(path):
@@ -71,6 +73,10 @@ def record_session_phase(write, client, root, run_id, module_path, phase):
 
 def validate_approval(data):
     """Direct callers and CLI share the same fail-closed execution gates."""
+    if data.get('approval_id') not in REGISTERED_APPROVALS:
+        raise ValueError('UNREGISTERED_APPROVAL_ID')
+    if data.get('run_id')=='m4sr-20261014-town02-clearnoon-follow-28' and data.get('approval_id')!='m4-resume28':
+        raise ValueError('RESUME28_APPROVAL_RUN_MISMATCH')
     if data.get('initial_map_profile','Legacy') not in ('Legacy','M4Town02'):
         raise ValueError('INVALID_INITIAL_MAP_PROFILE')
     for key in ('execution_authorized','criteria_confirmed','diagnostics_ready'):
@@ -103,7 +109,7 @@ def validate_approval(data):
     if data.get('lead_ready_timeout_s')!=2.:
         raise ValueError('FIXED_LEAD_PREPARATION_WINDOW_REQUIRED')
     if data.get('scope')=='BRAKE_ONLY':
-        if (data.get('approval_id') not in ('m4-resume08','m4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16') or data.get('max_server_starts')!=1
+        if (data.get('approval_id') not in ('m4-resume08','m4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume23','m4-resume26') or data.get('max_server_starts')!=1
                 or data.get('max_positive_throttle_applications')!=0 or data.get('normal_driving_authorized') is not False):
             raise ValueError('BRAKE_ONLY_APPROVAL_SCOPE')
     if data.get('approval_id') in ('m4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16'):
@@ -115,11 +121,26 @@ def validate_approval(data):
         if (data.get('scope')!='BRAKE_ONLY' or data.get('initial_map_profile')!='M4Town02'
                 or data.get('run_id')!=expected_run):
             raise ValueError('RESUME10_EXACT_SCOPE_REQUIRED')
-    if data.get('approval_id')=='m4-resume19':
+    if data.get('approval_id') in ('m4-resume23','m4-resume26'):
+        # Dispatch support only: fresh approval and live supervisor proof remain mandatory.
+        expected_run={'m4-resume23':'m4sr-20261014-town02-clearnoon-brake-only-23',
+                      'm4-resume26':'m4sr-20261014-town02-clearnoon-brake-only-26'}[data['approval_id']]
+        required={'scope':'BRAKE_ONLY','initial_map_profile':'M4Town02',
+            'run_id':expected_run,
+            'max_server_starts':1,'max_driving_attempts':0,
+            'max_positive_throttle_applications':0,'normal_driving_authorized':False,
+            'saved_rgb_warmup_iterations':0}
+        if any(type(data.get(k)) is not type(v) or data.get(k)!=v for k,v in required.items()):
+            raise ValueError('RESUME23_EXACT_BRAKE_ONLY_SCOPE_REQUIRED')
+    if data.get('approval_id') in ('m4-resume19','m4-resume28'):
         required={'scope':'FOLLOW','initial_map_profile':'M4Town02',
-            'run_id':'m4sr-20261013-town02-follow-19','max_server_starts':1,
+            'run_id':('m4sr-20261014-town02-clearnoon-follow-28' if data['approval_id']=='m4-resume28'
+                      else 'm4sr-20261013-town02-follow-19'),'max_server_starts':1,
             'max_driving_attempts':1,'normal_driving_authorized':True,
             'saved_rgb_warmup_iterations':0,'requested_speed_kmh':10.}
+        if data['approval_id']=='m4-resume28':
+            required.update(same_world_required=True,weather_gate_required=True,
+                max_map_loads=0,max_map_reloads=0,max_automatic_retries=0,tick_owner='SCENARIO_RUNNER')
         if any(type(data.get(k)) is not type(v) and not (
                 type(v) is float and type(data.get(k)) in (int,float))
                 or data.get(k)!=v for k,v in required.items()):
