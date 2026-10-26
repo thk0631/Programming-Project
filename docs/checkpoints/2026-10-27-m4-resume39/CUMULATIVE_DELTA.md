@@ -35,3 +35,8 @@
 - **REVIEW_REQUIRED:** 이번canonical및새ignored분류시점0. 이후생성되는종료영수증·Notion기록은최종단계에서추가분류한다.
 
 미반영파일을삭제하거나전체stage로가려내지않았다. 이전전체원본9GB를다시감사하지않고 기존manifest와신규변경집합을사용했다. GitHub/Notion접근이나push/readback이실패하면기술시험상태와분리해미완료로기록한다.
+
+
+## 최종 반영 확인 — 2026-10-27
+
+위표는시작기준점이다. 선별관련코드/도구/테스트/상태문서와경량근거는기술체크포인트c8de74bd9f7a5b4c476eeb271dc80673decf73c0로local/GitHub main일치확인. 루트·01·02·03·04와새M4상세에서각해당주제누적갱신/재조회PASS,핵심누락0. 페이지별시작점·반영범위·URL은SYNC_STATUS.json,그원본완료영수증은LOCAL_ONLY sync/notion/completion.json. 이번종료문서후속커밋/최종원격확인은최종보고와로컬final-receipt.json으로분리한다. LOCAL_ONLY원본은선별요약외원격업로드하지않았으며외부백업NOT_VERIFIED. 추가시험0,다음하나는C오프라인준비다.
