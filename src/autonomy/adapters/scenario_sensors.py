@@ -22,7 +22,7 @@ from ..m3_radar_startup import RadarStartupCollector
 from ..m3_radar_camera import RadarCameraShadow
 from ..m3_vehicle_detection import CandidatePolicy, detect_candidates
 from ..m3_sensor_lead import SensorLeadFrame, LeadCandidate, LeadPoint, select_lead
-from .scenario_bridge import load_stationary_lead_bridge
+from .scenario_bridge import load_stationary_lead_bridge,load_stationary_lead_layout
 from .scenario_lifecycle import LifecycleJournal
 
 
@@ -33,7 +33,7 @@ class FrontPipeline:
     process). This class contains no ML imports and no GT/actor data input.
     Caller owns backend timeout and cleanup. Live latency remains NOT_RUN.
     """
-    def __init__(self, session, configs, backend, route, corners, lane_half_width=2.):
+    def __init__(self, session, configs, backend, route, corners, lane_half_width=2., *, conflict_observer=None):
         self.camera,self.radar=configs
         self.backend,self.route,self.corners=backend,route,corners
         self.lane_half_width=lane_half_width
@@ -42,8 +42,30 @@ class FrontPipeline:
         self.policy=CandidatePolicy('B3B4-collection-0.05-NOT-production',
             tuple((n,'VEHICLE') for n in ('car','motorcycle','bus','truck')),.05,'RGB',1280*720*4,300)
         self.latest=None;self.count=0
+        # Explicit future M3 opt-in only; all actual M4 callers keep None.
+        self.conflict_observer=conflict_observer
+        self.conflict_packet=None;self.conflict_binding=None;self.conflict_config=None
 
-    def update(self, rgb, radar, estimate, clock):
+    def _conflict_detail(self, detection, radar, estimate, clock, rgb=None):
+        if self.conflict_observer is None:return {}
+        if detection is None:
+            # Intentional stride2 skip: retain original RGB AND radar evidence.
+            # Reuse never advances producer continuity or claims an object exit.
+            return {'conflict_observations':{k:asdict(v) for k,v in self.conflict_observer.last_evidence.items()},
+                    'conflict_reused':True}
+        self.conflict_observer.collect(detection,radar,estimate,clock)
+        if getattr(self,'conflict_binding',None) is not None:
+            from ..scenario_conflict import make_packet
+            current=make_packet(self.conflict_binding,self.conflict_config,
+                self.conflict_observer.last_evidence,hashlib.sha256(rgb.payload).hexdigest())
+            if getattr(self,'continuity_enabled',False):
+                from ..scenario_continuity import make_moving_packet
+                current=make_moving_packet(self.conflict_packet,current)
+            self.conflict_packet=current
+        return {'conflict_observations':{k:asdict(v) for k,v in self.conflict_observer.last_evidence.items()}}
+
+    def update(self, rgb, radar, estimate, clock, *, phase_wait=None):
+        if phase_wait:phase_wait.check()
         validity=self.startup.push(radar,clock=clock)
         self.association.retain(radar,validity.radar_velocity,clock=clock)
         self.startup.push(rgb,clock=clock)
@@ -51,8 +73,15 @@ class FrontPipeline:
         if estimate.status!='READY':return None,{'status':'EGO_INITIALIZING'}
         # First READY input is processed, then every other frame (existing stride2).
         if self.count % 2 and self.latest is not None:
-            return self.latest,{'status':'REUSED_ORIGINAL_OBSERVATION'}
-        detection=detect_candidates(rgb,self.camera,self.backend,self.policy,clock=clock)
+            return self.latest,{'status':'REUSED_ORIGINAL_OBSERVATION',
+                **self._conflict_detail(None,radar,estimate,clock)}
+        backend=self.backend
+        if phase_wait:
+            # Only the wait-side API changes, never image/preprocessing/model.
+            from .scenario_phase import PhaseDetectorWait
+            backend=PhaseDetectorWait(backend,phase_wait)
+        detection=detect_candidates(rgb,self.camera,backend,self.policy,clock=clock)
+        if phase_wait:phase_wait.check()
         if detection.status!='SUCCESS':raise RuntimeError('DETECTOR:'+str(detection.failure_reason))
         self.association.consume((SimpleNamespace(detection=detection,
             age_frames_at_publication=0,age_simulation_s_at_publication=0.),))
@@ -67,7 +96,8 @@ class FrontPipeline:
             row['reason'] if row['status']!='SUCCESS' else None)
         self.latest=select_lead(packet,estimate.ego,self.route,self.radar.mounting,self.corners,
             lane_half_width_m=self.lane_half_width,clock=clock,max_age_s=.25,minimum_support=6)
-        return self.latest,{'association':row,'detection':asdict(detection),'selection':asdict(self.latest)}
+        return self.latest,{'association':row,'detection':asdict(detection),'selection':asdict(self.latest),
+            **self._conflict_detail(detection,radar,estimate,clock,rgb)}
 
 
 class BorrowedSensorLease:
@@ -114,14 +144,27 @@ class BorrowedSensorLease:
                         SensorMount(xyz,(0.,0.,0.)),0.,RgbSpec(1280,720,90.) if kind=='rgb' else RadarSpec(30.,10.,60.,1500))
                     configs.append(cfg)
                     sensor.listen(lambda data,k=kind,c=cfg:self._front_callback(k,c,data))
-            route=load_stationary_lead_bridge(project_root).follow.route
+            route=(load_stationary_lead_layout(project_root)[1] if getattr(world,'phase_brake_mode',False)
+                   else load_stationary_lead_bridge(project_root).follow.route)
             self.front=FrontPipeline(session_id,configs,backend,route,corners)
+            from ..scenario_conflict import PROFILE as CONFLICT_PROFILE,load_config
+            phase=getattr(world,'phase_contract',None)
+            if phase is not None and phase.guard.profile in (CONFLICT_PROFILE,'moving_crossing_stop_v1'):
+                from .conflict_observations import ConflictObservationAdapter
+                from ..crossing_yield import ConflictZone
+                cfg=load_config(project_root);zone=ConflictZone(**cfg['zone'])
+                self.front.conflict_observer=ConflictObservationAdapter(*configs,
+                    zones={'crossing':zone,'pedestrian':zone},max_age_s=cfg['max_age_s'],
+                    geometry_evidence=cfg['sha256'])
+                self.front.conflict_config=cfg;self.front.conflict_binding=phase.binding
+                self.front.continuity_enabled=phase.guard.profile=='moving_crossing_stop_v1'
             (self.folder/'rgb').mkdir(exist_ok=False)
             self.stream=(self.folder/'front-observations.jsonl').open('x',encoding='utf8')
             (self.folder/'sensor-ownership.json').write_text(json.dumps({'session_id':session_id,'ego_id':ego.id,
                 'world_id':world.id,'sensors':self.sensor_manifest,'tick_owner':'scenario_runner'},indent=2),encoding='utf8')
-        except BaseException:
-            self.close()
+        except BaseException as exc:
+            phase=getattr(world,'phase_contract',None)
+            if phase is None or not phase.defer_failure(self,str(exc)):self.close()
             raise
 
     def _localization_callback(self, kind, sensor_id, data):
@@ -142,19 +185,23 @@ class BorrowedSensorLease:
             self.front_queue.put_nowait((kind,packet))
         except Exception as exc:self.callback_error=type(exc).__name__+':'+str(exc)
 
-    def read(self, clock):
+    def read(self, clock, *, phase_wait=None):
+        if phase_wait:phase_wait.check()
         if self.closed:raise RuntimeError('SENSOR_LEASE_CLOSED')
         if any(not s.is_alive or s.parent is None or s.parent.id!=self.ego.id for s in self.owned):
             raise RuntimeError('SENSOR_IDENTITY_LOST')
-        gnss,imu,raw=self.tap.collect(clock,time.monotonic())
+        gnss,imu,raw=self.tap.collect(clock,time.monotonic(),**({'phase_wait':phase_wait} if phase_wait else {}))
         if raw['collector_violation']:raise RuntimeError('LOCALIZATION_COLLECTION_INVALID')
         estimate=self.provider.update(gnss,imu,clock)
         packets={};deadline=time.monotonic()+2.
         while len(packets)<2:
+            if phase_wait:phase_wait.check()
             if self.callback_error:raise RuntimeError('FRONT_CALLBACK:'+self.callback_error)
             remaining=deadline-time.monotonic()
             if remaining<=0:raise RuntimeError('MISSING_FRONT_PACKET')
-            try:kind,packet=self.front_queue.get(timeout=remaining)
+            try:
+                kind,packet=(phase_wait.get(self.front_queue,deadline,time.monotonic) if phase_wait
+                             else self.front_queue.get(timeout=remaining))
             except queue.Empty:raise RuntimeError('MISSING_FRONT_PACKET')
             # Discard only pre-arming samples; later holes/stale never become absence.
             if packet.stamp.frame<=self.start_clock.frame:continue
@@ -170,14 +217,21 @@ class BorrowedSensorLease:
              'rgb_bytes':len(packets['rgb'].payload),'rgb_raw_file':str(image_path.relative_to(self.folder)),
              'rgb_format':'zlib-compressed BGRA 1280x720; lossless'}
         try:
-            selection,detail=self.front.update(packets['rgb'],packets['radar'],estimate,clock)
+            selection,detail=self.front.update(packets['rgb'],packets['radar'],estimate,clock,
+                **({'phase_wait':phase_wait} if phase_wait else {}))
             row['producer']=detail
         except BaseException as exc:
             row['producer']={'status':'FAILED','error':type(exc).__name__+':'+str(exc)}
+            if phase_wait and phase_wait.phase.failure_owner is not None:
+                phase_wait.phase.guard.abort(str(exc))
             raise
         finally:
-            self.stream.write(json.dumps(row,allow_nan=False)+'\n');self.stream.flush()
+            if phase_wait and phase_wait.phase.failure_owner is not None and phase_wait.phase.guard.fault.is_set():
+                self.deferred_failure_row=row
+            else:
+                self.stream.write(json.dumps(row,allow_nan=False)+'\n');self.stream.flush()
         detection=detail.get('detection',{})
+        if phase_wait:phase_wait.check()
         return estimate,selection,{'localization':raw,'front_status':detail.get('status','PRODUCED'),
             'callbacks':self.callbacks,
             'live_inference':{'status':detection.get('status','NOT_PRODUCED_THIS_FRAME'),
@@ -195,6 +249,11 @@ class BorrowedSensorLease:
                     # A callback stop failure must not skip owned actor destruction.
                     if self.lifecycle.call('SENSOR_DESTROY:'+str(sensor.id),sensor.destroy) is not True:self.errors.append(str(sensor.id)+':DESTROY_NOT_CONFIRMED')
             except Exception as exc:self.errors.append(str(sensor.id)+':'+str(exc))
+        row=getattr(self,'deferred_failure_row',None)
+        if row is not None:
+            try:self.stream.write(json.dumps(row,allow_nan=False)+'\n');self.stream.flush()
+            except Exception as exc:self.errors.append('DEFERRED_FAILURE_ROW:'+str(exc))
+            self.deferred_failure_row=None
         for resource in (self.backend,self.tap,self.stream):
             if resource is not None:
                 try:self.lifecycle.call('RESOURCE_CLOSE:'+type(resource).__name__,resource.close)

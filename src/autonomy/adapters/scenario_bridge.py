@@ -19,8 +19,8 @@ from ..route import Route
 from ..types import EgoState, Point, Source, finite
 
 
-def load_stationary_lead_bridge(project_root, *, requested_speed_mps=None):
-    """Load the one approved offline scenario. Actor/GT setup stays outside core."""
+def load_stationary_lead_layout(project_root):
+    """Validated geometry/config only; no Controller created on the SR peer."""
     root = Path(project_root)
     config = json.loads((root / 'config/scenarios/m4_town02_stationary_lead.json').read_bytes())
     if (config['id'] != 'm4_town02_stationary_lead' or config['map'] != 'Town02'
@@ -37,9 +37,15 @@ def load_stationary_lead_bridge(project_root, *, requested_speed_mps=None):
         raise ValueError('Route source changed')
     route = Route([Point(p['x_m'], p['y_m'], p['z_m'])
                    for p in json.loads(route_bytes)['route']])
+    return config,route
+
+
+def load_stationary_lead_bridge(project_root, *, requested_speed_mps=None, conflict_config=None):
+    """Load the one approved offline scenario. Actor/GT setup stays outside core."""
+    config,route=load_stationary_lead_layout(project_root)
     return ScenarioCoreBridge(route, wheelbase_m=config['wheelbase_m'],
                               max_steer_rad=config['max_steer_rad'],
-                              requested_speed_mps=requested_speed_mps)
+                              requested_speed_mps=requested_speed_mps,conflict_config=conflict_config)
 
 
 @dataclass(frozen=True)
@@ -64,7 +70,7 @@ class ScenarioCoreBridge:
     Disposal callbacks must own sensors only, never the borrowed ego/world.
     """
     def __init__(self, route, *, wheelbase_m, max_steer_rad,
-                 ownership=ScenarioOwnership(), requested_speed_mps=None):
+                 ownership=ScenarioOwnership(), requested_speed_mps=None, conflict_config=None):
         ownership.validate()
         self.ownership = ownership
         self._geometry = (wheelbase_m, max_steer_rad)
@@ -82,6 +88,8 @@ class ScenarioCoreBridge:
         self.last_clock = None
         self._disposals = []
         self.cleanup_errors = []
+        from ..scenario_conflict import ConflictStopConstraint
+        self.conflict_constraint=ConflictStopConstraint(conflict_config) if conflict_config is not None else None
 
     def register_sensor_cleanup(self, sensor_identity, dispose):
         if self.state not in ('CREATED', 'RUNNING'):
@@ -107,7 +115,7 @@ class ScenarioCoreBridge:
                 {'state': self.state, 'reason': self.reason, 'applied': False,
                  'actuation_enabled': False, 'command_is_proposal': True})
 
-    def observe(self, estimate, selection, clock, *, admission=None):
+    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None):
         # Optional transport gate precedes last_clock, FOLLOW and Controller mutation.
         if admission is not None:admission.enter_core()
         if self.state == 'CLOSED':
@@ -124,11 +132,19 @@ class ScenarioCoreBridge:
         if type(estimate) is not EgoEstimate or estimate.status != 'READY':
             return self._stop('EGO_NOT_READY', clock)
         try:
-            return self._observe_ready(estimate, selection, clock, admission=admission)
+            if (self.conflict_constraint is None)!=(conflicts is None):
+                raise ValueError('CONFLICT_FEATURE_SELECTION')
+            constraint=self.conflict_constraint.bind(conflicts,clock) if self.conflict_constraint else None
+            stop_only=None
+            if self.conflict_constraint and self.conflict_constraint.continuity is not None:
+                from ..scenario_continuity import validate_stop_inputs
+                validate_stop_inputs(conflicts,selection,clock,estimate=estimate,config=self.conflict_constraint.config)
+                stop_only=conflicts
+            return self._observe_ready(estimate, selection, clock, admission=admission,target_constraint=constraint,stop_only_packet=stop_only)
         except (AttributeError, TypeError, ValueError, OverflowError):
             return self._stop('MALFORMED_SENSOR_INPUT', clock)
 
-    def _observe_ready(self, estimate, selection, clock, *, admission=None):
+    def _observe_ready(self, estimate, selection, clock, *, admission=None,target_constraint=None,stop_only_packet=None):
         ego = estimate.ego
         if (type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED)
                 or not ego.stamp.fresh(clock.timestamp_s, 0., clock.frame)
@@ -152,7 +168,11 @@ class ScenarioCoreBridge:
                                     .05,rel_tol=0,abs_tol=1e-7)):
             return self._stop('INVALID_EGO_LINEAGE', clock)
         try:
-            if admission is None:
+            if target_constraint is not None:
+                command, detail = self.follow.step(ego,selection,clock,admission=admission,target_constraint=target_constraint,
+                    **({'stop_only_packet':stop_only_packet} if stop_only_packet is not None else {}))
+                detail['conflict_constraint']=self.conflict_constraint.details
+            elif admission is None:
                 command, detail = self.follow.step(ego, selection, clock)
             else:
                 command, detail = self.follow.step(ego, selection, clock, admission=admission)

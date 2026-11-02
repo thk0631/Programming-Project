@@ -14,18 +14,21 @@ from ..types import Source, Stamp
 
 class ControlTap(SensorTap):
     """Reuse raw callback logging; never update localization or accept a GT value."""
-    def collect(self, clock, tick_start):
+    def collect(self, clock, tick_start, *, phase_wait=None):
         deadline = time.monotonic() + self.wait_s
         while len(self.pending.get(clock.frame, {})) < 2:
+            if phase_wait:phase_wait.check()
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 break
             try:
-                self._accept(self.queue.get(timeout=remaining), clock.frame,
+                item=(phase_wait.get(self.queue,deadline,time.monotonic) if phase_wait else self.queue.get(timeout=remaining))
+                self._accept(item, clock.frame,
                              clock.timestamp_s, tick_start)
             except queue.Empty:
                 break
         while True:
+            if phase_wait:phase_wait.check()
             try:
                 self._accept(self.queue.get_nowait(), clock.frame, clock.timestamp_s, tick_start)
             except queue.Empty:
@@ -41,6 +44,7 @@ class ControlTap(SensorTap):
             Stamp(Source.SENSOR, i['sensor_timestamp_s'], i['sensor_frame'], True))
         # Duplicates/late/future callbacks must not be hidden by selecting a good pair.
         violation = any(self.counts.values()) or bool(self.pending)
+        if phase_wait:phase_wait.check()
         return gnss, imu, dict(gnss=g, imu=i, collector_violation=violation,
                               collector_counts=dict(self.counts))
 

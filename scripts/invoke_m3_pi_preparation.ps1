@@ -8,6 +8,7 @@ param(
  [Parameter(Mandatory)][string]$BeforePath,
  [Parameter(Mandatory)][string]$OutputDirectory,
  [string]$TimelinePath,
+ [string]$RpcReadinessRunId,
  [switch]$ActualAuthorized
 )
 $ErrorActionPreference='Stop'
@@ -28,6 +29,20 @@ try {
  $receipt=(Resolve-Path -LiteralPath $ReceiptPath).Path
  $supervisor=(Resolve-Path -LiteralPath $SupervisorReceiptPath).Path
  $before=(Resolve-Path -LiteralPath $BeforePath).Path
+ if($RpcReadinessRunId){
+  if($Mode -cne 'Live' -or -not $ActualAuthorized){throw 'RPC_REQUIRES_AUTHORIZED_LIVE_CALLER'}
+  . $observer
+  . (Join-Path $PSScriptRoot 'm4_rpc_preparation.ps1')
+  New-Item -ItemType Directory -Path $output -ErrorAction Stop | Out-Null
+  $owned=Read-M3Json $receipt;$parent=Read-M3Json $supervisor;$initial=Read-M3Json $before
+  $serverFolder=Split-Path -Parent $receipt
+  $read={Get-M3LiveSnapshot $serverFolder}.GetNewClosure()
+  $save={param($name,$value) Write-M3NewJson (Join-Path $output $name) $value}.GetNewClosure()
+  $probe={Invoke-M4ReadOnlyRpcChild $RpcReadinessRunId $root}.GetNewClosure()
+  $result=Invoke-M4RpcPreparation $owned $parent $initial (Get-M3TcpStateType) $RpcReadinessRunId $read {[DateTimeOffset]::UtcNow} {Start-Sleep -Seconds 2} $save $probe
+  $result|ConvertTo-Json -Depth 25
+  exit $result.ExitCode
+ }
  $arguments=@('-NoProfile','-File',$observer,'-Mode',$Mode,'-ReceiptPath',$receipt,
   '-SupervisorReceiptPath',$supervisor,'-BeforePath',$before,'-OutputDirectory',(Join-Path $output 'preparation'))
  if($Mode -eq 'Replay') {

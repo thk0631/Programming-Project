@@ -4,6 +4,8 @@ This does not exercise the official runtime parser or any simulator RPC.
 """
 import json
 import copy
+import ast
+import operator
 import hashlib
 from dataclasses import replace, asdict
 from pathlib import Path
@@ -42,6 +44,28 @@ def approved():
             'criteria':{'approach_m':1.,'final_gap_min_m':1.5,'final_gap_max_m':4.5,
                         'minimum_safe_gap_m':1.5,'approved':True,
                         'initial_gap_min_m':9.5,'initial_gap_max_m':10.5}}
+
+
+def weather_fixture(world, provider, board, output, session):
+    """Real WeatherGate and official method; only environment/provider are doubles."""
+    from autonomy.adapters.scenario_weather import WeatherGate,load_weather_contract
+    source=ROOT/'results/dependencies/scenario_runner-v0.9.16/srunner/scenariomanager/weather_sim.py'
+    target=load_weather_contract(ROOT)['weather'];state=[NS(**target)]
+    world.get_weather=lambda:state[0]
+    world.set_weather=lambda value:state.__setitem__(0,value)
+    board.InitialWeather=True;board.InitialEnvironmentSettings=True
+    board.set=lambda key,value,**kw:setattr(board,key,value)
+    trees=NS(blackboard=NS(Blackboard=lambda:board),common=NS(Status=NS(RUNNING='RUNNING')))
+    cls=next(n for n in ast.parse(source.read_text()).body if isinstance(n,ast.ClassDef) and n.name=='OSCWeatherBehavior')
+    method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='update')
+    scope=dict(operator=operator,CarlaDataProvider=provider,py_trees=trees,GameTime=NS(get_time=lambda:0.))
+    exec(compile(ast.Module(body=[method],type_ignores=[]),str(source),'exec'),scope)
+    behavior_type=type('OSCWeatherBehavior',(),dict(update=scope['update'],__module__='srunner.scenariomanager.weather_sim'))
+    gate=WeatherGate(ROOT,output,session,world,provider.get_world,NS)
+    def apply():
+        board.CarlaWeather=NS(carla_weather=NS(**target),animation=0,datetime=None)
+        behavior=behavior_type();behavior._weather=None;behavior._current_time=0.;behavior.update()
+    return behavior_type,gate,apply
 
 
 class BoundaryDouble:
@@ -296,10 +320,13 @@ class RuntimeTests(unittest.TestCase):
             def _prepare_ego_vehicles(self,vehicles):self.ego_vehicles=[world.ego]
             def _cleanup(self):self.cleanup_count+=1
 
-        runner=runner_type(BaseDouble,provider,trees,API)(NS(),ROOT,self.folder,approved(),Backend())
+        weather_type,gate,apply_weather=weather_fixture(world,provider,board,self.folder,'m4sr-test-only')
+        runner=runner_type(BaseDouble,provider,trees,API,weather_behavior_type=weather_type)(NS(),ROOT,self.folder,approved(),Backend())
+        runner.weather_gate=gate
         with patch('autonomy.adapters.scenario_actuation.ScenarioActuation',BoundaryDouble), \
              patch('autonomy.adapters.scenario_runtime.record_session_phase') as phase:
             self.assertTrue(runner._load_and_wait_for_world('Town02'))
+            apply_weather()
             self.assertEqual('AFTER_SCENARIO_MAP_LOADING_BEFORE_ACTORS',phase.call_args.args[-1])
             self.pacers.append(runner.paced_world)
             runner._prepare_ego_vehicles([NS()])

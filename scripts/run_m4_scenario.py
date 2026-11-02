@@ -33,6 +33,16 @@ def main():
         parser.error('--execute requires --approval, --output and --preparation-receipt from Windows supervisor')
     from autonomy.adapters.scenario_runtime import approval_data,execute
     approval=approval_data(args.approval)
+    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
+        from autonomy.adapters.scenario_live3_authority import validate,write_new
+        validate(approval,ROOT)
+        if Path.cwd()!=ROOT:raise ValueError('LIVE3_RUNTIME_CWD')
+        checks=ROOT/'results/m4'/(approval['run_id']+'-checks')
+        if (args.preparation_receipt.resolve()!=checks/'runtime-dispatch.json' or
+                args.output.resolve()!=ROOT/'results/m4'/approval['run_id']):
+            raise ValueError('LIVE3_RUNTIME_PATH_BINDING')
+        write_new(args.preparation_receipt.parent/'wsl-runner-identity.json',dict(pid=os.getpid(),
+            start_ticks=Path('/proc/self/stat').read_text().split()[21],argv=sys.argv))
     os.environ['SCENARIO_RUNNER_ROOT']=str(SR)
     os.environ['MPLCONFIGDIR']=str(args.output.parent/'mpl-cache')
     result=execute(ROOT,args.output,approval,approval_path=args.approval,preparation_path=args.preparation_receipt)

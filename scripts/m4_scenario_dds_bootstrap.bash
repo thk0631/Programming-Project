@@ -8,6 +8,25 @@ set -e
 }
 readonly entry_python=$2 entry_script=$4 entry_root=$6 entry_output=$8
 readonly entry_approval=${10} entry_session=${12} entry_setup=${14} entry_mode=${16}
+if [[ $entry_mode == approved-live3 ]]; then
+    [[ $entry_session =~ ^m4sr-live3-[0-9a-f]{32}$ &&
+       $entry_python == /home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python &&
+       $entry_setup == /opt/ros/humble/setup.bash &&
+       $entry_script == "$entry_root/scripts/run_m4_scenario.py" &&
+       $entry_output == "$entry_root/results/m4/$entry_session" ]] || exit 64
+    for entry_path in "$entry_python" "$entry_script" "$entry_root" "$entry_output" "$entry_approval" "$entry_setup"; do
+        [[ $entry_path == /* && $entry_path != *$'\n'* && $entry_path != *$'\r'* ]] || exit 64
+    done
+    [[ -x $entry_python && -f $entry_script && ! -L $entry_script && -d $entry_root &&
+       -f $entry_approval && -f $entry_setup && ! -e $entry_output &&
+       $(cd -P -- "$entry_root" && pwd -P) == "$entry_root" ]] || exit 66
+    readonly live3_checks="$entry_root/results/m4/$entry_session-checks"
+    [[ -f "$live3_checks/runtime-dispatch.json" && ! -e "$live3_checks/runtime-consumed.json" ]] || exit 73
+    source "$entry_setup"
+    cd -- "$entry_root"
+    exec "$entry_python" -u -B "$entry_script" --execute --approval "$entry_approval" \
+        --output "$entry_output" --preparation-receipt "$live3_checks/runtime-dispatch.json"
+fi
 [[ $entry_mode == approved-smoke && $entry_session =~ ^m4dds-entry-[a-zA-Z0-9-]+$ ]] || exit 64
 for entry_path in "$entry_python" "$entry_script" "$entry_root" "$entry_output" "$entry_approval" "$entry_setup"; do
     [[ $entry_path == /* && $entry_path != *$'\n'* && $entry_path != *$'\r'* ]] || exit 64

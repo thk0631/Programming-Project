@@ -28,12 +28,57 @@ function New-DdsEntryPlan([string]$ProjectRoot,[string]$ApprovalPath,[string]$Ou
  if($approvalFile -cne (Join-Path $output 'approval.json')){throw 'ENTRY_APPROVAL_OUTPUT_MISMATCH'}
  if((Test-Path -LiteralPath ($approvalFile+'.used.json')) -or (Test-Path -LiteralPath (Join-Path $output 'phase2-windows-entered.json'))){throw 'ENTRY_APPROVAL_USED_NO_RETRY'}
  $approval=Get-Content -LiteralPath $approvalFile -Raw -Encoding utf8|ConvertFrom-Json
+ $phaseC7=($approval.PSObject.Properties.Name -contains 'test_profile') -and $approval.test_profile -ceq 'phase_brake_only_c7_v1'
+ $phaseReplay=($approval.PSObject.Properties.Name -contains 'test_profile') -and $approval.test_profile -ceq 'phase163_original_test_v1'
+ $phaseTest=($approval.PSObject.Properties.Name -contains 'test_profile') -and $approval.test_profile -cin @('phase_dds_test5_v1','phase163_original_test_v1','phase_brake_only_c7_v1')
+ if($approval.PSObject.Properties.Name -contains 'time_contract' -and $approval.time_contract -cne 'legacy' -and -not $phaseTest){throw 'ACTUAL_PHASE_PROTOCOL_DISABLED'}
  if($approval.approved -ne $true -or $approval.phase1_status -cne 'PASS' -or
     $approval.entry_session_id -cne $EntrySession -or [string]::IsNullOrWhiteSpace($approval.approval_id) -or
     [string]::IsNullOrWhiteSpace($approval.user_confirmation)){throw 'ENTRY_FRESH_APPROVAL_REQUIRED'}
  $limits=@{wsl_new_start_max=1;ros_children=2;sessions=1;samples_max=10;case_seconds=40;retries=0;carla=0;uac=0;install=0;system_changes=0}
  $profile=if($approval.PSObject.Properties.Name -contains 'test_profile'){$approval.test_profile}else{'smoke10'}
- if($profile -cnotin @('smoke10','a163','b163_original')){throw 'ENTRY_TEST_PROFILE'}
+ if($phaseTest){
+  $pc=$approval.phase_test_contract
+  $pcVersion=if($phaseC7){'resume53-phase-c7-v1'}elseif($phaseReplay){'resume50-phase163-v1'}else{'resume49-phase-test-v1'}
+  $pcCases=if($phaseC7){'C01,C05,C09-PREPARE,C09-REQUEST,C10,C11,C12'}elseif($phaseReplay){'PHASE163'}else{'NORMAL3,PARK_MISSING,BEGIN_DELAY,END_MISSING,ACK_AFTER_ABORT'}
+  $pcFields=if($phaseReplay){14}else{7}
+  if($approval.time_contract -cne 'sr_step_bound_v1' -or $pc.version -cne $pcVersion -or
+     $pc.time_contract -cne 'sr_step_bound_v1' -or $pc.world_kind -cne 'TEST_DOUBLE' -or $pc.actuation_kind -cne 'TEST_DOUBLE' -or
+     $pc.carla_enabled -isnot [bool] -or $pc.carla_enabled -ne $false -or @($pc.PSObject.Properties).Count -ne $pcFields -or
+     ($pc.cases -join ',') -cne $pcCases){throw 'PHASE_TEST_PROFILE_OR_BUDGET'}
+  $pl=@{startup_seconds=8;case_seconds=40;cleanup_seconds=7;batch_seconds=600;holder_seconds=1200;control_request_publish_max=3;control_reply_publish_max=3;phase_request_publish_max=9;phase_ack_publish_max=9;hello_max=1;ready_max=1;negative_drain_seconds=2;cleanup_messages_max=1}
+  if($phaseReplay){
+   $pl.batch_seconds=40;$pl.holder_seconds=300;$pl.control_request_publish_max=163;$pl.control_reply_publish_max=163
+   $pl.phase_request_publish_max=489;$pl.phase_ack_publish_max=489;$pl.negative_drain_seconds=0
+   if($pc.timing_sha256 -cne '1f0ae6967f0043915bedd9a7866cea9ea9fb5f1f39abe3aa5754c51dd49b76b4' -or
+      $pc.mapping -cne 'saved_input_provided_after_park_ack' -or $pc.intervals -ne 162 -or $pc.fidelity_tolerance_s -ne .010 -or $pc.arithmetic_epsilon_s -ne 1e-9 -or
+      $pc.no_catchup -cne 'max_fixed_target_previous_actual_plus_original_gap' -or
+      $pc.fidelity_failure -cne 'latch_and_continue_only_while_safe'){throw 'PHASE163_TIMING_CONTRACT'}
+  }
+  if(@($pc.limits.PSObject.Properties).Count -ne $pl.Count){throw 'PHASE_TEST_PROFILE_OR_BUDGET'}
+  foreach($k in $pl.Keys){if($pc.limits.$k -ne $pl[$k]){throw 'PHASE_TEST_PROFILE_OR_BUDGET'}}
+  if($phaseReplay){$limits.samples_max=163}else{
+   $limits.ros_children=if($phaseC7){14}else{10};$limits.sessions=if($phaseC7){7}else{5};$limits.samples_max=3;$limits.concurrency=1;$limits.holder_seconds=1200;$limits.request_publish_max=3
+  }
+ }
+ if($profile -ceq 'c_fault'){
+  $c=@{version='resume42-c01-v1';case_id='C01';normal_prefix=2;fault_request='request-3';fault_layer='reply_publish_boundary';fault='drop_one_reply';sessions=1;retries=0}
+  if($approval.PSObject.Properties.Name -cnotcontains 'case_id' -or $approval.case_id -cne 'C01' -or
+     $approval.PSObject.Properties.Name -cnotcontains 'c_contract' -or @($approval.c_contract.PSObject.Properties).Count -ne $c.Count){throw 'ENTRY_C01_CONTRACT_NOT_VERIFIED'}
+  foreach($k in $c.Keys){if($approval.c_contract.PSObject.Properties.Name -cnotcontains $k -or $approval.c_contract.$k -cne $c[$k]){throw 'ENTRY_C01_CONTRACT_NOT_VERIFIED'}}
+  $limits.samples_max=3
+ }
+ if($profile -ceq 'c_batch'){
+  $bc=$approval.batch_contract
+  $remaining=$bc.version -ceq 'resume44-remaining-v1'
+  $cases=if($remaining){@('C11','C12','C13')}else{@(2..13|ForEach-Object { 'C{0:00}' -f $_ })}
+  $sessionLimit=if($remaining){3}else{12};$childLimit=2*$sessionLimit
+  if($bc.version -cnotin @('resume43-batch-v1','resume44-remaining-v1') -or ($bc.cases -join ',') -cne ($cases -join ',') -or
+     $bc.normal_prefix -ne 2 -or $bc.sessions_max -ne $sessionLimit -or $bc.ros_children_per_session -ne 2 -or
+     $bc.request_publish_max -ne 10 -or $bc.automatic_retry -ne 0 -or @($bc.PSObject.Properties).Count -ne 7){throw 'ENTRY_C_BATCH_CONTRACT'}
+  $limits.ros_children=$childLimit;$limits.sessions=$sessionLimit;$limits.concurrency=1;$limits.holder_seconds=1200;$limits.request_publish_max=10
+ }
+ if($profile -cnotin @('smoke10','a163','b163_original','c_fault','c_batch','phase_dds_test5_v1','phase163_original_test_v1','phase_brake_only_c7_v1')){throw 'ENTRY_TEST_PROFILE'}
  if($profile -cin @('a163','b163_original')){$limits.samples_max=163}
  if($profile -ceq 'b163_original'){
   $limits.intervals_max=162

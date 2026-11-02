@@ -133,6 +133,21 @@ class ScenarioRequest:
     selection: LeadSelection
 
 
+from .scenario_conflict import ConflictPacket, SCHEMA as CONFLICT_SCHEMA, validate_packet
+from .scenario_continuity import MovingConflictPacket, SCHEMA as MOVING_SCHEMA, validate_moving
+
+
+@dataclass(frozen=True)
+class ScenarioConflictRequest(ScenarioRequest):
+    conflicts: ConflictPacket
+
+
+@dataclass(frozen=True)
+class ScenarioMovingRequest(ScenarioRequest):
+    selection: LeadSelection | None
+    conflicts: MovingConflictPacket
+
+
 @dataclass(frozen=True)
 class ScenarioReply:
     binding: ScenarioBinding
@@ -282,7 +297,8 @@ def _scenario_selection(selection, clock):
 
 
 def _scenario_request(request):
-    value = _scenario_value(request, ScenarioRequest, wire=False)
+    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest) else ScenarioRequest
+    value = _scenario_value(request, cls, wire=False)
     _scenario_binding(value.binding)
     _scenario_text(value.request_id)
     clock, estimate = value.clock, value.estimate
@@ -306,7 +322,16 @@ def _scenario_request(request):
             or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
             or not isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,.05,rel_tol=0,abs_tol=1e-7)):
         raise ValueError('invalid ego lineage time')
-    _scenario_selection(value.selection, clock)
+    if cls is ScenarioMovingRequest:
+        from .scenario_continuity import validate_stop_inputs
+        validate_stop_inputs(value.conflicts,value.selection,clock,binding=value.binding,estimate=estimate)
+    else:_scenario_selection(value.selection, clock)
+    if cls in (ScenarioConflictRequest,ScenarioMovingRequest):
+        (validate_moving if cls is ScenarioMovingRequest else validate_packet)(value.conflicts,value.binding,clock)
+        for e in value.conflicts.evidence:
+            if ((value.selection is not None and tuple(o.sensor_id for o in e.origins[:2])!=tuple(o.sensor_id for o in value.selection.evidence.origins))
+                    or tuple(o.sensor_id for o in e.origins[2:])!=tuple(o.sensor_id for o in value.estimate.origins)):
+                raise ValueError('CONFLICT_SENSOR_IDENTITY_BINDING')
     return value
 
 
@@ -332,11 +357,41 @@ def _scenario_reply(reply, request):
         expected = flags | {'behavior','target','observation_status','observation','observation_age_s',
             'abort_reason','controller_input_origin','signal_mode','freshness_bound_s',
             'observation_validation_started_monotonic_s'}
+        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest):expected.add('conflict_constraint')
         if set(d) != expected or not value.valid or value.command is None:
             raise ValueError('incomplete running reply')
         target = _scenario_value(d['target'], core.MotionTarget, wire=True)
-        observation = _scenario_value(d['observation'], core.LeadVehicleObservation, wire=True)
-        if (observation != request.selection.observation or d['observation_status'] != 'VALID_LEAD'
+        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest):
+            c=d['conflict_constraint'];p=request.conflicts
+            fields={'base_target','constrained_target','reason','config_sha256','measurement_frame',
+                    'measurement_timestamp_s','new_measurement','reused','status','source','actual_ready'}
+            if type(request) is ScenarioMovingRequest:
+                fields.add('continuity')
+                link=c.get('continuity',{})
+                if (set(link)!={'verification','links','identity_verified','exit_status','release_allowed'}
+                        or link['verification'] not in ('SEED_ONLY','REUSED_NOT_NEW_LINK','VERIFIED_FROM_PREVIOUS_RECEIVED_SENSOR_FRAME')
+                        or link['links']!=_scenario_plain(request.conflicts.continuity)
+                        or link['identity_verified'] is not False or link['exit_status']!='NOT_PROVEN' or link['release_allowed'] is not False):
+                    raise ValueError('CONTINUITY_REPLY_CONTRACT')
+            if set(c)!=fields:raise ValueError('CONFLICT_REPLY_FIELDS')
+            base=_scenario_value(c['base_target'],core.MotionTarget,wire=True)
+            expected_status=('RISK' if request.clock.timestamp_s-p.evidence[0].stamp.timestamp_s<=.1+1e-9
+                and any(e.status=='RISK' for e in p.evidence) else 'UNKNOWN')
+            if (c['constrained_target']!=d['target'] or c['config_sha256']!=p.config_sha256
+                    or c['measurement_frame']!=p.evidence[0].stamp.frame
+                    or c['measurement_timestamp_s']!=p.evidence[0].stamp.timestamp_s
+                    or type(c['new_measurement']) is not bool or type(c['reused']) is not bool
+                    or c['reused']!=(c['measurement_frame']!=request.clock.frame)
+                    or c['status']!=expected_status or c['source']!='SENSOR'
+                    or c['actual_ready'] is not False or not target.stop_required or target.speed_mps!=0
+                    or c['reason']!='CONFLICT_'+c['status']+'_STOP'
+                    or target.reasons!=(*base.reasons,c['reason'])
+                    or target.target!=base.target or target.stamp!=base.stamp or target.behavior!=base.behavior):
+                raise ValueError('CONFLICT_REPLY_CONSTRAINT')
+        moving=type(request) is ScenarioMovingRequest
+        observation = _scenario_value(d['observation'], core.LeadVehicleObservation | None if moving else core.LeadVehicleObservation, wire=True)
+        if (observation != (request.selection.observation if request.selection is not None else None)
+                or d['observation_status'] != ('VALID_CONFLICT_STOP' if moving else 'VALID_LEAD')
                 or d['abort_reason'] is not None or d['controller_input_origin'] != 'SENSOR_ONLY'
                 or d['signal_mode'] != 'DISABLED_BY_SCENARIO' or type(d['freshness_bound_s']) not in (int,float)
                 or d['freshness_bound_s'] != .25 or d['behavior'] != target.behavior.value
@@ -354,7 +409,7 @@ def _scenario_reply(reply, request):
         for reason in target.reasons:
             _scenario_text(reason)
         if (not core.finite(d['observation_age_s'])
-                or d['observation_age_s'] != value.clock.timestamp_s-observation.stamp.timestamp_s
+                or d['observation_age_s'] != value.clock.timestamp_s-(request.conflicts.evidence[0].stamp.timestamp_s if moving else observation.stamp.timestamp_s)
                 or not core.finite(d['observation_validation_started_monotonic_s'])
                 or d['observation_validation_started_monotonic_s'] < 0):
             raise ValueError('invalid observation timing detail')
@@ -364,8 +419,8 @@ def _scenario_reply(reply, request):
     return value
 
 
-def _scenario_encode(value, kind):
-    return json.dumps(dict(schema=SCENARIO_SCHEMA,coordinates=COORDINATES,kind=kind,
+def _scenario_encode(value, kind, schema=SCENARIO_SCHEMA):
+    return json.dumps(dict(schema=schema,coordinates=COORDINATES,kind=kind,
                            payload=_scenario_plain(value)),allow_nan=False)
 
 
@@ -377,30 +432,45 @@ def _scenario_plain(value):
     return value
 
 
-def _scenario_decode(text, cls, kind):
+def _scenario_decode(text, cls, kind, schema=SCENARIO_SCHEMA):
     if type(text) is not str or len(text) > 65536:
         raise ValueError('invalid scenario envelope')
     try:
         env=json.loads(text,object_pairs_hook=_unique)
         if (type(env) is not dict or set(env) != {'schema','coordinates','kind','payload'}
-                or env['schema'] != SCENARIO_SCHEMA or env['coordinates'] != COORDINATES or env['kind'] != kind):
+                or env['schema'] != schema or env['coordinates'] != COORDINATES or env['kind'] != kind):
             raise ValueError('invalid scenario envelope fields/version/kind')
         return _scenario_value(env['payload'],cls,wire=True)
     except (TypeError,KeyError,OverflowError,RecursionError) as exc:
         raise ValueError('malformed scenario value') from exc
 
 
+def scenario_schema(request):
+    return MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
+
+
+def with_conflicts(request, conflicts):
+    cls=ScenarioMovingRequest if type(conflicts) is MovingConflictPacket else ScenarioConflictRequest
+    return cls(request.binding,request.request_id,request.clock,request.estimate,request.selection,conflicts)
+
+
 def encode_scenario_request(request):
     """READY + valid sensed-lead request only; invalid readiness stays local."""
     value=_scenario_request(request)
-    text=_scenario_encode(value,'request')
+    text=_scenario_encode(value,'request',scenario_schema(value))
     decode_scenario_request(text,value.binding)
     return text
 
 
 def decode_scenario_request(text, expected_binding):
     _scenario_binding(expected_binding)
-    value=_scenario_request(_scenario_decode(text,ScenarioRequest,'request'))
+    if type(text) is not str or len(text)>65536:raise ValueError('invalid scenario envelope')
+    envelope=json.loads(text,object_pairs_hook=_unique)
+    if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+    schema=envelope.get('schema')
+    cls={MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+    if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+    value=_scenario_request(_scenario_decode(text,cls,'request',schema))
     if value.binding != expected_binding:
         raise ValueError('scenario binding mismatch')
     return value
@@ -418,10 +488,11 @@ def scenario_reply_from_core(request, command, detail):
 
 def encode_scenario_reply(reply, request):
     value=_scenario_reply(reply,request)
-    text=_scenario_encode(value,'reply')
+    text=_scenario_encode(value,'reply',scenario_schema(request))
     decode_scenario_reply(text,request)
     return text
 
 
 def decode_scenario_reply(text, request):
-    return _scenario_reply(_scenario_decode(text,ScenarioReply,'reply'),request)
+    return _scenario_reply(_scenario_decode(text,ScenarioReply,'reply',
+        scenario_schema(request)),request)

@@ -88,8 +88,8 @@ class ScenarioDetectorProcess:
     metadata = METADATA
 
     def __init__(self, project_root, session_id, output_dir, *,
-                 python_executable='/home/taeho/.venvs/m3-perception-rfdetr/bin/python',
-                 weights='/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth',
+                 python_executable='/home/WSL_USER/.venvs/m3-perception-rfdetr/bin/python',
+                 weights='/home/WSL_USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth',
                  startup_timeout_s=90., response_timeout_s=2.):
         if (not isinstance(session_id, str) or not session_id.strip()
                 or not 0 < startup_timeout_s <= 180 or not 0 < response_timeout_s <= 10):
@@ -173,12 +173,13 @@ class ScenarioDetectorProcess:
             except queue.Full:
                 self.failure = 'UNSOLICITED_WORKER_OUTPUT'
 
-    def _receive(self, deadline):
+    def _receive(self, deadline, *, phase_wait=None):
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise TimeoutError('WORKER_RESPONSE_TIMEOUT')
         try:
-            response = self.responses.get(timeout=remaining)
+            response = (phase_wait.get(self.responses,deadline,time.monotonic) if phase_wait
+                        else self.responses.get(timeout=remaining))
         except queue.Empty:
             raise TimeoutError('WORKER_RESPONSE_TIMEOUT') from None
         if isinstance(response, BaseException):
@@ -189,7 +190,8 @@ class ScenarioDetectorProcess:
             raise RuntimeError('WORKER_ERROR:' + str(response.get('error')))
         return response
 
-    def _exchange(self, image, operation, iterations, timeout_s):
+    def _exchange(self, image, operation, iterations, timeout_s, *, phase_wait=None):
+        if phase_wait:phase_wait.check()
         if self.closed or self.failure:
             raise RuntimeError('DETECTOR_PROCESS_LATCHED:' + str(self.failure))
         if not self.lock.acquire(blocking=False):
@@ -206,7 +208,7 @@ class ScenarioDetectorProcess:
                 operation=operation, origin=asdict(image.origin))
             header = image_request(image, self.session_id, self.request_id, operation, iterations)
             started = time.monotonic()
-            deadline = started + timeout_s
+            deadline = (phase_wait.phase.response_deadline(started,timeout_s) if phase_wait else started + timeout_s)
             self._trace('REQUEST_DEADLINE', 'STARTED', request_id=self.request_id,
                 timeout_s=timeout_s, start_monotonic_s=started, deadline_monotonic_s=deadline,
                 payload_sha256=header['payload_sha256'])
@@ -230,14 +232,16 @@ class ScenarioDetectorProcess:
                     sent.put(exc)
 
             writer = threading.Thread(target=write, daemon=True)
+            if phase_wait:phase_wait.check()
             writer.start()
             try:
-                write_result = sent.get(timeout=max(.001, deadline - time.monotonic()))
+                write_result = (phase_wait.get(sent,deadline,time.monotonic) if phase_wait
+                    else sent.get(timeout=max(.001, deadline - time.monotonic())))
             except queue.Empty:
                 raise TimeoutError('WORKER_WRITE_TIMEOUT') from None
             if write_result is not None:
                 raise write_result
-            response = self._receive(deadline)
+            response = self._receive(deadline,**({'phase_wait':phase_wait} if phase_wait else {}))
             self._trace('RESPONSE_QUEUE', 'RECEIVED', request_id=self.request_id)
             if (response.get('kind') != 'RESULT'
                     or response.get('session_id') != self.session_id
@@ -266,18 +270,25 @@ class ScenarioDetectorProcess:
                 live_sensor_readiness='SEPARATE_SENSOR_GATE_REQUIRED')
             if operation == 'detect':
                 self.last_origin = image.origin
+            if phase_wait:
+                phase_wait.check();phase_wait.phase.response_finished(started,True)
             return DetectionBatch('SUCCESS', image.origin, self.metadata, detections, True)
         except BaseException as exc:
             self.failure = type(exc).__name__ + ':' + str(exc)
-            self._trace('REQUEST', 'FAILED', request_id=self.request_id,
-                reason=self.failure, worker_exit_code=self.process.poll())
-            self.close()
+            if phase_wait and phase_wait.phase.defer_failure(self,self.failure):
+                self.deferred_failure=dict(request_id=self.request_id,reason=self.failure,observed_s=time.monotonic())
+                if 'started' in locals():phase_wait.phase.response_finished(started,False)
+            else:
+                self._trace('REQUEST', 'FAILED', request_id=self.request_id,
+                    reason=self.failure, worker_exit_code=self.process.poll())
+                self.close()
             raise
         finally:
             self.lock.release()
 
-    def detect(self, image):
-        return self._exchange(image, 'detect', 1, self.response_timeout_s)
+    def detect(self, image, *, phase_wait=None):
+        return self._exchange(image, 'detect', 1, self.response_timeout_s,
+            **({'phase_wait':phase_wait} if phase_wait else {}))
 
     def warmup(self, image, *, iterations=10, timeout_s=60.):
         """Actual stored RGB only; does not become a live observation or frame."""
@@ -295,6 +306,7 @@ class ScenarioDetectorProcess:
         cooperative = False
         kill_reason = None
         self._trace('WORKER_CLOSE', 'STARTED', failure=self.failure,
+            deferred_failure=getattr(self,'deferred_failure',None),
             response_queue_size=self.responses.qsize())
         if process is not None:
             # On timeout kill first: closing a full stdin pipe must not block.

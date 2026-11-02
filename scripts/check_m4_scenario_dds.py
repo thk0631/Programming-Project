@@ -21,6 +21,9 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 sys.path.insert(0,str(ROOT/'scripts'))
 import m4_scenario_b as b_test
+import m4_scenario_c as c_test
+import m4_dds_startup as startup
+import m4_phase_dds_suite as phase_test
 from autonomy import ros2_contract as codec
 from autonomy.adapters.scenario_bridge import load_stationary_lead_bridge
 from autonomy.adapters.scenario_backend import WATCHDOG_S
@@ -40,6 +43,11 @@ B_FIDELITY_TOLERANCE_S = .010  # Predeclared characterization, never a watchdog 
 
 
 def scope_for(profile='smoke10'):
+    if profile==phase_test.c7.PROFILE:return dict(phase_test.auth.C7_SCOPE)
+    if profile==phase_test.replay.PROFILE:return dict(phase_test.auth.REPLAY_SCOPE)
+    if profile==phase_test.PROFILE:return dict(phase_test.auth.SCOPE)
+    if profile==c_test.batch.PROFILE:return dict(c_test.batch.SCOPE)
+    if profile==c_test.PROFILE:return dict(c_test.SCOPE)
     if profile not in ('smoke10','a163',B_PROFILE):raise ValueError('UNKNOWN_DDS_TEST_PROFILE')
     return {**SCOPE,'samples_max':10 if profile=='smoke10' else 163,
             **({'intervals_max':162} if profile==B_PROFILE else {})}
@@ -58,8 +66,12 @@ def write_new(path,value):
 
 
 def source_manifest():
-    paths=[Path(__file__).resolve(),ROOT/'scripts/m4_scenario_b.py',*sorted((ROOT/'src/autonomy').rglob('*.py')),
-           ROOT/'config/scenarios/m4_town02_stationary_lead.json',ROOT/'config/m1_route.json',
+    paths=[Path(__file__).resolve(),ROOT/'scripts/m4_phase_c7.py',ROOT/'scripts/m4_phase_replay.py',ROOT/'scripts/m4_phase_dds_suite.py',ROOT/'scripts/m4_phase_test_world.py',ROOT/'tests/test_scenario_actuation.py',ROOT/'scripts/m4_scenario_b.py',ROOT/'scripts/m4_scenario_c.py',ROOT/'scripts/m4_scenario_c_batch.py',ROOT/'scripts/m4_dds_startup.py',*sorted((ROOT/'src/autonomy').rglob('*.py')),
+           *[ROOT/'scripts'/n for n in ('m4_dds_entry.ps1','invoke_m4_scenario_dds.ps1','m4_scenario_dds_bootstrap.bash','run_m4_scenario_dds_environment.py')],
+           ROOT/'config/scenarios/m4_town02_stationary_lead.json',ROOT/'config/m1_route.json',ROOT/'config/m2_entry_gates_v1.json',
+           ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-26/hold_session.py',
+           ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-33/phase2_probe.py',
+           ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-37/original-timing-schedule.json',
            RAW/'sensors/commands.jsonl',RAW/'sensors/front-observations.jsonl',
            RAW/'world-before-full-identity.json']
     return {str(p.relative_to(ROOT)).replace('\\','/'):digest(p) for p in paths}
@@ -67,7 +79,7 @@ def source_manifest():
 
 def load_samples(count=10,*,profile='smoke10'):
     limit=scope_for(profile)['samples_max']
-    if type(count) is not int or not 1<=count<=limit or (profile in ('a163',B_PROFILE) and count!=163):
+    if type(count) is not int or not 1<=count<=limit or (profile in ('a163',B_PROFILE) and count!=163) or (profile==c_test.PROFILE and count!=3):
         raise ValueError('SMOKE_SAMPLE_BUDGET')
     selections={}
     for line in (RAW/'sensors/front-observations.jsonl').read_text(encoding='utf8').splitlines():
@@ -224,30 +236,7 @@ def probe(binding,nonce,kind):
 
 
 def handshake(io,nonce,role,check=lambda:None,limit_s=8.,ready_check=lambda:None):
-    """Real request/reply channels, before codec/core dispatch and active watchdog.
-
-    Exactly one HELLO/READY pair, no retry. A readiness payload never reaches
-    ScenarioCoreEndpoint. Both sides require exactly one matched publisher/sub.
-    """
-    deadline=io.guard.monotonic()+limit_s
-    while not io.ready():
-        check();io.guard.check()
-        if io.guard.monotonic()>deadline:raise RuntimeError('STARTUP_GRAPH_TIMEOUT')
-        io.wait(.005)
-    io.record('graph_ready',role=role)
-    if role=='peer':io.send(probe(io.binding,nonce,'HELLO'))
-    while True:
-        check();io.guard.check()
-        if io.guard.monotonic()>deadline:raise RuntimeError('STARTUP_PROBE_TIMEOUT')
-        row=io.take()
-        if row is not None:
-            expected=probe(io.binding,nonce,'HELLO' if role=='core' else 'READY')
-            if row[0]!=expected or not io.ready():raise RuntimeError('STARTUP_PROBE_MISMATCH')
-            ready_check()
-            if role=='core':io.send(probe(io.binding,nonce,'READY'))
-            io.record('bidirectional_ready' if role=='peer' else 'ready_reply_queued',role=role)
-            return
-        io.wait(.005)
+    return startup.handshake(io,nonce,role,probe,check,limit_s,ready_check)
 
 
 def receipt(folder,name,manifest,**fields):
@@ -300,19 +289,58 @@ def guard_result(guard):
 
 
 def check_smoke_graph(io):
-    graph=io.node.get_node_names_and_namespaces()
-    expected={('scenario_peer',io.namespace),('scenario_core',io.namespace)}
-    if len(graph)!=2 or set(map(tuple,graph))!=expected:raise RuntimeError('DDS_GRAPH_CONFLICT_OR_NOT_READY')
-    io.record('graph_verified',nodes=graph)
+    return startup.graph(io)
+
+
+def prepare_phase_child(folder,m,role,*,worker=None,monotonic=time.monotonic,_test_api=None,context=None,test_authority=None):
+    """Selected child assembly and cleanup hooks, before actual ROS construction.
+
+    No approval/receipt fabrication and no legacy fallback. The SR owner still
+    must provide its real local PhaseContract World/actuation proofs.
+    """
+    from autonomy.adapters.scenario_phase import CONTRACT
+    from autonomy.adapters.scenario_ros2_node import assemble_phase_child
+    if m.get('time_contract')!=CONTRACT:raise ValueError('EXPLICIT_PHASE_SELECTION_REQUIRED')
+    binding=codec.ScenarioBinding(**m['binding'])
+    child=assemble_phase_child(ROOT,binding,role,requested_speed_mps=SPEED,
+        monotonic=monotonic,worker=worker,_test_api=_test_api,context=context,test_authority=test_authority)
+    child.result_path=folder/(role+'-phase-result.json')
+    return child
+
+
+def finalize_phase_child(child):
+    """Exclusive child result, existing service ownership/cleanup, outside locks.
+
+    Used by the offline child assembly tests; no transport or native execution
+    is triggered by result collection. Never upgrades incomplete cleanup.
+    """
+    if hasattr(child,'final_result'):return child.final_result
+    guard=guard_result(child.guard)
+    cleanup=child.close()
+    result=dict(time_contract=child.time_contract,actual_phase_dds=child.actual,
+        binding=asdict(child.io.binding),role=child.io.role,watchdog_before_close=guard,
+        phase_events=child.io.phase.events,cleanup=cleanup,
+        steps=getattr(getattr(child.service,'endpoint',None),'step_counts',None),
+        consumed=getattr(getattr(child.service,'tracker',None),'consumed',None))
+    write_new(child.result_path,result)
+    child.final_result=result
+    return result
 
 
 def run_child(folder,role,owner):
     m=read(folder/'manifest.json')
+    if m.get('test_profile')==c_test.PROFILE:c_test.validate_actual(m)
     if m.get('test_profile')==B_PROFILE:
         try:b_test.validate_manifest(_driver(),m)
         except ValueError as exc:raise RuntimeError(str(exc)) from exc
     if owner!=m['owner'] or os.getppid()!=m['supervisor_pid']:raise RuntimeError('CHILD_OWNERSHIP_MISMATCH')
     if source_manifest()!=m['source_manifest']:raise RuntimeError('SOURCE_CHANGED')
+    if m.get('test_profile') in (phase_test.PROFILE,phase_test.replay.PROFILE,phase_test.c7.PROFILE):return phase_test.run_child(_driver(),folder,m,role)
+    if m.get('time_contract','legacy')!='legacy':
+        # Explicitly selected factory is complete; actual activation remains gated.
+        return prepare_phase_child(folder,m,role,
+            worker=delegated_worker(folder,m) if role=='peer' else None)
+    if m.get('test_profile')==c_test.PROFILE:return c_test.run_child(_driver(),folder,m,role)
     if m.get('test_profile')==B_PROFILE:return b_test.run_child(_driver(),folder,m,role)
     binding=codec.ScenarioBinding(**m['binding']);guard=SteadyGuard()
     io=None;service=None;context=None;observed=[];calls={}
@@ -363,8 +391,7 @@ def run_child(folder,role,owner):
             expected=direct_expected(samples)  # Offline reference BEFORE activation, never returned as DDS output.
             service=ScenarioDdsPeer(binding,io,delegated_worker(folder,m))
             def startup():
-                handshake(io,m['nonce'],'peer',service.worker.check)
-                check_smoke_graph(io)
+                handshake(io,m['nonce'],'peer',service.worker.check,ready_check=lambda:check_smoke_graph(io))
                 receipt(folder,'peer-ready.json',m,pid=os.getpid(),evidence='matched_graph_and_HELLO_READY_DDS')
             service.start(before_activate=startup)
             last_start=None;due=time.monotonic()
@@ -401,6 +428,7 @@ def run_child(folder,role,owner):
 
 
 def verify_results(folder,m,exits,forced):
+    if m.get('test_profile')==c_test.PROFILE:return c_test.verify(_driver(),folder,m,exits,forced)
     if m.get('test_profile')==B_PROFILE:return b_test.verify(_driver(),folder,m,exits,forced)
     a=bound_read(folder,'peer-result.json',m);b=bound_read(folder,'core-result.json',m)
     errors=[]
@@ -475,11 +503,15 @@ def verify_a_trace(folder,m):
 
 
 def validate_approval(value):
+    if value.get('test_profile') in (phase_test.PROFILE,phase_test.replay.PROFILE,phase_test.c7.PROFILE):phase_test.auth.validate_profile(value)
+    elif value.get('time_contract','legacy')!='legacy':raise ValueError('ACTUAL_PHASE_PROTOCOL_DISABLED')
     profile=value.get('test_profile','smoke10')
+    if profile==c_test.batch.PROFILE:c_test.batch.validate_batch(value)
+    if profile==c_test.PROFILE:c_test.validate_actual(value)
     if profile==B_PROFILE:
         if value.get('b_contract')!=b_test.CONTRACT:raise ValueError(B_BLOCKER)
         b_test.plan_for(_driver())
-    if (value.get('approved') is not True or value.get('scope')!=scope_for(profile) or
+    if (value.get('approved') is not True or value.get('scope')!=(c_test.batch.batch_spec(value)[0] if profile==c_test.batch.PROFILE else scope_for(profile)) or
         value.get('phase1_status')!='PASS' or not value.get('approval_id') or
         not value.get('user_confirmation') or value.get('source_manifest')!=source_manifest()):
         raise ValueError('FRESH_PHASE2_APPROVAL_REQUIRED')
@@ -512,6 +544,8 @@ def close_owned(children,deadline,events,clock=time.monotonic,pause=time.sleep):
 
 def supervise(folder,approval_path):
     approval=read(approval_path);validate_approval(approval)
+    if approval.get('case_id') in c_test.batch.CASE_IDS:
+        c_test.batch.child_authority(_driver(),approval_path,approval)
     if sys.platform!='linux' or os.environ.get('WSL_DISTRO_NAME')!='Ubuntu-22.04':
         raise RuntimeError('APPROVED_WSL_UBUNTU_ONLY')
     if os.environ.get('RMW_IMPLEMENTATION')!='rmw_fastrtps_cpp' or os.environ.get('ROS_LOCALHOST_ONLY')!='1':
@@ -521,13 +555,18 @@ def supervise(folder,approval_path):
     samples,identity=load_samples(scope['samples_max'],profile=profile);expected=direct_expected(samples)
     folder.mkdir(exist_ok=False,parents=True)
     token=uuid.uuid4().hex
-    binding=codec.ScenarioBinding('m4dds-resume33-'+token,'scenario-smoke-'+uuid.uuid4().hex,**identity)
+    binding=codec.ScenarioBinding((('m4dds-resume42-c01-' if approval.get('case_id')=='C01' else ('m4dds-resume44-' if approval.get('batch_id','').startswith('resume44-') else 'm4dds-resume43-')+approval['case_id'].lower()+'-') if profile==c_test.PROFILE else 'm4dds-resume33-')+token,
+        (('scenario-'+approval['case_id'].lower()+'-') if profile==c_test.PROFILE else 'scenario-smoke-')+uuid.uuid4().hex,**identity)
     claim_approval(approval_path,binding)
     m=dict(binding=asdict(binding),owner=uuid.uuid4().hex,nonce=uuid.uuid4().hex,
         supervisor_pid=os.getpid(),scope=scope,test_profile=profile,approval_sha256=digest(approval_path),
         source_manifest=source_manifest(),samples=samples,python=sys.executable)
+    if 'time_contract' in approval:m['time_contract']=approval['time_contract']
     if profile=='a163':m['expected']=expected
     if profile==B_PROFILE:m.update(expected=expected,b_contract=b_test.CONTRACT,b_plan=b_test.plan_for(_driver()))
+    if profile==c_test.PROFILE:
+        m.update(expected=expected,case_id=approval['case_id'],c_contract=approval['c_contract'])
+        if approval['case_id']!='C01':m.update(batch_id=approval['batch_id'],batch_sha256=approval['batch_sha256'])
     write_new(folder/'manifest.json',m)
     children={};streams=[];events=[];exits={};error=None;start=time.monotonic()
     try:
@@ -540,10 +579,10 @@ def supervise(folder,approval_path):
             for role,p in children.items():
                 if role not in exits and p.poll() is not None:
                     exits[role]=p.returncode;receipt(folder,role+'-exit.json',m,pid=p.pid,exit_code=p.returncode,local_s=time.monotonic())
+            if any(code!=0 and not c_test.batch.expected_exit(_driver(),folder,m,r,code) for r,code in exits.items()):raise RuntimeError('UNEXPECTED_CHILD_EXIT')
             if len(exits)==2:break
-            if any(code!=0 for code in exits.values()):raise RuntimeError('UNEXPECTED_CHILD_EXIT')
-            if 'core' in exits and not (folder/'stop-core.json').exists():
-                stopped=bound_read(folder,'core-result.json',m) if profile==B_PROFILE else None
+            if 'core' in exits and not (folder/'stop-core.json').exists() and not c_test.batch.expected_exit(_driver(),folder,m,'core',exits['core']):
+                stopped=bound_read(folder,'core-result.json',m) if profile in (B_PROFILE,c_test.PROFILE) else None
                 if not stopped or stopped.get('status')!='STOPPED' or stopped.get('watchdog_before_close',{}).get('reason') not in ('STREAM_TIMEOUT','REPLY_TIMEOUT'):
                     raise RuntimeError('CORE_EXIT_WITHOUT_STOP')
             time.sleep(.005)
@@ -573,9 +612,14 @@ def supervise(folder,approval_path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--offline-c-plan',choices=sorted(c_test.CASE_MAP))
     p.add_argument('--execute-approved-smoke',action='store_true');p.add_argument('--approval',type=Path)
     p.add_argument('--folder',type=Path);p.add_argument('--child',choices=['core','peer']);p.add_argument('--owner')
     a=p.parse_args()
+    if a.offline_c_plan:
+        if a.child or a.execute_approved_smoke or a.approval or a.owner or a.folder:
+            p.error('C offline plan cannot be combined with execution arguments')
+        print(json.dumps(c_test.plan(a.offline_c_plan),indent=2));return 0
     if a.child:
         if a.folder is None or not a.owner:p.error('child requires parent-owned manifest')
         return run_child(a.folder,a.child,a.owner)

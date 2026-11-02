@@ -75,7 +75,7 @@ foreach($variant in @('Listen','LISTEN','2',2,[Enum]::Parse($enum,'Listen'))) {
 foreach($variant in @('Closed','Established','TimeWait','FinWait1')) {
  Test ('not_listen_'+$variant) {$s=Fixture;foreach($p in $s.Ports){$p.State=$variant};$r=Assess $s;Assert (-not $r.ReadyForRpcProbe);Assert ($r.PortStatus -ne 'PORT_LISTEN_CONFIRMED')}
 }
-$badStates=@($null,'','unknown',999,'999',-1,$true,2.0,@(2),[pscustomobject]@{State=2})
+$badStates=@('','unknown',999,'999',-1,$true,2.0,@(2),[pscustomobject]@{State=2})
 for($i=0;$i -lt $badStates.Count;$i++) {
  Test ('reject_bad_state_'+$i) {$s=Fixture;$s.Ports[2].State=$badStates[$i];$r=Blocked $s;Assert ($r.Reasons -contains 'UNKNOWN_TCP_STATE')}
 }
@@ -94,13 +94,13 @@ Test 'wrong_created_time' {$s=Fixture;$s.Processes[0].CreatedUTC='2026-10-11T10:
 Test 'wrong_parent_pid' {$s=Fixture;$s.Processes[0].ParentPid=123;$null=Blocked $s}
 Test 'extra_related_process' {$s=Fixture;$s.Processes+= $s.Processes[0];$null=Blocked $s}
 Test 'process_identity_missing' {$s=Fixture;$s.Processes[0].PSObject.Properties.Remove('Executable');$null=Blocked $s}
-Test 'port_field_missing' {$s=Fixture;$s.Ports[2].PSObject.Properties.Remove('State');$null=Blocked $s}
-Test 'snapshot_field_missing' {$s=Fixture;$s.PSObject.Properties.Remove('Ports');$null=Blocked $s}
+Test 'port_field_missing' {$s=Fixture;$s.Ports[2].PSObject.Properties.Remove('State');$r=Assess $s;Assert ($r.Status -eq 'WAITING_FOR_COMPLETE_OBSERVATION' -and -not $r.ReadyForRpcProbe)}
+Test 'snapshot_field_missing' {$s=Fixture;$s.PSObject.Properties.Remove('Ports');$r=Assess $s;Assert ($r.Status -eq 'WAITING_FOR_COMPLETE_OBSERVATION' -and -not $r.ReadyForRpcProbe)}
 Test 'bad_port_json_types' {foreach($value in @($true,2000.0,@(2000),[pscustomobject]@{})){$s=Fixture;$s.Ports[2].LocalPort=$value;$null=Blocked $s}}
 Test 'single_port_and_process_object' {$s=Fixture;$s.Ports=$s.Ports[2];$s.Processes=$s.Processes[0];Assert (Assess $s).ReadyForRpcProbe}
 Test 'array_port_and_process' {Assert (Assess (Fixture)).ReadyForRpcProbe}
 Test 'empty_port_array' {$s=Fixture;$s.Ports=@();$r=Assess $s;Assert (-not $r.ReadyForRpcProbe);Assert ($r.Status -eq 'WAITING_FOR_PORT')}
-Test 'null_ports_rejected' {$s=Fixture;$s.Ports=$null;$null=Blocked $s}
+Test 'null_ports_wait_not_ready' {$s=Fixture;$s.Ports=$null;$r=Assess $s;Assert ($r.Status -eq 'WAITING_FOR_COMPLETE_OBSERVATION' -and -not $r.ReadyForRpcProbe)}
 Test 'mixed_numeric_text_port_and_pid' {$s=Fixture;foreach($p in $s.Ports){$p.LocalPort=[string]$p.LocalPort;$p.OwningProcess=[string]$p.OwningProcess};$s.Processes[0].Pid=[string]$s.Processes[0].Pid;Assert (Assess $s).ReadyForRpcProbe}
 Test 'duplicate_target_ambiguous' {$s=Fixture;$s.Ports+=$s.Ports[2];Assert ((Blocked $s).Reasons -contains 'AMBIGUOUS_TARGET_LISTENER')}
 Test 'os_command_false' {Assert ((Assess (Fixture) $false).Status -eq 'BLOCKED_PRECHECK')}

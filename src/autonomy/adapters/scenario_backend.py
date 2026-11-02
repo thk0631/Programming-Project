@@ -43,8 +43,9 @@ class RequestTracker:
 poll() uses receiver-local monotonic time, independent of simulation and ROS
 clocks. The stream anchor is a consumed valid response, never a heartbeat.
 """
-    def __init__(self, binding, *, monotonic=time.monotonic):
+    def __init__(self, binding, *, monotonic=time.monotonic, consume_guard=None):
         self.binding, self.monotonic = binding, monotonic
+        self._consume_guard = consume_guard
         self.state = 'CREATED'
         self.reason = None
         self.sequence = RequestSequence()
@@ -64,6 +65,10 @@ clocks. The stream anchor is a consumed valid response, never a heartbeat.
         return value
 
     def abort(self, reason):
+        # DDS commits and aborts share one guard lock; no tracker lock is added.
+        # Call before mutating tracker state, and never from inside that lock.
+        if self._consume_guard is not None:
+            self._consume_guard.abort(reason)
         if self.state != 'CLOSED':
             self.state = 'ABORTED'
         self.reason = self.reason or reason
@@ -82,6 +87,9 @@ clocks. The stream anchor is a consumed valid response, never a heartbeat.
         if self.state != 'RUNNING':
             raise RuntimeError(self.reason or 'SESSION_' + self.state)
         now = self._now()
+        if getattr(self._consume_guard,'time_contract','legacy') != 'legacy':
+            self._consume_guard.check()
+            return now  # fixed phase budget; never the legacy consume anchor
         if self.pending is not None and now - self.sent_wall > WATCHDOG_S:
             self.abort('REPLY_TIMEOUT')
         elif now - self.anchor > WATCHDOG_S:
@@ -97,6 +105,10 @@ clocks. The stream anchor is a consumed valid response, never a heartbeat.
                 raise RuntimeError('OUTSTANDING_REQUEST_EXISTS')
             wire = encode_scenario_request(request)
             decode_scenario_request(wire, self.binding)
+            if getattr(self._consume_guard,'time_contract','legacy') != 'legacy':
+                with self._consume_guard.lock:
+                    self._consume_guard._check()
+                    self._consume_guard.validate_request_locked(request)
             self.sequence.claim(request)
             self.pending, self.sent_wall, self.phase = request, now, 'WAITING'
             self.events.append(dict(state='WAITING', request_id=request.request_id,
@@ -127,16 +139,29 @@ clocks. The stream anchor is a consumed valid response, never a heartbeat.
             if self.phase != 'RECEIVED' or self.pending is None or self.reply is None:
                 raise RuntimeError('REPLY_NOT_AVAILABLE_OR_CONSUMED')
             reply = self.reply
-            self.consumed[reply.request_id] = self.consumed.get(reply.request_id, 0) + 1
-            self.events.append(dict(state='CONSUMED', request_id=reply.request_id, wall_s=now))
-            self.pending = self.reply = None
-            self.anchor, self.phase = now, 'CONSUMED'
-            return reply
+            if self._consume_guard is not None:
+                return self._consume_guard.commit_consume(self, reply)
+            return self._commit_consume(reply, now)
         except Exception as exc:
             self.abort(str(exc))
             raise
 
+    def _commit_consume(self, reply, now):
+        """Owner-only writes; DDS caller holds the guard lock after validation.
+
+        No clock reads, waits, decoding, I/O or callbacks in this bounded commit.
+        Non-DDS callers retain the original consume/poll behavior.
+        """
+        self.consumed[reply.request_id] = self.consumed.get(reply.request_id, 0) + 1
+        self.events.append(dict(state='CONSUMED', request_id=reply.request_id, wall_s=now))
+        self.pending = self.reply = None
+        self.last_wall = now
+        self.anchor, self.phase = now, 'CONSUMED'
+        return reply
+
     def close(self):
+        if self._consume_guard is not None:
+            self._consume_guard.abort('SESSION_CLOSED')
         self.state = 'CLOSED'
         self.pending = self.reply = None
 
@@ -197,12 +222,14 @@ Serialized single-owner handle() calls are required. No actuator handle is held.
             request = decode_scenario_request(wire, self.binding)
             if self.guard is not None:admission = self.guard.admission(request, self.step_counts)
             self.sequence.claim(request)  # Before ANY controller state mutation.
+            from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest
+            options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest) else {}
             if admission is None:
                 self.step_counts[request.request_id] = 1
-                command, detail = self.core.observe(request.estimate, request.selection, request.clock)
+                command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
             else:
                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,
-                                                    admission=admission)
+                                                    admission=admission,**options)
                 self.guard.check()
             if self.state != 'RUNNING':
                 raise RuntimeError(self.reason or 'ENDPOINT_ABORTED_DURING_STEP')
@@ -267,7 +294,7 @@ exceptions go to ProposalLoop's existing local brake/readback boundary.
             self.abort(str(exc))
             raise
 
-    def observe(self, estimate, selection, clock):
+    def observe(self, estimate, selection, clock, *, conflicts=None):
         self.ready = False
         try:
             self.poll()
@@ -275,6 +302,9 @@ exceptions go to ProposalLoop's existing local brake/readback boundary.
                 raise RuntimeError('LATE_OR_UNSOLICITED_REPLY')
             self.serial += 1
             request = ScenarioRequest(self.binding, 'request-' + str(self.serial), clock, estimate, selection)
+            if conflicts is not None:
+                from ..ros2_contract import with_conflicts
+                request=with_conflicts(request,conflicts)
             wire = self.tracker.submit(request)
             if self.transport.send(wire) is not True:
                 raise RuntimeError('REQUEST_PUBLISH_FAILED')

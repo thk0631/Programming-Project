@@ -1,5 +1,5 @@
 """First sensor FOLLOW integration; unchanged Behavior/Controller, no GT input."""
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from math import isfinite, ulp
 from struct import pack, unpack
 from time import monotonic
@@ -71,7 +71,7 @@ class SensorFollowControl:
         self.abort_reason = None
         self.world = None
 
-    def step(self, ego, selection, clock, *, admission=None):
+    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None):
         if type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED):
             raise TypeError('Only sensor-derived EgoState is accepted')
         if type(selection) not in (LeadSelection, type(None)):
@@ -79,9 +79,16 @@ class SensorFollowControl:
         if self.started is None:self.started=clock.timestamp_s
         reason=None;age=None
         validation_started=monotonic()  # Diagnostic only; simulation age remains authoritative.
-        reason=lead_input_error(selection,clock)
-        if selection is not None:age=clock.timestamp_s-selection.observation.stamp.timestamp_s
-        waiting=selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
+        stop_only=stop_only_packet is not None
+        if stop_only:
+            from .scenario_continuity import validate_stop_inputs
+            if not callable(target_constraint):raise ValueError('STOP_ONLY_CONSTRAINT_REQUIRED')
+            validate_stop_inputs(stop_only_packet,selection,clock)
+            age=clock.timestamp_s-stop_only_packet.evidence[0].stamp.timestamp_s
+        else:
+            reason=lead_input_error(selection,clock)
+            if selection is not None:age=clock.timestamp_s-selection.observation.stamp.timestamp_s
+        waiting=not stop_only and selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
         if self.abort_reason or reason:
             if not waiting and not self.abort_reason:self.abort_reason=reason
             target=MotionTarget(None,0.,True,Behavior.EMERGENCY_STOP,
@@ -96,13 +103,18 @@ class SensorFollowControl:
             # Signal Behavior explicitly disabled for this single-lead scenario.
             # This is a scenario scope declaration, NOT camera signal perception.
             signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,ego.stamp)
-            self.world=WorldState(ego,selection.observation,signal,route,ego.stamp)
-            target=endpoint_target(decide(self.world,self.behavior_config),self.route.length-projection.s)
+            # Explicit route-only base in v3; None is a scope declaration, not a
+            # fabricated clear/absent-lead sensor observation. Constraint must stop.
+            self.world=WorldState(ego,None if stop_only else selection.observation,signal,route,ego.stamp)
+            behavior=replace(self.behavior_config,lead_enabled=False) if stop_only else self.behavior_config
+            target=endpoint_target(decide(self.world,behavior),self.route.length-projection.s)
             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+            if target_constraint is not None:target=target_constraint(target)
+            if stop_only and (not target.stop_required or target.speed_mps!=0):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
             if admission is not None:admission.enter_step()
             command=self.controller.step(ego,target,.05)
         return command,dict(behavior=target.behavior.value,target=asdict(target),
-            observation_status='WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
+            observation_status='VALID_CONFLICT_STOP' if stop_only else 'WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
             observation=asdict(selection.observation) if selection else None,
             observation_age_s=age,abort_reason=self.abort_reason,
             controller_input_origin='SENSOR_ONLY',signal_mode='DISABLED_BY_SCENARIO',

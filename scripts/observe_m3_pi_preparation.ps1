@@ -39,7 +39,7 @@ function ConvertTo-M3TcpState($Value, [type]$EnumType) {
  try {
   if ($text -match '^[0-9]+$') {
    $parsed=[Enum]::Parse($EnumType,$text,$true)
-  } elseif ($text -imatch '^[a-z]+$' -and $text -iin [Enum]::GetNames($EnumType)) {
+  } elseif ($text -iin [Enum]::GetNames($EnumType)) {
    $parsed=[Enum]::Parse($EnumType,$text,$true)
   } else { return [pscustomobject]$record }
   if (-not [Enum]::IsDefined($EnumType,$parsed)) { return [pscustomobject]$record }
@@ -60,11 +60,11 @@ function Write-M3NewJson([string]$Path,$Value) {
 }
 
 function Get-M3PreparationAssessment($Snapshot,$Receipt,$Supervisor,$Before,[type]$EnumType,
- $OsCommandSucceeded=$false,[string]$Scope='OFFLINE_SAVED_OS_REPLAY') {
+ $OsCommandSucceeded=$false,[string]$Scope='OFFLINE_SAVED_OS_REPLAY',[switch]$RpcOwnershipCheck) {
  $r=[ordered]@{Status='BLOCKED_PRECHECK';PortStatus='NOT_CONFIRMED';ReadyForRpcProbe=$false;
   RpcStatus='NOT_VERIFIED';Scope=$Scope;OsCommandSucceeded=$OsCommandSucceeded;
   TargetPort=2000;ApprovedServerPid=$null;ExpectedExecutable=$null;ExpectedCreatedUTC=$null;
-  ObservedUTC=$null;AgeSeconds=$null;Ports=@();Reasons=@()}
+  ObservedUTC=$null;AgeSeconds=$null;Ports=@();Reasons=@();ObservationIssues=@()}
  try {
   if ($OsCommandSucceeded -isnot [bool] -or -not $OsCommandSucceeded) { throw 'OS_COMMAND_FAILED' }
   $serverPid=ConvertTo-M3Integer $Receipt.ServerPid 1 2147483647
@@ -73,34 +73,64 @@ function Get-M3PreparationAssessment($Snapshot,$Receipt,$Supervisor,$Before,[typ
   if ($r.ExpectedExecutable -isnot [string] -or [string]::IsNullOrWhiteSpace($r.ExpectedExecutable)) { throw 'EXECUTABLE_MISSING' }
   $created=[DateTimeOffset]::Parse($Receipt.CreatedAt);$observed=[DateTimeOffset]::Parse($Snapshot.UTC)
   $r.ObservedUTC=$Snapshot.UTC;$r.AgeSeconds=($observed-$created).TotalSeconds
-  foreach($name in @('Processes','Ports','Crashes','FatalLogMatches')) {
+  foreach($name in @('Processes','Crashes','FatalLogMatches')) {
    if ($Snapshot.PSObject.Properties.Name -notcontains $name -or $null -eq $Snapshot.$name) { throw "SNAPSHOT_FIELD_MISSING_$name" }
   }
-  $ports=@(foreach($p in @($Snapshot.Ports)) {
-   $local=ConvertTo-M3Integer $p.LocalPort 1 65535
-   $owner=ConvertTo-M3Integer $p.OwningProcess 0 2147483647
-   $state=ConvertTo-M3TcpState $p.State $EnumType
-   [pscustomobject]@{LocalPort=$local;OwningProcess=$owner;RawState=$state.RawState;RawType=$state.RawType;
-    NormalizedState=$state.NormalizedState;Recognized=$state.Recognized}
-  })
-  $r.Ports=$ports
   $processes=@($Snapshot.Processes)
   $own=@($processes | Where-Object {(ConvertTo-M3Integer $_.Pid 1 2147483647) -eq $serverPid})
   if ($own.Count -ne 1 -or $own[0].Executable -ne $r.ExpectedExecutable -or
       [Math]::Abs(([DateTimeOffset]::Parse($own[0].CreatedUTC)-$created).TotalSeconds) -gt .01 -or
       (ConvertTo-M3Integer $own[0].ParentPid 1 2147483647) -ne $supervisorPid) { throw 'SERVER_IDENTITY_MISMATCH' }
   if ($processes.Count -ne 1) { throw 'UNEXPECTED_RELATED_PROCESS' }
-  if (@($ports | Where-Object {-not $_.Recognized}).Count) { throw 'UNKNOWN_TCP_STATE' }
-  $listeners=@($ports | Where-Object {$_.NormalizedState -ceq 'Listen' -and $_.LocalPort -in @(2000,2001,2002)})
-  if (@($listeners | Where-Object {$_.OwningProcess -ne $serverPid}).Count) { throw 'FOREIGN_LISTENER' }
-  $target=@($listeners | Where-Object {$_.LocalPort -eq 2000})
-  if ($target.Count -gt 1) { throw 'AMBIGUOUS_TARGET_LISTENER' }
-  if ($target.Count -eq 1) {$r.PortStatus='PORT_LISTEN_CONFIRMED'}
+  # Identity/crash failures must not be hidden by an incomplete socket snapshot.
   if (@($Snapshot.FatalLogMatches).Count) { throw 'FATAL_STARTUP_ERROR' }
   $prior=@($Before.Crashes | ForEach-Object {$_.Path+'|'+$_.LastWriteUTC+'|'+$_.Length})
   if (@($Snapshot.Crashes | Where-Object {($_.Path+'|'+$_.LastWriteUTC+'|'+$_.Length) -notin $prior}).Count) { throw 'NEW_OR_CHANGED_CRASH_EVIDENCE' }
   if ($r.AgeSeconds -lt 0) { throw 'OBSERVATION_BEFORE_CREATION' }
   if ($r.AgeSeconds -ge 300) { throw 'PREPARATION_DEADLINE_300' }
+  $rows=@()
+  if ($Snapshot.PSObject.Properties.Name -notcontains 'Ports' -or $null -eq $Snapshot.Ports) {
+   $r.ObservationIssues+= 'PORTS_NOT_OBSERVED'
+  } else { $rows=@($Snapshot.Ports) }
+  $ports=@(foreach($p in $rows) {
+   $local=$null;$owner=$null;$rawState=$null
+   if ($null -ne $p) {
+    if ($p.PSObject.Properties.Name -contains 'LocalPort' -and $null -ne $p.LocalPort) { $local=ConvertTo-M3Integer $p.LocalPort 1 65535 }
+    if ($p.PSObject.Properties.Name -contains 'OwningProcess' -and $null -ne $p.OwningProcess) { $owner=ConvertTo-M3Integer $p.OwningProcess 0 2147483647 }
+    if ($p.PSObject.Properties.Name -contains 'State') { $rawState=$p.State }
+   }
+   $state=ConvertTo-M3TcpState $rawState $EnumType
+   $incomplete=$null -eq $local -or $null -eq $owner -or $owner -eq 0 -or $null -eq $rawState
+   [pscustomobject]@{LocalPort=$local;OwningProcess=$owner;RawState=$state.RawState;RawType=$state.RawType;
+    NormalizedState=$state.NormalizedState;Recognized=$state.Recognized;Incomplete=$incomplete}
+  })
+  $r.Ports=$ports
+  # Only local server ports indicate occupancy. Remote client ports alone do not.
+  $listeners=@($ports | Where-Object {$_.NormalizedState -ceq 'Listen' -and $_.LocalPort -in @(2000,2001,2002)})
+  if (@($listeners | Where-Object {$_.OwningProcess -gt 0 -and $_.OwningProcess -ne $serverPid}).Count) { throw 'FOREIGN_LISTENER' }
+  if (@($ports | Where-Object {$_.LocalPort -in @(2000,2001,2002) -and $_.OwningProcess -gt 0 -and $_.OwningProcess -ne $serverPid}).Count) { throw 'FOREIGN_PORT_OWNER' }
+  if (@($ports | Where-Object {$null -ne $_.RawState -and -not $_.Recognized -and
+      (-not $RpcOwnershipCheck -or [string]$_.RawState -ne '0')}).Count) { throw 'UNKNOWN_TCP_STATE' }
+  if (@($ports | Where-Object {$_.Incomplete}).Count) { $r.ObservationIssues+= 'INCOMPLETE_PORT_OBSERVATION' }
+  $target=@($listeners | Where-Object {$_.LocalPort -eq 2000})
+  if ($target.Count -gt 1) { throw 'AMBIGUOUS_TARGET_LISTENER' }
+  if ($target.Count -eq 1) {$r.PortStatus='PORT_LISTEN_CONFIRMED'}
+  if ($RpcOwnershipCheck) {
+   # This is permission to attempt read-only RPC, NOT a Listen/ready assertion.
+   # Every reserved endpoint must still have positive, verified ownership.
+   if (-not $rows.Count -or @($ports | Where-Object {$null -eq $_.LocalPort -or $null -eq $_.OwningProcess -or $_.OwningProcess -eq 0}).Count) {
+    $r.Status='WAITING_FOR_ENDPOINT_OWNERSHIP';return [pscustomobject]$r
+   }
+   $endpoint=@($rows | Where-Object {$_.LocalPort -eq 2000 -and $_.OwningProcess -eq $serverPid -and
+       $_.PSObject.Properties.Name -contains 'LocalAddress' -and $_.LocalAddress -in @('0.0.0.0','172.29.80.1')})
+   $r.Status='WAITING_FOR_RPC_OWNERSHIP_WINDOW'
+   if($endpoint.Count -gt 0 -and $r.AgeSeconds -ge 240){$r.Status='OWNERSHIP_VERIFIED_RPC_NOT_YET_VERIFIED';$r.ReadyForRpcProbe=$true}
+   return [pscustomobject]$r
+  }
+  # RPC2000 alone is the passive RPC-probe gate. Streaming readiness is checked
+  # later by actual sensors; secondary2002 is not a substitute for RPC Listen.
+  # Missing data never becomes Listen or PASS, even if another row is listening.
+  if ($r.ObservationIssues.Count) { $r.Status='WAITING_FOR_COMPLETE_OBSERVATION';return [pscustomobject]$r }
   $r.Status=if($target.Count -eq 1){'PORT_LISTEN_CONFIRMED'}else{'WAITING_FOR_PORT'}
   if ($target.Count -eq 1 -and $r.AgeSeconds -ge 240) {
    $r.Status='SERVER_PROCESS_READY_FOR_RPC_PROBE';$r.ReadyForRpcProbe=$true

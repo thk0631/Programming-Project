@@ -1,11 +1,11 @@
 # One M4 stopped-lead session. Default Plan never starts a process or calls RPC.
 [CmdletBinding()]
-param([string]$ApprovalPath,[switch]$Execute,[switch]$ServerWorker)
+param([string]$ApprovalPath,[switch]$Execute,[switch]$ServerWorker,[switch]$LauncherPreflightOnly)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $shell=(Get-Process -Id $PID).Path
-$python='/home/taeho/.venvs/m4-scenario-runner-0916/bin/python'
+$python='/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python'
 $peer='172.29.86.81';$hostAddress='172.29.80.1'
 function New-Record([string]$Path,$Value) {
  $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($Value|ConvertTo-Json -Depth 30))
@@ -17,9 +17,67 @@ function Wsl-Path([string]$Path) {
  if($full -notmatch '^([A-Za-z]):\\(.*)$'){throw 'DRIVE_PATH_REQUIRED'}
  return '/mnt/'+$Matches[1].ToLowerInvariant()+'/'+$Matches[2].Replace('\','/')
 }
+function Assert-Live3Approval($a) {
+ if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+ $fixed=@{scope='PHASE_BRAKE_ONLY';phase_brake_profile=$a.phase_brake_profile;initial_map_profile='M4Town02';
+  max_server_starts=1;max_driving_attempts=0;max_positive_throttle_applications=0;normal_driving_authorized=$false;
+  saved_rgb_warmup_iterations=0;same_world_required=$true;weather_gate_required=$true;max_map_loads=0;
+  max_map_reloads=0;max_automatic_retries=0;tick_owner='SCENARIO_RUNNER';normal_cycles=3;ros_participants=2}
+ if($a.phase_brake_profile -ceq 'remote_follow_limited_v1'){
+  $fixed.scope='REMOTE_FOLLOW_LIMITED';$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=361
+  $fixed.normal_driving_authorized=$true;$fixed.normal_cycles=361
+ }
+ if($a.phase_brake_profile -ceq 'conflict_stop_diagnostic_v1'){$fixed.scope='CONFLICT_STOP_DIAGNOSTIC';$fixed.normal_cycles=20}
+ if($a.phase_brake_profile -ceq 'moving_crossing_stop_v1'){$fixed.scope='MOVING_CROSSING_STOP';$fixed.normal_cycles=40}
+ foreach($k in $fixed.Keys){
+  if($a.PSObject.Properties.Name -notcontains $k -or $null -eq $a.$k){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+  $v=$a.$k;$e=$fixed[$k];$type=if($e -is [int]){$v -is [int] -or $v -is [long]}else{$v.GetType() -eq $e.GetType()}
+  if(-not $type -or $v -cne $e){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+ }
+ if($a.approval_id -cnotmatch '^m4-live3-([0-9a-f]{32})$'){throw 'LIVE3_NEW_APPROVAL_REQUIRED'}
+ $token=$Matches[1]
+ if($a.run_id -cne ('m4sr-live3-'+$token) -or $a.session_id -cne $a.run_id -or
+    $a.instruction_sha256 -cnotmatch '^[0-9a-f]{64}$' -or $a.requested_speed_kmh -ne 10){throw 'LIVE3_RUN_SESSION_BINDING'}
+ $times=@{runtime_wall_s=600;cleanup_reserve_s=20;core_close_s=5;startup_s=8}
+ if(@($a.live3_lifetime.PSObject.Properties).Count -ne 4){throw 'LIVE3_LIFETIME'}
+ foreach($k in $times.Keys){if($a.live3_lifetime.$k -isnot [ValueType] -or $a.live3_lifetime.$k -is [bool] -or $a.live3_lifetime.$k -ne $times[$k]){throw 'LIVE3_LIFETIME'}}
+ $criteria=@{approved=$true;initial_gap_min_m=9.5;initial_gap_max_m=10.5;approach_m=1.;minimum_safe_gap_m=2.;final_gap_min_m=2.5;final_gap_max_m=4.5}
+ if(@($a.criteria.PSObject.Properties).Count -ne $criteria.Count){throw 'LIVE3_FIXED_CRITERIA_REQUIRED'}
+ foreach($k in $criteria.Keys){if($a.criteria.$k -ne $criteria[$k]){throw 'LIVE3_FIXED_CRITERIA_REQUIRED'}}
+ $paths=@(Get-ChildItem -LiteralPath (Join-Path $root 'src/autonomy') -Recurse -File -Filter '*.py')+
+        @(Get-ChildItem -LiteralPath (Join-Path $root 'scripts') -File | Where-Object {$_.Extension -in @('.py','.ps1','.bash')})+
+        @(Get-ChildItem -LiteralPath (Join-Path $root 'config') -Recurse -File | Where-Object {$_.Extension -in @('.json','.xosc')})
+ if(@($a.source_manifest.PSObject.Properties).Count -ne $paths.Count){throw 'LIVE3_SOURCE_SET_MISMATCH'}
+ foreach($p in $paths){
+  $key=[IO.Path]::GetRelativePath($root,$p.FullName).Replace('\','/')
+  if($a.source_manifest.PSObject.Properties.Name -cnotcontains $key -or
+     (Get-FileHash -LiteralPath $p.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $a.source_manifest.$key){throw ('LIVE3_SOURCE_CHANGED:'+ $key)}
+ }
+}
+function Grant-Live3Lease($Checks,$Approval,$ApprovalHash,$Timer) {
+ $request=Join-Path $Checks 'live3-lease-request.json';$response=Join-Path $Checks 'live3-lease-response.json'
+ if((Test-Path -LiteralPath $response) -or -not(Test-Path -LiteralPath $request)){return}
+ $q=Get-Content -LiteralPath $request -Raw|ConvertFrom-Json
+ if($q.run_id -cne $Approval.run_id -or $q.approval_sha256 -cne $ApprovalHash.ToLowerInvariant() -or
+    $q.nonce -cnotmatch '^[0-9a-f]{32}$'){throw 'LIVE3_LEASE_REQUEST_BINDING'}
+ $remaining=600.-$Timer.Elapsed.TotalSeconds
+ if($remaining -le 20){throw 'LIVE3_RUNTIME_BUDGET_EXHAUSTED'}
+ New-Record ($response+'.pending') @{run_id=$Approval.run_id;approval_sha256=$ApprovalHash.ToLowerInvariant();
+  nonce=$q.nonce;normal_remaining_s=($remaining-20.);cleanup_remaining_s=$remaining}
+ Move-Item -LiteralPath ($response+'.pending') -Destination $response -ErrorAction Stop
+}
 function Read-Approval {
+ param([switch]$BeforeDiagnostics)
  if(-not $ApprovalPath){throw 'APPROVAL_PATH_REQUIRED'}
  $a=Get-Content -LiteralPath $ApprovalPath -Raw|ConvertFrom-Json -DateKind String
+ $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'))
+ if($BeforeDiagnostics -and (-not $live -or $a.diagnostics_ready -isnot [bool] -or $a.diagnostics_ready)){
+  throw 'LIVE3_PENDING_DIAGNOSTICS_REQUIRED'
+ }
+ if($live){Assert-Live3Approval $a}
+ elseif(($a.PSObject.Properties.Name -contains 'scope' -and $a.scope -ceq 'PHASE_BRAKE_ONLY') -or
+    ($a.PSObject.Properties.Name -contains 'mode' -and $a.mode -ceq 'PHASE_BRAKE_ONLY') -or
+    $a.PSObject.Properties.Name -contains 'phase_brake_profile'){throw 'PHASE_BRAKE_ONLY_ACTUAL_DISABLED'}
  if($a.PSObject.Properties.Name -contains 'scope' -and $a.scope -ceq 'SESSION_IDENTITY_READ_ONLY'){
   if($a.execution_authorized -isnot [bool] -or $a.execution_authorized -or
      $a.read_only_diagnostic_authorized -isnot [bool] -or -not $a.read_only_diagnostic_authorized -or
@@ -30,7 +88,8 @@ function Read-Approval {
   }
   return $a
  }
- foreach($key in @('execution_authorized','criteria_confirmed','diagnostics_ready')){
+ $approvalKeys=if($BeforeDiagnostics){@('execution_authorized','criteria_confirmed')}else{@('execution_authorized','criteria_confirmed','diagnostics_ready')}
+ foreach($key in $approvalKeys){
   if($a.$key -isnot [bool] -or -not $a.$key){throw ('APPROVAL_REQUIRED_'+$key)}
  }
  # A scoped explicit waiver records authorization, not a claim of observation.
@@ -72,6 +131,55 @@ function Read-Approval {
  if($a.criteria.minimum_safe_gap_m -gt $a.criteria.final_gap_min_m -or $a.criteria.final_gap_min_m -gt $a.criteria.final_gap_max_m -or
     $a.criteria.minimum_safe_gap_m -gt $a.criteria.initial_gap_min_m -or $a.criteria.initial_gap_min_m -gt $a.criteria.initial_gap_max_m){throw 'INCONSISTENT_GAP_CRITERIA'}
  return $a
+}
+function Get-M4LauncherPreflight([string]$MapProfile) {
+ # Invoke-M1Launcher is loaded from the original launcher; no duplicated thresholds.
+ try {
+  $plan=Invoke-M1Launcher -Action PlanOnly -Root 'D:/CARLA/0.9.16' -SelectedRenderer Default -MapProfile $MapProfile
+  foreach($key in @('CFree','DFree','ProcessCount','PortCount')){
+   $v=$plan.Environment[$key]
+   if($null -eq $v -or $v -is [bool] -or $v -is [string] -or $v -isnot [ValueType] -or
+      -not [double]::IsFinite([double]$v) -or $v -lt 0){throw ('LAUNCHER_QUERY_INVALID_'+$key)}
+  }
+  if($plan.CanStart -isnot [bool] -or $plan.CanStart -ne (@($plan.Blockers).Count -eq 0)){throw 'LAUNCHER_PLAN_INVALID'}
+  $code=if($plan.CanStart){'PASS'}elseif(@($plan.Blockers) -ccontains 'Disk reserve not met'){'DISK_RESERVE_NOT_MET'}else{'LAUNCHER_PREFLIGHT_BLOCKED'}
+  return [pscustomobject]@{Code=$code;CanStart=$plan.CanStart;Plan=$plan;Error=$null;ObservedAt=[DateTimeOffset]::Now.ToString('o')}
+ }catch{
+  return [pscustomobject]@{Code='LAUNCHER_PREFLIGHT_QUERY_FAILED';CanStart=$false;Plan=$null;Error=$_.Exception.Message;ObservedAt=[DateTimeOffset]::Now.ToString('o')}
+ }
+}
+function Invoke-Live3LauncherPreflight {
+ $pending=Read-Approval -BeforeDiagnostics
+ foreach($path in @(
+  (Join-Path $root ('results/m4/live3-authorities/'+$pending.approval_id+'.used.json')),
+  (Join-Path $root ('results/m4/live3-budgets/'+$pending.approval_id)),
+  (Join-Path $root ('results/m4/'+$pending.run_id)),
+  (Join-Path $root ('results/m4/'+$pending.run_id+'-checks')),
+  (Join-Path $root ('results/m4/'+$pending.run_id+'-server')))){
+  if(Test-Path -LiteralPath $path){throw 'LIVE3_FRESH_PREFLIGHT_REQUIRED'}
+ }
+ $result=Get-M4LauncherPreflight $pending.initial_map_profile
+ $result|Add-Member NoteProperty RunId $pending.run_id
+ $result|Add-Member NoteProperty ApprovalId $pending.approval_id
+ return $result
+}
+function Get-SupervisorFailureCode($ErrorText) {
+ if(($ErrorText -split '; ') -ccontains 'Disk reserve not met'){return 'DISK_RESERVE_NOT_MET'}
+ return 'SERVER_SUPERVISOR_EXIT_BEFORE_RECEIPT'
+}
+function Assert-ServerReceiptWait($Process,[DateTimeOffset]$Deadline,[string]$Checks,[string]$RunId) {
+ if($Process.HasExited){
+  $path=Join-Path $Checks 'supervisor-exit.json'
+  if(Test-Path -LiteralPath $path){
+   $ended=Get-Content -LiteralPath $path -Raw|ConvertFrom-Json
+   if($ended.RunId -cne $RunId -or $ended.SupervisorPid -ne $Process.Id){throw 'SUPERVISOR_EXIT_IDENTITY_MISMATCH'}
+   if($ended.PSObject.Properties.Name -contains 'FailureCode' -and $ended.FailureCode -ceq 'DISK_RESERVE_NOT_MET'){
+    throw 'DISK_RESERVE_NOT_MET'
+   }
+  }
+  throw 'SERVER_SUPERVISOR_EXIT_BEFORE_RECEIPT'
+ }
+ if([DateTimeOffset]::UtcNow -ge $Deadline){throw 'SERVER_RECEIPT_TIMEOUT'}
 }
 function Save-StopDiagnostics([DateTimeOffset]$StartUTC) {
  # Evidence only: no setting changes, no dump creation, and no process attachment.
@@ -157,7 +265,7 @@ function Assert-OwnedSnapshot($snapshot,$receipt,$supervisor) {
     [Math]::Abs(([DateTimeOffset]::Parse($p.CreatedUTC)-[DateTimeOffset]::Parse($receipt.CreatedAt)).TotalSeconds) -gt .01){throw 'SERVER_IDENTITY_CHANGED'}
  foreach($port in @($snapshot.Ports)){
   if($port.OwningProcess -ne $receipt.ServerPid){throw 'FOREIGN_PORT_OWNER'}
-  if($port.State.ToString() -eq 'Established' -and ($port.LocalAddress -ne $hostAddress -or $port.RemoteAddress -ne $peer)){throw 'UNAPPROVED_REMOTE_CONNECTION'}
+  if($null -ne $port.State -and $port.State.ToString() -eq 'Established' -and ($port.LocalAddress -ne $hostAddress -or $port.RemoteAddress -ne $peer)){throw 'UNAPPROVED_REMOTE_CONNECTION'}
  }
  if(@($snapshot.FatalLogMatches).Count){throw 'SERVER_FATAL_LOG'}
 }
@@ -178,6 +286,16 @@ os.kill(r['pid'],signal.SIGINT)
  if($LASTEXITCODE -ne 0){throw 'OWNED_WSL_INTERRUPT_FAILED'}
 }
 
+if($LauncherPreflightOnly){
+ if($Execute -or $ServerWorker){throw 'PREFLIGHT_EXCLUDES_EXECUTION'}
+ # Dot sourcing defines the original PlanOnly functions; it does not launch.
+ . (Join-Path $root 'scripts/start_m1_town02.ps1')
+ try{$preflight=Invoke-Live3LauncherPreflight}
+ catch{$preflight=[pscustomobject]@{Code=$_.Exception.Message;CanStart=$false;Plan=$null}}
+ $preflight|ConvertTo-Json -Depth 15
+ if(-not $preflight.CanStart){exit 1}
+ exit 0
+}
 if(-not $Execute){
  @{Scope='M4_SINGLE_STATIONARY_LEAD';Execution='DISABLED';ServerStarts=0;ClientCalls=0;
   Requires='Fresh approval JSON, numeric criteria, observation readiness or explicit same-run waiver, approved diagnostics and local-only network setup';
@@ -185,10 +303,16 @@ if(-not $Execute){
  exit 0
 }
 $a=Read-Approval
+$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')
+if($live3 -and -not $ServerWorker){
+ . (Join-Path $root 'scripts/start_m1_town02.ps1')
+ $preflight=Get-M4LauncherPreflight $a.initial_map_profile
+ if(-not $preflight.CanStart){throw $preflight.Code}
+}
 $initialMapProfile='Legacy'
 $registered=@('m4-resume06','m4-resume08','m4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
 $legacyReadOnly=$a.PSObject.Properties.Name -contains 'scope' -and $a.scope -ceq 'SESSION_IDENTITY_READ_ONLY' -and $a.run_id -ceq 'm4sr-20261012-session-diagnostic-05'
-if(-not $legacyReadOnly -and ($a.PSObject.Properties.Name -notcontains 'approval_id' -or $a.approval_id -cnotin $registered)){throw 'UNREGISTERED_APPROVAL_ID'}
+if(-not $live3 -and -not $legacyReadOnly -and ($a.PSObject.Properties.Name -notcontains 'approval_id' -or $a.approval_id -cnotin $registered)){throw 'UNREGISTERED_APPROVAL_ID'}
 if($a.run_id -ceq 'm4sr-20261014-town02-clearnoon-follow-28' -and $a.approval_id -cne 'm4-resume28'){throw 'RESUME28_APPROVAL_RUN_MISMATCH'}
 if($a.PSObject.Properties.Name -contains 'initial_map_profile'){
  if($a.initial_map_profile -cnotin @('Legacy','M4Town02')){throw 'INVALID_INITIAL_MAP_PROFILE'}
@@ -262,7 +386,8 @@ $checks=Join-Path $root ('results/m4/'+$a.run_id+'-checks')
 $server=Join-Path $root ('results/m4/'+$a.run_id+'-server')
 $raw=Join-Path $root ('results/m4/'+$a.run_id)
 $budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/execution-budget'
-if($readOnlyDiagnostic){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-05/execution-budget'}
+if($live3){$budget=Join-Path $root ('results/m4/live3-budgets/'+$a.approval_id)}
+elseif($readOnlyDiagnostic){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-05/execution-budget'}
 elseif($resume28){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-28/execution-budget'}
 elseif($resume26){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-26/execution-budget'}
 elseif($resume23){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-23/execution-budget'}
@@ -289,26 +414,37 @@ if($ServerWorker){
   $r=Get-Content (Join-Path $server 'server-observation.json') -Raw|ConvertFrom-Json
   if($r.State -eq 'EXIT_OBSERVED' -and $r.ExitCode -eq 0){$code=0}
  } catch {$errorText=$_.Exception.Message}
- finally {New-Record (Join-Path $checks 'supervisor-exit.json') @{RunId=$a.run_id;SupervisorPid=$PID;ExitCode=$code;Error=$errorText;UTC=[DateTimeOffset]::UtcNow.ToString('o')}}
+ finally {New-Record (Join-Path $checks 'supervisor-exit.json') @{RunId=$a.run_id;SupervisorPid=$PID;ExitCode=$code;Error=$errorText;
+  FailureCode=$(if($code -eq 0){$null}else{Get-SupervisorFailureCode $errorText});UTC=[DateTimeOffset]::UtcNow.ToString('o')}}
  exit $code
 }
 
 foreach($path in @($checks,$server,$raw)){if(Test-Path -LiteralPath $path){throw 'NEW_RUN_PATH_REQUIRED'}}
+if($live3){
+ if($env:BASH_ENV -or $env:WSLENV -match '(^|:)BASH_ENV(/[^:]*)?(:|$)'){throw 'LIVE3_EXTERNAL_SHELL_HOOK_NOT_ALLOWED'}
+ $authorityFolder=Join-Path $root 'results/m4/live3-authorities'
+ $usedApproval=Join-Path $authorityFolder ($a.approval_id+'.used.json')
+ if(Test-Path -LiteralPath $usedApproval){throw 'LIVE3_APPROVAL_ALREADY_USED'}
+}
 $diagnostics=Assert-Diagnostics $a
 $before=Get-M3LiveSnapshot $server
 if(@($before.Processes).Count -or @($before.Ports).Count){throw 'EXISTING_PROCESS_OR_PORT'}
 if(-not(Test-Path -LiteralPath $budget)){New-Item -ItemType Directory -Path $budget|Out-Null}
 $attempts=@(Get-ChildItem -LiteralPath $budget -Filter 'server-attempt-*.json').Count
-if(($readOnlyDiagnostic -or $brakeOnly -or $resume19 -or $resume28) -and $attempts -ge 1){throw 'DIAGNOSTIC_SINGLE_SERVER_START_CONSUMED'}
+if(($live3 -or $readOnlyDiagnostic -or $brakeOnly -or $resume19 -or $resume28) -and $attempts -ge 1){throw 'DIAGNOSTIC_SINGLE_SERVER_START_CONSUMED'}
 if($attempts -ge 2){throw 'MAXIMUM_TWO_SERVER_STARTS'}
 if(Test-Path -LiteralPath (Join-Path $budget 'runtime-attempt.json')){throw 'SINGLE_RUNTIME_ATTEMPT_CONSUMED_NO_AUTOMATIC_RETRY'}
 if($attempts -gt 0 -and ($a.PSObject.Properties.Name -notcontains 'recovery_confirmed' -or $a.recovery_confirmed -ne $true -or
    $a.PSObject.Properties.Name -notcontains 'recovery_reason' -or [string]::IsNullOrWhiteSpace($a.recovery_reason))){throw 'SECOND_START_REQUIRES_CONFIRMED_PREPARATION_RECOVERY'}
+if($live3){
+ New-Item -ItemType Directory -Force -Path $authorityFolder|Out-Null
+ New-Record $usedApproval @{run_id=$a.run_id;approval_sha256=$approvalSha.ToLowerInvariant();parent_pid=$PID}
+}
 New-Item -ItemType Directory -Path $checks|Out-Null
 New-Record (Join-Path $checks 'approval.json') $a
 New-Record (Join-Path $checks 'os-before-launch.json') $before
 New-Record (Join-Path $checks 'diagnostics-before.json') $diagnostics
-$sourceHashes=@{};foreach($path in @('scripts/invoke_m4_scenario_session.ps1','scripts/start_m1_town02.ps1','scripts/m4_initial_map.ps1','scripts/invoke_m3_pi_preparation.ps1','scripts/observe_m3_pi_preparation.ps1','scripts/m3_pi_window.ps1','scripts/run_m4_scenario.py')){
+$sourceHashes=@{};foreach($path in @('scripts/invoke_m4_scenario_session.ps1','scripts/start_m1_town02.ps1','scripts/m4_initial_map.ps1','scripts/invoke_m3_pi_preparation.ps1','scripts/observe_m3_pi_preparation.ps1','scripts/m4_rpc_preparation.ps1','scripts/m4_readonly_rpc_probe.py','scripts/m3_pi_window.ps1','scripts/run_m4_scenario.py')){
  $sourceHashes[$path]=(Get-FileHash -LiteralPath (Join-Path $root $path) -Algorithm SHA256).Hash
 }
 $sourceHashes['src/autonomy/adapters/session_identity.py']=(Get-FileHash -LiteralPath (Join-Path $root 'src/autonomy/adapters/session_identity.py') -Algorithm SHA256).Hash
@@ -321,29 +457,38 @@ try {
  $supervisorProcess=Start-Owned 'supervisor' $shell @('-NoProfile','-File',$PSCommandPath,'-Execute','-ServerWorker','-ApprovalPath',$ApprovalPath)
  $deadline=[DateTimeOffset]::UtcNow.AddSeconds(30)
  while(-not(Test-Path -LiteralPath (Join-Path $server 'server-started.json'))){
-  if($supervisorProcess.Process.HasExited -or [DateTimeOffset]::UtcNow -ge $deadline){throw 'SERVER_RECEIPT_TIMEOUT'};Start-Sleep -Milliseconds 200
+  Assert-ServerReceiptWait $supervisorProcess.Process $deadline $checks $a.run_id
+  Start-Sleep -Milliseconds 200
  }
  $receipt=Get-Content (Join-Path $server 'server-started.json') -Raw|ConvertFrom-Json -DateKind String
  $supervisor=Get-Content (Join-Path $checks 'supervisor-start.json') -Raw|ConvertFrom-Json -DateKind String
- $prep=Start-Owned 'preparation' $shell @('-NoProfile','-File',(Join-Path $root 'scripts/invoke_m3_pi_preparation.ps1'),
+ $prepArgs=@('-NoProfile','-File',(Join-Path $root 'scripts/invoke_m3_pi_preparation.ps1'),
   '-PowerShellExecutable',$shell,'-Mode','Live','-ActualAuthorized','-ReceiptPath',(Join-Path $server 'server-started.json'),
   '-SupervisorReceiptPath',(Join-Path $checks 'supervisor-start.json'),'-BeforePath',(Join-Path $checks 'os-before-launch.json'),
   '-OutputDirectory',(Join-Path $checks 'preparation-invocation'))
+ if($live3){$prepArgs+=@('-RpcReadinessRunId',$a.run_id)}
+ $prep=Start-Owned 'preparation' $shell $prepArgs
  if((Finish-Owned $prep) -ne 0){throw 'PREPARATION_GATE_FAILED'}
  $gate=Get-Content (Join-Path $checks 'preparation-invocation/gate.json') -Raw|ConvertFrom-Json
- if($gate.Status -cne 'PREPARATION_GATE_PASS' -or $gate.AllowRpcProbe -ne $true -or $gate.Last.ApprovedServerPid -ne $receipt.ServerPid){throw 'PREPARATION_RESULT_MISMATCH'}
- $show=Start-Owned 'window-show' $shell @('-NoProfile','-File',(Join-Path $root 'scripts/m3_pi_window.ps1'),'-ReceiptPath',(Join-Path $server 'server-started.json'),'-OutputDirectory',$checks,'-Action','Show')
+ $expectedGate=if($live3){'RPC_PREPARATION_GATE_PASS'}else{'PREPARATION_GATE_PASS'}
+ if($gate.Status -cne $expectedGate -or $gate.AllowRpcProbe -ne $true -or $gate.Last.ApprovedServerPid -ne $receipt.ServerPid){throw 'PREPARATION_RESULT_MISMATCH'}
+ if($live3 -and ($gate.RpcStatus -cne 'PASS' -or $gate.RunId -cne $a.run_id)){throw 'RPC_GATE_BINDING_MISMATCH'}
+ $showArgs=@('-NoProfile','-File',(Join-Path $root 'scripts/m3_pi_window.ps1'),'-ReceiptPath',(Join-Path $server 'server-started.json'),'-OutputDirectory',$checks,'-Action','Show')
+ if($live3){$showArgs+=@('-RpcPreparationGatePath',(Join-Path $checks 'preparation-invocation/gate.json'),'-ExpectedRunId',$a.run_id)}
+ $show=Start-Owned 'window-show' $shell $showArgs
  if((Finish-Owned $show) -ne 0){throw 'OWNED_WINDOW_SHOW_FAILED'}
  $window=Get-Content (Join-Path $checks 'server-window-show.json') -Raw|ConvertFrom-Json
  if(-not @($window.Windows|Where-Object {$_.Visible -and -not $_.Minimized}).Count){throw 'OBSERVABLE_WINDOW_REQUIRED'}
  $null=Assert-Diagnostics $a
  Assert-OwnedSnapshot (Get-M3LiveSnapshot $server) $receipt $supervisor
  $identityMatched=$true
+ if($live3){Assert-Live3Approval $a}
  if((Get-FileHash -LiteralPath $ApprovalPath -Algorithm SHA256).Hash -cne $approvalSha){throw 'APPROVAL_CHANGED_DURING_PREPARATION'}
  foreach($path in $sourceHashes.Keys){if((Get-FileHash -LiteralPath (Join-Path $root $path) -Algorithm SHA256).Hash -cne $sourceHashes[$path]){throw 'EXECUTION_SOURCE_CHANGED'}}
  New-Record (Join-Path $checks 'runtime-dispatch.json') @{run_id=$a.run_id;approval_sha256=$approvalSha.ToLowerInvariant();
   server_pid=$receipt.ServerPid;server_created_utc=$receipt.CreatedAt;host=$hostAddress;port=2000;
-  windows_wsl_interface=$hostAddress;wsl_peer=$peer;preparation_gate_pass=$true;window_visible=$true;diagnostics_verified=$true}
+  windows_wsl_interface=$hostAddress;wsl_peer=$peer;preparation_gate_pass=$true;window_visible=$true;diagnostics_verified=$true;
+  rpc_preparation_world_id=$(if($live3){$gate.Rpc.world_id}else{$null})}
  New-Record (Join-Path $budget 'runtime-attempt.json') @{RunId=$a.run_id;UTC=[DateTimeOffset]::UtcNow.ToString('o');Note='Conservative one runtime entry; failures never automatically rerun'}
  $bootstrap=@'
 import json,os,sys
@@ -356,13 +501,27 @@ record={'pid':os.getpid(),'start_ticks':Path('/proc/self/stat').read_text().spli
 with Path(identity).open('x') as f:json.dump(record,f)
 os.chdir(root);os.execv(sys.executable,argv)
 '@
+ $timer=[Diagnostics.Stopwatch]::StartNew()
+ if($live3){
+  $runner=Start-Owned 'runtime' 'wsl.exe' @('-d','Ubuntu-22.04','--exec','/bin/bash','--noprofile','--norc',
+   (Wsl-Path (Join-Path $root 'scripts/m4_scenario_dds_bootstrap.bash')),
+   '--python',$python,'--script',(Wsl-Path (Join-Path $root 'scripts/run_m4_scenario.py')),
+   '--project-root',(Wsl-Path $root),'--output',(Wsl-Path $raw),'--approval',(Wsl-Path $ApprovalPath),
+   '--entry-session',$a.run_id,'--setup','/opt/ros/humble/setup.bash','--mode','approved-live3')
+ }else{
  $runner=Start-Owned 'runtime' 'wsl.exe' @('-d','Ubuntu-22.04','--',$python,'-u','-B','-c',$bootstrap,(Wsl-Path $root),(Wsl-Path $ApprovalPath),(Wsl-Path $raw),(Wsl-Path (Join-Path $checks 'wsl-runner-identity.json')),(Wsl-Path (Join-Path $checks 'runtime-dispatch.json')))
- $timer=[Diagnostics.Stopwatch]::StartNew();$sample=0
- while(-not $runner.Process.WaitForExit(5000)){
-  $snapshot=Get-M3LiveSnapshot $server;New-Record (Join-Path $checks ('runtime-os-'+$sample+'.json')) $snapshot;$sample++
-  Assert-OwnedSnapshot $snapshot $receipt $supervisor
+  $timer.Restart()
+ }
+ $sample=0;$nextSample=0.;$poll=if($live3){50}else{5000}
+ while(-not $runner.Process.WaitForExit($poll)){
+  if($live3){Grant-Live3Lease $checks $a $approvalSha $timer}
+  if($timer.Elapsed.TotalSeconds -ge $nextSample){
+   $snapshot=Get-M3LiveSnapshot $server;New-Record (Join-Path $checks ('runtime-os-'+$sample+'.json')) $snapshot;$sample++
+   Assert-OwnedSnapshot $snapshot $receipt $supervisor;$nextSample=$timer.Elapsed.TotalSeconds+5.
+  }
   if($timer.Elapsed.TotalSeconds -gt 600){throw 'RUNTIME_WALL_TIMEOUT_600'}
  }
+ if($live3 -and $timer.Elapsed.TotalSeconds -gt 600){throw 'LIVE3_LATE_RUNTIME_EXIT'}
  $runtimeExit=Finish-Owned $runner
  if($runtimeExit -ne 0){throw ('RUNTIME_EXIT_'+$runtimeExit)}
 } catch {$failure=$_.Exception.Message;[Console]::Error.WriteLine($failure)}

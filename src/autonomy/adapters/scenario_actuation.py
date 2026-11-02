@@ -59,9 +59,20 @@ class ScenarioActuation:
     """
     def __init__(self, world, ego, lead, route, output, *, carla_api, session_id,
                  validate_session, exclusive_writer_check, criteria=ActuationCriteria(),
-                 enabled=False, preparation=None, brake_only=False):
+                 enabled=False, preparation=None, brake_only=False, phase_contract=None,phase_brake_profile=None):
         if type(brake_only) is not bool:raise ValueError('EXPLICIT_BRAKE_ONLY_MODE_REQUIRED')
         self.brake_only=brake_only
+        from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+        from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
+        self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+        self.moving_crossing=phase_brake_profile=='moving_crossing_stop_v1'
+        self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+        self.phase_enabled=phase_brake_profile is not None
+        self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
+        if self.phase_enabled:
+            from .scenario_diagnostic import require_offline_profile
+            require_offline_profile(phase_brake_profile,world,phase_contract)
+            if brake_only:raise ValueError('PHASE_BRAKE_ONLY_SELECTION_CONFLICT')
         if type(enabled) is not bool or not callable(validate_session) or not callable(exclusive_writer_check):
             raise ValueError('Explicit actuation gate and session/writer validators required')
         if ego.id==lead.id or not session_id:
@@ -71,15 +82,25 @@ class ScenarioActuation:
         self.validate_session,self.writer_check=validate_session,exclusive_writer_check
         self.criteria,self.enabled=criteria,enabled
         self.world_id,self.ego_id,self.lead_id=world.id,ego.id,lead.id
+        self.phase_contract=phase_contract
+        if phase_contract is not None:
+            from .scenario_phase import PhaseContract
+            if type(phase_contract) is not PhaseContract:raise ValueError('EXPLICIT_OFFLINE_PHASE_REQUIRED')
+            phase_contract.bind_boundary(self)
         self.armed=False;self.closed=False;self.abort_reason=None;self.started=False;self.finalized=False
         self.last_clock=None;self.last_application=None;self.last_truth=None
         self.pending_control=None;self.pending_sample=None;self.confirmed_control=None
         self.readback_errors=[];self.normal_requests=0;self.normal_confirmations=0
+        self.diagnostic_requests=0;self.diagnostic_confirmations=0
         self.normal_frames=set();self.collisions=[];self.events=queue.Queue()
         self.collision_sensors=[];self.callback_closed=False;self.evaluation=None
         self.supervisor_interventions=[];self.application_errors=[];self.cleanup_errors=[]
         self.last_final_gap=None;self._start_clock=None;self._gt_hint=0;self._sensor_hint=0
         self.initial_gap_records=[];self.initial_preparation_checked=False
+        self.crossing_rows=[];self.crossing_config=None
+        if self.moving_crossing:
+            from .scenario_crossing_scene import load
+            self.crossing_config=load(Path(__file__).resolve().parents[3])
         self.preparation=preparation  # Mandatory in the live runner; optional for isolated actuator tests.
         self.output=Path(output);self.output.mkdir(parents=True,exist_ok=True)
         self.lifecycle=LifecycleJournal(self.output)
@@ -88,6 +109,10 @@ class ScenarioActuation:
     def _record(self, row):
         row={'session_id':self.session_id,'utc':datetime.now(timezone.utc).isoformat(),
              'monotonic_ns':time.monotonic_ns(),'pid':os.getpid(),'thread_id':threading.get_native_id(),**row}
+        phase=self.phase_contract
+        if phase and phase.brake is not None and phase.brake['status'] not in ('CONFIRMED','NOT_VERIFIED'):
+            if not hasattr(self,'deferred_records'):self.deferred_records=[]
+            self.deferred_records.append(row);return row
         self.stream.write(json.dumps(row,allow_nan=False)+'\n');self.stream.flush()
         return row
 
@@ -184,8 +209,17 @@ class ScenarioActuation:
                 response['gt_acceleration_mps2']=(truth.speed_mps-self.last_truth.speed_mps)/dt if dt>0 else None
         self.last_truth=truth
         preparation_geometry={}
+        crossing_motion=None
+        if self.moving_crossing:
+            from .scenario_crossing_scene import target_inside_road,motion_record
+            inside=target_inside_road(self.lead,lead,road_map,self.api,self.crossing_config)
+            crossing_motion=motion_record(clock,gap,inside)
+            # Settling remains checked by ActorPreparation's unchanged 2s/1s gates.
+            if not self.preparation or self.preparation.ready:self.crossing_rows.append(crossing_motion)
         if self.preparation and not self.preparation.ready:
             for prefix,actor,state in (('ego',self.ego,ego),('lead',self.lead,lead)):
+                if prefix=='lead' and self.moving_crossing:
+                    preparation_geometry[prefix]=crossing_motion['target_inside_road'];continue
                 inside=True
                 for vertex in actor.bounding_box.get_world_vertices(state.get_transform()):
                     if not all(finite(v) for v in (vertex.x,vertex.y,vertex.z)):
@@ -198,6 +232,7 @@ class ScenarioActuation:
                         inside=False;break
                 preparation_geometry[prefix]=inside
         return truth,{'sample':sample,'gap':gap,'traffic':traffic,'collisions':list(self.collisions),
+                      **({'crossing_motion':crossing_motion} if self.moving_crossing else {}),
                       'preparation_geometry':preparation_geometry,
                       'body_lanes':body_lanes,'prior_command_response':response}
 
@@ -230,11 +265,20 @@ class ScenarioActuation:
             reasons.append('UNEXPECTED_TRAFFIC_OR_SIGNAL')
         if gap['longitudinal_gt_gap_m']<self.criteria.minimum_safe_gap_m:
             reasons.append('APPROVED_GT_MINIMUM_GAP_GUARD')
-        if not settling and gap['lead_gt_speed_mps']>.2:reasons.append('STATIONARY_LEAD_MOVED')
+        if not settling and not self.moving_crossing and gap['lead_gt_speed_mps']>.2:reasons.append('STATIONARY_LEAD_MOVED')
+        if self.moving_crossing and not settling:
+            from .scenario_crossing_scene import safety_errors
+            reasons.extend(safety_errors(gt['crossing_motion'],self.crossing_config))
+        if self.remote_follow and gap['ego_gt_speed_mps']>10/3.6:
+            reasons.append('REMOTE_FOLLOW_GT_SPEED_LIMIT_10_KMH')
         values=[sample['lane_margin_m'],sample['cross_track_m'],sample['progress_m'],
                 gap['longitudinal_gt_gap_m'],gap['ego_gt_speed_mps'],gap['lead_gt_speed_mps']]
         if not all(finite(v) for v in values):reasons.append('NONFINITE_GT_SAFETY_RECORD')
         return reasons
+
+    def crossing_motion_summary(self):
+        from .scenario_crossing_scene import summary
+        return summary(self.crossing_rows,self.crossing_config)
 
     def _sensor_lead_valid(self,estimate,selection,clock,detail):
         if (type(estimate) is not EgoEstimate or estimate.status!='READY' or type(estimate.ego) is not EgoState
@@ -269,23 +313,40 @@ class ScenarioActuation:
             and 'lead_gap_limit' in (detail.get('target') or {}).get('reasons',()))
 
     def _apply(self,command,clock,reason):
+        if self.conflict_stop and (command.throttle,command.brake,command.steer)!=(0.,1.,0.):
+            raise RuntimeError('CONFLICT_STOP_POSITIVE_OR_NONSTOP_PROPOSAL')
         # Diagnostic-only final hardware/API boundary, including emergency calls.
         if self.brake_only:
             command=brake_candidate(clock);reason='BRAKE_ONLY:'+reason
+        if self.phase_brake_only:
+            command=brake_candidate(clock)  # Last API boundary, including every exception path.
         intent={'event':'APPLICATION','clock':asdict(clock),'command':asdict(command),
                 'reason':reason,'attempted':False,'api_returned':False,'physical_response':'NEXT_SNAPSHOT_REQUIRED'}
         self._record({**intent,'event':'APPLICATION_INTENT'})
         intent['attempted']=True
+        native_entered=False
         try:
-            self.ego.apply_control(self.api.VehicleControl(steer=-command.steer,throttle=command.throttle,brake=command.brake))
+            normal=reason.startswith(('NORMAL_SENSOR_','PHASE_DIAGNOSTIC:'))
+            if self.phase_enabled:
+                api_command=self.api.VehicleControl(steer=-command.steer,throttle=command.throttle,brake=command.brake)
+                intent['api_requested']={name:getattr(api_command,name) for name in
+                    ('throttle','brake','steer','hand_brake','reverse','manual_gear_shift','gear')}
+            if self.phase_contract:self.phase_contract.before_apply(command,clock,normal)
+            native_entered=True
+            self.ego.apply_control(api_command if self.phase_enabled else
+                self.api.VehicleControl(steer=-command.steer,throttle=command.throttle,brake=command.brake))
             intent['api_returned']=True
+            if self.phase_contract:self.phase_contract.after_apply(clock,normal)
         except BaseException as exc:
+            if self.phase_contract and native_entered and not intent['api_returned']:
+                self.phase_contract.apply_failed(exc)
             intent['error']=type(exc).__name__+':'+str(exc);self.application_errors.append(intent['error'])
             self._record(intent);raise
         self.last_application=intent
         if not self.brake_only:
             self.pending_control=intent
             if reason.startswith('NORMAL_SENSOR_'):self.normal_requests+=1
+            if reason.startswith('PHASE_DIAGNOSTIC:'):self.diagnostic_requests+=1
         self._record(intent)
         return intent
 
@@ -301,6 +362,7 @@ class ScenarioActuation:
         if pending is None:return self.confirmed_control
         expected=actual=flags=None
         try:
+            if self.phase_contract:self.phase_contract.before_readback()
             self._binding()
             sent=pending['clock']
             if (not clock.valid() or clock.frame!=sent['frame']+1 or not math.isclose(
@@ -325,8 +387,10 @@ class ScenarioActuation:
                 'reason':pending['reason'],'matched':True}
             self._record(confirmed)
             if pending['reason'].startswith('NORMAL_SENSOR_'):self.normal_confirmations+=1
+            if pending['reason'].startswith('PHASE_DIAGNOSTIC:'):self.diagnostic_confirmations+=1
             if self.pending_sample is not None:self.evaluation.observe(self.pending_sample)
             self.pending_sample=None;self.pending_control=None;self.confirmed_control=confirmed
+            if self.phase_contract:self.phase_contract.readback(self,clock)
             return confirmed
         except BaseException as exc:
             self.pending_sample=None
@@ -366,7 +430,17 @@ class ScenarioActuation:
             return terminal_reason
         return None
 
-    def step(self,proposal,estimate,selection,clock,detail,*,ready=False):
+    def _moving_stop_valid(self,estimate,selection,clock,detail,conflicts):
+        from ..ros2_contract import ScenarioMovingRequest,_scenario_request
+        try:
+            _scenario_request(ScenarioMovingRequest(self.phase_contract.binding,'actuation-check',clock,estimate,selection,conflicts))
+        except (ValueError,TypeError,AttributeError):return False
+        return (detail.get('state')=='RUNNING' and detail.get('observation_status')=='VALID_CONFLICT_STOP'
+            and detail.get('observation')==(asdict(selection.observation) if selection is not None else None)
+            and detail.get('controller_input_origin')=='SENSOR_ONLY'
+            and detail.get('conflict_constraint',{}).get('actual_ready') is False)
+
+    def step(self,proposal,estimate,selection,clock,detail,*,ready=False,conflicts=None):
         if not self.armed or self.closed or self.finalized:raise RuntimeError('ACTUATION_NOT_ARMED_OR_FINALIZED')
         try:
             self._binding()
@@ -403,7 +477,8 @@ class ScenarioActuation:
                               'gap':gt['gap'],'geometry':gt['preparation_geometry']})
             valid_lead=self._sensor_lead_valid(estimate,selection,clock,detail) if ready else False
             valid_follow=valid_lead and detail.get('behavior')=='FOLLOW'
-            if ready and not valid_lead:raise RuntimeError('NORMAL_SENSOR_FOLLOW_NOT_VALID')
+            valid_control=(self._moving_stop_valid(estimate,selection,clock,detail,conflicts) if ready and self.moving_crossing else valid_lead)
+            if ready and not valid_control:raise RuntimeError('NORMAL_SENSOR_FOLLOW_NOT_VALID')
             if not ready and self.started:raise RuntimeError('READINESS_LOST_AFTER_START')
             if (ready and (type(proposal) is not ControlCommand or proposal.stamp.source is not Source.DERIVED
                     or proposal.stamp.frame!=clock.frame or not proposal.stamp.fresh(clock.timestamp_s,0.,clock.frame))):
@@ -411,15 +486,29 @@ class ScenarioActuation:
             if reasons:
                 self.supervisor_interventions.append({'clock':asdict(clock),'reasons':reasons})
                 self.abort_reason=self.abort_reason or 'GT_SUPERVISOR:'+','.join(reasons)
+            if (self.remote_follow or self.conflict_stop) and self.abort_reason:raise RuntimeError(self.abort_reason)
+            if self.conflict_stop and ready:
+                c=detail.get('conflict_constraint',{})
+                if (c.get('status') not in ('RISK','UNKNOWN') or not detail['target']['stop_required']
+                        or detail['target']['speed_mps']!=0 or (proposal.throttle,proposal.brake,proposal.steer)!=(0.,1.,0.)):
+                    raise RuntimeError('CONFLICT_STOP_REMOTE_CONSTRAINT_REQUIRED')
             final=proposal if ready and not self.abort_reason else brake_candidate(clock)
             reason=self.abort_reason or ('NORMAL_SENSOR_'+detail['behavior'] if ready else 'PREPARATION_BRAKE')
+            if self.phase_brake_only:
+                if self.abort_reason:raise RuntimeError(self.abort_reason)
+                final=brake_candidate(clock)
+                if ready:
+                    self.phase_contract.diagnostic_override(proposal,final,clock)
+                    reason='PHASE_DIAGNOSTIC:FULL_BRAKE_OVERRIDE'
             self._record({'event':'DECISION','clock':asdict(clock),'proposal':asdict(proposal) if proposal else None,
-                'final_command':asdict(final),'ready':ready,'supervisor_reasons':reasons,'gt':gt})
+                'final_command':asdict(final),'ready':ready,'supervisor_reasons':reasons,'gt':gt,
+                **({'override_kind':'PHASE_BRAKE_ONLY','request_id':self.phase_contract.request_id,
+                    'epoch':self.phase_contract.epoch,'evidence':'CONNECTED_OFFLINE'} if self.phase_brake_only else {})})
             applied=self._apply(final,clock,reason)
-            normal=ready and valid_lead and not self.abort_reason
+            normal=ready and valid_control and not self.abort_reason
             if normal:self.started=True
             evaluation_sample=None
-            if self.started:
+            if self.started and not self.phase_brake_only and not self.conflict_stop:
                 ego=estimate.ego if type(estimate) is EgoEstimate else None
                 if ego is None:self.evaluation.errors.add('SENSOR_ESTIMATE_LOST')
                 else:
@@ -443,9 +532,9 @@ class ScenarioActuation:
                     self.last_final_gap=gap
             self.last_clock=clock
             result={'clock':asdict(clock),'final_command':asdict(final),'application':applied,
-                'applied':applied['api_returned'],'normal_sensor_follow':bool(normal and valid_follow),
+                'applied':applied['api_returned'],'normal_sensor_follow':bool(normal and valid_follow and not self.phase_brake_only),
                 'command_confirmation':'PENDING_NEXT_SR_TICK' if not self.brake_only else 'BRAKE_ONLY_CONTRACT',
-                'normal_sensor_control':bool(normal),'tracked_lead_valid':bool(valid_lead),
+                'normal_sensor_control':bool(normal and not self.phase_brake_only),'tracked_lead_valid':bool(valid_lead),
                 'behavior':detail.get('behavior'),'abort_reason':self.abort_reason,
                 'evaluation':asdict(evaluation_sample) if evaluation_sample else None,
                 'stop_hold':self.evaluation.hold.summary(),'prior_command_response':gt['prior_command_response']}
@@ -467,6 +556,17 @@ class ScenarioActuation:
             self.abort_reason=self.abort_reason or reason
             if self.evaluation:self.evaluation.errors.add('ABORT_OR_SUPERVISOR_INTERVENTION')
         if not self.armed or self.closed:return {'attempted':False,'api_returned':False,'reason':self.abort_reason}
+        if self.phase_contract:
+            terminal=(self.phase_contract.terminal and
+                      (self.phase_brake_only and reason=='FINALIZATION:DIAGNOSTIC_COMPLETE' or
+                       self.remote_follow and reason=='FINALIZATION:NORMAL_STOP_CANDIDATE' or
+                       self.conflict_stop and reason=='FINALIZATION:CONFLICT_STOP_COMPLETE'))
+            if not terminal:self.phase_contract.guard.abort(reason)
+            state=self.phase_contract.confirmation()
+            # Re-entry and cleanup cannot renew, resend, or use a previous frame's brake.
+            if state and state['status']!='WAIT_BRAKE':
+                return {'attempted':False,'api_returned':state['api_returned'],
+                        'confirmation':state,'reason':'EXISTING_ABORT_REQUEST_NO_RETRY'}
         if not self.brake_only:self.pending_sample=None
         try:
             if type(clock) is not SimulationClock or not clock.valid():clock=self._clock()
@@ -476,6 +576,9 @@ class ScenarioActuation:
             return self._apply(brake_candidate(clock),clock,reason if finalization else 'LATCHED_EMERGENCY:'+self.abort_reason)
         except BaseException as exc:
             error=type(exc).__name__+':'+str(exc);self.application_errors.append(error)
+            if self.phase_contract:
+                # Never bypass the phase owner/unknown in-flight RPC check.
+                return {'attempted':False,'api_returned':False,'error':error,'physical_response':'NOT_VERIFIED'}
             try:
                 if not self.ego.is_alive or self.ego.get_world().id!=self.world_id:
                     raise RuntimeError('BORROWED_EGO_UNAVAILABLE_FOR_STOP')
@@ -486,6 +589,10 @@ class ScenarioActuation:
 
     def close(self):
         if self.closed:return self.cleanup
+        for row in getattr(self,'deferred_records',[]):
+            try:self.stream.write(json.dumps(row,allow_nan=False)+'\n')
+            except Exception as exc:self.cleanup_errors.append('DEFERRED_RECORD:'+str(exc))
+        self.deferred_records=[]
         self.callback_closed=True
         for sensor in reversed(self.collision_sensors):
             try:self.lifecycle.call('COLLISION_STOP:'+str(sensor.id),sensor.stop)

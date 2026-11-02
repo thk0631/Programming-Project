@@ -183,7 +183,7 @@ def run_child(d,folder,m,role):
         else:
             service=d.ScenarioDdsPeer(binding,io,d.delegated_worker(folder,m));instrument(d,io,service,role)
             def startup():
-                d.handshake(io,m['nonce'],'peer',service.worker.check);d.check_smoke_graph(io)
+                d.handshake(io,m['nonce'],'peer',service.worker.check,ready_check=lambda:d.check_smoke_graph(io))
                 d.receipt(folder,'peer-ready.json',m,pid=os.getpid(),evidence='matched_graph_and_HELLO_READY_DDS')
             service.start(before_activate=startup);result['ready']=True
             result['replay']=replay(d,service,m['samples'],plan,m['expected'])

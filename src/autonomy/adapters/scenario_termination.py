@@ -54,3 +54,80 @@ class FollowTermination:
         try:self.record({'event':'FOLLOW_TERMINATED',**self.result})
         finally:self.stop_scenario()  # Official manager flag; its run loop owns cleanup.
         return self.result
+
+
+class BrakeDiagnosticTermination(FollowTermination):
+    """Three completed ENDs, not FOLLOW approach/stop performance. One stop owner."""
+    def __init__(self,stop_scenario,record,phase):
+        super().__init__(stop_scenario,record)
+        self.phase=phase
+
+    def activate(self,clock):
+        if self.request is not None:raise RuntimeError('DIAGNOSTIC_RESTART_FORBIDDEN')
+        if self.start is None:
+            self.start=clock
+            self.record({'event':'PHASE_BRAKE_ACTIVE','clock':asdict(clock),'cycles':3})
+
+    def decision(self,clock,*,normal_stop=False):
+        if not clock.valid():raise RuntimeError('INVALID_TERMINATION_CLOCK')
+        completed=sum(e['event']=='CYCLE_COMPLETE' for e in self.phase.events)
+        if completed>3:raise RuntimeError('DIAGNOSTIC_CYCLE_BUDGET_EXCEEDED')
+        return 'DIAGNOSTIC_COMPLETE' if completed==3 else None
+
+    def complete(self,*,brake_confirmed,error=None):
+        if self.result is not None:
+            if error:self.result.update(status='NOT_PASSED',error=error)
+            return self.result
+        if self.request is None:raise RuntimeError('NO_TERMINATION_REQUEST')
+        normal=self.request['reason']=='DIAGNOSTIC_COMPLETE'
+        live=getattr(self.phase.guard,'phase_live_authority',None) is not None
+        self.result={**self.request,'brake_confirmed':brake_confirmed,'error':error,
+            'status':('DIAGNOSTIC_COMPLETE' if live else 'DIAGNOSTIC_COMPLETE_OFFLINE') if normal and brake_confirmed and not error
+                and not self.phase.guard.fault.is_set() else 'NOT_PASSED',
+            'termination_kind':'NORMAL_DIAGNOSTIC' if normal else 'ABORT',
+            'follow':'NOT_RUN','actual':'LIVE_RUNTIME' if live else 'NOT_RUN'}
+        try:self.record({'event':'PHASE_BRAKE_TERMINATED',**self.result})
+        finally:self.stop_scenario()
+        return self.result
+
+
+class ConflictStopTermination(FollowTermination):
+    """Three distinct new RISK measurements after END/readback, at most 20 calls."""
+    def __init__(self,stop_scenario,record,phase,*,require_continuity=False):
+        super().__init__(stop_scenario,record)
+        self.phase=phase;self.proposals={};self.confirmed={}
+        self.require_continuity=require_continuity;self.max_requests=40 if require_continuity else 20
+
+    def proposed(self,detail):
+        c=detail['conflict_constraint']
+        if self.phase.epoch in self.proposals:raise RuntimeError('DUPLICATE_CONFLICT_PROPOSAL')
+        self.proposals[self.phase.epoch]=dict(c)
+
+    def decision(self,clock,*,normal_stop=False):
+        if not clock.valid():raise RuntimeError('INVALID_TERMINATION_CLOCK')
+        completed={e['epoch'] for e in self.phase.events if e['event']=='CYCLE_COMPLETE'}
+        if len(completed)>self.max_requests:raise RuntimeError('CONFLICT_REQUEST_BUDGET')
+        self.confirmed={k:v for k,v in self.proposals.items() if k in completed}
+        fresh={v['measurement_frame'] for v in self.confirmed.values()
+            if v['status']=='RISK' and v['new_measurement'] and not v['reused']}
+        constrained=any(v['status']=='RISK' and v['base_target']['speed_mps']>0 for v in self.confirmed.values())
+        from ..scenario_continuity import verified_risk_links
+        continuous=not self.require_continuity or len(verified_risk_links(self.confirmed.values()))>=2
+        if len(fresh)>=3 and constrained and continuous:return 'CONFLICT_STOP_COMPLETE'
+        if len(completed)>=self.max_requests:return 'CONFLICT_EVIDENCE_LIMIT_NOT_MET'
+        return None
+
+    def complete(self,*,brake_confirmed,error=None):
+        if self.result is not None:
+            if error:self.result.update(status='NOT_PASSED',error=error)
+            return self.result
+        if self.request is None:raise RuntimeError('NO_TERMINATION_REQUEST')
+        ok=self.request['reason']=='CONFLICT_STOP_COMPLETE' and brake_confirmed and not error and not self.phase.guard.fault.is_set()
+        self.result={**self.request,'brake_confirmed':brake_confirmed,'error':error,
+            'status':'CONFLICT_STOP_COMPLETE' if ok else 'NOT_PASSED',
+            'confirmed_constraints':self.confirmed,'follow':'NOT_RUN',
+            'meaning':('Moving surface tentative association to remote stop; no clearance or avoidance' if self.require_continuity
+                       else 'Stopped surface RISK to remote stop only; no clearance or moving avoidance')}
+        try:self.record({'event':'CONFLICT_STOP_TERMINATED',**self.result})
+        finally:self.stop_scenario()
+        return self.result

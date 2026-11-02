@@ -72,7 +72,7 @@ def main():
     packages=['ros-humble-rclpy','ros-humble-std-msgs','ros-humble-rmw-fastrtps-cpp','ros-humble-fastrtps']
     p=subprocess.run(['dpkg-query','-W','-f=${Package}\t${Version}\n',*packages],capture_output=True,text=True,timeout=10)
     env['packages']=dict(exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr)
-    for name,python in [('system','/usr/bin/python3'),('sr_venv','/home/taeho/.venvs/m4-scenario-runner-0916/bin/python')]:
+    for name,python in [('system','/usr/bin/python3'),('sr_venv','/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python')]:
         if not Path(python).is_file():env['interpreters'][name]=dict(status='NOT_FOUND',python=python);continue
         command=[python,'-B',str(ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-33/phase2_probe.py')]
         try:
@@ -80,14 +80,26 @@ def main():
             env['interpreters'][name]=dict(command=command,exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr,
                                           result=json.loads(p.stdout))
         except Exception as exc:env['interpreters'][name]=dict(command=command,status='FAIL',error=repr(exc))
+    # Already inside the fixed /usr/bin/python3 entry after Humble setup.
+    # Import only: no shell hook, ROS Context/Node, or additional participant.
+    env['clock_import']=dict(python=sys.executable,ros_contexts_created=0,dds_participants=0)
+    try:
+        if sys.executable!='/usr/bin/python3':raise RuntimeError('CLOCK_SYSTEM_PYTHON_REQUIRED')
+        from rosgraph_msgs.msg import Clock
+        env['clock_import'].update(status='PASS',module=Clock.__module__,symbol=Clock.__name__)
+    except Exception as exc:
+        env['clock_import'].update(status='FAIL',error=repr(exc))
     smoke.write_new(OUT/'environment-actual.json',env)
     system=env['interpreters']['system']
     if system.get('exit_code')!=0 or system.get('result',{}).get('status')!='PASS':
         raise RuntimeError('SYSTEM_ROS_PYTHON_NOT_VERIFIED_NO_RETRY')
     if env['packages']['exit_code']!=0:raise RuntimeError('PACKAGES_NOT_VERIFIED')
+    if env['clock_import']['status']!='PASS':raise RuntimeError('CLOCK_IMPORT_NOT_VERIFIED_NO_RETRY')
     print('ENVIRONMENT_PASS_SMOKE_START',flush=True)
-    result=smoke.supervise(OUT/'actual-01',APPROVAL)
-    born=[smoke.read(OUT/'actual-01'/f'{role}-born.json') for role in ('core','peer') if (OUT/'actual-01'/f'{role}-born.json').exists()]
+    phase=approval.get('test_profile') in (smoke.phase_test.PROFILE,smoke.phase_test.replay.PROFILE,smoke.phase_test.c7.PROFILE)
+    result=(smoke.phase_test.supervise(smoke._driver(),OUT/'batch',APPROVAL) if phase else
+        smoke.c_test.batch.supervise(smoke._driver(),OUT/'batch',APPROVAL) if approval.get('test_profile')==smoke.c_test.batch.PROFILE else smoke.supervise(OUT/'actual-01',APPROVAL))
+    born=[smoke.read(p) for p in ((OUT/'batch').glob('*/[cp]*-born.json') if phase or approval.get('test_profile')==smoke.c_test.batch.PROFILE else (OUT/'actual-01').glob('[cp]*-born.json'))]
     residual=[v['pid'] for v in born if Path('/proc',str(v['pid'])).exists()]
     smoke.write_new(OUT/'processes-after.json',dict(owned_pids=[v['pid'] for v in born],owned_residual_pids=residual,
                                                   related_processes=related_processes()))

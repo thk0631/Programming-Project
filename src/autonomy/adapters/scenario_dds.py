@@ -121,6 +121,8 @@ the GIL indefinitely requires an external owned-process supervisor.
             now=self._check()
             if self.pending is None or self._admission is not None:
                 self._trip('GUARD_ADMISSION_STATE',now);raise RuntimeError(self.reason)
+            if getattr(self,'time_contract','legacy') != 'legacy':
+                self.validate_request_locked(request)
             self._admission=_CoreAdmission(self,request,step_counts)
             return self._admission
 
@@ -129,6 +131,48 @@ the GIL indefinitely requires an external owned-process supervisor.
             now=self._check()
             if self.pending is None:raise RuntimeError('GUARD_NO_PENDING_REQUEST')
             self.anchor=now;self.pending=None;self._admission=None
+
+    def commit_consume(self, tracker, reply):
+        """Peer-only linearization: latest check + tracker/guard commit, one lock.
+
+        RequestTracker has one owner, not another lock. abort/close latch this
+        same guard before touching tracker state. Do not call public guard or
+        tracker poll/abort methods here: the lock is deliberately non-reentrant.
+        A committed result still needs the peer's final return check.
+        """
+        with self.lock:
+            try:
+                self._check()
+                if (tracker._consume_guard is not self or self.pending is None or
+                        self.pending != tracker.sent_wall):
+                    raise RuntimeError('GUARD_NO_PENDING_REQUEST')
+                if tracker.state != 'RUNNING':
+                    raise RuntimeError(tracker.reason or 'SESSION_'+tracker.state)
+                request=tracker.pending
+                if (tracker.phase != 'RECEIVED' or request is None or reply is None or
+                        reply is not tracker.reply):
+                    raise RuntimeError('REPLY_NOT_AVAILABLE_OR_CONSUMED')
+                if (request.binding != tracker.binding or reply.binding != tracker.binding or
+                        request.request_id != reply.request_id or request.clock != reply.clock):
+                    raise RuntimeError('scenario reply/request correlation mismatch')
+                if reply.request_id in tracker.consumed:
+                    raise RuntimeError('DUPLICATE_OR_UNSOLICITED_REPLY')
+                # Linearization time: no abort latch can interleave with these
+                # bounded success writes. No post-commit clock read can undo them.
+                now=self._check()
+                if tracker.last_wall is not None and now < tracker.last_wall:
+                    raise RuntimeError('INVALID_MONOTONIC_CLOCK')
+                if now-tracker.sent_wall > getattr(self,'cycle_budget_s',WATCHDOG_S):raise RuntimeError('REPLY_TIMEOUT')
+                phased=getattr(self,'time_contract','legacy') != 'legacy'
+                if not phased and now-tracker.anchor > WATCHDOG_S:raise RuntimeError('STREAM_TIMEOUT')
+                if phased:self.consumed_locked(reply)
+                result=tracker._commit_consume(reply,now)
+                if not phased:self.anchor=now
+                self.pending=None;self._admission=None
+                return result
+            except Exception as exc:
+                self._trip(str(exc),self.last_wall)
+                raise
 
     def abort(self, reason):
         with self.lock:self._trip(reason,self.monotonic())
@@ -160,12 +204,16 @@ Shutdown does not destroy a node concurrently with a stuck publish/callback.
 """
     def __init__(self, binding, role, guard, *, api, context, use_sim_time=False, api_double=False):
         if role not in ('peer','core'):raise ValueError('UNKNOWN_SCENARIO_ROS_ROLE')
+        if getattr(guard,'time_contract','legacy')!='legacy' and api_double is not True:
+            from .scenario_live3_authority import require_guard
+            require_guard(guard,binding,role)
         self.binding,self.role,self.guard=binding,role,guard
         self.offline_only=api_double
         self.namespace=scenario_namespace(binding)
         self.tx=Queue(maxsize=1);self.rx=Queue(maxsize=1)
         self.stop=Event();self.thread=None;self.started=False;self.closed=False
         self.String=api.String;self.events=[];self.trace=False
+        self.phase=None
         self.node=api.Node('scenario_'+role,namespace=self.namespace,context=context,
             use_global_arguments=False,parameter_overrides=[api.Parameter('use_sim_time',value=use_sim_time)])
         self.executor=api.SingleThreadedExecutor(context=context)
@@ -176,6 +224,9 @@ Shutdown does not destroy a node concurrently with a stuck publish/callback.
                 reliability=api.ReliabilityPolicy.RELIABLE,durability=api.DurabilityPolicy.VOLATILE)
             self.publisher=self.node.create_publisher(api.String,self.pub_topic,qos)
             self.subscription=self.node.create_subscription(api.String,self.sub_topic,self.receive,qos)
+            if getattr(guard,'time_contract','legacy')=='sr_step_bound_v1':
+                from .scenario_phase_dds import PhaseChannels
+                self.phase=PhaseChannels(self,api,qos)
             self.executor.add_node(self.node)
         except BaseException:
             self.node.destroy_node();raise
@@ -209,14 +260,17 @@ Shutdown does not destroy a node concurrently with a stuck publish/callback.
         except Empty:return None
 
     def ready(self):
-        return self.publisher.get_subscription_count()==1 and self.node.count_publishers(self.sub_topic)==1
+        return (self.publisher.get_subscription_count()==1 and self.node.count_publishers(self.sub_topic)==1
+                and (self.phase is None or self.phase.ready()))
 
     def pump_once(self):
         try:
-            self.guard.check()
             if self.closed:return
+            if self.phase is not None and self.guard.fault.is_set():self.phase.publish_once()
+            self.guard.check()
             # No unmatched graph is accepted after activation; loss is latched.
             if self.guard.anchor is not None and not self.ready():raise RuntimeError('DDS_PEER_GRAPH_CHANGED')
+            if self.phase is not None:self.phase.publish_once()
             try:wire=self.tx.get_nowait()
             except Empty:wire=None
             if wire is not None:
@@ -235,7 +289,12 @@ Shutdown does not destroy a node concurrently with a stuck publish/callback.
         if self.started or self.closed:raise RuntimeError('IO_START_ALREADY_ATTEMPTED')
         self.started=True
         def spin():
-            while not self.stop.is_set() and not self.guard.fault.is_set():self.pump_once()
+            while not self.stop.is_set():
+                if self.guard.fault.is_set():
+                    # At most one queued rejection; no normal work after fault.
+                    if self.phase is not None and not self.phase.tx.empty():self.pump_once()
+                    break
+                self.pump_once()
         self.thread=Thread(target=spin,name='scenario-dds-io',daemon=True)
         self.thread.start()
 
@@ -245,6 +304,7 @@ Shutdown does not destroy a node concurrently with a stuck publish/callback.
     def close(self):
         if self.closed:return self.cleanup
         self.closed=True;self.stop.set();self.guard.abort('IO_CLOSED')
+        phase_pending=self.phase.close() if self.phase is not None else None
         if self.thread and self.thread is not current_thread():self.thread.join(1.)
         errors=[]
         if self.thread and self.thread.is_alive():
@@ -257,6 +317,7 @@ Shutdown does not destroy a node concurrently with a stuck publish/callback.
                 try:self.executor.remove_node(self.node);self.node.destroy_node()
                 except Exception as exc:errors.append('NODE:'+str(exc))
         self.cleanup=dict(status='FAIL' if errors else 'PASS',errors=errors)
+        if phase_pending is not None:self.cleanup['phase_discarded']=phase_pending
         return self.cleanup
 
 
@@ -266,12 +327,24 @@ class ScenarioDdsPeer:
 Actual peer is deliberately rejected by ScenarioSession in this phase. Owned
 process hooks are supplied by the future approved test supervisor.
 """
-    def __init__(self, binding, io, worker):
+    def __init__(self, binding, io, worker, *, time_contract='legacy'):
         if io.role!='peer' or io.binding!=binding or worker.session_id!=binding.session_id:
             raise ValueError('DDS_PEER_BINDING_MISMATCH')
         self.binding,self.io,self.worker=binding,io,worker
         self.guard=io.guard;self.offline_only=io.offline_only
-        self.tracker=RequestTracker(binding,monotonic=self.guard.monotonic)
+        if time_contract not in ('legacy','sr_step_bound_v1') or time_contract!=getattr(io.guard,'time_contract','legacy'):
+            raise ValueError('EXPLICIT_TIME_CONTRACT_MISMATCH')
+        self.phase_contract=None
+        if time_contract!='legacy':
+            from .scenario_phase import PhaseContract
+            if io.offline_only is not True:
+                from .scenario_live3_authority import require_guard
+                require_guard(io.guard,binding,'peer')
+            if type(io.guard.phase_owner) is not PhaseContract:
+                raise ValueError('OFFLINE_PHASE_OWNER_REQUIRED')
+            self.phase_contract=io.guard.phase_owner
+            self.phase_contract.bind_peer(self)
+        self.tracker=RequestTracker(binding,monotonic=self.guard.monotonic,consume_guard=self.guard)
         self.ready=False;self.closed=False;self.serial=0;self.busy=Lock()
         self.roundtrips=[]
 
@@ -303,7 +376,7 @@ process hooks are supplied by the future approved test supervisor.
         try:self.guard.check();self.worker.check();return self.tracker.poll()
         except Exception as exc:self.abort(str(exc));raise
 
-    def observe(self, estimate, selection, clock):
+    def observe(self, estimate, selection, clock, *, conflicts=None):
         if not self.busy.acquire(blocking=False):
             self.guard.abort('PEER_REENTRANT');raise RuntimeError('PEER_REENTRANT')
         self.ready=False
@@ -311,17 +384,22 @@ process hooks are supplied by the future approved test supervisor.
             self.poll()
             if self.io.take() is not None:raise RuntimeError('LATE_OR_UNSOLICITED_REPLY')
             self.serial+=1
+            if self.phase_contract:self.phase_contract.begin_request('request-'+str(self.serial),clock)
             request=ScenarioRequest(self.binding,'request-'+str(self.serial),clock,estimate,selection)
+            if conflicts is not None:
+                from ..ros2_contract import with_conflicts
+                request=with_conflicts(request,conflicts)
             self.io.record('request_created',request_id=request.request_id,frame=clock.frame)
             wire=self.tracker.submit(request)
             # Include codec/queue time, not only time after publication begins.
             started=self.tracker.sent_wall
             self.guard.begin(started)
             self.io.record('request_deadline',request_id=request.request_id,
-                request_start_s=started,deadline_s=started+WATCHDOG_S)
+                request_start_s=started,deadline_s=getattr(self.guard,'deadline',None) or started+WATCHDOG_S,
+                strict_reply_deadline_s=started+WATCHDOG_S,cycle_budget_s=getattr(self.guard,'cycle_budget_s',WATCHDOG_S))
             enqueued=self.guard.monotonic()
             self.io.send(wire)
-            for _ in range(202):
+            for _ in range(max(202,math.ceil(getattr(self.guard,'cycle_budget_s',WATCHDOG_S)/.005)+2)):
                 self.poll()
                 incoming=self.io.take()
                 if incoming is not None:
@@ -329,12 +407,13 @@ process hooks are supplied by the future approved test supervisor.
                     self.io.record('validation_start',request_id=request.request_id)
                     self.tracker.receive(wire)
                     if self.io.take() is not None:raise RuntimeError('DUPLICATE_REPLY')
-                    self.poll();reply=self.tracker.consume();self.guard.complete();self.guard.check()
+                    self.poll();reply=self.tracker.consume();self.guard.check()
                     self.io.record('consumed',request_id=reply.request_id)
                     self.roundtrips.append(dict(request_id=reply.request_id,frame=clock.frame,
                         request_to_enqueue_s=enqueued-started,
                         request_to_callback_s=received-started,
                         request_to_consume_s=self.guard.monotonic()-started))
+                    self.poll()  # Recheck guard and owned worker immediately before return.
                     self.ready=True
                     return reply.command,dict(reply.detail)
                 self.io.wait(.005)
@@ -360,8 +439,17 @@ process hooks are supplied by the future approved test supervisor.
 
 class ScenarioDdsCore:
     """One endpoint and one core owner; computation is outside ROS callbacks."""
-    def __init__(self, binding, core, io):
+    def __init__(self, binding, core, io, *, time_contract='legacy'):
         if io.role!='core' or io.binding!=binding:raise ValueError('DDS_CORE_BINDING_MISMATCH')
+        if time_contract not in ('legacy','sr_step_bound_v1') or time_contract!=getattr(io.guard,'time_contract','legacy'):
+            raise ValueError('EXPLICIT_TIME_CONTRACT_MISMATCH')
+        if time_contract!='legacy':
+            from .scenario_phase import RemotePhase
+            if io.offline_only is not True:
+                from .scenario_live3_authority import require_guard
+                require_guard(io.guard,binding,'core')
+            if type(io.guard.phase_owner) is not RemotePhase:
+                raise ValueError('OFFLINE_REMOTE_PHASE_REQUIRED')
         self.endpoint=ScenarioCoreEndpoint(binding,core,guard=io.guard)
         self.io,self.guard=io,io.guard
         self.busy=Lock();self.closed=False;self.processing=[]
@@ -376,6 +464,12 @@ class ScenarioDdsCore:
             self.guard.check()
             if self.closed:raise RuntimeError('CORE_SERVICE_CLOSED')
             row=self.io.take()
+            if self.io.phase is not None:
+                # A control packet queued before BEGIN was processed is not
+                # legalized by draining the other topic first.
+                if row is not None and self.guard.phase_owner.stage!='REQUEST':
+                    raise RuntimeError('PHASE_CONTROL_BEFORE_BEGIN')
+                self.io.phase.handle_remote()
             if row is None:return False
             wire,received=row
             if self.guard.anchor is None:self.guard.arm(received)
@@ -388,6 +482,7 @@ class ScenarioDdsCore:
             self.processing.append(dict(local_arrival_s=received,queue_wait_s=started-received,
                 core_duration_s=self.guard.monotonic()-started))
             self.io.send(reply);self.guard.complete()
+            if self.io.phase is not None:self.io.phase.core_completed()
             return True
         except Exception as exc:self.guard.abort(str(exc));raise
         finally:self.busy.release()

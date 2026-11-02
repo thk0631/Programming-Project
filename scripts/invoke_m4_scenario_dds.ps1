@@ -43,15 +43,18 @@ $errorText=$null;$exitCode=1;$startCount=0;$smokeInvocations=0;$holderExit=$null
 try{
  if(Test-Path -LiteralPath (Join-Path $out 'phase2-windows-entered.json')){throw 'NO_AUTOMATIC_RETRY'}
  $approval=Get-Content -LiteralPath ($plan.Approval) -Raw|ConvertFrom-Json
- if($approval.approved -ne $true -or $approval.scope.sessions -ne 1 -or $approval.scope.ros_children -ne 2){throw 'APPROVAL_SCOPE'}
+ $batch=($approval.PSObject.Properties.Name -contains 'test_profile') -and $approval.test_profile -cin @('c_batch','phase_dds_test5_v1','phase_brake_only_c7_v1')
+ if($approval.approved -ne $true -or (-not $batch -and ($approval.scope.sessions -ne 1 -or $approval.scope.ros_children -ne 2))){throw 'APPROVAL_SCOPE'}
+ $holderSeconds=if($batch){1200}else{300}
+ $runnerMilliseconds=if($batch){900000}else{110000}
  Record 'phase2-windows-entered.json' @{UTC=[DateTimeOffset]::UtcNow.ToString('o');WindowsOwnerPID=$PID;Approval=$approval.approval_id}
  if(Test-Path -LiteralPath $holdOut){throw 'HOLDER_OUTPUT_ALREADY_EXISTS'}
  $null=New-Item -ItemType Directory -Path $holdOut
  $initial=State 'before'
  $startCount=if($initial -ceq 'Stopped'){1}else{0}
  $holdScript=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-26/hold_session.py'
- $argsHold=@('-d','Ubuntu-22.04','--exec','/usr/bin/python3','-u','-B',(Wsl-Path $holdScript),(Wsl-Path $holdOut),'300')
- Record 'holder-start-attempt.json' @{Arguments=$argsHold;InitialState=$initial;NewBoots=$startCount;MaxLifetimeSeconds=300}
+ $argsHold=@('-d','Ubuntu-22.04','--exec','/usr/bin/python3','-u','-B',(Wsl-Path $holdScript),(Wsl-Path $holdOut),[string]$holderSeconds)
+ Record 'holder-start-attempt.json' @{Arguments=$argsHold;InitialState=$initial;NewBoots=$startCount;MaxLifetimeSeconds=$holderSeconds}
  $holder=Create-Owned $argsHold
  if(-not $holder.Start()){throw 'HOLDER_START_FAILED'}
  $holderOut=$holder.StandardOutput.ReadToEndAsync();$holderErr=$holder.StandardError.ReadToEndAsync()
@@ -66,7 +69,7 @@ try{
  if($network.status -cne 'COLLECTED_HOLDING' -or $holder.HasExited){throw 'HOLDER_NOT_READY'}
  if((State 'before-smoke') -cne 'Running'){throw 'HOLDER_LOST_NO_RESTART'}
  $argsRun=@($plan.Arguments)
- Record 'phase2-invocation.json' @{UTC=[DateTimeOffset]::UtcNow.ToString('o');Arguments=$argsRun;SmokeSessionLimit=1;ROSChildLimit=2;Retry=0}
+ Record 'phase2-invocation.json' @{UTC=[DateTimeOffset]::UtcNow.ToString('o');Arguments=$argsRun;SmokeSessionLimit=$approval.scope.sessions;ROSChildLimit=$approval.scope.ros_children;Retry=0}
  if($holder.HasExited){throw 'HOLDER_LOST_NO_RESTART'}
  $runner=New-DdsEntryProcess $plan
  if(-not $runner.Start()){throw 'ENVIRONMENT_RUNNER_START_FAILED'}
@@ -74,7 +77,7 @@ try{
  $runner.StandardInput.Close()
  $runnerOut=$runner.StandardOutput.ReadToEndAsync();$runnerErr=$runner.StandardError.ReadToEndAsync()
  Record 'phase2-process-start.json' @{PID=$runner.Id;StartUTC=$runner.StartTime.ToUniversalTime().ToString('o')}
- if(-not $runner.WaitForExit(110000)){throw 'ENVIRONMENT_AND_SMOKE_RUNNER_TIMEOUT_NO_RETRY'}
+ if(-not $runner.WaitForExit($runnerMilliseconds)){throw 'ENVIRONMENT_AND_SMOKE_RUNNER_TIMEOUT_NO_RETRY'}
  $runnerExit=$runner.ExitCode
  [IO.File]::WriteAllText((Join-Path $out 'phase2-stdout.txt'),$runnerOut.Result,[Text.UTF8Encoding]::new($false))
  [IO.File]::WriteAllText((Join-Path $out 'phase2-stderr.txt'),$runnerErr.Result,[Text.UTF8Encoding]::new($false))

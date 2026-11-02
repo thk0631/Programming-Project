@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from ..m3_tick_pacing import TickPacer
 from .scenario_session import ScenarioSession
 from .scenario_sensors import BorrowedSensorLease
-from .scenario_bridge import load_stationary_lead_bridge
+from .scenario_bridge import load_stationary_lead_bridge,load_stationary_lead_layout
 from .scenario_weather import WeatherGate, load_weather_contract, add_runtime_environment, CONFIG as WEATHER_CONFIG
 from .scenario_lifecycle import (LifecycleJournal, restore_world, actor_removal_readback,
                                  validate_initial_map_profile, record_world_boundary, SameWorldClient)
@@ -23,6 +23,7 @@ REGISTERED_APPROVALS=('m4-resume06','m4-resume08','m4-resume10','m4-resume11',
 
 
 def same_world_session(approval):
+    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):return True
     return approval.get('approval_id') in (
         'm4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
 
@@ -73,7 +74,10 @@ def record_session_phase(write, client, root, run_id, module_path, phase):
 
 def validate_approval(data):
     """Direct callers and CLI share the same fail-closed execution gates."""
-    if data.get('approval_id') not in REGISTERED_APPROVALS:
+    from .scenario_diagnostic import reject_actual_diagnostic
+    reject_actual_diagnostic(data)
+    live=data.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')
+    if not live and data.get('approval_id') not in REGISTERED_APPROVALS:
         raise ValueError('UNREGISTERED_APPROVAL_ID')
     if data.get('run_id')=='m4sr-20261014-town02-clearnoon-follow-28' and data.get('approval_id')!='m4-resume28':
         raise ValueError('RESUME28_APPROVAL_RUN_MISMATCH')
@@ -173,7 +177,13 @@ def validate_preparation(root,path,approval,approval_path):
     server=read(root/'results/m4'/(approval['run_id']+'-server')/'server-started.json')
     if server.get('Plan',{}).get('InitialMapProfile','Legacy')!=approval.get('initial_map_profile','Legacy'):
         raise ValueError('SERVER_INITIAL_MAP_PROFILE_MISMATCH')
-    if (gate.get('Status')!='PREPARATION_GATE_PASS' or gate.get('AllowRpcProbe') is not True
+    rpc_required=approval.get('run_id','').startswith('m4sr-live3-')
+    if rpc_required and (gate.get('RpcStatus')!='PASS' or gate.get('RunId')!=approval['run_id']
+            or type(proof.get('rpc_preparation_world_id')) is not int
+            or gate.get('Rpc',{}).get('world_id')!=proof['rpc_preparation_world_id']):
+        raise ValueError('RPC_PREPARATION_NOT_VERIFIED')
+    expected_gate='RPC_PREPARATION_GATE_PASS' if rpc_required else 'PREPARATION_GATE_PASS'
+    if (gate.get('Status')!=expected_gate or gate.get('AllowRpcProbe') is not True
             or gate.get('Last',{}).get('ApprovedServerPid')!=proof.get('server_pid')
             or server.get('ServerPid')!=proof.get('server_pid')
             or server.get('CreatedAt')!=proof.get('server_created_utc')):
@@ -182,7 +192,7 @@ def validate_preparation(root,path,approval,approval_path):
     return proof
 
 
-def prepare_xosc(root, output, session_id, *, follow_window=False):
+def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False):
     """Run-local copy of the same scenario, no tracked success config overwrite."""
     tree=ET.parse(Path(root)/'config/scenarios/m4_town02_stationary_lead.xosc')
     add_runtime_environment(tree, load_weather_contract(root))
@@ -213,6 +223,10 @@ def prepare_xosc(root, output, session_id, *, follow_window=False):
             if timer is not None and timer in timers:
                 parent.remove(timer)
                 ET.SubElement(parent,'ParameterCondition',parameterRef=parameter,value='1',rule='equalTo')
+    if moving_crossing:
+        if not follow_window:raise ValueError('MOVING_TERMINATION_OWNER_REQUIRED')
+        from .scenario_crossing_scene import configure_xosc
+        configure_xosc(tree,root)
     target=Path(output)/'scenario.xosc'
     with target.open('xb') as stream:tree.write(stream,encoding='utf8',xml_declaration=True)
     return target
@@ -220,8 +234,13 @@ def prepare_xosc(root, output, session_id, *, follow_window=False):
 
 class PacedWorld:
     """SR remains the only tick caller; existing pacer surrounds its tick API."""
-    def __init__(self, world, output, pacer=None, on_spawn=None, registration_observer=None):
+    def __init__(self, world, output, pacer=None, on_spawn=None, registration_observer=None, *, phase_contract=None):
         self._world=world;self._pacer=pacer or TickPacer()
+        self.phase_contract=phase_contract
+        if phase_contract is not None:
+            from .scenario_phase import PhaseContract
+            if type(phase_contract) is not PhaseContract:raise ValueError('EXPLICIT_OFFLINE_PHASE_REQUIRED')
+            phase_contract.bind_world(self)
         self._on_spawn=on_spawn
         self._journal=LifecycleJournal(output)
         self.diagnostic_errors=[]
@@ -231,6 +250,11 @@ class PacedWorld:
         self._owned_friction={}
         self._friction_cleanup_started=False
         self._stream=(Path(output)/'ticks.jsonl').open('x',encoding='utf8')
+    def bind_diagnostic_phase(self,phase,profile):
+        from .scenario_diagnostic import require_offline_profile
+        require_offline_profile(profile,self,phase)
+        if self.phase_contract is not None:raise ValueError('PHASE_WORLD_ALREADY_BOUND')
+        self.phase_contract=phase;self.phase_brake_mode=True;phase.bind_world(self)
     def bind_weather_owner(self, gate, behavior_type, official_source, environment_status):
         if (self._weather_owner is not None or gate.world_id != self._world.id
                 or behavior_type.__name__!='OSCWeatherBehavior'
@@ -355,16 +379,60 @@ class PacedWorld:
         if actor is not None and self._on_spawn:self._on_spawn(actor)
         return actor
     def tick(self,*args,**kwargs):
-        frame,row=self._pacer.request(lambda:self._world.tick(*args,**kwargs))
+        def issued():
+            # Pacing wait is outside the guard; permission is consumed immediately
+            # before this existing SR-owner RPC, never by a new ticker thread.
+            phase=self.phase_contract
+            if phase and phase.boundary is None and getattr(self,'phase_brake_mode',False):
+                # Official initialization only; no fabricated NORMAL permit.
+                ledger=self.diagnostic_initial_ticks
+                if getattr(self._world,'initial_tick_port',False):return self._world.tick(*args,**kwargs)
+                return ledger.call('WORLD_TICK',lambda:self._world.tick(*args,**kwargs))
+            call_args,call_kwargs=args,kwargs
+            try:
+                if phase:
+                    phase.before_tick(self)
+                    call_args,call_kwargs=phase.tick_timeout(args,kwargs)
+                    phase.tick_call_start()
+            except BaseException as exc:
+                if phase:
+                    phase.tick_not_issued();phase.owner_tick_failure(exc)
+                raise
+            try:result=self._world.tick(*call_args,**call_kwargs)
+            except BaseException as exc:
+                if phase:
+                    phase.tick_failed(exc);phase.owner_tick_failure(exc)
+                raise
+            try:
+                if phase:phase.tick_returned(self,result)
+            except BaseException as exc:
+                if phase:phase.owner_tick_failure(exc)
+                raise
+            return result
+        frame,row=self._pacer.request(issued)
         self._stream.write(json.dumps(dict(frame=frame,**row))+'\n');self._stream.flush()
         return frame
     def close(self):self._stream.close()
 
 
-def runner_type(base, provider, py_trees, carla_api, friction_action_type=None, weather_behavior_type=None):
+def runner_type(base, provider, py_trees, carla_api, friction_action_type=None, weather_behavior_type=None,
+                *,offline_phase_runtime=None):
     """Small subclass; keeps the official parser, actor creation, tree and manager."""
     class IntegratedRunner(base):
         def __init__(self,args,root,output,approval,backend):
+            from .scenario_diagnostic import MODE,PROFILE,reject_actual_diagnostic
+            self.phase_diagnostic=approval.get('scope') in (MODE,'REMOTE_FOLLOW_LIMITED','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP')
+            self.phase_runtime=offline_phase_runtime
+            if self.phase_diagnostic:
+                from .scenario_phase_runtime import OfflinePhaseRuntime
+                from .scenario_live3_runtime import Live3PhaseRuntime,ActualLive3Runtime
+                if type(offline_phase_runtime) in (Live3PhaseRuntime,ActualLive3Runtime):
+                    offline_phase_runtime.validate_selection(approval)
+                elif (type(offline_phase_runtime) is not OfflinePhaseRuntime or
+                        approval.get('phase_brake_profile')!=PROFILE):
+                    reject_actual_diagnostic(approval)
+                    raise ValueError('LIVE3_RUNTIME_OWNER_REQUIRED')
+            elif offline_phase_runtime is not None:raise ValueError('EXPLICIT_PHASE_BRAKE_SCOPE_REQUIRED')
             self.root,self.output,self.approval,self.backend=Path(root),Path(output),approval,backend
             self.project_session=None;self.boundary=None;self.paced_world=None
             self.weather_gate=None
@@ -404,6 +472,10 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None, 
             self.ego_vehicles=[]
 
         def _load_and_wait_for_world(self,town,ego_vehicles=None):
+            if self.phase_diagnostic:
+                from .scenario_phase_runtime import InitializationClient
+                if not isinstance(self.client,InitializationClient):
+                    self.client=InitializationClient(self.client,self.phase_runtime.initial_ticks)
             if town!='Town02':raise ValueError('UNAPPROVED_SCENARIO_MAP:'+str(town))
             # Official OpenScenarioConfiguration has already loaded its map.
             # Reject a wrong world before the base method changes settings/ticks.
@@ -478,10 +550,16 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None, 
             def sensors(world,ego,folder):
                 return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,
                     project_root=self.root,session_id=self.approval['run_id'],backend=self.backend)
+            if self.phase_diagnostic:
+                self.phase_runtime.bind(self.approval['run_id'],self.world,actor,
+                    requested_speed_mps=self.approval['requested_speed_kmh']/3.6)
             def actuator(world,ego,folder,validate):
                 from .scenario_actuation import ScenarioActuation,ActuationCriteria
                 from .scenario_preparation import ActorPreparation
                 prep_config=json.loads((self.root/'config/scenarios/m4_town02_stationary_lead.json').read_text())
+                if self.approval.get('phase_brake_profile')=='moving_crossing_stop_v1':
+                    from .scenario_crossing_scene import preparation_config
+                    prep_config=preparation_config(self.root,prep_config)
                 route_config=json.loads((self.root/prep_config['route_file']).read_text())
                 leads=[a for a in world.get_actors().filter('vehicle.*') if a.attributes.get('role_name')=='lead']
                 if len(leads)!=1:raise RuntimeError('EXACTLY_ONE_SR_LEAD_REQUIRED')
@@ -492,21 +570,43 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None, 
                     if constructing:return existing is None
                     hook=getattr(existing,'control_instance',None)
                     return getattr(getattr(hook,'loop',None),'session',None) is self.project_session
-                self.boundary=ScenarioActuation(world,ego,leads[0],load_stationary_lead_bridge(self.root).follow.route,
+                route=(load_stationary_lead_layout(self.root)[1] if self.phase_diagnostic else
+                       load_stationary_lead_bridge(self.root).follow.route)
+                diagnostic=(dict(phase_contract=self.phase_runtime.child.phase,
+                    phase_brake_profile=self.phase_runtime.profile) if self.phase_diagnostic else {})
+                self.boundary=ScenarioActuation(world,ego,leads[0],route,
                     folder,carla_api=carla_api,session_id=self.approval['run_id'],
                     validate_session=lambda a:validate(),exclusive_writer_check=writer,
                     criteria=ActuationCriteria(**self.approval['criteria']),enabled=True,
-                    preparation=ActorPreparation(prep_config,route_config['route'][0]['z_m']),brake_only=self.brake_only)
+                    preparation=ActorPreparation(prep_config,route_config['route'][0]['z_m']),brake_only=self.brake_only,
+                    **diagnostic)
                 self.boundary.arm(self.approval['run_id']);constructing=False
+                if self.phase_diagnostic:self.phase_runtime.initial_ticks.phase=self.phase_runtime.child.phase
                 return self.boundary
-            self.project_session=ScenarioSession(self.approval['run_id'],self.world,provider.get_world,
+            session_factory=(self.phase_runtime.create_session if self.phase_diagnostic and
+                hasattr(self.phase_runtime,'create_session') else ScenarioSession)
+            def release_crossing(clock):
+                from srunner.tools.openscenario_parser import ParameterRef
+                provider.update_osc_global_params({'projectCrossingMove':1})
+                value=provider.get_osc_global_param_value('projectCrossingMove')
+                comparison=value==ParameterRef('1')
+                self.lifecycle.record('OFFICIAL_SR_CROSSING_CONDITION','OBSERVED',
+                    frame=clock.frame,simulation_time_s=clock.timestamp_s,parameter='projectCrossingMove',
+                    stored_value=value,stored_type=type(value).__name__,official_numeric_comparison=comparison,
+                    actual_movement='SEPARATE_GT_EVALUATION_REQUIRED')
+                if type(value) is not int or not comparison:raise RuntimeError('CROSSING_RELEASE_CONDITION_NOT_MET')
+            self.project_session=session_factory(self.approval['run_id'],self.world,provider.get_world,
                 self.root,self.output/'sensors',sensors,expected_ego_id=actor.id,
                 live_boundary_factory=actuator,actuation_approved=True,
                 requested_speed_mps=self.approval['requested_speed_kmh']/3.6,
                 lead_ready_timeout_s=self.approval['lead_ready_timeout_s'],brake_only=self.brake_only,
                 weather_gate=self.weather_gate,
+                **({'moving_start':lambda clock:self.lifecycle.call('OFFICIAL_SR_CROSSING_PARAMETER_RELEASE',
+                    lambda:release_crossing(clock))}
+                    if self.approval.get('phase_brake_profile')=='moving_crossing_stop_v1' else {}),
                 diagnostic_complete=lambda:self.lifecycle.call('BRAKE_ONLY_SENSOR_COMPLETE_STOP_SR',self.manager.stop_scenario),
-                follow_complete=lambda:self.lifecycle.call('FOLLOW_TERMINATION_STOP_SR',self.manager.stop_scenario))
+                follow_complete=lambda:self.lifecycle.call('FOLLOW_TERMINATION_STOP_SR',self.manager.stop_scenario),
+                **(self.phase_runtime.session_options() if self.phase_diagnostic else {}))
             # View only; no ego/world control. Returned values recorded by supervisor.
             transform=actor.get_transform()
             self.world.get_spectator().set_transform(carla_api.Transform(
@@ -525,6 +625,11 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None, 
             if self.project_session and self.project_session.loop:
                 try:self.lifecycle.call('PROJECT_LOOP_CLOSE',lambda:self.project_session.loop.close('SR_FINALIZATION'))
                 except Exception as exc:self.cleanup_errors.append('PROJECT:'+str(exc))
+            if self.phase_runtime:
+                try:
+                    result=self.lifecycle.call('PHASE_CORE_IO_CLOSE',self.phase_runtime.close)
+                    if result.get('errors'):self.cleanup_errors.append('PHASE_CORE_NOT_CLOSED')
+                except Exception as exc:self.cleanup_errors.append('PHASE_CORE:'+str(exc))
             if self.boundary and not self.boundary.closed:
                 try:
                     self.boundary.emergency_stop('FINALIZATION:SR_CLEANUP')
@@ -572,6 +677,10 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
         raise ValueError('WRONG_RUNTIME_OUTPUT_FOR_SESSION')
     with (Path(preparation_path).parent/'runtime-consumed.json').open('x',encoding='utf8') as permit:
         json.dump(proof,permit)
+    live_owner=None
+    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
+        from .scenario_live3_authority import claim_runtime
+        live_owner=claim_runtime(root,approval,approval_path,Path(preparation_path).parent)
     from types import SimpleNamespace
     import carla
     import py_trees
@@ -590,7 +699,7 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
         'actual_driving':'NOT_RUN','ros2_in_control_path':False,'errors':[],
         'pacing_scope':'SR manager ticks after world preparation; official initialization/batch ticks are not claimed paced',
         'server_exit':'EXTERNAL_CONFIRMATION_REQUIRED','ports':'EXTERNAL_CONFIRMATION_REQUIRED'}
-    backend=runner=None;before=None;old_values=None;restore=None;initial_actor_identity=None
+    backend=runner=None;phase_runtime=None;before=None;old_values=None;restore=None;initial_actor_identity=None
     write('approval.json',approval)
     write('preparation-receipt.json',proof)
     source=root/'results/dependencies/scenario_runner-v0.9.16'
@@ -612,13 +721,20 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
             front=root/'results/m3/m3d2-20260927-stopped-lead-04/front'
             entry=json.loads((front/'images/inventory.jsonl').read_text().splitlines()[0])
             backend.warmup(stored_image(front,entry),iterations=10)
-        xosc=prepare_xosc(root,output,approval['run_id'],follow_window=approval.get('scope')!='BRAKE_ONLY')
+        if live_owner:
+            from .scenario_live3_runtime import ActualLive3Runtime
+            phase_runtime=ActualLive3Runtime(live_owner,output)
+            result['ros2_in_control_path']=True
+        xosc=prepare_xosc(root,output,approval['run_id'],follow_window=approval.get('scope')!='BRAKE_ONLY' and
+            (live_owner is None or approval.get('scope') in ('REMOTE_FOLLOW_LIMITED','MOVING_CROSSING_STOP')),
+            moving_crossing=approval.get('scope')=='MOVING_CROSSING_STOP')
         args=SimpleNamespace(host=approval['host'],port=approval['port'],timeout=10.,debug=False,sync=True,frameRate=20.,
             agent=None,agentConfig=None,waitForEgo=False,reloadWorld=False,trafficManagerPort=8000,trafficManagerSeed=2042,
             openscenario=str(xosc),openscenarioparams=None,openscenario2=None,route=None,scenario=None,record='',
             output=False,file=False,json=False,junit=False,outputDir=str(output),randomize=False,repetitions=1,
             additionalScenario='',configFile='',route_id=None)
-        runner=runner_type(ScenarioRunner,CarlaDataProvider,py_trees,carla,ChangeRoadFriction,OSCWeatherBehavior)(args,root,output,approval,backend)
+        runner=runner_type(ScenarioRunner,CarlaDataProvider,py_trees,carla,ChangeRoadFriction,OSCWeatherBehavior,
+            offline_phase_runtime=phase_runtime)(args,root,output,approval,backend)
         runner.client.set_timeout(10.)
         if same_world_diagnostic:
             runner.client=SameWorldClient(runner.client,runner.lifecycle,write)
@@ -627,6 +743,8 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
         before=record_session_phase(write,runner.client,root,approval['run_id'],carla.__file__,
                                     'BEFORE_SCENARIO_MAP_LOADING')
         old_world=runner.client.get_world()
+        if live_owner is not None and old_world.id!=proof.get('rpc_preparation_world_id'):
+            raise ValueError('WORLD_CHANGED_SINCE_RPC_PREPARATION')
         if same_world_diagnostic and old_world.id!=runner.initial_world_id:
             raise ValueError('WORLD_CHANGED_DURING_INITIAL_CAPTURE')
         runner.initial_world_id=old_world.id
@@ -684,7 +802,31 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
                     result['actual_driving']='EXERCISED' if runner.boundary.evaluation and runner.boundary.evaluation.moving else 'NOT_EXERCISED'
                     loop=getattr(runner.project_session,'loop',None)
                     sensors=getattr(loop,'cleanup',{}).get('sensors',{'errors':['NO_CLEANUP']})
-                    if runner.brake_only:
+                    if live_owner and approval['scope']=='PHASE_BRAKE_ONLY':
+                        termination=getattr(getattr(loop,'termination',None),'result',None)
+                        result.update(scope='PHASE_BRAKE_ONLY',actual_driving='NOT_RUN',live3_termination=termination,
+                            live3_cleanup=getattr(phase_runtime,'cleanup',None),
+                            diagnostic_requests=runner.boundary.diagnostic_requests,
+                            diagnostic_confirmations=runner.boundary.diagnostic_confirmations)
+                        if (not termination or termination.get('status')!='DIAGNOSTIC_COMPLETE' or
+                                runner.boundary.diagnostic_requests!=3 or runner.boundary.diagnostic_confirmations!=3):
+                            result['errors'].append('LIVE3_THREE_CYCLES_NOT_COMPLETE')
+                        result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
+                    elif live_owner and approval['scope'] in ('CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP'):
+                        termination=getattr(getattr(loop,'termination',None),'result',None)
+                        result.update(scope=approval['scope'],actual_driving='NOT_RUN',
+                            live3_termination=termination,diagnostic_requests=runner.boundary.normal_requests,
+                            diagnostic_confirmations=runner.boundary.normal_confirmations,
+                            actor_preparation=runner.boundary.preparation.summary(),
+                            diagnostic_cleanup=getattr(loop,'cleanup',None))
+                        if (not termination or termination.get('status')!='CONFLICT_STOP_COMPLETE' or
+                                not 3<=runner.boundary.normal_requests<=approval['normal_cycles'] or
+                                runner.boundary.normal_requests!=runner.boundary.normal_confirmations or
+                                runner.boundary.abort_reason or not runner.boundary.preparation.ready):
+                            result['errors'].append('CONFLICT_STOP_EVIDENCE_NOT_COMPLETE')
+                        if runner.boundary.moving_crossing:result['crossing_motion']=runner.boundary.crossing_motion_summary()
+                        result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
+                    elif runner.brake_only:
                         result['actual_driving']='NOT_RUN'
                         result['scope']='BRAKE_ONLY'
                         result['actor_preparation']=runner.boundary.preparation.summary()
@@ -714,6 +856,15 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
                 if worker.get('exit_code')!=0 or worker.get('alive') is not False or worker.get('failure') or worker.get('errors'):
                     result['errors'].append('WORKER_CLEANUP_NOT_NORMAL')
             except BaseException as exc:result['errors'].append('WORKER_CLOSE:'+str(exc))
+        if live_owner and approval['scope']=='REMOTE_FOLLOW_LIMITED':
+            result.update(scope='REMOTE_FOLLOW_LIMITED',ros2_in_control_path=True)
+        if phase_runtime:
+            cleanup=phase_runtime.close()
+            result['live3_cleanup']=cleanup
+            if cleanup.get('errors'):result['errors'].append('LIVE3_OWNER_CLEANUP_FAILED')
+        if live_owner:
+            try:live_owner.lease.check(cleanup=True)
+            except RuntimeError as exc:result['errors'].append(str(exc))
         result['world_restored']=bool(restore and restore['ok'])
         if (result.get('weather_precheck',{}).get('status') in ('FAIL','NOT_VERIFIED')
                 or any('WEATHER_NOT_VERIFIED' in e for e in result['errors'])):
@@ -728,6 +879,9 @@ def finalize_result(runtime, supervisor):
     """Join independent evidence after processes exit; never rewrite raw verdicts."""
     if not runtime.get('run_id') or runtime['run_id']!=supervisor.get('run_id'):
         raise ValueError('FINALIZATION_SESSION_MISMATCH')
+    if runtime.get('scope') in ('PHASE_BRAKE_ONLY','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP'):
+        from .scenario_live3_authority import finalize_live3
+        return finalize_live3(runtime,supervisor)
     pending=runtime.get('pending_evaluation',{})
     checks=dict(pending.get('checks',{}))
     required={'criteria_approved','approached','moving','stop_hold','no_errors','has_samples',
@@ -756,9 +910,19 @@ def finalize_result(runtime, supervisor):
         and termination.get('brake_confirmed') is True and termination.get('follow')=='EXERCISED')
     if 'weather_precheck' in runtime:
         checks['weather_environment_verified']=runtime['weather_precheck']['status']=='PASS'
+    if runtime.get('scope')=='REMOTE_FOLLOW_LIMITED':
+        c=runtime.get('live3_cleanup') or {};remote=c.get('remote_core') or {}
+        consumed=c.get('consumed') or {};core=c.get('core') or {}
+        checks['remote_single_core']=bool(consumed) and all(type(v) is int and v==1 for v in consumed.values()) and remote.get('step_counts')==consumed
+        checks['remote_acks']=c.get('ack_count')==3*len(consumed)
+        checks['remote_closed']=(remote.get('status')=='PASS' and remote.get('stop_lf') is True and
+            remote.get('errors')==[] and c.get('errors')==[] and
+            core.get('worker',{}).get('status')=='PASS' and core.get('io',{}).get('status')=='PASS' and
+            c.get('context',{}).get('status')=='PASS')
+        checks['remote_in_control_path']=runtime.get('ros2_in_control_path') is True
     return {'run_id':runtime['run_id'],'status':'PASS' if all(v is True for v in checks.values()) else 'NOT_PASSED',
         'failure_classification':runtime.get('failure_classification'),
         'performance_evaluation':runtime.get('performance_evaluation','EXISTING_FUNCTIONAL_EVALUATION'),
         'checks':checks,'evaluation_errors':pending.get('errors',[]),'runtime_errors':runtime.get('errors',[]),
-        'supervisor_errors':supervisor.get('errors',[]),'ros2_in_control_path':False,
+        'supervisor_errors':supervisor.get('errors',[]),'ros2_in_control_path':runtime.get('ros2_in_control_path',False),
         'scope':'ONE stopped-lead sensor-control trial only; not M4 completion or speed performance'}
