@@ -1,0 +1,595 @@
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ after/src/autonomy/adapters/scenario_sensors.py
+@@ -1,5 +1,5 @@
+ """Borrowed ScenarioRunner ego, owned sensors only. No tick or actuation API."""
+-from dataclasses import asdict
++from dataclasses import asdict, replace
+ import hashlib
+ import math
+ import json
+@@ -34,12 +34,12 @@
+     process). This class contains no ML imports and no GT/actor data input.
+     Caller owns backend timeout and cleanup. Live latency remains NOT_RUN.
+     """
+-    def __init__(self, session, configs, backend, route, corners, lane_half_width=2., *, conflict_observer=None, restart_observer=None):
++    def __init__(self, session, configs, backend, route, corners, lane_half_width=2., *, conflict_observer=None, restart_observer=None, record_capacity=256):
+         self.camera,self.radar=configs
+         self.backend,self.route,self.corners=backend,route,corners
+         self.lane_half_width=lane_half_width
+         self.startup=RadarStartupCollector(session,*configs,HistoryPolicy(16,16,128,1280*720*4,256))
+-        self.association=RadarCameraShadow(session,*configs,record_capacity=256)
++        self.association=RadarCameraShadow(session,*configs,record_capacity=record_capacity)
+         self.policy=CandidatePolicy('B3B4-collection-0.05-NOT-production',
+             tuple((n,'VEHICLE') for n in ('car','motorcycle','bus','truck')),.05,'RGB',1280*720*4,300)
+         self.latest=None;self.count=0
+@@ -125,6 +125,7 @@
+             phase=getattr(world,'phase_contract',None);require_scope(world,phase,moving_lead_plan)
+             if prepared_route is not None or moving_lead_plan.signal_plan is not signal_plan:raise ValueError('MOVING_LEAD_SENSOR_SCOPE')
+         self.endpoint_binding=prepared_route.binding if prepared_route is not None else None
++        self.signal_runtime_binding=None
+         self.signal_plan=signal_plan;self.signal_input=None;self.signal_producer=None
+         if signal_plan is not None:
+             from ..scenario_signal_trial import require_plan
+@@ -135,6 +136,14 @@
+             phase=getattr(world,'phase_contract',None)
+             require_scope(world,phase,prepared_route);prepared_route.verify(world,phase.binding)
+         self.world,self.ego,self.api=world,ego,carla_api
++        self.session_id=session_id
++        self.p1c=prepared_route is not None and prepared_route.binding.profile=='remote_route_signal_live10_v1'
++        if self.p1c:
++            binding=world.phase_contract.binding
++            if (binding.session_id!=session_id or binding.ego_id!=ego.id or binding.world_id!=world.id
++                    or ego.get_world().id!=world.id):raise ValueError('P1C_SENSOR_SESSION_WORLD_BINDING')
++            self.signal_runtime_binding=dict(session_id=session_id,world_id=world.id,ego_id=ego.id,
++                plan_sha256=signal_plan.sha256,logical_ego_reference=signal_plan.camera.parent_ego_reference)
+         self.folder=Path(folder);self.owned=[];self.errors=[];self.closed=False
+         self.tap=None;self.stream=None;self.backend=backend
+         self.front_queue=queue.Queue(maxsize=32);self.callback_error=None
+@@ -164,6 +173,9 @@
+                 self.owned.append(sensor)  # Register before checks/listen can fail.
+                 if sensor.parent is None or sensor.parent.id!=ego.id or sensor.type_id!=name:
+                     raise RuntimeError('SENSOR_PARENT_MISMATCH')
++                if self.p1c and (not sensor.is_alive or sensor.get_world().id!=world.id
++                        or len({s.id for s in self.owned})!=len(self.owned)):
++                    raise ValueError('P1C_SENSOR_IDENTITY_OR_DUPLICATE')
+                 for key,value in attrs.items():
+                     if key not in sensor.attributes or abs(float(sensor.attributes[key])-float(value))>1e-6:
+                         raise RuntimeError('ACTUAL_SENSOR_ATTRIBUTE_MISMATCH:'+key)
+@@ -173,20 +185,37 @@
+                 else:
+                     cfg=FrontSensorConfig(f'{session_id}-{kind}-{sensor.id}',str(sensor.id),name,str(ego.id),
+                         SensorMount(xyz,(0.,0.,0.)),0.,RgbSpec(1280,720,90.) if kind=='rgb' else RadarSpec(90. if self.driving else 30.,10.,60.,1500))
+-                    if prepared_route is not None and prepared_route.binding.profile=='remote_route_signal_live10_v1' and kind=='rgb':
++                    if self.p1c and kind=='rgb':
+                         if signal_plan is None or cfg.mounting!=signal_plan.camera.mounting or cfg.spec!=signal_plan.camera.spec or abs(max(v[0] for v in corners)-signal_plan.front_m)>.01:
+                             raise ValueError('P1C_CAMERA_BODY_STATIC_BINDING')
+-                        cfg=signal_plan.camera
+-                        self.sensor_manifest[-1]['session_camera_binding']=asdict(cfg)
++                        # Keep the approved session-scoped logical camera ID for
++                        # packet/ROI/wire consumers. Only its collector parent is
++                        # bound to the verified physical Ego, like Radar. Never
++                        # mutate/re-hash the static plan or invent a new sensor.
++                        cfg=replace(signal_plan.camera,parent_ego_reference=str(sensor.parent.id))
++                        self.sensor_manifest[-1]['session_camera_binding']=dict(
++                            **self.signal_runtime_binding,actual_sensor_id=sensor.id,
++                            actual_parent_id=sensor.parent.id,packet_config=asdict(cfg),
++                            static_camera_sha256=signal_plan.camera_sha256)
++                    if self.p1c:self.sensor_manifest[-1]['packet_config']=asdict(cfg)
+                     configs.append(cfg)
+                     sensor.listen(lambda data,k=kind,c=cfg:self._front_callback(k,c,data))
+             route=(moving_lead_plan.route if moving_lead_plan is not None else prepared_route.route if prepared_route is not None else
+                    load_stationary_lead_layout(project_root,getattr(getattr(world,'phase_contract',None),'guard',None).profile)[1] if getattr(world,'phase_brake_mode',False)
+                    else load_stationary_lead_bridge(project_root).follow.route)
+-            self.front=FrontPipeline(session_id,configs,backend,route,corners)
++            # Natural GREEN can arrive after the former 256 stride2 records
++            # (~25.6 s). Match this opt-in's existing finite request budget;
++            # freshness/history, detector stride and control deadlines stay fixed.
++            capacity={}
++            if self.p1c:
++                from ..scenario_endpoint import LIVE_CYCLES
++                capacity['record_capacity']=LIVE_CYCLES
++                self.signal_runtime_binding['association_record_capacity']=LIVE_CYCLES
++            self.front=FrontPipeline(session_id,configs,backend,route,corners,**capacity)
+             if signal_plan is not None:
+                 from ..scenario_signal import RouteSignalProducer
+-                if configs[0]!=signal_plan.camera:raise ValueError('SIGNAL_ACTUAL_CAMERA_BINDING')
++                expected=(replace(signal_plan.camera,parent_ego_reference=str(ego.id)) if self.p1c else signal_plan.camera)
++                if configs[0]!=expected:raise ValueError('SIGNAL_ACTUAL_CAMERA_BINDING')
+                 self.signal_producer=RouteSignalProducer(signal_plan)
+             from ..scenario_conflict import PROFILE as CONFLICT_PROFILE,load_config
+             phase=getattr(world,'phase_contract',None)
+@@ -218,7 +247,8 @@
+             (self.folder/'rgb').mkdir(exist_ok=False)
+             self.stream=(self.folder/'front-observations.jsonl').open('x',encoding='utf8')
+             (self.folder/'sensor-ownership.json').write_text(json.dumps({'session_id':session_id,'ego_id':ego.id,
+-                'world_id':world.id,'sensors':self.sensor_manifest,'tick_owner':'scenario_runner'},indent=2),encoding='utf8')
++                'world_id':world.id,'sensors':self.sensor_manifest,'signal_runtime_binding':self.signal_runtime_binding,
++                'tick_owner':'scenario_runner'},indent=2),encoding='utf8')
+         except BaseException as exc:
+             phase=getattr(world,'phase_contract',None)
+             if phase is None or not phase.defer_failure(self,str(exc)):self.close()
+@@ -357,6 +387,9 @@
+         if self.closed:return
+         try:
+             self._callback_record(kind,config.sensor_id,data)
++            if getattr(self,'p1c',False):
++                self.callbacks[kind]['last']['config_reference']=config.reference
++                self.callbacks[kind]['last']['parent_ego_reference']=config.parent_ego_reference
+             packet=extract_packet(kind,data,config,time.monotonic_ns(),max_image_bytes=1280*720*4,max_detections=256)
+             self.front_queue.put_nowait((kind,packet))
+         except Exception as exc:self.callback_error=type(exc).__name__+':'+str(exc)
+@@ -364,6 +397,11 @@
+     def read(self, clock, *, phase_wait=None):
+         if phase_wait:phase_wait.check()
+         if self.closed:raise RuntimeError('SENSOR_LEASE_CLOSED')
++        if getattr(self,'p1c',False):
++            b=self.world.phase_contract.binding;r=self.signal_runtime_binding
++            if (b.session_id!=r['session_id'] or b.world_id!=r['world_id'] or self.world.id!=r['world_id']
++                    or b.ego_id!=r['ego_id'] or self.ego.id!=r['ego_id']):
++                raise RuntimeError('P1C_SENSOR_SESSION_WORLD_BINDING')
+         if any(not s.is_alive or s.parent is None or s.parent.id!=self.ego.id for s in self.owned):
+             raise RuntimeError('SENSOR_IDENTITY_LOST')
+         gnss,imu,raw=self.tap.collect(clock,time.monotonic(),**({'phase_wait':phase_wait} if phase_wait else {}))
+@@ -490,4 +528,6 @@
+                 try:self.lifecycle.call('RESOURCE_CLOSE:'+type(resource).__name__,resource.close)
+                 except Exception as exc:self.errors.append(type(resource).__name__+':'+str(exc))
+         (self.folder/'callback-summary.json').write_text(json.dumps(self.callbacks,indent=2),encoding='utf8')
+-        return {'errors':list(self.errors),'owned_sensor_ids':[s.id for s in self.owned]}
++        return {'errors':list(self.errors),'owned_sensor_ids':[s.id for s in self.owned],
++                'sensor_manifest':getattr(self,'sensor_manifest',[]),
++                'signal_runtime_binding':getattr(self,'signal_runtime_binding',None)}
+--- before/src/autonomy/adapters/scenario_session.py
++++ after/src/autonomy/adapters/scenario_session.py
+@@ -588,7 +588,8 @@
+             try:remote_cleanup=self.bridge.close(reason)
+             except Exception as exc:remote_cleanup={'errors':[str(exc)]}
+         try:
+-            cleanup=self.lease.close() if self.lease else {'errors':[],'status':'NOT_CREATED_BEFORE_PHYSICS_READY'}
++            cleanup=self.lease.close() if self.lease else {'errors':[],
++                'status':'NO_COMPLETED_SENSOR_LEASE; CHECK_DEFERRED_CONSTRUCTOR_RESOURCES'}
+         except Exception as exc:cleanup={'errors':[str(exc)]}
+         self.cleanup={'reason':reason,'sensors':cleanup,
+                       'core':remote_cleanup if self.session.backend == 'offline_remote' else self.bridge.close(reason),
+--- before/src/autonomy/adapters/scenario_signal_trial.py
++++ after/src/autonomy/adapters/scenario_signal_trial.py
+@@ -200,6 +200,7 @@
+     def __init__(self,*args,signal_environment=None,**kwargs):
+         self.signal_environment=signal_environment;self.signal_rows=[];self.red_start=None
+         self.red_stopped=False;self.green_frames=set();self.signal_restarted=False;self.signal_pending=None
++        self.sensor_flow_brake_confirmed=False
+         super().__init__(*args,**kwargs)
+         from ..scenario_signal_trial import supervision
+         self.signal_supervision_plan=supervision(self.phase_contract.guard.phase_live_authority.root,self.prepared_route,self.signal_plan)
+@@ -216,6 +217,9 @@
+ 
+     def step(self,proposal,estimate,selection,clock,detail,**kwargs):
+         self.signal_environment.require_red_ready()
++        if kwargs.get('ready',False) and not self.sensor_flow_brake_confirmed:
++            if proposal is None or proposal.throttle!=0. or proposal.brake!=1.:
++                raise ValueError('P1C_FIRST_REMOTE_BRAKE_REQUIRED')
+         if isinstance(self.signal_environment,NaturalSignalEnvironment) and kwargs.get('ready',False):
+             self.signal_environment.before_normal(clock,self.signal_input,self.red_stopped)
+         if self.signal_environment.pending:
+@@ -244,6 +248,12 @@
+             self.signal_pending=None;g=self.signal_plan.geometry[0];x=pending
+             x.update(readback=confirmed,phase_complete=self.phase_contract.stage=='COMPLETE')
+             if not x['phase_complete'] or not confirmed['matched']:raise ValueError('P1C_UNCONFIRMED_READBACK')
++            if not getattr(self,'sensor_flow_brake_confirmed',False):
++                if x['command']['throttle']!=0. or x['command']['brake']!=1.:
++                    raise ValueError('P1C_FIRST_REMOTE_BRAKE_REQUIRED')
++                self.sensor_flow_brake_confirmed=True
++                self._record(dict(event='P1C_SENSOR_REMOTE_BRAKE_CONFIRMED',
++                    request_clock=x['clock'],readback=confirmed,phase_complete=True))
+             state=x['effective']['state'];state=getattr(state,'value',state)
+             if not self.red_stopped:
+                 stop=(state=='red' and x['front_s']<g.stop_s and max(x['gt_speed'],x['sensor_speed'])<=.2
+--- before/src/autonomy/scenario_signal.py
++++ after/src/autonomy/scenario_signal.py
+@@ -78,13 +78,14 @@
+     stop projection checks), plus prepared route points. Historical actor IDs
+     are deliberately not used. Actual map readback remains a future prerequisite.
+     """
+-    def __init__(self, *, profile, route, route_points, bindings, camera, policy, front_m):
++    def __init__(self, *, profile, route, route_points, bindings, camera, policy, front_m, initial_remote_hold=False):
+         if (profile != PROFILE or type(camera) is not FrontSensorConfig
+                 or type(camera.spec) is not RgbSpec or camera.mounting.rotation_deg != (0., 0., 0.)
+                 or type(policy) is not ColorPolicy or not finite(front_m) or front_m <= 0
+-                or len(route_points) != len(route.points)):
++                or len(route_points) != len(route.points) or type(initial_remote_hold) is not bool):
+             raise ValueError('SIGNAL_EXPLICIT_PLAN_REQUIRED')
+         self.route, self.camera, self.policy, self.front_m = route, camera, policy, front_m
++        self.initial_remote_hold=initial_remote_hold
+         self.lanes = tuple((p['road_id'], p['lane_id']) for p in route_points)
+         if any(type(v) is not int for lane in self.lanes for v in lane):
+             raise ValueError('SIGNAL_ROUTE_LANES')
+@@ -104,9 +105,12 @@
+                     or self.lanes[p.segment] != (g.road_id, g.lane_id)):
+                 raise ValueError('SIGNAL_STOP_LANE_BINDING')
+         self.camera_sha256 = digest(asdict(camera))
+-        self.sha256 = digest(dict(profile=profile, route=[asdict(p) for p in route.points], lanes=self.lanes,
++        payload=dict(profile=profile, route=[asdict(p) for p in route.points], lanes=self.lanes,
+             geometry=[asdict(g) for g in self.geometry], camera=asdict(camera), front_m=front_m,
+-            policy=asdict(policy)))
++            policy=asdict(policy))
++        # Preserve historical plans byte-for-byte unless explicitly selected.
++        if initial_remote_hold:payload['initial_remote_hold']=True
++        self.sha256 = digest(payload)
+ 
+     def boundaries(self):
+         return [SignalBoundary(g.identity, g.activate_s, g.stop_s) for g in self.geometry]
+@@ -209,6 +213,7 @@
+         self.plan = plan
+         self.manager = RouteSignals(plan.boundaries())
+         self.detail = None
++        self.initial_hold_pending=plan.initial_remote_hold
+ 
+     def observe(self, ego, sample, clock):
+         validate_measurement(sample, clock)
+@@ -235,6 +240,12 @@
+         effective = self.manager.observe(front.s, sample.identity if sample else None, obs, clock)
+         if active and front.s > g.stop_s and self.manager.index == index:
+             raise ValueError('SIGNAL_BOUNDARY_CROSSED_WITHOUT_PERMISSION')
++        if self.initial_hold_pending:
++            # P1C's first remote result proves the real sensor->core->brake path.
++            # The RGB measurement stays intact; only effective permission is held.
++            effective=TrafficSignalObservation(True,Signal.UNKNOWN,effective.stop_line_distance_m,
++                Stamp(Source.DERIVED,clock.timestamp_s,clock.frame,False))
++            self.initial_hold_pending=False
+         hold = effective.relevant and (not effective.stamp.valid or effective.state is Signal.UNKNOWN)
+         self.detail = dict(profile=PROFILE, plan_sha256=self.plan.sha256,
+             active_identity=g.identity if active else None, front_s=front.s,
+--- before/src/autonomy/scenario_signal_trial.py
++++ after/src/autonomy/scenario_signal_trial.py
+@@ -128,7 +128,7 @@
+     b=dict(identity='467',activate_s=0.,stop_s=stop.s,target=dict(road=5,lane=1,
+         stop_world=[w['xyz'][0],-w['xyz'][1],w['xyz'][2]],lamp_world_points=[[x,-y,z] for x,y,z in ref['lamp_boxes'][0]]))
+     return PreparedSignalPlan(profile=SIGNAL,route=p.route,route_points=doc['route'],bindings=[b],
+-        camera=camera,policy=policy,front_m=p.config['front_m'])
++        camera=camera,policy=policy,front_m=p.config['front_m'],initial_remote_hold=True)
+ 
+ def require_plan(world,phase,prepared,plan):
+     from .scenario_endpoint import require_scope,require_offline
+--- before/tests/test_scenario_signal_live_entry.py
++++ after/tests/test_scenario_signal_live_entry.py
+@@ -462,6 +462,7 @@
+     def test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb(self):
+         w,env,_=natural_fixture();env.arm();w.advance_from_owner();env.confirm_red()
+         b=SignalTrialActuation.__new__(SignalTrialActuation);b.signal_environment=env;b.red_stopped=False
++        b.sensor_flow_brake_confirmed=True  # This isolated case tests the following natural-start gate.
+         b.signal_input,clock=natural_input(21,Signal.GREEN)
+         with patch('autonomy.adapters.scenario_endpoint_runtime.EndpointActuation.step') as apply:
+             with self.assertRaisesRegex(ValueError,'START_NOT_VERIFIED'):b.step(NS(throttle=.2,brake=0.),None,None,clock,{},ready=True)
+--- /dev/null
++++ after/tests/test_p1c_sensor_flow.py
+@@ -0,0 +1,331 @@
++"""Actual P1C factories, synthetic external sensors/World/transport only.
++
++No CARLA Client, ROS participant, model, authority receipt or physical dynamics.
++The two process inputs cross JSON and are independently assembled from disk.
++"""
++from dataclasses import asdict, replace
++import hashlib, importlib.util, json, math, tempfile, unittest
++from pathlib import Path
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++
++import test_scenario_actuation as act
++import test_scenario_hook as sensor_fixture
++import test_scenario_signal_live_entry as signal_fixture
++import test_scenario_runtime as sr_fixture
++from test_scenario_backend import SteadyDouble
++from test_scenario_dds import Bus, manual_start
++from test_m2_localization import measurements
++from autonomy.scenario_signal_trial import PROFILE, load, signal_plan
++from autonomy.adapters import scenario_live3_authority as auth
++from autonomy.adapters.scenario_live3_process import assemble_live_child
++from autonomy.adapters.scenario_runtime import PacedWorld, runner_type
++from autonomy.adapters.scenario_worker import OwnedScenarioWorker, WorkerHandle
++from autonomy.adapters.scenario_session import ScenarioSession
++from autonomy.adapters.scenario_sensors import BorrowedSensorLease
++from autonomy.sensor_contract import SimulationClock
++from autonomy.ros2_contract import ScenarioBinding
++from autonomy.types import EgoState, Stamp, Source, Signal
++from autonomy.m3_vehicle_detection import DetectionBatch
++
++ROOT=Path(__file__).resolve().parents[1]
++EVIDENCE=[]
++
++class Backend(sensor_fixture.Backend):
++    def detect(self,image,*,phase_wait=None):
++        if phase_wait:phase_wait.check()
++        return DetectionBatch('SUCCESS',image.origin,self.metadata,(),True)
++
++class Scene(act.World):
++    evidence_source='EXTERNAL_CARLA_API_DOUBLE'
++    def __init__(self,ego_id=112,base=117):
++        super().__init__();self.frame=20;self.ego.id=ego_id;self.lead.id=ego_id+1;self.base=base
++        self.plan=load(ROOT);self.bad=None;self.color=None;self.synthetic_speed=0.;self.previous_progress=0.
++        self.sw=signal_fixture.cycling_fixture(active=10,state='Red',elapsed=.1)
++        _,self.env,self.signal_rows=signal_fixture.natural_fixture()
++        self.actors=self.sw.actors;self.env.world=self
++        self.env.proof['world_id']=self.id
++        for a,p in ((self.ego,self.plan.start),(self.lead,self.plan.stationary_actor)):
++            a.x=p['x_m'];a.y=-p['y_m'];a.z=.0
++            def pose(a=a,p=p):
++                t=act.transform(a.x,a.y);t.location=sr_fixture.Vector(x=a.x,y=a.y,z=a.z)
++                t.rotation.yaw=-math.degrees(p['yaw_rad']);t.get_forward_vector=lambda:NS(x=math.cos(p['yaw_rad']),y=-math.sin(p['yaw_rad']),z=0.)
++                return t
++            a.get_transform=pose
++            def vertices(pose,a=a):
++                yaw=math.radians(pose.rotation.yaw)
++                return [NS(x=pose.location.x+x*math.cos(yaw)-y*math.sin(yaw),y=pose.location.y+x*math.sin(yaw)+y*math.cos(yaw),z=z)
++                        for x in (-2.45248,2.439901828765869) for y in (-.91836,.91836) for z in (0.,1.49)]
++            a.bounding_box=NS(get_world_vertices=vertices,get_local_vertices=lambda:[NS(x=x,y=y,z=z)
++                for x in (-2.45248,2.439901828765869) for y in (-.91836,.91836) for z in (0.,1.49)])
++    def get_actor(self,i):return {self.ego.id:self.ego,self.lead.id:self.lead,**self.actors,**{s.id:s for s in self.sensors}}.get(i)
++    def get_snapshot(self):return NS(id=self.id,frame=self.frame,timestamp=NS(elapsed_seconds=self.frame*.05),find=self.get_actor)
++    def get_map(self):
++        geo=sensor_fixture.World().get_map().to_opendrive()
++        controllers=''.join(f'<controller id="c{i}"><control signalId="{sid}" /></controller>' for i,sid in ((8,'465'),(9,'466'),(10,'467')))
++        return NS(name='Town02',to_opendrive=lambda:geo.replace('</OpenDRIVE>',controllers+'</OpenDRIVE>'),
++            get_waypoint=lambda loc,**kw:NS(road_id=5,lane_id=1,junction_id=-1,is_junction=False,lane_width=4.,s=1.,
++                lane_type='Driving',transform=act.transform(loc.x,-self.plan.start['y_m'])))
++    def get_spectator(self):return NS(set_transform=lambda _:None)
++    def get_blueprint_library(self):return NS(find=sensor_fixture.Blueprint)
++    def spawn_actor(self,bp,mount,attach_to):
++        s=sensor_fixture.Sensor(self.base+len(self.sensors),bp,attach_to);s.get_world=lambda:self
++        s.is_listening=False
++        def listen(callback):s.callback=callback;s.is_listening=True
++        def stop():s.is_listening=False
++        s.listen=listen;s.stop=stop
++        if self.bad=='parent' and bp.name.endswith('radar'):s.parent=self.lead
++        if self.bad=='duplicate' and bp.name.endswith('radar'):s.id=self.sensors[-1].id
++        if self.bad=='spec' and bp.name.endswith('rgb'):s.attributes['fov']='80'
++        s.mount=mount;s.get_transform=lambda:mount
++        self.sensors.append(s);return s
++    def owner_advance(self):
++        self.sw.sr_owner=True
++        try:self.sw.tick()
++        finally:self.sw.sr_owner=False
++        self.frame=self.sw.frame
++        return self.frame
++    def tick(self,**kw):return self.owner_advance()
++    def emit(self,plan):
++        clock=SimulationClock(self.frame*.05,self.frame);p=self.plan.route.at(self.previous_progress)
++        yaw=math.remainder(self.plan.start['yaw_rad'],2*math.pi)
++        g,i=measurements(clock.frame,clock.timestamp_s,p,yaw)
++        ego=EgoState(p,self.synthetic_speed,yaw,Stamp(Source.DERIVED,clock.timestamp_s,clock.frame,True))
++        roi=plan.roi(plan.geometry[0],ego)
++        color=self.color or {'Red':Signal.RED,'Yellow':Signal.YELLOW,'Green':Signal.GREEN}[self.actors[10].data['state']]
++        pixel={Signal.RED:b'\0\0\xff\xff',Signal.GREEN:b'\0\xff\0\xff',Signal.YELLOW:b'\0\xff\xff\xff',Signal.UNKNOWN:b'\0\0\0\xff'}[color]
++        payload=bytearray(1280*720*4)
++        if roi:
++            line=pixel*(roi[2]-roi[0])
++            for y in range(roi[1],roi[3]):payload[(y*1280+roi[0])*4:(y*1280+roi[2])*4]=line
++        class Radar(list):pass
++        radar=Radar();radar.frame=clock.frame;radar.timestamp=clock.timestamp_s
++        for s in self.sensors:
++            if not s.is_alive or not hasattr(s,'callback'):continue
++            if s.type_id.endswith('collision'):continue
++            if s.type_id.endswith('gnss'):value=NS(frame=clock.frame,timestamp=clock.timestamp_s,latitude=g.latitude_deg,longitude=g.longitude_deg,altitude=g.altitude_m)
++            elif s.type_id.endswith('imu'):value=NS(frame=clock.frame,timestamp=clock.timestamp_s,compass=i.compass_rad,accelerometer=NS(x=0.,y=0.,z=9.81),gyroscope=NS(x=0.,y=0.,z=0.))
++            elif s.type_id.endswith('rgb'):value=NS(frame=clock.frame,timestamp=clock.timestamp_s,width=1280,height=720,fov=90.,raw_data=bytes(payload))
++            else:value=radar
++            s.callback(value)
++    def position(self,progress):
++        self.synthetic_speed=abs(progress-self.previous_progress)/.05;self.previous_progress=progress
++        p=self.plan.route.at(progress);self.ego.x=p.x_m;self.ego.y=-p.y_m;self.ego.speed=self.synthetic_speed
++
++API=NS(**{**vars(sr_fixture.API),**dict(VehicleControl=act.API.VehicleControl,LaneType=NS(Driving='Driving'))})
++
++class Rig:
++    def __init__(self,ego_id=112,base=117,session='offline-p1c-flow',bad=None,constructor=None):
++        self.tmp=tempfile.TemporaryDirectory();self.out=Path(self.tmp.name);self.clock=SteadyDouble();self.clock.value=0.
++        self.raw=Scene(ego_id,base);self.raw.bad=bad;self.plan=self.raw.plan;self.signals=signal_plan(ROOT,session)
++        self.approval=signal_fixture.approval();self.approval.update(run_id=session,session_id=session,
++            source_manifest={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in auth.source_paths(ROOT)})
++        self.bus=Bus();self.closed=False;self.worker_stops=0;self.stops=[];self.worker_exit=None
++        self.world=PacedWorld(self.raw,self.out);self.world.tick=lambda **kw:self.owner_tick()
++        # Existing environment admission; only the external SR owner advances.
++        found=self.raw.env.begin_phase_acquisition()
++        while not found:found=self.raw.env.phase_advanced(self.raw.owner_advance())
++        self.raw.owner_advance();self.raw.env.confirm_red()
++        self.binding=ScenarioBinding(session,session,self.world.id,ego_id,self.plan.binding.config_sha256)
++        lease=auth.Lease(580.,600.,self.clock)
++        def authority(role,world=None):
++            # Same production child manifest's serialized approval/binding fields.
++            wire=json.dumps(dict(approval=self.approval,binding=asdict(self.binding)))
++            obj=json.loads(wire)
++            return auth.LiveAuthority(auth._SEAL,ROOT,obj['approval'],'3'*64,lease,role,ScenarioBinding(**obj['binding']),world)
++        self.core=assemble_live_child(ROOT,authority('core'),_test_api=self.bus.api())
++        def stop():self.worker_stops+=1;self.core.close();self.worker_exit=0
++        def spawn(s,w,t):self.core.service.start();return WorkerHandle(s,w,t,lambda:True,lambda:self.worker_exit,stop,lambda _:self.worker_exit)
++        worker=OwnedScenarioWorker(session,session+'-core',spawn,close_timeout_s=.2)
++        self.peer=assemble_live_child(ROOT,authority('peer',self.world),worker=worker,_test_api=self.bus.api())
++        for c in (self.core,self.peer):manual_start(c.guard);manual_start(c.io)
++        self.phase=self.peer.phase;self.world.bind_diagnostic_phase(self.phase,PROFILE)
++        self.phase.configure_startup(PROFILE)
++        def pump(_):
++            self.peer.io.pump_once();self.core.io.pump_once();self.core.service.process_once()
++            self.core.io.pump_once();self.peer.io.pump_once();self.clock.advance(.00001)
++        self.peer.io.wait=pump
++        # Invoke the official runner factory, without replacing its sensor/session/actuator.
++        scene=self.raw
++        class Base:
++            def _prepare_ego_vehicles(self,vs):self.ego_vehicles=[scene.ego]
++        provider=NS(request_new_actors=lambda:[],get_world=lambda:self.world)
++        self.registry={}
++        cls=runner_type(Base,provider,NS(blackboard=NS(Blackboard=lambda:NS(ActorsWithController=self.registry))),API)
++        runner=cls.__new__(cls);self.runner=runner
++        runner.root=ROOT;runner.output=self.out;runner.approval=self.approval;runner.world=self.world
++        runner.backend=Backend();runner.brake_only=False;runner.phase_diagnostic=True;runner.endpoint_prepared=self.plan
++        runner.signal_plan=self.signals;runner.signal_environment=self.raw.env;runner.moving_lead_plan=None;runner.weather_gate=None
++        runner.lifecycle=NS(record=lambda *a,**kw:None,call=lambda _,fn:fn());runner.manager=NS(stop_scenario=lambda:self.stops.append(True))
++        opts=dict(backend='offline_remote',offline_backend_factory=lambda *a:self.peer.service,time_contract='sr_step_bound_v1',phase_contract=self.phase,phase_brake_profile=PROFILE)
++        runner.phase_runtime=NS(bind=lambda *a,**kw:None,profile=PROFILE,child=self.peer,initial_ticks=NS(phase=None),session_options=lambda:opts,
++            create_session=lambda *a,**kw:ScenarioSession(*a,**kw))
++        context=patch('autonomy.adapters.scenario_runtime.BorrowedSensorLease',constructor) if constructor else __import__('contextlib').nullcontext()
++        with context:
++            runner._prepare_ego_vehicles([]);self.session=runner.project_session;self.loop=self.session.claim(scene.ego)
++            self.registry[scene.ego.id]=NS(control_instance=NS(loop=self.loop))
++            self.boundary=self.loop.boundary
++            for _ in range(45):
++                self.step()
++                if self.loop.termination.request or self.boundary.normal_requests:break
++    def owner_tick(self):
++        # Real PacedWorld.tick contract; only native simulation advancement is doubled.
++        return PacedWorld.tick(self.world)
++    def step(self,progress=None):
++        if progress is not None:self.raw.position(progress)
++        else:self.raw.position(self.raw.previous_progress)
++        if self.loop.lease:self.raw.emit(self.signals)
++        command=self.loop.step()
++        if self.loop.termination.result:
++            raise AssertionError('TERMINATED_BEFORE_OWNER_TICK: '+repr(self.loop.termination.result))
++        self.world.tick()
++        if not self.loop.termination.result:self.boundary.confirm_previous(SimulationClock(self.raw.frame*.05,self.raw.frame))
++        return command
++    def close(self):
++        if self.closed:return
++        self.closed=True
++        self.cleanup=self.loop.close();self.peer.close();self.core.close();self.world.close();self.raw.env.close()
++        if __import__('os').environ.get('P1C_FLOW_EVIDENCE'):
++            import shutil
++            dest=Path(__import__('os').environ['P1C_FLOW_EVIDENCE'])/self.binding.session_id
++            shutil.copytree(self.out,dest)
++            (dest/'harness-result.json').write_text(json.dumps(dict(request=self.loop.termination.request,
++                result=self.loop.termination.result,normal=self.boundary.normal_requests,
++                cleanup=self.cleanup,signal_rows=self.boundary.signal_rows),default=str,indent=2),encoding='utf8')
++        self.tmp.cleanup()
++
++class FlowTests(unittest.TestCase):
++    def test_01_original_failure_same_factory(self):
++        path=ROOT/'results/analysis/2026-11-08-p1c-sensor-flow-fix/before/src/autonomy/adapters/scenario_sensors.py'
++        spec=importlib.util.spec_from_file_location('autonomy.adapters._p1c_prior_sensors',path)
++        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++        r=Rig(session='offline-original-failure',constructor=module.BorrowedSensorLease)
++        try:
++            self.assertIn('Two distinct front sensors',r.loop.termination.request['reason'])
++            self.assertEqual(0,r.boundary.normal_requests)
++        finally:r.close()
++    def test_02_complete_actual_profile_flow(self):
++        r=Rig()
++        try:
++            self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
++            self.assertTrue(r.boundary.sensor_flow_brake_confirmed)
++            self.assertEqual(1,r.boundary.normal_requests)
++            self.assertEqual(0,r.raw.ego.commands[-1].throttle)
++            # Continuous synthetic GNSS motion, actual provider estimates its speed.
++            while r.raw.previous_progress<23.:
++                r.step(min(23.,r.raw.previous_progress+.09))
++                self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
++            for _ in range(23):r.step()
++            self.assertTrue(r.boundary.red_stopped);self.assertFalse(r.boundary.normal_stop_candidate())
++            while r.raw.actors[10].data['state']!='Green':
++                c=r.step();self.assertEqual(0,c.throttle)
++            r.raw.color=Signal.UNKNOWN;c=r.step();self.assertEqual(0,c.throttle)
++            r.raw.color=Signal.GREEN;c=r.step();self.assertEqual(0,c.throttle)
++            c=r.step();self.assertGreater(c.throttle,0.)
++            while r.raw.previous_progress<r.plan.route.length-.2:
++                r.step(min(r.plan.route.length-.2,r.raw.previous_progress+.05))
++                self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
++            for _ in range(23):
++                if r.boundary.normal_stop_candidate():break
++                r.step()
++            self.assertTrue(r.boundary.normal_stop_candidate())
++            n=r.boundary.normal_requests
++            r.loop.step();self.assertIsNone(r.loop.termination.result)
++            r.world.tick();r.loop.step()
++            self.assertEqual('ENDPOINT_STOP_CANDIDATE',r.loop.termination.result['status'])
++            self.assertTrue(r.loop.termination.result['brake_confirmed'])
++            self.assertEqual(n,r.boundary.normal_confirmations)
++            self.assertEqual([1]*n,list(r.core.service.endpoint.step_counts.values()))
++            self.assertEqual(r.core.service.endpoint.step_counts,r.peer.service.tracker.consumed)
++            acks=sum(x['event']=='consume_ack' for x in r.peer.io.phase.events)
++            self.assertEqual(n*3,acks)
++            self.assertIsNot(r.peer.service.signal_plan,r.core.service.endpoint.core.signal_owner.plan)
++            self.assertEqual(r.signals.sha256,r.core.service.endpoint.core.signal_owner.plan.sha256)
++            EVIDENCE.append(dict(kind='SYNTHETIC_FULL_P1C_PATH_NOT_ACTUAL',normal_requests=n,acks=acks,
++                red_stopped=r.boundary.red_stopped,restarted=r.boundary.signal_restarted,endpoint=r.loop.termination.result,
++                sensor_binding=r.loop.lease.signal_runtime_binding,manifest=r.loop.lease.sensor_manifest,
++                signal_rows=r.boundary.signal_rows,normal_simulation_s=r.raw.frame*.05-r.loop.normal_start.timestamp_s))
++        finally:r.close()
++        self.assertTrue(all(not s.is_alive for s in r.raw.sensors));self.assertEqual(1,r.worker_stops)
++        self.assertEqual('NOT_NEEDED',r.raw.env.confirm_restore()['status'])
++
++    def test_03_distinct_runtime_ids_preserve_static_plan_and_callback_binding(self):
++        for ego,base,session in ((212,217,'offline-binding-a'),(512,717,'offline-binding-b')):
++            with self.subTest(session=session):
++                r=Rig(ego,base,session)
++                try:
++                    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
++                    lease=r.loop.lease;rgb,radar=lease.front.camera,lease.front.radar
++                    self.assertEqual(str(ego),rgb.parent_ego_reference)
++                    self.assertEqual(str(ego),radar.parent_ego_reference)
++                    self.assertNotEqual(rgb.sensor_id,radar.sensor_id)
++                    self.assertEqual(session+'-hero',r.signals.camera.parent_ego_reference)
++                    self.assertEqual(r.signals.sha256,lease.signal_input.plan_sha256)
++                    self.assertEqual(rgb.sensor_id,lease.signal_input.measurement.origin.sensor_id)
++                    self.assertEqual(rgb.reference,lease.callbacks['rgb']['last']['config_reference'])
++                    self.assertEqual(1,r.boundary.normal_requests)
++                    self.assertTrue(r.boundary.sensor_flow_brake_confirmed)
++                    self.assertEqual(1201,lease.front.association.record_capacity)
++                finally:r.close()
++                self.assertTrue(all(not s.is_alive for s in r.raw.sensors))
++
++    def test_04_wrong_physical_parent_duplicate_and_spec_rejected_with_cleanup(self):
++        for bad,reason in (('parent','SENSOR_PARENT_MISMATCH'),('duplicate','P1C_SENSOR_IDENTITY_OR_DUPLICATE'),
++                           ('spec','ACTUAL_SENSOR_ATTRIBUTE_MISMATCH')):
++            with self.subTest(bad=bad):
++                r=Rig(session='offline-reject-'+bad,bad=bad)
++                try:
++                    self.assertIn(reason,r.loop.termination.request['reason'])
++                    self.assertEqual(0,r.boundary.normal_requests)
++                finally:r.close()
++                self.assertTrue(all(not s.is_alive for s in r.raw.sensors))
++
++    def test_05_wrong_mount_plan_rejected_before_normal(self):
++        from autonomy.adapters.scenario_sensors import front_specs
++        def wrong(corners):
++            out=front_specs(corners);out['rgb']=((1.7,0.,2.),out['rgb'][1]);return out
++        with patch('autonomy.adapters.scenario_sensors.front_specs',wrong):
++            r=Rig(session='offline-reject-mount')
++        try:
++            self.assertIn('P1C_CAMERA_BODY_STATIC_BINDING',r.loop.termination.request['reason'])
++            self.assertEqual(0,r.boundary.normal_requests)
++        finally:r.close()
++
++    def test_06_previous_session_or_world_rejected(self):
++        r=Rig(session='offline-scope-read')
++        try:
++            original=r.phase.binding
++            for changes in ({'session_id':'old-session'},{'world_id':999}):
++                r.phase.binding=replace(original,**changes)
++                with self.assertRaisesRegex(RuntimeError,'P1C_SENSOR_SESSION_WORLD_BINDING'):
++                    r.loop.lease.read(SimulationClock(r.raw.frame*.05,r.raw.frame))
++            r.phase.binding=original
++        finally:r.close()
++
++    def test_07_wrong_packet_source_aborts_and_never_resumes(self):
++        r=Rig(session='offline-source-fault')
++        try:
++            r.raw.emit(r.signals);lease=r.loop.lease
++            rows=[lease.front_queue.get_nowait() for _ in range(2)]
++            for kind,p in rows:
++                if kind=='rgb':p=replace(p,stamp=replace(p.stamp,source=Source.GROUND_TRUTH))
++                lease.front_queue.put_nowait((kind,p))
++            before=len(r.core.service.endpoint.step_counts)
++            r.loop.step()
++            self.assertIsNotNone(r.loop.termination.request)
++            self.assertTrue(r.phase.guard.fault.is_set())
++            self.assertEqual(before,len(r.core.service.endpoint.step_counts))
++            for _ in range(2):self.assertEqual(0,r.loop.step().throttle)
++            self.assertEqual(before,len(r.core.service.endpoint.step_counts))
++        finally:r.close()
++
++    def test_08_positive_before_first_remote_readback_is_blocked(self):
++        r=Rig(session='offline-pre-readback')
++        try:
++            r.boundary.sensor_flow_brake_confirmed=False;n=len(r.raw.ego.commands)
++            with self.assertRaisesRegex(ValueError,'P1C_FIRST_REMOTE_BRAKE_REQUIRED'):
++                r.boundary.step(NS(throttle=.1,brake=0.),None,None,SimulationClock(r.raw.frame*.05,r.raw.frame),{},ready=True)
++            self.assertEqual(n,len(r.raw.ego.commands))
++        finally:r.close()
++
++if __name__=='__main__':unittest.main()

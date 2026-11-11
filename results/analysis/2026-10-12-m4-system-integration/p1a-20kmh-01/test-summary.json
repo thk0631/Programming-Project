@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "unique_checks": 18,
+  "python_unique": 13,
+  "powershell_unique": 5,
+  "new_python": 10,
+  "reused_selected_low_speed_regressions": 3,
+  "total_reported_test_attempts": 21,
+  "first_python": {
+    "count": 12,
+    "passed": 9,
+    "failed": 1,
+    "errors": 2,
+    "log": "focused-first.log"
+  },
+  "corrected_fixture": {
+    "count": 3,
+    "passed": 3,
+    "log": "focused-fixture-corrected.log",
+    "operational_change_for_fixture_errors": false
+  },
+  "extra_sr_factory": {
+    "count": 1,
+    "passed": 1,
+    "log": "focused-sr-factory.log"
+  },
+  "powershell": "powershell-entry-checks.json",
+  "prior_30_not_rerun": true,
+  "fixture_errors": [
+    "synthetic first normal position moved before initial placement check",
+    "synthetic 30m teleport exceeded existing route projection hint window"
+  ],
+  "environment_inspection_errors": [
+    "restricted TCP listener read denied; same read allowed by formal tool permission",
+    "read-only WSL list Replace(char,empty) overload corrected to string; no operating source change"
+  ],
+  "actual": "NOT_RUN",
+  "synthetic_positions_not_physics": true
+}

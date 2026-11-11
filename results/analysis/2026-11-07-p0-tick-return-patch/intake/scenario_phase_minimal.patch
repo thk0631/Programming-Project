@@ -1,0 +1,22 @@
+--- a/src/autonomy/adapters/scenario_phase.py
++++ b/src/autonomy/adapters/scenario_phase.py
+@@ -746,6 +746,19 @@
+     @latched_transition
+     def tick_returned(self,port,frame):
+         with self.guard.lock:
++            if self.inflight and self.inflight[2]=='NORMAL' and not self.guard.fault.is_set():
++                try:self.guard._check()
++                except RuntimeError:
++                    # A native return can be known without a verified World snapshot.
++                    # Check the local deadline before starting a new settings RPC.
++                    sent=self.inflight
++                    if port is self.world and self.tick_native_started and frame==sent[1].frame+1:
++                        self.inflight=None;self.tick_native_started=False
++                        self.stage='ABORT_RETURNED'
++                        self._event('LATE_NORMAL_RETURN_SNAPSHOT_NOT_VERIFIED',
++                                    observed_s=self.guard.monotonic(),returned_frame=frame)
++                        return
++                    raise
+             if self.inflight and self.inflight[2]=='NORMAL' and self.guard.fault.is_set():
+                 try:self._brake_check_locked()
+                 except RuntimeError:

@@ -1,0 +1,43 @@
+--- start-uncommitted/src/autonomy/adapters/generated_route.py
++++ final-uncommitted/src/autonomy/adapters/generated_route.py
+@@ -183,8 +183,13 @@
+     from ..m3_signal import ColorPolicy
+     from ..scenario_signal import PreparedSignalPlan,PROFILE as SIGNAL
+     d=copy.deepcopy(selected)
+-    if d.get('signal_coverage')!='SYNTHETIC_OFFLINE_BOUND':
++    if d.get('signal_coverage')=='SAVED_EVIDENCE_OFFLINE_BOUND':
++        from .generated_route_binding import SavedRouteBinder
++        SavedRouteBinder(Path(__file__).resolve().parents[3],xodr_path).validate_selection(d)
++    elif d.get('signal_coverage')!='SYNTHETIC_OFFLINE_BOUND':
+         raise ValueError('MAP_ROUTE_SIGNAL_BINDING_REQUIRED')
++    elif 'evidence_binding' in d or 'saved_route_binding' in d.get('vehicle_config',{}):
++        raise ValueError('ROUTE_EVIDENCE_COVERAGE_DOWNGRADE')
+     document=d['document']
+     router=SavedMapRouter(xodr_path,expected_sha256=document['xodr_sha256'])
+     router.verify(document)
+--- start-uncommitted/src/autonomy/scenario_turns.py
++++ final-uncommitted/src/autonomy/scenario_turns.py
+@@ -167,12 +167,21 @@
+     def __init__(self, *, document, stationary_actor, vehicle_config, signal_plan,
+                  signal_coverage):
+         if (document.get('map')!='Town02' or not document.get('xodr_sha256')
+-                or signal_coverage!='SYNTHETIC_OFFLINE_BOUND' or signal_plan is None):
++                or signal_coverage not in ('SYNTHETIC_OFFLINE_BOUND','SAVED_EVIDENCE_OFFLINE_BOUND') or signal_plan is None):
+             raise ValueError('MAP_ROUTE_SIGNAL_BINDING_REQUIRED')
+         if vehicle_config.get('window_s')!=120. or vehicle_config.get('dt_s')!=.05:
+             raise ValueError('MAP_ROUTE_FINITE_WINDOW_REQUIRED')
++        if signal_coverage=='SAVED_EVIDENCE_OFFLINE_BOUND':
++            proof=vehicle_config.get('saved_route_binding',{})
++            if (proof.get('status')!='BOUND_STATIC_OFFLINE' or proof.get('issues')!=[]
++                    or proof.get('actual')!='NOT_RUN' or proof.get('runtime_binding')!='RUNTIME_REBIND_REQUIRED'
++                    or proof.get('map_sha256')!=document['xodr_sha256']
++                    or proof.get('generation_sha256')!=document.get('generation_sha256')
++                    or digest(proof.get('body',{}).get('monitor'))!=digest(stationary_actor)):
++                raise ValueError('MAP_ROUTE_SAVED_EVIDENCE_REQUIRED')
+         self._initialize(MAP_PROFILE,document,stationary_actor,vehicle_config,signal_plan,
+-                         'SAVED_MAP_GEOMETRY_SYNTHETIC_SIGNAL_BINDING_NOT_ACTUAL')
++                         'SAVED_MAP_GEOMETRY_SYNTHETIC_SIGNAL_BINDING_NOT_ACTUAL' if signal_coverage=='SYNTHETIC_OFFLINE_BOUND'
++                         else 'SAVED_MAP_AND_HISTORICAL_STATIC_BINDING_RUNTIME_REBIND_REQUIRED')
+         # A necessary lower bound, not a promise of completion within 120 s.
+         minimum=sum(d/min(20/3.6,a,b) for d,a,b in zip(self.route.lengths,self.caps,self.caps[1:]))
+         if minimum+self.prepared.config['stop_hold_s']>=120.:

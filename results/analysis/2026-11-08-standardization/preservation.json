@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "PRESERVATION_NOT_FUNCTIONAL_TEST",
+  "protected_files": 1967,
+  "protected_changed": [],
+  "baseline_files_preserved": 558,
+  "operating_existing_changed": 6,
+  "operating_unchanged": 331,
+  "operating_added": 1,
+  "final_operating_total": 338,
+  "changed": [
+    "src/autonomy/scenario_signal.py",
+    "src/autonomy/scenario_signal_trial.py",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "src/autonomy/adapters/scenario_diagnostic.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "tests/test_p1c_sensor_flow.py",
+    "tests/test_scenario_hook.py",
+    "tests/test_scenario_local_restart.py",
+    "tests/test_scenario_moving_lead.py",
+    "tests/test_scenario_signal.py"
+  ],
+  "added": [
+    "src/autonomy/sensor_binding.py",
+    "tests/test_sensor_binding.py",
+    "tests/test_sensor_binding_integration.py"
+  ],
+  "original_document_bodies_preserved": {
+    "AGENTS.md": true,
+    "CHATGPT_HANDOFF_V2.md": true,
+    "PROJECT.md": true,
+    "STATUS.md": true,
+    "NEXT_ACTIONS.md": true,
+    "docs/DEVELOPMENT_LOG.md": true,
+    "docs/DECISIONS.md": true
+  },
+  "unchanged_controller_codec_phase": [
+    "src/autonomy/controller.py",
+    "src/autonomy/behavior.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/adapters/scenario_phase_runtime.py"
+  ],
+  "config_and_scripts_unchanged": true,
+  "git_before": {
+    "head": "e905c75dc44f44325c549273e84308286c946217",
+    "branch": "main",
+    "index": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+    "staged": ""
+  },
+  "git_after": {
+    "head": "e905c75dc44f44325c549273e84308286c946217",
+    "branch": "main",
+    "index": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+    "staged": "",
+    "status": " M AGENTS.md\n M CHATGPT_HANDOFF_V2.md\n M NEXT_ACTIONS.md\n M PROJECT.md\n M STATUS.md\n M docs/DECISIONS.md\n M docs/DEVELOPMENT_LOG.md\n M docs/M4_SYSTEM_INTEGRATION_2026-10-12.md\n M experiments/m3_crossing_yield/offline-demo.json\n M scripts/invoke_m4_live3_preparation.ps1\n M scripts/invoke_m4_scenario_session.ps1\n M scripts/m4_live3_delivery.py\n M scripts/m4_rpc_preparation.ps1\n M scripts/m4_scenario_dds_bootstrap.bash\n M scripts/prepare_m4_diagnostics.ps1\n M scripts/run_m4_scenario.py\n M scripts/run_m4_scenario_dds_environment.py\n M src/autonomy/adapters/scenario_actuation.py\n M src/autonomy/adapters/scenario_backend.py\n M src/autonomy/adapters/scenario_bridge.py\n M src/autonomy/adapters/scenario_crossing_scene.py\n M src/autonomy/adapters/scenario_dds.py\n M src/autonomy/adapters/scenario_detector_process.py\n M src/autonomy/adapters/scenario_diagnostic.py\n M src/autonomy/adapters/scenario_live3_authority.py\n M src/autonomy/adapters/scenario_live3_process.py\n M src/autonomy/adapters/scenario_live3_runtime.py\n M src/autonomy/adapters/scenario_phase.py\n M src/autonomy/adapters/scenario_phase_runtime.py\n M src/autonomy/adapters/scenario_ros2_node.py\n M src/autonomy/adapters/scenario_runtime.py\n M src/autonomy/adapters/scenario_sensors.py\n M src/autonomy/adapters/scenario_session.py\n M src/autonomy/adapters/scenario_termination.py\n M src/autonomy/m3_follow.py\n M src/autonomy/ros2_contract.py\n M src/autonomy/scenario_conflict.py\n M tests/check_m4_live3_entry.ps1\n M tests/check_m4_r74_pipeline.py\n M tests/test_scenario_crossing_recovery.py\n M tests/test_scenario_dds_environment.py\n M tests/test_scenario_functional_live3.py\n M tests/test_scenario_hook.py\n M tests/test_scenario_phase_dds.py\n?? config/scenarios/m4_approach_ego_route.json\n?? config/scenarios/m4_driving_ego_route.json\n?? config/scenarios/m4_intersection_approach.json\n?? config/scenarios/m4_intersection_conflict.json\n?? config/scenarios/m4_intersection_crossing.json\n?? config/scenarios/m4_intersection_driving.json\n?? config/scenarios/m4_intersection_ego_route.json\n?? config/scenarios/m4_local_depth_restart.json\n?? config/scenarios/m4_restart_observation.json\n?? config/scenarios/p1d_right_town02_candidate.json\n?? config/scenarios/remote_prepared_endpoint_20kmh_v1.json\n?? config/scenarios/remote_prepared_endpoint_low_speed_v1.json\n?? config/scenarios/remote_prepared_endpoint_v1.json\n?? config/scenarios/remote_prepared_turns_v1.json\n?? config/scenarios/remote_route_signal_live10_v1.json\n?? config/scenarios/remote_route_signal_v1.json\n?? config/scenarios/remote_straight_moving_lead_live10_v1.json\n?? config/scenarios/remote_straight_moving_lead_v1.json\n?? docs/DEVELOPMENT_WORKFLOW_NOV2026.md\n?? docs/NOV2026_DELIVERY_PLAN.md\n?? docs/PROJECT_HANDOFF_2026-11-06.md\n?? docs/PROJECT_HANDOFF_2026-11-08.md\n?? docs/PROJECT_RESUME_2026-11-06.md\n?? docs/R85_PAUSE_VERIFICATION_2026-11-06.md\n?? src/autonomy/adapters/intersection_object_tracks.py\n?? src/autonomy/adapters/intersection_path_observations.py\n?? src/autonomy/adapters/intersection_surface_motion.py\n?? src/autonomy/adapters/restart_depth.py\n?? src/autonomy/adapters/restart_observations.py\n?? src/autonomy/adapters/scenario_approach_scene.py\n?? src/autonomy/adapters/scenario_driving_scene.py\n?? src/autonomy/adapters/scenario_endpoint_runtime.py\n?? src/autonomy/adapters/scenario_intersection_scene.py\n?? src/autonomy/adapters/scenario_moving_lead_runtime.py\n?? src/autonomy/adapters/scenario_restart_scene.py\n?? src/autonomy/adapters/scenario_signal_trial.py\n?? src/autonomy/adapters/scenario_turn_geometry.py\n?? src/autonomy/intersection_driving.py\n?? src/autonomy/scenario_approach.py\n?? src/autonomy/scenario_driving.py\n?? src/autonomy/scenario_endpoint.py\n?? src/autonomy/scenario_intersection.py\n?? src/autonomy/scenario_local_restart.py\n?? src/autonomy/scenario_moving_lead.py\n?? src/autonomy/scenario_restart.py\n?? src/autonomy/scenario_signal.py\n?? src/autonomy/scenario_signal_trial.py\n?? src/autonomy/scenario_turns.py\n?? src/autonomy/sensor_binding.py\n?? tests/check_p1a_20kmh_entry.ps1\n?? tests/check_p1a_diagnostics_path.ps1\n?? tests/check_p1a_live_entry.ps1\n?? tests/check_p1c_live_entry.ps1\n?? tests/check_p1e_live_entry.ps1\n?? tests/fixtures/r85_first_signal_estimate.json\n?? tests/test_intersection_driving.py\n?? tests/test_intersection_driving_connection.py\n?? tests/test_intersection_driving_integration.py\n?? tests/test_intersection_signal_connection.py\n?? tests/test_p1c_sensor_flow.py\n?? tests/test_phase_return_pre_rpc_deadline.py\n?? tests/test_r85_c03_boundaries.py\n?? tests/test_r85_c04_depth_diagnostics.py\n?? tests/test_r85_c06_depth_candidate.py\n?? tests/test_restart_lamp_interior.py\n?? tests/test_restart_observations.py\n?? tests/test_scenario_approach.py\n?? tests/test_scenario_approach_boundary.py\n?? tests/test_scenario_crossing_motion.py\n?? tests/test_scenario_endpoint_20kmh.py\n?? tests/test_scenario_endpoint_live_entry.py\n?? tests/test_scenario_intersection.py\n?? tests/test_scenario_local_restart.py\n?? tests/test_scenario_moving_lead.py\n?? tests/test_scenario_moving_lead_live_entry.py\n?? tests/test_scenario_prepared_endpoint.py\n?? tests/test_scenario_restart.py\n?? tests/test_scenario_signal.py\n?? tests/test_scenario_signal_body_geometry.py\n?? tests/test_scenario_signal_live_entry.py\n?? tests/test_scenario_turns.py\n?? tests/test_sensor_binding.py\n?? tests/test_sensor_binding_integration.py\n",
+    "locks": []
+  },
+  "actual": "NOT_RUN",
+  "old_preparation_preserved": true
+}

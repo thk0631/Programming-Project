@@ -1,0 +1,33 @@
+{
+  "Action": "Apply",
+  "Events": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-02\\early\\admin-apply-events.jsonl",
+  "ProcessId": 16784,
+  "MutationStarted": false,
+  "ExitCode": 1,
+  "LastStage": "PRE_CHANGE_PROCESS_PORT_GUARD",
+  "EndedUTC": "2026-11-09T23:33:08.3965362+00:00",
+  "StartedUTC": "2026-11-09T23:33:08.2905582+00:00",
+  "RunId": "offline-admin",
+  "Stderr": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-02\\early\\admin-apply-stderr.log",
+  "Stdout": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-02\\early\\admin-apply-stdout.log",
+  "FirstError": {
+    "Message": "FIRST_GUARD_ERROR",
+    "ExceptionType": "System.InvalidOperationException",
+    "FullyQualifiedErrorId": "FIRST_GUARD_ERROR",
+    "Category": "OperationStopped: (:) [], InvalidOperationException",
+    "Stage": "PRE_CHANGE_PROCESS_PORT_GUARD",
+    "ScriptName": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1",
+    "Line": 50,
+    "Position": "At C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1:50 char:2\r\n+  throw [InvalidOperationException]::new('FIRST_GUARD_ERROR',[Argument …\r\n+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "ScriptStackTrace": "at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 50\r\nat Invoke-M4AdminLogged, <No file>: line 11\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 45",
+    "ErrorRecord": "\r\nPSMessageDetails      : \r\nException             : System.InvalidOperationException: FIRST_GUARD_ERROR\r\n                         ---> System.ArgumentException: INNER_DETAIL\r\n                           --- End of inner exception stack trace ---\r\nTargetObject          : \r\nCategoryInfo          : OperationStopped: (:) [], InvalidOperationException\r\nFullyQualifiedErrorId : FIRST_GUARD_ERROR\r\nErrorDetails          : \r\nInvocationInfo        : System.Management.Automation.InvocationInfo\r\nScriptStackTrace      : at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 50\r\n                        at Invoke-M4AdminLogged, <No file>: line 11\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 45\r\nPipelineIterationInfo : {}\r\n\r\n",
+    "InnerExceptions": [
+      {
+        "Message": "INNER_DETAIL",
+        "StackTrace": null,
+        "Type": "System.ArgumentException"
+      }
+    ],
+    "MutationStarted": false
+  }
+}

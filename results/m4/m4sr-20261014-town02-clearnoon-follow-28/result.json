@@ -1,0 +1,104 @@
+{
+  "run_id": "m4sr-20261014-town02-clearnoon-follow-28",
+  "status": "RUNTIME_COMPLETED_PENDING_EXTERNAL_CLEANUP",
+  "runtime_parser": "PASS",
+  "actual_driving": "EXERCISED",
+  "ros2_in_control_path": false,
+  "errors": [],
+  "pacing_scope": "SR manager ticks after world preparation; official initialization/batch ticks are not claimed paced",
+  "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "ports": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "official_runner_return": true,
+  "remaining_actors": {
+    "vehicle.*": [],
+    "walker.*": [],
+    "sensor.*": []
+  },
+  "all_new_actor_cleanup": {
+    "status": "PASS",
+    "remaining_new_actors": [],
+    "world_id": 17474855519469859596,
+    "automatic_destroy": false
+  },
+  "weather_precheck": {
+    "status": "PASS",
+    "classification": "ENVIRONMENT_PRECHECK",
+    "reason": null,
+    "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+  },
+  "normal_frames": 191,
+  "follow_termination": {
+    "reason": "NORMAL_STOP_CANDIDATE",
+    "clock": {
+      "timestamp_s": 273.31983134895563,
+      "frame": 112890
+    },
+    "follow_active_start": {
+      "timestamp_s": 265.16983122751117,
+      "frame": 112727
+    },
+    "elapsed_follow_s": 8.150000121444464,
+    "brake_confirmed": true,
+    "error": null,
+    "status": "NORMAL_STOP_CANDIDATE",
+    "follow": "EXERCISED"
+  },
+  "pending_evaluation": {
+    "status": "NOT_PASSED",
+    "checks": {
+      "criteria_approved": true,
+      "approached": true,
+      "moving": true,
+      "stop_hold": true,
+      "no_errors": true,
+      "has_samples": true,
+      "owned_sensors_clean": true,
+      "scenario_actors_clean": true,
+      "world_restored": true,
+      "runner_exit_ok": false,
+      "server_exit_ok": false,
+      "ports_released": false,
+      "no_gt_safety_intervention": true,
+      "normal_commands_confirmed": true,
+      "no_readback_errors": true,
+      "final_brake_confirmed": true,
+      "no_abort": true,
+      "no_application_errors": true,
+      "initial_gap_confirmed": true,
+      "collision_sensors_clean": true,
+      "final_gap_within_confirmed_range": true
+    },
+    "errors": [],
+    "hold": {
+      "criterion": "elapsed_time_v1",
+      "required_s": 1.0,
+      "samples": 21,
+      "first_timestamp": 272.2698313333094,
+      "last_timestamp": 273.2698313482106,
+      "duration_s": 1.0000000149011612,
+      "sample_count_20_pass": true,
+      "elapsed_time_pass": true,
+      "status": "PASS",
+      "consecutive_stop_samples": 21,
+      "stop_start_timestamp_s": 272.2698313333094,
+      "stop_end_timestamp_s": 273.2698313482106,
+      "stop_hold_duration_s": 1.0000000149011612,
+      "time_tolerance_s": 1.141309269314661e-13
+    },
+    "scope": "EVALUATION_ONLY; supplied evidence must be actual to claim actual PASS",
+    "supervisor_interventions": [],
+    "application_errors": []
+  },
+  "worker_cleanup": {
+    "session_id": "m4sr-20261014-town02-clearnoon-follow-28",
+    "pid": 484,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "world_restored": true
+}

@@ -1,0 +1,22 @@
+{
+  "classification": "CONFIRMED",
+  "event": {
+    "utc": "2026-11-03T04:29:42.298365+00:00",
+    "monotonic_ns": 334585950503,
+    "pid": 501,
+    "thread_id": 501,
+    "stage": "OFFICIAL_SR_CROSSING_PARAMETER_RELEASE",
+    "state": "FAILED",
+    "error": "TypeError:LifecycleJournal.record() got multiple values for argument 'state'"
+  },
+  "frame": 115043,
+  "execution_source": "pre-execution-snapshot-final/src/autonomy/adapters/scenario_runtime.py",
+  "function": "runner_type.IntegratedRunner._prepare_ego_vehicles.release_crossing",
+  "line": 622,
+  "cause": "LifecycleJournal.record(stage,state,**details) receives positional OBSERVED plus **proof containing signal state=Green. Python raises before provider.update_osc_global_params.",
+  "expected_observation": "green with sufficient remaining time",
+  "release_value": "0",
+  "target_action": "INVALID_NOT_STARTED",
+  "repair": "post-actual signal=proof nested field; production callback plus actual journal regression FAIL before, PASS after",
+  "retry": 0
+}

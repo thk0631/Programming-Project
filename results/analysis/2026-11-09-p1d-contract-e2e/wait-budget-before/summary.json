@@ -1,0 +1,22 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-p1d-contract-e2e/run_offline_checks.py",
+    "wait-budget-before",
+    "test_p1d_sensor_flow.FlowTests.test_signal_wait_within_profile_window_does_not_exhaust_collector"
+  ],
+  "tests_run": 1,
+  "success": false,
+  "elapsed_wall_s": 33.14100000000326,
+  "outcomes": [
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_signal_wait_within_profile_window_does_not_exhaust_collector",
+      "status": "FAIL"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "turn_flow_summary": []
+}

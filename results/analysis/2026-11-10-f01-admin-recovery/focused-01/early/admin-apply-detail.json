@@ -1,0 +1,33 @@
+{
+  "RunId": "offline-admin",
+  "Stdout": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stdout.log",
+  "ExitCode": 1,
+  "StartedUTC": "2026-11-09T23:32:37.0161424+00:00",
+  "MutationStarted": false,
+  "Stderr": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stderr.log",
+  "Events": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-events.jsonl",
+  "Action": "Apply",
+  "EndedUTC": "2026-11-09T23:32:37.0976725+00:00",
+  "LastStage": "CHILD_ENTRY",
+  "ProcessId": 14520,
+  "FirstError": {
+    "Message": "Exception calling \"Open\" with \"2\" argument(s): \"파일 이름, 디렉터리 이름 또는 볼륨 레이블 구문이 잘못되었습니다. : 'C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stdout.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stderr.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-events.jsonl'.\"",
+    "ExceptionType": "System.Management.Automation.MethodInvocationException",
+    "FullyQualifiedErrorId": "IOException",
+    "Category": "NotSpecified: (:) [], MethodInvocationException",
+    "Stage": "CHILD_ENTRY",
+    "ScriptName": "",
+    "Line": 9,
+    "Position": "At line:9 char:92\r\n+ … ts.jsonl')){[IO.File]::Open($name,[IO.FileMode]::CreateNew).Dispose() …\r\n+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "ScriptStackTrace": "at Invoke-M4AdminLogged, <No file>: line 9\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 45",
+    "ErrorRecord": "\r\nPSMessageDetails      : \r\nException             : System.Management.Automation.MethodInvocationException: Exception calling \"Open\" with \"2\" argument(s): \"파일 이름, 디렉터리 이름 또는 볼륨 레이블 구문이 잘못되었습니다. : 'C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stdout.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stderr.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-events.jsonl'.\"\r\n                         ---> System.IO.IOException: 파일 이름, 디렉터리 이름 또는 볼륨 레이블 구문이 잘못되었습니다. : 'C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stdout.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stderr.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-events.jsonl'.\r\n                           at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n                           at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n                           at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n                           at CallSite.Target(Closure, CallSite, Type, Object, FileMode)\r\n                           --- End of inner exception stack trace ---\r\n                           at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n                           at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n                           at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n                           at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\nTargetObject          : \r\nCategoryInfo          : NotSpecified: (:) [], MethodInvocationException\r\nFullyQualifiedErrorId : IOException\r\nErrorDetails          : \r\nInvocationInfo        : System.Management.Automation.InvocationInfo\r\nScriptStackTrace      : at Invoke-M4AdminLogged, <No file>: line 9\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 45\r\nPipelineIterationInfo : {}\r\n\r\n",
+    "InnerExceptions": [
+      {
+        "StackTrace": "   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at CallSite.Target(Closure, CallSite, Type, Object, FileMode)",
+        "Message": "파일 이름, 디렉터리 이름 또는 볼륨 레이블 구문이 잘못되었습니다. : 'C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stdout.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-stderr.log C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-01\\early\\admin-apply-events.jsonl'.",
+        "Type": "System.IO.IOException"
+      }
+    ],
+    "MutationStarted": false
+  }
+}

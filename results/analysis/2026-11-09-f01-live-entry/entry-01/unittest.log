@@ -1,0 +1,16 @@
+test_official_live_entry_complete (test_f01_live_entry.EntryTests.test_official_live_entry_complete) ... ok
+test_exact_profile_and_saved_map_xosc (test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc) ... FAIL
+
+======================================================================
+FAIL: test_exact_profile_and_saved_map_xosc (test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_live_entry.py", line 95, in test_exact_profile_and_saved_map_xosc
+    self.assertIsNotNone(wp);self.assertFalse(wp.is_junction)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 2 tests in 10.989s
+
+FAILED (failures=1)

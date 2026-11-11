@@ -1,0 +1,184 @@
+{
+  "status": "AVAILABLE_SAVED_PATH_RISK_REGRESSION_PASS_WITH_IDENTITY_UNKNOWN",
+  "runs": [
+    {
+      "run_id": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809",
+      "label": "live06-4s",
+      "frames": 464,
+      "first_frame": 116341,
+      "last_frame": 116804,
+      "sensor_path_risk_frames": 62,
+      "unsafe_release_on_measured_risk": [],
+      "first_release": {
+        "frame": 116801,
+        "target_mps": 0.05,
+        "command": {
+          "steer": 0.00046575023191666655,
+          "throttle": 0.027950000000000003,
+          "brake": 0.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 291.1064452677965,
+            "frame": 116801,
+            "valid": true
+          }
+        },
+        "recorded_gt_far_side": true,
+        "recorded_physical_one_second_stop": true
+      },
+      "released_frames": 4,
+      "last_reason": "LAST_VALID_STATIC_4S_CURRENT_PATH_CONFIRMED",
+      "max_absence_s": 4.6500000692903996,
+      "labels": {
+        "NO_ADOPTED_PERSON_CLASSIFICATION_IDENTITY_UNKNOWN": 210,
+        "UNKNOWN_PERSON_LOCATION": 5,
+        "MEASURED_PATH_RISK_IDENTITY_NOT_INFERRED": 62,
+        "MEASURED_CANDIDATES_OUTSIDE_PATH": 187
+      },
+      "reasons": {
+        "NO_LAST_VALID_PERSON_POSITION": 74,
+        "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN": 188,
+        "CONFIDENT_PERSON_DETECTED_TIMER_RESET": 102,
+        "WAITING_4S_SIMULATION_ABSENCE": 86,
+        "LAST_VALID_STATIC_4S_CURRENT_PATH_CONFIRMED": 14
+      },
+      "filtered_candidates": 36666,
+      "legacy_blank_old_comparator": "EXCLUDED_FROM_BEFORE_AFTER_CLAIMS; USE_ARCHIVED_4S_RESULTS",
+      "truth_limit": "Confidence is not person identity. No exhaustively annotated real low-confidence pedestrian/background set."
+    },
+    {
+      "run_id": "m4sr-live3-48f735d6ef4d429886d67ec2b09cca9e",
+      "label": "live04",
+      "frames": 554,
+      "first_frame": 116579,
+      "last_frame": 117132,
+      "sensor_path_risk_frames": 61,
+      "unsafe_release_on_measured_risk": [],
+      "first_release": null,
+      "released_frames": 0,
+      "last_reason": "CONFIDENT_PERSON_DETECTED_TIMER_RESET",
+      "max_absence_s": 3.5500000528991222,
+      "labels": {
+        "NO_ADOPTED_PERSON_CLASSIFICATION_IDENTITY_UNKNOWN": 104,
+        "UNKNOWN_PERSON_LOCATION": 4,
+        "MEASURED_PATH_RISK_IDENTITY_NOT_INFERRED": 61,
+        "MEASURED_CANDIDATES_OUTSIDE_PATH": 385
+      },
+      "reasons": {
+        "NO_LAST_VALID_PERSON_POSITION": 74,
+        "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN": 167,
+        "CONFIDENT_PERSON_DETECTED_TIMER_RESET": 313
+      },
+      "filtered_candidates": 53545,
+      "legacy_blank_old_comparator": "EXCLUDED_FROM_BEFORE_AFTER_CLAIMS; USE_ARCHIVED_4S_RESULTS",
+      "truth_limit": "Confidence is not person identity. No exhaustively annotated real low-confidence pedestrian/background set."
+    },
+    {
+      "run_id": "m4sr-live3-69adc78ee1a344d9901827464ec681fa",
+      "label": "live05",
+      "frames": 1173,
+      "first_frame": 103588,
+      "last_frame": 104760,
+      "sensor_path_risk_frames": 61,
+      "unsafe_release_on_measured_risk": [],
+      "first_release": null,
+      "released_frames": 0,
+      "last_reason": "CONFIDENT_PERSON_DETECTED_TIMER_RESET",
+      "max_absence_s": 3.5500000528991222,
+      "labels": {
+        "NO_ADOPTED_PERSON_CLASSIFICATION_IDENTITY_UNKNOWN": 111,
+        "UNKNOWN_PERSON_LOCATION": 3,
+        "MEASURED_PATH_RISK_IDENTITY_NOT_INFERRED": 61,
+        "MEASURED_CANDIDATES_OUTSIDE_PATH": 998
+      },
+      "reasons": {
+        "NO_LAST_VALID_PERSON_POSITION": 74,
+        "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN": 178,
+        "CONFIDENT_PERSON_DETECTED_TIMER_RESET": 921
+      },
+      "filtered_candidates": 89268,
+      "legacy_blank_old_comparator": "EXCLUDED_FROM_BEFORE_AFTER_CLAIMS; USE_ARCHIVED_4S_RESULTS",
+      "truth_limit": "Confidence is not person identity. No exhaustively annotated real low-confidence pedestrian/background set."
+    },
+    {
+      "run_id": "m4sr-live3-6075b106a94e44338b65035ed2f03dae",
+      "label": "road12-postresume",
+      "frames": 583,
+      "first_frame": 116155,
+      "last_frame": 116737,
+      "sensor_path_risk_frames": 76,
+      "unsafe_release_on_measured_risk": [],
+      "first_release": null,
+      "released_frames": 0,
+      "last_reason": "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN",
+      "max_absence_s": 7.500000111758709,
+      "labels": {
+        "NO_ADOPTED_PERSON_CLASSIFICATION_IDENTITY_UNKNOWN": 282,
+        "MEASURED_PATH_RISK_IDENTITY_NOT_INFERRED": 76,
+        "MEASURED_CANDIDATES_OUTSIDE_PATH": 209,
+        "UNKNOWN_PERSON_LOCATION": 16
+      },
+      "reasons": {
+        "NO_LAST_VALID_PERSON_POSITION": 27,
+        "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN": 556
+      },
+      "filtered_candidates": 40493,
+      "legacy_blank_old_comparator": "EXCLUDED_FROM_BEFORE_AFTER_CLAIMS; USE_ARCHIVED_4S_RESULTS",
+      "truth_limit": "Confidence is not person identity. No exhaustively annotated real low-confidence pedestrian/background set."
+    },
+    {
+      "run_id": "m4sr-live3-8a7b66a86d6840f3a3cdcbf98d222361",
+      "label": "road12-success",
+      "frames": 547,
+      "first_frame": 109768,
+      "last_frame": 110314,
+      "sensor_path_risk_frames": 76,
+      "unsafe_release_on_measured_risk": [],
+      "first_release": null,
+      "released_frames": 0,
+      "last_reason": "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN",
+      "max_absence_s": 5.4000000804662704,
+      "labels": {
+        "NO_ADOPTED_PERSON_CLASSIFICATION_IDENTITY_UNKNOWN": 246,
+        "MEASURED_PATH_RISK_IDENTITY_NOT_INFERRED": 76,
+        "MEASURED_CANDIDATES_OUTSIDE_PATH": 199,
+        "UNKNOWN_PERSON_LOCATION": 26
+      },
+      "reasons": {
+        "NO_LAST_VALID_PERSON_POSITION": 27,
+        "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN": 520
+      },
+      "filtered_candidates": 39454,
+      "legacy_blank_old_comparator": "EXCLUDED_FROM_BEFORE_AFTER_CLAIMS; USE_ARCHIVED_4S_RESULTS",
+      "truth_limit": "Confidence is not person identity. No exhaustively annotated real low-confidence pedestrian/background set."
+    },
+    {
+      "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+      "label": "road12-depth-failure",
+      "frames": 563,
+      "first_frame": 114191,
+      "last_frame": 114753,
+      "sensor_path_risk_frames": 12,
+      "unsafe_release_on_measured_risk": [],
+      "first_release": null,
+      "released_frames": 0,
+      "last_reason": "NO_LAST_VALID_PERSON_POSITION",
+      "max_absence_s": 28.000000417232513,
+      "labels": {
+        "NO_ADOPTED_PERSON_CLASSIFICATION_IDENTITY_UNKNOWN": 551,
+        "MEASURED_PATH_RISK_IDENTITY_NOT_INFERRED": 12
+      },
+      "reasons": {
+        "NO_LAST_VALID_PERSON_POSITION": 563
+      },
+      "filtered_candidates": 41969,
+      "legacy_blank_old_comparator": "EXCLUDED_FROM_BEFORE_AFTER_CLAIMS; USE_ARCHIVED_4S_RESULTS",
+      "truth_limit": "Confidence is not person identity. No exhaustively annotated real low-confidence pedestrian/background set."
+    }
+  ],
+  "frames": 3884,
+  "false_person_classification_labels": "UNKNOWN_NOT_INFERRED_FROM_LOW_CONFIDENCE",
+  "unsafe_release_on_measured_path_risk": 0,
+  "scope": "COUNTERFACTUAL_RECOMPUTED_TARGETS_NOT_NEW_PHYSICS",
+  "limitation": "Road12 historical actual completion is preserved; new conservative 4s policy does not reproduce it with unresolved trusted tracks."
+}

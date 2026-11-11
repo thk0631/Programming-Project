@@ -1,0 +1,242 @@
+{
+  "trial": 1,
+  "run_id": "m4sr-live3-c706cc96f62e4a0484037a6d3c24cb49",
+  "status": "ACTUAL_NOT_PASSED",
+  "runtime_status": "FAILED_OR_INCOMPLETE",
+  "errors": [
+    "CONFLICT_STOP_EVIDENCE_NOT_COMPLETE",
+    "APPROACH_RISK_STOP_NOT_CONFIRMED"
+  ],
+  "termination_reason": "SAFETY_ABORT:RuntimeError:CYCLE_DEADLINE",
+  "normal_cycles": 979,
+  "controller_steps": 979,
+  "step_once": true,
+  "consumes": 979,
+  "normal_apply": 979,
+  "normal_readbacks": 979,
+  "phase_ack": 2937,
+  "normal_frame_field_includes_bootstrap": 1008,
+  "depth": {
+    "fov": 120.0,
+    "width": 640,
+    "height": 480,
+    "pose_pass": 981,
+    "pose_fail": 0,
+    "calibration_states": {
+      "null": 1,
+      "CALIBRATING": 2,
+      "CALIBRATED": 978
+    },
+    "space": {
+      "null": 1,
+      "SPACE_CLEAR": 980
+    },
+    "raw_files": 981,
+    "first_calibrated": {
+      "timestamp_s": 266.7725235335529,
+      "frame": 117639
+    }
+  },
+  "local_restart": {
+    "status": "NOT_PASSED",
+    "first_moving_risk": {
+      "frame": 117721,
+      "timestamp_s": 270.87252359464765,
+      "sensor_speed_mps": 0.5264322449847191,
+      "gt_speed_mps": 0.5059604678339018,
+      "gt_progress_m": 4.500930916951252,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "reason": "CONFLICT_RISK_STOP",
+      "stop_latch": null,
+      "restart": {
+        "profile": "intersection_local_depth_restart_v1",
+        "state": "YIELD_HOLD",
+        "hard_stop": null,
+        "risk_seen": true,
+        "release_count": 0,
+        "clear_frames": [],
+        "start_progress_m": null,
+        "global_clearance": false,
+        "local_permission_sha256": "cd5c0e3f7fbb22b198b0f4eebb8fe4e26d3f7f8664079e72804bef7a5ffcacb1",
+        "sensor_progress_m": 4.500930920673419,
+        "sensor_lateral_m": 0.001356963029208512,
+        "sensor_heading_error_rad": 0.0006035994660358313,
+        "available_m": 8.215054248526162,
+        "required_m": 6.3,
+        "geometry_valid": true
+      },
+      "fresh_risk": true
+    },
+    "release": {
+      "frame": 117908,
+      "timestamp_s": 280.2225237339735,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "gt_progress_m": 4.506210455387148,
+      "throttle": 0.16770000000000002,
+      "brake": 0.0,
+      "reason": "R84_RESTART_LIMITED",
+      "stop_latch": null,
+      "restart": {
+        "profile": "intersection_local_depth_restart_v1",
+        "state": "RESTART_LIMITED",
+        "hard_stop": null,
+        "risk_seen": true,
+        "release_count": 1,
+        "clear_frames": [
+          117906,
+          117907,
+          117908
+        ],
+        "start_progress_m": 4.50621045902381,
+        "global_clearance": false,
+        "local_permission_sha256": "86ac4dd4bb5ba34d2a7874856eee43c3b15adf2e17e1b8cb59a3afa958869317",
+        "sensor_progress_m": 4.50621045902381,
+        "sensor_lateral_m": 0.0013259893040970564,
+        "sensor_heading_error_rad": 0.0008267592560748938,
+        "available_m": 8.209774710175768,
+        "required_m": 6.3,
+        "geometry_valid": true
+      },
+      "fresh_risk": false
+    },
+    "restart_distance_m": 0.004623413069656301,
+    "stop_hold_s": 35.150000523775816,
+    "positive_normal_commands": 87,
+    "confirmed_samples": 979,
+    "max_speed_mps": 0.7340200755568907,
+    "global_clearance": false
+  },
+  "approach_to_risk_m": 1.5009309053970314,
+  "approach_until_release_m": 1.5062104438329271,
+  "restart_max_speed_mps": 0.07225606562273079,
+  "overall_max_speed_kmh": 2.642472272004807,
+  "final_stopline_margin_m": 9.46438652880342,
+  "final_design_boundary_margin_m": 8.46438652880342,
+  "npc": {
+    "status": "PASS",
+    "displacement_m": 27.433273342995527,
+    "distance_travelled_m": 27.43327512775923,
+    "max_target_speed_mps": 2.7675971089394946,
+    "first_motion_frame": 117651,
+    "first_motion_timestamp_s": 267.3725235424936,
+    "junction_entry_frame": 117661,
+    "junction_exit_frame": 117879,
+    "conflict_zone_frame": 117738,
+    "legal_green_entry": true,
+    "continuous_path": true,
+    "complete_traversal": true,
+    "motion_elapsed_s": 11.400000169873238,
+    "role": "INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY"
+  },
+  "timing": {
+    "clock_domain": "SAME_SR_PROCESS_MONOTONIC",
+    "cycles": 979,
+    "max_cycle_ms": 189.1360669999358,
+    "mean_cycle_ms": 94.66685281511826,
+    "violations": 0,
+    "guard_faults": 1,
+    "terminal_or_abort_brake_ms": 23.340474999940852,
+    "brake_kind": "ABORT"
+  },
+  "states": {
+    "ACQUIRE": 1,
+    "APPROACH": 82,
+    "YIELD_HOLD": 100,
+    "WAIT_LOCAL_CLEAR_AND_GREEN": 87,
+    "RESTART_LIMITED": 5,
+    "FINAL_HOLD": 704
+  },
+  "source_freeze": [
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 364.409851077,
+        "status": "PASS",
+        "end_s": 365.787647498
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 703.895157305,
+        "status": "PASS",
+        "end_s": 705.28483972
+      }
+    ],
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 372.449186424,
+        "status": "PASS",
+        "end_s": 373.839909264
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 697.502801679,
+        "status": "PASS",
+        "end_s": 698.91771429
+      }
+    ]
+  ],
+  "cleanup": {
+    "peer_exit": 1,
+    "core_exit": 0,
+    "worker_exit": 0,
+    "worker_forced": false,
+    "server_exit": 0,
+    "forced_termination": false,
+    "peer_context": {
+      "status": "PASS"
+    },
+    "core_context": {
+      "status": "PASS"
+    },
+    "core_io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "new_actors": {
+      "status": "PASS",
+      "remaining_new_actors": [],
+      "world_id": 7442981056493813854,
+      "automatic_destroy": false
+    },
+    "world": "RESTORE_VERIFIED",
+    "world_id": 7442981056493813854,
+    "map_load_calls": 0,
+    "map": true,
+    "settings": true,
+    "weather": true,
+    "observer_position_error_m": 0.0,
+    "observer_angle_error_deg": 0.0,
+    "windows": "RESTORED_READBACK_PASS",
+    "uac_apply_exit": 0,
+    "uac_restore_exit": 0,
+    "holder_exit": 0,
+    "remaining_os": {
+      "processes": [],
+      "ports": []
+    },
+    "wsl_immediate": "Running",
+    "wsl_followup": {
+      "utc": "2026-11-03T11:38:08.9152124+00:00",
+      "exit_code": 0,
+      "text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n"
+    }
+  },
+  "resources": {
+    "wsl": 1,
+    "carla": 1,
+    "sr": 1,
+    "peer": 1,
+    "core": 1,
+    "worker": 1,
+    "uac_apply": 1,
+    "uac_restore": 1
+  },
+  "automatic_retry": 0
+}

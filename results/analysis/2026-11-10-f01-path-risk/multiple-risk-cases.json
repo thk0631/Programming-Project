@@ -1,0 +1,1019 @@
+{
+  "cases": [
+    {
+      "case": "two_outside_released",
+      "clearance": {
+        "run_id": "offline-p1ae-resume20-path-risk-reentry",
+        "session_id": "offline-p1ae-resume20-path-risk-reentry",
+        "world_id": 17,
+        "ego_id": 112,
+        "route_sha256": "2526dd0eebfdb4f1b735fc5f3cec0f05966d8ece163e44a3b0901eddb6786151",
+        "depth": {
+          "sensor_id": "122",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 13.850000000000001,
+            "frame": 277,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 13.850000000000001,
+            "frame": 277,
+            "valid": true
+          }
+        },
+        "depth_sha256": "20001532552c96f6314bf356c39a4d6c196d448d5a22e5aaef13b6a8ed5287e2",
+        "rgb_sha256": "0c660f2bd3eff3150dd0040789abe2291613b9af319df870203d4f77a4913a5f",
+        "progress_m": 23.057989065499417,
+        "visible_distance_m": 26.400000000000002,
+        "person_count": 2,
+        "body_lateral_min_m": -8.903055852126633,
+        "body_lateral_max_m": 8.929383837616719,
+        "body_observed": true,
+        "calibrated": true,
+        "reason": "ALL_PERSON_PATH_ENVELOPES_OBSERVED",
+        "candidates": [
+          {
+            "index": 0,
+            "s_min_m": 42.6999690799372,
+            "s_max_m": 44.799969079937206,
+            "lateral_min_m": 6.897377110772323,
+            "lateral_max_m": 8.929383837616719,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              364.88552566427455,
+              366.5000979543655,
+              388.1212042683367,
+              426.69441802078194
+            ]
+          },
+          {
+            "index": 1,
+            "s_min_m": 44.699990661961166,
+            "s_max_m": 46.79999066196115,
+            "lateral_min_m": -8.903055852126633,
+            "lateral_max_m": -6.939147130245962,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              868.6556103405846,
+              365.90078994427313,
+              889.1504943083992,
+              420.4001198323392
+            ]
+          }
+        ],
+        "path_half_width_m": 1.5
+      }
+    },
+    {
+      "case": "one_reentered_stop",
+      "clearance": {
+        "run_id": "offline-p1ae-resume20-path-risk-reentry",
+        "session_id": "offline-p1ae-resume20-path-risk-reentry",
+        "world_id": 17,
+        "ego_id": 112,
+        "route_sha256": "2526dd0eebfdb4f1b735fc5f3cec0f05966d8ece163e44a3b0901eddb6786151",
+        "depth": {
+          "sensor_id": "122",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 13.950000000000001,
+            "frame": 279,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 13.950000000000001,
+            "frame": 279,
+            "valid": true
+          }
+        },
+        "depth_sha256": "17a160cb06467d31791469799dc2ac2b8cde14a223fe1e83f2210c3c425318fa",
+        "rgb_sha256": "0c660f2bd3eff3150dd0040789abe2291613b9af319df870203d4f77a4913a5f",
+        "progress_m": 23.057989065499417,
+        "visible_distance_m": 18.0,
+        "person_count": 2,
+        "body_lateral_min_m": -8.903055852126633,
+        "body_lateral_max_m": 0.6584506127898391,
+        "body_observed": true,
+        "calibrated": true,
+        "reason": "ALL_PERSON_PATH_ENVELOPES_OBSERVED",
+        "candidates": [
+          {
+            "index": 0,
+            "s_min_m": 42.699966285311675,
+            "s_max_m": 44.79996628531167,
+            "lateral_min_m": -0.6584826386796521,
+            "lateral_max_m": 0.6584506127898391,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              631.6631977474023,
+              366.5000979543655,
+              648.3368022525977,
+              426.69441802078194
+            ]
+          },
+          {
+            "index": 1,
+            "s_min_m": 44.699990661961166,
+            "s_max_m": 46.79999066196115,
+            "lateral_min_m": -8.903055852126633,
+            "lateral_max_m": -6.939147130245962,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              868.6556103405846,
+              365.90078994427313,
+              889.1504943083992,
+              420.4001198323392
+            ]
+          }
+        ],
+        "path_half_width_m": 1.5
+      }
+    }
+  ],
+  "cleanup": {
+    "reason": "SCENARIO_ENDED",
+    "sensors": {
+      "errors": [],
+      "owned_sensor_ids": [
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "sensor_manifest": [
+        {
+          "kind": "gnss",
+          "id": 118,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_lat_bias": "0.0",
+            "noise_lat_stddev": "0.0",
+            "noise_lon_bias": "0.0",
+            "noise_lon_stddev": "0.0",
+            "noise_alt_bias": "0.0",
+            "noise_alt_stddev": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-path-risk-reentry",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-path-risk-reentry",
+                "session_id": "offline-p1ae-resume20-path-risk-reentry",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "e90f2ee283c1d72a3c368b4d5e3e38ec455302fe038839ea06d6c619a4aed7f5"
+              }
+            },
+            "kind": "gnss",
+            "actor_id": 118,
+            "sensor_type": "sensor.other.gnss",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "imu",
+          "id": 119,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_accel_stddev_x": "0.0",
+            "noise_gyro_stddev_x": "0.0",
+            "noise_gyro_bias_x": "0.0",
+            "noise_accel_stddev_y": "0.0",
+            "noise_gyro_stddev_y": "0.0",
+            "noise_gyro_bias_y": "0.0",
+            "noise_accel_stddev_z": "0.0",
+            "noise_gyro_stddev_z": "0.0",
+            "noise_gyro_bias_z": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-path-risk-reentry",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-path-risk-reentry",
+                "session_id": "offline-p1ae-resume20-path-risk-reentry",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "e90f2ee283c1d72a3c368b4d5e3e38ec455302fe038839ea06d6c619a4aed7f5"
+              }
+            },
+            "kind": "imu",
+            "actor_id": 119,
+            "sensor_type": "sensor.other.imu",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "rgb",
+          "id": 120,
+          "parent_id": 112,
+          "attributes": {
+            "image_size_x": "1280",
+            "image_size_y": "720",
+            "fov": "90",
+            "sensor_tick": "0",
+            "lens_k": "0",
+            "lens_kcube": "0"
+          },
+          "mount_xyz": [
+            1.5,
+            0.0,
+            2.0
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-resume20-path-risk-reentry-rgb-120",
+            "sensor_id": "120",
+            "sensor_type": "sensor.camera.rgb",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                1.5,
+                0.0,
+                2.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "width": 1280,
+              "height": 720,
+              "horizontal_fov_deg": 90.0
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-path-risk-reentry",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-path-risk-reentry",
+                "session_id": "offline-p1ae-resume20-path-risk-reentry",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "e90f2ee283c1d72a3c368b4d5e3e38ec455302fe038839ea06d6c619a4aed7f5"
+              }
+            },
+            "kind": "rgb",
+            "actor_id": 120,
+            "sensor_type": "sensor.camera.rgb",
+            "front_config": {
+              "reference": "offline-p1ae-resume20-path-risk-reentry-rgb-120",
+              "sensor_id": "120",
+              "sensor_type": "sensor.camera.rgb",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  1.5,
+                  0.0,
+                  2.0
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "width": 1280,
+                "height": 720,
+                "horizontal_fov_deg": 90.0
+              }
+            }
+          }
+        },
+        {
+          "kind": "radar",
+          "id": 121,
+          "parent_id": 112,
+          "attributes": {
+            "horizontal_fov": "30",
+            "vertical_fov": "10",
+            "range": "60",
+            "points_per_second": "1500",
+            "sensor_tick": "0"
+          },
+          "mount_xyz": [
+            2.5399018287658692,
+            0.0,
+            0.8
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-resume20-path-risk-reentry-radar-121",
+            "sensor_id": "121",
+            "sensor_type": "sensor.other.radar",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                2.5399018287658692,
+                0.0,
+                0.8
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "horizontal_fov_deg": 30.0,
+              "vertical_fov_deg": 10.0,
+              "range_m": 60.0,
+              "points_per_second": 1500
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-path-risk-reentry",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-path-risk-reentry",
+                "session_id": "offline-p1ae-resume20-path-risk-reentry",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "e90f2ee283c1d72a3c368b4d5e3e38ec455302fe038839ea06d6c619a4aed7f5"
+              }
+            },
+            "kind": "radar",
+            "actor_id": 121,
+            "sensor_type": "sensor.other.radar",
+            "front_config": {
+              "reference": "offline-p1ae-resume20-path-risk-reentry-radar-121",
+              "sensor_id": "121",
+              "sensor_type": "sensor.other.radar",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  2.5399018287658692,
+                  0.0,
+                  0.8
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "horizontal_fov_deg": 30.0,
+                "vertical_fov_deg": 10.0,
+                "range_m": 60.0,
+                "points_per_second": 1500
+              }
+            }
+          }
+        },
+        {
+          "kind": "depth",
+          "id": 122,
+          "parent_id": 112,
+          "attributes": {
+            "image_size_x": "960",
+            "image_size_y": "720",
+            "fov": "135.0",
+            "sensor_tick": "0",
+            "lens_k": "0",
+            "lens_kcube": "0"
+          },
+          "mount_xyz": [
+            2.35,
+            0.0,
+            2.4
+          ],
+          "mount_rotation": [
+            -40.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "signal_runtime_binding": null
+    },
+    "core": {
+      "reason": "SCENARIO_ENDED",
+      "guard": {
+        "status": "CLOSED",
+        "reason": "PHASE_CLOSED",
+        "fault_wall": 0.010919999999999723
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "worker": {
+        "status": "PASS",
+        "exit_code": 0,
+        "errors": []
+      },
+      "errors": []
+    },
+    "follow_termination": {
+      "reason": "DEBUG_USER_STOP",
+      "clock": {
+        "timestamp_s": 15.8,
+        "frame": 316
+      },
+      "follow_active_start": {
+        "timestamp_s": 2.15,
+        "frame": 43
+      },
+      "elapsed_follow_s": 13.65,
+      "status": "DEBUG_OBSERVATION_COMPLETED",
+      "brake_confirmed": true,
+      "error": null,
+      "observation": {
+        "policy": {
+          "version": "diagnostic_observe_v1",
+          "window_s": 60.0,
+          "preparation_s": 5.0,
+          "violations": "RECORD_CONTINUE",
+          "user_stop": "debug-stop.json"
+        },
+        "run_id": "offline-p1ae-resume20-path-risk-reentry",
+        "state": "ENDING",
+        "clock": {
+          "timestamp_s": 15.8,
+          "frame": 316
+        },
+        "remaining_sim_s": 45.2,
+        "normal_requests": 273,
+        "normal_readbacks": 273,
+        "observation_ticks": 0,
+        "control_fault": null,
+        "remote_cleanup": null,
+        "diagnostics": {
+          "F01_NPC_ROAD_RELATIVE_GEOMETRY": {
+            "count": 297,
+            "first": {
+              "clock": {
+                "timestamp_s": 1.0,
+                "frame": 20
+              },
+              "values": {
+                "state": "ROAD_REFERENCE_VALID",
+                "bbox_bottom_height_m": 0.0,
+                "ground_contact": "NOT_MEASURED",
+                "road": {
+                  "road_id": 19,
+                  "lane_id": -3,
+                  "is_junction": false,
+                  "position_m": [
+                    99.65806579589844,
+                    310.8472900390625,
+                    0.0
+                  ],
+                  "normal": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "bbox_bottom_height_m": 0.0
+                }
+              }
+            },
+            "last": {
+              "clock": {
+                "timestamp_s": 15.850000000000001,
+                "frame": 317
+              },
+              "values": {
+                "state": "ROAD_REFERENCE_VALID",
+                "bbox_bottom_height_m": 0.0,
+                "ground_contact": "NOT_MEASURED",
+                "road": {
+                  "road_id": 19,
+                  "lane_id": -1,
+                  "is_junction": false,
+                  "position_m": [
+                    99.65930938720703,
+                    306.54730224609375,
+                    0.0
+                  ],
+                  "normal": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "bbox_bottom_height_m": 0.0
+                }
+              }
+            },
+            "transitions": 0
+          }
+        },
+        "npc": {
+          "started": true,
+          "stopped": true,
+          "distance_m": 19.500001125045447
+        },
+        "confirmed_control": {
+          "clock": {
+            "timestamp_s": 15.75,
+            "frame": 315
+          },
+          "readback_clock": {
+            "timestamp_s": 15.8,
+            "frame": 316
+          },
+          "base_target_mps": 5.555555555555555,
+          "final_target_mps": 0.0,
+          "reason": "pedestrian_yield_hold",
+          "held": true,
+          "proposal": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 15.75,
+              "frame": 315,
+              "valid": true
+            }
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "features": {
+            "crossing": {
+              "status": "UNKNOWN",
+              "reason": "CLEARANCE_NOT_PROVEN",
+              "objects": 0
+            },
+            "pedestrian": {
+              "status": "RISK",
+              "reason": "RGB_RADAR_RETURN_OVERLAPS_ZONE",
+              "objects": 1
+            }
+          },
+          "state": "HOLD",
+          "released": false,
+          "waiting_reason": "PERSON_PATH_POSITION_UNKNOWN",
+          "visible_distance_m": 18.0,
+          "body_lateral_min_m": null,
+          "crossing_distance_m": 20.942010934500583,
+          "destination_remaining_m": 56.94200794216148
+        },
+        "last_application": {
+          "event": "APPLICATION",
+          "clock": {
+            "timestamp_s": 15.8,
+            "frame": 316
+          },
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 15.8,
+              "frame": 316,
+              "valid": true
+            }
+          },
+          "reason": "FINALIZATION:DEBUG_USER_STOP",
+          "attempted": true,
+          "api_returned": true,
+          "physical_response": "NEXT_SNAPSHOT_REQUIRED",
+          "api_requested": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0,
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false,
+            "gear": 0
+          }
+        },
+        "violations": {},
+        "first_violations": {},
+        "last_violation": null,
+        "geometry": {
+          "event": "F01_GEOMETRY",
+          "clock": {
+            "timestamp_s": 15.850000000000001,
+            "frame": 317
+          },
+          "world_id": 17,
+          "session_id": "offline-p1ae-resume20-path-risk-reentry",
+          "ego_id": 112,
+          "actor_id": 114,
+          "actor_role": "f01_pedestrian",
+          "actor_type": "walker.pedestrian.0001",
+          "phase": "DRIVING",
+          "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+          "ego_progress_m": 23.057992362510802,
+          "bodies": {
+            "ego": {
+              "position_m": [
+                78.71730041503906,
+                306.5401916503906,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.01941712014377117,
+                0.0
+              ],
+              "velocity_mps": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices_m": [
+                [
+                  76.26512908935547,
+                  305.6210021972656,
+                  0.0
+                ],
+                [
+                  76.26512908935547,
+                  305.6210021972656,
+                  1.4900000095367432
+                ],
+                [
+                  76.26451110839844,
+                  307.4577331542969,
+                  0.0
+                ],
+                [
+                  76.26451110839844,
+                  307.4577331542969,
+                  1.4900000095367432
+                ],
+                [
+                  81.15751647949219,
+                  305.6226501464844,
+                  0.0
+                ],
+                [
+                  81.15751647949219,
+                  305.6226501464844,
+                  1.4900000095367432
+                ],
+                [
+                  81.15689086914062,
+                  307.4593811035156,
+                  0.0
+                ],
+                [
+                  81.15689086914062,
+                  307.4593811035156,
+                  1.4900000095367432
+                ]
+              ],
+              "speed_3d_mps": [
+                0.0
+              ],
+              "speed_horizontal_mps": [
+                0.0
+              ]
+            },
+            "walker": {
+              "position_m": [
+                99.65930938720703,
+                306.54730224609375,
+                0.9300000071525574
+              ],
+              "rotation_deg": [
+                0.0,
+                -89.98058319091797,
+                0.0
+              ],
+              "velocity_mps": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices_m": [
+                [
+                  99.40922546386719,
+                  306.7972106933594,
+                  0.0
+                ],
+                [
+                  99.40922546386719,
+                  306.7972106933594,
+                  1.8600000143051147
+                ],
+                [
+                  99.90922546386719,
+                  306.7973937988281,
+                  0.0
+                ],
+                [
+                  99.90922546386719,
+                  306.7973937988281,
+                  1.8600000143051147
+                ],
+                [
+                  99.40939331054688,
+                  306.2972106933594,
+                  0.0
+                ],
+                [
+                  99.40939331054688,
+                  306.2972106933594,
+                  1.8600000143051147
+                ],
+                [
+                  99.90939331054688,
+                  306.2973937988281,
+                  0.0
+                ],
+                [
+                  99.90939331054688,
+                  306.2973937988281,
+                  1.8600000143051147
+                ]
+              ],
+              "speed_3d_mps": [
+                0.0
+              ],
+              "speed_horizontal_mps": [
+                0.0
+              ]
+            }
+          },
+          "along_m": 2.55089250301866e-06,
+          "lateral_m": -6.968597507107048e-11,
+          "speed_3d_mps": 0.0,
+          "speed_horizontal_mps": 0.0,
+          "finite": true,
+          "gap_m": 18.252105534878815,
+          "road": {
+            "road_id": 19,
+            "lane_id": -1,
+            "is_junction": false,
+            "position_m": [
+              99.65930938720703,
+              306.54730224609375,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "bbox_bottom_height_m": 0.0
+          },
+          "predicates": {
+            "road": true,
+            "height": true,
+            "gap": true,
+            "corridor": true,
+            "speed": true
+          },
+          "bounds": {
+            "bottom_height_m": [
+              -0.2,
+              0.2
+            ],
+            "ready_bottom_max_m": null,
+            "height_is_ground_contact_measurement": false,
+            "height_is_readiness_gate": false,
+            "minimum_gap_m": 2.0,
+            "along_abs_max_m": 0.5,
+            "lateral_m": [
+              -4.0,
+              8.5
+            ],
+            "initial_lateral_m": [
+              -4.0,
+              -3.0
+            ],
+            "initial_horizontal_speed_max_mps": 0.2,
+            "normal_speed_max_mps": 1.4
+          },
+          "status": "READY",
+          "additional_ready": true
+        },
+        "preparation": {
+          "state": "PRE_DRIVE_READY",
+          "ready": true,
+          "reason": null,
+          "start_frame": 20,
+          "stable_since_frame": 20,
+          "speed_limit_mps": 0.2,
+          "hold_s": 1.0,
+          "timeout_s": 5.0,
+          "diagnostics": [],
+          "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+        },
+        "publish_error": null,
+        "f01": {
+          "status": "F01_RESUME_NOT_VERIFIED",
+          "complete": false,
+          "pre_risk_motion": true,
+          "new_risk": {
+            "clock": {
+              "timestamp_s": 6.9,
+              "frame": 138
+            },
+            "sensor_speed_mps": 5.574809323906741,
+            "gt_speed_mps": 5.574809394530379,
+            "pre_motion": true
+          },
+          "physical_speed_decrease": true,
+          "one_second_stop": true,
+          "physical_restart": false,
+          "walker_far_side": true,
+          "destination_hold": false,
+          "errors": [],
+          "formal_pass": false,
+          "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+        },
+        "formal_pass": false
+      },
+      "formal_pass": false,
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "offline-p1ae-resume20-path-risk-reentry",
+          "session_id": "offline-p1ae-resume20-path-risk-reentry",
+          "world_id": 17,
+          "ego_id": 112,
+          "core_config_sha256": "e90f2ee283c1d72a3c368b4d5e3e38ec455302fe038839ea06d6c619a4aed7f5"
+        },
+        "epoch": 273,
+        "frame": 315,
+        "request_id": "request-273",
+        "abort_s": null,
+        "deadline": 0.21091999999999975,
+        "reason": "DEBUG_USER_STOP",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 15.8,
+          "frame": 316
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 15.8,
+            "frame": 316,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 15.8,
+            "frame": 316
+          },
+          "readback_clock": {
+            "timestamp_s": 15.850000000000001,
+            "frame": 317
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "FINALIZATION:DEBUG_USER_STOP",
+          "matched": true
+        },
+        "kind": "TERMINAL",
+        "stop_s": 0.010919999999999723,
+        "confirmed_s": 0.010919999999999723
+      },
+      "meaning": "Command readback only; not physical stop or cleanup success"
+    },
+    "boundary": {
+      "errors": [],
+      "owned_collision_sensors_clean": true,
+      "borrowed_actors_destroyed": false
+    },
+    "scenario_actors_destroyed_by_project": false,
+    "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "performance": "NOT_RUN",
+    "deferred_detector_cleanup": [],
+    "phase_errors": [],
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-p1ae-resume20-path-risk-reentry",
+        "session_id": "offline-p1ae-resume20-path-risk-reentry",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "e90f2ee283c1d72a3c368b4d5e3e38ec455302fe038839ea06d6c619a4aed7f5"
+      },
+      "epoch": 273,
+      "frame": 315,
+      "request_id": "request-273",
+      "abort_s": null,
+      "deadline": 0.21091999999999975,
+      "reason": "DEBUG_USER_STOP",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 15.8,
+        "frame": 316
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 15.8,
+          "frame": 316,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 15.8,
+          "frame": 316
+        },
+        "readback_clock": {
+          "timestamp_s": 15.850000000000001,
+          "frame": 317
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:DEBUG_USER_STOP",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 0.010919999999999723,
+      "confirmed_s": 0.010919999999999723
+    },
+    "native_progress": "NO_CALL_IN_FLIGHT"
+  }
+}

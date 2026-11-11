@@ -1,0 +1,3080 @@
+{
+  "scope": "PRODUCTION_FLOW_SYNTHETIC_EXTERNALS",
+  "normal": 38,
+  "applies": 38,
+  "readbacks": 38,
+  "acks": 114,
+  "samples": [
+    {
+      "clock": {
+        "timestamp_s": 1.1,
+        "frame": 22
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1,
+          "frame": 22,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.4986428887968,
+          "y_m": -105.4295043939129,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "STOP_SIGNAL",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1,
+          "frame": 22,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.05,
+          "frame": 21,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.559998845971842,
+        "measurement_frame": 21,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.4986428887968,
+            "y_m": -105.4295043939129,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.1,
+            "frame": 22,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.1500000000000001,
+        "frame": 23
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1500000000000001,
+          "frame": 23,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.4986428887968,
+          "y_m": -105.4295043939129,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "STOP_SIGNAL",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_unverified_hold",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1500000000000001,
+          "frame": 23,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1500000000000001,
+          "frame": 23,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.559998845971842,
+        "measurement_frame": 23,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.4986428887968,
+            "y_m": -105.4295043939129,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_unverified_hold"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.1500000000000001,
+            "frame": 23,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.2000000000000002,
+        "frame": 24
+      },
+      "command": {
+        "steer": -4.1720456605822944e-07,
+        "throttle": 1.0,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.2000000000000002,
+          "frame": 24,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.4986428887968,
+          "y_m": -105.4295043939129,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.2000000000000002,
+          "frame": 24,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1500000000000001,
+          "frame": 23,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.559998845971842,
+        "measurement_frame": 23,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.4986428887968,
+            "y_m": -105.4295043939129,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.2000000000000002,
+            "frame": 24,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.25,
+        "frame": 25
+      },
+      "command": {
+        "steer": -9.097386955111486e-08,
+        "throttle": 1.0,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.25,
+          "frame": 25,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.32364293257157,
+          "y_m": -105.42962455683265,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.25,
+          "frame": 25,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.25,
+          "frame": 25,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.4999999927997202,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.534998846331858,
+        "measurement_frame": 25,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.32364293257157,
+            "y_m": -105.42962455683265,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.25,
+            "frame": 25,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.3,
+        "frame": 26
+      },
+      "command": {
+        "steer": -9.097393523589807e-08,
+        "throttle": 1.0,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.3,
+          "frame": 26,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.2986429388251,
+          "y_m": -105.42964172296604,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.3,
+          "frame": 26,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.25,
+          "frame": 25,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.49999999279971713,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.50999884669187,
+        "measurement_frame": 25,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.2986429388251,
+            "y_m": -105.42964172296604,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.3,
+            "frame": 26,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.35,
+        "frame": 27
+      },
+      "command": {
+        "steer": -9.097400864830285e-08,
+        "throttle": 1.0,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.35,
+          "frame": 27,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.27364294507865,
+          "y_m": -105.42965888909944,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.35,
+          "frame": 27,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.35,
+          "frame": 27,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.49999999279971774,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.484998847051886,
+        "measurement_frame": 27,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.27364294507865,
+            "y_m": -105.42965888909944,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.35,
+            "frame": 27,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.4000000000000001,
+        "frame": 28
+      },
+      "command": {
+        "steer": -9.0974066573871e-08,
+        "throttle": 1.0,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4000000000000001,
+          "frame": 28,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.24864295133239,
+          "y_m": -105.42967605523285,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4000000000000001,
+          "frame": 28,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.35,
+          "frame": 27,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.4999999927991486,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.459998847411926,
+        "measurement_frame": 27,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.24864295133239,
+            "y_m": -105.42967605523285,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.4000000000000001,
+            "frame": 28,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.4500000000000002,
+        "frame": 29
+      },
+      "command": {
+        "steer": -9.097414001775135e-08,
+        "throttle": 0.09342753735829083,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4500000000000002,
+          "frame": 29,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.22364295758575,
+          "y_m": -105.42969322136625,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.6671333333333328,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4500000000000002,
+          "frame": 29,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 4.000699999999999,
+        "relative_speed_mps": -0.4,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4500000000000002,
+          "frame": 29,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.49999999279971774,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.434998847771942,
+        "measurement_frame": 29,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.22364295758575,
+            "y_m": -105.42969322136625,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.6671333333333328,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.4500000000000002,
+            "frame": 29,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.5,
+        "frame": 30
+      },
+      "command": {
+        "steer": -9.097420953486974e-08,
+        "throttle": 0.09493173742340999,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.5,
+          "frame": 30,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.1986429638395,
+          "y_m": -105.42971038749965,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.6671333333333328,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.5,
+          "frame": 30,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 4.000699999999999,
+        "relative_speed_mps": -0.4,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4500000000000002,
+          "frame": 29,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.4999999927991513,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.409998848131982,
+        "measurement_frame": 29,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429638395,
+            "y_m": -105.42971038749965,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.6671333333333328,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.5,
+            "frame": 30,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.55,
+        "frame": 31
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.55,
+          "frame": 31,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.55,
+          "frame": 31,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.55,
+          "frame": 31,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.409998848131982,
+        "measurement_frame": 31,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.55,
+            "frame": 31,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.6,
+        "frame": 32
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6,
+          "frame": 32,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6,
+          "frame": 32,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.55,
+          "frame": 31,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.409998848131982,
+        "measurement_frame": 31,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.6,
+            "frame": 32,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.6500000000000001,
+        "frame": 33
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6500000000000001,
+          "frame": 33,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6500000000000001,
+          "frame": 33,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6500000000000001,
+          "frame": 33,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.409998848131982,
+        "measurement_frame": 33,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.6500000000000001,
+            "frame": 33,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.7000000000000002,
+        "frame": 34
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.7000000000000002,
+          "frame": 34,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.7000000000000002,
+          "frame": 34,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6500000000000001,
+          "frame": 33,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.409998848131982,
+        "measurement_frame": 33,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.7000000000000002,
+            "frame": 34,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.75,
+        "frame": 35
+      },
+      "command": {
+        "steer": -4.17209128513197e-07,
+        "throttle": 0.5592608666666671,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.75,
+          "frame": 35,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.0004666666666673,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.75,
+          "frame": 35,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 4.500700000000001,
+        "relative_speed_mps": 1.5,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.75,
+          "frame": 35,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.409998848131982,
+        "measurement_frame": 35,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.0004666666666673,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.75,
+            "frame": 35,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.8,
+        "frame": 36
+      },
+      "command": {
+        "steer": -4.17209128513197e-07,
+        "throttle": 0.5682650666666671,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.8,
+          "frame": 36,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.0004666666666673,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.8,
+          "frame": 36,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 4.500700000000001,
+        "relative_speed_mps": 1.5,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.75,
+          "frame": 35,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 14.409998848131982,
+        "measurement_frame": 35,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.0004666666666673,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.8,
+            "frame": 36,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.85,
+        "frame": 37
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.85,
+          "frame": 37,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.17364297009286,
+          "y_m": -105.42972755363306,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_risk_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.85,
+          "frame": 37,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 4.500700000000001,
+        "relative_speed_mps": 1.5,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.85,
+          "frame": 37,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.49999999279971713,
+      "pedestrian": {
+        "reason": "pedestrian_risk_latched",
+        "held": true,
+        "zone_gap_m": 14.384998848491998,
+        "measurement_frame": 37,
+        "observation_status": "RISK",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.17364297009286,
+            "y_m": -105.42972755363306,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.0004666666666673,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.85,
+            "frame": 37,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.9000000000000001,
+        "frame": 38
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9000000000000001,
+          "frame": 38,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.1486429565272,
+          "y_m": -105.42974471978006,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_risk_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9000000000000001,
+          "frame": 38,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 4.500700000000001,
+        "relative_speed_mps": 1.5,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.85,
+          "frame": 37,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.500000049425981,
+      "pedestrian": {
+        "reason": "pedestrian_risk_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 37,
+        "observation_status": "RISK",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1486429565272,
+            "y_m": -105.42974471978006,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.0004666666666673,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.9000000000000001,
+            "frame": 38,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.9500000000000002,
+        "frame": 39
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9500000000000002,
+          "frame": 39,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9500000000000002,
+          "frame": 39,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9500000000000002,
+          "frame": 39,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 39,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.9500000000000002,
+            "frame": 39,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.0,
+        "frame": 40
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0,
+          "frame": 40,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0,
+          "frame": 40,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9500000000000002,
+          "frame": 39,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 39,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.0,
+            "frame": 40,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.0500000000000003,
+        "frame": 41
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 41,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.0500000000000003,
+            "frame": 41,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.1,
+        "frame": 42
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.1,
+          "frame": 42,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.1,
+          "frame": 42,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 2.9507000000000003,
+        "relative_speed_mps": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 41,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "moving_lead_wait_fresh_departure"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.1,
+            "frame": 42,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.15,
+        "frame": 43
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.15,
+          "frame": 43,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "STOP_SIGNAL",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_unverified_hold",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.15,
+          "frame": 43,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.15,
+          "frame": 43,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 43,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_unverified_hold"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.15,
+            "frame": 43,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.2,
+        "frame": 44
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.2,
+          "frame": 44,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.2,
+          "frame": 44,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.15,
+          "frame": 43,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 43,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.2,
+            "frame": 44,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.25,
+        "frame": 45
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.25,
+          "frame": 45,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.25,
+          "frame": 45,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.25,
+          "frame": 45,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 45,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.25,
+            "frame": 45,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.3000000000000003,
+        "frame": 46
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.3000000000000003,
+          "frame": 46,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.3000000000000003,
+          "frame": 46,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.25,
+          "frame": 45,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 45,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.3000000000000003,
+            "frame": 46,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.35,
+        "frame": 47
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.35,
+          "frame": 47,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.35,
+          "frame": 47,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.35,
+          "frame": 47,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 47,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.35,
+            "frame": 47,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.4000000000000004,
+        "frame": 48
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.4000000000000004,
+          "frame": 48,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.4000000000000004,
+          "frame": 48,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.35,
+          "frame": 47,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 47,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.4000000000000004,
+            "frame": 48,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.45,
+        "frame": 49
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.45,
+          "frame": 49,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.45,
+          "frame": 49,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.45,
+          "frame": 49,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 49,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.45,
+            "frame": 49,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.5,
+        "frame": 50
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5,
+          "frame": 50,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5,
+          "frame": 50,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.45,
+          "frame": 49,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 49,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.5,
+            "frame": 50,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.5500000000000003,
+        "frame": 51
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5500000000000003,
+          "frame": 51,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5500000000000003,
+          "frame": 51,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5500000000000003,
+          "frame": 51,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 51,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.5500000000000003,
+            "frame": 51,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.6,
+        "frame": 52
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6,
+          "frame": 52,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6,
+          "frame": 52,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5500000000000003,
+          "frame": 51,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 51,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.6,
+            "frame": 52,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.6500000000000004,
+        "frame": 53
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6500000000000004,
+          "frame": 53,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6500000000000004,
+          "frame": 53,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6500000000000004,
+          "frame": 53,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 53,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.6500000000000004,
+            "frame": 53,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.7,
+        "frame": 54
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.7,
+          "frame": 54,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.7,
+          "frame": 54,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6500000000000004,
+          "frame": 53,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 53,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.7,
+            "frame": 54,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.75,
+        "frame": 55
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.75,
+          "frame": 55,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.75,
+          "frame": 55,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.75,
+          "frame": 55,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 55,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.75,
+            "frame": 55,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.8000000000000003,
+        "frame": 56
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.8000000000000003,
+          "frame": 56,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.8000000000000003,
+          "frame": 56,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.75,
+          "frame": 55,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 55,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.8000000000000003,
+            "frame": 56,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.85,
+        "frame": 57
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.85,
+          "frame": 57,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.85,
+          "frame": 57,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.85,
+          "frame": 57,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 57,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.85,
+            "frame": 57,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.9000000000000004,
+        "frame": 58
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.9000000000000004,
+          "frame": 58,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.9000000000000004,
+          "frame": 58,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.85,
+          "frame": 57,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 57,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.9000000000000004,
+            "frame": 58,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.95,
+        "frame": 59
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.95,
+          "frame": 59,
+          "valid": true
+        }
+      },
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.95,
+          "frame": 59,
+          "valid": true
+        }
+      },
+      "lead": {
+        "exists": true,
+        "on_route": true,
+        "gap_m": 8.000700000000002,
+        "relative_speed_mps": 2.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.95,
+          "frame": 59,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 14.3599988460207,
+        "measurement_frame": 59,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.95,
+            "frame": 59,
+            "valid": true
+          }
+        }
+      }
+    }
+  ],
+  "actual": "NOT_RUN"
+}

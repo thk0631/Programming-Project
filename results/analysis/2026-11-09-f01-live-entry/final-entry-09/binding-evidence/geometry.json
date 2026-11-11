@@ -1,0 +1,56 @@
+{
+  "budget": {
+    "speed_kmh": 5.0,
+    "latency_s": 0.35000000000000003,
+    "deceleration_assumption_mps2": 2.0,
+    "nominal_zone_entry_camera_angle_deg": 10.583740667708215,
+    "nominal_zone_entry_radar_angle_deg": 12.115122223176813,
+    "nominal_horizontal_fov_pass": true,
+    "optics_source": "existing front_specs RGB90/Radar30; current mounts must be rebound",
+    "required_m": 2.9683641975308643,
+    "nominal_available_m": 5.0878759490119085,
+    "model_margin_m": 2.119511751481044,
+    "geometric_budget_pass": true,
+    "physical_braking": "ACTUAL_NOT_VERIFIED",
+    "visibility_occlusion_and_person_radar": "ACTUAL_NOT_VERIFIED"
+  },
+  "map_rows": [
+    {
+      "lateral": 4.0,
+      "waypoint": {
+        "road": 12,
+        "lane": 1,
+        "type": "Driving",
+        "junction": false
+      }
+    },
+    {
+      "lateral": 3.0,
+      "waypoint": {
+        "road": 12,
+        "lane": 1,
+        "type": "Driving",
+        "junction": false
+      }
+    },
+    {
+      "lateral": 1.0,
+      "waypoint": {
+        "road": 12,
+        "lane": -1,
+        "type": "Driving",
+        "junction": false
+      }
+    },
+    {
+      "lateral": 0.0,
+      "waypoint": {
+        "road": 12,
+        "lane": -1,
+        "type": "Driving",
+        "junction": false
+      }
+    }
+  ],
+  "actual": "NOT_RUN"
+}

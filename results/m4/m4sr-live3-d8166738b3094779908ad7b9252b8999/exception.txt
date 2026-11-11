@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_runtime.py", line 898, in execute
+    result['official_runner_return']=bool(runner.run())
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py", line 551, in run
+    result = self._run_openscenario()
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py", line 523, in _run_openscenario
+    result = self._load_and_run_scenario(config)
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py", line 382, in _load_and_run_scenario
+    if not self._load_and_wait_for_world(config.town, config.ego_vehicles):
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_runtime.py", line 578, in _load_and_wait_for_world
+    self.lifecycle.call('P1C_ENVIRONMENT_RED',self.signal_environment.arm)
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_lifecycle.py", line 26, in call
+    try:value=operation()
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_signal_trial.py", line 45, in arm
+    if any(not a.is_frozen() or a.get_state()!=self.api.TrafficLightState.Red for a,*_ in self.saved):raise ValueError('P1C_RED_APPLY_READBACK')
+ValueError: P1C_RED_APPLY_READBACK

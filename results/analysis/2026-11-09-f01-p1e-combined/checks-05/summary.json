@@ -1,0 +1,422 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-f01-p1e-combined/run_offline_checks.py",
+    "checks-05",
+    "test_f01_p1e_combined",
+    "test_f01_official_flow.OfficialTests.test_complete",
+    "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+    "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions"
+  ],
+  "tests_run": 9,
+  "success": true,
+  "elapsed_wall_s": 50.34400000000096,
+  "outcomes": [
+    {
+      "test": "test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_p1e_combined.CombinedTests.test_missing_late_dds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_p1e_combined.CombinedTests.test_mixed_observation_and_duplicate_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_p1e_combined.CombinedTests.test_readback_mismatch_no_ack_or_restart",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_p1e_combined.CombinedTests.test_sensor_identity_source_stale_duplicate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_p1e_combined.CombinedTests.test_single_owner_and_straight_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": [],
+  "test_p1ae_sensor_flow": [
+    {
+      "profile": "remote_straight_moving_lead_v1",
+      "scope": "SYNTHETIC_FACTORY_CALLBACK_CODEC_CORE_APPLY_READBACK_ACK_TERMINAL",
+      "requests": 214,
+      "controller_steps": 214,
+      "consumes": 214,
+      "normal_applies": 214,
+      "readbacks": 214,
+      "acks": 642,
+      "terminal": {
+        "reason": "MOVING_LEAD_COMPLETE",
+        "clock": {
+          "timestamp_s": 12.850000000000001,
+          "frame": 257
+        },
+        "follow_active_start": {
+          "timestamp_s": 2.15,
+          "frame": 43
+        },
+        "elapsed_follow_s": 10.700000000000001,
+        "status": "MOVING_LEAD_COMPLETE",
+        "brake_confirmed": true,
+        "error": null,
+        "moving_lead": {
+          "moving": true,
+          "slowed": true,
+          "stopped_1s": true,
+          "fresh_departure": true,
+          "reapproach_1m": true,
+          "complete": true,
+          "confirmed_samples": 214,
+          "stop_start": 9.600000000000001,
+          "stop_progress": 13.747270055926027,
+          "peak_ego_kmh": 7.200000000000038,
+          "scope": "READBACK_AND_SENSOR_WITH_INDEPENDENT_GT_EVALUATION"
+        },
+        "brake_confirmation": {
+          "binding": {
+            "run_id": "offline-p1ae-moving-complete",
+            "session_id": "offline-p1ae-moving-complete",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05"
+          },
+          "epoch": 214,
+          "frame": 256,
+          "request_id": "request-214",
+          "abort_s": null,
+          "deadline": 0.20855999999999983,
+          "reason": "MOVING_LEAD_COMPLETE",
+          "status": "CONFIRMED",
+          "error": null,
+          "clock": {
+            "timestamp_s": 12.850000000000001,
+            "frame": 257
+          },
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 12.850000000000001,
+              "frame": 257,
+              "valid": true
+            }
+          },
+          "api_returned": true,
+          "tick_used": true,
+          "readback": {
+            "event": "CONTROL_CONFIRMED",
+            "request_clock": {
+              "timestamp_s": 12.850000000000001,
+              "frame": 257
+            },
+            "readback_clock": {
+              "timestamp_s": 12.9,
+              "frame": 258
+            },
+            "expected": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "actual": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "flags": {
+              "hand_brake": false,
+              "reverse": false,
+              "manual_gear_shift": false
+            },
+            "gear": 0,
+            "reason": "FINALIZATION:MOVING_LEAD_COMPLETE",
+            "matched": true
+          },
+          "kind": "TERMINAL",
+          "stop_s": 0.00855999999999982,
+          "confirmed_s": 0.00855999999999982
+        },
+        "meaning": "Command readback only; not physical stop or cleanup success"
+      },
+      "sensor_manifest": [
+        {
+          "kind": "gnss",
+          "id": 119,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_lat_bias": "0.0",
+            "noise_lat_stddev": "0.0",
+            "noise_lon_bias": "0.0",
+            "noise_lon_stddev": "0.0",
+            "noise_alt_bias": "0.0",
+            "noise_alt_stddev": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-moving-complete",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-moving-complete",
+                "session_id": "offline-p1ae-moving-complete",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05"
+              }
+            },
+            "kind": "gnss",
+            "actor_id": 119,
+            "sensor_type": "sensor.other.gnss",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "imu",
+          "id": 120,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_accel_stddev_x": "0.0",
+            "noise_gyro_stddev_x": "0.0",
+            "noise_gyro_bias_x": "0.0",
+            "noise_accel_stddev_y": "0.0",
+            "noise_gyro_stddev_y": "0.0",
+            "noise_gyro_bias_y": "0.0",
+            "noise_accel_stddev_z": "0.0",
+            "noise_gyro_stddev_z": "0.0",
+            "noise_gyro_bias_z": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-moving-complete",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-moving-complete",
+                "session_id": "offline-p1ae-moving-complete",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05"
+              }
+            },
+            "kind": "imu",
+            "actor_id": 120,
+            "sensor_type": "sensor.other.imu",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "rgb",
+          "id": 121,
+          "parent_id": 112,
+          "attributes": {
+            "image_size_x": "1280",
+            "image_size_y": "720",
+            "fov": "90",
+            "sensor_tick": "0",
+            "lens_k": "0",
+            "lens_kcube": "0"
+          },
+          "mount_xyz": [
+            1.5,
+            0.0,
+            2.0
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-moving-complete-rgb-121",
+            "sensor_id": "121",
+            "sensor_type": "sensor.camera.rgb",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                1.5,
+                0.0,
+                2.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "width": 1280,
+              "height": 720,
+              "horizontal_fov_deg": 90.0
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-moving-complete",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-moving-complete",
+                "session_id": "offline-p1ae-moving-complete",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05"
+              }
+            },
+            "kind": "rgb",
+            "actor_id": 121,
+            "sensor_type": "sensor.camera.rgb",
+            "front_config": {
+              "reference": "offline-p1ae-moving-complete-rgb-121",
+              "sensor_id": "121",
+              "sensor_type": "sensor.camera.rgb",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  1.5,
+                  0.0,
+                  2.0
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "width": 1280,
+                "height": 720,
+                "horizontal_fov_deg": 90.0
+              }
+            }
+          }
+        },
+        {
+          "kind": "radar",
+          "id": 122,
+          "parent_id": 112,
+          "attributes": {
+            "horizontal_fov": "30",
+            "vertical_fov": "10",
+            "range": "60",
+            "points_per_second": "1500",
+            "sensor_tick": "0"
+          },
+          "mount_xyz": [
+            2.5399018287658692,
+            0.0,
+            0.8
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-moving-complete-radar-122",
+            "sensor_id": "122",
+            "sensor_type": "sensor.other.radar",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                2.5399018287658692,
+                0.0,
+                0.8
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "horizontal_fov_deg": 30.0,
+              "vertical_fov_deg": 10.0,
+              "range_m": 60.0,
+              "points_per_second": 1500
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-moving-complete",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-moving-complete",
+                "session_id": "offline-p1ae-moving-complete",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05"
+              }
+            },
+            "kind": "radar",
+            "actor_id": 122,
+            "sensor_type": "sensor.other.radar",
+            "front_config": {
+              "reference": "offline-p1ae-moving-complete-radar-122",
+              "sensor_id": "122",
+              "sensor_type": "sensor.other.radar",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  2.5399018287658692,
+                  0.0,
+                  0.8
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "horizontal_fov_deg": 30.0,
+                "vertical_fov_deg": 10.0,
+                "range_m": 60.0,
+                "points_per_second": 1500
+              }
+            }
+          }
+        }
+      ],
+      "requested_speed_mps": 2.7777777777777777,
+      "progress_m": 14.747270055896935,
+      "normal_simulation_s": 10.75,
+      "movement_parameter_releases": [
+        {
+          "projectMovingLeadActive": 1
+        }
+      ],
+      "actual": "NOT_RUN"
+    }
+  ]
+}

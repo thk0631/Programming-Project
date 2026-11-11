@@ -1,0 +1,153 @@
+test_arbitrary_phase_acquired_same_sr_no_control_and_readonly (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_arbitrary_phase_acquired_same_sr_no_control_and_readonly) ... 
+  test_arbitrary_phase_acquired_same_sr_no_control_and_readonly (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_arbitrary_phase_acquired_same_sr_no_control_and_readonly) (actor=8, state='Green') ... ERROR
+  test_arbitrary_phase_acquired_same_sr_no_control_and_readonly (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_arbitrary_phase_acquired_same_sr_no_control_and_readonly) (actor=9, state='Yellow') ... ERROR
+  test_arbitrary_phase_acquired_same_sr_no_control_and_readonly (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_arbitrary_phase_acquired_same_sr_no_control_and_readonly) (actor=10, state='Red') ... ERROR
+test_new_authority_budgets_required_without_affecting_other_profiles (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_new_authority_budgets_required_without_affecting_other_profiles) ... ok
+test_one_cycle_timeout_and_native_failure_never_retry (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_one_cycle_timeout_and_native_failure_never_retry) ... ok
+test_red_remaining_boundary_and_total_simulation_limit (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_red_remaining_boundary_and_total_simulation_limit) ... ERROR
+test_scoped_budget_owner_wall_expiry_and_existing_eight_limit (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_scoped_budget_owner_wall_expiry_and_existing_eight_limit) ... ok
+test_stale_world_clock_identity_frozen_missing_fail_before_spawn (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_stale_world_clock_identity_frozen_missing_fail_before_spawn) ... 
+  test_stale_world_clock_identity_frozen_missing_fail_before_spawn (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_stale_world_clock_identity_frozen_missing_fail_before_spawn) (mutation='frozen') ... ERROR
+  test_stale_world_clock_identity_frozen_missing_fail_before_spawn (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_stale_world_clock_identity_frozen_missing_fail_before_spawn) (mutation='timing') ... ERROR
+  test_stale_world_clock_identity_frozen_missing_fail_before_spawn (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_stale_world_clock_identity_frozen_missing_fail_before_spawn) (mutation='identity') ... ERROR
+test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn (test_scenario_signal_live_entry.ReadbackTests.test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn) ... ok
+test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) ... ok
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... ok
+
+======================================================================
+ERROR: test_arbitrary_phase_acquired_same_sr_no_control_and_readonly (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_arbitrary_phase_acquired_same_sr_no_control_and_readonly) (actor=8, state='Green')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 557, in test_arbitrary_phase_acquired_same_sr_no_control_and_readonly
+    self.assertEqual('NOT_NEEDED',r.signal_environment.close()['status'])
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 466, in close
+    self._record('SIGNAL_ENV_RESTORED',**self.restore_result)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 49, in _record
+    self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 553, in signal_record
+    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{713b7691-cdba-4bd0-a2c7-36100050e3da}\\Temp\\tmpt2_jl40w\\signal-environment.jsonl'
+
+======================================================================
+ERROR: test_arbitrary_phase_acquired_same_sr_no_control_and_readonly (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_arbitrary_phase_acquired_same_sr_no_control_and_readonly) (actor=9, state='Yellow')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 557, in test_arbitrary_phase_acquired_same_sr_no_control_and_readonly
+    self.assertEqual('NOT_NEEDED',r.signal_environment.close()['status'])
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 466, in close
+    self._record('SIGNAL_ENV_RESTORED',**self.restore_result)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 49, in _record
+    self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 553, in signal_record
+    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{713b7691-cdba-4bd0-a2c7-36100050e3da}\\Temp\\tmp6uq6fm4h\\signal-environment.jsonl'
+
+======================================================================
+ERROR: test_arbitrary_phase_acquired_same_sr_no_control_and_readonly (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_arbitrary_phase_acquired_same_sr_no_control_and_readonly) (actor=10, state='Red')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 557, in test_arbitrary_phase_acquired_same_sr_no_control_and_readonly
+    self.assertEqual('NOT_NEEDED',r.signal_environment.close()['status'])
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 466, in close
+    self._record('SIGNAL_ENV_RESTORED',**self.restore_result)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 49, in _record
+    self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 553, in signal_record
+    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{713b7691-cdba-4bd0-a2c7-36100050e3da}\\Temp\\tmp8x3m_yq5\\signal-environment.jsonl'
+
+======================================================================
+ERROR: test_red_remaining_boundary_and_total_simulation_limit (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_red_remaining_boundary_and_total_simulation_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 624, in test_red_remaining_boundary_and_total_simulation_limit
+    with self.assertRaisesRegex(ValueError,'P1C_TOTAL_SIMULATION_LIMIT'):r.signal_environment._natural_sample()
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 280, in _natural_sample
+    self._record('SIGNAL_NATURAL_OBSERVATION',**sample)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 49, in _record
+    self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 553, in signal_record
+    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{713b7691-cdba-4bd0-a2c7-36100050e3da}\\Temp\\tmp45thzy0p\\signal-environment.jsonl'
+
+======================================================================
+ERROR: test_stale_world_clock_identity_frozen_missing_fail_before_spawn (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_stale_world_clock_identity_frozen_missing_fail_before_spawn) (mutation='frozen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 577, in test_stale_world_clock_identity_frozen_missing_fail_before_spawn
+    if mutation in (frozen,timing,identity):self.assertNotEqual('NOT_NEEDED',r.signal_environment.close()['status'])
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 466, in close
+    self._record('SIGNAL_ENV_RESTORED',**self.restore_result)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 49, in _record
+    self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 553, in signal_record
+    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{713b7691-cdba-4bd0-a2c7-36100050e3da}\\Temp\\tmpelu2eans\\signal-environment.jsonl'
+
+======================================================================
+ERROR: test_stale_world_clock_identity_frozen_missing_fail_before_spawn (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_stale_world_clock_identity_frozen_missing_fail_before_spawn) (mutation='timing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 577, in test_stale_world_clock_identity_frozen_missing_fail_before_spawn
+    if mutation in (frozen,timing,identity):self.assertNotEqual('NOT_NEEDED',r.signal_environment.close()['status'])
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 466, in close
+    self._record('SIGNAL_ENV_RESTORED',**self.restore_result)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 49, in _record
+    self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 553, in signal_record
+    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{713b7691-cdba-4bd0-a2c7-36100050e3da}\\Temp\\tmpftg9wzey\\signal-environment.jsonl'
+
+======================================================================
+ERROR: test_stale_world_clock_identity_frozen_missing_fail_before_spawn (test_scenario_signal_live_entry.PhaseAcquisitionTests.test_stale_world_clock_identity_frozen_missing_fail_before_spawn) (mutation='identity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 577, in test_stale_world_clock_identity_frozen_missing_fail_before_spawn
+    if mutation in (frozen,timing,identity):self.assertNotEqual('NOT_NEEDED',r.signal_environment.close()['status'])
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 466, in close
+    self._record('SIGNAL_ENV_RESTORED',**self.restore_result)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 49, in _record
+    self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 553, in signal_record
+    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{713b7691-cdba-4bd0-a2c7-36100050e3da}\\Temp\\tmps02_c82d\\signal-environment.jsonl'
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.672s
+
+FAILED (errors=7)

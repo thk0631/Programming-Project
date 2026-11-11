@@ -1,0 +1,111 @@
+test_final_assessor_accepts_only_attested_no_mutation (test_scenario_signal_live_entry.NaturalTests.test_final_assessor_accepts_only_attested_no_mutation) ... ERROR
+test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb (test_scenario_signal_live_entry.NaturalTests.test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb) ... ok
+test_natural_expiry_early_green_and_readback_failure (test_scenario_signal_live_entry.NaturalTests.test_natural_expiry_early_green_and_readback_failure) ... ok
+test_read_only_red_to_natural_green_and_not_needed (test_scenario_signal_live_entry.NaturalTests.test_read_only_red_to_natural_green_and_not_needed) ... ok
+test_saved_map_controller_binding_and_natural_window (test_scenario_signal_live_entry.NaturalTests.test_saved_map_controller_binding_and_natural_window) ... ok
+test_start_requires_fresh_red_and_enough_unexpired_budget (test_scenario_signal_live_entry.NaturalTests.test_start_requires_fresh_red_and_enough_unexpired_budget) ... ok
+test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn (test_scenario_signal_live_entry.ReadbackTests.test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn) ... ok
+test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) ... actual execute finally boundary:133: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__
+
+  test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='fresh') ... FAIL
+actual execute finally boundary:133: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__
+  test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='stale') ... FAIL
+actual execute finally boundary:133: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__
+  test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='server_unavailable') ... FAIL
+actual execute finally boundary:133: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__
+  test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='cleanup_timeout') ... FAIL
+actual execute finally boundary:133: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__
+  test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='natural') ... FAIL
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... ok
+
+======================================================================
+ERROR: test_final_assessor_accepts_only_attested_no_mutation (test_scenario_signal_live_entry.NaturalTests.test_final_assessor_accepts_only_attested_no_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 506, in test_final_assessor_accepts_only_attested_no_mutation
+    self.assertTrue(auth.finalize_live3(runtime,{})['checks']['signal_environment_restored'])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_live3_authority.py", line 356, in finalize_live3
+    return dict(run_id=runtime['run_id'],status='PASS' if all(v is True for v in checks.values()) else 'NOT_PASSED',
+                       ~~~~~~~^^^^^^^^^^
+KeyError: 'run_id'
+
+======================================================================
+FAIL: test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='fresh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 348, in test_actual_finally_orders_request_world_restore_and_signal_readback
+    self.assertEqual([] if mode in ('fresh','natural') else ['P1C_SIGNAL_RESTORE_FAILED'],result['errors'])
+AssertionError: Lists differ: [] != ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"'
+
+- []
++ ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+======================================================================
+FAIL: test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='stale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 348, in test_actual_finally_orders_request_world_restore_and_signal_readback
+    self.assertEqual([] if mode in ('fresh','natural') else ['P1C_SIGNAL_RESTORE_FAILED'],result['errors'])
+AssertionError: Lists differ: ['P1C_SIGNAL_RESTORE_FAILED'] != ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+First differing element 0:
+'P1C_SIGNAL_RESTORE_FAILED'
+'P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"'
+
+- ['P1C_SIGNAL_RESTORE_FAILED']
++ ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+======================================================================
+FAIL: test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='server_unavailable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 348, in test_actual_finally_orders_request_world_restore_and_signal_readback
+    self.assertEqual([] if mode in ('fresh','natural') else ['P1C_SIGNAL_RESTORE_FAILED'],result['errors'])
+AssertionError: Lists differ: ['P1C_SIGNAL_RESTORE_FAILED'] != ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+First differing element 0:
+'P1C_SIGNAL_RESTORE_FAILED'
+'P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"'
+
+- ['P1C_SIGNAL_RESTORE_FAILED']
++ ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+======================================================================
+FAIL: test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='cleanup_timeout')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 348, in test_actual_finally_orders_request_world_restore_and_signal_readback
+    self.assertEqual([] if mode in ('fresh','natural') else ['P1C_SIGNAL_RESTORE_FAILED'],result['errors'])
+AssertionError: Lists differ: ['P1C_SIGNAL_RESTORE_FAILED'] != ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+First differing element 0:
+'P1C_SIGNAL_RESTORE_FAILED'
+'P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"'
+
+- ['P1C_SIGNAL_RESTORE_FAILED']
++ ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+======================================================================
+FAIL: test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback) (mode='natural')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 348, in test_actual_finally_orders_request_world_restore_and_signal_readback
+    self.assertEqual([] if mode in ('fresh','natural') else ['P1C_SIGNAL_RESTORE_FAILED'],result['errors'])
+AssertionError: Lists differ: [] != ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"'
+
+- []
++ ['P1C_SIGNAL_RESTORE_READBACK:"\'__name__\' not in globals"']
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.273s
+
+FAILED (failures=5, errors=1)

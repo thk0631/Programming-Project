@@ -1,0 +1,50 @@
+{
+  "role": "core",
+  "utc": "2026-11-03T06:40:11.647495+00:00",
+  "pid": 421,
+  "argv": [
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/resume-83/continuation-01/execution/prepare-attempt-01/import-only.py",
+    "core"
+  ],
+  "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
+  "contexts_created": 0,
+  "dds_participants": 0,
+  "carla_clients": 0,
+  "imports": {
+    "autonomy.adapters.scenario_live3_runtime": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_live3_runtime.py",
+      "version": null
+    },
+    "autonomy.adapters.scenario_phase_dds": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_phase_dds.py",
+      "version": null
+    }
+  },
+  "environment": {
+    "ROS_DISTRO": "humble",
+    "ROS_DOMAIN_ID": null,
+    "RMW_IMPLEMENTATION": null,
+    "ROS_LOCALHOST_ONLY": "0",
+    "WSL_DISTRO_NAME": "Ubuntu-22.04",
+    "BASH_ENV": null
+  },
+  "delivery_readback": {
+    "status": "PASS",
+    "run_id": "m4sr-live3-168e5806ed0641079afca30ee6a69456",
+    "files": 6,
+    "manifest_sha256": "4ab4b520213dabd546147ef3d40c7c9c4b15263e0065a80e37ca1627de65193a",
+    "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/resume-83/continuation-01/execution/prepare-attempt-01",
+    "contexts": 0,
+    "participant_creation": 0
+  },
+  "live_environment": {
+    "python": "/usr/bin/python3",
+    "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
+    "rclpy": "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py",
+    "rmw": "rmw_fastrtps_cpp",
+    "clock_import": "Clock",
+    "string_import": "String"
+  },
+  "existing_related_processes": [],
+  "status": "PASS"
+}

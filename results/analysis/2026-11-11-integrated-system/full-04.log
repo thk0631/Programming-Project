@@ -1,0 +1,24 @@
+PROGRESS 0 0.008 0.15 INACTIVE_BEFORE_ROAD19
+PROGRESS 50 8.464 5.3 INACTIVE_BEFORE_ROAD19
+PROGRESS 100 22.144 5.078 INACTIVE_BEFORE_ROAD19
+PROGRESS 150 30.102 1.954 INACTIVE_BEFORE_ROAD19
+PROGRESS 200 35.025 2.034 INACTIVE_BEFORE_ROAD19
+PROGRESS 250 42.574 5.005 INACTIVE_BEFORE_ROAD19
+PROGRESS 300 54.112 2.569 INACTIVE_BEFORE_ROAD19
+PROGRESS 350 55.881 1.893 INACTIVE_BEFORE_ROAD19
+PROGRESS 400 66.922 5.477 INACTIVE_BEFORE_ROAD19
+PROGRESS 450 80.818 5.575 INACTIVE_BEFORE_ROAD19
+test_continuous_route (test_integrated_demo_flow.IntegrationTests.test_continuous_route) ... FAIL
+
+======================================================================
+FAIL: test_continuous_route (test_integrated_demo_flow.IntegrationTests.test_continuous_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 170, in test_continuous_route
+    self.assertGreater(r.raw.progress,236.,str(r.loop.termination.request))
+AssertionError: 90.01099568596686 not greater than 236.0 : {'reason': 'SAFETY_ABORT:ValueError:scenario request requires a valid on-route sensed lead', 'clock': {'timestamp_s': 25.400000000000002, 'frame': 508}, 'follow_active_start': {'timestamp_s': 1.2000000000000002, 'frame': 24}, 'elapsed_follow_s': 24.200000000000003}
+
+----------------------------------------------------------------------
+Ran 1 test in 72.519s
+
+FAILED (failures=1)

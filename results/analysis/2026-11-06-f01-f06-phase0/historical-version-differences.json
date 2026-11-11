@@ -1,0 +1,565 @@
+{
+  "M3_ENDPOINT_20261010": {
+    "manifest": "results/m3/m3urban-20261010-endpoint-01-checks/source-manifest-before.json",
+    "manifest_sha256": "c9db550fb00a1275919a6624516113d66b2f8dd1420c4c13a09262ee28d06b6f",
+    "counts": {
+      "IDENTICAL": 278,
+      "DIFFERENT": 7,
+      "NOT_IN_MANIFEST": 250
+    },
+    "manifest_still_identical": true,
+    "changed_files": [
+      {
+        "path": "scripts/run_m3_urban_ego.py",
+        "current_sha256": "7fa1234fdccb2594b821c8d74be9041e838f6ef51bd89e38185c21c4af79239f",
+        "historical_sha256": "77f97974b40ab21cd2ab1dd3f5c642ba4e882ac5ee5f5fc861025772e32b02e1",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "scripts/start_m1_town02.ps1",
+        "current_sha256": "b31701b647cf2ceb27fdf91ce6a9c8e7fb8d62a9e09f4ec6fc00c13143c539ca",
+        "historical_sha256": "55de9018d053c281279c045fe8458c1bd45a2f33aebc01f25fcaf973cb9bfcdf",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m1_session_adapter.py",
+        "current_sha256": "9d348f3a56498afd908a7b93e1bc2eac1588d2e140771909381e175330313400",
+        "historical_sha256": "20940b7692a468461ee90e8048d829fbb384ea1e39dd0a490d38fc332f8de13c",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m2_control_adapter.py",
+        "current_sha256": "b21536a3dabb577e39512ada638b30e56489ddd61937ffb0221a99960e38ddc3",
+        "historical_sha256": "a13a9a8cf58d28e66e820a9fe48cfdc53f4043909974f5e963fff4d5e1244c28",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/controller.py",
+        "current_sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+        "historical_sha256": "148088d98dee71aad031e774f219e488bb5f9b23481bd05ac1253c08f375c5d1",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/evaluation.py",
+        "current_sha256": "b8a5349d892e90cefad8d68026cfb191ae2489b42c1d5b25be012fd9968a2993",
+        "historical_sha256": "33c5445a849c82213922795619687ec5dce64b8e3778ace4a67b9dcc2c7f9485",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_follow.py",
+        "current_sha256": "0b2989913342e5c0d00587295b33aa421c9243bdb0362c7704672b193a8794c8",
+        "historical_sha256": "bccfea4acc930625cde3050dfa3650088202cf81fcf206082037d1d792e40247",
+        "comparison": "DIFFERENT"
+      }
+    ]
+  },
+  "M3_SIGNAL_20260929": {
+    "manifest": "results/m3/m3signal-20260929-control-01-checks/source-manifest.json",
+    "manifest_sha256": "cb9ce257eb7b8b8e24fd12f1a2fe2e5b30129f236aea63e57bd50adb369e11d8",
+    "counts": {
+      "IDENTICAL": 180,
+      "DIFFERENT": 14,
+      "NOT_IN_MANIFEST": 341
+    },
+    "manifest_still_identical": true,
+    "changed_files": [
+      {
+        "path": "scripts/start_m1_town02.ps1",
+        "current_sha256": "b31701b647cf2ceb27fdf91ce6a9c8e7fb8d62a9e09f4ec6fc00c13143c539ca",
+        "historical_sha256": "55de9018d053c281279c045fe8458c1bd45a2f33aebc01f25fcaf973cb9bfcdf",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m1_session_adapter.py",
+        "current_sha256": "9d348f3a56498afd908a7b93e1bc2eac1588d2e140771909381e175330313400",
+        "historical_sha256": "20940b7692a468461ee90e8048d829fbb384ea1e39dd0a490d38fc332f8de13c",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m2_control_adapter.py",
+        "current_sha256": "b21536a3dabb577e39512ada638b30e56489ddd61937ffb0221a99960e38ddc3",
+        "historical_sha256": "a13a9a8cf58d28e66e820a9fe48cfdc53f4043909974f5e963fff4d5e1244c28",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m3_detector_adapter.py",
+        "current_sha256": "6a0058708247438a0ad90f7c9feca96032ea4d8768346a7a4431884e0bb451c4",
+        "historical_sha256": "96bacb1552170165c05ee8cb994d481e35291dcab950ffe932faa3ca8470ef35",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m3_signal_natural.py",
+        "current_sha256": "4342ffc670bc038356d060589b5ade0d67d1d8961a270f9d8bb1ea622a58a101",
+        "historical_sha256": "cd812d02cc02f8fb476b9ac892cd72d694ab5d3275446c6334eb8f31fa5bce26",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/controller.py",
+        "current_sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+        "historical_sha256": "148088d98dee71aad031e774f219e488bb5f9b23481bd05ac1253c08f375c5d1",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/evaluation.py",
+        "current_sha256": "b8a5349d892e90cefad8d68026cfb191ae2489b42c1d5b25be012fd9968a2993",
+        "historical_sha256": "33c5445a849c82213922795619687ec5dce64b8e3778ace4a67b9dcc2c7f9485",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_detector_scheduler.py",
+        "current_sha256": "6b72c0ceefe4b52d6717381dcb8086ad41389ac421dd5fcc56da01bacfc1177b",
+        "historical_sha256": "962ca833cd79783a5bffeea0be44d8e11291617d48c81e08dfdf5c9f62b22fab",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_follow.py",
+        "current_sha256": "0b2989913342e5c0d00587295b33aa421c9243bdb0362c7704672b193a8794c8",
+        "historical_sha256": "bccfea4acc930625cde3050dfa3650088202cf81fcf206082037d1d792e40247",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_radar_camera.py",
+        "current_sha256": "c534d4be1b3562aca98eae8eb28ea5c1bfba8fc9d871a0813ced9b3f69e34e97",
+        "historical_sha256": "1bd4fcefdaddb7e17e62f44c29d4f4a13755461954635cd8319d3a3913c18f03",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_sensor_lead.py",
+        "current_sha256": "7e5a152ea0ca5f43198d31a38035eca8d668542f7b320e4facc70f9c15d71818",
+        "historical_sha256": "01e5f94f491ce93954739c30709d9c88fc7b125e4524eb4e2ae94d0ccf7b0327",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_signal_color.py",
+        "current_sha256": "17757fdda127f5bebbf933f6488397c05328116539d3a1422b9a5678b7f67f29",
+        "historical_sha256": "ceae5dd4757b8b8f00331fcff77cd47143b161fe581bb58e2247b4c0a4d9c90f",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_signal_control.py",
+        "current_sha256": "78337ba01d0ea961ccbdd0cb77af9bf454019c55a474d0b911d7ce67da871234",
+        "historical_sha256": "7079fcf2f6b0ea37b7894be85128acf74a98130cb2866a936060f9d811ba6111",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "tests/test_m3_signal_natural.py",
+        "current_sha256": "2b57784e8dc4994d961965f5a6450fee4023a304a1b6361053ca0438c69da912",
+        "historical_sha256": "36e52c67dfe789436bfc59aac3e58ad74e3d718a6b5a93352fe497387efe0ea0",
+        "comparison": "DIFFERENT"
+      }
+    ]
+  },
+  "M3_COMBINED_20260930": {
+    "manifest": "results/m3/m3combined-20260930-lead-signal-02-checks/source-manifest.json",
+    "manifest_sha256": "48d0e745206eebe70af90dc30712a47ba667f2dca6566e19284005312eea49b9",
+    "counts": {
+      "IDENTICAL": 192,
+      "DIFFERENT": 11,
+      "NOT_IN_MANIFEST": 332
+    },
+    "manifest_still_identical": true,
+    "changed_files": [
+      {
+        "path": "scripts/start_m1_town02.ps1",
+        "current_sha256": "b31701b647cf2ceb27fdf91ce6a9c8e7fb8d62a9e09f4ec6fc00c13143c539ca",
+        "historical_sha256": "55de9018d053c281279c045fe8458c1bd45a2f33aebc01f25fcaf973cb9bfcdf",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m1_session_adapter.py",
+        "current_sha256": "9d348f3a56498afd908a7b93e1bc2eac1588d2e140771909381e175330313400",
+        "historical_sha256": "20940b7692a468461ee90e8048d829fbb384ea1e39dd0a490d38fc332f8de13c",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m2_control_adapter.py",
+        "current_sha256": "b21536a3dabb577e39512ada638b30e56489ddd61937ffb0221a99960e38ddc3",
+        "historical_sha256": "a13a9a8cf58d28e66e820a9fe48cfdc53f4043909974f5e963fff4d5e1244c28",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m3_combined_adapter.py",
+        "current_sha256": "94e5e1a1e1ad138c9e4dfcb4c7189b277fb7f9d003eaf20f150c307a7ff9ab97",
+        "historical_sha256": "663c3e2ecf1a0cfa3996a4289803e81cfd66304485131b38beeadd19d0d2cc20",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/m3_detector_adapter.py",
+        "current_sha256": "6a0058708247438a0ad90f7c9feca96032ea4d8768346a7a4431884e0bb451c4",
+        "historical_sha256": "96bacb1552170165c05ee8cb994d481e35291dcab950ffe932faa3ca8470ef35",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/controller.py",
+        "current_sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+        "historical_sha256": "148088d98dee71aad031e774f219e488bb5f9b23481bd05ac1253c08f375c5d1",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/evaluation.py",
+        "current_sha256": "b8a5349d892e90cefad8d68026cfb191ae2489b42c1d5b25be012fd9968a2993",
+        "historical_sha256": "33c5445a849c82213922795619687ec5dce64b8e3778ace4a67b9dcc2c7f9485",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_detector_scheduler.py",
+        "current_sha256": "6b72c0ceefe4b52d6717381dcb8086ad41389ac421dd5fcc56da01bacfc1177b",
+        "historical_sha256": "962ca833cd79783a5bffeea0be44d8e11291617d48c81e08dfdf5c9f62b22fab",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_follow.py",
+        "current_sha256": "0b2989913342e5c0d00587295b33aa421c9243bdb0362c7704672b193a8794c8",
+        "historical_sha256": "bccfea4acc930625cde3050dfa3650088202cf81fcf206082037d1d792e40247",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_radar_camera.py",
+        "current_sha256": "c534d4be1b3562aca98eae8eb28ea5c1bfba8fc9d871a0813ced9b3f69e34e97",
+        "historical_sha256": "1bd4fcefdaddb7e17e62f44c29d4f4a13755461954635cd8319d3a3913c18f03",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_sensor_lead.py",
+        "current_sha256": "7e5a152ea0ca5f43198d31a38035eca8d668542f7b320e4facc70f9c15d71818",
+        "historical_sha256": "01e5f94f491ce93954739c30709d9c88fc7b125e4524eb4e2ae94d0ccf7b0327",
+        "comparison": "DIFFERENT"
+      }
+    ]
+  },
+  "R75_REMOTE_FOLLOW": {
+    "manifest": "results/analysis/2026-10-12-m4-system-integration/resume-75/source-manifest.json",
+    "manifest_sha256": "596ccc165d3d424f5bb41217cc4e69f145c6ba026f75369495d51eb6ae98af13",
+    "counts": {
+      "IDENTICAL": 270,
+      "DIFFERENT": 20,
+      "NOT_IN_MANIFEST": 245
+    },
+    "manifest_still_identical": true,
+    "changed_files": [
+      {
+        "path": "scripts/invoke_m4_scenario_session.ps1",
+        "current_sha256": "bc1118fd15d9e8066682a494a3841ae66864ecd2891637fc7a01a6d024c4b94a",
+        "historical_sha256": "10f932d7416e72e6d55404b59289daac206ad9613fa37414c2f0a97d35479aa8",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "scripts/m4_live3_delivery.py",
+        "current_sha256": "445bdc80d10b41b7f1e16190d4c8e5fdb5ce1435a1122aef0eebda1881bc32c1",
+        "historical_sha256": "b49e009c13d175fb80b4304f3438a9a56c1ae3893dcb601fae2f38d7023a65cf",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "scripts/run_m4_scenario.py",
+        "current_sha256": "75576a2869ed9a54b64c323b5104a9f85b40eaed47fee3152f60d1f05d494c46",
+        "historical_sha256": "9d653a99c13da3fdf466c0a5e3646295e00eee91f3872db04ad1c44f7b183333",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/conflict_observations.py",
+        "current_sha256": "0f992dd04541dd028d3e68849a35f7d6b1b47528a3f2caf8273877fb849007a6",
+        "historical_sha256": "a558d937c7dea651dc77ab63f61ff6a2deb3eccbc49770cc8b482d324fe7ffe6",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_actuation.py",
+        "current_sha256": "ab9ff11af6ee4fc17a3da08bd63030ab5af8ccdf7be77a244d35de73c575b330",
+        "historical_sha256": "2e94a64d2ecea6b34e024332908eee282c3d90141381c5557588163c71b99412",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_backend.py",
+        "current_sha256": "da02c20e333900f06a9583302d74dc4d5e02e29a3437abf4179185cbba33219f",
+        "historical_sha256": "70cdf3adf859cf43a1a992eee7b8a56fedd8308a630fe47f32fcc208143e4f2a",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_bridge.py",
+        "current_sha256": "3ec6b6957fe919f03dc28cb87be4ce163218d69319087e087d5c4c6e14ee85c3",
+        "historical_sha256": "1238086b46d8269163bfebedc9db28718082beb3be0649100bf03c68e703da1e",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_dds.py",
+        "current_sha256": "871700abdcafc7ac1ae6d9a7a132d1dc073a61ce9dd79cfa5951879330f86967",
+        "historical_sha256": "df95abaad1a9bb0d4e041371df67781050c6a0d28a3ed5b1d1cb3771891d06ea",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_diagnostic.py",
+        "current_sha256": "0833bad26c2e18c852a13697feeb40fe7ad87a07ba1821f87b45a9f5c895136f",
+        "historical_sha256": "76c0ccd9b090cf382daaa9be89938606a597957731e9ade20e7cec769d25071a",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_live3_authority.py",
+        "current_sha256": "74b83d42cae9f9c9499f583edaba07f9f11274c76dc6b509f1ca505f29b30d6c",
+        "historical_sha256": "f1e4f122d8bad896e88221ba1f114472d5f07884012c5c668b189b9cc8604bac",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_live3_process.py",
+        "current_sha256": "4ba84b75c211764edd576311478ba2b3b23e50675b9229e33fb665c084c24413",
+        "historical_sha256": "c70636a29b31970ecf8d019027fc4c120217932c250a2c406890f6b79576b060",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_live3_runtime.py",
+        "current_sha256": "e2d49628634e0755e28aa3aa82f041f8fb1cee28d6a576511f7378fa6c138df1",
+        "historical_sha256": "061f2876ae48dcc130db40935ac35f6babaeba9cafb70f693ef41c4dfbdc9e66",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_phase.py",
+        "current_sha256": "e8f8354d0f9b786141a5de1a228e11df9d3ff4d220503a3572c57647e976d919",
+        "historical_sha256": "56c306b5c4bf5e64a392f6ba5f7c8dd996780047429569a0179e2abca6cc5325",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_ros2_node.py",
+        "current_sha256": "91c9ea9e688390f8e9efdaa3e6229437e09ccc76451b8ab96356638ba6a2fb98",
+        "historical_sha256": "df16c9aa45831010907565666580c663f37bb21db1adde759a7fbed22d13ca88",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_runtime.py",
+        "current_sha256": "2c03db29bba4048229452deccc3f3605883d3101263c856b62400c1e16f79fba",
+        "historical_sha256": "ffa2938166998f99b98524a4bea2c085ba836871dc3feda2edf8b6607c8224ef",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_sensors.py",
+        "current_sha256": "5a0754e63a411e560be709035dadf01d23087e61d99083c59371f3656bc245b0",
+        "historical_sha256": "c3a1e4417359e00a9b18f9cada3789b5ba813ee43940aa5a9a1a96479405e161",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_session.py",
+        "current_sha256": "42c72be342d1e1a41d79c91b82777818dce6c4427d693f07ad3065f053890344",
+        "historical_sha256": "5dbe6c1daa22a62e28be46c59f1400de939445edc05df9fb693fbeccf7cc61b3",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_termination.py",
+        "current_sha256": "d25299167781786b998d0113987ad4d08cd980cbf17fd54ffa1a9a3add3531a2",
+        "historical_sha256": "530da41ffb404e7b4705879c091c803eef7252aa3c1a0c38a49b38e5067e690c",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_follow.py",
+        "current_sha256": "0b2989913342e5c0d00587295b33aa421c9243bdb0362c7704672b193a8794c8",
+        "historical_sha256": "f813533c4fd617ef4d8763a5c656d2b995ea3a293135a3919360c9d414d488fe",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/ros2_contract.py",
+        "current_sha256": "2d68f123c774387791649a9ff3827fbfcc1e84faf1886b81ab661ba560beca22",
+        "historical_sha256": "d72f932910885f22d7fd997657a545d42d29fdced5de8abb0ac0a883fa300144",
+        "comparison": "DIFFERENT"
+      }
+    ]
+  },
+  "R78_RISK_STOP": {
+    "manifest": "results/analysis/2026-10-12-m4-system-integration/resume-78/source-manifest-final.json",
+    "manifest_sha256": "628d4420ede2ba0d73f72f62a3241c15fd3fde5dee816ae23c47253e4feaf8cb",
+    "counts": {
+      "IDENTICAL": 272,
+      "DIFFERENT": 20,
+      "NOT_IN_MANIFEST": 243
+    },
+    "manifest_still_identical": true,
+    "changed_files": [
+      {
+        "path": "scripts/invoke_m4_scenario_session.ps1",
+        "current_sha256": "bc1118fd15d9e8066682a494a3841ae66864ecd2891637fc7a01a6d024c4b94a",
+        "historical_sha256": "584170cc618336b008d9b7991af91ada9d68c383d9363697e5e5d930232b634d",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "scripts/m4_live3_delivery.py",
+        "current_sha256": "445bdc80d10b41b7f1e16190d4c8e5fdb5ce1435a1122aef0eebda1881bc32c1",
+        "historical_sha256": "fb1b7c1fab591b7ddfb94556df057e62770a9d9a797e1135da05f70a7e5c6596",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "scripts/run_m4_scenario.py",
+        "current_sha256": "75576a2869ed9a54b64c323b5104a9f85b40eaed47fee3152f60d1f05d494c46",
+        "historical_sha256": "9ef6810d452a7218504c3f584bcb899c97a6ab76e7c45e22416ab48e93671e13",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_actuation.py",
+        "current_sha256": "ab9ff11af6ee4fc17a3da08bd63030ab5af8ccdf7be77a244d35de73c575b330",
+        "historical_sha256": "d439ffc21e4c441bd707cede350f2e269a1c5c598b42555f19e8b58dae1b8bea",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_backend.py",
+        "current_sha256": "da02c20e333900f06a9583302d74dc4d5e02e29a3437abf4179185cbba33219f",
+        "historical_sha256": "d1dbf0e8f307d46f668009d1f0a1aee318359106fa0b6208b69fa6995a543842",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_bridge.py",
+        "current_sha256": "3ec6b6957fe919f03dc28cb87be4ce163218d69319087e087d5c4c6e14ee85c3",
+        "historical_sha256": "f896dfe54e5874a1d8c828ba0ba15643ab5e031eb6795376d2226247351f4809",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_dds.py",
+        "current_sha256": "871700abdcafc7ac1ae6d9a7a132d1dc073a61ce9dd79cfa5951879330f86967",
+        "historical_sha256": "6d1fdf84ed1cabc7b06a160fc5e2532f0a4016dbf69bb504e1ec8dd98ad903be",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_diagnostic.py",
+        "current_sha256": "0833bad26c2e18c852a13697feeb40fe7ad87a07ba1821f87b45a9f5c895136f",
+        "historical_sha256": "2ee1d1ea41f24fd04ccfa34806923013790ee68f3e971145d2c504194e927287",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_live3_authority.py",
+        "current_sha256": "74b83d42cae9f9c9499f583edaba07f9f11274c76dc6b509f1ca505f29b30d6c",
+        "historical_sha256": "c15e161a0c194245bd788c3efd77a2ed77a58190cbff81ed263d68cc270218be",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_live3_process.py",
+        "current_sha256": "4ba84b75c211764edd576311478ba2b3b23e50675b9229e33fb665c084c24413",
+        "historical_sha256": "c70636a29b31970ecf8d019027fc4c120217932c250a2c406890f6b79576b060",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_live3_runtime.py",
+        "current_sha256": "e2d49628634e0755e28aa3aa82f041f8fb1cee28d6a576511f7378fa6c138df1",
+        "historical_sha256": "310d52bee86fddcda7ce07ad9e9ad73384ac0eba9a4d1fe6da015a8b54b0e8c0",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_phase.py",
+        "current_sha256": "e8f8354d0f9b786141a5de1a228e11df9d3ff4d220503a3572c57647e976d919",
+        "historical_sha256": "6fd29b74f65bab071eea51ff2eb9cfd0008de7e024f2a8a85fd4ceb8a7822c24",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_ros2_node.py",
+        "current_sha256": "91c9ea9e688390f8e9efdaa3e6229437e09ccc76451b8ab96356638ba6a2fb98",
+        "historical_sha256": "c543c78a3bc4b6c68d9c615cabad424873be02325f7e228ef2077a39d9a43b07",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_runtime.py",
+        "current_sha256": "2c03db29bba4048229452deccc3f3605883d3101263c856b62400c1e16f79fba",
+        "historical_sha256": "d4f6acde5ba08b546beb9892832e90c245ec39f9ba9f31b477aa75a44d52c98c",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_sensors.py",
+        "current_sha256": "5a0754e63a411e560be709035dadf01d23087e61d99083c59371f3656bc245b0",
+        "historical_sha256": "79fafe1b633ed4dd346df3990ae2ab7b3fa2eb1c764f822838b79124419ea029",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_session.py",
+        "current_sha256": "42c72be342d1e1a41d79c91b82777818dce6c4427d693f07ad3065f053890344",
+        "historical_sha256": "169d591ab46ef3ac2218c1c6e0b039cd603a865c921324139bda8d38bd525e67",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_termination.py",
+        "current_sha256": "d25299167781786b998d0113987ad4d08cd980cbf17fd54ffa1a9a3add3531a2",
+        "historical_sha256": "2f978f05d9859b1e0001438738d23cdd8a7e15a4ab82598419c17af7e322e94a",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/m3_follow.py",
+        "current_sha256": "0b2989913342e5c0d00587295b33aa421c9243bdb0362c7704672b193a8794c8",
+        "historical_sha256": "c5a8e96a8fb4c10886d07ed00f73f72f0d67764f09bd4ef1c734aebd3a7a4f01",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/ros2_contract.py",
+        "current_sha256": "2d68f123c774387791649a9ff3827fbfcc1e84faf1886b81ab661ba560beca22",
+        "historical_sha256": "b0d84122678be7637ab10d3761c79371ee7e8322c9fb277041eadccf509c588f",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/scenario_conflict.py",
+        "current_sha256": "ea8660a3e2bc5b81e0a5c730d199e54b70388e6ed67cf1603cac1c3467bf242b",
+        "historical_sha256": "b22372f640028ddfcb03bec0453bd8624e4c4e48cda017adb3251afe21e4a3ba",
+        "comparison": "DIFFERENT"
+      }
+    ]
+  },
+  "R85_C02_FAILED_ACTUAL": {
+    "manifest": "results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-02/source-manifest-final.json",
+    "manifest_sha256": "468dca1147988f42a84124c40f7f15b7491427560f1b043c5fef1fb684445254",
+    "counts": {
+      "IDENTICAL": 311,
+      "DIFFERENT": 8,
+      "NOT_IN_MANIFEST": 216
+    },
+    "manifest_still_identical": true,
+    "changed_files": [
+      {
+        "path": "config/scenarios/m4_intersection_driving.json",
+        "current_sha256": "131054bb134cdd843cb067a1b67918767000fdd0130f91e5207a7630151a36e2",
+        "historical_sha256": "c7a53e48499f923b2ed94dce39aa798784c19951ef84efb23da511213a642388",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/intersection_object_tracks.py",
+        "current_sha256": "2468f1a13b8b9811e614b1f2d05806f5abe6d7ce6158bd41185bc53b8a2ab70d",
+        "historical_sha256": "c187a893796c1186d83e8699312356fd1e68c950c93391d7876ba7829c3faf46",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/intersection_path_observations.py",
+        "current_sha256": "1548f201eaf985e305a942cb703bdae06b266783509545c9082b4ddc6b4e58aa",
+        "historical_sha256": "5b3fb81ecadc1abf4ff83660ff58dab5b0edfb2f6fa70dff7754fdcc7bfc7412",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_phase.py",
+        "current_sha256": "e8f8354d0f9b786141a5de1a228e11df9d3ff4d220503a3572c57647e976d919",
+        "historical_sha256": "e77ada1bfe41a61caed09f888e10a5736b556e3de9086825560834f07095daa7",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_runtime.py",
+        "current_sha256": "2c03db29bba4048229452deccc3f3605883d3101263c856b62400c1e16f79fba",
+        "historical_sha256": "41d9aeb12af5812f0416135b9b01f1d35646e480e7304fd3016c40e2ba161175",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/adapters/scenario_sensors.py",
+        "current_sha256": "5a0754e63a411e560be709035dadf01d23087e61d99083c59371f3656bc245b0",
+        "historical_sha256": "2ca8b1937814477452c57d59f447c17ad1ac5c8d0d9af3cca78a2a03a450e37e",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/intersection_driving.py",
+        "current_sha256": "377cce58a915094778070584cb6e8d227d534c11c4ae9771e66b19d153283f2d",
+        "historical_sha256": "f6f939dfa525aa1e30aceda9b55058cd01c81afc3fe8fee58eb315dc14697c63",
+        "comparison": "DIFFERENT"
+      },
+      {
+        "path": "src/autonomy/scenario_driving.py",
+        "current_sha256": "61acbe26431488ace681ece889c24fa473801b88662852ea4bef801005d946df",
+        "historical_sha256": "ff13f002c76c2803851d0e0a81f8f45e4afb2e6b48c4944e3d9c721de060beaa",
+        "comparison": "DIFFERENT"
+      }
+    ]
+  },
+  "R85_C06_OFFLINE_ONLY": {
+    "manifest": "results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-06/source-manifest-candidate.json",
+    "manifest_sha256": "6dabe2ccdf8276092744c8dc189d08f9ca15d482734c8960d9357cd9f5930ba5",
+    "counts": {
+      "IDENTICAL": 320,
+      "DIFFERENT": 0,
+      "NOT_IN_MANIFEST": 215
+    },
+    "manifest_still_identical": true,
+    "changed_files": []
+  }
+}

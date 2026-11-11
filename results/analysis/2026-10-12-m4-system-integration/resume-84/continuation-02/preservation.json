@@ -1,0 +1,131 @@
+{
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "baseline_head": "e905c75dc44f44325c549273e84308286c946217",
+  "unchanged_baseline_files": 487,
+  "changed_baseline_files": [
+    {
+      "path": "src/autonomy/m3_follow.py",
+      "before": "c0f1d928b90d0933a27bbedf0f98fa62e78a4c0ddb7606e3c7c1b58763306587",
+      "after": "b8f960ba829064bde24541d27ba23e619b2aabed468adbb3f0ca95bfc14a4f51"
+    },
+    {
+      "path": "src/autonomy/ros2_contract.py",
+      "before": "f5b1648271318864bb8193feb7c33cc83fd7077c8fca19b0b17632036f6af0b4",
+      "after": "b372b629c090f1188e5551f2c91e5971e078a8cab0622a82c2ab0052d8580640"
+    },
+    {
+      "path": "src/autonomy/scenario_conflict.py",
+      "before": "d909e12dcf3f8dc193ac597569eeb0fb5c680ee427d5b5af57a6edaf8338f44c",
+      "after": "a1191e5f3ce4721cdd2548527887676cbd21cc1651ef5024339c6be105fbd7f6"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_actuation.py",
+      "before": "46865b04f2347835037892df8124f59b30c7ea8276964dc2cd694a9cee3761b8",
+      "after": "ba7427985881917948ec96afb09e3064be663e2bc6a8d6091d002f25f9a04eb0"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_backend.py",
+      "before": "a18c342dbc9dab915f6585c2fb0d11b39dfeee23f9a647ce3a3dce992a47b7fb",
+      "after": "6b67851590bf675a072fa4781d687a97b6ca454eda8a6667f8d14157278104c0"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_bridge.py",
+      "before": "4351cd814845f87c0d5af53e0ed91db70e18828b631ec34787ff22f8d92c2d26",
+      "after": "1058d6eecb1017c30f8de0a27433da2ffe618575ceb684f886133bfef00baf80"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_dds.py",
+      "before": "d03d400d9fba8a46a2c2a08428b2c8745b0f50ae5de43ee273f59e4ac8f68807",
+      "after": "ba302323afb92b7e57569af56a364640a3e172126d7101590ebb10ad41136c4b"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_diagnostic.py",
+      "before": "babaedd510d04971f05709e20bc67a008cd5791033c04a06a67dc8825d1fc8d7",
+      "after": "978c8075cc96af53d00ef7a834bea2655d20cf7251244e136effc4e9bc29e56f"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_intersection_scene.py",
+      "before": "dde44bf033dae9dad979612dba6e580610f5423b47f570772848209637bd0257",
+      "after": "2a97d2a484d0743f8b4cd524009ca600a55b8fdf3e7c4c0de86c8311e5298ea0"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_live3_authority.py",
+      "before": "eec069afc27cb61b06a471ba3566cc72a6e8dae2235d69ab983186cff7ed1216",
+      "after": "60d1a7cab6cbb6f10d7c28231c46b1354e13aef7f2901ed076ac0f303e697bb0"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_phase.py",
+      "before": "385d46e211308bbc0d0ef5ed1f0e2983eb19ac01c921805dfff1a7a38b0fac87",
+      "after": "789b2aa04278a9aeffcdb771c38f13b8b142b145b15020030e3234a49b6ffd92"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_runtime.py",
+      "before": "ff86e061548859f2080967a131244fc329d6c6deb49b530f621a6fd5e0d55973",
+      "after": "3abb406c619986072e900caa06d3e3d895b7c6e2d54c283be957714eab646d8e"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_sensors.py",
+      "before": "ebea3879bead916c2031e4f883eb54b849af4475f8c5c245064f881825080908",
+      "after": "a6952d23bbd923085feaef5f174461cf9cb0697148163cb7eb7470a057ddb8c5"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_session.py",
+      "before": "e7e949223d883d9195902032258192ad5b22813a1d8e033bcd8a6ec818fc214b",
+      "after": "e43835cf89917ea88025754a59756ff53ca39d20a257f914f0be2cbf7e0a7475"
+    },
+    {
+      "path": "scripts/invoke_m4_scenario_session.ps1",
+      "before": "07e630b8f87258a4629e8edb134668224afa321d25da243c7cd75ee246eaed2c",
+      "after": "5fa93254836c5d338ca80a1373003860326ee229c29cdf3d807bb3097e856aa8"
+    },
+    {
+      "path": "scripts/m4_live3_delivery.py",
+      "before": "c5b668c198ca03787ba5007bcac58232710f12b0c941212b2b9033634342f352",
+      "after": "e72415d6c143f4b115ddfe86741a682a1850e89e6287451dfa2ef84edcf47904"
+    },
+    {
+      "path": "scripts/run_m4_scenario.py",
+      "before": "b1416e266cc7978dfabee1b158e1affb34f34615173b0da567118dd1f7a68f10",
+      "after": "ac7e63dd5e4b32c62130e2c2acb66034c3c6213a4449f4934e1ceb2761963f7a"
+    },
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "before": "5a4c87b50247eff865a28c54b26f067c6e3392881a1e8cb6f9a82d27f3cbf1b8",
+      "after": "9fd698c7933923665f0a4054ee31fad329cd9783b2e4ac9364db630ca67eebf2"
+    },
+    {
+      "path": "STATUS.md",
+      "before": "41e03645a52060fad3fb5b7a24005087d4b049b8d58791857f65fb69b81d58d2",
+      "after": "f4cab700b776fe0c3859c47caaec1dc9f8e6f32ed5caf09950e53510aeebf247"
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "before": "0705370fcfb5ab9e82f6464b1b6d6f971e2379e7279571eeaf03cc341e424f25",
+      "after": "e26f5f0aebdcb96b26525f2ba9cda7652bb98312f6a5303ea135568b94f4034d"
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "before": "85f838a367e4fd0b8ba70e85b6622d365bb6a19195d8c99c5a3b4dd3666292d9",
+      "after": "5ff700c1d06c191a2f1f8ae43566de730a5eea22082cb73df5e18a4afeb8ae76"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "before": "322dd67f84517c6bf86cc11c91c16b733a55cff0085a3f385a66f13d3d7d561f",
+      "after": "fa392e5bea1d51fb71f6d83d3a056e066f6ef495d6ccf0a234138fdbd9ab536f"
+    },
+    {
+      "path": "docs/M4_SYSTEM_INTEGRATION_2026-10-12.md",
+      "before": "5b6839bfbd03961ecad91b139335efee0d1ef1fae928ace6eaa142d2dcdcc617",
+      "after": "0d086620a710753e7e70a54b09d2f00b1b0cecbf25e6459f9a00fcf5ef04f070"
+    }
+  ],
+  "executed_manifest_sha256": "e7d45649f5a6848a66f41c0e86b1dfd258da9331d393eeaf482e9463066bfe96",
+  "post_actual_changes": [
+    "src/autonomy/adapters/scenario_sensors.py"
+  ],
+  "all_executed_source_copies_match": true,
+  "previous_documents": "entire previous bytes retained as suffix",
+  "old_results": "not written; referenced only",
+  "git_commit_push": 0,
+  "actual_attempt_budget_consumed": true
+}

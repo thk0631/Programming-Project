@@ -1,0 +1,65 @@
+test_actual_owner_classes_dds_double_core_apply_readback_no_restart (test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart) ... ERROR
+
+======================================================================
+ERROR: test_actual_owner_classes_dds_double_core_apply_readback_no_restart (test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_approach.py", line 160, in test_actual_owner_classes_dds_double_core_apply_readback_no_restart
+    fixture.setUp();r=fixture.r
+    ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_live3_execution.py", line 73, in setUp
+    self.r=Rig(runtime_factory=runtime,core_assembler=core,profile=self.a['phase_brake_profile'],session_id=self.a['run_id'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_phase_brake.py", line 115, in __init__
+    self.loop=self.session.claim(self.raw.ego)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 119, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 193, in __init__
+    if self.actor_preparation is None:self._start_sensors()
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 218, in _start_sensors
+    if self.session.phase_enabled and self.bridge.state=='CREATED':self.bridge.start()
+                                                                   ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_live3_runtime.py", line 228, in start_once
+    return start(before_activate=ready)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_dds.py", line 370, in start
+    if before_activate is not None:before_activate()
+                                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_live3_runtime.py", line 227, in ready
+    handshake(self.child,manifest['nonce'],'peer',self.child.service.worker.check)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_live3_process.py", line 55, in handshake
+    from m4_dds_startup import handshake as exchange,graph
+ModuleNotFoundError: No module named 'm4_dds_startup'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.811s
+
+FAILED (errors=1)
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\sandbox.{84967f17-ecd2-4be9-98ce-1f8b5174fde1}\\AC\\Temp\\tmp_d6djnmo\\ticks.jsonl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 666, in _exitfunc
+    f()
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\sandbox.{84967f17-ecd2-4be9-98ce-1f8b5174fde1}\\AC\\Temp\\tmp_d6djnmo\\ticks.jsonl'

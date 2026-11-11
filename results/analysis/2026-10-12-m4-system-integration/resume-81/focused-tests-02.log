@@ -1,0 +1,46 @@
+test_actual_tree_target_controller_evidence_readonly (test_scenario_crossing_motion.MotionTests.test_actual_tree_target_controller_evidence_readonly) ... ok
+test_missing_motion_evidence_fail_closed (test_scenario_crossing_motion.MotionTests.test_missing_motion_evidence_fail_closed) ... ok
+test_movement_and_after_motion_risks_required (test_scenario_crossing_motion.MotionTests.test_movement_and_after_motion_risks_required) ... ok
+test_official_speed_action_reaches_explicit_controller (test_scenario_crossing_motion.MotionTests.test_official_speed_action_reaches_explicit_controller) ... ERROR
+test_stationary_risk_links_cannot_complete (test_scenario_crossing_motion.MotionTests.test_stationary_risk_links_cannot_complete) ... ok
+test_vertical_settling_not_motion (test_scenario_crossing_motion.MotionTests.test_vertical_settling_not_motion) ... ok
+test_optin_session_dds_core_fullbrake_readback_links (test_scenario_moving_crossing.MovingLivePathTest.test_optin_session_dds_core_fullbrake_readback_links) ... ERROR
+
+======================================================================
+ERROR: test_official_speed_action_reaches_explicit_controller (test_scenario_crossing_motion.MotionTests.test_official_speed_action_reaches_explicit_controller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_crossing_motion.py", line 45, in test_official_speed_action_reaches_explicit_controller
+    action.initialise();instance.run_step()
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\dependencies\scenario_runner-v0.9.16\srunner\scenariomanager\scenarioatomics\atomic_behaviors.py", line 499, in initialise
+    if not actor_dict or self._actor.id not in actor_dict:
+                         ^^^^^^^^^^^
+AttributeError: 'ChangeActorTargetSpeed' object has no attribute '_actor'
+
+======================================================================
+ERROR: test_optin_session_dds_core_fullbrake_readback_links (test_scenario_moving_crossing.MovingLivePathTest.test_optin_session_dds_core_fullbrake_readback_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_crossing.py", line 183, in test_optin_session_dds_core_fullbrake_readback_links
+    r.world.tick();r.boundary.confirm_previous(r.now())
+    ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 412, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_phase_brake.py", line 54, in <lambda>
+    self.world=PacedWorld(self.raw,self.out,NS(request=lambda f:(f(),{'external_double':True})))
+                                                                 ^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 394, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 719, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.915s
+
+FAILED (errors=2)

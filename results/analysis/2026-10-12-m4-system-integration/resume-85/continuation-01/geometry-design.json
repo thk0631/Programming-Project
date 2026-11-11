@@ -1,0 +1,100 @@
+{
+  "profile": "intersection_driving_v1",
+  "map": "Town02",
+  "junction_id": 76,
+  "actors": {
+    "hero": {
+      "blueprint": "vehicle.lincoln.mkz_2020",
+      "carla_x_m": 119.9812240600586,
+      "carla_y_m": 236.91641235351562,
+      "carla_spawn_z_m": 0.5,
+      "carla_yaw_rad": -3.140985186545146
+    },
+    "lead": {
+      "blueprint": "vehicle.lincoln.mkz_2020",
+      "carla_x_m": 45.85594940185547,
+      "carla_y_m": 257.9598083496094,
+      "carla_spawn_z_m": 0.5,
+      "carla_yaw_rad": -1.5708830126883786
+    }
+  },
+  "route_file": "config/scenarios/m4_driving_ego_route.json",
+  "route_sha256": "310b6618b93d3deb68e60697872a9325c907e3961a230963e31c668283149a40",
+  "xodr_sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
+  "ego_signal_opendrive_id": "460",
+  "ego_signal_lane": [
+    11,
+    -1
+  ],
+  "signal_stop": {
+    "s": 61.34772872924807,
+    "x": 63.633507,
+    "y": 236.882202,
+    "progress_m": 56.34772872924807
+  },
+  "signal_reference_source": "results/m3/m3-signal-shadow-20260928-prep/signals-static.json; live association required",
+  "junction_entry_m": 65.26999724177384,
+  "junction_exit_m": 85.45791244849474,
+  "conflict_entry_m": 71.26465351030095,
+  "conflict_exit_m": 77.26465351030095,
+  "zone": {
+    "identity": "town02-j76-left-crossing",
+    "coordinates": "project_world_xy_m",
+    "x_min": 42.90358924865723,
+    "x_max": 48.90358924865723,
+    "y_min": -241.20263671875,
+    "y_max": -235.20263671875
+  },
+  "target_controller": "srunner.scenariomanager.actorcontrols.vehicle_longitudinal_control",
+  "target_speed_mps": 2.5,
+  "maximum_speed_mps": 2.7777777777777777,
+  "requested_speed_kmh": 20,
+  "design_speed_kmh": 35,
+  "ego_speed_limit_mps": 6.388888888888888,
+  "max_requests": 1600,
+  "control_window_s": 80.0,
+  "max_motion_s": 40.0,
+  "movement_start_parameter": "projectCrossingMove",
+  "minimum_footprint_gap_m": 2.0,
+  "cruise_band_kmh": [
+    18.0,
+    22.5
+  ],
+  "cruise_hold_s": 2.0,
+  "post_junction_hold_s": 2.0,
+  "depth_xyz": [
+    2.35,
+    0.0,
+    3.2
+  ],
+  "depth_rotation": [
+    -65.0,
+    0.0,
+    0.0
+  ],
+  "depth_width": 640,
+  "depth_height": 480,
+  "depth_fov": 120.0,
+  "body_diameter_bound_m": 5.6,
+  "body_prior_scope": "VERIFY_ACTUAL_MKZ_DIAGONAL_BEFORE_ARM_NOT_DYNAMIC_GT",
+  "brake_deceleration_design_mps2": 2.0,
+  "brake_calibration_status": "NOT_VERIFIED_AT_20_KMH",
+  "sensor_detection_status": "NEW_GEOMETRY_NOT_VERIFIED",
+  "geometry_crossing": {
+    "center_carla_xy": [
+      45.90358924865723,
+      238.20263671875
+    ],
+    "centerline_distance_m": 0.12345890526776102,
+    "ego_progress_m": 74.26465351030095,
+    "npc_progress_m": 19.720092848455185
+  },
+  "actual_enabled": false,
+  "ego_route_length_m": 118.52790463930128,
+  "npc_route_length_m": 45.36996477211058,
+  "actual_rpc_calls": 0,
+  "method": "SAVED_XODR_OFFLINE_CARLA_MAP",
+  "previous_measured_acceleration_distance_m": 18.2246,
+  "steady20_distance_for2s_m": 11.11111111111111,
+  "remaining_to_stop_after_accel_steady_m": 24.562017618136952
+}

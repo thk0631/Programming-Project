@@ -1,0 +1,27 @@
+cycle 0 s 0.0 v 0.0 npc -3.5 space 35.0 body None reason pedestrian_observed_approach
+cycle 100 s 21.36 v 3.12 npc -0.92 space 19.8 body None reason pedestrian_yield_hold
+cycle 200 s 22.22 v 0.0 npc 5.08 space 35.0 body None reason pedestrian_yield_hold
+cycle 300 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 400 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 500 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 600 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 700 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 800 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 900 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 1000 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+cycle 1100 s 22.22 v 0.0 npc 7.36 space 35.0 body None reason pedestrian_yield_hold
+test_command_driven_cross_stop_clear_resume_destination (test_f01_resume20.ResumeTests.test_command_driven_cross_stop_clear_resume_destination) ... FAIL
+
+======================================================================
+FAIL: test_command_driven_cross_stop_clear_resume_destination (test_f01_resume20.ResumeTests.test_command_driven_cross_stop_clear_resume_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 141, in test_command_driven_cross_stop_clear_resume_destination
+    with self.assertRaises(ValueError):encode_scenario_request(replace(request,clearance=value))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reason': 'DEBUG_OBSERVATION_COMPLETE', 'clock': {'timestamp_s': 61.0, 'frame': 1220}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 58.85} is not None : {'reason': 'DEBUG_OBSERVATION_COMPLETE', 'clock': {'timestamp_s': 61.0, 'frame': 1220}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 58.85}
+
+----------------------------------------------------------------------
+Ran 1 test in 292.042s
+
+FAILED (failures=1)

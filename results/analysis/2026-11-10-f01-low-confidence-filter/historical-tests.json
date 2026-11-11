@@ -1,0 +1,23 @@
+{
+  "tests": 20,
+  "failures": [],
+  "errors": [
+    [
+      "test_settling_to_official_sensor_core_controller_readback_end (test_f01_geometry_preparation.GeometryTests.test_settling_to_official_sensor_core_controller_readback_end)",
+      "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex\\Codex\\tests\\test_f01_geometry_preparation.py\", line 41, in test_settling_to_official_sensor_core_controller_readback_end\n    folder=Path(os.environ['ROUTE_BINDING_EVIDENCE'])/'settling-e2e'\n                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 714, in __getitem__\nKeyError: 'ROUTE_BINDING_EVIDENCE'\n"
+    ]
+  ],
+  "successful": false,
+  "selection": [
+    "test_f01_official_flow.OfficialTests",
+    "test_f01_reachable_memory.ReachableMemoryTests.test_last_valid_evidence_survives_invalid_then_loss",
+    "test_f01_reachable_memory.ReachableMemoryTests.test_conditional_growth_not_frozen_position_or_timeout_clear",
+    "test_f01_reachable_memory.ReachableMemoryTests.test_third_unknown_inside_inward_and_short_depth",
+    "test_f01_reachable_memory.ReachableMemoryTests.test_known_observation_association_and_source_json",
+    "test_f01_geometry_preparation.GeometryTests",
+    "test_f01_recovery.RecoveryTests.test_saved_33_and_first_15_actual_commands",
+    "test_f01_road19.Road19Tests.test_map_bbox_crossing_signals_and_schema",
+    "test_f01_road19.Road19Tests.test_signal_intrusion_missing_and_old_road_rejected",
+    "test_f01_road19.Road19Tests.test_active_server_loss_never_confirms_brake"
+  ]
+}

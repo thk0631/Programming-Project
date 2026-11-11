@@ -1,0 +1,540 @@
+{
+  "status": "PASS",
+  "actual": "NOT_RUN",
+  "carla": "NOT_RUN",
+  "ros2_dds": "NOT_RUN",
+  "invocations": 1,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+  "argv": [
+    "results/analysis/2026-11-07-p1a-remote-endpoint/run_tests.py",
+    "focused-02"
+  ],
+  "modules": [
+    "test_scenario_prepared_endpoint"
+  ],
+  "tests_run": 15,
+  "unique_tests": 15,
+  "duplicate_tests": 0,
+  "counts": {
+    "PASS": 15,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "elapsed_s": 4.046999999999571,
+  "blocked_external_attempts": [],
+  "results": [
+    {
+      "id": "test_scenario_prepared_endpoint.BindingTests.test_config_route_hash_map_coordinates_scope_tamper",
+      "status": "PASS",
+      "elapsed_s": 0.125,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.BindingTests.test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.BindingTests.test_offline_xosc_uses_prepared_poses_without_changing_original",
+      "status": "PASS",
+      "elapsed_s": 0.03099999999994907,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_and_gap_frame_never_credit_endpoint",
+      "status": "PASS",
+      "elapsed_s": 0.09400000000005093,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_either_speed_and_sensor_gt_position_mismatch_never_complete",
+      "status": "PASS",
+      "elapsed_s": 1.594000000000051,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_command_api_return_does_not_credit_hold",
+      "status": "PASS",
+      "elapsed_s": 0.23399999999946886,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+      "status": "PASS",
+      "elapsed_s": 0.8440000000000509,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_forced_final_brake_is_not_endpoint_success",
+      "status": "PASS",
+      "elapsed_s": 0.07799999999951979,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_foreign_actual_world_and_legacy_approval_cannot_enable_profile",
+      "status": "PASS",
+      "elapsed_s": 0.06199999999989814,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply",
+      "status": "PASS",
+      "elapsed_s": 0.06300000000010186,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake",
+      "status": "PASS",
+      "elapsed_s": 0.10900000000037835,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step",
+      "status": "PASS",
+      "elapsed_s": 0.04699999999957072,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stationary_actor_loss_or_unexpected_signal_remains_veto",
+      "status": "PASS",
+      "elapsed_s": 0.06300000000010186,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller",
+      "status": "PASS",
+      "elapsed_s": 0.07799999999951979,
+      "reason": null
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "source_and_input_reads": [
+    {
+      "path": "config/m1_route.json",
+      "sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171"
+    },
+    {
+      "path": "config/m2_entry_gates_v1.json",
+      "sha256": "fffc8a598ccaa418ceac958fd524beb4ad36646218dfa6ddfc21bc5c3b5ee044"
+    },
+    {
+      "path": "config/scenarios/m4_m3_clear_noon.json",
+      "sha256": "7ede05943f4ec54975aca67e452da88f28731d27d03aa6a8c7ea8df7e4948e02"
+    },
+    {
+      "path": "config/scenarios/m4_town02_stationary_lead.xosc",
+      "sha256": "acc828c2801d0677381cbb9284627156fd8d02c434c487fc44814e1c54542a3b"
+    },
+    {
+      "path": "config/scenarios/remote_prepared_endpoint_v1.json",
+      "sha256": "598e6cda43d06d039b121b4c94c6abe97fbf641b03acba5d1f9b1ec5639131d0"
+    },
+    {
+      "path": "results/m3/m3d2-20260927-stopped-lead-04/run/result.json",
+      "sha256": "5cb054241a696185f40c79c102a4331670bfab2f2da975c15e076346a1e968a3"
+    },
+    {
+      "path": "results/m3/m3urban-20261002-ego-only-02/result.json",
+      "sha256": "fbbd32bb495014150e1ecfb2463f1551efd0a9df90c04c43713ce4c5a5f572c9"
+    },
+    {
+      "path": "src/autonomy/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "aa73187fd0275d38d08bcb4903ca187d8f00536d3b1870a781fec79744ded036"
+    },
+    {
+      "path": "src/autonomy/__pycache__/behavior.cpython-312.pyc",
+      "sha256": "52078c373ddfb913826f91d1b7340e80a722797a363d27d3877b305e2fd365a6"
+    },
+    {
+      "path": "src/autonomy/__pycache__/capture_evidence.cpython-312.pyc",
+      "sha256": "11aff56c77898a616caa48346d0e629cb4a2243d0e14557a902e5a2cd6d37dd0"
+    },
+    {
+      "path": "src/autonomy/__pycache__/controller.cpython-312.pyc",
+      "sha256": "f4ca7dd8bf09d7c722c308d7f46f2d6a261551fcf81c970a97f734c36aafacea"
+    },
+    {
+      "path": "src/autonomy/__pycache__/crossing_yield.cpython-312.pyc",
+      "sha256": "9938e6a7dfd0a5dc305b322b20f9981421c4c86b1433f1bc25e4c24d82c86c41"
+    },
+    {
+      "path": "src/autonomy/__pycache__/evaluation.cpython-312.pyc",
+      "sha256": "451de5a641c077b11eba87e7e5cb034cc0d7b12bded532c47167ad682aaad947"
+    },
+    {
+      "path": "src/autonomy/__pycache__/final_capture.cpython-312.pyc",
+      "sha256": "fd3f8f8c16df0c274a3c8add0f9b1b0125d36000de77420c02741cdb1e199b72"
+    },
+    {
+      "path": "src/autonomy/__pycache__/intersection_driving.cpython-312.pyc",
+      "sha256": "d8b40c9acb7ad1d2639b850cedf3e35d1d1a72964da228d9c8e4b90d3afd9ccf"
+    },
+    {
+      "path": "src/autonomy/__pycache__/localization.cpython-312.pyc",
+      "sha256": "95b336da5f0b2dde008ab40e76a468c3be8ed28f54b832c708182e3ad21da2b1"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m2_closed_loop.cpython-312.pyc",
+      "sha256": "138d4268f5fce23c39fe9811b9ef4737944d8c15593f507f8848f29829f6592c"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m2_entry.cpython-312.pyc",
+      "sha256": "90ea84c50becdaec88d5cfaafe8a13f6a666af96110e2ca636bf673dd6f915b0"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m2_readiness.cpython-312.pyc",
+      "sha256": "1c6806544798ec125a9214a72640d6bea4aa74a03100e55e0f3db20ddc2d1c75"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_cleanup_audit.cpython-312.pyc",
+      "sha256": "802a14abb66a651eca21e989c9a46f3f346fe5bab1ee621f7e025f8e751f38a9"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_detector_scheduler.cpython-312.pyc",
+      "sha256": "4610cc05bc52f0169389ba3c7543948a04e4ff8843a399529ff494f0d699c728"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_evidence_handoff.cpython-312.pyc",
+      "sha256": "2bc8c5992b15efb6eca53701c906e5a2c705994130c37c095461422389e46794"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_follow.cpython-312.pyc",
+      "sha256": "cbd7ab37cf5c18a716f6bfd9807a4181940387bde47292f7a7991f8f64bb1925"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_gap.cpython-312.pyc",
+      "sha256": "c0dbe6eade68827be8ba659007dd5669b219809654a6292f109ff406f756a5a3"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_gap_velocity_shadow.cpython-312.pyc",
+      "sha256": "2eab563f59f9d542b14ad6bc3be646b94beb43356bd4815c307bb800eaeb6405"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_radar_camera.cpython-312.pyc",
+      "sha256": "9e37db555d074023eecfaa94735e0d3d986beaef3cac89653319d6170da2393a"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_radar_startup.cpython-312.pyc",
+      "sha256": "3e0dba9be477472c4e81a1dd27848a2afe4de5be5eacc0645e6b5af6119fb718"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_raw.cpython-312.pyc",
+      "sha256": "0805af9dcbf8a78096f3b21e1e2bfbb46261b1a16ad6b0cfea73437c3556ee22"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_raw_writer.cpython-312.pyc",
+      "sha256": "f638a0af9382bbca9d0a8626eca6f5392613e0096daf488dfea677b203d543aa"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_sensor_bridge.cpython-312.pyc",
+      "sha256": "7b8a8831e5ec0712e9b92fad267a98b96d3528d4bf71587785c1ae39ff372f31"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_sensor_lead.cpython-312.pyc",
+      "sha256": "a6a6eeb259cd7f2bd84ce68f4299b9dab780fefea9ad2ab37dee1d41bab45e84"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_shadow_collector.cpython-312.pyc",
+      "sha256": "f884e6db87ff83456ad6416fc3253b52c0c862c96b89c8c6a39f7643ecf50aad"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_shadow_ingress.cpython-312.pyc",
+      "sha256": "01f9f735e02badfb67c0c311292e469642e94ffc196df98d2a4bbcc6bac650d7"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_signal.cpython-312.pyc",
+      "sha256": "fcb7b27b3703852f943a120f86c4e4b1b55f2bb8c1ed3928926cf414633b3caf"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_signal_color.cpython-312.pyc",
+      "sha256": "cf00aa8655480db12eb26c85b36e48117fbab9f0b7c878916228e5f527c24389"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_signal_control.cpython-312.pyc",
+      "sha256": "fe9c9ff6f2b74f4db8568a80fb9feb2cb05adaf91707b214712400b96580b378"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_signal_shadow.cpython-312.pyc",
+      "sha256": "b621d1b20b531e8db13f76fe93980c734d77b310de86bb6b4ecf275b74ee7fab"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_single_lead.cpython-312.pyc",
+      "sha256": "7eab7914e584663e4abefd8bfebb61c2f1202530b99c0c22b732a956c5bc7ea1"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_tick_pacing.cpython-312.pyc",
+      "sha256": "487eceb625d9dfdc4032dbae7d4eb5238a63bdfe0ad3a2a3f0fb4224f586fcb4"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_urban.cpython-312.pyc",
+      "sha256": "098760d5f92f6cdfc9534ebf08a9940cabb8464581053849abc69d46521c8421"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_urban_completion.cpython-312.pyc",
+      "sha256": "8deca43c1cbefb4c742f1ba2c30500b080e1e80aaf81091dd3c3da87180e8a71"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_urban_ego.cpython-312.pyc",
+      "sha256": "507d6ab835bb5d8bc71c9001809f1741b8022007827f7c70fcbdbeb800a0d279"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_vehicle_detection.cpython-312.pyc",
+      "sha256": "a9c5561ffde6dab592534019485e79fc6b511149f1038545016da6748f4127f5"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_world.cpython-312.pyc",
+      "sha256": "2695c8346863cdc7c21c5cab9504f49310fe71d2ba7be43361c75d5dc9a78144"
+    },
+    {
+      "path": "src/autonomy/__pycache__/metrics.cpython-312.pyc",
+      "sha256": "4ac2e2123c64310ae2e8d73cfb61436dbb528c65ed0c609170281440604410ce"
+    },
+    {
+      "path": "src/autonomy/__pycache__/ros2_contract.cpython-312.pyc",
+      "sha256": "641909e7786a6c72fafe770a07e8c15976acff641abb6849150ca2f6173fb6ec"
+    },
+    {
+      "path": "src/autonomy/__pycache__/route.cpython-312.pyc",
+      "sha256": "624e0168df839d9786925da49a144334c727d756de8523280b8903fa93366d8b"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_approach.cpython-312.pyc",
+      "sha256": "e2889592ab967dc7ed507e235fde9e19d16fc7ec93acd0fe468d60d12c81510b"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_conflict.cpython-312.pyc",
+      "sha256": "86f284c7aafbd32574aee3b6756b71590240eb3fff467ceb750762dcc82ad7a7"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_continuity.cpython-312.pyc",
+      "sha256": "b618f05d9325a698971b34adc9410c9b199ad56591e4541a1fe1ebc0c9117237"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_driving.cpython-312.pyc",
+      "sha256": "ceda48bda4543fc2c1a7cd8659d3e31692cadb60206c986f7ef08b232fd3d215"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_evaluation.cpython-312.pyc",
+      "sha256": "8106ebe8f8a0d89f7a35a3edbf897cc36755d4b23c104f3be3a314f307324fb8"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_intersection.cpython-312.pyc",
+      "sha256": "4c1e56bb9420182435992091efca5eb53cfb346a9a53da66f5032d8c9567e2f5"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_local_restart.cpython-312.pyc",
+      "sha256": "2d87429c4e1e4681d5ccba4a797b289f4cf0a8263c5f3f881449196bd1654e89"
+    },
+    {
+      "path": "src/autonomy/__pycache__/sensor_contract.cpython-312.pyc",
+      "sha256": "8e3083c4c98d63522947d8d815f07bac26743cb270ff7446254c63dc51f129aa"
+    },
+    {
+      "path": "src/autonomy/__pycache__/sensor_coordinates.cpython-312.pyc",
+      "sha256": "e479de50ee66e6da0ef1f2c645f618269a1903779d0600095f955e4e012d5840"
+    },
+    {
+      "path": "src/autonomy/__pycache__/shadow_metrics.cpython-312.pyc",
+      "sha256": "31a29a4ab040e8285b1ac6cb5724a6d8110a6180fbf4243dd09c890d18f5b862"
+    },
+    {
+      "path": "src/autonomy/__pycache__/shadow_profiles.cpython-312.pyc",
+      "sha256": "6e7c0c4fcfa00db3ca3482ac929c7da3d621bc81645a9a995cf9707c0f76e37d"
+    },
+    {
+      "path": "src/autonomy/__pycache__/shadow_robustness.cpython-312.pyc",
+      "sha256": "fb7b57c5682935711f536592999a35abc88bac46a24200aa6a4c683e7b1ee094"
+    },
+    {
+      "path": "src/autonomy/__pycache__/throttle_damping.cpython-312.pyc",
+      "sha256": "5cc91fe34a86978dadb8494652aad7b3685f3a714e101f443c5d386e2259d13d"
+    },
+    {
+      "path": "src/autonomy/__pycache__/types.cpython-312.pyc",
+      "sha256": "eb0742ff5f3e4b76716de9685c24cb17ef42e0af3c752c1ca9c549a762aa3382"
+    },
+    {
+      "path": "src/autonomy/__pycache__/validation_semantics.cpython-312.pyc",
+      "sha256": "dc4637c5133af0e7cfa9de3aabd174a158b684c67cf7fd1169c2a6fae37d28f5"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "53392ead4032eb6475ac6ead71d3b3593c9d8c1f8dba5eb8eb4bc9ef1e445827"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/m1_adapter.cpython-312.pyc",
+      "sha256": "959fbf6557e13486166d36553ce816deea9411b13fc8368b26977a09f6fd4905"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/m2_control_adapter.cpython-312.pyc",
+      "sha256": "463d9cdca67b20ab3241c97eb5a099c1ce332197f38aeae55893856ef8dc2ab6"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/m2_shadow_adapter.cpython-312.pyc",
+      "sha256": "68bcba9ac616385bd0c1a63bc1acf7c049b96e1b3956654854bc3cc5660ad10d"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/m3_detector_adapter.cpython-312.pyc",
+      "sha256": "aed8f3535299adad6894723662b37917c0817f73792b9cd59d8d99603551ee1e"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/m3_front_adapter.cpython-312.pyc",
+      "sha256": "db9b7869db301bf72e1e4a18ef4074c61e6f4bc442b578f0843bdcc6dca6a714"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/route_map_validation.cpython-312.pyc",
+      "sha256": "00fb627813eadd3d499b40ede94224a4b4829c1a3f0683577bd337dd0283285a"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_actuation.cpython-312.pyc",
+      "sha256": "5c5fde3251bbff0e0a71d0fe418fbe70fd4767cb0c8f8f8461b17bee41505d08"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_backend.cpython-312.pyc",
+      "sha256": "81a212653ca5bc7b1136a8e251edc273f954394a266f45c4b0b55fb950bddc26"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_bridge.cpython-312.pyc",
+      "sha256": "bb7b0744721125bb5df91ac7c1771a2c726701ca6eebe3e9b9eb692eefa91f09"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_dds.cpython-312.pyc",
+      "sha256": "06bf07528bf3a7e626c53f857d99c6e7324389ebfef1ef6f708c08ba3d34ed56"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_diagnostic.cpython-312.pyc",
+      "sha256": "1f61651252acbe6c8bd1ac66c1870d27945bf0337f6e2619a807e484e411b3de"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_lifecycle.cpython-312.pyc",
+      "sha256": "a5afbe0793e3d4f110f2d8a1195d1799be9c8ab4a78eb04c59b267005ae5a98d"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_live3_authority.cpython-312.pyc",
+      "sha256": "a14faf4019a09489736aebd45276f97c05a3624cfabbabec429cebdbd6e43867"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_phase.cpython-312.pyc",
+      "sha256": "caaa6b47b3943f2aa2974e29140e10fd91fab2d04f9c0ccf03a0347e73df575a"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_phase_dds.cpython-312.pyc",
+      "sha256": "79765bb8bb75c1d0ad2ec84b7b97700b88d3b13ab472d9330f207c7bbdc9668b"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_ros2_node.cpython-312.pyc",
+      "sha256": "a08c158244ea891b7e7ec6dd93959206223ca695ab1bdccfd48746341888efdf"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_runtime.cpython-312.pyc",
+      "sha256": "bd2a720b000bcf1aa5158d904bb0cf57b5f851280a5fb0519445b3a2c6b5ae1b"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_sensors.cpython-312.pyc",
+      "sha256": "56edad738d2401569ce5b76e9a34a07730dbb46bade0c13832c2b9ace15571ec"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_session.cpython-312.pyc",
+      "sha256": "66e3cdea72404c564b9bce52f483efd2b4b858c36c38300510a8b2ac2ccb55d4"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_termination.cpython-312.pyc",
+      "sha256": "4e372a8c168961616901cb85b12164c3654c1029a852b88944238df7170b66fd"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_weather.cpython-312.pyc",
+      "sha256": "178b8ab0c925791f1fcc9a8431c7fa412119324ac5d40785afc4347d05e45507"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_worker.cpython-312.pyc",
+      "sha256": "de7c9251a94d0ad13c50a9a60d95ac776af229f701548da2907f78ec44f7c25c"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_actuation.py",
+      "sha256": "d63507d4826599f6ed60049084c61b43cae01a71c43bd0826258dfa372e45341"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_backend.py",
+      "sha256": "09bcae10ab5ea8c9f7af97df4d93ce2368c4772e92f3aace0ecd67914b6577ac"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_bridge.py",
+      "sha256": "2b9f59ace0161913905af73cc2cde8790156d9ad53e452578b27449fcc0ab10f"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_dds.py",
+      "sha256": "f2cd0bd800e94cb484e70fb6d4591d6c32c3e29ebf74f186e777ff49a8149694"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_diagnostic.py",
+      "sha256": "40e7b6b51bc46af8eb577b04bead085a7260a655d8c47f268d8720ead0a4fea3"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_endpoint_runtime.py",
+      "sha256": "d1c689a19806eec5a461c3716afdaf52f17b90b6f67f653cd09d7e60ac5d39e3"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_phase.py",
+      "sha256": "5addfaac26869208807844dc7dc53316ab9874a09dc4d229997c2bf202a94568"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_runtime.py",
+      "sha256": "c1c3c801f24a8dce6d2be6fb087909d583440cbfc3b96b6d397feeb06be54dbd"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_sensors.py",
+      "sha256": "c46ec9fc4b694bb3bf4df46d4655c09f2f7b2c02d36c3e37d1f530f620d728a6"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_session.py",
+      "sha256": "c6b9cb07a9b709c4114046685db3bbe99bc65e263e170264168f18f93cd241cf"
+    },
+    {
+      "path": "src/autonomy/m3_follow.py",
+      "sha256": "8ed5644343cfe407203739057e43b967f38876bd925f1e409a186706f1c27a9c"
+    },
+    {
+      "path": "src/autonomy/ros2_contract.py",
+      "sha256": "fc78528cc488b187d478ece5341dcb86df97be1edc0f843809458307459dc367"
+    },
+    {
+      "path": "src/autonomy/scenario_endpoint.py",
+      "sha256": "376c6839b05ebb5aea3d5ef7e1a8ae9d5d6aae984d3cd76513fb5aa4e3cf5b11"
+    },
+    {
+      "path": "tests/__pycache__/test_ros2_scenario_contract.cpython-312.pyc",
+      "sha256": "bcb1816aca57a90cacbc4ce204d84fd755abc5f9af490e91cf4ee6da8cd593ab"
+    },
+    {
+      "path": "tests/__pycache__/test_scenario_actuation.cpython-312.pyc",
+      "sha256": "9a8033d56d5c73ff51b44ef90ff5e704c42553dbeab4d040174ddb98cc0aa5c8"
+    },
+    {
+      "path": "tests/__pycache__/test_scenario_backend.cpython-312.pyc",
+      "sha256": "84e321b33f45fec42265b9ba883373fa0a4075d64667cdc8eeb486dd7f7105c8"
+    },
+    {
+      "path": "tests/__pycache__/test_scenario_bridge.cpython-312.pyc",
+      "sha256": "97137d2a2381b650a3fb672b73f7ed2e3209ec4f70e1e094104beac0eadd0fc7"
+    },
+    {
+      "path": "tests/__pycache__/test_scenario_dds.cpython-312.pyc",
+      "sha256": "f49bf1df8505c3c796153dee0ef26792924204c358c9fd654e6f22625f8d2631"
+    },
+    {
+      "path": "tests/test_scenario_prepared_endpoint.py",
+      "sha256": "4a145476b12d99b8cb8becaa1bc8e8ef588ebba1b8df70f6a3633c8f98cf723d"
+    }
+  ]
+}

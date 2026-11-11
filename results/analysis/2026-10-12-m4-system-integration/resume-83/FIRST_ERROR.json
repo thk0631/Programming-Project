@@ -1,0 +1,16 @@
+{
+  "stage": "BEFORE_ACTORS_AFTER_TOPOLOGY",
+  "confirmed": "New safety gate rejected the actual traffic-light stop-waypoint result before Actors; no acceleration permitted.",
+  "error": "APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP",
+  "unknown": "Empty road8/lane-1 filtered list versus design boundary inequality/nonfinite cannot be distinguished: values not logged in executed version.",
+  "source": "pre-execution-snapshot/src/autonomy/adapters/scenario_approach_scene.py:verify_stop_boundary",
+  "runtime": "results/m4/m4sr-live3-20637a813efa4889b254b36de4bdf238/exception.txt",
+  "secondary_weather_label": "Weather gate had not executed; WEATHER_NOT_VERIFIED does not establish a weather application failure.",
+  "preactual_errors": {
+    "implementation": "first-implementation-error.txt",
+    "runtime_speed_binding": "test-02.log",
+    "continuity_fixture": "test-03.log/test-04.log",
+    "test_invocation": "test-07.log wrong class/test-08.log missing scripts on PYTHONPATH",
+    "schema_tool": "prepare-01.log missing lxml; prepare-02.log .NET utf8 alias; production XML unchanged, TextReader validation PASS"
+  }
+}

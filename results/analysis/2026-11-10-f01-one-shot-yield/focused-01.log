@@ -1,0 +1,109 @@
+test_complete_to_80m_with_person_changes_after_confirmed_resume (test_f01_one_shot.OfficialTests.test_complete_to_80m_with_person_changes_after_confirmed_resume) ... FAIL
+test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) ... 
+  test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='person') ... FAIL
+  test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='depth') ... FAIL
+  test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='uncalibrated') ... FAIL
+  test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='stale') ... FAIL
+  test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='detector') ... FAIL
+  test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='session') ... FAIL
+test_no_completion_until_matching_readback_receipt (test_f01_one_shot.PolicyTests.test_no_completion_until_matching_readback_receipt) ... FAIL
+test_original_policy_still_holds_at_h5_inward_observation (test_f01_one_shot.PolicyTests.test_original_policy_still_holds_at_h5_inward_observation) ... ok
+test_stop_and_confirmation_cannot_complete_early (test_f01_one_shot.PolicyTests.test_stop_and_confirmation_cannot_complete_early) ... FAIL
+
+======================================================================
+FAIL: test_complete_to_80m_with_person_changes_after_confirmed_resume (test_f01_one_shot.OfficialTests.test_complete_to_80m_with_person_changes_after_confirmed_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 145, in test_complete_to_80m_with_person_changes_after_confirmed_resume
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:CORE_EXCEPTION:ValueError', 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': None, 'elapsed_follow_s': None} is not None : {'reason': 'SAFETY_ABORT:RuntimeError:CORE_EXCEPTION:ValueError', 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+======================================================================
+FAIL: test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='person')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 90, in test_completed_person_reentry_ignored_but_depth_and_contracts_remain
+    c,q,r=self.seed();o=c.pedestrian_owner;o.confirm_resume_end(receipt(q),q,r)
+          ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 64, in seed
+    self.fail('No initial release')
+AssertionError: No initial release
+
+======================================================================
+FAIL: test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='depth')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 90, in test_completed_person_reentry_ignored_but_depth_and_contracts_remain
+    c,q,r=self.seed();o=c.pedestrian_owner;o.confirm_resume_end(receipt(q),q,r)
+          ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 64, in seed
+    self.fail('No initial release')
+AssertionError: No initial release
+
+======================================================================
+FAIL: test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='uncalibrated')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 90, in test_completed_person_reentry_ignored_but_depth_and_contracts_remain
+    c,q,r=self.seed();o=c.pedestrian_owner;o.confirm_resume_end(receipt(q),q,r)
+          ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 64, in seed
+    self.fail('No initial release')
+AssertionError: No initial release
+
+======================================================================
+FAIL: test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='stale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 90, in test_completed_person_reentry_ignored_but_depth_and_contracts_remain
+    c,q,r=self.seed();o=c.pedestrian_owner;o.confirm_resume_end(receipt(q),q,r)
+          ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 64, in seed
+    self.fail('No initial release')
+AssertionError: No initial release
+
+======================================================================
+FAIL: test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='detector')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 90, in test_completed_person_reentry_ignored_but_depth_and_contracts_remain
+    c,q,r=self.seed();o=c.pedestrian_owner;o.confirm_resume_end(receipt(q),q,r)
+          ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 64, in seed
+    self.fail('No initial release')
+AssertionError: No initial release
+
+======================================================================
+FAIL: test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) (kind='session')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 90, in test_completed_person_reentry_ignored_but_depth_and_contracts_remain
+    c,q,r=self.seed();o=c.pedestrian_owner;o.confirm_resume_end(receipt(q),q,r)
+          ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 64, in seed
+    self.fail('No initial release')
+AssertionError: No initial release
+
+======================================================================
+FAIL: test_no_completion_until_matching_readback_receipt (test_f01_one_shot.PolicyTests.test_no_completion_until_matching_readback_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 67, in test_no_completion_until_matching_readback_receipt
+    c,q,r=self.seed();o=c.pedestrian_owner
+          ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 64, in seed
+    self.fail('No initial release')
+AssertionError: No initial release
+
+======================================================================
+FAIL: test_stop_and_confirmation_cannot_complete_early (test_f01_one_shot.PolicyTests.test_stop_and_confirmation_cannot_complete_early)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot.py", line 83, in test_stop_and_confirmation_cannot_complete_early
+    self.assertTrue({'BRAKE_YIELD','HOLD','CLEARANCE_CONFIRM'}<=states)
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 47.186s
+
+FAILED (failures=9)

@@ -1,0 +1,23 @@
+$ErrorActionPreference='Stop'
+$out=Join-Path (Get-Location).Path 'results/analysis/2026-11-10-f01-admin-recovery/windows-current.json'
+$r=[ordered]@{QueryUTC=[DateTimeOffset]::UtcNow.ToString('o');ReadOnly=$true;Errors=@()}
+function Capture($Name,[scriptblock]$Read){try{$r[$Name]=& $Read}catch{$r.Errors+=@{Query=$Name;Error=$_.ToString();Type=$_.Exception.GetType().FullName}}}
+Capture 'Boot' {Get-CimInstance Win32_OperatingSystem | Select-Object LastBootUpTime,LocalDateTime}
+Capture 'Pid22784' {
+ $p=Get-CimInstance Win32_Process -Filter 'ProcessId=22784'
+ if($null -eq $p){return @{Status='NOT_PRESENT_NOW'}}
+ $owner=Invoke-CimMethod -InputObject $p -MethodName GetOwner
+ [ordered]@{ProcessId=$p.ProcessId;Name=$p.Name;ExecutablePath=$p.ExecutablePath;CommandLine=$p.CommandLine;CreationDate=$p.CreationDate;Owner=$owner}
+}
+Capture 'Tcp' {@(Get-NetTCPConnection -ErrorAction Stop | Where-Object {$_.OwningProcess -eq 22784 -or $_.LocalPort -in 2000,2001,2002 -or $_.RemotePort -in 2000,2001,2002} | ForEach-Object {
+ [ordered]@{LocalAddress=$_.LocalAddress;LocalPort=$_.LocalPort;RemoteAddress=$_.RemoteAddress;RemotePort=$_.RemotePort;StateName=[string]$_.State;StateValue=[int]$_.State;OwningProcess=$_.OwningProcess;CreationTime=$_.CreationTime}
+})}
+Capture 'Udp' {@(Get-NetUDPEndpoint -ErrorAction Stop | Where-Object {$_.LocalPort -in 2000,2001,2002} | Select-Object LocalAddress,LocalPort,OwningProcess,CreationTime)}
+Capture 'IPv4' {@(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop | Select-Object InterfaceAlias,IPAddress,PrefixLength,AddressState)}
+Capture 'Firewall' {@(foreach($store in @('PersistentStore','ActiveStore')){foreach($name in @('TCP Query User{168C81A7-7FE9-41E5-8C01-78F831656C62}D:\carla\0.9.16\carlaue4\binaries\win64\carlaue4-win64-shipping.exe','UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\carla\0.9.16\carlaue4\binaries\win64\carlaue4-win64-shipping.exe'))){
+ $v=Get-NetFirewallRule -PolicyStore $store -Name $name -ErrorAction Stop;$a=$v|Get-NetFirewallAddressFilter;$p=$v|Get-NetFirewallPortFilter;$app=$v|Get-NetFirewallApplicationFilter
+ [ordered]@{Store=$store;Name=$name;Enabled=[string]$v.Enabled;Direction=[string]$v.Direction;Action=[string]$v.Action;Profile=[string]$v.Profile;EdgeTraversalPolicy=[string]$v.EdgeTraversalPolicy;Program=$app.Program;Protocol=[string]$p.Protocol;LocalAddress=@($a.LocalAddress);RemoteAddress=@($a.RemoteAddress);LocalPort=@($p.LocalPort);RemotePort=@($p.RemotePort)}
+}})}
+Capture 'Wer' {@{Present=Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\CarlaUE4-Win64-Shipping.exe'}}
+$r|ConvertTo-Json -Depth 8|Set-Content -LiteralPath $out -Encoding utf8
+$r|ConvertTo-Json -Depth 8

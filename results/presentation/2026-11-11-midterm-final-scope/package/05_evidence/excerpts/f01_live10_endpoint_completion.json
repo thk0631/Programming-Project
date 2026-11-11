@@ -1,0 +1,63 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/endpoint-readbacks.json",
+  "source_sha256": "55c11c41c11cbb62de43907bf8777e5bcfb7092ab637a819f811437dc6df8909",
+  "selection": "최초 complete=true 행 1개. 없으면 마지막 행; source field 구조는 유지.",
+  "data": [
+    {
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 302.67949195578694,
+        "frame": 109985
+      },
+      "readback_clock": {
+        "timestamp_s": 302.729491956532,
+        "frame": 109986
+      },
+      "request_id": "request-697",
+      "route_binding": {
+        "profile": "remote_pedestrian_resume20_v1",
+        "config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9",
+        "route_sha256": "2526dd0eebfdb4f1b735fc5f3cec0f05966d8ece163e44a3b0901eddb6786151",
+        "route_id": "town02_road19_s3_s83_resume20_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 0.24914562615370528,
+      "gt_remaining_m": 0.24914562521644257,
+      "sensor_endpoint_distance_m": 0.2491457778904327,
+      "gt_endpoint_distance_m": 0.24914577695317103,
+      "position_tolerance_m": 0.5,
+      "position_ok": true,
+      "signals_passed": true,
+      "normal_endpoint_stop": true,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0794123868641499,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 21,
+        "first_timestamp": 301.6794919408858,
+        "last_timestamp": 302.67949195578694,
+        "duration_s": 1.0000000149011612,
+        "sample_count_20_pass": true,
+        "elapsed_time_pass": true,
+        "status": "PASS",
+        "consecutive_stop_samples": 21,
+        "stop_start_timestamp_s": 301.6794919408858,
+        "stop_end_timestamp_s": 302.67949195578694,
+        "stop_hold_duration_s": 1.0000000149011612,
+        "time_tolerance_s": 1.141309269314661e-13
+      },
+      "complete": true,
+      "target_speed_mps": 0.0,
+      "speed_caution": false
+    }
+  ]
+}

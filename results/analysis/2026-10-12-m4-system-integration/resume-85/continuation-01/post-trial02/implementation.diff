@@ -1,0 +1,43 @@
+--- trial-02/src/autonomy/adapters/scenario_sensors.py
++++ post-trial02/src/autonomy/adapters/scenario_sensors.py
+@@ -380,8 +380,6 @@
+             row['producer']=detail
+             if self.driving and estimate.status=='READY':
+                 from .intersection_path_observations import RouteDepthProducer
+-                from ..intersection_driving import DrivingObservation
+-                from ..sensor_contract import MeasurementOrigin
+                 if self.driving_path is None:
+                     self.driving_path=RouteDepthProducer(self.driving_route,self.depth_config['route_sha256'],
+                         self.depth_config,self.depth_producer.calibration)
+@@ -390,8 +388,7 @@
+                 packet=self.front.conflict_packet;stamp=packet.evidence[0].stamp
+                 if self.driving_crossing is None or stamp.frame!=self.driving_crossing.stamp.frame:
+                     self.driving_crossing=self.driving_objects.observe(packet)
+-                self.driving_observation=DrivingObservation(path,self.front.restart_observation['signal'],
+-                    MeasurementOrigin(packets['rgb'].sensor_id,packets['rgb'].stamp),self.driving_crossing,self.driving_objects.bounds)
++                self.driving_observation=self._make_driving_observation(path,packets['rgb'])
+                 row['driving']=dict(observation=asdict(self.driving_observation),objects=self.driving_objects.details,path=path_detail)
+                 row['depth'].update(status='EVALUATED',**path_detail)
+             elif self.depth_enabled and estimate.status=='READY':
+@@ -419,6 +416,21 @@
+                 'frame':packets['rgb'].stamp.frame,'timestamp_s':packets['rgb'].stamp.timestamp_s,
+                 'input_kind':'CURRENT_CARLA_RGB','rgb_raw_file':row['rgb_raw_file']}}
+ 
++    def _make_driving_observation(self,path,rgb):
++        """Unwrap the existing M3 estimate at the R85 typed message boundary.
++
++        Keep the full estimate/color evidence in front-observations. The wire
++        field requires its TrafficSignalObservation, never the estimate wrapper.
++        """
++        from ..m3_signal import SignalEstimate
++        from ..intersection_driving import DrivingObservation
++        from ..sensor_contract import MeasurementOrigin
++        signal=self.front.restart_observation['signal']
++        origin=MeasurementOrigin(rgb.sensor_id,rgb.stamp)
++        if type(signal) is not SignalEstimate or signal.evidence.origins!=(origin,):
++            raise ValueError('DRIVING_SIGNAL_ESTIMATE_ORIGIN')
++        return DrivingObservation(path,signal.observation,origin,self.driving_crossing,self.driving_objects.bounds)
++
+     def close(self):
+         if self.closed:return {'errors':list(self.errors),'owned_sensor_ids':[s.id for s in self.owned]}
+         self.closed=True

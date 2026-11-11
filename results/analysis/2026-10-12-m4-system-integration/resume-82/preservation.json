@@ -1,0 +1,68 @@
+{
+  "status": "PRESERVED",
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "v1_sha256": "fc18118726a656bd3100cb5d3694be8b72ca5ba8fceceba1870f64bc0a0fde94",
+  "R81_zip_unchanged": true,
+  "source_changed_during_execution": false,
+  "executed_source_count": 300,
+  "executed_test_files": 19,
+  "helper_files": 6,
+  "post_actual_changed_files": [
+    "src/autonomy/adapters/scenario_runtime.py"
+  ],
+  "post_actual_test_changes": [
+    "tests/test_scenario_intersection.py"
+  ],
+  "actual_original_files": 360,
+  "source_diffs": [
+    "implementation-execution.diff",
+    "implementation-postactual.diff"
+  ],
+  "old_documents": [
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "before_sha256": "c9a6f7e51954cc69cc4f525d02f70de3feecac165f29d9d150041805c1d51608",
+      "after_sha256": "f04f077582b54bf033dde449fb023874d912b64f4fc145dd8d58da8f380637ce",
+      "old_body_preserved": true
+    },
+    {
+      "path": "PROJECT.md",
+      "before_sha256": "5fcf31e4b7cc956fd08a00dfeda23800b4bfc2811864a098b289b4d2a33cd2bf",
+      "after_sha256": "cfe98cb4f15dab23fe0f225671127e2d093b38911a304c36895038ddf39f6e2e",
+      "old_body_preserved": true
+    },
+    {
+      "path": "STATUS.md",
+      "before_sha256": "f0d1075f4b518de8e2b9dba30598dd778792e0d432448c30cf7da7693b31ad0c",
+      "after_sha256": "3acb67aff7869fcd445a0acde04925f17dae1d00fd0f15fdb638236d59a4b271",
+      "old_body_preserved": true
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "before_sha256": "d09da36a735971099dc501ab89e298534d1a511f8d6196c05c348b37bb7cd569",
+      "after_sha256": "37adec84ba6490d1a98f4f2dbb00b8b74bed9f8a89df3fafb420647245fd6ec2",
+      "old_body_preserved": true
+    },
+    {
+      "path": "docs/M4_SYSTEM_INTEGRATION_2026-10-12.md",
+      "before_sha256": "7ff53944d4b02115839afa6c19ff05785022586d7f7ab78260c9c81447bf95d2",
+      "after_sha256": "acbac1411822a933754e2c7f7c33ea6995a6e0eb4d52da452e2af73626b14143",
+      "old_body_preserved": true
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "before_sha256": "a6983e8e3437580d6093a6b0c457a3ba0a7e0cf81a86dae33810ba00f918b586",
+      "after_sha256": "8f8c9da9d4a0afa2cbe2e8b8c15e0abd5ff78c3a82b6fe5ee5989445c3a9e6d0",
+      "old_body_preserved": true
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "before_sha256": "e5b363b2878329886349d7b94cfdd46ff63f952fdb848fcb81ba90f6eddd041a",
+      "after_sha256": "0552ee357e7a42dfc33a1ffc02208c639b8faa2bcb929952aed3e79031c2c86f",
+      "old_body_preserved": true
+    }
+  ],
+  "existing_dirty_files_preserved": true,
+  "git_commit_push": 0,
+  "actual_retries": 0
+}

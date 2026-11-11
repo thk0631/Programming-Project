@@ -1,0 +1,910 @@
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ after/src/autonomy/adapters/scenario_bridge.py
+@@ -107,7 +107,7 @@
+     """
+     def __init__(self, route, *, wheelbase_m, max_steer_rad,
+                  ownership=ScenarioOwnership(), requested_speed_mps=None, conflict_config=None,
+-                 driving_constraint=None, prepared_route=None, signal_plan=None, turn_plan=None):
++                 driving_constraint=None, prepared_route=None, signal_plan=None, turn_plan=None, moving_lead_plan=None):
+         ownership.validate()
+         self.ownership = ownership
+         self._geometry = (wheelbase_m, max_steer_rad)
+@@ -123,6 +123,16 @@
+         if prepared_route is not None and (type(prepared_route) is not PreparedEndpoint
+                 or prepared_route.route is not route or conflict_config is not None or driving_constraint is not None
+                 or requested_speed_mps!=prepared_route.config['requested_speed_mps']):raise ValueError('ENDPOINT_CORE_SCOPE')
++        self.moving_lead_plan=moving_lead_plan
++        self.moving_lead_hold=None
++        if moving_lead_plan is not None:
++            from ..scenario_moving_lead import MovingLeadPlan,MovingLeadHold
++            if (type(moving_lead_plan) is not MovingLeadPlan or moving_lead_plan.route is not route
++                    or moving_lead_plan.signal_plan is not signal_plan or prepared_route is not None
++                    or conflict_config is not None or driving_constraint is not None
++                    or requested_speed_mps!=moving_lead_plan.config['requested_speed_mps']):
++                raise ValueError('MOVING_LEAD_CORE_SCOPE')
++            self.moving_lead_hold=MovingLeadHold()
+         self.prepared_route=prepared_route
+         self.turn_plan=turn_plan
+         if bool(prepared_route is not None and prepared_route.config.get('turn_profile'))!=(turn_plan is not None):
+@@ -224,6 +234,8 @@
+                 if abs(projected.s-driving.path.sensor_progress_m)>.05:
+                     raise ValueError('DRIVING_SENSOR_ROUTE_PROGRESS')
+                 constraint=self.driving_constraint.bind(driving,clock,estimate)
++            if self.moving_lead_hold is not None:
++                constraint=self.moving_lead_hold.bind(estimate,selection,clock)
+             stop_only=None
+             if self.conflict_constraint and self.conflict_constraint.continuity is not None:
+                 from ..scenario_continuity import validate_stop_inputs
+@@ -259,7 +271,7 @@
+         try:
+             if self.signal_owner is not None:
+                 command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route,
+-                    signal_owner=self.signal_owner,signals=signals,turn_plan=self.turn_plan)
++                    signal_owner=self.signal_owner,signals=signals,turn_plan=self.turn_plan,target_constraint=target_constraint)
+             elif self.prepared_route is not None:
+                 command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route,turn_plan=self.turn_plan)
+             elif target_constraint is not None:
+--- before/src/autonomy/adapters/scenario_backend.py
++++ after/src/autonomy/adapters/scenario_backend.py
+@@ -179,6 +179,11 @@
+         if prepared is not None:
+             from ..scenario_endpoint import validate_binding
+             validate_binding(prepared.binding,binding)
++        moving=getattr(core,'moving_lead_plan',None)
++        if moving is not None:
++            moving.verify_binding(binding)
++            if guard is None or not guard.offline_only or any(getattr(guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority')):
++                raise ValueError('MOVING_LEAD_ACTUAL_DISABLED')
+         _owned_cores.add(core)
+         self.binding, self.core = binding, core
+         self.guard = guard
+--- before/src/autonomy/adapters/scenario_dds.py
++++ after/src/autonomy/adapters/scenario_dds.py
+@@ -327,7 +327,7 @@
+ Actual peer is deliberately rejected by ScenarioSession in this phase. Owned
+ process hooks are supplied by the future approved test supervisor.
+ """
+-    def __init__(self, binding, io, worker, *, time_contract='legacy', signal_plan=None, turn_plan=None):
++    def __init__(self, binding, io, worker, *, time_contract='legacy', signal_plan=None, turn_plan=None, moving_lead_plan=None):
+         if io.role!='peer' or io.binding!=binding or worker.session_id!=binding.session_id:
+             raise ValueError('DDS_PEER_BINDING_MISMATCH')
+         self.binding,self.io,self.worker=binding,io,worker
+@@ -347,6 +347,16 @@
+         self.tracker=RequestTracker(binding,monotonic=self.guard.monotonic,consume_guard=self.guard)
+         self.ready=False;self.closed=False;self.serial=0;self.busy=Lock()
+         self.roundtrips=[]
++        self.moving_lead_plan=moving_lead_plan
++        self.moving_lead_hold=None
++        if moving_lead_plan is not None:
++            from ..scenario_moving_lead import MovingLeadPlan,MovingLeadHold
++            if (type(moving_lead_plan) is not MovingLeadPlan or not self.offline_only or turn_plan is not None
++                    or moving_lead_plan.signal_plan is not signal_plan
++                    or any(getattr(self.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))):
++                raise ValueError('MOVING_LEAD_PEER_SCOPE')
++            moving_lead_plan.verify_binding(binding)
++            self.moving_lead_hold=MovingLeadHold()
+         self.signal_plan=signal_plan
+         self.turn_plan=turn_plan
+         if turn_plan is not None:
+@@ -413,6 +423,10 @@
+                 from ..ros2_contract import with_conflicts
+                 request=with_conflicts(request,conflicts,local=local,approach=getattr(self.guard,'phase_live_authority',None) is not None and
+                     self.guard.phase_live_authority.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1')
++            if self.moving_lead_hold is not None:
++                if any(v is not None for v in (endpoint,conflicts,local,driving,turns)):
++                    raise ValueError('MOVING_LEAD_REQUEST_SCOPE')
++                self.moving_lead_hold.bind(estimate,selection,clock)
+             if (self.signal_verifier is None)!=(signals is None):raise ValueError('SIGNAL_PEER_OPT_IN')
+             if signals is not None:
+                 from ..ros2_contract import ScenarioSignalRequest
+@@ -446,6 +460,10 @@
+                     wire,received=incoming
+                     self.io.record('validation_start',request_id=request.request_id)
+                     self.tracker.receive(wire)
++                    if self.moving_lead_hold is not None and self.moving_lead_hold.holding:
++                        reply=self.tracker.reply
++                        if reply.detail['target']['speed_mps']!=0 or reply.command.throttle!=0:
++                            raise ValueError('MOVING_LEAD_HOLD_REPLY')
+                     if self.turn_plan is not None:
+                         self.turn_plan.check_reply(self.tracker.reply.detail,self.tracker.reply.command,estimate.ego,clock)
+                     if self.signal_verifier is not None:
+--- before/src/autonomy/adapters/scenario_session.py
++++ after/src/autonomy/adapters/scenario_session.py
+@@ -26,7 +26,7 @@
+                  requested_speed_mps=None, lead_ready_timeout_s=2., brake_only=False,
+                  diagnostic_complete=None, follow_complete=None, weather_gate=None,
+                  backend='direct', offline_backend_factory=None, time_contract='legacy', phase_contract=None,
+-                 phase_brake_profile=None, moving_start=None, prepared_route=None, signal_plan=None, turn_plan=None):
++                 phase_brake_profile=None, moving_start=None, prepared_route=None, signal_plan=None, turn_plan=None, moving_lead_plan=None):
+         # This separate diagnostic is selectable only with explicit external API doubles.
+         # The production launcher has no activation capability in resume52.
+         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+@@ -35,6 +35,16 @@
+         self.endpoint=phase_brake_profile in ENDPOINT_PROFILES
+         if self.endpoint!=(prepared_route is not None) or (self.endpoint and type(prepared_route) is not PreparedEndpoint):
+             raise ValueError('ENDPOINT_SESSION_SCOPE')
++        self.moving_lead_plan=moving_lead_plan
++        from ..scenario_moving_lead import PROFILE as MOVING_PROFILE,MovingLeadPlan
++        if (phase_brake_profile==MOVING_PROFILE)!=(moving_lead_plan is not None):raise ValueError('MOVING_LEAD_SESSION_OPT_IN')
++        if moving_lead_plan is not None:
++            from ..scenario_endpoint import require_offline
++            require_offline(world,phase_contract)
++            if type(moving_lead_plan) is not MovingLeadPlan or moving_lead_plan.signal_plan is not signal_plan:
++                raise ValueError('MOVING_LEAD_SESSION_PLAN')
++            moving_lead_plan.verify_binding(phase_contract.binding)
++            if requested_speed_mps!=moving_lead_plan.config['requested_speed_mps']:raise ValueError('MOVING_LEAD_REQUESTED_SPEED')
+         self.prepared_route=prepared_route
+         self.signal_plan=signal_plan
+         self.turn_plan=turn_plan
+@@ -49,12 +59,14 @@
+             from ..scenario_signal import PreparedSignalPlan
+             from ..scenario_endpoint import require_offline
+             require_offline(world,phase_contract)
+-            if (type(signal_plan) is not PreparedSignalPlan or not self.endpoint or
+-                    signal_plan.route.points!=prepared_route.route.points):raise ValueError('SIGNAL_SESSION_SCOPE')
++            if (type(signal_plan) is not PreparedSignalPlan or (not self.endpoint and moving_lead_plan is None) or
++                    signal_plan.route.points!=(prepared_route or moving_lead_plan).route.points):raise ValueError('SIGNAL_SESSION_SCOPE')
+         if self.endpoint:
+             prepared_route.verify(world,phase_contract.binding)
+             if requested_speed_mps!=prepared_route.config['requested_speed_mps']:raise ValueError('ENDPOINT_REQUESTED_SPEED')
+         self.phase_enabled=phase_brake_profile is not None
++        from ..scenario_moving_lead import PROFILE as MOVING_PROFILE
++        self.moving_lead=phase_brake_profile==MOVING_PROFILE
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+         self.driving=phase_brake_profile=='intersection_driving_v1'
+         self.local_restart=phase_brake_profile=='intersection_local_depth_restart_v1'
+@@ -62,7 +74,7 @@
+         self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield or self.driving
+         self.moving_crossing=self.driving or phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+-        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop
++        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop and not self.moving_lead
+         if self.phase_enabled:
+             from .scenario_diagnostic import require_offline_profile
+             require_offline_profile(phase_brake_profile,world,phase_contract)
+@@ -79,8 +91,8 @@
+                     phase_contract.binding.session_id!=session_id or brake_only or live_boundary_factory is None):
+                 raise ValueError('OFFLINE_PHASE_SESSION_DEPENDENCIES_REQUIRED')
+         self.moving_start=moving_start
+-        if self.moving_crossing and not callable(moving_start):raise ValueError('OFFICIAL_SR_MOVEMENT_GATE_REQUIRED')
+-        if not self.moving_crossing and moving_start is not None:raise ValueError('MOVEMENT_PROFILE_REQUIRED')
++        if (self.moving_crossing or self.moving_lead) and not callable(moving_start):raise ValueError('OFFICIAL_SR_MOVEMENT_GATE_REQUIRED')
++        if not self.moving_crossing and not self.moving_lead and moving_start is not None:raise ValueError('MOVEMENT_PROFILE_REQUIRED')
+         self.phase_contract=phase_contract
+         if backend not in ('direct', 'offline_remote'):
+             raise ValueError('UNREGISTERED_SCENARIO_BACKEND')
+@@ -264,6 +276,8 @@
+         if phase:phase._event('SENSOR_CREATION_START',observed_s=phase.guard.monotonic())
+         self.lease=self.session.factory(self.session.world,self.actor,self.session.output)
+         if phase:phase._event('SENSOR_CREATION_RETURN',observed_s=phase.guard.monotonic())
++        if self.session.moving_lead and getattr(self.lease,'moving_lead_sha256',None)!=self.session.moving_lead_plan.sha256:
++            raise ValueError('MOVING_LEAD_SENSOR_BINDING')
+         if self.session.endpoint and getattr(self.lease,'endpoint_binding',None)!=self.session.prepared_route.binding:
+             raise ValueError('ENDPOINT_SENSOR_ROUTE_BINDING')
+         if self.session.signal_plan is not None and getattr(self.lease,'signal_plan',None) is not self.session.signal_plan:
+@@ -477,6 +491,8 @@
+                     raise RuntimeError('LEAD_PREPARATION_TIMEOUT')
+                 return self.record(clock,brake_candidate(clock),
+                     {'state':'WAITING_FOR_FIRST_LEAD','sensors':sensor_detail},estimate=estimate)
++            if self.session.moving_lead and (lead_input_error(selection,clock) or selection is None or not selection.observation.exists):
++                raise RuntimeError('READINESS_LOST_AFTER_START')
+             if self.bridge.state=='CREATED':self.bridge.start()
+             if self.session.endpoint:
+                 if selection is not None:raise ValueError('ENDPOINT_SENSOR_SCOPE_MISMATCH')
+@@ -497,7 +513,8 @@
+                 if packet is None:raise RuntimeError('CONFLICT_EVIDENCE_MISSING')
+                 command,detail=self.bridge.observe(estimate,selection,clock,conflicts=packet,
+                     **({'local':self.lease.local_permission} if self.session.local_restart else {}))
+-            else:command,detail=self.bridge.observe(estimate,selection,clock)
++            else:command,detail=self.bridge.observe(estimate,selection,clock,
++                **({'signals':self.lease.signal_input} if self.session.signal_plan is not None else {}))
+             detail.update(sensors=sensor_detail,ego_estimate=asdict(estimate))
+             expected_observation='VALID_ENDPOINT' if self.session.endpoint else 'VALID_DRIVING' if self.session.driving else 'VALID_CONFLICT_STOP' if self.session.moving_crossing else 'VALID_LEAD'
+             if self.session.backend == 'direct':
+@@ -511,6 +528,8 @@
+             if ready and self.normal_start is None:
+                 self.normal_start=clock
+                 if self.termination:self.termination.activate(clock)
++                if self.session.moving_lead and self.session.moving_start(clock) is not True:
++                    raise RuntimeError('MOVING_LEAD_SR_ACTION_NOT_RELEASED')
+             if detail['state']=='ABORTED':raise RuntimeError(detail['reason'])
+             return command
+         except BaseException as exc:
+--- before/src/autonomy/adapters/scenario_actuation.py
++++ after/src/autonomy/adapters/scenario_actuation.py
+@@ -67,6 +67,9 @@
+         from ..scenario_endpoint import PROFILES as ENDPOINT_PROFILES
+         self.endpoint=phase_brake_profile in ENDPOINT_PROFILES
+         if self.endpoint and not hasattr(self,'prepared_route'):raise ValueError('ENDPOINT_BOUNDARY_REQUIRED')
++        if phase_brake_profile=='remote_straight_moving_lead_v1' and not hasattr(self,'moving_lead_plan'):raise ValueError('MOVING_LEAD_BOUNDARY_REQUIRED')
++        from ..scenario_moving_lead import PROFILE as MOVING_PROFILE
++        self.moving_lead=phase_brake_profile==MOVING_PROFILE
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+         self.driving=phase_brake_profile=='intersection_driving_v1'
+         self.local_restart=phase_brake_profile=='intersection_local_depth_restart_v1'
+@@ -75,7 +78,7 @@
+         self.moving_crossing=self.driving or phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+         self.phase_enabled=phase_brake_profile is not None
+-        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop
++        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop and not self.moving_lead
+         if self.phase_enabled:
+             from .scenario_diagnostic import require_offline_profile
+             require_offline_profile(phase_brake_profile,world,phase_contract)
+@@ -328,7 +331,7 @@
+             reasons.append('APPROVED_GT_MINIMUM_GAP_GUARD')
+         if self.intersection and gt['crossing_motion']['footprint_gap_m']<self.criteria.minimum_safe_gap_m:
+             reasons.append('APPROVED_GT_FOOTPRINT_MINIMUM_GAP_GUARD')
+-        if not settling and not self.moving_crossing and gap['lead_gt_speed_mps']>.2:reasons.append('STATIONARY_LEAD_MOVED')
++        if not settling and not self.moving_crossing and not self.moving_lead and gap['lead_gt_speed_mps']>.2:reasons.append('STATIONARY_LEAD_MOVED')
+         if self.moving_crossing and not settling:
+             from .scenario_crossing_scene import safety_errors
+             if self.intersection:from .scenario_intersection_scene import safety_errors
+@@ -576,7 +579,7 @@
+             if reasons:
+                 self.supervisor_interventions.append({'clock':asdict(clock),'reasons':reasons})
+                 self.abort_reason=self.abort_reason or 'GT_SUPERVISOR:'+','.join(reasons)
+-            if (self.endpoint or self.remote_follow or self.conflict_stop) and self.abort_reason:raise RuntimeError(self.abort_reason)
++            if (self.endpoint or self.remote_follow or self.conflict_stop or self.moving_lead) and self.abort_reason:raise RuntimeError(self.abort_reason)
+             if self.approach_yield and ready:
+                 if self.local_restart:from .scenario_restart_scene import check_proposal
+                 else:from .scenario_approach_scene import check_proposal
+@@ -610,7 +613,7 @@
+                     restart=c.get('restart'),
+                     fresh_risk=c['status']=='RISK' and c['new_measurement'] and not c['reused']))
+             evaluation_sample=None
+-            if self.started and not self.endpoint and not self.phase_brake_only and not self.conflict_stop:
++            if self.started and not self.endpoint and not self.phase_brake_only and not self.conflict_stop and not self.moving_lead:
+                 ego=estimate.ego if type(estimate) is EgoEstimate else None
+                 if ego is None:self.evaluation.errors.add('SENSOR_ESTIMATE_LOST')
+                 else:
+--- before/src/autonomy/adapters/scenario_diagnostic.py
++++ after/src/autonomy/adapters/scenario_diagnostic.py
+@@ -8,6 +8,10 @@
+ 
+ 
+ def require_offline_profile(profile,world,phase):
++    from ..scenario_moving_lead import PROFILE as MOVING_PROFILE
++    if profile==MOVING_PROFILE:
++        from ..scenario_endpoint import require_offline
++        require_offline(world,phase);return
+     from ..scenario_endpoint import PROFILES as ENDPOINT_PROFILES,require_scope
+     if profile in ENDPOINT_PROFILES:
+         require_scope(world,phase);return
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ after/src/autonomy/adapters/scenario_sensors.py
+@@ -117,14 +117,20 @@
+     Construction is a future live operation. Offline tests inject CARLA-shaped
+     doubles; this module never constructs a Client or calls world.tick().
+     """
+-    def __init__(self, world, ego, folder, *, carla_api, project_root, session_id, backend, prepared_route=None, signal_plan=None):
++    def __init__(self, world, ego, folder, *, carla_api, project_root, session_id, backend, prepared_route=None, signal_plan=None, moving_lead_plan=None):
+         from ..scenario_endpoint import require_scope
++        self.moving_lead_sha256=moving_lead_plan.sha256 if moving_lead_plan is not None else None
++        if moving_lead_plan is not None:
++            from ..scenario_endpoint import require_offline
++            phase=getattr(world,'phase_contract',None);require_offline(world,phase)
++            moving_lead_plan.verify_binding(phase.binding)
++            if prepared_route is not None or moving_lead_plan.signal_plan is not signal_plan:raise ValueError('MOVING_LEAD_SENSOR_SCOPE')
+         self.endpoint_binding=prepared_route.binding if prepared_route is not None else None
+         self.signal_plan=signal_plan;self.signal_input=None;self.signal_producer=None
+         if signal_plan is not None:
+             from ..scenario_endpoint import require_offline
+             require_offline(world,getattr(world,'phase_contract',None))
+-            if prepared_route is None or signal_plan.route.points!=prepared_route.route.points:
++            if (prepared_route or moving_lead_plan) is None or signal_plan.route.points!=(prepared_route or moving_lead_plan).route.points:
+                 raise ValueError('SIGNAL_SENSOR_ROUTE_SCOPE')
+         if prepared_route is not None:
+             phase=getattr(world,'phase_contract',None)
+@@ -170,7 +176,7 @@
+                         SensorMount(xyz,(0.,0.,0.)),0.,RgbSpec(1280,720,90.) if kind=='rgb' else RadarSpec(90. if self.driving else 30.,10.,60.,1500))
+                     configs.append(cfg)
+                     sensor.listen(lambda data,k=kind,c=cfg:self._front_callback(k,c,data))
+-            route=(prepared_route.route if prepared_route is not None else
++            route=(moving_lead_plan.route if moving_lead_plan is not None else prepared_route.route if prepared_route is not None else
+                    load_stationary_lead_layout(project_root,getattr(getattr(world,'phase_contract',None),'guard',None).profile)[1] if getattr(world,'phase_brake_mode',False)
+                    else load_stationary_lead_bridge(project_root).follow.route)
+             self.front=FrontPipeline(session_id,configs,backend,route,corners)
+--- before/CHATGPT_HANDOFF_V2.md
++++ after/CHATGPT_HANDOFF_V2.md
+@@ -1,3 +1,9 @@
++## 2026-11-08 P1E — 직선 이동 선행차 원격 오프라인 연결
++
++**P1E_REMOTE_MOVING_LEAD_OFFLINE_CONNECTED / ACTUAL_NOT_RUN.** 기존 v1 lead 간격·상대속도와 단일 Controller/SR 경로 재사용. 정상 lead 정지 비종료·fresh 동시 RGB/Radar 출발 확인·오류 latch 유지, 신호/종점 최소 제약 연결. 신규9+R75/P1A 해당2=고유11 PASS. 합성 정상5주기 step/consume/apply/readback 각5·ACK15이며 actual 결과 아님. 새 프로필은 실제 권한에서 계속 차단. R75/P1A 성공·P1A20 정속 미달 NOT_PASSED·P1C/P1D actual NOT_RUN·R85 보류 유지. [최소 변경·검사·잔여 actual](results/analysis/2026-11-08-p1e-remote-moving-lead/README.md). 실제 실행·새 승인/Run·Git 변경0.
++
++---
++
+ ## 2026-11-08 P1D — 좌·우회전 원격 연결 오프라인 완료
+ 
+ **P1D_REMOTE_TURNS_OFFLINE_CONNECTED / P1C·P1D actual NOT_RUN.** 현재 P1A/P1C 위에 별도 회전 요청·선택을 연결했다. 저장 Town02 로컬 지도 검증: 좌 road5→224/junction188→8(213점), 우 road4→232/junction188→8(124점), canonical/연결 오차0. 기존 M3 곡률 감속·차체 corridor, 단일 원격 Controller·SR apply/readback/ACK·신호 GREEN2/퇴역·종점 완료 재사용. 좌/우 대역 각23 step/consume/apply/readback·ACK69·종점0.2m/1초 정지·정상 terminal. 신규9+기존 호환2 고유11 최종PASS, 초기 fixture/Projection 오류 원문 보존.
+--- before/STATUS.md
++++ after/STATUS.md
+@@ -1,3 +1,9 @@
++## 2026-11-08 P1E 현재 결과
++
++**P1E_REMOTE_MOVING_LEAD_OFFLINE_CONNECTED / ACTUAL_NOT_RUN**. 직선 moving→slower→stop→fresh departure의 기존 원격 경로 연결. 합성5주기 step/consume/apply/readback 각5·ACK15, 고유11 PASS. 실제 SR 이동/센서/DDS/차량 운동·정리는 미실행. 현재 실제 권한 허용목록 변경 없음. P1A20 정속 유지 미달·R75 과거 성공 범위·R85 보류 및 M4 미완료 유지. [보고서](results/analysis/2026-11-08-p1e-remote-moving-lead/README.md).
++
++---
++
+ ## 2026-11-08 P1D — 좌·우회전 원격 연결 오프라인 완료
+ 
+ **P1D_REMOTE_TURNS_OFFLINE_CONNECTED / P1C·P1D actual NOT_RUN.** 현재 P1A/P1C 위에 별도 회전 요청·선택을 연결했다. 저장 Town02 로컬 지도 검증: 좌 road5→224/junction188→8(213점), 우 road4→232/junction188→8(124점), canonical/연결 오차0. 기존 M3 곡률 감속·차체 corridor, 단일 원격 Controller·SR apply/readback/ACK·신호 GREEN2/퇴역·종점 완료 재사용. 좌/우 대역 각23 step/consume/apply/readback·ACK69·종점0.2m/1초 정지·정상 terminal. 신규9+기존 호환2 고유11 최종PASS, 초기 fixture/Projection 오류 원문 보존.
+--- before/NEXT_ACTIONS.md
++++ after/NEXT_ACTIONS.md
+@@ -1,3 +1,9 @@
++## 2026-11-08 P1E 이후
++
++다음 후보는 P1E 실제 직선 이동 선행차 시험의 명시적 프로필/소유권 연결과 새 승인이다. 기존 SR 시작 parameter writer·속도 Action, 실제 배치·센서 coverage/상대속도·지연, 정상 이동/정지/재출발의 판정 조건을 좁게 확정한다. 이번 오프라인11 PASS/5주기를 actual로 계산하지 않는다. 현재 실행 허용목록은 P1E를 차단하며 새 Run/준비/승인은 생성하지 않았다. 기존 전체 회귀·R75 성공시험 반복, PI/P1B/곡선 lead/R85 확대는 하지 않는다. [결손·범위](results/analysis/2026-11-08-p1e-remote-moving-lead/README.md).
++
++---
++
+ ## 2026-11-08 P1D — 좌·우회전 원격 연결 오프라인 완료
+ 
+ **P1D_REMOTE_TURNS_OFFLINE_CONNECTED / P1C·P1D actual NOT_RUN.** 현재 P1A/P1C 위에 별도 회전 요청·선택을 연결했다. 저장 Town02 로컬 지도 검증: 좌 road5→224/junction188→8(213점), 우 road4→232/junction188→8(124점), canonical/연결 오차0. 기존 M3 곡률 감속·차체 corridor, 단일 원격 Controller·SR apply/readback/ACK·신호 GREEN2/퇴역·종점 완료 재사용. 좌/우 대역 각23 step/consume/apply/readback·ACK69·종점0.2m/1초 정지·정상 terminal. 신규9+기존 호환2 고유11 최종PASS, 초기 fixture/Projection 오류 원문 보존.
+--- before/docs/DEVELOPMENT_LOG.md
++++ after/docs/DEVELOPMENT_LOG.md
+@@ -1,3 +1,9 @@
++## 2026-11-08 P1E 구현
++
++기존 lead v1 데이터에 moving 정보가 이미 있어 새 wire protocol 없이 opt-in plan/정상 정지유지·fresh 출발 제약을 구현. SR 소유 SpeedAction 사본과 시작 callback, 기존 peer/core/session/actuation 연결. 고유11 PASS(신규9·R75/P1A2), 합성5주기/ACK15. 최초 필수 criteria 누락과 테스트 입력 오류 로그 보존; 최종 actual NOT_RUN. 코드/검사 원본·before/diff는 [P1E 결과](../results/analysis/2026-11-08-p1e-remote-moving-lead/README.md). 실행권한/안전기한/Controller/PI 변경 및 Git 작업 없음.
++
++---
++
+ ## 2026-11-08 P1D — 좌·우회전 원격 연결 오프라인 완료
+ 
+ **P1D_REMOTE_TURNS_OFFLINE_CONNECTED / P1C·P1D actual NOT_RUN.** 현재 P1A/P1C 위에 별도 회전 요청·선택을 연결했다. 저장 Town02 로컬 지도 검증: 좌 road5→224/junction188→8(213점), 우 road4→232/junction188→8(124점), canonical/연결 오차0. 기존 M3 곡률 감속·차체 corridor, 단일 원격 Controller·SR apply/readback/ACK·신호 GREEN2/퇴역·종점 완료 재사용. 좌/우 대역 각23 step/consume/apply/readback·ACK69·종점0.2m/1초 정지·정상 terminal. 신규9+기존 호환2 고유11 최종PASS, 초기 fixture/Projection 오류 원문 보존.
+--- before/docs/DECISIONS.md
++++ after/docs/DECISIONS.md
+@@ -1,3 +1,9 @@
++## 2026-11-08 P1E 선택 경계
++
++기존 strict v1 lead/기존 P1C signal 요청을 재사용한다. 이동 선행차는 직선 opt-in 오프라인 프로필에만 허용하고, 정지선행차 전용 종료판정은 적용하지 않는다. 정상 정지의 fresh 출발 해제와 fault latch는 분리한다. 기존 gap/headway·낮은 신호/종점 제한을 유지하며 GT는 감독만 수행한다. SR만 표적 이동과 tick을 소유하고 원격 Controller는 하나다. 실제 허용목록과 새 실행 승인은 이 작업에 포함하지 않는다. [구현 및 검증](../results/analysis/2026-11-08-p1e-remote-moving-lead/README.md).
++
++---
++
+ ## 2026-11-08 P1D — 좌·우회전 원격 연결 오프라인 완료
+ 
+ **P1D_REMOTE_TURNS_OFFLINE_CONNECTED / P1C·P1D actual NOT_RUN.** 현재 P1A/P1C 위에 별도 회전 요청·선택을 연결했다. 저장 Town02 로컬 지도 검증: 좌 road5→224/junction188→8(213점), 우 road4→232/junction188→8(124점), canonical/연결 오차0. 기존 M3 곡률 감속·차체 corridor, 단일 원격 Controller·SR apply/readback/ACK·신호 GREEN2/퇴역·종점 완료 재사용. 좌/우 대역 각23 step/consume/apply/readback·ACK69·종점0.2m/1초 정지·정상 terminal. 신규9+기존 호환2 고유11 최종PASS, 초기 fixture/Projection 오류 원문 보존.
+--- /dev/null
++++ after/src/autonomy/scenario_moving_lead.py
+@@ -0,0 +1,105 @@
++"""P1E straight moving-lead opt-in. Existing v1 lead wire, no actuator or GT.
++
++This is normal yield-state memory, not object tracking or fault recovery.
++Frame-local bbox indices are deliberately never used as persistent identity.
++"""
++from dataclasses import dataclass, replace
++import hashlib
++import json
++import math
++from pathlib import Path
++
++from .behavior import BehaviorConfig
++from .m3_follow import lead_input_error
++
++PROFILE = 'remote_straight_moving_lead_v1'
++CONFIG = 'config/scenarios/remote_straight_moving_lead_v1.json'
++
++
++@dataclass(frozen=True)
++class MovingLeadPlan:
++    route: object
++    layout: dict
++    config: dict
++    sha256: str
++    signal_plan: object = None
++
++    def verify_binding(self, binding):
++        if binding.core_config_sha256 != self.sha256:
++            raise ValueError('MOVING_LEAD_PLAN_BINDING')
++
++
++def load_moving_lead(root, *, signal_plan=None):
++    from .adapters.scenario_bridge import load_stationary_lead_layout
++    root = Path(root)
++    payload = (root / CONFIG).read_bytes()
++    config = json.loads(payload)
++    expected = dict(profile=PROFILE, default_enabled=False, actual_enabled=False,
++        requested_speed_mps=20/3.6, lead_max_speed_mps=10/3.6,
++        scene_owner='scenario_runner', window_s=18.,
++        stages=[dict(after_follow_active_s=t, speed_mps=s) for t,s in
++                ((0.,2.),(4.,.5),(7.,0.),(10.,1.5))])
++    if config != expected:
++        raise ValueError('MOVING_LEAD_OFFLINE_CONFIG')
++    layout, route = load_stationary_lead_layout(root)
++    headings = [math.atan2(b.y_m-a.y_m,b.x_m-a.x_m)
++                for a,b in zip(route.points,route.points[1:])]
++    if not headings or any(abs(math.atan2(math.sin(h-headings[0]),math.cos(h-headings[0])))>.01 for h in headings):
++        raise ValueError('MOVING_LEAD_STRAIGHT_ROUTE_ONLY')
++    if signal_plan is not None:
++        if signal_plan.route.points != route.points:raise ValueError('MOVING_LEAD_SIGNAL_ROUTE')
++        route = signal_plan.route
++    digest = hashlib.sha256(payload + (root/'config/scenarios/m4_town02_stationary_lead.json').read_bytes()
++        + (root/layout['route_file']).read_bytes()
++        + (signal_plan.sha256.encode() if signal_plan is not None else b'')).hexdigest()
++    return MovingLeadPlan(route,layout,config,digest,signal_plan)
++
++
++class MovingLeadHold:
++    def __init__(self):
++        self.last = None
++        self.ids = None
++        self.holding = False
++        self.departures = 0
++
++    def bind(self, estimate, selection, clock):
++        from .ros2_contract import _scenario_selection
++        _scenario_selection(selection,clock)  # strict existing vehicle/lineage/finite support contract
++        if lead_input_error(selection,clock):raise ValueError('MOVING_LEAD_INVALID_INPUT')
++        obs = selection.observation
++        diag = selection.diagnostics
++        if min(diag['supporting_point_count'],diag['velocity_supporting_point_count']) < 6:
++            raise ValueError('MOVING_LEAD_RADAR_SUPPORT')
++        ids = tuple(o.sensor_id for o in selection.evidence.origins)
++        if self.ids is not None and ids != self.ids:raise ValueError('MOVING_LEAD_SENSOR_IDENTITY')
++        self.ids = ids
++        key = (obs.stamp.frame,obs.stamp.timestamp_s)
++        if self.last is not None and (key[0]<self.last[0][0] or key[1]<self.last[0][1]):
++            raise ValueError('MOVING_LEAD_OBSERVATION_REGRESSION')
++        new = self.last is None or key != self.last[0]
++        if new and self.last is not None and (key[0]<=self.last[0][0] or key[1]<=self.last[0][1]):
++            raise ValueError('MOVING_LEAD_FRAME_TIME_INCONSISTENT')
++        if not new and selection != self.last[1]:raise ValueError('MOVING_LEAD_RELABELED_OBSERVATION')
++        cfg=BehaviorConfig()
++        gap = cfg.standstill_gap_m
++        lead_speed=max(0.,estimate.ego.speed_mps+obs.relative_speed_mps)
++        if (obs.gap_m <= gap or (key==(clock.frame,clock.timestamp_s) and
++                estimate.ego.speed_mps<=.2 and lead_speed<=.2 and
++                (obs.gap_m-gap)/cfg.time_headway_s<=.2)):
++            self.holding=True
++        elif self.holding and new and key==(clock.frame,clock.timestamp_s) and estimate.ego.speed_mps+obs.relative_speed_mps>.2:
++            self.holding=False
++            self.departures+=1
++        self.last=(key,selection)
++        hold=self.holding
++        def constrain(target):
++            return replace(target,speed_mps=0.,stop_required=True,
++                reasons=target.reasons+('moving_lead_wait_fresh_departure',)) if hold else target
++        return constrain
++
++
++def create_moving_lead_bridge(plan):
++    from .adapters.scenario_bridge import ScenarioCoreBridge
++    return ScenarioCoreBridge(plan.route,wheelbase_m=plan.layout['wheelbase_m'],
++        max_steer_rad=plan.layout['max_steer_rad'],requested_speed_mps=plan.config['requested_speed_mps'],
++        signal_plan=plan.signal_plan,moving_lead_plan=plan)
+--- /dev/null
++++ after/src/autonomy/adapters/scenario_moving_lead_runtime.py
+@@ -0,0 +1,135 @@
++"""Offline P1E registration seam. SR borrows/owns both cars and all movement.
++
++No new loop, tick, Controller, actor creation or actual authorization route.
++The finite existing window never turns an intermediate lead stop into success.
++"""
++from ..scenario_moving_lead import PROFILE,MovingLeadHold
++from ..scenario_endpoint import require_offline
++from .scenario_actuation import ScenarioActuation,ActuationCriteria
++import math
++
++
++class MovingLeadActuation(ScenarioActuation):
++    def __init__(self,world,ego,lead,plan,output,**kwargs):
++        require_offline(world,kwargs['phase_contract']);plan.verify_binding(kwargs['phase_contract'].binding)
++        self.moving_lead_plan=plan
++        self.signal_plan=plan.signal_plan;self.signal_input=None
++        self.hold_verifier=MovingLeadHold()
++        super().__init__(world,ego,lead,plan.route,output,phase_brake_profile=PROFILE,**kwargs)
++
++    def _sensor_lead_valid(self,estimate,selection,clock,detail):
++        from ..ros2_contract import ScenarioRequest,ScenarioSignalRequest,scenario_reply_from_core
++        request=ScenarioRequest(self.phase_contract.binding,self.phase_contract.request_id,clock,estimate,selection)
++        if self.signal_plan is not None:
++            if self.signal_input is None or self.signal_input.plan_sha256!=self.signal_plan.sha256:
++                raise ValueError('MOVING_LEAD_SIGNAL_APPLY_BINDING')
++            request=ScenarioSignalRequest(request.binding,request.request_id,clock,estimate,selection,None,self.signal_input)
++        clean={k:v for k,v in detail.items() if k not in ('sensors','ego_estimate')}
++        # Same strict codec at final apply; peer already verified the signal state.
++        scenario_reply_from_core(request,self.current_proposal,clean)
++        self.hold_verifier.bind(estimate,selection,clock)
++        if self.hold_verifier.holding and (detail['target']['speed_mps']!=0 or self.current_proposal.throttle!=0):
++            raise ValueError('MOVING_LEAD_UNCONFIRMED_DEPARTURE')
++        return True
++
++    def step(self,proposal,*args,**kwargs):
++        self.current_proposal=proposal
++        return super().step(proposal,*args,**kwargs)
++
++    def _supervise(self,gt,*,settling=False):
++        reasons=super()._supervise(gt,settling=settling)
++        if gt['gap']['lead_gt_speed_mps']>self.moving_lead_plan.config['lead_max_speed_mps']:
++            reasons.append('MOVING_LEAD_GT_SPEED_LIMIT')
++        from ..m3_urban_ego import project_static
++        from ..types import Point
++        points=gt['gap']['lead_world_corners']
++        heading=math.atan2(self.route.points[1].y_m-self.route.points[0].y_m,
++                          self.route.points[1].x_m-self.route.points[0].x_m)
++        angle=-math.radians(gt['gap']['lead_transform']['rotation_deg'][1])-heading
++        if (not points or not math.isfinite(angle) or abs(math.atan2(math.sin(angle),math.cos(angle)))>.05 or
++                any(not all(math.isfinite(v) for v in p) or
++                    project_static(self.route,Point(p[0],-p[1],p[2])).distance>2. for p in points)):
++            reasons.append('MOVING_LEAD_GT_STRAIGHT_CORRIDOR')
++        return reasons
++
++    def _collect(self,clock):
++        truth,gt=super()._collect(clock)
++        gt['speed_caution']=gt['gap']['ego_gt_speed_mps']*3.6>=25.
++        gt['speed_caution_is_automatic_abort']=False
++        return truth,gt
++
++    def normal_stop_candidate(self):
++        return False  # normal lead stop is nonterminal; faults/window still end the session
++
++
++def moving_lead_sensors(*,plan,root,session_id,carla_api,backend):
++    from .scenario_sensors import BorrowedSensorLease
++    def sensors(world,ego,folder):
++        return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,project_root=root,
++            session_id=session_id,backend=backend,moving_lead_plan=plan,signal_plan=plan.signal_plan)
++    sensors.moving_lead_sha256=plan.sha256
++    sensors.signal_plan=plan.signal_plan
++    return sensors
++
++
++def create_moving_lead_session(*,plan,root,session_id,world,current_world,ego,lead,
++        output,sensor_factory,peer,phase,carla_api,exclusive_writer_check,stop_scenario,release_movement):
++    from .scenario_session import ScenarioSession
++    from .scenario_dds import ScenarioDdsPeer
++    require_offline(world,phase);plan.verify_binding(phase.binding)
++    if (type(peer) is not ScenarioDdsPeer or peer.binding!=phase.binding or peer.phase_contract is not phase
++            or peer.moving_lead_plan is not plan or peer.signal_plan is not plan.signal_plan
++            or session_id!=phase.binding.session_id or ego.id!=phase.binding.ego_id
++            or getattr(sensor_factory,'moving_lead_sha256',None)!=plan.sha256
++            or getattr(sensor_factory,'signal_plan',None) is not plan.signal_plan):
++        raise ValueError('MOVING_LEAD_RUNTIME_BINDING')
++    def boundary(w,a,folder,validate):
++        result=MovingLeadActuation(w,a,lead,plan,folder/'moving-lead',carla_api=carla_api,
++            session_id=session_id,validate_session=lambda actor:validate(),exclusive_writer_check=exclusive_writer_check,
++            enabled=True,phase_contract=phase,criteria=ActuationCriteria(1.,2.5,4.5,2.,True,9.5,10.5))
++        try:result.arm(session_id)
++        except BaseException:
++            result.close();raise
++        return result
++    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
++        expected_ego_id=ego.id,live_boundary_factory=boundary,actuation_approved=True,
++        requested_speed_mps=plan.config['requested_speed_mps'],follow_complete=stop_scenario,
++        backend='offline_remote',offline_backend_factory=lambda *a:peer,time_contract='sr_step_bound_v1',
++        phase_contract=phase,phase_brake_profile=PROFILE,moving_lead_plan=plan,signal_plan=plan.signal_plan,
++        moving_start=release_movement)
++
++
++def configure_moving_lead_xosc(tree,plan):
++    """Only an offline run-copy: official SR speed actions, one held start latch.
++
++    Caller first uses existing prepare_xosc(follow_window=True). The SR-owned
++    parameter writer supplied as release_movement opens the latch only once
++    FOLLOW_ACTIVE is admitted. No project callback drives the lead actor.
++    """
++    import copy
++    import xml.etree.ElementTree as ET
++    parameter='projectMovingLeadActive'
++    if (tree.findall(f".//ParameterDeclaration[@name='{parameter}']") or
++            tree.findall('.//ParameterAction') or
++            tree.findall('.//SimulationTimeCondition[@value="18"]') or
++            [n.get('entityRef') for n in tree.findall('.//ManeuverGroup/Actors/EntityRef')]!=['lead']):
++        raise ValueError('MOVING_LEAD_XOSC_OWNER_OR_TERMINATION')
++    private=tree.find(".//Init/Actions/Private[@entityRef='lead']")
++    if private.find('.//AbsoluteTargetSpeed').get('value')!='0':raise ValueError('MOVING_LEAD_INITIAL_STOP_REQUIRED')
++    maneuver=tree.find('.//Story/Act/ManeuverGroup/Maneuver')
++    events=maneuver.findall('Event')
++    if len(events)!=1:raise ValueError('MOVING_LEAD_XOSC_EVENT_SCOPE')
++    template=events[0];maneuver.remove(template)
++    ET.SubElement(tree.find('ParameterDeclarations'),'ParameterDeclaration',name=parameter,parameterType='integer',value='0')
++    for index,stage in enumerate(plan.config['stages']):
++        event=copy.deepcopy(template);event.set('name',f'MovingLeadStage{index}')
++        event.find('Action').set('name',f'MovingLeadSpeed{index}')
++        speed=event.find('.//SpeedAction')
++        # Retain SR controller ownership until next overwrite or owner cleanup.
++        speed.find('SpeedActionDynamics').set('value','10000')
++        speed.find('SpeedActionTarget/AbsoluteTargetSpeed').set('value',str(stage['speed_mps']))
++        condition=event.find('.//Condition');condition.set('name',f'MovingLeadAfterActive{index}')
++        condition.set('delay',str(stage['after_follow_active_s']))
++        trigger=condition.find('ByValueCondition');trigger.clear()
++        ET.SubElement(trigger,'ParameterCondition',parameterRef=parameter,value='1',rule='equalTo')
++        maneuver.append(event)
+--- /dev/null
++++ after/config/scenarios/remote_straight_moving_lead_v1.json
+@@ -0,0 +1,15 @@
++{
++  "profile": "remote_straight_moving_lead_v1",
++  "default_enabled": false,
++  "actual_enabled": false,
++  "requested_speed_mps": 5.555555555555555,
++  "lead_max_speed_mps": 2.7777777777777777,
++  "scene_owner": "scenario_runner",
++  "window_s": 18.0,
++  "stages": [
++    {"after_follow_active_s": 0.0, "speed_mps": 2.0},
++    {"after_follow_active_s": 4.0, "speed_mps": 0.5},
++    {"after_follow_active_s": 7.0, "speed_mps": 0.0},
++    {"after_follow_active_s": 10.0, "speed_mps": 1.5}
++  ]
++}
+--- /dev/null
++++ after/tests/test_scenario_moving_lead.py
+@@ -0,0 +1,276 @@
++"""P1E production codec/core/session/actuator with explicit in-memory API doubles.
++All kinematics, RGB pixels and Radar returns below are synthetic, not actual.
++"""
++from dataclasses import replace
++import math
++import json
++import tempfile
++import xml.etree.ElementTree as ET
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++import unittest
++
++import test_scenario_prepared_endpoint as old
++import test_scenario_bridge as bridge_fixture
++from autonomy.scenario_moving_lead import load_moving_lead,create_moving_lead_bridge,MovingLeadHold,PROFILE
++from autonomy.adapters.scenario_moving_lead_runtime import create_moving_lead_session,moving_lead_sensors
++from autonomy.m3_sensor_lead import SensorLeadFrame,LeadCandidate,LeadPoint,select_lead
++from autonomy.m3_gap import IDENTITY_MOUNT
++from autonomy.sensor_contract import MeasurementOrigin
++from autonomy.types import Source,Signal
++from autonomy.ros2_contract import ScenarioRequest,encode_scenario_request,decode_scenario_request
++
++EVIDENCE=[]
++
++
++def select(estimate,clock,route,gap=10.,relative=0.,**changes):
++    raw=replace(estimate.ego.stamp,source=Source.SENSOR)
++    index=clock.frame%3  # bbox index changes; it is NOT a persistent track ID
++    frame=SensorLeadFrame(MeasurementOrigin('rgb',raw),MeasurementOrigin('radar',raw),
++        (LeadCandidate(index,'VEHICLE',.8,(0,0,10,10)),),
++        tuple(LeadPoint((gap+2.,0.,0.),relative,(index,),False) for _ in range(6)),True)
++    frame=replace(frame,**changes)
++    selection=select_lead(frame,estimate.ego,route,IDENTITY_MOUNT,
++        [(x,y,z) for x in (-2,2) for y in (-1,1) for z in (0,1)],
++        lane_half_width_m=2.,clock=clock,max_age_s=.25,minimum_support=6)
++    return selection
++
++
++class MovingRig:
++    def __init__(self,signal_plan=None):
++        self.plan=load_moving_lead(old.ROOT,signal_plan=signal_plan)
++        self.gap=10.;self.relative=2.;self.corrupt=None;self.color=Signal.RED;self.last=None;self.releases=[];self.targets=[]
++        route=self.plan.route;start=route.points[0];lead=route.at(14.)
++        yaw=math.atan2(route.points[1].y_m-start.y_m,route.points[1].x_m-start.x_m)
++        proxy=NS(route=route,binding=NS(config_sha256=self.plan.sha256),
++            start=dict(x_m=start.x_m,y_m=start.y_m,yaw_rad=yaw),
++            stationary_actor=dict(x_m=lead.x_m,y_m=lead.y_m,yaw_rad=yaw))
++        peer=old.ScenarioDdsPeer
++        def core(*a,**k):
++            result=create_moving_lead_bridge(self.plan);step=result.follow.controller.step
++            def observed(ego,target,dt):self.targets.append(target);return step(ego,target,dt)
++            result.follow.controller.step=observed
++            return result
++        def session(**kw):
++            factory=kw['sensor_factory'];lease=factory(None,None,None);read=lease.read
++            factory.moving_lead_sha256=lease.moving_lead_sha256=self.plan.sha256
++            factory.signal_plan=lease.signal_plan=self.plan.signal_plan
++            def measured(clock,**opts):
++                e,l,d=read(clock,**opts)
++                if e.status=='READY':
++                    l=select(e,clock,route,self.gap,self.relative)
++                    if self.corrupt:l=self.corrupt(l)
++                    self.last=(e,l,clock)
++                    if signal_plan is not None:
++                        from test_scenario_turns import sample
++                        from autonomy.scenario_signal import SignalInput,PROFILE as SIGNAL
++                        lease.signal_input=SignalInput(SIGNAL,signal_plan.sha256,sample(signal_plan,e,clock,self.color))
++                return e,l,d
++            lease.read=measured
++            kw.pop('profile');kw['lead']=kw.pop('stationary_actor')
++            return create_moving_lead_session(**kw,plan=self.plan,
++                release_movement=lambda c:(self.releases.append(c) or True))
++        self.r=old.Rig.__new__(old.Rig)
++        try:
++            with patch.object(old,'load_prepared_endpoint',lambda *a,**k:proxy),\
++                 patch.object(old,'load_prepared_endpoint_bridge',core),\
++                 patch.object(old,'ScenarioDdsPeer',lambda *a,**k:peer(*a,**k,moving_lead_plan=self.plan,signal_plan=signal_plan)),\
++                 patch.object(old,'create_prepared_endpoint_session',session):
++                old.Rig.__init__(self.r)
++        except BaseException:
++            if getattr(self.r,'session',None):self.r.session.close()
++            if getattr(self.r,'world',None):self.r.world.close()
++            if getattr(self.r,'tmp',None):self.r.tmp.cleanup()
++            raise
++
++    def cycle(self,gap,relative,speed=0.):
++        self.gap,self.relative=gap,relative
++        self.r.sensor_speed=speed;self.r.raw.ego.speed=speed
++        self.r.raw.lead.speed=max(0.,speed+relative)
++        # Independent synthetic GT minimum-gap supervision, never injected as selection.
++        progress=self.r.progress+gap+4.;p=self.plan.route.at(progress)
++        if progress>self.plan.route.length:
++            yaw=self.r.plan.start['yaw_rad'];extra=progress-self.plan.route.length
++            p=replace(p,x_m=p.x_m+extra*math.cos(yaw),y_m=p.y_m+extra*math.sin(yaw))
++        self.r.raw.lead.x=p.x_m;self.r.raw.lead.y=-p.y_m
++        command=self.r.cycle()
++        return command,self.r.peer.tracker.events
++
++    def close(self):self.r.close()
++
++
++class MovingTests(unittest.TestCase):
++    def test_moving_slower_stop_fresh_departure_single_core_readback_ack(self):
++        rig=MovingRig();r=rig.r
++        try:
++            commands=[]
++            for args in ((10.,2.,0.),(4.,-1.5,2.),(3.,0.,0.),(3.2,0.,0.),(5.,1.5,0.)):
++                command,_=rig.cycle(*args);commands.append(command)
++                self.assertIsNone(r.loop.termination.request)
++                self.assertFalse(r.boundary.normal_stop_candidate())
++            self.assertGreater(commands[0].throttle,0)
++            self.assertGreater(commands[1].brake,0)
++            self.assertEqual((0.,1.),(commands[2].throttle,commands[2].brake))
++            self.assertEqual((0.,1.),(commands[3].throttle,commands[3].brake))
++            self.assertGreater(commands[4].throttle,0)
++            counts=r.core.endpoint.step_counts
++            self.assertTrue(counts);self.assertEqual({1},set(counts.values()))
++            self.assertEqual(counts,r.peer.tracker.consumed)
++            self.assertEqual(len(counts),r.boundary.normal_requests)
++            self.assertEqual(len(counts),r.boundary.normal_confirmations)
++            acks=r.phase.link.records
++            self.assertEqual(3*len(counts),len(acks))
++            self.assertEqual(1,r.core.endpoint.core.moving_lead_hold.departures)
++            self.assertEqual(1,len(rig.releases))
++            EVIDENCE.append(dict(steps=len(counts),consume=len(counts),apply=r.boundary.normal_requests,
++                readback=r.boundary.normal_confirmations,ack=len(acks),throttle=[c.throttle for c in commands],
++                brake=[c.brake for c in commands],actual='NOT_RUN'))
++            EVIDENCE[-1]['target_mps']=[t.speed_mps for t in rig.targets]
++        finally:rig.close()
++        self.assertEqual(1,r.worker_stops);self.assertTrue(r.lease.closed)
++
++    def test_producer_negative_classes_support_source_and_distinguish_absence(self):
++        rig=MovingRig()
++        try:
++            e,l,c=rig.last;route=rig.plan.route
++            absent=select(e,c,route,candidates=())
++            invalid=select(e,c,route,radar=None)
++            self.assertTrue(absent.observation.stamp.valid);self.assertFalse(absent.observation.exists)
++            self.assertFalse(invalid.observation.stamp.valid)
++            cases=[absent,invalid,select(e,c,route,candidates=(LeadCandidate(0,'suitcase',.99,(0,0,10,10)),)),
++                select(e,c,route,candidates=(LeadCandidate(0,'VEHICLE',.071740,(0,0,10,10)),)),
++                select(e,c,route,points=()),select(e,c,route,relative=float('nan')),
++                select(e,c,route,velocity_eligible=False),select(e,c,route,gap=-3.),
++                replace(l,observation=replace(l.observation,stamp=replace(l.observation.stamp,source=Source.GROUND_TRUTH))),
++                replace(l,observation=replace(l.observation,stamp=replace(l.observation.stamp,frame=c.frame-20,timestamp_s=c.timestamp_s-1)))]
++            for value in cases:
++                with self.subTest(value=value.diagnostics):
++                    with self.assertRaises(ValueError):MovingLeadHold().bind(e,value,c)
++            wire=encode_scenario_request(ScenarioRequest(rig.r.binding,'offline-roundtrip',c,e,l))
++            decoded=decode_scenario_request(wire,rig.r.binding)
++            self.assertEqual(l,decoded.selection)
++        finally:rig.close()
++
++    def test_sensor_loss_fault_latches_no_reacceleration(self):
++        rig=MovingRig();r=rig.r
++        try:
++            rig.cycle(10.,1.)
++            rig.corrupt=lambda l:replace(l,observation=replace(l.observation,exists=False))
++            r.loop.step()
++            self.assertIn('READINESS_LOST_AFTER_START',r.loop.termination.request['reason'])
++            before=sum(r.core.endpoint.step_counts.values());rig.corrupt=None
++            r.world.tick();r.loop.step()
++            self.assertEqual(before,sum(r.core.endpoint.step_counts.values()))
++            self.assertEqual(0.,r.raw.ego.get_control().throttle)
++        finally:rig.close()
++
++    def test_late_reply_is_not_consumed_and_aborts(self):
++        rig=MovingRig();r=rig.r
++        try:
++            before=sum(r.peer.tracker.consumed.values())
++            r.pio.wait=lambda seconds:r.clock.advance(.201)
++            r.loop.step()
++            self.assertEqual(before,sum(r.peer.tracker.consumed.values()))
++            self.assertTrue(r.pg.fault.is_set());self.assertEqual(0.,r.raw.ego.get_control().throttle)
++        finally:rig.close()
++
++    def test_reused_relabelled_regressed_origins_never_release_stop(self):
++        rig=MovingRig()
++        try:
++            e,l,c=rig.last;hold=MovingLeadHold()
++            stopped=select(e,c,rig.plan.route,gap=3.,relative=0.)
++            hold.bind(e,stopped,c);hold.bind(e,stopped,c)
++            self.assertTrue(hold.holding)
++            with self.assertRaises(ValueError):hold.bind(e,replace(stopped,observation=replace(stopped.observation,gap_m=5.,relative_speed_mps=2.)),c)
++            with self.assertRaises(ValueError):hold.bind(e,stopped,replace(c,timestamp_s=c.timestamp_s+1,frame=c.frame+20))
++            self.assertTrue(hold.holding)
++        finally:rig.close()
++
++    def test_plan_and_actual_scope_no_creation_on_sensor_factory(self):
++        plan=load_moving_lead(old.ROOT)
++        from autonomy.ros2_contract import ScenarioBinding
++        with self.assertRaises(ValueError):plan.verify_binding(ScenarioBinding('offline','offline',17,3,'0'*64))
++        with patch('autonomy.adapters.scenario_sensors.BorrowedSensorLease') as lease:
++            factory=moving_lead_sensors(plan=plan,root=old.ROOT,session_id='offline',carla_api=object(),backend=object())
++            lease.assert_not_called();factory(object(),object(),object())
++            self.assertIs(plan,lease.call_args.kwargs['moving_lead_plan'])
++        from autonomy.adapters.scenario_diagnostic import reject_actual_diagnostic
++        with self.assertRaises(ValueError):reject_actual_diagnostic({'phase_brake_profile':PROFILE})
++        from autonomy.m3_urban import straight_lead_guard
++        e,selection,c=bridge_fixture.ScenarioBridgeTests().inputs()
++        self.assertEqual('CURVED_LEAD_METRICS_NOT_VALIDATED',straight_lead_guard(selection.observation,.2))
++        import copy
++        rig=MovingRig()
++        try:
++            boundary=rig.r.boundary;_,gt=boundary._collect(rig.r.now())
++            for change,reason in ((lambda g:g['gap'].update(lead_gt_speed_mps=3.),'MOVING_LEAD_GT_SPEED_LIMIT'),
++                (lambda g:g['gap']['lead_transform'].update(rotation_deg=(0.,float('nan'),0.)),'MOVING_LEAD_GT_STRAIGHT_CORRIDOR'),
++                (lambda g:g['gap'].update(lead_world_corners=[(0.,0.,0.)]),'MOVING_LEAD_GT_STRAIGHT_CORRIDOR')):
++                bad=copy.deepcopy(gt);change(bad);self.assertIn(reason,boundary._supervise(bad))
++            caution=copy.deepcopy(gt);caution['gap']['ego_gt_speed_mps']=25/3.6
++            self.assertFalse(boundary._supervise(caution))
++        finally:rig.close()
++
++    def test_red_unknown_green2_and_endpoint_remain_stricter_than_departure(self):
++        import test_scenario_signal as signal_fixture
++        from autonomy.scenario_signal import PreparedSignalPlan,PROFILE as SIGNAL
++        base=signal_fixture.make_plan();route=load_moving_lead(old.ROOT).route
++        doc=json.loads((old.ROOT/'config/m1_route.json').read_bytes())['route']
++        g=base.geometry[0]
++        signal=PreparedSignalPlan(profile=SIGNAL,route=route,route_points=doc,camera=base.camera,
++            policy=base.policy,front_m=base.front_m,bindings=[dict(identity=g.identity,activate_s=g.activate_s,stop_s=g.stop_s,
++                target=dict(road=g.road_id,lane=g.lane_id,stop_world=g.stop_world,lamp_world_points=g.lamp_world_points))])
++        rig=MovingRig(signal);r=rig.r
++        try:
++            c,_=rig.cycle(10.,1.);self.assertEqual((0.,1.),(c.throttle,c.brake))
++            rig.cycle(3.1,0.)  # normal stopped threshold, not exact 3.0m only
++            rig.color=Signal.UNKNOWN;c,_=rig.cycle(5.,1.)
++            self.assertEqual((0.,1.),(c.throttle,c.brake))
++            rig.color=Signal.GREEN;c,_=rig.cycle(5.,1.)
++            self.assertEqual((0.,1.),(c.throttle,c.brake))
++            c,_=rig.cycle(5.,1.);self.assertGreater(c.throttle,0)
++            # Independent existing endpoint cap composition. We do NOT put a
++            # far-ahead lead beyond the route and pretend that it is observed.
++            from autonomy.controller import endpoint_target
++            limited=endpoint_target(rig.targets[-1],.2)
++            e,l,clock=rig.last;constraint=MovingLeadHold().bind(e,l,clock)
++            self.assertEqual(0.,constraint(limited).speed_mps)
++            self.assertIn('endpoint_limit',limited.reasons)
++            self.assertFalse(r.boundary.normal_stop_candidate());self.assertIsNone(r.loop.termination.request)
++        finally:rig.close()
++
++    def test_duplicate_request_frame_does_not_step_twice(self):
++        rig=MovingRig();r=rig.r
++        try:
++            r.loop.step();before=sum(r.core.endpoint.step_counts.values())
++            r.loop.step()
++            self.assertEqual(before,sum(r.core.endpoint.step_counts.values()))
++            self.assertIsNotNone(r.loop.termination.request)
++            self.assertEqual(0.,r.raw.ego.get_control().throttle)
++        finally:rig.close()
++
++    def test_scene_copy_keeps_sr_owner_start_latch_and_finite_session(self):
++        from autonomy.adapters.scenario_moving_lead_runtime import configure_moving_lead_xosc
++        from autonomy.adapters.scenario_termination import FollowTermination
++        source=old.ROOT/'config/scenarios/m4_town02_stationary_lead.xosc';before=source.read_bytes()
++        plan=load_moving_lead(old.ROOT)
++        with tempfile.TemporaryDirectory() as folder:
++            path=old.prepare_xosc(old.ROOT,folder,'offline-moving-lead',follow_window=True)
++            tree=ET.parse(path);configure_moving_lead_xosc(tree,plan)
++            events=tree.findall('.//Maneuver/Event')
++            self.assertEqual([2.,.5,0.,1.5],[float(e.find('.//AbsoluteTargetSpeed').get('value')) for e in events])
++            self.assertEqual([0.,4.,7.,10.],[float(e.find('.//Condition').get('delay')) for e in events])
++            self.assertTrue(all(e.find('.//ParameterCondition').get('parameterRef')=='projectMovingLeadActive' for e in events))
++            self.assertEqual('0',tree.find(".//Init/Actions/Private[@entityRef='lead']//AbsoluteTargetSpeed").get('value'))
++            self.assertEqual([],tree.findall('.//ParameterAction'))
++            from lxml import etree
++            schema=etree.XMLSchema(etree.parse(str(old.ROOT/'results/dependencies/scenario_runner-v0.9.16/srunner/openscenario/OpenSCENARIO.xsd')))
++            schema.assertValid(etree.fromstring(ET.tostring(tree.getroot())))
++        self.assertEqual(before,source.read_bytes())
++        t=FollowTermination(lambda:None,lambda row:None)
++        from autonomy.sensor_contract import SimulationClock
++        t.activate(SimulationClock(1.,20))
++        self.assertEqual('TIME_WINDOW_EXPIRED',t.decision(SimulationClock(19.,380),normal_stop=False))
++
++
++if __name__=='__main__':unittest.main()

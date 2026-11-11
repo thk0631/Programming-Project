@@ -1,0 +1,90 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-generated-route-binding/run_offline_checks.py",
+    "binding-negative-01",
+    "test_generated_route_binding.BindingTests.test_evidence_and_direct_constructor_require_matching_proof",
+    "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility",
+    "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto",
+    "test_generated_route_binding.BindingTests.test_old_world_session_packets_rejected_in_bound_factory",
+    "test_generated_route_binding.BindingTests.test_owner_source_stale_duplicate_rejected_in_bound_factory",
+    "test_generated_route_binding.BindingTests.test_bound_readback_failures_withhold_ack_and_never_resume"
+  ],
+  "tests_run": 6,
+  "success": true,
+  "elapsed_wall_s": 29.57799999999952,
+  "outcomes": [
+    {
+      "test": "test_generated_route_binding.BindingTests.test_evidence_and_direct_constructor_require_matching_proof",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route_binding.BindingTests.test_old_world_session_packets_rejected_in_bound_factory",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route_binding.BindingTests.test_owner_source_stale_duplicate_rejected_in_bound_factory",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route_binding.BindingTests.test_bound_readback_failures_withhold_ack_and_never_resume",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": [],
+  "test_generated_route_final": [],
+  "test_generated_route_binding": [
+    {
+      "case": "two-signal-state",
+      "events": [
+        {
+          "identity": "467",
+          "fresh_green_required": 2,
+          "retired": 1,
+          "duplicate_did_not_release": true,
+          "wrong_identity_lane_camera_and_stale_rejected": true,
+          "black_and_out_of_view_unknown": true
+        },
+        {
+          "identity": "461",
+          "fresh_green_required": 2,
+          "retired": 2,
+          "duplicate_did_not_release": true,
+          "wrong_identity_lane_camera_and_stale_rejected": true,
+          "black_and_out_of_view_unknown": true
+        }
+      ],
+      "scope": "OPERATING_RGB_PRODUCER_AND_REMOTE_STATE_SYNTHETIC_PIXELS_NO_MONITOR_EXECUTION"
+    },
+    {
+      "case": "monitor-veto",
+      "cases": [
+        {
+          "requested_gap": 1.9,
+          "measured_gap": 1.9000000000000026,
+          "veto": true
+        },
+        {
+          "requested_gap": 2.1,
+          "measured_gap": 2.1000000000000045,
+          "veto": false
+        }
+      ],
+      "body": "HISTORICAL_EIGHT_CORNERS_REAL_SAVED_MAP",
+      "minimum_m": 2.0
+    }
+  ]
+}

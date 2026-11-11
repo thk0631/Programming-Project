@@ -1,0 +1,252 @@
+SOURCE: src/autonomy/adapters/scenario_integrated_runtime.py
+SOURCE_SHA256: ba76b2eafeffb4238ab2ac9eefe61ec8957ea9504afe841f7598788c39552c72
+SOURCE_LINES: 290
+SELECTED_LINES: 1-101,122-198,231-290
+PURPOSE: 신호 환경 및 NPC Action·readback 기록
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """Integrated SR registration and environment actions. Never an Ego writer/ticker.
+0002: 
+0003: Signal setters/NPC triggers are scenario inputs, not sensor evidence. Actual
+0004: entry requires an explicit integrated approval and the existing sealed owner.
+0005: """
+0006: import math
+0007: from dataclasses import asdict
+0008: from ..scenario_integrated import selected, WINDOW_S
+0009: from ..m3_urban_ego import project_static
+0010: from ..types import Point,Signal
+0011: from .scenario_pedestrian_trial import PedestrianTrialActuation
+0012: 
+0013: 
+0014: class SignalEnvironment:
+0015:     """Bounded owned signal changes; fresh readback on the SR owner's next tick.
+0016: 
+0017:     No freeze(): CARLA freeze changes all lights, beyond this local scope.
+0018:     A group/cycle that overrides a requested state causes a veto, not a retry.
+0019:     """
+0020:     expected={'465':(4,-1,20.292133),'461':(8,1,7.662141),'475':(7,1,13.769808)}
+0021:     def __init__(self,world,api,plan=None):
+0022:         self.world,self.api=world,api;self.lights={};self.saved={};self.pending=None
+0023:         self.target={};self.last_frame=None;self.rows=[];self.restoring=False;self.restored=False
+0024:         self.red_stop_since=None;self.green_requested=False
+0025:         self.plan=plan;self.proof={'world_id':world.id};self.unavailable=None
+0026: 
+0027:     def begin(self):
+0028:         if self.saved:raise RuntimeError('INTEGRATED_SIGNAL_SINGLE_USE')
+0029:         # Validate all actors/stops BEFORE mutating any light.
+0030:         for key,(road,lane,s) in self.expected.items():
+0031:             light=self.world.get_traffic_light_from_opendrive_id(key)
+0032:             if light is None or str(light.get_opendrive_id())!=key or not light.is_alive:
+0033:                 raise ValueError('INTEGRATED_SIGNAL_ACTOR_BINDING:'+key)
+0034:             stops=light.get_stop_waypoints()
+0035:             if not any(w.road_id==road and w.lane_id==lane and abs(w.s-s)<.1 for w in stops):
+0036:                 raise ValueError('INTEGRATED_SIGNAL_STOP_BINDING:'+key)
+0037:             if light.is_frozen():raise ValueError('INTEGRATED_SIGNAL_ALREADY_FROZEN:'+key)
+0038:             self.lights[key]=light
+0039:         if self.plan is not None:
+0040:             boxes=self.lights['461'].get_light_boxes()
+0041:             expected=self.plan.signal_plan.geometry[0].lamp_world_points
+0042:             if len(boxes)!=1:raise ValueError('INTEGRATED_461_LAMP_AMBIGUOUS')
+0043:             observed=[(v.x,v.y,v.z) for v in boxes[0].get_world_vertices(self.api.Transform())]
+0044:             if len(observed)!=len(expected) or any(min(math.dist(a,b) for b in observed)>.05 for a in expected):
+0045:                 raise ValueError('INTEGRATED_461_HISTORICAL_LAMP_MISMATCH')
+0046:         elif getattr(self.world,'evidence_source',None)!='TEST_DOUBLE_NOT_CARLA':
+0047:             raise ValueError('INTEGRATED_REAL_LAMP_PLAN_REQUIRED')
+0048:         for key,light in self.lights.items():
+0049:             self.saved[key]=(light.get_state(),light.get_green_time(),light.get_yellow_time(),light.get_red_time())
+0050:         for state,g,y,r in self.saved.values():
+0051:             if any(not math.isfinite(v) or v<0 for v in (g,y,r)):
+0052:                 self.saved.clear();raise ValueError('INTEGRATED_SIGNAL_INVALID_BASELINE_TIMING')
+0053:         self.pending=self.world.get_snapshot().frame
+0054:         for key,light in self.lights.items():
+0055:             self.target[key]=self.api.TrafficLightState.Red if key=='461' else self.api.TrafficLightState.Green
+0056:             light.set_green_time(WINDOW_S+30.);light.set_red_time(WINDOW_S+30.)
+0057:             light.set_state(self.target[key])
+0058: 
+0059:     def readback(self,clock):
+0060:         if not self.saved or self.pending is None:raise RuntimeError('INTEGRATED_SIGNAL_NOT_PREPARED')
+0061:         if clock.frame<=self.pending:raise RuntimeError('INTEGRATED_SIGNAL_READBACK_REQUIRES_NEXT_FRAME')
+0062:         if self.last_frame is not None and clock.frame<self.last_frame:raise RuntimeError('INTEGRATED_SIGNAL_FRAME_REGRESSION')
+0063:         if self.world.get_snapshot().frame!=clock.frame:raise RuntimeError('INTEGRATED_SIGNAL_SNAPSHOT_MISMATCH')
+0064:         for key,light in self.lights.items():
+0065:             if not light.is_alive or light.get_state()!=self.target[key]:
+0066:                 raise RuntimeError('INTEGRATED_SIGNAL_STATE_VETO:'+key)
+0067:             if self.restoring:
+0068:                 saved=self.saved[key]
+0069:                 if any(abs(a-b)>1e-4 for a,b in zip((light.get_green_time(),light.get_yellow_time(),light.get_red_time()),saved[1:])):
+0070:                     raise RuntimeError('INTEGRATED_SIGNAL_RESTORE_TIMING:'+key)
+0071:         if self.world.get_snapshot().frame!=clock.frame:raise RuntimeError('INTEGRATED_SIGNAL_MIXED_READBACK')
+0072:         self.last_frame=clock.frame
+0073:         if self.restoring:self.restored=True
+0074:         if not self.rows or self.rows[-1]['target']!={k:str(v) for k,v in self.target.items()}:
+0075:             self.rows.append(dict(frame=clock.frame,target={k:str(v) for k,v in self.target.items()},
+0076:                 role='ENVIRONMENT_READBACK_NOT_RGB_RECOGNITION',restored=self.restored))
+0077: 
+0078:     def after_control(self,clock,detail,sensor_speed):
+0079:         # Environment release follows the sensor-controlled RED stop. It never
+0080:         # sends a GREEN observation to the Controller.
+0081:         if self.green_requested:return
+0082:         signal=detail.get('route_signal',{}).get('effective',{})
+0083:         red=signal.get('relevant') is True and signal.get('state') in ('red', Signal.RED) and detail['target']['speed_mps']==0.
+0084:         if red and sensor_speed<=.2:
+0085:             if self.red_stop_since is None:self.red_stop_since=clock.timestamp_s
+0086:             if clock.timestamp_s-self.red_stop_since>=1.:
+0087:                 self.lights['461'].set_state(self.api.TrafficLightState.Green)
+0088:                 self.target['461']=self.api.TrafficLightState.Green
+0089:                 self.pending=clock.frame;self.green_requested=True
+0090:         else:self.red_stop_since=None
+0091: 
+0092:     def restore(self):
+0093:         if not self.saved:return
+0094:         if self.restoring:raise RuntimeError('INTEGRATED_SIGNAL_RESTORE_SINGLE_USE')
+0095:         self.restoring=True;self.pending=self.world.get_snapshot().frame
+0096:         # Caller keeps the sole SR owner for one final readback. If server is
+0097:         # dead, restored remains False and must be reported NOT_VERIFIED.
+0098:         for key,light in self.lights.items():
+0099:             state,g,y,r=self.saved[key]
+0100:             light.set_green_time(g);light.set_yellow_time(y);light.set_red_time(r);light.set_state(state)
+0101:             self.target[key]=state
+
+[... selected range ...]
+
+0122: class NpcSchedule:
+0123:     """Existing SR SpeedAction/FollowTrajectory parameters; no Ego control.
+0124: 
+0125:     These GT positions are only triggers for scene Actors, never request data.
+0126:     """
+0127:     def __init__(self,prepared,write):
+0128:         self.prepared,self.write=prepared,write;self.start=None;self.stage=-1
+0129:         self.ped_started=False;self.ped_ended=False;self.lead_ended=False
+0130:     def step(self,clock,progress,speed,walker_lateral):
+0131:         if self.start is None and progress>=88.:self.start=clock.timestamp_s
+0132:         if self.start is not None:
+0133:             elapsed=clock.timestamp_s-self.start
+0134:             stage=sum(elapsed>=t for t in (0.,4.,7.,12.))-1
+0135:             if stage>self.stage:self.write('projectLeadStage',stage+1);self.stage=stage
+0136:         if progress>116. and not self.lead_ended:
+0137:             self.write('projectLeadEnd',1);self.lead_ended=True
+0138:         c=self.prepared.config;distance=c['crossing_s_m']-progress
+0139:         if (not self.ped_started and c['trigger_distance_m'][0]<=distance<=c['trigger_distance_m'][1]
+0140:                 and c['trigger_speed_mps'][0]<=speed<=c['trigger_speed_mps'][1]
+0141:                 and c['trigger_ttc_s'][0]<=distance/max(speed,.01)<=c['trigger_ttc_s'][1]):
+0142:             self.write('projectF01Start',1);self.ped_started=True
+0143:         if self.ped_started and not self.ped_ended and walker_lateral>=c['lateral_end_m']-.15:
+0144:             self.write('projectF01End',1);self.ped_ended=True
+0145: 
+0146: 
+0147: class IntegratedActuation(PedestrianTrialActuation):
+0148:     def __init__(self,*args,environment,lead_actor,npc_schedule=None,**kwargs):
+0149:         self.environment,self.integrated_lead,self.npc_schedule=environment,lead_actor,npc_schedule
+0150:         self.integration_rows=[];self.integration_pending=None
+0151:         super().__init__(*args,**kwargs)
+0152:         if not selected(self.prepared_route):raise ValueError('INTEGRATED_EXPLICIT_RUNTIME_SCOPE')
+0153:     def _collect(self,clock):
+0154:         self.environment.readback(clock)
+0155:         truth,gt=super()._collect(clock)
+0156:         if self.npc_schedule:self.npc_schedule.step(clock,gt['sample']['progress_m'],gt['sample']['speed_mps'],gt['f01_walker']['lateral_m'])
+0157:         return truth,gt
+0158:     def _supervise(self,gt,*,settling=False):
+0159:         actor=self.integrated_lead;snapshot=self.world.get_snapshot()
+0160:         state=snapshot.find(actor.id)
+0161:         retired=not actor.is_alive and state is None and self.npc_schedule and self.npc_schedule.lead_ended
+0162:         if not retired:
+0163:             if not actor.is_alive or actor.get_world().id!=self.world.id or state is None:
+0164:                 raise RuntimeError('INTEGRATED_NPC_LEAD_BINDING')
+0165:             from .scenario_intersection_scene import footprint_gap
+0166:             e=snapshot.find(self.ego_id)
+0167:             gap=footprint_gap(*[list({(v.x,v.y) for v in a.bounding_box.get_world_vertices(s.get_transform())})
+0168:                 for a,s in ((self.ego,e),(actor,state))])
+0169:             if gap<2.:raise RuntimeError('INTEGRATED_LEAD_PHYSICAL_GAP')
+0170:         traffic={**gt['traffic'],'other_vehicles':[i for i in gt['traffic']['other_vehicles'] if i!=actor.id]}
+0171:         light=self.ego.get_traffic_light() if traffic['relevant_signal'] else None
+0172:         if light is not None and str(light.get_opendrive_id()) in ('465','475'):
+0173:             # readback above verified GREEN; environment-only, never RGB credit.
+0174:             traffic['expected_prepared_turn_signal']=True
+0175:         return super()._supervise({**gt,'traffic':traffic},settling=settling)
+0176:     def step(self,proposal,estimate,selection,clock,detail,**kw):
+0177:         self.integrated_detail=detail
+0178:         result=super().step(proposal,estimate,selection,clock,detail,**kw)
+0179:         if result['normal_sensor_control']:
+0180:             # Scene transition is issued before the sole owner's next tick;
+0181:             # current control used RGB RED and remains stopped this cycle.
+0182:             self.environment.after_control(clock,detail,estimate.ego.speed_mps)
+0183:             self.integration_pending=dict(clock=asdict(clock),request_id=self.phase_contract.request_id,
+0184:                 progress_m=detail['prepared_route']['progress_m'],road_id=detail['prepared_turn']['road_id'],
+0185:                 sensor_speed_mps=estimate.ego.speed_mps,target=detail['target'],signal=detail['route_signal'],
+0186:                 lead_observed=selection is not None and selection.observation.exists and selection.observation.stamp.valid,
+0187:                 pedestrian_state=detail['pedestrian_stop']['state'],proposal=asdict(proposal))
+0188:         return result
+0189: 
+0190:     def confirm_previous(self,clock):
+0191:         pending=self.integration_pending
+0192:         result=super().confirm_previous(clock)
+0193:         if result and pending is not None and result['reason'].startswith('NORMAL_SENSOR_'):
+0194:             self.integration_pending=None
+0195:             row=dict(event='INTEGRATED_CONTROL_AFTER_READBACK_AND_END_ACK',**pending,
+0196:                 readback_clock=result['readback_clock'],one_shot=self.pedestrian_yield_completed,
+0197:                 evidence='SENSOR_CONTROL_WITH_APPLY_READBACK_ACK_NOT_ENVIRONMENT_RECOGNITION')
+0198:             self.integration_rows.append(row);self._record(row)
+
+[... selected range ...]
+
+0231: def configure_xosc(tree,plan):
+0232:     """Reuse official NPC speed/trajectory actions, never Ego story actions."""
+0233:     import xml.etree.ElementTree as ET
+0234:     from types import SimpleNamespace
+0235:     from .scenario_moving_lead_runtime import configure_moving_lead_xosc
+0236:     from .scenario_pedestrian_trial import configure_xosc as pedestrian_xosc
+0237:     plan.verify_integrity();p=plan.prepared
+0238:     if not selected(p):raise ValueError('INTEGRATED_XOSC_SCOPE')
+0239:     def pose(s):
+0240:         q=p.route.at(s);j=project_static(p.route,q).segment;heading=plan.document['route'][j]['yaw_rad']
+0241:         return dict(x=str(q.x_m),y=str(-q.y_m),z='.5',h=str(-heading))
+0242:     for name,s in (('hero',0.),('lead',103.)):
+0243:         node=tree.find(f".//Init/Actions/Private[@entityRef='{name}']//TeleportAction/Position/WorldPosition")
+0244:         if node is None:raise ValueError('INTEGRATED_XOSC_ACTOR:'+name)
+0245:         node.attrib.update(pose(s))
+0246:     configure_moving_lead_xosc(tree,SimpleNamespace(config={'stages':[
+0247:         dict(after_follow_active_s=t,speed_mps=v) for t,v in ((0.,2.),(4.,.5),(7.,0.),(12.,1.5))]}))
+0248:     declarations=tree.find('ParameterDeclarations')
+0249:     declarations.find("ParameterDeclaration[@name='projectMovingLeadActive']").set('name','projectLeadStage')
+0250:     ET.SubElement(declarations,'ParameterDeclaration',name='projectLeadEnd',parameterType='integer',value='0')
+0251:     maneuver=tree.find('.//Story/Act/ManeuverGroup/Maneuver')
+0252:     events=maneuver.findall('Event')
+0253:     for i,event in enumerate(events):
+0254:         condition=event.find('.//Condition');condition.set('delay','0')
+0255:         node=condition.find('ByValueCondition/ParameterCondition')
+0256:         node.set('parameterRef','projectLeadStage');node.set('value',str(i+1))
+0257:     route_action=ET.Element('Action',name='IntegratedLeadRoad7Route')
+0258:     events[0].insert(1,route_action)
+0259:     routing=ET.SubElement(ET.SubElement(route_action,'PrivateAction'),'RoutingAction')
+0260:     follow=ET.SubElement(routing,'FollowTrajectoryAction')
+0261:     trajectory=ET.SubElement(follow,'Trajectory',name='Road7StraightOnly',closed='false')
+0262:     ET.SubElement(trajectory,'ParameterDeclarations');poly=ET.SubElement(ET.SubElement(trajectory,'Shape'),'Polyline')
+0263:     for t,s in ((1.,105.),(16.,134.)):
+0264:         ET.SubElement(ET.SubElement(ET.SubElement(poly,'Vertex',time=str(t)),'Position'),'WorldPosition',**pose(s))
+0265:     ET.SubElement(ET.SubElement(follow,'TimeReference'),'None');ET.SubElement(follow,'TrajectoryFollowingMode',followingMode='position')
+0266:     # Explicit scenario removal ends this straight-only demonstration. The
+0267:     # free path must subsequently be measured; deletion is not a CLEAR input.
+0268:     event=ET.SubElement(maneuver,'Event',name='IntegratedLeadRetire',priority='overwrite')
+0269:     entity=ET.SubElement(ET.SubElement(ET.SubElement(event,'Action',name='RetireRoad7Lead'),'GlobalAction'),'EntityAction',entityRef='lead')
+0270:     ET.SubElement(entity,'DeleteEntityAction')
+0271:     condition=ET.SubElement(ET.SubElement(ET.SubElement(event,'StartTrigger'),'ConditionGroup'),'Condition',name='Road7LeadFinished',delay='0',conditionEdge='rising')
+0272:     ET.SubElement(ET.SubElement(condition,'ByValueCondition'),'ParameterCondition',parameterRef='projectLeadEnd',value='1',rule='equalTo')
+0273:     pedestrian_xosc(tree,p,observation=True)
+0274:     if tree.findall(".//Actors/EntityRef[@entityRef='hero']"):raise ValueError('INTEGRATED_SECOND_EGO_WRITER')
+0275: 
+0276: 
+0277: def verify_live_map(world,api,plan):
+0278:     """Read-only static map binding; no dynamic visibility or RGB success claim."""
+0279:     import hashlib
+0280:     roadmap=world.get_map();rows=[]
+0281:     digest=hashlib.sha256(roadmap.to_opendrive().encode()).hexdigest()
+0282:     if roadmap.name.split('/')[-1]!='Town02' or digest!=plan.document['xodr_sha256']:
+0283:         raise ValueError('INTEGRATED_LIVE_MAP_HASH')
+0284:     for p in plan.document['route']:
+0285:         w=roadmap.get_waypoint_xodr(p['road_id'],p['lane_id'],p['s'])
+0286:         if w is None or math.dist((w.transform.location.x,-w.transform.location.y),(p['x_m'],p['y_m']))>.1:
+0287:             raise ValueError('INTEGRATED_LIVE_WAYPOINT_BINDING')
+0288:         rows.append([w.road_id,w.lane_id,w.s])
+0289:     return dict(world_id=world.id,map_sha256=digest,points=rows,actual_visibility='NOT_VERIFIED',
+0290:         signal_461='RGB_REQUIRED',signals_465_475='ENVIRONMENT_GREEN_READBACK_REQUIRED')

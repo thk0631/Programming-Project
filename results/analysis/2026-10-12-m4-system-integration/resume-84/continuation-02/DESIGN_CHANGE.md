@@ -1,0 +1,2 @@
+# R84 local depth permission (not global clearance)
+Existing RGB/Radar and R83 v4 stay unchanged. Only the new R84 v5 profile adds one built-in depth camera. A measured local swept corridor plus same-frame RGB green may release a normal yield hold once; global conflict remains UNKNOWN. Current RISK wins. Abort/fault never releases. Stopped acquisition precedes positive actuation; no green requirement blocks braked acquisition. Depth calibration is an offline candidate until same-Run readback and planar verification. No actual approval or Run has yet been consumed.

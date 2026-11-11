@@ -1,0 +1,23 @@
+{
+  "status": "P0_TICK_RETURN_OFFLINE_FIXED",
+  "tests": {
+    "PASS": 68,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "candidate_source_exact": true,
+  "focused_unique_tests": 68,
+  "actual": "NOT_RUN",
+  "actual_abort": "NOT_VERIFIED",
+  "native_delay_root_cause": "UNKNOWN",
+  "preservation": "PASS",
+  "operating_changed": [
+    "src/autonomy/adapters/scenario_phase.py"
+  ],
+  "tests_added": [
+    "tests/test_phase_return_pre_rpc_deadline.py"
+  ],
+  "next_user_direction": "Five non-pedestrian functions remote integration in a later task",
+  "no_other_feature_development": true
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "R85_SENSOR_DESIGN_ONLY_NOT_AN_APPROVAL_OR_RUNTIME_CONFIG",
+  "enabled": false,
+  "intended_map": "Town02",
+  "intended_junction": 76,
+  "blueprint": "sensor.camera.depth",
+  "mount": {
+    "x": 2.35,
+    "y": 0.0,
+    "z": 3.2,
+    "pitch": -56.5,
+    "yaw": 0.0,
+    "roll": 0.0
+  },
+  "attributes": {
+    "image_size_x": "1920",
+    "image_size_y": "1440",
+    "fov": "120.0",
+    "sensor_tick": "0",
+    "lens_k": "0",
+    "lens_kcube": "0"
+  },
+  "derived_vfov_deg": 104.82182106205009,
+  "analysis_lookahead_m": 30.0,
+  "minimum_actual_room_20_m": 11.328549382716048,
+  "minimum_actual_room_35_m": 29.117901234567903,
+  "nominal_joint_geometry_prefix_m": 12.7,
+  "actual_room_m": null,
+  "old_R84_runtime_config": "config/scenarios/m4_local_depth_restart.json",
+  "old_R84_change": false,
+  "current_R85_runtime_change": false,
+  "approval": false
+}

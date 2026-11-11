@@ -1,0 +1,89 @@
+{
+  "status": "FOCUSED_OFFLINE_PASS_NOT_DRIVING_PASS",
+  "unittest_unique": 14,
+  "unittest_invocations": 14,
+  "duplicate_invocations": 0,
+  "preactual_unittest": 12,
+  "postactual_brake_contract": 2,
+  "preactual_rehearsal_cases": 5,
+  "exact_actual_wire_postrun_replays": 3,
+  "records": [
+    {
+      "id": "test_intersection_signal_connection.SignalConnectionTests.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_signal_connection.SignalConnectionTests.test_sensor_origin_mismatch_still_rejected.test_sensor_origin_mismatch_still_rejected",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer.test_actual_runtime_xosc_writer",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green.test_cruise_release_requires_reached20_two_seconds_green",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core.test_production_profile_route_core",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles.test_scope_cap_does_not_change_old_profiles",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume.test_lost_reply_stops_without_apply_or_resume",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+      "status": "ok",
+      "log": "focused.log"
+    },
+    {
+      "id": "test_scenario_brake_confirmation.BrakeConfirmationTests.test_unknown_tick_progress_preserved_no_second_call.test_unknown_tick_progress_preserved_no_second_call",
+      "status": "ok",
+      "log": "postrun-brake-contract.log"
+    },
+    {
+      "id": "test_scenario_brake_confirmation.BrakeConfirmationTests.test_existing_guard_monitors_recovery_with_owner_and_ros_clock_frozen.test_existing_guard_monitors_recovery_with_owner_and_ros_clock_frozen",
+      "status": "ok",
+      "log": "postrun-brake-contract.log"
+    }
+  ],
+  "preserved_first_failures": [
+    "rehearsal-first.log: actual code route hint mismatch MALFORMED_SENSOR_INPUT",
+    "rehearsal-second.log: synthetic GREEN fixture still had occluded=true; fixture explicit synthetic clearing corrected, no actual source policy relaxation",
+    "rehearsal-detail.log: supporting detail",
+    "Preparation template read used default cp949 before resource start; switched to explicit UTF-8; no actual retry"
+  ],
+  "notes": "Rehearsal branches are separate from unittest IDs, not summed into a misleading unique test count. No complete regression rerun."
+}

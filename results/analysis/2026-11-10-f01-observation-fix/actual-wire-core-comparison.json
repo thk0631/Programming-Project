@@ -1,0 +1,3840 @@
+[
+  {
+    "version": "before",
+    "frame": 114191,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.72830652818084,
+        "frame": 114191,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.72830652818084,
+        "frame": 114191,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.72830652818084,
+          "frame": 114191,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.72830652818084,
+            "frame": 114191,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.72830652818084,
+            "frame": 114191,
+            "valid": true
+          }
+        },
+        "depth_sha256": "4788a0c7a33f135eda41f47b3699f83ddafa519ba65bf864e0000f0e9d9cb186",
+        "rgb_sha256": "6b1289dcf80ae2f2ec57c782f782de1b8728c177760c90c62e51486dcac5e8d6",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": false,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114192,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.7783065289259,
+        "frame": 114192,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.7783065289259,
+        "frame": 114192,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.7783065289259,
+          "frame": 114192,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.7783065289259,
+            "frame": 114192,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.7783065289259,
+            "frame": 114192,
+            "valid": true
+          }
+        },
+        "depth_sha256": "2e61a86875cf284a97edb35833ef02f838de0dccac4bdbe564ef257645144f2a",
+        "rgb_sha256": "4c279a5b69a62df7e9ee10221f2d81994ffc1c4c3e0b0dc20521a369fcacb081",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114193,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.82830652967095,
+        "frame": 114193,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.82830652967095,
+        "frame": 114193,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.82830652967095,
+          "frame": 114193,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.82830652967095,
+            "frame": 114193,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.82830652967095,
+            "frame": 114193,
+            "valid": true
+          }
+        },
+        "depth_sha256": "0a794a4f51277c4e92b349004aff6a8aaf397ac858cbe70357029cd312e6c6b5",
+        "rgb_sha256": "9452fe00558178d6918aabc8d8fdff9221d25bb9dcf8dff365eaf5c8584296e4",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114194,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.878306530416,
+        "frame": 114194,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.878306530416,
+        "frame": 114194,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.878306530416,
+          "frame": 114194,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.878306530416,
+            "frame": 114194,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.878306530416,
+            "frame": 114194,
+            "valid": true
+          }
+        },
+        "depth_sha256": "5681512b40cf674540b67e4f9960c89bf6fcf32e336ee1fd376f636945dfee21",
+        "rgb_sha256": "29e0bf8526c40a3e5adbbe6824c5994268d24200551154e68f58eccd972c729f",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114195,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.92830653116107,
+        "frame": 114195,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.92830653116107,
+        "frame": 114195,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.92830653116107,
+          "frame": 114195,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.92830653116107,
+            "frame": 114195,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.92830653116107,
+            "frame": 114195,
+            "valid": true
+          }
+        },
+        "depth_sha256": "95f0b46faec0a2576eea41e07a787eb570bae1010f8f546eff3b4cd0f99b9396",
+        "rgb_sha256": "b27b2888173eeccc003582282f5906ab4e06e9758b501ce5d12543570ac8e857",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114196,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.9783065319061,
+        "frame": 114196,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.9783065319061,
+        "frame": 114196,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.9783065319061,
+          "frame": 114196,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.9783065319061,
+            "frame": 114196,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.9783065319061,
+            "frame": 114196,
+            "valid": true
+          }
+        },
+        "depth_sha256": "c252a470ec933bbd7dad073015614f40a8e0692e62ebe66aef92164d8e55a09a",
+        "rgb_sha256": "bf0a5030810e6dd4c67338be453e99435d977c53609898722b23ea02035ff733",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114197,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.0283065326512,
+        "frame": 114197,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.0283065326512,
+        "frame": 114197,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.0283065326512,
+          "frame": 114197,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.0283065326512,
+            "frame": 114197,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.0283065326512,
+            "frame": 114197,
+            "valid": true
+          }
+        },
+        "depth_sha256": "4ea4ec8d04a8490305ae9f9ebd37426aa5b46f9ca4e3194d5316c98a42e84bc7",
+        "rgb_sha256": "1dee76ab7feabe6b27124edd829fc6de38f3eaa3ef293131ce4642be107e97fa",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114198,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.07830653339624,
+        "frame": 114198,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.07830653339624,
+        "frame": 114198,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.07830653339624,
+          "frame": 114198,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.07830653339624,
+            "frame": 114198,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.07830653339624,
+            "frame": 114198,
+            "valid": true
+          }
+        },
+        "depth_sha256": "a790a966b9f9c98d85032c05b2e51679fafa138148964852fa8393c94e04d0e9",
+        "rgb_sha256": "62ec3fb2a63470b8b5588f2735e8746560f528e9449de212d2559a40cd278d16",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114199,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.1283065341413,
+        "frame": 114199,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.1283065341413,
+        "frame": 114199,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1283065341413,
+          "frame": 114199,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.1283065341413,
+            "frame": 114199,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.1283065341413,
+            "frame": 114199,
+            "valid": true
+          }
+        },
+        "depth_sha256": "fd441aa3a16747da019f3ed3c8bd612f3395b5538df04154233a107b507a4874",
+        "rgb_sha256": "488db3cbded2fe405f9d2d649ddcf554cd64f55d63c2d20e738cee32d8de33ef",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114200,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.17830653488636,
+        "frame": 114200,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.17830653488636,
+        "frame": 114200,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.17830653488636,
+          "frame": 114200,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.17830653488636,
+            "frame": 114200,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.17830653488636,
+            "frame": 114200,
+            "valid": true
+          }
+        },
+        "depth_sha256": "77dc23465af1b36f9a757d801e8573cea033ccc61a209d533d40388499f17c82",
+        "rgb_sha256": "c75bc9551822b074f606bb80f4cb4a9b3308d592de16785a259d2ba1129d4e20",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114201,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2283065356314,
+        "frame": 114201,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2283065356314,
+        "frame": 114201,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.2283065356314,
+          "frame": 114201,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2283065356314,
+            "frame": 114201,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2283065356314,
+            "frame": 114201,
+            "valid": true
+          }
+        },
+        "depth_sha256": "3d50cc429dd5c27438bd17e90deec77efe52f797e0ac38c4679d044fed0044a6",
+        "rgb_sha256": "bd1123915a5d551387974bbe372ddfb90c5620c6fde09ef86ee288b4e19ebba6",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114202,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2783065363765,
+        "frame": 114202,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2783065363765,
+        "frame": 114202,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.2783065363765,
+          "frame": 114202,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2783065363765,
+            "frame": 114202,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2783065363765,
+            "frame": 114202,
+            "valid": true
+          }
+        },
+        "depth_sha256": "58453d9ed5bc733bde557c9a8470563508643bcdd39bb5591aa471e7b8bcd78a",
+        "rgb_sha256": "e3c81141707643b6b463647e459523b240a210a4ba539a2767579670e295d159",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114203,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.32830653712153,
+        "frame": 114203,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.32830653712153,
+        "frame": 114203,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.32830653712153,
+          "frame": 114203,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.32830653712153,
+            "frame": 114203,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.32830653712153,
+            "frame": 114203,
+            "valid": true
+          }
+        },
+        "depth_sha256": "03b2d9a54fc5eb2197be5491fc9cdea9a8385f1c66017ada3dfe99bb1d1dd458",
+        "rgb_sha256": "1cc5bff550c2161babbb485df61b7596e73e49b18e104a9046161461894875ae",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114204,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.3783065378666,
+        "frame": 114204,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.3783065378666,
+        "frame": 114204,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.3783065378666,
+          "frame": 114204,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.3783065378666,
+            "frame": 114204,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.3783065378666,
+            "frame": 114204,
+            "valid": true
+          }
+        },
+        "depth_sha256": "8401bba296c78b5cb1acb2dedbf49b9ce94f1346b3d66857cb9c0a22341ba3da",
+        "rgb_sha256": "a0f46923b68f7a45a4c9c1aa33fe4b5f7bd6a3d7c8c786ac423e522b9f3d0a50",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114205,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.42830653861165,
+        "frame": 114205,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.42830653861165,
+        "frame": 114205,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.42830653861165,
+          "frame": 114205,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.42830653861165,
+            "frame": 114205,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.42830653861165,
+            "frame": 114205,
+            "valid": true
+          }
+        },
+        "depth_sha256": "78fd823e107b4b2b482cb4cfc745b11309549ba385c29d3c2c4a4ced633845cb",
+        "rgb_sha256": "993933b42a6f1ecd19af520f8b2cadcbdd1d4e7a1b6dc18885f1e243232313c1",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114206,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.4783065393567,
+        "frame": 114206,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.4783065393567,
+        "frame": 114206,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.4783065393567,
+          "frame": 114206,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.4783065393567,
+            "frame": 114206,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.4783065393567,
+            "frame": 114206,
+            "valid": true
+          }
+        },
+        "depth_sha256": "8bc299b5c445085a8c1261c8d46a4bdadc29511f6592a8944f236d44501d9fb3",
+        "rgb_sha256": "44179e92cc0c0fe958fc8d1d955bf06dfabf6255d89eb8e26369ab816ef7c83b",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114207,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.52830654010177,
+        "frame": 114207,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.52830654010177,
+        "frame": 114207,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.52830654010177,
+          "frame": 114207,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.52830654010177,
+            "frame": 114207,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.52830654010177,
+            "frame": 114207,
+            "valid": true
+          }
+        },
+        "depth_sha256": "cfa5b06e75dc95d2d6e67fd7659a58cd5639f5c97e5ec2b417aa7bf7976c2d94",
+        "rgb_sha256": "0005712852d01e57714593b052e40449f6d51e88356527386efdb71eb0e7b7b7",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114208,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.5783065408468,
+        "frame": 114208,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.5783065408468,
+        "frame": 114208,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.5783065408468,
+          "frame": 114208,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.5783065408468,
+            "frame": 114208,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.5783065408468,
+            "frame": 114208,
+            "valid": true
+          }
+        },
+        "depth_sha256": "e132a5be5bcd62a7c384c304b3cbe55ee65327b33357334be652ad0a96eb649d",
+        "rgb_sha256": "d85272fb2250ce2ed5cbdbe0c00b3cf2d9d080fdce5b6387ccf684da5c454c7a",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "before",
+    "frame": 114209,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.6283065415919,
+        "frame": 114209,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_yield_hold"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.6283065415919,
+        "frame": 114209,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "HOLD",
+      "reason": "pedestrian_yield_hold",
+      "fault": null,
+      "risk_seen": true,
+      "held": true,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": 266.6283065415919,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.6283065415919,
+          "frame": 114209,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.6283065415919,
+            "frame": 114209,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.6283065415919,
+            "frame": 114209,
+            "valid": true
+          }
+        },
+        "depth_sha256": "caec7ef32d6041ecb39ea1d8e2939c642d0e7800c500f58586d1bdbf89d8c2d9",
+        "rgb_sha256": "af3cd6e202c25beb7b7699247e8f74b8b76fb68c316b6a5926ba40906ebaee25",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 32,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CAPACITY_UNKNOWN"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114191,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.72830652818084,
+        "frame": 114191,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.72830652818084,
+        "frame": 114191,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.72830652818084,
+          "frame": 114191,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.72830652818084,
+            "frame": 114191,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.72830652818084,
+            "frame": 114191,
+            "valid": true
+          }
+        },
+        "depth_sha256": "4788a0c7a33f135eda41f47b3699f83ddafa519ba65bf864e0000f0e9d9cb186",
+        "rgb_sha256": "6b1289dcf80ae2f2ec57c782f782de1b8728c177760c90c62e51486dcac5e8d6",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": false,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114192,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.7783065289259,
+        "frame": 114192,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.7783065289259,
+        "frame": 114192,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.7783065289259,
+          "frame": 114192,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.7783065289259,
+            "frame": 114192,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.7783065289259,
+            "frame": 114192,
+            "valid": true
+          }
+        },
+        "depth_sha256": "2e61a86875cf284a97edb35833ef02f838de0dccac4bdbe564ef257645144f2a",
+        "rgb_sha256": "4c279a5b69a62df7e9ee10221f2d81994ffc1c4c3e0b0dc20521a369fcacb081",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": false,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114193,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.82830652967095,
+        "frame": 114193,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.82830652967095,
+        "frame": 114193,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.82830652967095,
+          "frame": 114193,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.82830652967095,
+            "frame": 114193,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.82830652967095,
+            "frame": 114193,
+            "valid": true
+          }
+        },
+        "depth_sha256": "0a794a4f51277c4e92b349004aff6a8aaf397ac858cbe70357029cd312e6c6b5",
+        "rgb_sha256": "9452fe00558178d6918aabc8d8fdff9221d25bb9dcf8dff365eaf5c8584296e4",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114194,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.878306530416,
+        "frame": 114194,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.878306530416,
+        "frame": 114194,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.878306530416,
+          "frame": 114194,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.878306530416,
+            "frame": 114194,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.878306530416,
+            "frame": 114194,
+            "valid": true
+          }
+        },
+        "depth_sha256": "5681512b40cf674540b67e4f9960c89bf6fcf32e336ee1fd376f636945dfee21",
+        "rgb_sha256": "29e0bf8526c40a3e5adbbe6824c5994268d24200551154e68f58eccd972c729f",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114195,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.92830653116107,
+        "frame": 114195,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.92830653116107,
+        "frame": 114195,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.92830653116107,
+          "frame": 114195,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.92830653116107,
+            "frame": 114195,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.92830653116107,
+            "frame": 114195,
+            "valid": true
+          }
+        },
+        "depth_sha256": "95f0b46faec0a2576eea41e07a787eb570bae1010f8f546eff3b4cd0f99b9396",
+        "rgb_sha256": "b27b2888173eeccc003582282f5906ab4e06e9758b501ce5d12543570ac8e857",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114196,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.9783065319061,
+        "frame": 114196,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 265.9783065319061,
+        "frame": 114196,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.9783065319061,
+          "frame": 114196,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.9783065319061,
+            "frame": 114196,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 265.9783065319061,
+            "frame": 114196,
+            "valid": true
+          }
+        },
+        "depth_sha256": "c252a470ec933bbd7dad073015614f40a8e0692e62ebe66aef92164d8e55a09a",
+        "rgb_sha256": "bf0a5030810e6dd4c67338be453e99435d977c53609898722b23ea02035ff733",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114197,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.0283065326512,
+        "frame": 114197,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.0283065326512,
+        "frame": 114197,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.0283065326512,
+          "frame": 114197,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.0283065326512,
+            "frame": 114197,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.0283065326512,
+            "frame": 114197,
+            "valid": true
+          }
+        },
+        "depth_sha256": "4ea4ec8d04a8490305ae9f9ebd37426aa5b46f9ca4e3194d5316c98a42e84bc7",
+        "rgb_sha256": "1dee76ab7feabe6b27124edd829fc6de38f3eaa3ef293131ce4642be107e97fa",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114198,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.07830653339624,
+        "frame": 114198,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.07830653339624,
+        "frame": 114198,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.07830653339624,
+          "frame": 114198,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.07830653339624,
+            "frame": 114198,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.07830653339624,
+            "frame": 114198,
+            "valid": true
+          }
+        },
+        "depth_sha256": "a790a966b9f9c98d85032c05b2e51679fafa138148964852fa8393c94e04d0e9",
+        "rgb_sha256": "62ec3fb2a63470b8b5588f2735e8746560f528e9449de212d2559a40cd278d16",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114199,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.1283065341413,
+        "frame": 114199,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.1283065341413,
+        "frame": 114199,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1283065341413,
+          "frame": 114199,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.1283065341413,
+            "frame": 114199,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.1283065341413,
+            "frame": 114199,
+            "valid": true
+          }
+        },
+        "depth_sha256": "fd441aa3a16747da019f3ed3c8bd612f3395b5538df04154233a107b507a4874",
+        "rgb_sha256": "488db3cbded2fe405f9d2d649ddcf554cd64f55d63c2d20e738cee32d8de33ef",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114200,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.17830653488636,
+        "frame": 114200,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.17830653488636,
+        "frame": 114200,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.17830653488636,
+          "frame": 114200,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.17830653488636,
+            "frame": 114200,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.17830653488636,
+            "frame": 114200,
+            "valid": true
+          }
+        },
+        "depth_sha256": "77dc23465af1b36f9a757d801e8573cea033ccc61a209d533d40388499f17c82",
+        "rgb_sha256": "c75bc9551822b074f606bb80f4cb4a9b3308d592de16785a259d2ba1129d4e20",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114201,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2283065356314,
+        "frame": 114201,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2283065356314,
+        "frame": 114201,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.2283065356314,
+          "frame": 114201,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2283065356314,
+            "frame": 114201,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2283065356314,
+            "frame": 114201,
+            "valid": true
+          }
+        },
+        "depth_sha256": "3d50cc429dd5c27438bd17e90deec77efe52f797e0ac38c4679d044fed0044a6",
+        "rgb_sha256": "bd1123915a5d551387974bbe372ddfb90c5620c6fde09ef86ee288b4e19ebba6",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114202,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2783065363765,
+        "frame": 114202,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.2783065363765,
+        "frame": 114202,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.2783065363765,
+          "frame": 114202,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2783065363765,
+            "frame": 114202,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.2783065363765,
+            "frame": 114202,
+            "valid": true
+          }
+        },
+        "depth_sha256": "58453d9ed5bc733bde557c9a8470563508643bcdd39bb5591aa471e7b8bcd78a",
+        "rgb_sha256": "e3c81141707643b6b463647e459523b240a210a4ba539a2767579670e295d159",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114203,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.32830653712153,
+        "frame": 114203,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.32830653712153,
+        "frame": 114203,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.32830653712153,
+          "frame": 114203,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.32830653712153,
+            "frame": 114203,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.32830653712153,
+            "frame": 114203,
+            "valid": true
+          }
+        },
+        "depth_sha256": "03b2d9a54fc5eb2197be5491fc9cdea9a8385f1c66017ada3dfe99bb1d1dd458",
+        "rgb_sha256": "1cc5bff550c2161babbb485df61b7596e73e49b18e104a9046161461894875ae",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114204,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.3783065378666,
+        "frame": 114204,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.3783065378666,
+        "frame": 114204,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.3783065378666,
+          "frame": 114204,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.3783065378666,
+            "frame": 114204,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.3783065378666,
+            "frame": 114204,
+            "valid": true
+          }
+        },
+        "depth_sha256": "8401bba296c78b5cb1acb2dedbf49b9ce94f1346b3d66857cb9c0a22341ba3da",
+        "rgb_sha256": "a0f46923b68f7a45a4c9c1aa33fe4b5f7bd6a3d7c8c786ac423e522b9f3d0a50",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114205,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.42830653861165,
+        "frame": 114205,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.42830653861165,
+        "frame": 114205,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.42830653861165,
+          "frame": 114205,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.42830653861165,
+            "frame": 114205,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.42830653861165,
+            "frame": 114205,
+            "valid": true
+          }
+        },
+        "depth_sha256": "78fd823e107b4b2b482cb4cfc745b11309549ba385c29d3c2c4a4ced633845cb",
+        "rgb_sha256": "993933b42a6f1ecd19af520f8b2cadcbdd1d4e7a1b6dc18885f1e243232313c1",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114206,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.4783065393567,
+        "frame": 114206,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.4783065393567,
+        "frame": 114206,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.4783065393567,
+          "frame": 114206,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.4783065393567,
+            "frame": 114206,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.4783065393567,
+            "frame": 114206,
+            "valid": true
+          }
+        },
+        "depth_sha256": "8bc299b5c445085a8c1261c8d46a4bdadc29511f6592a8944f236d44501d9fb3",
+        "rgb_sha256": "44179e92cc0c0fe958fc8d1d955bf06dfabf6255d89eb8e26369ab816ef7c83b",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114207,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.52830654010177,
+        "frame": 114207,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.52830654010177,
+        "frame": 114207,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.52830654010177,
+          "frame": 114207,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.52830654010177,
+            "frame": 114207,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.52830654010177,
+            "frame": 114207,
+            "valid": true
+          }
+        },
+        "depth_sha256": "cfa5b06e75dc95d2d6e67fd7659a58cd5639f5c97e5ec2b417aa7bf7976c2d94",
+        "rgb_sha256": "0005712852d01e57714593b052e40449f6d51e88356527386efdb71eb0e7b7b7",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114208,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.5783065408468,
+        "frame": 114208,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.5783065408468,
+        "frame": 114208,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.5783065408468,
+          "frame": 114208,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.5783065408468,
+            "frame": 114208,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.5783065408468,
+            "frame": 114208,
+            "valid": true
+          }
+        },
+        "depth_sha256": "e132a5be5bcd62a7c384c304b3cbe55ee65327b33357334be652ad0a96eb649d",
+        "rgb_sha256": "d85272fb2250ce2ed5cbdbe0c00b3cf2d9d080fdce5b6387ccf684da5c454c7a",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  },
+  {
+    "version": "after",
+    "frame": 114209,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.6283065415919,
+        "frame": 114209,
+        "valid": true
+      }
+    },
+    "target": {
+      "target": {
+        "x_m": 130.50137421964604,
+        "y_m": -105.44535064760676,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "pedestrian_observed_approach"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 266.6283065415919,
+        "frame": 114209,
+        "valid": true
+      }
+    },
+    "policy": {
+      "state": "APPROACH",
+      "reason": "pedestrian_observed_approach",
+      "fault": null,
+      "risk_seen": false,
+      "held": false,
+      "released": false,
+      "cap_mps": 0.0,
+      "clearance_since_s": null,
+      "stopped_since_s": null,
+      "progress_m": -1.3099278639583672e-09,
+      "base_target": {
+        "target": {
+          "x_m": 130.50137421964604,
+          "y_m": -105.44535064760676,
+          "z_m": 0.0
+        },
+        "speed_mps": 5.555555555555555,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.6283065415919,
+          "frame": 114209,
+          "valid": true
+        }
+      },
+      "clearance": {
+        "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "session_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+        "world_id": 18442940847602040503,
+        "ego_id": 112,
+        "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+        "depth": {
+          "sensor_id": "120",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.6283065415919,
+            "frame": 114209,
+            "valid": true
+          }
+        },
+        "rgb": {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 266.6283065415919,
+            "frame": 114209,
+            "valid": true
+          }
+        },
+        "depth_sha256": "caec7ef32d6041ecb39ea1d8e2939c642d0e7800c500f58586d1bdbf89d8c2d9",
+        "rgb_sha256": "af3cd6e202c25beb7b7699247e8f74b8b76fb68c316b6a5926ba40906ebaee25",
+        "progress_m": -1.3099278639583672e-09,
+        "visible_distance_m": 0.0,
+        "person_count": 0,
+        "body_lateral_min_m": null,
+        "body_lateral_max_m": null,
+        "body_observed": false,
+        "calibrated": true,
+        "reason": "PERSON_CLASSIFICATION_AMBIGUOUS"
+      }
+    }
+  }
+]

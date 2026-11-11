@@ -1,0 +1,16 @@
+test_loss_ambiguity_occlusion_clearance_and_reentry (test_f01_resume20.ResumeTests.test_loss_ambiguity_occlusion_clearance_and_reentry) ... FAIL
+test_new_profile_control_faults_keep_braked_observation (test_f01_resume20.ResumeTests.test_new_profile_control_faults_keep_braked_observation) ... ok
+test_official_first_request (test_f01_resume20.ResumeTests.test_official_first_request) ... ok
+
+======================================================================
+FAIL: test_loss_ambiguity_occlusion_clearance_and_reentry (test_f01_resume20.ResumeTests.test_loss_ambiguity_occlusion_clearance_and_reentry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 163, in test_loss_ambiguity_occlusion_clearance_and_reentry
+    self.assertTrue(owner.released,owner.detail)
+AssertionError: False is not true : {'state': 'HOLD', 'reason': 'pedestrian_yield_hold', 'fault': None, 'risk_seen': True, 'held': True, 'released': False, 'cap_mps': 0.0, 'clearance_since_s': None, 'stopped_since_s': 7.95, 'progress_m': 18.00000416515056, 'base_target': {'target': {'x_m': 107.44339049486577, 'y_m': -105.42967101175023, 'z_m': 0.0}, 'speed_mps': 5.555555555555555, 'stop_required': False, 'behavior': <Behavior.CRUISE: 'CRUISE'>, 'reasons': ('cruise_limit',), 'stamp': {'source': <Source.DERIVED: 'derived'>, 'timestamp_s': 11.350000000000001, 'frame': 227, 'valid': True}}, 'clearance': {'run_id': 'offline-p1ae-resume20-clearance-errors', 'session_id': 'offline-p1ae-resume20-clearance-errors', 'world_id': 17, 'ego_id': 112, 'route_sha256': 'dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171', 'depth': {'sensor_id': '122', 'stamp': {'source': <Source.SENSOR: 'sensor'>, 'timestamp_s': 11.350000000000001, 'frame': 227, 'valid': True}}, 'rgb': {'sensor_id': '120', 'stamp': {'source': <Source.SENSOR: 'sensor'>, 'timestamp_s': 11.350000000000001, 'frame': 227, 'valid': True}}, 'depth_sha256': '95f8b196e7ca5e0d5fca50906df0e8fd14cceb7a560e70947e22d1a42070a3f8', 'rgb_sha256': '0c660f2bd3eff3150dd0040789abe2291613b9af319df870203d4f77a4913a5f', 'progress_m': 18.00000416515056, 'visible_distance_m': 35.0, 'person_count': 1, 'body_lateral_min_m': 6.294776562142038, 'body_lateral_max_m': 8.267732515382196, 'body_observed': True, 'calibrated': True, 'reason': 'RGB_FULL_BOX_DEPTH_ENVELOPE'}}
+
+----------------------------------------------------------------------
+Ran 3 tests in 67.314s
+
+FAILED (failures=1)

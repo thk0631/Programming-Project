@@ -1,0 +1,60 @@
+--- package/tests/test_phase_return_pre_rpc_deadline.py
++++ local/tests/test_phase_return_pre_rpc_deadline.py
+@@ -101,4 +101,57 @@
+         self.assertIsNone(phase.tick_receipt)
+ 
+ 
++class PhaseReturnOwnerRecoveryTests(unittest.TestCase):
++    def test_unlatched_expiry_returns_to_owner_for_one_distinct_brake_tick(self):
++        from unittest.mock import patch
++        from test_scenario_phase import Harness
++        h=Harness()
++        try:
++            h.first_request()
++            receipt=h.phase.tick_receipt.copy()
++            ticks=h.ticks
++            original_tick=h.raw.tick
++            original_return=h.phase.tick_returned
++            world_reads=[]
++
++            def late(**kwargs):
++                self.assertFalse(h.pg.fault.is_set())
++                h.clock.value=h.pg.deadline+.001-h.tick_s
++                return original_tick(**kwargs)
++
++            def observed_return(*args):
++                with patch.object(h.phase,'_world_clock',wraps=h.phase._world_clock) as query:
++                    original_return(*args)
++                    world_reads.append(query.call_count)
++
++            with patch.object(h.raw,'tick',late), patch.object(h.phase,'tick_returned',observed_return):
++                h.world.tick()
++            self.assertEqual([0],world_reads)
++            self.assertEqual(ticks+1,h.ticks)
++            self.assertEqual('CYCLE_DEADLINE',h.pg.reason)
++            self.assertEqual('ABORT_RETURNED',h.phase.stage)
++            self.assertEqual(receipt,h.phase.tick_receipt)  # no fabricated normal/brake receipt
++            self.assertEqual('WAIT_BRAKE',h.phase.brake['status'])
++            abort_s=h.phase.brake['abort_s']
++            deadline=h.phase.brake['deadline']
++            self.assertAlmostEqual(.2,deadline-abort_s)
++            h.loop.step()
++            self.assertEqual('BRAKE_APPLIED',h.phase.confirmation()['status'])
++            self.assertEqual(ticks+1,h.ticks)  # applying a brake never owns a tick
++            h.world.tick()
++            h.loop.step()
++            self.assertTrue(h.loop.termination.result['brake_confirmed'])
++            self.assertEqual('NOT_PASSED',h.loop.termination.result['status'])
++            self.assertEqual('BRAKE',h.phase.tick_receipt['kind'])
++            self.assertEqual(ticks+2,h.ticks)
++            self.assertEqual(0,h.boundary.normal_confirmations)
++            self.assertEqual(1,len(h.peer.tracker.consumed))
++            self.assertEqual(abort_s,h.phase.brake['abort_s'])
++            self.assertEqual(deadline,h.phase.brake['deadline'])
++            h.loop.step()
++            self.assertEqual(ticks+2,h.ticks)
++            with self.assertRaises(RuntimeError):h.phase.prepare(h.current())
++        finally:h.close()
++
++
+ if __name__=='__main__':unittest.main()

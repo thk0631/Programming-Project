@@ -1,0 +1,60 @@
+test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) ... 
+  test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=False) ... ERROR
+  test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=True) ... ERROR
+
+======================================================================
+ERROR: test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1ae_sensor_flow.py", line 363, in test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup
+    before=r.raw.frame;r.world.tick();r.loop.step()
+                       ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 444, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\m3_tick_pacing.py", line 25, in request
+    frame = tick()
+            ^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 422, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 717, in before_tick
+    if self.guard.fault.is_set() or self.terminal:self._brake_check_locked()
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 457, in _brake_check_locked
+    if b['status']=='NOT_VERIFIED':raise RuntimeError(b['error'] or 'BRAKE_NOT_VERIFIED')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: BRAKE_READBACK_NOT_READY
+
+======================================================================
+ERROR: test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1ae_sensor_flow.py", line 363, in test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup
+    before=r.raw.frame;r.world.tick();r.loop.step()
+                       ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 444, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\m3_tick_pacing.py", line 25, in request
+    frame = tick()
+            ^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 422, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 717, in before_tick
+    if self.guard.fault.is_set() or self.terminal:self._brake_check_locked()
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 457, in _brake_check_locked
+    if b['status']=='NOT_VERIFIED':raise RuntimeError(b['error'] or 'BRAKE_NOT_VERIFIED')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: BRAKE_READBACK_NOT_READY
+
+----------------------------------------------------------------------
+Ran 1 test in 4.117s
+
+FAILED (errors=2)

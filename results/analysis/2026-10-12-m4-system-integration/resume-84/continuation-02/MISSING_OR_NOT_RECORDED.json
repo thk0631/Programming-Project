@@ -1,0 +1,27 @@
+[
+  {
+    "item": "actual depth matrix at rejection",
+    "status": "NOT_RECORDED",
+    "reason": "Executed version raised before writing calibration; cannot recover values or definitively assign zero/stale matrix"
+  },
+  {
+    "item": "actual depth BGRA/calibration",
+    "status": "NOT_RECORDED",
+    "reason": "depth actor spawned but verification failed before listen; no depth callback"
+  },
+  {
+    "item": "actual RGB/Radar payload",
+    "status": "NOT_RECORDED",
+    "reason": "one callback each during Abort recovery tick but no completed sensor read; no disk payload"
+  },
+  {
+    "item": "actual RGB green/local free space/v5 normal request/restart",
+    "status": "NOT_RECORDED",
+    "reason": "never reached normal control"
+  },
+  {
+    "item": "actual normal cycle timing",
+    "status": "NOT_RECORDED",
+    "reason": "0 normal requests; startup/Abort timing not relabelled as normal"
+  }
+]

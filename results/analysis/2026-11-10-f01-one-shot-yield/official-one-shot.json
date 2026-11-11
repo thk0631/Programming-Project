@@ -1,0 +1,6940 @@
+{
+  "normal": 526,
+  "controller": 526,
+  "apply": 526,
+  "readback": 526,
+  "ack": 1578,
+  "trial": {
+    "status": "F01_RESUME_FUNCTIONAL_OBSERVED",
+    "complete": true,
+    "pre_risk_motion": true,
+    "new_risk": {
+      "clock": {
+        "timestamp_s": 6.75,
+        "frame": 135
+      },
+      "sensor_speed_mps": 2.3137827460439073,
+      "gt_speed_mps": 2.3137828248225065,
+      "pre_motion": true
+    },
+    "physical_speed_decrease": true,
+    "one_second_stop": true,
+    "physical_restart": true,
+    "walker_far_side": true,
+    "destination_hold": true,
+    "errors": [],
+    "formal_pass": false,
+    "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+  },
+  "terminal": {
+    "reason": "DEBUG_USER_STOP",
+    "clock": {
+      "timestamp_s": 28.450000000000003,
+      "frame": 569
+    },
+    "follow_active_start": {
+      "timestamp_s": 2.15,
+      "frame": 43
+    },
+    "elapsed_follow_s": 26.300000000000004,
+    "status": "DEBUG_OBSERVATION_COMPLETED",
+    "brake_confirmed": true,
+    "error": null,
+    "observation": {
+      "policy": {
+        "version": "diagnostic_observe_v1",
+        "window_s": 60.0,
+        "preparation_s": 5.0,
+        "violations": "RECORD_CONTINUE",
+        "user_stop": "debug-stop.json"
+      },
+      "run_id": "offline-p1ae-resume20-one-shot",
+      "state": "ENDING",
+      "clock": {
+        "timestamp_s": 28.450000000000003,
+        "frame": 569
+      },
+      "remaining_sim_s": 32.55,
+      "normal_requests": 526,
+      "normal_readbacks": 526,
+      "observation_ticks": 0,
+      "control_fault": null,
+      "remote_cleanup": null,
+      "diagnostics": {
+        "F01_NPC_ROAD_RELATIVE_GEOMETRY": {
+          "count": 550,
+          "first": {
+            "clock": {
+              "timestamp_s": 1.0,
+              "frame": 20
+            },
+            "values": {
+              "state": "ROAD_REFERENCE_VALID",
+              "bbox_bottom_height_m": 0.0,
+              "ground_contact": "NOT_MEASURED",
+              "road": {
+                "road_id": 19,
+                "lane_id": -3,
+                "is_junction": false,
+                "position_m": [
+                  99.65806579589844,
+                  310.8472900390625,
+                  0.0
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "bbox_bottom_height_m": 0.0
+              }
+            }
+          },
+          "last": {
+            "clock": {
+              "timestamp_s": 28.5,
+              "frame": 570
+            },
+            "values": {
+              "state": "ROAD_REFERENCE_VALID",
+              "bbox_bottom_height_m": -6.380794884545231e-17,
+              "ground_contact": "NOT_MEASURED",
+              "road": {
+                "road_id": 19,
+                "lane_id": 3,
+                "is_junction": false,
+                "position_m": [
+                  99.67265319824219,
+                  298.247314453125,
+                  0.0
+                ],
+                "normal": [
+                  2.449293457540128e-16,
+                  8.303604960797783e-20,
+                  1.0
+                ],
+                "bbox_bottom_height_m": -6.380794884545231e-17
+              }
+            }
+          },
+          "transitions": 0
+        }
+      },
+      "npc": {
+        "started": true,
+        "stopped": true,
+        "distance_m": 11.39953681435491
+      },
+      "confirmed_control": {
+        "clock": {
+          "timestamp_s": 28.400000000000002,
+          "frame": 568
+        },
+        "readback_clock": {
+          "timestamp_s": 28.450000000000003,
+          "frame": 569
+        },
+        "base_target_mps": 0.0,
+        "final_target_mps": 0.0,
+        "reason": "pedestrian_one_shot_completed_depth_limited",
+        "held": false,
+        "proposal": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 28.400000000000002,
+            "frame": 568,
+            "valid": true
+          }
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "features": {
+          "crossing": {
+            "status": "UNKNOWN",
+            "reason": "CLEARANCE_NOT_PROVEN",
+            "objects": 0
+          },
+          "pedestrian": {
+            "status": "UNKNOWN",
+            "reason": "CLEARANCE_NOT_PROVEN",
+            "objects": 0
+          }
+        },
+        "state": "ROUTE_CRUISE",
+        "released": true,
+        "waiting_reason": "CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED",
+        "measurement_reason": "PERSON_NOT_OBSERVED",
+        "path_departure": {
+          "reason": "CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED",
+          "tracks": [
+            {
+              "id": 1,
+              "first_frame": 43,
+              "last_frame": 243,
+              "bbox": [
+                495.78823230135004,
+                365.3587223503603,
+                512.2037523286249,
+                414.7329208722703
+              ],
+              "last": {
+                "index": 0,
+                "s_min_m": 42.699967912634705,
+                "s_max_m": 44.79996791263471,
+                "lateral_min_m": 4.1400085032981595,
+                "lateral_max_m": 5.816106639624214,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  495.78823230135004,
+                  365.3587223503603,
+                  512.2037523286249,
+                  414.7329208722703
+                ]
+              },
+              "samples": 12,
+              "anchor": 4.32480044037612,
+              "nonclosing": true,
+              "safe_since": 11.65,
+              "unknown": false,
+              "trend_mps": 1.1877290112443362,
+              "last_safe_frame": 243,
+              "last_safe_evidence": {
+                "index": 0,
+                "s_min_m": 42.699967912634705,
+                "s_max_m": 44.79996791263471,
+                "lateral_min_m": 4.1400085032981595,
+                "lateral_max_m": 5.816106639624214,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  495.78823230135004,
+                  365.3587223503603,
+                  512.2037523286249,
+                  414.7329208722703
+                ]
+              },
+              "association_count": 1,
+              "last_seen_s": 12.15,
+              "current_measurement_valid": true,
+              "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "present": true,
+              "reachability": {
+                "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+                "age_s": 0.0,
+                "radius_m": null,
+                "envelope": null,
+                "bound_mps": null
+              },
+              "lateral_reachable_region_observed": false,
+              "reachable_path_separated": false,
+              "path_region_s_m": [
+                40.699967912634705,
+                46.79996791263471
+              ],
+              "current_space_frame": 243,
+              "current_space_observed": true,
+              "last_safety_proven": true,
+              "state": "CURRENT_OBSERVED",
+              "blocking": false,
+              "position_semantics": "LAST_VALID_MEASUREMENT",
+              "static_position_assumption_eligible": true,
+              "reachable_policy_blocking": false,
+              "last_measured_s": 12.15,
+              "last_valid_frame": 243,
+              "last_valid_sensor_hashes": {
+                "rgb_sha256": "0c660f2bd3eff3150dd0040789abe2291613b9af319df870203d4f77a4913a5f",
+                "depth_sha256": "aabd69323264b71279cdd5f5992e9bd6ff4a9bb5e73c3911d0fb45ef197cbbb3"
+              },
+              "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+              "last_valid_gap_m": 2.6400085032981595,
+              "last_valid_confidence": 0.99,
+              "last_valid_depth_m": 24.886258651585006,
+              "last_safe_time_s": 12.15
+            }
+          ],
+          "missing_blockers": [],
+          "unlocalized_rgb_regions": [],
+          "overflow": false,
+          "identity_claim": "NONE",
+          "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+          "motion_bound_basis": "UNBOUND",
+          "shared_observation_groups": [],
+          "policy": "pedestrian_last_valid_4s_v1",
+          "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+          "loss_start_sim_s": null,
+          "absence_elapsed_sim_s": 0.0,
+          "required_absence_sim_s": 4.0,
+          "last_observation": {
+            "frame": 243,
+            "timestamp_s": 12.15,
+            "confident_person_count": 1,
+            "detector_fresh": true,
+            "depth_valid": true
+          },
+          "static_assumption_hypotheses": [
+            1
+          ],
+          "weak_unresolved_end_s_m": null,
+          "current_weak_blockers": [],
+          "filtered_new_person_count": 0,
+          "filtered_new_person_reason": "BELOW_0_5_UNLINKED_NEW_PERSON_NOT_ADOPTED",
+          "filtered_new_person_candidates": [],
+          "candidate_identity": "UNKNOWN_NOT_CLASSIFICATION_TRUTH",
+          "linked_low_confidence_candidates": [],
+          "linked_pending_regions": {},
+          "lost_track_absence_wait": [],
+          "released_track_ids": [
+            1
+          ],
+          "one_shot": {
+            "policy": "pedestrian_one_shot_yield_v1",
+            "pedestrian_yield_completed": true,
+            "completion": {
+              "request_id": "request-201",
+              "request_frame": 243,
+              "readback_frame": 244,
+              "epoch": 201,
+              "evidence": "SR_APPLY_NEXT_FRAME_READBACK_THEN_MATCHING_END_ACK",
+              "run_id": "offline-p1ae-resume20-one-shot",
+              "session_id": "offline-p1ae-resume20-one-shot",
+              "ego_id": 112
+            },
+            "limitation": "PERSON_REENTRY_YIELD_DISABLED_AFTER_FIRST_CONFIRMED_RESUME"
+          }
+        },
+        "visible_distance_m": 26.400000000000002,
+        "body_lateral_min_m": null,
+        "crossing_distance_m": -35.7810977519044,
+        "destination_remaining_m": 0.21889925575649727
+      },
+      "last_application": {
+        "event": "APPLICATION",
+        "clock": {
+          "timestamp_s": 28.450000000000003,
+          "frame": 569
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 28.450000000000003,
+            "frame": 569,
+            "valid": true
+          }
+        },
+        "reason": "FINALIZATION:DEBUG_USER_STOP",
+        "attempted": true,
+        "api_returned": true,
+        "physical_response": "NEXT_SNAPSHOT_REQUIRED",
+        "api_requested": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0,
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false,
+          "gear": 0
+        }
+      },
+      "violations": {},
+      "first_violations": {},
+      "last_violation": null,
+      "geometry": {
+        "event": "F01_GEOMETRY",
+        "clock": {
+          "timestamp_s": 28.5,
+          "frame": 570
+        },
+        "world_id": 17,
+        "session_id": "offline-p1ae-resume20-one-shot",
+        "ego_id": 112,
+        "actor_id": 114,
+        "actor_role": "f01_pedestrian",
+        "actor_type": "walker.pedestrian.0001",
+        "phase": "DRIVING",
+        "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+        "ego_progress_m": 79.78109440092122,
+        "bodies": {
+          "ego": {
+            "position_m": [
+              135.44039916992188,
+              306.5594177246094,
+              0.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.01941712014377117,
+              0.0
+            ],
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "vertices_m": [
+              [
+                132.9882354736328,
+                305.6402282714844,
+                0.0
+              ],
+              [
+                132.9882354736328,
+                305.6402282714844,
+                1.4900000095367432
+              ],
+              [
+                132.98760986328125,
+                307.4769592285156,
+                0.0
+              ],
+              [
+                132.98760986328125,
+                307.4769592285156,
+                1.4900000095367432
+              ],
+              [
+                137.880615234375,
+                305.6418762207031,
+                0.0
+              ],
+              [
+                137.880615234375,
+                305.6418762207031,
+                1.4900000095367432
+              ],
+              [
+                137.87998962402344,
+                307.4786071777344,
+                0.0
+              ],
+              [
+                137.87998962402344,
+                307.4786071777344,
+                1.4900000095367432
+              ]
+            ],
+            "speed_3d_mps": [
+              0.0
+            ],
+            "speed_horizontal_mps": [
+              0.0
+            ]
+          },
+          "walker": {
+            "position_m": [
+              99.66200256347656,
+              298.64776611328125,
+              0.9300000071525574
+            ],
+            "rotation_deg": [
+              0.0,
+              -89.98058319091797,
+              0.0
+            ],
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "vertices_m": [
+              [
+                99.41191864013672,
+                298.8976745605469,
+                0.0
+              ],
+              [
+                99.41191864013672,
+                298.8976745605469,
+                1.8600000143051147
+              ],
+              [
+                99.91191864013672,
+                298.8978576660156,
+                0.0
+              ],
+              [
+                99.91191864013672,
+                298.8978576660156,
+                1.8600000143051147
+              ],
+              [
+                99.4120864868164,
+                298.3976745605469,
+                0.0
+              ],
+              [
+                99.4120864868164,
+                298.3976745605469,
+                1.8600000143051147
+              ],
+              [
+                99.9120864868164,
+                298.3978576660156,
+                0.0
+              ],
+              [
+                99.9120864868164,
+                298.3978576660156,
+                1.8600000143051147
+              ]
+            ],
+            "speed_3d_mps": [
+              0.0
+            ],
+            "speed_horizontal_mps": [
+              0.0
+            ]
+          }
+        },
+        "along_m": 1.863210548099783e-05,
+        "lateral_m": 7.899536591816579,
+        "speed_3d_mps": 0.0,
+        "speed_horizontal_mps": 0.0,
+        "finite": true,
+        "gap_m": 33.75651487715084,
+        "road": {
+          "road_id": 19,
+          "lane_id": 3,
+          "is_junction": false,
+          "position_m": [
+            99.67265319824219,
+            298.247314453125,
+            0.0
+          ],
+          "normal": [
+            2.449293457540128e-16,
+            8.303604960797783e-20,
+            1.0
+          ],
+          "bbox_bottom_height_m": -6.380794884545231e-17
+        },
+        "predicates": {
+          "road": true,
+          "height": true,
+          "gap": true,
+          "corridor": true,
+          "speed": true
+        },
+        "bounds": {
+          "bottom_height_m": [
+            -0.2,
+            0.2
+          ],
+          "ready_bottom_max_m": null,
+          "height_is_ground_contact_measurement": false,
+          "height_is_readiness_gate": false,
+          "minimum_gap_m": 2.0,
+          "along_abs_max_m": 0.5,
+          "lateral_m": [
+            -4.0,
+            8.5
+          ],
+          "initial_lateral_m": [
+            -4.0,
+            -3.0
+          ],
+          "initial_horizontal_speed_max_mps": 0.2,
+          "normal_speed_max_mps": 1.4
+        },
+        "status": "READY",
+        "additional_ready": true
+      },
+      "preparation": {
+        "state": "PRE_DRIVE_READY",
+        "ready": true,
+        "reason": null,
+        "start_frame": 20,
+        "stable_since_frame": 20,
+        "speed_limit_mps": 0.2,
+        "hold_s": 1.0,
+        "timeout_s": 5.0,
+        "diagnostics": [],
+        "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+      },
+      "publish_error": null,
+      "f01": {
+        "status": "F01_RESUME_FUNCTIONAL_OBSERVED",
+        "complete": true,
+        "pre_risk_motion": true,
+        "new_risk": {
+          "clock": {
+            "timestamp_s": 6.75,
+            "frame": 135
+          },
+          "sensor_speed_mps": 2.3137827460439073,
+          "gt_speed_mps": 2.3137828248225065,
+          "pre_motion": true
+        },
+        "physical_speed_decrease": true,
+        "one_second_stop": true,
+        "physical_restart": true,
+        "walker_far_side": true,
+        "destination_hold": true,
+        "errors": [],
+        "formal_pass": false,
+        "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+      },
+      "formal_pass": false
+    },
+    "formal_pass": false,
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-p1ae-resume20-one-shot",
+        "session_id": "offline-p1ae-resume20-one-shot",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9"
+      },
+      "epoch": 526,
+      "frame": 568,
+      "request_id": "request-526",
+      "abort_s": null,
+      "deadline": 0.22103999999999932,
+      "reason": "DEBUG_USER_STOP",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 28.450000000000003,
+        "frame": 569
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 28.450000000000003,
+          "frame": 569,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 28.450000000000003,
+          "frame": 569
+        },
+        "readback_clock": {
+          "timestamp_s": 28.5,
+          "frame": 570
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:DEBUG_USER_STOP",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 0.021039999999999313,
+      "confirmed_s": 0.021039999999999313
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "transitions": [
+    {
+      "frame": 243,
+      "readback_frame": 244,
+      "stage": "READBACK",
+      "completion": {
+        "request_id": "request-201",
+        "request_frame": 243,
+        "readback_frame": 244,
+        "epoch": 201,
+        "evidence": "SR_APPLY_NEXT_FRAME_READBACK_THEN_MATCHING_END_ACK",
+        "run_id": "offline-p1ae-resume20-one-shot",
+        "session_id": "offline-p1ae-resume20-one-shot",
+        "ego_id": 112
+      }
+    }
+  ],
+  "scope": "SYNTHETIC_WORLD_BUS_SENSOR_RENDERER_PHYSICS_OFFICIAL_OPERATING_FUNCTIONS",
+  "history": [
+    {
+      "frame": 45,
+      "progress": 0.0,
+      "speed": 0.0,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 46,
+      "progress": 0.0075000000000000015,
+      "speed": 0.15000000000000002,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 47,
+      "progress": 0.022462500000000003,
+      "speed": 0.29925,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 48,
+      "progress": 0.044850187500000006,
+      "speed": 0.44775375000000006,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 49,
+      "progress": 0.07462593656250001,
+      "speed": 0.59551498125,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 50,
+      "progress": 0.1117528068796875,
+      "speed": 0.74253740634375,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 51,
+      "progress": 0.15619404284528907,
+      "speed": 0.8888247193120312,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 52,
+      "progress": 0.20791307263106262,
+      "speed": 1.034380595715471,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 53,
+      "progress": 0.2668735072679073,
+      "speed": 1.1792086927368937,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 54,
+      "progress": 0.3330391397315678,
+      "speed": 1.3233126492732092,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 55,
+      "progress": 0.40637394403290994,
+      "speed": 1.4666960860268432,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 56,
+      "progress": 0.4868420743127454,
+      "speed": 1.609362605596709,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 57,
+      "progress": 0.5744078639411817,
+      "speed": 1.7513157925687255,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 58,
+      "progress": 0.6690358246214758,
+      "speed": 1.8925592136058818,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 59,
+      "progress": 0.7706906454983684,
+      "speed": 2.0330964175378523,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 60,
+      "progress": 0.8793371922708766,
+      "speed": 2.172930935450163,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 61,
+      "progress": 0.9949405063095222,
+      "speed": 2.312066280772912,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 62,
+      "progress": 1.1174658037779746,
+      "speed": 2.4505059493690475,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 63,
+      "progress": 1.2468784747590846,
+      "speed": 2.5882534196222022,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 64,
+      "progress": 1.3831440823852892,
+      "speed": 2.7253121525240913,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 65,
+      "progress": 1.5262283619733628,
+      "speed": 2.861685591761471,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 66,
+      "progress": 1.6760972201634958,
+      "speed": 2.9973771638026636,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 67,
+      "progress": 1.8327167340626784,
+      "speed": 3.1323902779836503,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 68,
+      "progress": 1.996053150392365,
+      "speed": 3.266728326593732,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 69,
+      "progress": 2.1660728846404034,
+      "speed": 3.4003946849607636,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 70,
+      "progress": 2.342742520217201,
+      "speed": 3.5333927115359596,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 71,
+      "progress": 2.526028807616115,
+      "speed": 3.66572574797828,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 1.0,
+      "brake": 0.0
+    },
+    {
+      "frame": 72,
+      "progress": 2.7158986635780344,
+      "speed": 3.7973971192383886,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.9828105681139805,
+      "brake": 0.0
+    },
+    {
+      "frame": 73,
+      "progress": 2.912190249436809,
+      "speed": 3.925831717175484,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.9268390337419964,
+      "brake": 0.0
+    },
+    {
+      "frame": 74,
+      "progress": 3.1144516702685205,
+      "speed": 4.045228416634231,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.8747638244949092,
+      "brake": 0.0
+    },
+    {
+      "frame": 75,
+      "progress": 3.322262512844054,
+      "speed": 4.15621685151067,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.8263142211280545,
+      "brake": 0.0
+    },
+    {
+      "frame": 76,
+      "progress": 3.535231657788398,
+      "speed": 4.259382898886875,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.7812384459341353,
+      "brake": 0.0
+    },
+    {
+      "frame": 77,
+      "progress": 3.752995245283262,
+      "speed": 4.355271749897278,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.7393021249342939,
+      "brake": 0.0
+    },
+    {
+      "frame": 78,
+      "progress": 3.9752147805812847,
+      "speed": 4.444390705960451,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.7002872070494032,
+      "brake": 0.0
+    },
+    {
+      "frame": 79,
+      "progress": 4.201575372374284,
+      "speed": 4.527211835859986,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.6639906622890619,
+      "brake": 0.0
+    },
+    {
+      "frame": 80,
+      "progress": 4.431784091281341,
+      "speed": 4.604174378141143,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.6302236994411552,
+      "brake": 0.0
+    },
+    {
+      "frame": 81,
+      "progress": 4.665568444279839,
+      "speed": 4.675687059969958,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.5988105323883642,
+      "brake": 0.0
+    },
+    {
+      "frame": 82,
+      "progress": 4.902674954664975,
+      "speed": 4.742130207702716,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.5695876496738407,
+      "brake": 0.0
+    },
+    {
+      "frame": 83,
+      "progress": 5.142867839857547,
+      "speed": 4.803857703851436,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.5424027745902762,
+      "brake": 0.0
+    },
+    {
+      "frame": 84,
+      "progress": 5.38592778165339,
+      "speed": 4.861198835916857,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.5171144047996598,
+      "brake": 0.0
+    },
+    {
+      "frame": 85,
+      "progress": 5.631650781746731,
+      "speed": 4.9144600018668205,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.4935905731566411,
+      "brake": 0.0
+    },
+    {
+      "frame": 86,
+      "progress": 5.879847096066123,
+      "speed": 4.96392628638784,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.47170882782245505,
+      "brake": 0.0
+    },
+    {
+      "frame": 87,
+      "progress": 6.130340245070203,
+      "speed": 5.0098629800815955,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.4513548602331847,
+      "brake": 0.0
+    },
+    {
+      "frame": 88,
+      "progress": 6.382966089788708,
+      "speed": 5.052516894370107,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.43242254996201523,
+      "brake": 0.0
+    },
+    {
+      "frame": 89,
+      "progress": 6.6375719743976145,
+      "speed": 5.092117692178129,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.4148130638858175,
+      "brake": 0.0
+    },
+    {
+      "frame": 90,
+      "progress": 6.894015927619646,
+      "speed": 5.128879064440638,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.39843438026765987,
+      "brake": 0.0
+    },
+    {
+      "frame": 91,
+      "progress": 7.152165918856239,
+      "speed": 5.162999824731857,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.38320097352516014,
+      "brake": 0.0
+    },
+    {
+      "frame": 92,
+      "progress": 7.411899167436191,
+      "speed": 5.194664971599046,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.36903313536538657,
+      "brake": 0.0
+    },
+    {
+      "frame": 93,
+      "progress": 7.673101498233417,
+      "speed": 5.224046615944523,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.3558568410139841,
+      "brake": 0.0
+    },
+    {
+      "frame": 94,
+      "progress": 7.9356667436454735,
+      "speed": 5.251304908241121,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.3436030304844031,
+      "brake": 0.0
+    },
+    {
+      "frame": 95,
+      "progress": 8.199496185666082,
+      "speed": 5.2765888404121615,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.33220758389814786,
+      "brake": 0.0
+    },
+    {
+      "frame": 96,
+      "progress": 8.464498037404148,
+      "speed": 5.300037034761336,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.32161071526164736,
+      "brake": 0.0
+    },
+    {
+      "frame": 97,
+      "progress": 8.730586960275765,
+      "speed": 5.321778457432359,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.3117569409749905,
+      "brake": 0.0
+    },
+    {
+      "frame": 98,
+      "progress": 8.997683615573244,
+      "speed": 5.341933105949583,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.3025944640092379,
+      "brake": 0.0
+    },
+    {
+      "frame": 99,
+      "progress": 9.26571424599246,
+      "speed": 5.360612608384294,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2940752465699147,
+      "brake": 0.0
+    },
+    {
+      "frame": 100,
+      "progress": 9.53461028763927,
+      "speed": 5.377920832936214,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2861544271151964,
+      "brake": 0.0
+    },
+    {
+      "frame": 101,
+      "progress": 9.804308007221724,
+      "speed": 5.393954391649093,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2787903844530017,
+      "brake": 0.0
+    },
+    {
+      "frame": 102,
+      "progress": 10.074748166090249,
+      "speed": 5.4088031773705,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2719443361389701,
+      "brake": 0.0
+    },
+    {
+      "frame": 103,
+      "progress": 10.34587570674476,
+      "speed": 5.422550813090208,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2655801675368595,
+      "brake": 0.0
+    },
+    {
+      "frame": 104,
+      "progress": 10.617639461025801,
+      "speed": 5.435275085620826,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2596643367630879,
+      "brake": 0.0
+    },
+    {
+      "frame": 105,
+      "progress": 10.889991878987233,
+      "speed": 5.447048359228653,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.25416559478446976,
+      "brake": 0.0
+    },
+    {
+      "frame": 106,
+      "progress": 11.16288877678243,
+      "speed": 5.4579379559039225,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.24905491469339436,
+      "brake": 0.0
+    },
+    {
+      "frame": 107,
+      "progress": 11.436289101904293,
+      "speed": 5.4680065024372695,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2443050982583587,
+      "brake": 0.0
+    },
+    {
+      "frame": 108,
+      "progress": 11.710154713680677,
+      "speed": 5.4773122355276715,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.23989116836493285,
+      "brake": 0.0
+    },
+    {
+      "frame": 109,
+      "progress": 11.984450181184094,
+      "speed": 5.485909350068341,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.23578957715593402,
+      "brake": 0.0
+    },
+    {
+      "frame": 110,
+      "progress": 12.259142593215994,
+      "speed": 5.493848240637993,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2319785258141187,
+      "brake": 0.0
+    },
+    {
+      "frame": 111,
+      "progress": 12.534201382093366,
+      "speed": 5.501175777547453,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.22843782646888044,
+      "brake": 0.0
+    },
+    {
+      "frame": 112,
+      "progress": 12.809598160721633,
+      "speed": 5.5079355725653265,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.22514852506905222,
+      "brake": 0.0
+    },
+    {
+      "frame": 113,
+      "progress": 13.085306569422865,
+      "speed": 5.514168174024647,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2220930367009854,
+      "brake": 0.0
+    },
+    {
+      "frame": 114,
+      "progress": 13.36130213381167,
+      "speed": 5.519911287776077,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.21925515861182476,
+      "brake": 0.0
+    },
+    {
+      "frame": 115,
+      "progress": 13.63756213411052,
+      "speed": 5.525200005977042,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2166195460448903,
+      "brake": 0.0
+    },
+    {
+      "frame": 116,
+      "progress": 13.914065481041742,
+      "speed": 5.530066938624426,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.21417215575776302,
+      "brake": 0.0
+    },
+    {
+      "frame": 117,
+      "progress": 14.190792602398295,
+      "speed": 5.534542427131052,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.2118997409024396,
+      "brake": 0.0
+    },
+    {
+      "frame": 118,
+      "progress": 14.467725336216695,
+      "speed": 5.538654676368011,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.20979011369809222,
+      "brake": 0.0
+    },
+    {
+      "frame": 119,
+      "progress": 14.744846832195414,
+      "speed": 5.542429919574381,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.20783184013450354,
+      "brake": 0.0
+    },
+    {
+      "frame": 120,
+      "progress": 15.022141459529395,
+      "speed": 5.545892546679629,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.20601437351482682,
+      "brake": 0.0
+    },
+    {
+      "frame": 121,
+      "progress": 15.29959472157565,
+      "speed": 5.549065240925076,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.20432781048230464,
+      "brake": 0.0
+    },
+    {
+      "frame": 122,
+      "progress": 15.5771931758629,
+      "speed": 5.551969085745012,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.20276297647754674,
+      "brake": 0.0
+    },
+    {
+      "frame": 123,
+      "progress": 15.854924360200881,
+      "speed": 5.554623686759606,
+      "state": "APPROACH",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.20131131937558794,
+      "brake": 0.0
+    },
+    {
+      "frame": 124,
+      "progress": 16.13277672351767,
+      "speed": 5.5570472663357755,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 125,
+      "progress": 16.396739825017875,
+      "speed": 5.279262030004096,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 126,
+      "progress": 16.646883111010577,
+      "speed": 5.002865719854076,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 127,
+      "progress": 16.883275680573316,
+      "speed": 4.727851391254806,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 128,
+      "progress": 17.105986287288243,
+      "speed": 4.4542121342985315,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 129,
+      "progress": 17.315083340969593,
+      "speed": 4.181941073627039,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 130,
+      "progress": 17.51063490938254,
+      "speed": 3.9110313682589037,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 131,
+      "progress": 17.69270871995342,
+      "speed": 3.641476211417609,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 132,
+      "progress": 17.861372161471444,
+      "speed": 3.373268830360521,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 133,
+      "progress": 18.01669228578188,
+      "speed": 3.1064024862087187,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 134,
+      "progress": 18.158735809470762,
+      "speed": 2.840870473777675,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 135,
+      "progress": 18.287569115541203,
+      "speed": 2.5766661214087865,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 136,
+      "progress": 18.40325825508129,
+      "speed": 2.3137827908017425,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 137,
+      "progress": 18.505868948923677,
+      "speed": 2.052213876847734,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 138,
+      "progress": 18.59546658929685,
+      "speed": 1.7919528074634954,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 139,
+      "progress": 18.67211624146816,
+      "speed": 1.5329930434261778,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 140,
+      "progress": 18.735882645378613,
+      "speed": 1.2753280782090468,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 141,
+      "progress": 18.786830217269515,
+      "speed": 1.0189514378180016,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 142,
+      "progress": 18.82502305130096,
+      "speed": 0.7638566806289115,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 143,
+      "progress": 18.850524921162247,
+      "speed": 0.510037397225767,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 144,
+      "progress": 18.86339928167423,
+      "speed": 0.25748721023963816,
+      "state": "BRAKE_YIELD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 145,
+      "progress": 18.86370927038365,
+      "speed": 0.0061997741884399216,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 146,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 147,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 148,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 149,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 150,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 151,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 152,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 153,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 154,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 155,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 156,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 157,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 158,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 159,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 160,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 161,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 162,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 163,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 164,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 165,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 166,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 167,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 168,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 169,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 170,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 171,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 172,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 173,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 174,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 175,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 176,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 177,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 178,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 179,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 180,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 181,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 182,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 183,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 184,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 185,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 186,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 187,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 188,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 189,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 190,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 191,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 192,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 193,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 194,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 195,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 196,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 197,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 198,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 199,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 200,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 201,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 202,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 203,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 204,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 205,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 206,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 207,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 208,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 209,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 210,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 211,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 212,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 213,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 214,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 215,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 216,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 217,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 218,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 219,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 220,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 221,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 222,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 223,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 224,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 225,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 226,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 227,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 228,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 229,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 230,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 231,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 232,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 233,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "HOLD",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 234,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 235,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 236,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 237,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 238,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 239,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 240,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 241,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 242,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 243,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "CLEARANCE_CONFIRM",
+      "completed": false,
+      "cap": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 244,
+      "progress": 18.86370927038365,
+      "speed": 0.0,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.05,
+      "throttle": 0.027950000000000003,
+      "brake": 0.0
+    },
+    {
+      "frame": 245,
+      "progress": 18.863918895383787,
+      "speed": 0.0041925000026822095,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.1,
+      "throttle": 0.05400638205927035,
+      "brake": 0.0
+    },
+    {
+      "frame": 246,
+      "progress": 18.864532520130094,
+      "speed": 0.012272494926117362,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.15000000000000002,
+      "throttle": 0.07830193499604063,
+      "brake": 0.0
+    },
+    {
+      "frame": 247,
+      "progress": 18.86573034127558,
+      "speed": 0.023956422909689138,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.2,
+      "throttle": 0.10096019609293906,
+      "brake": 0.0
+    },
+    {
+      "frame": 248,
+      "progress": 18.86767937477832,
+      "speed": 0.03898067005482239,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.25,
+      "throttle": 0.12209598598785125,
+      "brake": 0.0
+    },
+    {
+      "frame": 249,
+      "progress": 18.870534383017553,
+      "speed": 0.05710016478465883,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.3,
+      "throttle": 0.14181639845315847,
+      "brake": 0.0
+    },
+    {
+      "frame": 250,
+      "progress": 18.874438739159647,
+      "speed": 0.0780871228418753,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.35,
+      "throttle": 0.16022079609214973,
+      "brake": 0.0
+    },
+    {
+      "frame": 251,
+      "progress": 18.879525229534757,
+      "speed": 0.10172980750220968,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.39999999999999997,
+      "throttle": 0.17740172655293954,
+      "brake": 0.0
+    },
+    {
+      "frame": 252,
+      "progress": 18.885916800369074,
+      "speed": 0.12783141668632492,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.44999999999999996,
+      "throttle": 0.193445349612146,
+      "brake": 0.0
+    },
+    {
+      "frame": 253,
+      "progress": 18.893727253509468,
+      "speed": 0.15620906280790658,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.49999999999999994,
+      "throttle": 0.20843177845810407,
+      "brake": 0.0
+    },
+    {
+      "frame": 254,
+      "progress": 18.903061892736698,
+      "speed": 0.18669278454461016,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.5499999999999999,
+      "throttle": 0.22243549193648854,
+      "brake": 0.0
+    },
+    {
+      "frame": 255,
+      "progress": 18.91401812493752,
+      "speed": 0.2191246440164241,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.6,
+      "throttle": 0.2355258504144955,
+      "brake": 0.0
+    },
+    {
+      "frame": 256,
+      "progress": 18.926686019825947,
+      "speed": 0.25335789776854045,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.65,
+      "throttle": 0.24776736860991674,
+      "brake": 0.0
+    },
+    {
+      "frame": 257,
+      "progress": 18.94114883054433,
+      "speed": 0.2892562143676208,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.7000000000000001,
+      "throttle": 0.2592199628814547,
+      "brake": 0.0
+    },
+    {
+      "frame": 258,
+      "progress": 18.957483477016215,
+      "speed": 0.32669292943769324,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.7500000000000001,
+      "throttle": 0.2699395206604464,
+      "brake": 0.0
+    },
+    {
+      "frame": 259,
+      "progress": 18.97576099659585,
+      "speed": 0.3655503915926631,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.8000000000000002,
+      "throttle": 0.2799779741266202,
+      "brake": 0.0
+    },
+    {
+      "frame": 260,
+      "progress": 18.996046963407153,
+      "speed": 0.40571933622607703,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.8500000000000002,
+      "throttle": 0.28938356635090495,
+      "brake": 0.0
+    },
+    {
+      "frame": 261,
+      "progress": 19.018401877087545,
+      "speed": 0.44709827360780907,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.9000000000000002,
+      "throttle": 0.29820127717017614,
+      "brake": 0.0
+    },
+    {
+      "frame": 262,
+      "progress": 19.042881525671664,
+      "speed": 0.4895929716824046,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 0.9500000000000003,
+      "throttle": 0.3064728649220563,
+      "brake": 0.0
+    },
+    {
+      "frame": 263,
+      "progress": 19.06953732252082,
+      "speed": 0.5331159369830846,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.0000000000000002,
+      "throttle": 0.3142371918219914,
+      "brake": 0.0
+    },
+    {
+      "frame": 264,
+      "progress": 19.098416619216017,
+      "speed": 0.577585933903966,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.0500000000000003,
+      "throttle": 0.3215304262335668,
+      "brake": 0.0
+    },
+    {
+      "frame": 265,
+      "progress": 19.129562997664056,
+      "speed": 0.6229275689607988,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.1000000000000003,
+      "throttle": 0.32838614511590486,
+      "brake": 0.0
+    },
+    {
+      "frame": 266,
+      "progress": 19.16301654040299,
+      "speed": 0.6690708547786574,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.1500000000000004,
+      "throttle": 0.33483572270672807,
+      "brake": 0.0
+    },
+    {
+      "frame": 267,
+      "progress": 19.198814083239288,
+      "speed": 0.7159508567259631,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.2000000000000004,
+      "throttle": 0.3409081575359629,
+      "brake": 0.0
+    },
+    {
+      "frame": 268,
+      "progress": 19.236989449634503,
+      "speed": 0.7635073279042932,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.2500000000000004,
+      "throttle": 0.3466305621271696,
+      "brake": 0.0
+    },
+    {
+      "frame": 269,
+      "progress": 19.277573668497286,
+      "speed": 0.8116843772556775,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.3000000000000005,
+      "throttle": 0.35202799662962075,
+      "brake": 0.0
+    },
+    {
+      "frame": 270,
+      "progress": 19.320595176134308,
+      "speed": 0.8604301527404051,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.3500000000000005,
+      "throttle": 0.35712393349743354,
+      "brake": 0.0
+    },
+    {
+      "frame": 271,
+      "progress": 19.366080005792018,
+      "speed": 0.9096965931541666,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.4000000000000006,
+      "throttle": 0.3619401605431671,
+      "brake": 0.0
+    },
+    {
+      "frame": 272,
+      "progress": 19.41405196261615,
+      "speed": 0.9594391364826272,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.4500000000000006,
+      "throttle": 0.3664967779387708,
+      "brake": 0.0
+    },
+    {
+      "frame": 273,
+      "progress": 19.464532785442966,
+      "speed": 1.0096164565363173,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.5000000000000007,
+      "throttle": 0.37081273384246105,
+      "brake": 0.0
+    },
+    {
+      "frame": 274,
+      "progress": 19.517542299734913,
+      "speed": 1.0601902858389667,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.5500000000000007,
+      "throttle": 0.37490539218959934,
+      "brake": 0.0
+    },
+    {
+      "frame": 275,
+      "progress": 19.5730985567876,
+      "speed": 1.1111251410537346,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.6000000000000008,
+      "throttle": 0.3787910940017713,
+      "brake": 0.0
+    },
+    {
+      "frame": 276,
+      "progress": 19.63121796575872,
+      "speed": 1.16238817942241,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.6500000000000008,
+      "throttle": 0.382484937788704,
+      "brake": 0.0
+    },
+    {
+      "frame": 277,
+      "progress": 19.691915414755044,
+      "speed": 1.2139489799264935,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.7000000000000008,
+      "throttle": 0.38600094462759693,
+      "brake": 0.0
+    },
+    {
+      "frame": 278,
+      "progress": 19.75520438349086,
+      "speed": 1.2657793747163066,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.7500000000000009,
+      "throttle": 0.38935222979975964,
+      "brake": 0.0
+    },
+    {
+      "frame": 279,
+      "progress": 19.821097049124628,
+      "speed": 1.3178533126753935,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.800000000000001,
+      "throttle": 0.3925508650729563,
+      "brake": 0.0
+    },
+    {
+      "frame": 280,
+      "progress": 19.889604382849292,
+      "speed": 1.3701466744932689,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.850000000000001,
+      "throttle": 0.39560823765576,
+      "brake": 0.0
+    },
+    {
+      "frame": 281,
+      "progress": 19.96073624175278,
+      "speed": 1.4226371780697695,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.900000000000001,
+      "throttle": 0.3985346872216753,
+      "brake": 0.0
+    },
+    {
+      "frame": 282,
+      "progress": 20.034501451502052,
+      "speed": 1.4753041949854167,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 1.950000000000001,
+      "throttle": 0.40134011108873496,
+      "brake": 0.0
+    },
+    {
+      "frame": 283,
+      "progress": 20.110907885931493,
+      "speed": 1.528128688588832,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.000000000000001,
+      "throttle": 0.40403346753651365,
+      "brake": 0.0
+    },
+    {
+      "frame": 284,
+      "progress": 20.189962539304346,
+      "speed": 1.5810930674570987,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.0500000000000007,
+      "throttle": 0.40662322667383066,
+      "brake": 0.0
+    },
+    {
+      "frame": 285,
+      "progress": 20.271671593518963,
+      "speed": 1.6341810842923024,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.1000000000000005,
+      "throttle": 0.4091171735840998,
+      "brake": 0.0
+    },
+    {
+      "frame": 286,
+      "progress": 20.356040481179214,
+      "speed": 1.6873777532049854,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.1500000000000004,
+      "throttle": 0.4115226152482807,
+      "brake": 0.0
+    },
+    {
+      "frame": 287,
+      "progress": 20.44307394410274,
+      "speed": 1.740669258470485,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.2,
+      "throttle": 0.41384626616214765,
+      "brake": 0.0
+    },
+    {
+      "frame": 288,
+      "progress": 20.53277608661926,
+      "speed": 1.7940428503304457,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.25,
+      "throttle": 0.41609439488944056,
+      "brake": 0.0
+    },
+    {
+      "frame": 289,
+      "progress": 20.625150426367238,
+      "speed": 1.8474867949595042,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.3,
+      "throttle": 0.4182728781927708,
+      "brake": 0.0
+    },
+    {
+      "frame": 290,
+      "progress": 20.72019994103672,
+      "speed": 1.9009902933897016,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.3499999999999996,
+      "throttle": 0.4203870029558201,
+      "brake": 0.0
+    },
+    {
+      "frame": 291,
+      "progress": 20.8179271106317,
+      "speed": 1.9545433918995787,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.3999999999999995,
+      "throttle": 0.42244192978602835,
+      "brake": 0.0
+    },
+    {
+      "frame": 292,
+      "progress": 20.918333958850546,
+      "speed": 2.008136964376898,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.4499999999999993,
+      "throttle": 0.4244422146306793,
+      "brake": 0.0
+    },
+    {
+      "frame": 293,
+      "progress": 21.02142208934219,
+      "speed": 2.061762609832933,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.499999999999999,
+      "throttle": 0.42639227764275767,
+      "brake": 0.0
+    },
+    {
+      "frame": 294,
+      "progress": 21.127192721333998,
+      "speed": 2.1154126398361557,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.549999999999999,
+      "throttle": 0.42829601776933146,
+      "brake": 0.0
+    },
+    {
+      "frame": 295,
+      "progress": 21.235646720387603,
+      "speed": 2.169079981072133,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.5999999999999988,
+      "throttle": 0.4301572658953883,
+      "brake": 0.0
+    },
+    {
+      "frame": 296,
+      "progress": 21.346784629001,
+      "speed": 2.222758172267942,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.6499999999999986,
+      "throttle": 0.4319794304265754,
+      "brake": 0.0
+    },
+    {
+      "frame": 297,
+      "progress": 21.460606693704836,
+      "speed": 2.276441294076738,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.6999999999999984,
+      "throttle": 0.4337657688622817,
+      "brake": 0.0
+    },
+    {
+      "frame": 298,
+      "progress": 21.57711289135269,
+      "speed": 2.330123952957077,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.7499999999999982,
+      "throttle": 0.435519164099481,
+      "brake": 0.0
+    },
+    {
+      "frame": 299,
+      "progress": 21.696302951703608,
+      "speed": 2.3838012070183185,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.799999999999998,
+      "throttle": 0.4372424607180604,
+      "brake": 0.0
+    },
+    {
+      "frame": 300,
+      "progress": 21.818176380115244,
+      "speed": 2.437468568232716,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.849999999999998,
+      "throttle": 0.4389382110712212,
+      "brake": 0.0
+    },
+    {
+      "frame": 301,
+      "progress": 21.942732477888374,
+      "speed": 2.4911219554626203,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.8999999999999977,
+      "throttle": 0.4406087423829925,
+      "brake": 0.0
+    },
+    {
+      "frame": 302,
+      "progress": 22.069970360721534,
+      "speed": 2.544757656663243,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.9499999999999975,
+      "throttle": 0.4422563175450932,
+      "brake": 0.0
+    },
+    {
+      "frame": 303,
+      "progress": 22.199888976626358,
+      "speed": 2.598372318096495,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 2.9999999999999973,
+      "throttle": 0.44388288034488427,
+      "brake": 0.0
+    },
+    {
+      "frame": 304,
+      "progress": 22.33248712107112,
+      "speed": 2.6519628888952718,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.049999999999997,
+      "throttle": 0.4454903830729672,
+      "brake": 0.0
+    },
+    {
+      "frame": 305,
+      "progress": 22.46776345271913,
+      "speed": 2.705526632960145,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.099999999999997,
+      "throttle": 0.4470806061575877,
+      "brake": 0.0
+    },
+    {
+      "frame": 306,
+      "progress": 22.605716507300265,
+      "speed": 2.759061091622737,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.149999999999997,
+      "throttle": 0.4486550974528483,
+      "brake": 0.0
+    },
+    {
+      "frame": 307,
+      "progress": 22.74634470984857,
+      "speed": 2.8125640509661256,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.1999999999999966,
+      "throttle": 0.4502153934691206,
+      "brake": 0.0
+    },
+    {
+      "frame": 308,
+      "progress": 22.889646386878628,
+      "speed": 2.866033540601088,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.2499999999999964,
+      "throttle": 0.4517628784184834,
+      "brake": 0.0
+    },
+    {
+      "frame": 309,
+      "progress": 23.035619777159948,
+      "speed": 2.919467805626373,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.2999999999999963,
+      "throttle": 0.45329880407417444,
+      "brake": 0.0
+    },
+    {
+      "frame": 310,
+      "progress": 23.184263041543442,
+      "speed": 2.9728652876698662,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.349999999999996,
+      "throttle": 0.45482441292553893,
+      "brake": 0.0
+    },
+    {
+      "frame": 311,
+      "progress": 23.33557427273874,
+      "speed": 3.026224623905944,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.399999999999996,
+      "throttle": 0.45634075487908476,
+      "brake": 0.0
+    },
+    {
+      "frame": 312,
+      "progress": 23.489551503478005,
+      "speed": 3.079544614785304,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.4499999999999957,
+      "throttle": 0.4578488624915099,
+      "brake": 0.0
+    },
+    {
+      "frame": 313,
+      "progress": 23.646192714638932,
+      "speed": 3.1328242232185834,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.4999999999999956,
+      "throttle": 0.4593496581087415,
+      "brake": 0.0
+    },
+    {
+      "frame": 314,
+      "progress": 23.80549584220955,
+      "speed": 3.1860625514123164,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.5499999999999954,
+      "throttle": 0.4608440115989172,
+      "brake": 0.0
+    },
+    {
+      "frame": 315,
+      "progress": 23.96745878421817,
+      "speed": 3.239258840172455,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.599999999999995,
+      "throttle": 0.4623327417967755,
+      "brake": 0.0
+    },
+    {
+      "frame": 316,
+      "progress": 24.132079407181703,
+      "speed": 3.2924124592706767,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.649999999999995,
+      "throttle": 0.46381650884220427,
+      "brake": 0.0
+    },
+    {
+      "frame": 317,
+      "progress": 24.29935555095706,
+      "speed": 3.3455228755071147,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.699999999999995,
+      "throttle": 0.46529608505178044,
+      "brake": 0.0
+    },
+    {
+      "frame": 318,
+      "progress": 24.469285034685907,
+      "speed": 3.398589674576959,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.7499999999999947,
+      "throttle": 0.4667720345638698,
+      "brake": 0.0
+    },
+    {
+      "frame": 319,
+      "progress": 24.641865661145083,
+      "speed": 3.4516125291835436,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.7999999999999945,
+      "throttle": 0.4682449778636947,
+      "brake": 0.0
+    },
+    {
+      "frame": 320,
+      "progress": 24.8170952217458,
+      "speed": 3.5045912120143488,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.8499999999999943,
+      "throttle": 0.46971536670836617,
+      "brake": 0.0
+    },
+    {
+      "frame": 321,
+      "progress": 24.994971499719714,
+      "speed": 3.5575255594782944,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.899999999999994,
+      "throttle": 0.4711837400127431,
+      "brake": 0.0
+    },
+    {
+      "frame": 322,
+      "progress": 25.175492274406658,
+      "speed": 3.610415493738875,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.949999999999994,
+      "throttle": 0.47265052968432897,
+      "brake": 0.0
+    },
+    {
+      "frame": 323,
+      "progress": 25.35865532417982,
+      "speed": 3.6632609954632955,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 3.999999999999994,
+      "throttle": 0.4741161514362664,
+      "brake": 0.0
+    },
+    {
+      "frame": 324,
+      "progress": 25.544458429803353,
+      "speed": 3.7160621124706514,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.049999999999994,
+      "throttle": 0.47558100168386386,
+      "brake": 0.0
+    },
+    {
+      "frame": 325,
+      "progress": 25.732899377326127,
+      "speed": 3.7688189504554708,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.099999999999993,
+      "throttle": 0.4770453400296727,
+      "brake": 0.0
+    },
+    {
+      "frame": 326,
+      "progress": 25.923975960066976,
+      "speed": 3.821531654816944,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.149999999999993,
+      "throttle": 0.4785095897477364,
+      "brake": 0.0
+    },
+    {
+      "frame": 327,
+      "progress": 26.117685981707584,
+      "speed": 3.8742004328121427,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.199999999999993,
+      "throttle": 0.47997395753621686,
+      "brake": 0.0
+    },
+    {
+      "frame": 328,
+      "progress": 26.314027258028815,
+      "speed": 3.92682552642464,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.249999999999993,
+      "throttle": 0.4814387434018008,
+      "brake": 0.0
+    },
+    {
+      "frame": 329,
+      "progress": 26.51299761863836,
+      "speed": 3.979407212190878,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.299999999999993,
+      "throttle": 0.48290412243695735,
+      "brake": 0.0
+    },
+    {
+      "frame": 330,
+      "progress": 26.71459490846621,
+      "speed": 4.031945796557055,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.3499999999999925,
+      "throttle": 0.4843703944398815,
+      "brake": 0.0
+    },
+    {
+      "frame": 331,
+      "progress": 26.918816989699724,
+      "speed": 4.084441624670275,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.399999999999992,
+      "throttle": 0.485837707546832,
+      "brake": 0.0
+    },
+    {
+      "frame": 332,
+      "progress": 27.12566174326194,
+      "speed": 4.136895071244341,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.449999999999992,
+      "throttle": 0.4873062710277348,
+      "brake": 0.0
+    },
+    {
+      "frame": 333,
+      "progress": 27.33512707005902,
+      "speed": 4.189306535941582,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.499999999999992,
+      "throttle": 0.4887762170670946,
+      "brake": 0.0
+    },
+    {
+      "frame": 334,
+      "progress": 27.54721089177439,
+      "speed": 4.241676434307406,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.549999999999992,
+      "throttle": 0.49024766221062943,
+      "brake": 0.0
+    },
+    {
+      "frame": 335,
+      "progress": 27.76191115188245,
+      "speed": 4.2940052021612365,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.599999999999992,
+      "throttle": 0.4917207849125126,
+      "brake": 0.0
+    },
+    {
+      "frame": 336,
+      "progress": 27.97922581665721,
+      "speed": 4.346293295495141,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.6499999999999915,
+      "throttle": 0.49319570263681506,
+      "brake": 0.0
+    },
+    {
+      "frame": 337,
+      "progress": 28.19915287595234,
+      "speed": 4.398541185902622,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.699999999999991,
+      "throttle": 0.49467252027010633,
+      "brake": 0.0
+    },
+    {
+      "frame": 338,
+      "progress": 28.421690343753852,
+      "speed": 4.450749356030257,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.749999999999991,
+      "throttle": 0.49615124149248424,
+      "brake": 0.0
+    },
+    {
+      "frame": 339,
+      "progress": 28.646836258506458,
+      "speed": 4.502918295052089,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.799999999999991,
+      "throttle": 0.49763209642253964,
+      "brake": 0.0
+    },
+    {
+      "frame": 340,
+      "progress": 28.874588684332377,
+      "speed": 4.555048516518379,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.849999999999991,
+      "throttle": 0.4991150341196056,
+      "brake": 0.0
+    },
+    {
+      "frame": 341,
+      "progress": 29.10494571067944,
+      "speed": 4.607140526941292,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.899999999999991,
+      "throttle": 0.5006001266560762,
+      "brake": 0.0
+    },
+    {
+      "frame": 342,
+      "progress": 29.337905452641497,
+      "speed": 4.659194839241125,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.94999999999999,
+      "throttle": 0.5020875278795289,
+      "brake": 0.0
+    },
+    {
+      "frame": 343,
+      "progress": 29.573466052394796,
+      "speed": 4.711211995066015,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 4.99999999999999,
+      "throttle": 0.5035771904106982,
+      "brake": 0.0
+    },
+    {
+      "frame": 344,
+      "progress": 29.811625677945003,
+      "speed": 4.763192511004114,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.04999999999999,
+      "throttle": 0.505069166080969,
+      "brake": 0.0
+    },
+    {
+      "frame": 345,
+      "progress": 30.052382523892103,
+      "speed": 4.815136918942028,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.09999999999999,
+      "throttle": 0.5065634968246375,
+      "brake": 0.0
+    },
+    {
+      "frame": 346,
+      "progress": 30.295734811744484,
+      "speed": 4.867045757047627,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.14999999999999,
+      "throttle": 0.5080602364226844,
+      "brake": 0.0
+    },
+    {
+      "frame": 347,
+      "progress": 30.541680789784383,
+      "speed": 4.918919560797942,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.1999999999999895,
+      "throttle": 0.5095593713620322,
+      "brake": 0.0
+    },
+    {
+      "frame": 348,
+      "progress": 30.79021873338105,
+      "speed": 4.970758871933314,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.249999999999989,
+      "throttle": 0.5110609195598608,
+      "brake": 0.0
+    },
+    {
+      "frame": 349,
+      "progress": 31.041346943961248,
+      "speed": 5.0225642116039895,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.299999999999989,
+      "throttle": 0.5125649166879745,
+      "brake": 0.0
+    },
+    {
+      "frame": 350,
+      "progress": 31.295063750220077,
+      "speed": 5.074336125176554,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.349999999999989,
+      "throttle": 0.5116151227016683,
+      "brake": 0.0
+    },
+    {
+      "frame": 351,
+      "progress": 31.551349085679032,
+      "speed": 5.125706709179082,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.399999999999989,
+      "throttle": 0.5108613057115222,
+      "brake": 0.0
+    },
+    {
+      "frame": 352,
+      "progress": 31.810184454042542,
+      "speed": 5.176707367270225,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.449999999999989,
+      "throttle": 0.5103109507862361,
+      "brake": 0.0
+    },
+    {
+      "frame": 353,
+      "progress": 32.07155297767345,
+      "speed": 5.227370472618132,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.4999999999999885,
+      "throttle": 0.5099462508669661,
+      "brake": 0.0
+    },
+    {
+      "frame": 354,
+      "progress": 32.335439255389254,
+      "speed": 5.277725554316092,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.549999999999988,
+      "throttle": 0.5097509404809899,
+      "brake": 0.0
+    },
+    {
+      "frame": 355,
+      "progress": 32.60182923393341,
+      "speed": 5.327799570883119,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.48526578644890084,
+      "brake": 0.0
+    },
+    {
+      "frame": 356,
+      "progress": 32.87052675602047,
+      "speed": 5.373950441741129,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.4598828210908786,
+      "brake": 0.0
+    },
+    {
+      "frame": 357,
+      "progress": 33.14132991168918,
+      "speed": 5.416063113374377,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.436720850146202,
+      "brake": 0.0
+    },
+    {
+      "frame": 358,
+      "progress": 33.41405445794018,
+      "speed": 5.454490925020029,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.41558554800347597,
+      "brake": 0.0
+    },
+    {
+      "frame": 359,
+      "progress": 33.68853227306757,
+      "speed": 5.489556302547773,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.39629957537958854,
+      "brake": 0.0
+    },
+    {
+      "frame": 360,
+      "progress": 33.964609945900314,
+      "speed": 5.521553456654865,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.3787011631113197,
+      "brake": 0.0
+    },
+    {
+      "frame": 361,
+      "progress": 34.24214748899702,
+      "speed": 5.55075086193419,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.36264258546202605,
+      "brake": 0.0
+    },
+    {
+      "frame": 362,
+      "progress": 34.52101716377498,
+      "speed": 5.577393495559203,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.34779259747842534,
+      "brake": 0.0
+    },
+    {
+      "frame": 363,
+      "progress": 34.801100934646236,
+      "speed": 5.601675417425146,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.3340224290271412,
+      "brake": 0.0
+    },
+    {
+      "frame": 364,
+      "progress": 35.08228945490738,
+      "speed": 5.623770405222873,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.3212563013399109,
+      "brake": 0.0
+    },
+    {
+      "frame": 365,
+      "progress": 35.36448145489033,
+      "speed": 5.643839999658914,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.30942343411506884,
+      "brake": 0.0
+    },
+    {
+      "frame": 366,
+      "progress": 35.64758317072328,
+      "speed": 5.66203431665891,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.29845826940362835,
+      "brake": 0.0
+    },
+    {
+      "frame": 367,
+      "progress": 35.931507815063405,
+      "speed": 5.67849288680249,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.28829958529765987,
+      "brake": 0.0
+    },
+    {
+      "frame": 368,
+      "progress": 36.21617508310945,
+      "speed": 5.6933453609208575,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.27889066348089087,
+      "brake": 0.0
+    },
+    {
+      "frame": 369,
+      "progress": 36.50151069483535,
+      "speed": 5.706712234518132,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.2701784248852659,
+      "brake": 0.0
+    },
+    {
+      "frame": 370,
+      "progress": 36.78744596678188,
+      "speed": 5.7187054389304866,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.26211386582250207,
+      "brake": 0.0
+    },
+    {
+      "frame": 371,
+      "progress": 37.0739174163876,
+      "speed": 5.729428992114366,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.25465100811002733,
+      "brake": 0.0
+    },
+    {
+      "frame": 372,
+      "progress": 37.36086639132056,
+      "speed": 5.738979498659265,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.24774744814298894,
+      "brake": 0.0
+    },
+    {
+      "frame": 373,
+      "progress": 37.64823872726186,
+      "speed": 5.747446718826014,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.24136343879999378,
+      "brake": 0.0
+    },
+    {
+      "frame": 374,
+      "progress": 37.935984427293334,
+      "speed": 5.754914000629433,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.23546220174650462,
+      "brake": 0.0
+    },
+    {
+      "frame": 375,
+      "progress": 38.22405736535181,
+      "speed": 5.761458761169565,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.23000945287219132,
+      "brake": 0.0
+    },
+    {
+      "frame": 376,
+      "progress": 38.51241500960631,
+      "speed": 5.767152885089995,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.22497331734446527,
+      "brake": 0.0
+    },
+    {
+      "frame": 377,
+      "progress": 38.80101816554674,
+      "speed": 5.7720631188086955,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.22032410540786462,
+      "brake": 0.0
+    },
+    {
+      "frame": 378,
+      "progress": 39.08983073645045,
+      "speed": 5.776251418074233,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.21603430562025144,
+      "brake": 0.0
+    },
+    {
+      "frame": 379,
+      "progress": 39.37881950181021,
+      "speed": 5.779775307195248,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.21207818337167322,
+      "brake": 0.0
+    },
+    {
+      "frame": 380,
+      "progress": 39.66795390972235,
+      "speed": 5.78268815824268,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.20843191069284273,
+      "brake": 0.0
+    },
+    {
+      "frame": 381,
+      "progress": 39.95720588495329,
+      "speed": 5.785039504618777,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.20507330580029967,
+      "brake": 0.0
+    },
+    {
+      "frame": 382,
+      "progress": 40.24654965014751,
+      "speed": 5.786875303884424,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.2019817445982017,
+      "brake": 0.0
+    },
+    {
+      "frame": 383,
+      "progress": 40.535961559552334,
+      "speed": 5.78823818809646,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.19913801356835367,
+      "brake": 0.0
+    },
+    {
+      "frame": 384,
+      "progress": 40.825419944526445,
+      "speed": 5.789167699482276,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.19652430137641064,
+      "brake": 0.0
+    },
+    {
+      "frame": 385,
+      "progress": 41.11490496987918,
+      "speed": 5.789700507054629,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.19412392198081935,
+      "brake": 0.0
+    },
+    {
+      "frame": 386,
+      "progress": 41.404398499533485,
+      "speed": 5.789870593086136,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.19192153478363225,
+      "brake": 0.0
+    },
+    {
+      "frame": 387,
+      "progress": 41.69388397303068,
+      "speed": 5.789709469943818,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1899028074861178,
+      "brake": 0.0
+    },
+    {
+      "frame": 388,
+      "progress": 41.9833462902522,
+      "speed": 5.789246344430476,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18805426799202254,
+      "brake": 0.0
+    },
+    {
+      "frame": 389,
+      "progress": 42.27277170286455,
+      "speed": 5.788508252247088,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18636366342130742,
+      "brake": 0.0
+    },
+    {
+      "frame": 390,
+      "progress": 42.562147715918215,
+      "speed": 5.787520261073305,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1848193513345586,
+      "brake": 0.0
+    },
+    {
+      "frame": 391,
+      "progress": 42.851462994073664,
+      "speed": 5.786305563108994,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18341072605487357,
+      "brake": 0.0
+    },
+    {
+      "frame": 392,
+      "progress": 43.14070727623111,
+      "speed": 5.784885643149007,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18212767728552795,
+      "brake": 0.0
+    },
+    {
+      "frame": 393,
+      "progress": 43.429871294610436,
+      "speed": 5.783280367586479,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1809610737070048,
+      "brake": 0.0
+    },
+    {
+      "frame": 394,
+      "progress": 43.7189467009412,
+      "speed": 5.781508126615284,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17990221639693593,
+      "brake": 0.0
+    },
+    {
+      "frame": 395,
+      "progress": 44.00792599682155,
+      "speed": 5.779585917606954,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17894319498780673,
+      "brake": 0.0
+    },
+    {
+      "frame": 396,
+      "progress": 44.29680247023674,
+      "speed": 5.7775294683038485,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17807644742449555,
+      "brake": 0.0
+    },
+    {
+      "frame": 397,
+      "progress": 44.58557013463028,
+      "speed": 5.775353287870784,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17729516857519262,
+      "brake": 0.0
+    },
+    {
+      "frame": 398,
+      "progress": 44.8742236744264,
+      "speed": 5.773070795922502,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1765928926427815,
+      "brake": 0.0
+    },
+    {
+      "frame": 399,
+      "progress": 45.162758393171906,
+      "speed": 5.770694374910075,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17596368955071717,
+      "brake": 0.0
+    },
+    {
+      "frame": 400,
+      "progress": 45.451170165960555,
+      "speed": 5.768235455773,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1754019947409311,
+      "brake": 0.0
+    },
+    {
+      "frame": 401,
+      "progress": 45.73945539488936,
+      "speed": 5.765704578576103,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17490259214648496,
+      "brake": 0.0
+    },
+    {
+      "frame": 402,
+      "progress": 46.02761096708449,
+      "speed": 5.763111443902579,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1744608301944689,
+      "brake": 0.0
+    },
+    {
+      "frame": 403,
+      "progress": 46.31563421763093,
+      "speed": 5.760465010928709,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17407219198923948,
+      "brake": 0.0
+    },
+    {
+      "frame": 404,
+      "progress": 46.603522893358026,
+      "speed": 5.757773514541945,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17373255894592923,
+      "brake": 0.0
+    },
+    {
+      "frame": 405,
+      "progress": 46.891275119935386,
+      "speed": 5.755044531547225,
+      "state": "RESUME",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17343808865177526,
+      "brake": 0.0
+    },
+    {
+      "frame": 406,
+      "progress": 47.17888937103315,
+      "speed": 5.752285021955351,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17318525522461303,
+      "brake": 0.0
+    },
+    {
+      "frame": 407,
+      "progress": 47.466364440318706,
+      "speed": 5.749501385711141,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17297075540946993,
+      "brake": 0.0
+    },
+    {
+      "frame": 408,
+      "progress": 47.7536994149345,
+      "speed": 5.746699492315844,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17279149127888316,
+      "brake": 0.0
+    },
+    {
+      "frame": 409,
+      "progress": 48.04089365089661,
+      "speed": 5.743884719242149,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1726446325355453,
+      "brake": 0.0
+    },
+    {
+      "frame": 410,
+      "progress": 48.327946750404465,
+      "speed": 5.741061990157113,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17252760904731573,
+      "brake": 0.0
+    },
+    {
+      "frame": 411,
+      "progress": 48.614858541499196,
+      "speed": 5.7382358218946745,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1724378481978544,
+      "brake": 0.0
+    },
+    {
+      "frame": 412,
+      "progress": 48.90162905748841,
+      "speed": 5.735410319784293,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1723732160184111,
+      "brake": 0.0
+    },
+    {
+      "frame": 413,
+      "progress": 49.18825852005011,
+      "speed": 5.7325892512340495,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17233146513061603,
+      "brake": 0.0
+    },
+    {
+      "frame": 414,
+      "progress": 49.47474732130354,
+      "speed": 5.729776025068507,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1723107845821027,
+      "brake": 0.0
+    },
+    {
+      "frame": 415,
+      "progress": 49.76109600943414,
+      "speed": 5.726973762612031,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17230924319086702,
+      "brake": 0.0
+    },
+    {
+      "frame": 416,
+      "progress": 50.047305273496384,
+      "speed": 5.724185281244898,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17232527313318474,
+      "brake": 0.0
+    },
+    {
+      "frame": 417,
+      "progress": 50.333375930751224,
+      "speed": 5.721413145096842,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17235719910815844,
+      "brake": 0.0
+    },
+    {
+      "frame": 418,
+      "progress": 50.619308913731615,
+      "speed": 5.718659659607793,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17240367473603002,
+      "brake": 0.0
+    },
+    {
+      "frame": 419,
+      "progress": 50.905105259384335,
+      "speed": 5.715926913054454,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17246336415567332,
+      "brake": 0.0
+    },
+    {
+      "frame": 420,
+      "progress": 51.19076609848966,
+      "speed": 5.7132167821064685,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17253497660435663,
+      "brake": 0.0
+    },
+    {
+      "frame": 421,
+      "progress": 51.47629264569268,
+      "speed": 5.710530944060327,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17261740743832255,
+      "brake": 0.0
+    },
+    {
+      "frame": 422,
+      "progress": 51.76168619070208,
+      "speed": 5.7078709001879755,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17270959150270965,
+      "brake": 0.0
+    },
+    {
+      "frame": 423,
+      "progress": 52.0469480898682,
+      "speed": 5.705237983322458,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.172810555438922,
+      "brake": 0.0
+    },
+    {
+      "frame": 424,
+      "progress": 52.332079758697276,
+      "speed": 5.702633376581504,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17291940492597657,
+      "brake": 0.0
+    },
+    {
+      "frame": 425,
+      "progress": 52.617082664738355,
+      "speed": 5.700058120821634,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17303525172638284,
+      "brake": 0.0
+    },
+    {
+      "frame": 426,
+      "progress": 52.90195832061759,
+      "speed": 5.697513117584631,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17315738928112528,
+      "brake": 0.0
+    },
+    {
+      "frame": 427,
+      "progress": 53.186708278671915,
+      "speed": 5.694999161086559,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17328507444039554,
+      "brake": 0.0
+    },
+    {
+      "frame": 428,
+      "progress": 53.471334124939084,
+      "speed": 5.6925169253433445,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17341766748798443,
+      "brake": 0.0
+    },
+    {
+      "frame": 429,
+      "progress": 53.75583747451878,
+      "speed": 5.6900669915938655,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17355451045095027,
+      "brake": 0.0
+    },
+    {
+      "frame": 430,
+      "progress": 54.04021996617466,
+      "speed": 5.68764983311762,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1736950940505489,
+      "brake": 0.0
+    },
+    {
+      "frame": 431,
+      "progress": 54.32448325852801,
+      "speed": 5.685265847066961,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17383888970330694,
+      "brake": 0.0
+    },
+    {
+      "frame": 432,
+      "progress": 54.608629026046884,
+      "speed": 5.6829153503773835,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17398545978123822,
+      "brake": 0.0
+    },
+    {
+      "frame": 433,
+      "progress": 54.892658955725864,
+      "speed": 5.680598593579654,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17413426815240102,
+      "brake": 0.0
+    },
+    {
+      "frame": 434,
+      "progress": 55.17657474277663,
+      "speed": 5.678315741015265,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17428498319443003,
+      "brake": 0.0
+    },
+    {
+      "frame": 435,
+      "progress": 55.4603780882399,
+      "speed": 5.676066909265344,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1744372326073751,
+      "brake": 0.0
+    },
+    {
+      "frame": 436,
+      "progress": 55.74407069627409,
+      "speed": 5.673852160683936,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17459071649304256,
+      "brake": 0.0
+    },
+    {
+      "frame": 437,
+      "progress": 56.027654271681065,
+      "speed": 5.671671508139479,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1747449921820086,
+      "brake": 0.0
+    },
+    {
+      "frame": 438,
+      "progress": 56.31113051666187,
+      "speed": 5.66952489961602,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17489993383435676,
+      "brake": 0.0
+    },
+    {
+      "frame": 439,
+      "progress": 56.594501129935686,
+      "speed": 5.667412265476292,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17505512674262408,
+      "brake": 0.0
+    },
+    {
+      "frame": 440,
+      "progress": 56.877767803628004,
+      "speed": 5.665333473846339,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1752105173096335,
+      "brake": 0.0
+    },
+    {
+      "frame": 441,
+      "progress": 57.160932222856545,
+      "speed": 5.663288384570874,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1753656746089713,
+      "brake": 0.0
+    },
+    {
+      "frame": 442,
+      "progress": 57.443996062525315,
+      "speed": 5.66127679337534,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17552056694037732,
+      "brake": 0.0
+    },
+    {
+      "frame": 443,
+      "progress": 57.72696098726389,
+      "speed": 5.659298494771374,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1756749700879083,
+      "brake": 0.0
+    },
+    {
+      "frame": 444,
+      "progress": 58.00982864969065,
+      "speed": 5.657353248535272,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17582864914303492,
+      "brake": 0.0
+    },
+    {
+      "frame": 445,
+      "progress": 58.29260068868473,
+      "speed": 5.655440779881659,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1759815612123023,
+      "brake": 0.0
+    },
+    {
+      "frame": 446,
+      "progress": 58.575278729231165,
+      "speed": 5.653560810928741,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17613350247473972,
+      "brake": 0.0
+    },
+    {
+      "frame": 447,
+      "progress": 58.85786438081399,
+      "speed": 5.6517130316565165,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17628434856324826,
+      "brake": 0.0
+    },
+    {
+      "frame": 448,
+      "progress": 59.14035923671143,
+      "speed": 5.649897117948868,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17643402099233654,
+      "brake": 0.0
+    },
+    {
+      "frame": 449,
+      "progress": 59.422764873518155,
+      "speed": 5.648112736134387,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17658240179665197,
+      "brake": 0.0
+    },
+    {
+      "frame": 450,
+      "progress": 59.70508285011107,
+      "speed": 5.646359531858279,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1767294659914426,
+      "brake": 0.0
+    },
+    {
+      "frame": 451,
+      "progress": 59.987314707849706,
+      "speed": 5.644637154772699,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17687502641123928,
+      "brake": 0.0
+    },
+    {
+      "frame": 452,
+      "progress": 60.2694619689874,
+      "speed": 5.642945222753928,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17701905669430296,
+      "brake": 0.0
+    },
+    {
+      "frame": 453,
+      "progress": 60.551526136766846,
+      "speed": 5.641283355588866,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17716156189601398,
+      "brake": 0.0
+    },
+    {
+      "frame": 454,
+      "progress": 60.83350869540336,
+      "speed": 5.6396511727303045,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17730239213799165,
+      "brake": 0.0
+    },
+    {
+      "frame": 455,
+      "progress": 61.11541110917422,
+      "speed": 5.638048275417201,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17744156484865226,
+      "brake": 0.0
+    },
+    {
+      "frame": 456,
+      "progress": 61.39723482263009,
+      "speed": 5.636474269117497,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1775789973730066,
+      "brake": 0.0
+    },
+    {
+      "frame": 457,
+      "progress": 61.67898126002313,
+      "speed": 5.634928747860744,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1777146607722854,
+      "brake": 0.0
+    },
+    {
+      "frame": 458,
+      "progress": 61.960651825184925,
+      "speed": 5.633411303236001,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17784854786812435,
+      "brake": 0.0
+    },
+    {
+      "frame": 459,
+      "progress": 62.242247901628645,
+      "speed": 5.631921528874382,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17798066238429935,
+      "brake": 0.0
+    },
+    {
+      "frame": 460,
+      "progress": 62.523770852650586,
+      "speed": 5.630459020438842,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1781108751466841,
+      "brake": 0.0
+    },
+    {
+      "frame": 461,
+      "progress": 62.80522202042546,
+      "speed": 5.6290233554974565,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17823930960628856,
+      "brake": 0.0
+    },
+    {
+      "frame": 462,
+      "progress": 63.08660272722957,
+      "speed": 5.627614136082201,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17836583694460353,
+      "brake": 0.0
+    },
+    {
+      "frame": 463,
+      "progress": 63.36791427431097,
+      "speed": 5.626230941627977,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17849050830289362,
+      "brake": 0.0
+    },
+    {
+      "frame": 464,
+      "progress": 63.64915794244163,
+      "speed": 5.624873362613206,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17861333946100155,
+      "brake": 0.0
+    },
+    {
+      "frame": 465,
+      "progress": 63.930334992243345,
+      "speed": 5.623540996034267,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17873424075913014,
+      "brake": 0.0
+    },
+    {
+      "frame": 466,
+      "progress": 64.21144666361792,
+      "speed": 5.622233427491512,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17885333164937547,
+      "brake": 0.0
+    },
+    {
+      "frame": 467,
+      "progress": 64.4924941766331,
+      "speed": 5.62095026030351,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17897048483468433,
+      "brake": 0.0
+    },
+    {
+      "frame": 468,
+      "progress": 64.77347873072765,
+      "speed": 5.619691081890844,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17908585898159163,
+      "brake": 0.0
+    },
+    {
+      "frame": 469,
+      "progress": 65.05440150604385,
+      "speed": 5.618455506323909,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17919929385717615,
+      "brake": 0.0
+    },
+    {
+      "frame": 470,
+      "progress": 65.33526366218288,
+      "speed": 5.6172431227806605,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17931092230211337,
+      "brake": 0.0
+    },
+    {
+      "frame": 471,
+      "progress": 65.61606633942513,
+      "speed": 5.616053544844903,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17942072312350932,
+      "brake": 0.0
+    },
+    {
+      "frame": 472,
+      "progress": 65.896810658715,
+      "speed": 5.614886385797351,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17952867194562455,
+      "brake": 0.0
+    },
+    {
+      "frame": 473,
+      "progress": 66.17749772142234,
+      "speed": 5.613741254146789,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1796348308540067,
+      "brake": 0.0
+    },
+    {
+      "frame": 474,
+      "progress": 66.45812860999911,
+      "speed": 5.612617771535332,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1797391868113414,
+      "brake": 0.0
+    },
+    {
+      "frame": 475,
+      "progress": 66.73870438807396,
+      "speed": 5.611515561496883,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17984173757109911,
+      "brake": 0.0
+    },
+    {
+      "frame": 476,
+      "progress": 67.01922610032283,
+      "speed": 5.610434244977326,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.17994257174525569,
+      "brake": 0.0
+    },
+    {
+      "frame": 477,
+      "progress": 67.29969477334603,
+      "speed": 5.609373460464037,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18004164585015253,
+      "brake": 0.0
+    },
+    {
+      "frame": 478,
+      "progress": 67.58011141531159,
+      "speed": 5.608332839311257,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1801389829666381,
+      "brake": 0.0
+    },
+    {
+      "frame": 479,
+      "progress": 67.86047701649444,
+      "speed": 5.607312023657152,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1802346316729423,
+      "brake": 0.0
+    },
+    {
+      "frame": 480,
+      "progress": 68.1407925493659,
+      "speed": 5.6063106574292,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1803285982708844,
+      "brake": 0.0
+    },
+    {
+      "frame": 481,
+      "progress": 68.42105896901793,
+      "speed": 5.60532839304076,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18042087558833508,
+      "brake": 0.0
+    },
+    {
+      "frame": 482,
+      "progress": 68.70127721313833,
+      "speed": 5.604364882407953,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18051151728294706,
+      "brake": 0.0
+    },
+    {
+      "frame": 483,
+      "progress": 68.98144820243297,
+      "speed": 5.603419785892842,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.180600542856366,
+      "brake": 0.0
+    },
+    {
+      "frame": 484,
+      "progress": 69.26157284082251,
+      "speed": 5.602492767790852,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.18068797357004365,
+      "brake": 0.0
+    },
+    {
+      "frame": 485,
+      "progress": 69.54165201586159,
+      "speed": 5.601583500781455,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.1687181380446688,
+      "brake": 0.0
+    },
+    {
+      "frame": 486,
+      "progress": 69.8215961811077,
+      "speed": 5.598883304922188,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.07898734636558567
+    },
+    {
+      "frame": 487,
+      "progress": 70.09915328371383,
+      "speed": 5.551142052122715,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.096517739998414
+    },
+    {
+      "frame": 488,
+      "progress": 70.37411612903594,
+      "speed": 5.499256906442064,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.11220534153945948
+    },
+    {
+      "frame": 489,
+      "progress": 70.6463015933632,
+      "speed": 5.443709286545274,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.1262654903384074
+    },
+    {
+      "frame": 490,
+      "progress": 70.91554781166863,
+      "speed": 5.3849243661086605,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.13888827542890297
+    },
+    {
+      "frame": 491,
+      "progress": 71.18171169551175,
+      "speed": 5.323277676862403,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.1502416228860049
+    },
+    {
+      "frame": 492,
+      "progress": 71.44466673958205,
+      "speed": 5.259100881405785,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.16047399640458046
+    },
+    {
+      "frame": 493,
+      "progress": 71.70430108340247,
+      "speed": 5.192686876408431,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.1697164270723826
+    },
+    {
+      "frame": 494,
+      "progress": 71.96051580009515,
+      "speed": 5.124294333853734,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.17808492064758735
+    },
+    {
+      "frame": 495,
+      "progress": 72.21322338164416,
+      "speed": 5.0541516309801935,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.18568193691892027
+    },
+    {
+      "frame": 496,
+      "progress": 72.46234640104636,
+      "speed": 4.982460388044028,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.19259796988853287
+    },
+    {
+      "frame": 497,
+      "progress": 72.70781633072197,
+      "speed": 4.909398593512188,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.1989132631500597
+    },
+    {
+      "frame": 498,
+      "progress": 72.94957249498302,
+      "speed": 4.835123285221036,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.20469870049507727
+    },
+    {
+      "frame": 499,
+      "progress": 73.18756114471361,
+      "speed": 4.759772994611801,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.21001694099848972
+    },
+    {
+      "frame": 500,
+      "progress": 73.42173463949476,
+      "speed": 4.6834698956228005,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2149236289761718
+    },
+    {
+      "frame": 501,
+      "progress": 73.65205072136293,
+      "speed": 4.606321637363396,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.21946789325410598
+    },
+    {
+      "frame": 502,
+      "progress": 73.87847187415622,
+      "speed": 4.52842305586587,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.22369341309402968
+    },
+    {
+      "frame": 503,
+      "progress": 74.10096475349151,
+      "speed": 4.449857586705897,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.22763879806538173
+    },
+    {
+      "frame": 504,
+      "progress": 74.31949968348049,
+      "speed": 4.3706985997793995,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.23133841787854206
+    },
+    {
+      "frame": 505,
+      "progress": 74.5340502086749,
+      "speed": 4.291010503888104,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.23482273694991107
+    },
+    {
+      "frame": 506,
+      "progress": 74.74459269705345,
+      "speed": 4.210849767571065,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.23811890516865683
+    },
+    {
+      "frame": 507,
+      "progress": 74.951105986717,
+      "speed": 4.130265793271011,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.24125103505235906
+    },
+    {
+      "frame": 508,
+      "progress": 75.15357107197568,
+      "speed": 4.0493017051734626,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2442406788966428
+    },
+    {
+      "frame": 509,
+      "progress": 75.35197082322934,
+      "speed": 3.967995025073241,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.24710711153746373
+    },
+    {
+      "frame": 510,
+      "progress": 75.54628973674713,
+      "speed": 3.8863782703558374,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.24986761129196594
+    },
+    {
+      "frame": 511,
+      "progress": 75.73651371047129,
+      "speed": 3.80447947448307,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.25253761634053873
+    },
+    {
+      "frame": 512,
+      "progress": 75.92262984422499,
+      "speed": 3.7223226750739875,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.25513112511276603
+    },
+    {
+      "frame": 513,
+      "progress": 76.1046262582418,
+      "speed": 3.639928280336084,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2576608807076452
+    },
+    {
+      "frame": 514,
+      "progress": 76.2824919289937,
+      "speed": 3.5573134150379,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2601383099301787
+    },
+    {
+      "frame": 515,
+      "progress": 76.45621654260381,
+      "speed": 3.474492272202346,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.26257413066657337
+    },
+    {
+      "frame": 516,
+      "progress": 76.62579035644266,
+      "speed": 3.3914762767770417,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.26497796912261684
+    },
+    {
+      "frame": 517,
+      "progress": 76.7912040766901,
+      "speed": 3.3082744049484964,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2673590126613823
+    },
+    {
+      "frame": 518,
+      "progress": 76.95244874060721,
+      "speed": 3.2248932783423028,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2697258935955555
+    },
+    {
+      "frame": 519,
+      "progress": 77.10951560759264,
+      "speed": 3.1413373397087128,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.27208666474931614
+    },
+    {
+      "frame": 520,
+      "progress": 77.26239605711649,
+      "speed": 3.057608990476886,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.27444932563159125
+    },
+    {
+      "frame": 521,
+      "progress": 77.41108148790963,
+      "speed": 2.9737086158626553,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.27682168596339
+    },
+    {
+      "frame": 522,
+      "progress": 77.55556322063734,
+      "speed": 2.889634654554239,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.27921142269750365
+    },
+    {
+      "frame": 523,
+      "progress": 77.69583240180464,
+      "speed": 2.805383623346039,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2816264482052027
+    },
+    {
+      "frame": 524,
+      "progress": 77.8318799062794,
+      "speed": 2.720950089495209,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2840749231086141
+    },
+    {
+      "frame": 525,
+      "progress": 77.96369623657758,
+      "speed": 2.636326605963531,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2865655259013308
+    },
+    {
+      "frame": 526,
+      "progress": 78.09127141631903,
+      "speed": 2.5515035948290263,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.28910743820400925
+    },
+    {
+      "frame": 527,
+      "progress": 78.214594877138,
+      "speed": 2.466469216379341,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2917107874984704
+    },
+    {
+      "frame": 528,
+      "progress": 78.33365533572822,
+      "speed": 2.3812091718044406,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.29438694670224824
+    },
+    {
+      "frame": 529,
+      "progress": 78.44844065511155,
+      "speed": 2.2957063876665527,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.2971485537547711
+    },
+    {
+      "frame": 530,
+      "progress": 78.558937690954,
+      "speed": 2.2099407168489207,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3000104932433513
+    },
+    {
+      "frame": 531,
+      "progress": 78.665132110338,
+      "speed": 2.123888387680074,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3029898077870128
+    },
+    {
+      "frame": 532,
+      "progress": 78.76700818499127,
+      "speed": 2.0375214930653773,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.30610717267816673
+    },
+    {
+      "frame": 533,
+      "progress": 78.8645485397284,
+      "speed": 1.9508070947427354,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3093871282625219
+    },
+    {
+      "frame": 534,
+      "progress": 78.95773385372155,
+      "speed": 1.8637062798629511,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.31286010313258983
+    },
+    {
+      "frame": 535,
+      "progress": 79.04654248987646,
+      "speed": 1.7761727230982838,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.31656406300882967
+    },
+    {
+      "frame": 536,
+      "progress": 79.13095003218439,
+      "speed": 1.6881508461585317,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3205471523440115
+    },
+    {
+      "frame": 537,
+      "progress": 79.2109286972372,
+      "speed": 1.5995733010561188,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.32487212935742016
+    },
+    {
+      "frame": 538,
+      "progress": 79.28644656726328,
+      "speed": 1.5103574005218312,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3296224721327273
+    },
+    {
+      "frame": 539,
+      "progress": 79.35746656697309,
+      "speed": 1.4203999941959684,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3349125289563434
+    },
+    {
+      "frame": 540,
+      "progress": 79.42394505995273,
+      "speed": 1.329569859592878,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.340904026383834
+    },
+    {
+      "frame": 541,
+      "progress": 79.48582986012718,
+      "speed": 1.2376960034890168,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3478363389371609
+    },
+    {
+      "frame": 542,
+      "progress": 79.54305728198284,
+      "speed": 1.1445484371130243,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.35608236748888034
+    },
+    {
+      "frame": 543,
+      "progress": 79.59554753698148,
+      "speed": 1.0498050999729687,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3662686176975023
+    },
+    {
+      "frame": 544,
+      "progress": 79.64319698314272,
+      "speed": 0.9529889232246488,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.3795642181106203
+    },
+    {
+      "frame": 545,
+      "progress": 79.68586362925222,
+      "speed": 0.8533329221901067,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.39855820935954367
+    },
+    {
+      "frame": 546,
+      "progress": 79.72333496463861,
+      "speed": 0.7494267077277386,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 0.43130815272351963
+    },
+    {
+      "frame": 547,
+      "progress": 79.75522759146942,
+      "speed": 0.6378525366162391,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 548,
+      "progress": 79.77446075516607,
+      "speed": 0.38466327393315786,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 549,
+      "progress": 79.78109775304425,
+      "speed": 0.13273995756349205,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 550,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 551,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 552,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 553,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 554,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 555,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 556,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 557,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 558,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 559,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 560,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 561,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 562,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 563,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 564,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 565,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 566,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 567,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 568,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    {
+      "frame": 569,
+      "progress": 79.78109775304425,
+      "speed": 0.0,
+      "state": "ROUTE_CRUISE",
+      "completed": true,
+      "cap": 5.555555555555555,
+      "throttle": 0.0,
+      "brake": 1.0
+    }
+  ],
+  "cleanup": {
+    "reason": "SCENARIO_ENDED",
+    "sensors": {
+      "errors": [],
+      "owned_sensor_ids": [
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "sensor_manifest": [
+        {
+          "kind": "gnss",
+          "id": 118,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_lat_bias": "0.0",
+            "noise_lat_stddev": "0.0",
+            "noise_lon_bias": "0.0",
+            "noise_lon_stddev": "0.0",
+            "noise_alt_bias": "0.0",
+            "noise_alt_stddev": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-one-shot",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-one-shot",
+                "session_id": "offline-p1ae-resume20-one-shot",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9"
+              }
+            },
+            "kind": "gnss",
+            "actor_id": 118,
+            "sensor_type": "sensor.other.gnss",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "imu",
+          "id": 119,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_accel_stddev_x": "0.0",
+            "noise_gyro_stddev_x": "0.0",
+            "noise_gyro_bias_x": "0.0",
+            "noise_accel_stddev_y": "0.0",
+            "noise_gyro_stddev_y": "0.0",
+            "noise_gyro_bias_y": "0.0",
+            "noise_accel_stddev_z": "0.0",
+            "noise_gyro_stddev_z": "0.0",
+            "noise_gyro_bias_z": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-one-shot",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-one-shot",
+                "session_id": "offline-p1ae-resume20-one-shot",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9"
+              }
+            },
+            "kind": "imu",
+            "actor_id": 119,
+            "sensor_type": "sensor.other.imu",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "rgb",
+          "id": 120,
+          "parent_id": 112,
+          "attributes": {
+            "image_size_x": "1280",
+            "image_size_y": "720",
+            "fov": "90",
+            "sensor_tick": "0",
+            "lens_k": "0",
+            "lens_kcube": "0"
+          },
+          "mount_xyz": [
+            1.5,
+            0.0,
+            2.0
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-resume20-one-shot-rgb-120",
+            "sensor_id": "120",
+            "sensor_type": "sensor.camera.rgb",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                1.5,
+                0.0,
+                2.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "width": 1280,
+              "height": 720,
+              "horizontal_fov_deg": 90.0
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-one-shot",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-one-shot",
+                "session_id": "offline-p1ae-resume20-one-shot",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9"
+              }
+            },
+            "kind": "rgb",
+            "actor_id": 120,
+            "sensor_type": "sensor.camera.rgb",
+            "front_config": {
+              "reference": "offline-p1ae-resume20-one-shot-rgb-120",
+              "sensor_id": "120",
+              "sensor_type": "sensor.camera.rgb",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  1.5,
+                  0.0,
+                  2.0
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "width": 1280,
+                "height": 720,
+                "horizontal_fov_deg": 90.0
+              }
+            }
+          }
+        },
+        {
+          "kind": "radar",
+          "id": 121,
+          "parent_id": 112,
+          "attributes": {
+            "horizontal_fov": "30",
+            "vertical_fov": "10",
+            "range": "60",
+            "points_per_second": "1500",
+            "sensor_tick": "0"
+          },
+          "mount_xyz": [
+            2.5399018287658692,
+            0.0,
+            0.8
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-resume20-one-shot-radar-121",
+            "sensor_id": "121",
+            "sensor_type": "sensor.other.radar",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                2.5399018287658692,
+                0.0,
+                0.8
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "horizontal_fov_deg": 30.0,
+              "vertical_fov_deg": 10.0,
+              "range_m": 60.0,
+              "points_per_second": 1500
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-resume20-one-shot",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-resume20-one-shot",
+                "session_id": "offline-p1ae-resume20-one-shot",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9"
+              }
+            },
+            "kind": "radar",
+            "actor_id": 121,
+            "sensor_type": "sensor.other.radar",
+            "front_config": {
+              "reference": "offline-p1ae-resume20-one-shot-radar-121",
+              "sensor_id": "121",
+              "sensor_type": "sensor.other.radar",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  2.5399018287658692,
+                  0.0,
+                  0.8
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "horizontal_fov_deg": 30.0,
+                "vertical_fov_deg": 10.0,
+                "range_m": 60.0,
+                "points_per_second": 1500
+              }
+            }
+          }
+        },
+        {
+          "kind": "depth",
+          "id": 122,
+          "parent_id": 112,
+          "attributes": {
+            "image_size_x": "960",
+            "image_size_y": "720",
+            "fov": "135.0",
+            "sensor_tick": "0",
+            "lens_k": "0",
+            "lens_kcube": "0"
+          },
+          "mount_xyz": [
+            2.35,
+            0.0,
+            2.4
+          ],
+          "mount_rotation": [
+            -40.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "signal_runtime_binding": null
+    },
+    "core": {
+      "reason": "SCENARIO_ENDED",
+      "guard": {
+        "status": "CLOSED",
+        "reason": "PHASE_CLOSED",
+        "fault_wall": 0.021039999999999313
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "worker": {
+        "status": "PASS",
+        "exit_code": 0,
+        "errors": []
+      },
+      "errors": []
+    },
+    "follow_termination": {
+      "reason": "DEBUG_USER_STOP",
+      "clock": {
+        "timestamp_s": 28.450000000000003,
+        "frame": 569
+      },
+      "follow_active_start": {
+        "timestamp_s": 2.15,
+        "frame": 43
+      },
+      "elapsed_follow_s": 26.300000000000004,
+      "status": "DEBUG_OBSERVATION_COMPLETED",
+      "brake_confirmed": true,
+      "error": null,
+      "observation": {
+        "policy": {
+          "version": "diagnostic_observe_v1",
+          "window_s": 60.0,
+          "preparation_s": 5.0,
+          "violations": "RECORD_CONTINUE",
+          "user_stop": "debug-stop.json"
+        },
+        "run_id": "offline-p1ae-resume20-one-shot",
+        "state": "ENDING",
+        "clock": {
+          "timestamp_s": 28.450000000000003,
+          "frame": 569
+        },
+        "remaining_sim_s": 32.55,
+        "normal_requests": 526,
+        "normal_readbacks": 526,
+        "observation_ticks": 0,
+        "control_fault": null,
+        "remote_cleanup": null,
+        "diagnostics": {
+          "F01_NPC_ROAD_RELATIVE_GEOMETRY": {
+            "count": 550,
+            "first": {
+              "clock": {
+                "timestamp_s": 1.0,
+                "frame": 20
+              },
+              "values": {
+                "state": "ROAD_REFERENCE_VALID",
+                "bbox_bottom_height_m": 0.0,
+                "ground_contact": "NOT_MEASURED",
+                "road": {
+                  "road_id": 19,
+                  "lane_id": -3,
+                  "is_junction": false,
+                  "position_m": [
+                    99.65806579589844,
+                    310.8472900390625,
+                    0.0
+                  ],
+                  "normal": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "bbox_bottom_height_m": 0.0
+                }
+              }
+            },
+            "last": {
+              "clock": {
+                "timestamp_s": 28.5,
+                "frame": 570
+              },
+              "values": {
+                "state": "ROAD_REFERENCE_VALID",
+                "bbox_bottom_height_m": -6.380794884545231e-17,
+                "ground_contact": "NOT_MEASURED",
+                "road": {
+                  "road_id": 19,
+                  "lane_id": 3,
+                  "is_junction": false,
+                  "position_m": [
+                    99.67265319824219,
+                    298.247314453125,
+                    0.0
+                  ],
+                  "normal": [
+                    2.449293457540128e-16,
+                    8.303604960797783e-20,
+                    1.0
+                  ],
+                  "bbox_bottom_height_m": -6.380794884545231e-17
+                }
+              }
+            },
+            "transitions": 0
+          }
+        },
+        "npc": {
+          "started": true,
+          "stopped": true,
+          "distance_m": 11.39953681435491
+        },
+        "confirmed_control": {
+          "clock": {
+            "timestamp_s": 28.400000000000002,
+            "frame": 568
+          },
+          "readback_clock": {
+            "timestamp_s": 28.450000000000003,
+            "frame": 569
+          },
+          "base_target_mps": 0.0,
+          "final_target_mps": 0.0,
+          "reason": "pedestrian_one_shot_completed_depth_limited",
+          "held": false,
+          "proposal": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 28.400000000000002,
+              "frame": 568,
+              "valid": true
+            }
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "features": {
+            "crossing": {
+              "status": "UNKNOWN",
+              "reason": "CLEARANCE_NOT_PROVEN",
+              "objects": 0
+            },
+            "pedestrian": {
+              "status": "UNKNOWN",
+              "reason": "CLEARANCE_NOT_PROVEN",
+              "objects": 0
+            }
+          },
+          "state": "ROUTE_CRUISE",
+          "released": true,
+          "waiting_reason": "CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED",
+          "measurement_reason": "PERSON_NOT_OBSERVED",
+          "path_departure": {
+            "reason": "CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED",
+            "tracks": [
+              {
+                "id": 1,
+                "first_frame": 43,
+                "last_frame": 243,
+                "bbox": [
+                  495.78823230135004,
+                  365.3587223503603,
+                  512.2037523286249,
+                  414.7329208722703
+                ],
+                "last": {
+                  "index": 0,
+                  "s_min_m": 42.699967912634705,
+                  "s_max_m": 44.79996791263471,
+                  "lateral_min_m": 4.1400085032981595,
+                  "lateral_max_m": 5.816106639624214,
+                  "observed": true,
+                  "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                  "bbox_xyxy_px": [
+                    495.78823230135004,
+                    365.3587223503603,
+                    512.2037523286249,
+                    414.7329208722703
+                  ]
+                },
+                "samples": 12,
+                "anchor": 4.32480044037612,
+                "nonclosing": true,
+                "safe_since": 11.65,
+                "unknown": false,
+                "trend_mps": 1.1877290112443362,
+                "last_safe_frame": 243,
+                "last_safe_evidence": {
+                  "index": 0,
+                  "s_min_m": 42.699967912634705,
+                  "s_max_m": 44.79996791263471,
+                  "lateral_min_m": 4.1400085032981595,
+                  "lateral_max_m": 5.816106639624214,
+                  "observed": true,
+                  "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                  "bbox_xyxy_px": [
+                    495.78823230135004,
+                    365.3587223503603,
+                    512.2037523286249,
+                    414.7329208722703
+                  ]
+                },
+                "association_count": 1,
+                "last_seen_s": 12.15,
+                "current_measurement_valid": true,
+                "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "present": true,
+                "reachability": {
+                  "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+                  "age_s": 0.0,
+                  "radius_m": null,
+                  "envelope": null,
+                  "bound_mps": null
+                },
+                "lateral_reachable_region_observed": false,
+                "reachable_path_separated": false,
+                "path_region_s_m": [
+                  40.699967912634705,
+                  46.79996791263471
+                ],
+                "current_space_frame": 243,
+                "current_space_observed": true,
+                "last_safety_proven": true,
+                "state": "CURRENT_OBSERVED",
+                "blocking": false,
+                "position_semantics": "LAST_VALID_MEASUREMENT",
+                "static_position_assumption_eligible": true,
+                "reachable_policy_blocking": false,
+                "last_measured_s": 12.15,
+                "last_valid_frame": 243,
+                "last_valid_sensor_hashes": {
+                  "rgb_sha256": "0c660f2bd3eff3150dd0040789abe2291613b9af319df870203d4f77a4913a5f",
+                  "depth_sha256": "aabd69323264b71279cdd5f5992e9bd6ff4a9bb5e73c3911d0fb45ef197cbbb3"
+                },
+                "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+                "last_valid_gap_m": 2.6400085032981595,
+                "last_valid_confidence": 0.99,
+                "last_valid_depth_m": 24.886258651585006,
+                "last_safe_time_s": 12.15
+              }
+            ],
+            "missing_blockers": [],
+            "unlocalized_rgb_regions": [],
+            "overflow": false,
+            "identity_claim": "NONE",
+            "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+            "motion_bound_basis": "UNBOUND",
+            "shared_observation_groups": [],
+            "policy": "pedestrian_last_valid_4s_v1",
+            "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+            "loss_start_sim_s": null,
+            "absence_elapsed_sim_s": 0.0,
+            "required_absence_sim_s": 4.0,
+            "last_observation": {
+              "frame": 243,
+              "timestamp_s": 12.15,
+              "confident_person_count": 1,
+              "detector_fresh": true,
+              "depth_valid": true
+            },
+            "static_assumption_hypotheses": [
+              1
+            ],
+            "weak_unresolved_end_s_m": null,
+            "current_weak_blockers": [],
+            "filtered_new_person_count": 0,
+            "filtered_new_person_reason": "BELOW_0_5_UNLINKED_NEW_PERSON_NOT_ADOPTED",
+            "filtered_new_person_candidates": [],
+            "candidate_identity": "UNKNOWN_NOT_CLASSIFICATION_TRUTH",
+            "linked_low_confidence_candidates": [],
+            "linked_pending_regions": {},
+            "lost_track_absence_wait": [],
+            "released_track_ids": [
+              1
+            ],
+            "one_shot": {
+              "policy": "pedestrian_one_shot_yield_v1",
+              "pedestrian_yield_completed": true,
+              "completion": {
+                "request_id": "request-201",
+                "request_frame": 243,
+                "readback_frame": 244,
+                "epoch": 201,
+                "evidence": "SR_APPLY_NEXT_FRAME_READBACK_THEN_MATCHING_END_ACK",
+                "run_id": "offline-p1ae-resume20-one-shot",
+                "session_id": "offline-p1ae-resume20-one-shot",
+                "ego_id": 112
+              },
+              "limitation": "PERSON_REENTRY_YIELD_DISABLED_AFTER_FIRST_CONFIRMED_RESUME"
+            }
+          },
+          "visible_distance_m": 26.400000000000002,
+          "body_lateral_min_m": null,
+          "crossing_distance_m": -35.7810977519044,
+          "destination_remaining_m": 0.21889925575649727
+        },
+        "last_application": {
+          "event": "APPLICATION",
+          "clock": {
+            "timestamp_s": 28.450000000000003,
+            "frame": 569
+          },
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 28.450000000000003,
+              "frame": 569,
+              "valid": true
+            }
+          },
+          "reason": "FINALIZATION:DEBUG_USER_STOP",
+          "attempted": true,
+          "api_returned": true,
+          "physical_response": "NEXT_SNAPSHOT_REQUIRED",
+          "api_requested": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0,
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false,
+            "gear": 0
+          }
+        },
+        "violations": {},
+        "first_violations": {},
+        "last_violation": null,
+        "geometry": {
+          "event": "F01_GEOMETRY",
+          "clock": {
+            "timestamp_s": 28.5,
+            "frame": 570
+          },
+          "world_id": 17,
+          "session_id": "offline-p1ae-resume20-one-shot",
+          "ego_id": 112,
+          "actor_id": 114,
+          "actor_role": "f01_pedestrian",
+          "actor_type": "walker.pedestrian.0001",
+          "phase": "DRIVING",
+          "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+          "ego_progress_m": 79.78109440092122,
+          "bodies": {
+            "ego": {
+              "position_m": [
+                135.44039916992188,
+                306.5594177246094,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.01941712014377117,
+                0.0
+              ],
+              "velocity_mps": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices_m": [
+                [
+                  132.9882354736328,
+                  305.6402282714844,
+                  0.0
+                ],
+                [
+                  132.9882354736328,
+                  305.6402282714844,
+                  1.4900000095367432
+                ],
+                [
+                  132.98760986328125,
+                  307.4769592285156,
+                  0.0
+                ],
+                [
+                  132.98760986328125,
+                  307.4769592285156,
+                  1.4900000095367432
+                ],
+                [
+                  137.880615234375,
+                  305.6418762207031,
+                  0.0
+                ],
+                [
+                  137.880615234375,
+                  305.6418762207031,
+                  1.4900000095367432
+                ],
+                [
+                  137.87998962402344,
+                  307.4786071777344,
+                  0.0
+                ],
+                [
+                  137.87998962402344,
+                  307.4786071777344,
+                  1.4900000095367432
+                ]
+              ],
+              "speed_3d_mps": [
+                0.0
+              ],
+              "speed_horizontal_mps": [
+                0.0
+              ]
+            },
+            "walker": {
+              "position_m": [
+                99.66200256347656,
+                298.64776611328125,
+                0.9300000071525574
+              ],
+              "rotation_deg": [
+                0.0,
+                -89.98058319091797,
+                0.0
+              ],
+              "velocity_mps": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices_m": [
+                [
+                  99.41191864013672,
+                  298.8976745605469,
+                  0.0
+                ],
+                [
+                  99.41191864013672,
+                  298.8976745605469,
+                  1.8600000143051147
+                ],
+                [
+                  99.91191864013672,
+                  298.8978576660156,
+                  0.0
+                ],
+                [
+                  99.91191864013672,
+                  298.8978576660156,
+                  1.8600000143051147
+                ],
+                [
+                  99.4120864868164,
+                  298.3976745605469,
+                  0.0
+                ],
+                [
+                  99.4120864868164,
+                  298.3976745605469,
+                  1.8600000143051147
+                ],
+                [
+                  99.9120864868164,
+                  298.3978576660156,
+                  0.0
+                ],
+                [
+                  99.9120864868164,
+                  298.3978576660156,
+                  1.8600000143051147
+                ]
+              ],
+              "speed_3d_mps": [
+                0.0
+              ],
+              "speed_horizontal_mps": [
+                0.0
+              ]
+            }
+          },
+          "along_m": 1.863210548099783e-05,
+          "lateral_m": 7.899536591816579,
+          "speed_3d_mps": 0.0,
+          "speed_horizontal_mps": 0.0,
+          "finite": true,
+          "gap_m": 33.75651487715084,
+          "road": {
+            "road_id": 19,
+            "lane_id": 3,
+            "is_junction": false,
+            "position_m": [
+              99.67265319824219,
+              298.247314453125,
+              0.0
+            ],
+            "normal": [
+              2.449293457540128e-16,
+              8.303604960797783e-20,
+              1.0
+            ],
+            "bbox_bottom_height_m": -6.380794884545231e-17
+          },
+          "predicates": {
+            "road": true,
+            "height": true,
+            "gap": true,
+            "corridor": true,
+            "speed": true
+          },
+          "bounds": {
+            "bottom_height_m": [
+              -0.2,
+              0.2
+            ],
+            "ready_bottom_max_m": null,
+            "height_is_ground_contact_measurement": false,
+            "height_is_readiness_gate": false,
+            "minimum_gap_m": 2.0,
+            "along_abs_max_m": 0.5,
+            "lateral_m": [
+              -4.0,
+              8.5
+            ],
+            "initial_lateral_m": [
+              -4.0,
+              -3.0
+            ],
+            "initial_horizontal_speed_max_mps": 0.2,
+            "normal_speed_max_mps": 1.4
+          },
+          "status": "READY",
+          "additional_ready": true
+        },
+        "preparation": {
+          "state": "PRE_DRIVE_READY",
+          "ready": true,
+          "reason": null,
+          "start_frame": 20,
+          "stable_since_frame": 20,
+          "speed_limit_mps": 0.2,
+          "hold_s": 1.0,
+          "timeout_s": 5.0,
+          "diagnostics": [],
+          "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+        },
+        "publish_error": null,
+        "f01": {
+          "status": "F01_RESUME_FUNCTIONAL_OBSERVED",
+          "complete": true,
+          "pre_risk_motion": true,
+          "new_risk": {
+            "clock": {
+              "timestamp_s": 6.75,
+              "frame": 135
+            },
+            "sensor_speed_mps": 2.3137827460439073,
+            "gt_speed_mps": 2.3137828248225065,
+            "pre_motion": true
+          },
+          "physical_speed_decrease": true,
+          "one_second_stop": true,
+          "physical_restart": true,
+          "walker_far_side": true,
+          "destination_hold": true,
+          "errors": [],
+          "formal_pass": false,
+          "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+        },
+        "formal_pass": false
+      },
+      "formal_pass": false,
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "offline-p1ae-resume20-one-shot",
+          "session_id": "offline-p1ae-resume20-one-shot",
+          "world_id": 17,
+          "ego_id": 112,
+          "core_config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9"
+        },
+        "epoch": 526,
+        "frame": 568,
+        "request_id": "request-526",
+        "abort_s": null,
+        "deadline": 0.22103999999999932,
+        "reason": "DEBUG_USER_STOP",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 28.450000000000003,
+          "frame": 569
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 28.450000000000003,
+            "frame": 569,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 28.450000000000003,
+            "frame": 569
+          },
+          "readback_clock": {
+            "timestamp_s": 28.5,
+            "frame": 570
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "FINALIZATION:DEBUG_USER_STOP",
+          "matched": true
+        },
+        "kind": "TERMINAL",
+        "stop_s": 0.021039999999999313,
+        "confirmed_s": 0.021039999999999313
+      },
+      "meaning": "Command readback only; not physical stop or cleanup success"
+    },
+    "boundary": {
+      "errors": [],
+      "owned_collision_sensors_clean": true,
+      "borrowed_actors_destroyed": false
+    },
+    "scenario_actors_destroyed_by_project": false,
+    "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "performance": "NOT_RUN",
+    "deferred_detector_cleanup": [],
+    "phase_errors": [],
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-p1ae-resume20-one-shot",
+        "session_id": "offline-p1ae-resume20-one-shot",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "96c90c7cd4652034d120d0dfc287ca5eddeaf76f5cbb1a44c06560e41e0f06a9"
+      },
+      "epoch": 526,
+      "frame": 568,
+      "request_id": "request-526",
+      "abort_s": null,
+      "deadline": 0.22103999999999932,
+      "reason": "DEBUG_USER_STOP",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 28.450000000000003,
+        "frame": 569
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 28.450000000000003,
+          "frame": 569,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 28.450000000000003,
+          "frame": 569
+        },
+        "readback_clock": {
+          "timestamp_s": 28.5,
+          "frame": 570
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:DEBUG_USER_STOP",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 0.021039999999999313,
+      "confirmed_s": 0.021039999999999313
+    },
+    "native_progress": "NO_CALL_IN_FLIGHT"
+  }
+}

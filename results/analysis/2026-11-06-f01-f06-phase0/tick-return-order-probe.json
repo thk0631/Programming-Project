@@ -1,0 +1,310 @@
+{
+  "scope": "SYNTHETIC_CALL_ORDER_ONLY",
+  "actual": "NOT_RUN",
+  "native_tick_calls": 0,
+  "world_rpc_calls": 0,
+  "ros2_dds": "NOT_RUN",
+  "guard_threads_started": 0,
+  "production_modified": false,
+  "invocations": 1,
+  "cases": [
+    {
+      "now_s": 0.199,
+      "initial_fault_latched": false,
+      "world_clock_calls": [
+        {
+          "now_s": 0.199,
+          "cycle_deadline_s": 0.2,
+          "fault_before_call": false,
+          "operation": "WORLD_CLOCK_DOUBLE_NOT_RPC"
+        }
+      ],
+      "end_state": "READBACK",
+      "stage": "READBACK",
+      "fault_reason": null,
+      "error": null,
+      "events": [
+        {
+          "event": "TICK_RETURNED",
+          "stage": "TICK_IN_FLIGHT",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.0,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11,
+          "returned_frame": 11
+        }
+      ],
+      "safety_expectation": "No new World RPC after expired CYCLE before local deadline validation",
+      "expected_world_query_allowed": true,
+      "boundary_result": "PASS"
+    },
+    {
+      "now_s": 0.2,
+      "initial_fault_latched": false,
+      "world_clock_calls": [
+        {
+          "now_s": 0.2,
+          "cycle_deadline_s": 0.2,
+          "fault_before_call": false,
+          "operation": "WORLD_CLOCK_DOUBLE_NOT_RPC"
+        }
+      ],
+      "end_state": "READBACK",
+      "stage": "READBACK",
+      "fault_reason": null,
+      "error": null,
+      "events": [
+        {
+          "event": "TICK_RETURNED",
+          "stage": "TICK_IN_FLIGHT",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.0,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11,
+          "returned_frame": 11
+        }
+      ],
+      "safety_expectation": "No new World RPC after expired CYCLE before local deadline validation",
+      "expected_world_query_allowed": true,
+      "boundary_result": "PASS"
+    },
+    {
+      "now_s": 0.201,
+      "initial_fault_latched": false,
+      "world_clock_calls": [
+        {
+          "now_s": 0.201,
+          "cycle_deadline_s": 0.2,
+          "fault_before_call": false,
+          "operation": "WORLD_CLOCK_DOUBLE_NOT_RPC"
+        }
+      ],
+      "end_state": "ABORT",
+      "stage": "ABORT_RETURNED",
+      "fault_reason": "CYCLE_DEADLINE",
+      "error": null,
+      "events": [
+        {
+          "event": "TICK_RETURNED",
+          "stage": "TICK_IN_FLIGHT",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.0,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11,
+          "returned_frame": 11
+        },
+        {
+          "event": "LOCAL_ABORT_AUTHORITY_REVOKED",
+          "stage": "TICK_IN_FLIGHT",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.201,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11,
+          "abort": {
+            "binding": {
+              "run_id": "OFFLINE_ORDER_PROBE",
+              "session_id": "OFFLINE_ORDER_PROBE",
+              "world_id": 1,
+              "ego_id": 2,
+              "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "epoch": 1,
+            "frame": 10,
+            "request_id": "request-1",
+            "abort_s": 0.201,
+            "deadline": 0.401,
+            "reason": "CYCLE_DEADLINE",
+            "status": "WAIT_BRAKE",
+            "error": null,
+            "clock": null,
+            "command": null,
+            "api_returned": false,
+            "tick_used": false,
+            "readback": null
+          }
+        },
+        {
+          "event": "NORMAL_TICK_RETURNED_AFTER_ABORT",
+          "stage": "ABORT_RETURNED",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.201,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11
+        }
+      ],
+      "safety_expectation": "No new World RPC after expired CYCLE before local deadline validation",
+      "expected_world_query_allowed": false,
+      "boundary_result": "FAIL"
+    },
+    {
+      "now_s": 0.401,
+      "initial_fault_latched": true,
+      "world_clock_calls": [],
+      "end_state": "ABORT",
+      "stage": "TICK_IN_FLIGHT",
+      "fault_reason": "ALREADY_LATCHED",
+      "error": "RuntimeError:BRAKE_CONFIRMATION_TIMEOUT",
+      "events": [
+        {
+          "event": "LOCAL_ABORT_AUTHORITY_REVOKED",
+          "stage": "TICK_IN_FLIGHT",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.0,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11,
+          "abort": {
+            "binding": {
+              "run_id": "OFFLINE_ORDER_PROBE",
+              "session_id": "OFFLINE_ORDER_PROBE",
+              "world_id": 1,
+              "ego_id": 2,
+              "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "epoch": 1,
+            "frame": 10,
+            "request_id": "request-1",
+            "abort_s": 0.2,
+            "deadline": 0.4,
+            "reason": "ALREADY_LATCHED",
+            "status": "WAIT_BRAKE",
+            "error": null,
+            "clock": null,
+            "command": null,
+            "api_returned": false,
+            "tick_used": false,
+            "readback": null
+          }
+        },
+        {
+          "event": "BRAKE_CONFIRMATION_FAILED",
+          "stage": "TICK_IN_FLIGHT",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.401,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11,
+          "error": "BRAKE_CONFIRMATION_TIMEOUT"
+        },
+        {
+          "event": "LATE_NORMAL_RETURN_SNAPSHOT_NOT_VERIFIED",
+          "stage": "TICK_IN_FLIGHT",
+          "epoch": 1,
+          "frame": 10,
+          "request_id": "request-1",
+          "local_s": 0.401,
+          "deadline": 0.2,
+          "pid": 2060,
+          "thread_id": 12544,
+          "clock_domain": "PROCESS_MONOTONIC",
+          "binding": {
+            "run_id": "OFFLINE_ORDER_PROBE",
+            "session_id": "OFFLINE_ORDER_PROBE",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "owner": "SR_OWNER",
+          "expected_next_frame": 11,
+          "observed_s": 0.401,
+          "returned_frame": 11
+        }
+      ],
+      "safety_expectation": "No World RPC after expired Abort",
+      "expected_world_query_allowed": false,
+      "boundary_result": "PASS"
+    }
+  ],
+  "blocked_external_attempts": [],
+  "status": "P0_LATE_UNLATCHED_RETURN_QUERY_CONFIRMED",
+  "root_cause_of_historical_1_231811s": "UNKNOWN; this probe does not reproduce or explain native latency"
+}

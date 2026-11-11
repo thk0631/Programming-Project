@@ -1,0 +1,49 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-f01-live-entry/run_offline_checks.py",
+    "regression-06",
+    "test_f01_live_entry.EntryTests.test_final_assessor_requires_f01_and_external_cleanup",
+    "test_scenario_endpoint_live_entry.LiveBoundaryTests.test_finalization_requires_actual_motion_hold_and_external_cleanup",
+    "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+    "test_f01_official_flow.OfficialTests.test_complete",
+    "test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination",
+    "test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete"
+  ],
+  "tests_run": 6,
+  "success": true,
+  "elapsed_wall_s": 12.796000000002095,
+  "outcomes": [
+    {
+      "test": "test_f01_live_entry.EntryTests.test_final_assessor_requires_f01_and_external_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_endpoint_live_entry.LiveBoundaryTests.test_finalization_requires_actual_motion_hold_and_external_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS"
+    },
+    {
+      "test": "test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": [],
+  "test_p1ae_sensor_flow": []
+}

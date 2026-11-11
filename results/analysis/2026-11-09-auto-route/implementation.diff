@@ -1,0 +1,536 @@
+--- before/src/autonomy/adapters/generated_route.py
++++ after/src/autonomy/adapters/generated_route.py
+@@ -0,0 +1,191 @@
++"""Saved Town02 -> CARLA GlobalRoutePlanner -> canonical plain route document.
++
++Only Map/Waypoint geometry is used. No Client, World, Actor, tick or controller.
++Navigation's existing A* is reused; lane-change graph edges are never built.
++"""
++import copy
++import hashlib
++import math
++from pathlib import Path
++
++from ..scenario_turns import digest
++from .m3_signal_route import canonical_signal_target
++from .m3_urban_route import validate_urban_route
++from .route_map_validation import POSITION_TOLERANCE_M
++
++TOWN02_SHA256='953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d'
++POLICY=dict(version='saved-map-lane-follow-v1',sampling_m=.5,lane_changes=False,
++    maximum_points=2401,projection_tolerance_m=POSITION_TOLERANCE_M,
++    heading_tolerance_rad=.2,start_goal_junctions=False)
++
++
++class SavedMapRouter:
++    def __init__(self,xodr_path,*,expected_sha256):
++        raw=Path(xodr_path).read_bytes()
++        if expected_sha256!=TOWN02_SHA256 or hashlib.sha256(raw).hexdigest()!=expected_sha256:
++            raise ValueError('AUTO_ROUTE_MAP_HASH_MISMATCH')
++        import carla
++        self.api=carla
++        self.map=carla.Map('Town02',raw.decode('utf8'))
++        self.sha256=expected_sha256
++
++    def address(self,road_id,lane_id,s):
++        """Resolve an explicit map address to plain input coordinates/direction."""
++        w=self.map.get_waypoint_xodr(road_id,lane_id,s)
++        if w is None:raise ValueError('AUTO_ROUTE_ADDRESS_NOT_FOUND')
++        t=w.transform
++        return dict(x_m=t.location.x,y_m=-t.location.y,z_m=t.location.z,
++                    yaw_rad=math.remainder(-math.radians(t.rotation.yaw),2*math.pi))
++
++    def _endpoint(self,value):
++        if (type(value) is not dict or set(value)!={'x_m','y_m','z_m','yaw_rad'}
++                or any(type(v) not in (int,float) or not math.isfinite(v) for v in value.values())):
++            raise ValueError('AUTO_ROUTE_EXPLICIT_FINITE_POSE_REQUIRED')
++        loc=self.api.Location(x=value['x_m'],y=-value['y_m'],z=value['z_m'])
++        w=self.map.get_waypoint(loc,project_to_road=False,lane_type=self.api.LaneType.Driving)
++        if w is None:raise ValueError('AUTO_ROUTE_OFF_ROAD')
++        error=w.transform.location.distance(loc)
++        heading=math.remainder(value['yaw_rad']+math.radians(w.transform.rotation.yaw),2*math.pi)
++        if w.is_junction:raise ValueError('AUTO_ROUTE_AMBIGUOUS_JUNCTION_ENDPOINT')
++        if error>POSITION_TOLERANCE_M:raise ValueError('AUTO_ROUTE_PROJECTION_OUT_OF_TOLERANCE')
++        if abs(heading)>POLICY['heading_tolerance_rad']:raise ValueError('AUTO_ROUTE_WRONG_DIRECTION')
++        return w,dict(requested=copy.deepcopy(value),canonical=self.address(w.road_id,w.lane_id,w.s),
++            address=[w.road_id,w.section_id,w.lane_id,w.s],projection_error_m=error,heading_error_rad=heading)
++
++    @staticmethod
++    def trace_corridor(trace):
++        corridor=[]
++        for w,option in trace:
++            name=option.name
++            if name not in ('LANEFOLLOW','STRAIGHT','LEFT','RIGHT'):
++                raise ValueError('AUTO_ROUTE_UNSUPPORTED_MANEUVER:'+name)
++            key=(w.road_id,w.lane_id,w.junction_id)
++            if not corridor or corridor[-1]!=key:corridor.append(key)
++        if not corridor or len(corridor)!=len(set(corridor)):
++            raise ValueError('AUTO_ROUTE_REPEATED_OR_EMPTY_CORRIDOR')
++        return corridor
++
++    def generate(self,start,goal,*,allow_lane_changes=False):
++        if allow_lane_changes is not False:raise ValueError('AUTO_ROUTE_LANE_CHANGE_UNSUPPORTED')
++        a,ap=self._endpoint(start);b,bp=self._endpoint(goal)
++        try:
++            from agents.navigation.global_route_planner import GlobalRoutePlanner
++        except ImportError as exc:
++            raise RuntimeError('AUTO_ROUTE_PLANNER_DEPENDENCY_MISSING:'+str(exc)) from exc
++        class LaneFollowingPlanner(GlobalRoutePlanner):
++            def _lane_change_link(self):pass
++        planner=LaneFollowingPlanner(self.map,POLICY['sampling_m'])
++        try:trace=planner.trace_route(a.transform.location,b.transform.location)
++        except Exception as exc:
++            if type(exc).__name__ in ('NetworkXNoPath','NodeNotFound'):
++                raise ValueError('AUTO_ROUTE_NO_PATH') from exc
++            raise
++        corridor=self.trace_corridor(trace)
++        document=self._sample(a,b,ap,bp,corridor)
++        document['planner']=dict(name='CARLA 0.9.16 GlobalRoutePlanner',
++            source_sha256=hashlib.sha256(Path(__import__('inspect').getfile(GlobalRoutePlanner)).read_bytes()).hexdigest(),
++            trace_options=[option.name for _,option in trace])
++        document['generation_sha256']=digest(document)
++        return document
++
++    def _sample(self,a,b,ap,bp,corridor):
++        """Canonical resampling only; never infer/search a missing corridor."""
++        rows=[];advances=[];w=a;index=0
++        key=lambda v:(v.road_id,v.lane_id,v.junction_id)
++        if key(a)!=corridor[0] or key(b)!=corridor[-1]:raise ValueError('AUTO_ROUTE_TRACE_ENDPOINT_MISMATCH')
++        for _ in range(POLICY['maximum_points']):
++            rows.append(dict(road_id=w.road_id,lane_id=w.lane_id,s=w.s,junction_id=w.junction_id))
++            if key(w)==key(b) and abs(w.s-b.s)<1e-5:break
++            step=POLICY['sampling_m']
++            if index==len(corridor)-1:
++                dx=b.transform.location.x-w.transform.location.x;dy=b.transform.location.y-w.transform.location.y
++                f=w.transform.get_forward_vector()
++                if dx*f.x+dy*f.y<=0:raise ValueError('AUTO_ROUTE_GOAL_BEHIND_OR_UNREACHABLE')
++                step=min(step,abs(b.s-w.s))
++            choices=[v for v in w.next(step) if key(v) in corridor[index:index+2]]
++            if len(choices)!=1:raise ValueError('AUTO_ROUTE_NO_UNIQUE_FORWARD_SUCCESSOR')
++            n=choices[0]
++            if key(n)!=key(w):index+=1
++            if key(n)!=corridor[index]:raise ValueError('AUTO_ROUTE_CORRIDOR_ORDER')
++            advances.append(step);w=n
++        else:raise ValueError('AUTO_ROUTE_FINITE_POINT_BUDGET_EXCEEDED')
++        d=canonical_signal_target(self.map,dict(route=rows))
++        for i,p in enumerate(d['route']):
++            p.update(junction_id=rows[i]['junction_id'],advance_m=0. if i==0 else advances[i-1])
++        if len(d['route'])<3:raise ValueError('AUTO_ROUTE_TOO_SHORT')
++        d.update(map='Town02',xodr_sha256=self.sha256,approved_corridor=[list(x) for x in corridor],
++            endpoint_address=[w.road_id,w.lane_id,d['route'][-1]['s']],generation_policy=copy.deepcopy(POLICY),
++            inputs=dict(start=ap,goal=bp),signal_coverage='UNBOUND_NOT_SIGNAL_FREE',
++            status='GEOMETRY_ONLY_NOT_ACTUAL_READY')
++        from ..scenario_endpoint import COORDINATES
++        d['coordinate_system']=COORDINATES
++        d['length_m']=sum(math.hypot(q['x_m']-p['x_m'],q['y_m']-p['y_m']) for p,q in zip(d['route'],d['route'][1:]))
++        validate_urban_route(self.map,d)
++        end=d['route'][-1];target=bp['requested']
++        if math.dist([end[k] for k in ('x_m','y_m','z_m')],[target[k] for k in ('x_m','y_m','z_m')])>POSITION_TOLERANCE_M:
++            raise ValueError('AUTO_ROUTE_GOAL_ERROR')
++        return d
++
++    def verify(self,document):
++        d=copy.deepcopy(document);saved=d.pop('generation_sha256',None)
++        if (saved!=digest(d) or d.get('map')!='Town02' or d.get('xodr_sha256')!=self.sha256
++                or d.get('generation_policy')!=POLICY):raise ValueError('AUTO_ROUTE_DOCUMENT_CHANGED')
++        planner=d.get('planner')
++        if planner is not None:
++            if planner.get('name')!='CARLA 0.9.16 GlobalRoutePlanner':
++                raise ValueError('AUTO_ROUTE_GENERATOR_NOT_BOUND')
++            if not planner.get('trace_options') or any(v not in ('LANEFOLLOW','STRAIGHT','LEFT','RIGHT') for v in planner['trace_options']):
++                raise ValueError('AUTO_ROUTE_LANE_CHANGE_UNSUPPORTED')
++        elif d.get('origin')!='EXPLICIT_CORRIDOR_CANONICAL_STAGE_ONLY':
++            raise ValueError('AUTO_ROUTE_ORIGIN_REQUIRED')
++        for label in ('start','goal'):
++            _,proof=self._endpoint(d['inputs'][label]['requested'])
++            if proof!=d['inputs'][label]:raise ValueError('AUTO_ROUTE_INPUT_BINDING')
++        validate_urban_route(self.map,d)
++        for point,label in ((d['route'][0],'start'),(d['route'][-1],'goal')):
++            target=d['inputs'][label]['requested']
++            if math.dist([point[k] for k in ('x_m','y_m','z_m')],[target[k] for k in ('x_m','y_m','z_m')])>POSITION_TOLERANCE_M:
++                raise ValueError('AUTO_ROUTE_ENDPOINT_ERROR')
++        from ..scenario_endpoint import COORDINATES
++        length=sum(math.hypot(q['x_m']-p['x_m'],q['y_m']-p['y_m']) for p,q in zip(d['route'],d['route'][1:]))
++        if d.get('coordinate_system')!=COORDINATES or d.get('length_m')!=length:
++            raise ValueError('AUTO_ROUTE_COORDINATES_OR_LENGTH')
++
++    def prepare(self,document,*,stationary_actor,vehicle_config,signal_plan,signal_coverage):
++        """Validate this selected map route, then reuse P1D's common mechanics.
++
++        A canonical-stage document is allowed for explicit OFFLINE integration
++        testing, and keeps its origin in the binding. It is never a claim that
++        GlobalRoutePlanner executed. generate() emits planner provenance.
++        """
++        from ..scenario_turns import PreparedMapRoute
++        self.verify(document)
++        return PreparedMapRoute(document=document,stationary_actor=stationary_actor,
++            vehicle_config=vehicle_config,signal_plan=signal_plan,signal_coverage=signal_coverage)
++
++
++def load_selected_map_route(xodr_path,selected):
++    """Reconstruct independent peer/core plans from one explicit plain selection.
++
++    No default route, signal-free fallback, or actual activation is supplied.
++    Each receiver validates its own saved map before building its own plan.
++    """
++    from ..route import Route
++    from ..types import Point,Signal
++    from ..m3_raw import FrontSensorConfig,SensorMount,RgbSpec
++    from ..m3_signal import ColorPolicy
++    from ..scenario_signal import PreparedSignalPlan,PROFILE as SIGNAL
++    d=copy.deepcopy(selected)
++    if d.get('signal_coverage')!='SYNTHETIC_OFFLINE_BOUND':
++        raise ValueError('MAP_ROUTE_SIGNAL_BINDING_REQUIRED')
++    document=d['document']
++    router=SavedMapRouter(xodr_path,expected_sha256=document['xodr_sha256'])
++    router.verify(document)
++    route=Route([Point(p['x_m'],p['y_m'],p['z_m']) for p in document['route']])
++    c=d['camera'];m=c.pop('mounting');size=c.pop('spec')
++    camera=FrontSensorConfig(**c,mounting=SensorMount(tuple(m['translation_m']),tuple(m['rotation_deg'])),spec=RgbSpec(**size))
++    policy=d['policy'];policy['bands']=tuple((Signal(s),lo,hi) for s,lo,hi in policy['bands'])
++    signal=PreparedSignalPlan(profile=SIGNAL,route=route,route_points=document['route'],bindings=d['signals'],
++        camera=camera,policy=ColorPolicy(**policy),front_m=d['front_m'])
++    return router.prepare(document,stationary_actor=d['monitor'],vehicle_config=d['vehicle_config'],
++        signal_plan=signal,signal_coverage=d['signal_coverage'])
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ after/src/autonomy/adapters/scenario_bridge.py
+@@ -138,8 +138,8 @@
+         if bool(prepared_route is not None and prepared_route.config.get('turn_profile'))!=(turn_plan is not None):
+             raise ValueError('TURN_CORE_OPT_IN_REQUIRED')
+         if turn_plan is not None:
+-            from ..scenario_turns import PreparedTurnPlan
+-            if (type(turn_plan) is not PreparedTurnPlan or turn_plan.prepared is not prepared_route
++            from ..scenario_turns import PreparedTurnPlan,PreparedMapRoute
++            if (type(turn_plan) not in (PreparedTurnPlan,PreparedMapRoute) or turn_plan.prepared is not prepared_route
+                     or turn_plan.signal_plan is not signal_plan):raise ValueError('TURN_CORE_SCOPE')
+             turn_plan.verify_integrity()
+         self.signal_owner=None
+--- before/src/autonomy/adapters/scenario_dds.py
++++ after/src/autonomy/adapters/scenario_dds.py
+@@ -360,8 +360,8 @@
+         self.signal_plan=signal_plan
+         self.turn_plan=turn_plan
+         if turn_plan is not None:
+-            from ..scenario_turns import PreparedTurnPlan
+-            if (type(turn_plan) is not PreparedTurnPlan or not self.offline_only
++            from ..scenario_turns import PreparedTurnPlan,PreparedMapRoute
++            if (type(turn_plan) not in (PreparedTurnPlan,PreparedMapRoute) or not self.offline_only
+                     or turn_plan.signal_plan is not signal_plan
+                     or turn_plan.prepared.binding.config_sha256!=binding.core_config_sha256
+                     or any(getattr(self.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))):
+--- before/src/autonomy/m3_follow.py
++++ after/src/autonomy/m3_follow.py
+@@ -83,8 +83,8 @@
+         driving=driving_observation is not None
+         endpoint=prepared_route is not None
+         if turn_plan is not None:
+-            from .scenario_turns import PreparedTurnPlan
+-            if type(turn_plan) is not PreparedTurnPlan or turn_plan.prepared is not prepared_route:
++            from .scenario_turns import PreparedTurnPlan,PreparedMapRoute
++            if type(turn_plan) not in (PreparedTurnPlan,PreparedMapRoute) or turn_plan.prepared is not prepared_route:
+                 raise ValueError('TURN_FOLLOW_SCOPE')
+             self.hint=turn_plan.proof(ego,clock)['segment']
+         if signal_owner is not None:
+--- before/src/autonomy/ros2_contract.py
++++ after/src/autonomy/ros2_contract.py
+@@ -334,7 +334,7 @@
+     signals: SignalInput
+ 
+ 
+-from .scenario_turns import TurnBinding, SCHEMA as TURN_SCHEMA, validate_binding as validate_turn_binding
++from .scenario_turns import TurnBinding, SCHEMA as TURN_SCHEMA, MAP_SCHEMA, MAP_PROFILE, validate_binding as validate_turn_binding
+ @dataclass(frozen=True)
+ class ScenarioTurnRequest(ScenarioRequest):
+     selection: type(None)
+@@ -568,7 +568,7 @@
+ 
+ 
+ def scenario_schema(request):
+-    if type(request) is ScenarioTurnRequest:return TURN_SCHEMA
++    if type(request) is ScenarioTurnRequest:return MAP_SCHEMA if request.turns.profile==MAP_PROFILE else TURN_SCHEMA
+     if type(request) is ScenarioSignalRequest:return SIGNAL_SCHEMA
+     if type(request) is ScenarioEndpointRequest:return ENDPOINT_SCHEMA
+     if type(request) is ScenarioDrivingRequest:return DRIVING_SCHEMA
+@@ -595,9 +595,10 @@
+     envelope=json.loads(text,object_pairs_hook=_unique)
+     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+     schema=envelope.get('schema')
+-    cls={TURN_SCHEMA:ScenarioTurnRequest,SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
++    cls={MAP_SCHEMA:ScenarioTurnRequest,TURN_SCHEMA:ScenarioTurnRequest,SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
++    if scenario_schema(value)!=schema:raise ValueError('SCENARIO_PROFILE_SCHEMA_MISMATCH')
+     if value.binding != expected_binding:
+         raise ValueError('scenario binding mismatch')
+     return value
+--- before/src/autonomy/scenario_turns.py
++++ after/src/autonomy/scenario_turns.py
+@@ -17,6 +17,8 @@
+ from .scenario_endpoint import PreparedEndpoint, EndpointRouteBinding, PROFILE as ENDPOINT, COORDINATES
+ 
+ SCHEMA = 'autonomy.scenario.prepared_turn.v1'
++MAP_SCHEMA = 'autonomy.scenario.prepared_map_route.v1'
++MAP_PROFILE = 'remote_prepared_map_route_v1'
+ PROFILES = {'remote_prepared_left_v1': 'LEFT', 'remote_prepared_right_v1': 'RIGHT'}
+ 
+ 
+@@ -34,10 +36,11 @@
+ 
+ 
+ def validate_binding(value, endpoint, signals):
+-    if (type(value) is not TurnBinding or value.profile not in PROFILES or value.coordinates != COORDINATES
++    if (type(value) is not TurnBinding or value.profile not in (*PROFILES,MAP_PROFILE) or value.coordinates != COORDINATES
+             or value.route_sha256 != endpoint.route_sha256
+             or value.signal_plan_sha256 != (signals.plan_sha256 if signals is not None else None)):
+         raise ValueError('TURN_REQUEST_BINDING')
++    if value.profile==MAP_PROFILE and signals is None:raise ValueError('MAP_ROUTE_SIGNAL_BINDING_REQUIRED')
+     for h in (value.plan_sha256, value.route_sha256):
+         if len(h) != 64 or any(c not in '0123456789abcdef' for c in h):raise ValueError('TURN_HASH')
+ 
+@@ -45,9 +48,12 @@
+ class PreparedTurnPlan:
+     def __init__(self, *, profile, document, stationary_actor, vehicle_config, signal_plan=None,
+                  evidence='SYNTHETIC_FIXTURE_NOT_MAP'):
+-        from .m3_urban import curvature_profile
+         if profile not in PROFILES or document.get('turn') != PROFILES[profile] or document.get('map') != 'Town02':
+             raise ValueError('TURN_EXPLICIT_ROUTE_SELECTION')
++        self._initialize(profile,document,stationary_actor,vehicle_config,signal_plan,evidence)
++
++    def _initialize(self,profile,document,stationary_actor,vehicle_config,signal_plan,evidence):
++        from .m3_urban import curvature_profile
+         if signal_plan is not None:signal_plan.verify_integrity()
+         self.document = copy.deepcopy(document)
+         points = self.document['route']
+@@ -70,7 +76,7 @@
+         if len(points)<3 or observed!=corridor or len({tuple(x) for x in corridor})!=len(corridor):
+             raise ValueError('TURN_CORRIDOR_ORDER')
+         angle=sum(math.remainder(b['yaw_rad']-a['yaw_rad'],2*math.pi) for a,b in zip(points,points[1:]))
+-        if not .2 < angle*(1 if document['turn']=='LEFT' else -1) < math.pi:
++        if profile in PROFILES and not .2 < angle*(1 if document['turn']=='LEFT' else -1) < math.pi:
+             raise ValueError('TURN_DIRECTION_MISMATCH')
+         self.route=signal_plan.route if signal_plan is not None else Route([Point(p['x_m'],p['y_m'],p['z_m']) for p in points])
+         if self.route.points!=tuple(Point(p['x_m'],p['y_m'],p['z_m']) for p in points):raise ValueError('TURN_SIGNAL_ROUTE')
+@@ -80,7 +86,7 @@
+         raw_hash=digest(self.document)
+         c=copy.deepcopy(vehicle_config)
+         c.update(actual_enabled=False,default_enabled=False,turn_profile=profile,route_sha256=raw_hash,
+-                 requested_speed_mps=20/3.6,route_id='p1d-'+profile,coordinate_system=COORDINATES)
++                 requested_speed_mps=20/3.6,route_id=('map-route-' if profile==MAP_PROFILE else 'p1d-')+profile,coordinate_system=COORDINATES)
+         for k in ('road_id','lane_id','first_point','last_point','stationary_actor_point','route_file'):c.pop(k,None)
+         self.binding=TurnBinding(profile,digest(dict(document=self.document,config=c,monitor=stationary_actor,
+             signal_plan=signal_plan.sha256 if signal_plan is not None else None,evidence=evidence)),raw_hash,COORDINATES,
+@@ -152,6 +158,32 @@
+             if abs(local_y)>1e-7 and command.steer*local_y<=0:raise ValueError('TURN_WRONG_STEERING_DIRECTION')
+ 
+ 
++class PreparedMapRoute(PreparedTurnPlan):
++    """Explicit offline common route contract; map validation stays in adapter.
++
++    Supports multiple lane-follow/connector segments without claiming that
++    missing signal geometry means signal-free. This is not actual authority.
++    """
++    def __init__(self, *, document, stationary_actor, vehicle_config, signal_plan,
++                 signal_coverage):
++        if (document.get('map')!='Town02' or not document.get('xodr_sha256')
++                or signal_coverage!='SYNTHETIC_OFFLINE_BOUND' or signal_plan is None):
++            raise ValueError('MAP_ROUTE_SIGNAL_BINDING_REQUIRED')
++        if vehicle_config.get('window_s')!=120. or vehicle_config.get('dt_s')!=.05:
++            raise ValueError('MAP_ROUTE_FINITE_WINDOW_REQUIRED')
++        self._initialize(MAP_PROFILE,document,stationary_actor,vehicle_config,signal_plan,
++                         'SAVED_MAP_GEOMETRY_SYNTHETIC_SIGNAL_BINDING_NOT_ACTUAL')
++        # A necessary lower bound, not a promise of completion within 120 s.
++        minimum=sum(d/min(20/3.6,a,b) for d,a,b in zip(self.route.lengths,self.caps,self.caps[1:]))
++        if minimum+self.prepared.config['stop_hold_s']>=120.:
++            raise ValueError('MAP_ROUTE_CANNOT_FIT_FINITE_WINDOW')
++
++    def constrain(self,world,target,clock):
++        # Multiple turns can cancel signed yaw; that never validates curved lead metrics.
++        if world.lead is not None and world.lead.exists:raise ValueError('MAP_ROUTE_LEAD_UNSUPPORTED')
++        return super().constrain(world,target,clock)
++
++
+ def load_turn_plan(root, *, profile, stationary_actor, signal_plan=None):
+     root=Path(root);c=json.loads((root/'config/scenarios/remote_prepared_turns_v1.json').read_bytes())
+     if c['default_enabled'] is not False or c['actual_enabled'] is not False or profile not in PROFILES:
+--- before/tests/test_generated_route.py
++++ after/tests/test_generated_route.py
+@@ -0,0 +1,162 @@
++"""Saved Map is real; external sensors/World/Bus are prescribed doubles.
++
++CanonicalStageTests explicitly use a provided corridor, NOT an A* result.
++PlannerAcceptanceTests separately require the installed real GlobalRoutePlanner.
++"""
++from dataclasses import asdict,replace
++import copy
++import json
++import math
++from pathlib import Path
++from types import SimpleNamespace as NS
++import unittest
++from unittest.mock import patch
++
++from autonomy.adapters.generated_route import SavedMapRouter,TOWN02_SHA256,POLICY,load_selected_map_route
++from autonomy.scenario_turns import digest,MAP_PROFILE,MAP_SCHEMA,SCHEMA,PreparedMapRoute
++from autonomy.scenario_signal import PreparedSignalPlan,PROFILE as SIGNAL
++from autonomy.route import Route
++from autonomy.types import Point,Signal
++from autonomy.m3_raw import FrontSensorConfig,SensorMount,RgbSpec
++from autonomy.m3_signal import ColorPolicy
++from autonomy.m3_urban_ego import project_static
++import test_p1d_sensor_flow as flow
++import test_scenario_signal as signals
++
++ROOT=Path(__file__).resolve().parents[1]
++XODR=ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-82/package/_references/Town02.xodr'
++EVIDENCE=[]
++CASES={
++    'LEFT':((5,1,63.),(8,1,5.),[(5,1,-1),(224,1,188),(8,1,-1)]),
++    'STRAIGHT':((12,-1,10.),(12,-1,40.),[(12,-1,-1)]),
++}
++
++def router():return SavedMapRouter(XODR,expected_sha256=TOWN02_SHA256)
++
++def canonical_stage(name):
++    r=router();start,goal,corridor=CASES[name]
++    a,ap=r._endpoint(r.address(*start));b,bp=r._endpoint(r.address(*goal))
++    d=r._sample(a,b,ap,bp,corridor)
++    d['origin']='EXPLICIT_CORRIDOR_CANONICAL_STAGE_ONLY'
++    d['generation_sha256']=digest(d)
++    r.verify(d)
++    return d
++
++def spec(d,session):
++    route=Route([Point(p['x_m'],p['y_m'],p['z_m']) for p in d['route']])
++    last=d['route'][-1]
++    monitor={**last,'x_m':last['x_m']+30*math.cos(last['yaw_rad']),'y_m':last['y_m']+30*math.sin(last['yaw_rad'])}
++    old=signals.make_plan()
++    camera=replace(old.camera,sensor_id=session+'-rgb',reference=session+'-camera',
++        parent_ego_reference=session+'-hero',spec=RgbSpec(1280,720,90.))
++    bindings=[]
++    for ident,stop_s,activate in [('fixture-A',4.4,0.),('fixture-B',route.length-8.,route.length-18.)]:
++        stop=route.at(stop_s);row=d['route'][project_static(route,stop).segment];lamp=route.at(stop_s+6.)
++        bindings.append(dict(identity=ident,activate_s=activate,stop_s=stop_s,target=dict(
++            road=row['road_id'],lane=row['lane_id'],stop_world=[stop.x_m,-stop.y_m,stop.z_m],
++            lamp_world_points=[[lamp.x_m+dx,-lamp.y_m+dy,z] for dx in (-.3,.3) for dy in (-.3,.3) for z in (2.8,4.)])))
++    return dict(document=d,monitor=monitor,camera=asdict(camera),policy=asdict(old.policy),signals=bindings,front_m=2.44,
++        signal_coverage='SYNTHETIC_OFFLINE_BOUND',
++        vehicle_config=json.loads((ROOT/'config/scenarios/remote_prepared_endpoint_v1.json').read_bytes()))
++
++def restore(wire):
++    return load_selected_map_route(XODR,json.loads(wire))
++
++class CanonicalStageTests(unittest.TestCase):
++    def test_canonical_inputs_geometry_repeat_and_goal_change(self):
++        a=canonical_stage('LEFT');self.assertEqual(a,canonical_stage('LEFT'))
++        p=restore(json.dumps(spec(a,'offline-map-repeat')))
++        self.assertEqual(MAP_PROFILE,p.profile);self.assertGreater(p.yaw_change,.2)
++        r=router();first,ap=r._endpoint(r.address(5,1,63));last,bp=r._endpoint(r.address(8,1,8))
++        b=r._sample(first,last,ap,bp,CASES['LEFT'][2])
++        self.assertNotEqual(a['route'][-1],b['route'][-1]);self.assertNotEqual(a['length_m'],b['length_m'])
++        self.assertEqual('UNBOUND_NOT_SIGNAL_FREE',a['signal_coverage'])
++        self.assertLessEqual(a['inputs']['goal']['projection_error_m'],.15)
++
++    def test_negative_inputs_map_direction_junction_lane_change_and_disconnection(self):
++        r=router();start=r.address(12,-1,10);goal=r.address(12,-1,40)
++        with self.assertRaisesRegex(ValueError,'MAP_HASH'):SavedMapRouter(XODR,expected_sha256='0'*64)
++        for value,reason in (({**start,'x_m':1e8},'OFF_ROAD'),({**start,'z_m':5.},'PROJECTION'),
++                             ({**start,'yaw_rad':start['yaw_rad']+math.pi},'WRONG_DIRECTION'),
++                             ({**start,'x_m':float('nan')},'FINITE_POSE'),
++                             (r.address(224,1,5.),'AMBIGUOUS_JUNCTION')):
++            with self.subTest(reason=reason),self.assertRaisesRegex(ValueError,reason):r._endpoint(value)
++        with self.assertRaisesRegex(ValueError,'LANE_CHANGE'):r.generate(start,goal,allow_lane_changes=True)
++        with self.assertRaisesRegex(ValueError,'UNSUPPORTED_MANEUVER'):
++            r.trace_corridor([(NS(),NS(name='CHANGELANELEFT'))])
++        a,ap=r._endpoint(goal);b,bp=r._endpoint(start)
++        with self.assertRaisesRegex(ValueError,'BEHIND'):r._sample(a,b,ap,bp,[(12,-1,-1)])
++        a,ap=r._endpoint(r.address(5,1,63));b,bp=r._endpoint(r.address(8,1,5))
++        with self.assertRaisesRegex(ValueError,'NO_UNIQUE_FORWARD'):r._sample(a,b,ap,bp,[(5,1,-1),(8,1,-1)])
++
++    def test_content_changes_unbound_signal_and_finite_window_rejected(self):
++        d=canonical_stage('LEFT');r=router();s=spec(d,'offline-map-mutation')
++        for key in ('length_m','xodr_sha256'):
++            bad=copy.deepcopy(d);bad[key]=0
++            with self.assertRaises(ValueError):r.verify(bad)
++        bad=copy.deepcopy(d);bad['route'][20]['x_m']+=1;bad.pop('generation_sha256');bad['generation_sha256']=digest(bad)
++        with self.assertRaises(ValueError):r.verify(bad)
++        with self.assertRaisesRegex(ValueError,'SIGNAL_BINDING'):
++            r.prepare(d,stationary_actor=s['monitor'],vehicle_config=s['vehicle_config'],signal_plan=None,signal_coverage='UNBOUND')
++        for window in (float('inf'),121.,0.):
++            q=copy.deepcopy(s);q['vehicle_config']['window_s']=window
++            with self.assertRaisesRegex(ValueError,'FINITE_WINDOW'):restore(json.dumps(q))
++        # Conservative travel lower bound must reject an impossible budget.
++        import autonomy.m3_urban as urban
++        real=urban.curvature_profile
++        with patch.object(urban,'curvature_profile',lambda *a,**k:[.01]*len(a[0].points)):
++            with self.assertRaisesRegex(ValueError,'CANNOT_FIT'):restore(json.dumps(s))
++        p=restore(json.dumps(s));p.document['inputs']['goal']['requested']['x_m']+=1
++        with self.assertRaisesRegex(ValueError,'CONTENT_CHANGED'):p.verify_integrity()
++
++    def test_distinct_straight_factory_core_and_schema_binding(self):
++        from autonomy.ros2_contract import decode_scenario_request,encode_scenario_request
++        wire=json.dumps(spec(canonical_stage('STRAIGHT'),'offline-map-straight'))
++        r=flow.Rig('STRAIGHT','offline-map-straight',plan_wire=wire,plan_loader=restore)
++        try:
++            self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
++            self.assertEqual(1,r.boundary.normal_requests)
++            self.assertIsNot(r.plan,r.core_plan);self.assertEqual(r.plan.binding,r.core_plan.binding)
++            self.assertAlmostEqual(0.,r.plan.yaw_change,places=6)
++            captured=[];submit=r.peer.tracker.submit
++            def capture(request):captured.append(request);return submit(request)
++            r.peer.tracker.submit=capture
++            r.cycle()
++            request=captured[-1]
++            encoded=encode_scenario_request(request);value=json.loads(encoded)
++            self.assertEqual(MAP_SCHEMA,value['schema'])
++            value['schema']=SCHEMA
++            with self.assertRaisesRegex(ValueError,'PROFILE_SCHEMA'):decode_scenario_request(json.dumps(value),r.binding)
++            value=json.loads(encoded);value['payload']['turns']['plan_sha256']='0'*64
++            bad=decode_scenario_request(json.dumps(value),r.binding)
++            core=flow.create_prepared_turn_bridge(restore(wire));core.start()
++            try:
++                with patch.object(core.follow.controller,'step',side_effect=AssertionError('must not step')):
++                    command,detail=core.observe(bad.estimate,None,bad.clock,endpoint=bad.endpoint,signals=bad.signals,turns=bad.turns)
++                self.assertEqual('ABORTED',detail['state']);self.assertEqual('MALFORMED_SENSOR_INPUT',detail['reason'])
++            finally:core.close()
++            EVIDENCE.append(dict(case='STRAIGHT_CANONICAL_STAGE',normal_requests=r.boundary.normal_requests,route_length_m=r.plan.route.length,
++                independent_plan=True,schema=MAP_SCHEMA,generator_executed=False))
++        finally:r.close()
++
++    def test_canonical_left_complete_official_flow(self):
++        # Reuse the exact P1D complete production flow. Only plan input differs.
++        real=flow.Rig;wire=json.dumps(spec(canonical_stage('LEFT'),'offline-map-complete-left'))
++        def selected(direction,session,**kw):
++            return real(direction,'offline-map-complete-left',**kw,plan_wire=wire,plan_loader=restore)
++        with patch.object(flow,'Rig',selected):flow.FlowTests().complete('LEFT')
++        EVIDENCE.append(dict(case='LEFT_CANONICAL_STAGE_COMPLETE',generator_executed=False,
++            production_flow=flow.EVIDENCE[-1]))
++
++class PlannerAcceptanceTests(unittest.TestCase):
++    def test_real_global_planner_straight_left_right_reproducible(self):
++        # Required acceptance: never skip or replace the graph search with a fake.
++        r=router()
++        pairs=[('STRAIGHT',(12,-1,10),(12,-1,40)),('LEFT',(5,1,63),(8,1,5))]
++        right=json.loads((ROOT/'config/scenarios/p1d_right_town02_candidate.json').read_bytes())
++        a,b=right['route'][0],right['route'][-1]
++        pairs.append(('RIGHT',(a['road_id'],a['lane_id'],a['s']),(b['road_id'],b['lane_id'],b['s'])))
++        for name,a,b in pairs:
++            start,goal=r.address(*a),r.address(*b)
++            d=r.generate(start,goal);r.verify(d);self.assertEqual(d,r.generate(start,goal))
++            EVIDENCE.append(dict(case=name,generator_executed=True,document=d))
+--- before/tests/test_p1d_sensor_flow.py
++++ after/tests/test_p1d_sensor_flow.py
+@@ -126,10 +126,12 @@
+ 
+ 
+ class Rig:
+-    def __init__(self,direction='LEFT',session='offline-p1d-left',world_id=17,ego_id=112,base=117,bad=None):
++    def __init__(self,direction='LEFT',session='offline-p1d-left',world_id=17,ego_id=112,base=117,bad=None,
++                 plan_wire=None,plan_loader=restore_plan):
+         self.tmp=tempfile.TemporaryDirectory();self.out=Path(self.tmp.name);self.closed=False
+         self.direction=direction;self.session_id=session;self.worker_stops=0;self.stops=[]
+-        self.wire=json.dumps(plan_spec(direction,session));self.plan=restore_plan(self.wire);self.core_plan=restore_plan(self.wire)
++        self.wire=json.dumps(plan_spec(direction,session)) if plan_wire is None else plan_wire
++        self.plan=plan_loader(self.wire);self.core_plan=plan_loader(self.wire)
+         self.raw=Scene(self.plan,world_id,ego_id,base);self.raw.bad=bad
+         self.binding=endpoint.ScenarioBinding(session,session,world_id,ego_id,self.plan.prepared.binding.config_sha256)
+         self.clock=endpoint.SteadyDouble();self.clock.value=0.

@@ -1,0 +1,274 @@
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ after/src/autonomy/adapters/scenario_sensors.py
+@@ -33,7 +33,7 @@
+     process). This class contains no ML imports and no GT/actor data input.
+     Caller owns backend timeout and cleanup. Live latency remains NOT_RUN.
+     """
+-    def __init__(self, session, configs, backend, route, corners, lane_half_width=2., *, conflict_observer=None):
++    def __init__(self, session, configs, backend, route, corners, lane_half_width=2., *, conflict_observer=None, restart_observer=None):
+         self.camera,self.radar=configs
+         self.backend,self.route,self.corners=backend,route,corners
+         self.lane_half_width=lane_half_width
+@@ -44,6 +44,8 @@
+         self.latest=None;self.count=0
+         # Explicit future M3 opt-in only; all actual M4 callers keep None.
+         self.conflict_observer=conflict_observer
++        self.restart_observer=restart_observer
++        self.restart_observation=None
+         self.conflict_packet=None;self.conflict_binding=None;self.conflict_config=None
+ 
+     def _conflict_detail(self, detection, radar, estimate, clock, rgb=None):
+@@ -73,7 +75,8 @@
+         if estimate.status!='READY':return None,{'status':'EGO_INITIALIZING'}
+         # First READY input is processed, then every other frame (existing stride2).
+         if self.count % 2 and self.latest is not None:
+-            return self.latest,{'status':'REUSED_ORIGINAL_OBSERVATION',
++            restart_detail=self._restart_detail(rgb,radar,estimate,clock,None)
++            return self.latest,{'status':'REUSED_ORIGINAL_OBSERVATION',**restart_detail,
+                 **self._conflict_detail(None,radar,estimate,clock)}
+         backend=self.backend
+         if phase_wait:
+@@ -97,7 +100,14 @@
+         self.latest=select_lead(packet,estimate.ego,self.route,self.radar.mounting,self.corners,
+             lane_half_width_m=self.lane_half_width,clock=clock,max_age_s=.25,minimum_support=6)
+         return self.latest,{'association':row,'detection':asdict(detection),'selection':asdict(self.latest),
++            **self._restart_detail(rgb,radar,estimate,clock,detection),
+             **self._conflict_detail(detection,radar,estimate,clock,rgb)}
++
++    def _restart_detail(self,rgb,radar,estimate,clock,detection):
++        if self.restart_observer is None:return {}
++        # Always use this frame's raw image/radar, never relabel stride2 boxes.
++        self.restart_observation=self.restart_observer.observe(rgb,radar,estimate,clock,detection)
++        return {'restart_observation':self.restart_observation['details']}
+ 
+ 
+ class BorrowedSensorLease:
+--- before/src/autonomy/adapters/restart_observations.py
++++ after/src/autonomy/adapters/restart_observations.py
+@@ -0,0 +1,111 @@
++"""R84 sensor producer: measured corridor visibility, positive obstacles, RGB lamp.
++
++Frustum coverage is NOT unoccluded free space. Sparse radar hit rays and RGB
++boxes cannot certify the unmeasured cells between rays. No CARLA state input.
++"""
++from dataclasses import asdict, replace
++from math import atan2, hypot, radians
++from ..m3_raw import SensorMount, raw_packet_error
++from ..m3_radar_camera import radar_to_camera, polar_to_local, project_camera
++from ..m3_signal import observe_signal, SignalRegion, projected_roi
++from ..m3_signal_shadow import camera_points
++from ..sensor_contract import MeasurementOrigin
++from ..types import Source, finite
++from ..scenario_restart import CorridorEvidence
++
++ZERO = SensorMount((0.,0.,0.),(0.,0.,0.))
++
++
++class RestartObservationProducer:
++    """Own no sensors; optional consumer of the existing same-frame pipeline.
++
++Static floor/lamp geometry is map calibration, never dynamic occupancy truth.
++The supplied lamp association must have a recorded road/lane reference; live
++readback of that static geometry remains a separate precondition for actuation.
++"""
++    def __init__(self, camera, radar, *, lamp_vertices, lamp_reference,
++                 color_policy, ground_z_m, stop_xy, zone_id='road8-upstream',
++                 front_m=2.45, length_m=2., half_width_m=1.25):
++        if (camera.parent_ego_reference != radar.parent_ego_reference or
++                camera.mounting.rotation_deg != (0.,0.,0.) or
++                not lamp_reference or len(lamp_vertices)!=8 or
++                not all(finite(v) for p in lamp_vertices for v in p) or
++                not finite(ground_z_m) or not all(finite(v) and v>0 for v in
++                    (front_m,length_m,half_width_m))):
++            raise ValueError('EXPLICIT_RESTART_SENSOR_GEOMETRY_REQUIRED')
++        self.camera,self.radar=camera,radar
++        self.vertices=tuple(lamp_vertices);self.lamp_reference=lamp_reference
++        self.policy=color_policy;self.ground=ground_z_m;self.stop_xy=stop_xy
++        self.zone=zone_id;self.front=front_m;self.length=length_m;self.half=half_width_m
++
++    def observe(self, rgb, radar, estimate, clock, detection=None):
++        errors=[]
++        for packet,config in ((rgb,self.camera),(radar,self.radar)):
++            e=raw_packet_error(packet,config,clock,max_image_bytes=1280*720*4,max_radar_detections=256)
++            if e:errors.append(str(e))
++            if (packet.stamp.frame!=clock.frame or packet.stamp.timestamp_s!=clock.timestamp_s or
++                    not packet.stamp.fresh(clock.timestamp_s,.1,clock.frame)):
++                errors.append('SAME_FRESH_FRAME_REQUIRED')
++        ego=estimate.ego
++        if (estimate.status!='READY' or not ego.position.valid() or not finite(ego.yaw_rad) or
++                ego.stamp.source not in (Source.DERIVED,Source.SENSOR) or
++                ego.stamp.frame!=clock.frame or ego.stamp.timestamp_s!=clock.timestamp_s or
++                not ego.stamp.valid or len(estimate.origins)!=4):
++            errors.append('SENSOR_EGO_NOT_READY')
++        origins=estimate.origins
++        if (len(origins)!=4 or any(type(o) is not MeasurementOrigin or
++                o.stamp.source is not Source.SENSOR or not o.sensor_id or
++                not o.stamp.fresh(clock.timestamp_s,.1+1e-9,clock.frame) for o in origins)):
++            errors.append('FOUR_SENSOR_ORIGINS_REQUIRED')
++        elif (origins[0].stamp!=origins[1].stamp or origins[2].stamp!=origins[3].stamp or
++              origins[0].stamp.frame!=clock.frame-1 or origins[2].stamp.frame!=clock.frame or
++              origins[2].stamp.timestamp_s!=clock.timestamp_s or
++              origins[0].sensor_id!=origins[2].sensor_id or origins[1].sensor_id!=origins[3].sensor_id or
++              origins[0].sensor_id==origins[1].sensor_id):
++            errors.append('FOUR_SENSOR_ORIGINS_MISMATCH')
++        if errors:raise ValueError(';'.join(errors))
++        # Road8 is level in the stored XODR; retain this assumption explicitly.
++        floor_z=self.ground-ego.position.z_m
++        points=[(self.front+self.length*i/8,self.half*j/4,floor_z)
++                for i in range(9) for j in range(-4,5)]
++        returns=[radar_to_camera(polar_to_local(p),self.radar.mounting,ZERO) for p in radar.detections]
++        fresh_detection=(detection is not None and detection.status=='SUCCESS' and
++                         detection.origin.stamp==rgb.stamp)
++        boxes=tuple(d.bbox_xyxy_px for d in detection.raw_detections if d.confidence>=.1) if fresh_detection else ()
++        cells=[]
++        for point in points:
++            cp=radar_to_camera(point,ZERO,self.camera.mounting);uv=project_camera(cp,self.camera.spec)
++            in_rgb=uv is not None and 0<=uv[0]<rgb.width and 0<=uv[1]<rgb.height
++            rp=radar_to_camera(point,ZERO,self.radar.mounting)
++            in_radar=(rp[0]>0 and abs(atan2(rp[1],rp[0]))<=radians(self.radar.spec.horizontal_fov_deg/2)
++                and abs(atan2(rp[2],hypot(rp[0],rp[1])))<=radians(self.radar.spec.vertical_fov_deg/2)
++                and rp[0]<=self.radar.spec.range_m)
++            overlaps=tuple(k for k,b in enumerate(boxes) if in_rgb and b[0]<=uv[0]<b[2] and b[1]<=uv[1]<b[3])
++            pixel=None
++            if in_rgb and rgb.payload is not None:
++                index=4*(int(uv[1])*rgb.width+int(uv[0]));pixel=tuple(rgb.payload[index:index+3])
++            cells.append(dict(ego_local_floor_xyz=point,pixel_uv=uv,in_rgb_frustum=in_rgb,
++                in_radar_frustum=in_radar,pixel_bgr=pixel,detected_bbox_overlap=overlaps,
++                occupancy='UNKNOWN',reason='OUT_OF_RGB_VIEW' if not in_rgb else
++                    'POSSIBLE_OCCLUSION' if overlaps else 'NO_POSITIVE_DEPTH_OR_ROAD_SURFACE_PROOF'))
++        obstacles=tuple(i for i,p in enumerate(returns) if self.front<=p[0]<=self.front+self.length
++                        and abs(p[1])<=self.half and floor_z+.1<=p[2]<=floor_z+2.)
++        roi=projected_roi(camera_points(self.vertices,ego,self.camera.mounting.translation_m),self.camera.spec)
++        from math import cos,sin
++        # Project static CARLA stop point into sensor-derived forward direction.
++        gap=(self.stop_xy[0]-ego.position.x_m)*cos(ego.yaw_rad)+(-self.stop_xy[1]-ego.position.y_m)*sin(ego.yaw_rad)-self.front
++        signal=observe_signal(rgb,self.camera,SignalRegion(True,True,roi,gap,clock.frame,clock.timestamp_s),clock,self.policy,max_age_s=.1)
++        origin=MeasurementOrigin(rgb.sensor_id,rgb.stamp);ro=MeasurementOrigin(radar.sensor_id,radar.stamp)
++        corridor=CorridorEvidence(self.zone,replace(rgb.stamp,source=Source.DERIVED),origin,ro,
++            False, bool(obstacles or any(c['detected_bbox_overlap'] for c in cells)),False,False,
++            'R84_RGB_RADAR_VISIBILITY_V1',clock.timestamp_s+.1)
++        return dict(corridor=corridor,signal=signal,details=dict(
++            frame=clock.frame,timestamp_s=clock.timestamp_s,source='sensor',
++            rgb_frustum_count=sum(c['in_rgb_frustum'] for c in cells),
++            radar_frustum_count=sum(c['in_radar_frustum'] for c in cells),sample_count=len(cells),
++            cells=cells,obstacle_return_indices=obstacles,radar_return_count=len(returns),
++            status='RISK' if obstacles else 'UNKNOWN',free_space=False,
++            occlusion_status='POSSIBLE_OCCLUSION' if corridor.occluded else 'UNKNOWN',
++            risk_resolved=False,lamp_roi=roi,lamp_reference=self.lamp_reference,
++            signal=asdict(signal),detection_same_frame=fresh_detection,
++            limitation='POSITIVE_OBSTACLES_AND_FRUSTUM_ONLY; UNMEASURED_VOLUME_NOT_CLEAR'))
+--- before/config/scenarios/m4_restart_observation.json
++++ after/config/scenarios/m4_restart_observation.json
+@@ -0,0 +1,63 @@
++{
++  "status": "OFFLINE_CALIBRATION_LIVE_READBACK_REQUIRED",
++  "signal_opendrive_id": "466",
++  "road_id": 8,
++  "lane_id": -1,
++  "map": "Town02",
++  "ground_z_m": 0.0,
++  "stop_xy": [
++    45.85185623168945,
++    210.79385375976562
++  ],
++  "lamp_reference": "historical-road8-lane-1-box; R83 stop466 agreement; NOT live box readback",
++  "lamp_vertices": [
++    [
++      48.17569856165861,
++      203.3151610397628,
++      2.114223
++    ],
++    [
++      48.17569856165861,
++      203.3151610397628,
++      3.335597
++    ],
++    [
++      48.175695438348036,
++      203.765923039752,
++      2.114223
++    ],
++    [
++      48.175695438348036,
++      203.765923039752,
++      3.335597
++    ],
++    [
++      48.452866561651966,
++      203.31516296024802,
++      2.114223
++    ],
++    [
++      48.452866561651966,
++      203.31516296024802,
++      3.335597
++    ],
++    [
++      48.45286343834139,
++      203.76592496023721,
++      2.114223
++    ],
++    [
++      48.45286343834139,
++      203.76592496023721,
++      3.335597
++    ]
++  ],
++  "source": "results/m3/m3-signal-shadow-20260928-prep/signals-static.json",
++  "historical_actor_id_not_reused": 32,
++  "corridor": {
++    "front_m": 2.45,
++    "length_m": 2.0,
++    "half_width_m": 1.25
++  },
++  "color_policy": "config/m3_signal_hsv_temporary.json"
++}--- before/tests/test_restart_observations.py
++++ after/tests/test_restart_observations.py
+@@ -0,0 +1,47 @@
++"""Focused R84 producer tests. Real R83 inputs vs explicitly synthetic variants."""
++from pathlib import Path
++import importlib.util,json,unittest
++from dataclasses import replace
++from autonomy.adapters.scenario_sensors import FrontPipeline
++from autonomy.m3_raw import RadarDetection
++from autonomy.types import Signal,Source
++ROOT=Path(__file__).resolve().parents[1]
++p=ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-84/continuation-01/replay_observations.py'
++spec=importlib.util.spec_from_file_location('r84_replay',p);replay=importlib.util.module_from_spec(spec);spec.loader.exec_module(replay)
++class RestartProducerTests(unittest.TestCase):
++ @classmethod
++ def setUpClass(cls):
++  cls.raw,cls.configs,cls.producer,poses=replay.setup()
++  rows=[json.loads(l) for l in (cls.raw/'sensors/front-observations.jsonl').read_text().splitlines()]
++  cls.args=replay.inputs(rows[-1],cls.configs,poses[116743],cls.raw)
++ def test_saved_frame_red_and_blind_corridor(self):
++  out=self.producer.observe(*self.args)
++  self.assertEqual(Signal.RED,out['signal'].observation.state)
++  self.assertEqual((0,0),(out['details']['rgb_frustum_count'],out['details']['radar_frustum_count']))
++  self.assertFalse(out['corridor'].free_space)
++ def test_empty_detections_and_radar_never_clear(self):
++  rgb,rad,ego,clock,d=self.args
++  out=self.producer.observe(rgb,replace(rad,detections=()),ego,clock,None)
++  self.assertFalse(out['corridor'].free_space);self.assertFalse(out['corridor'].risk_resolved)
++ def test_synthetic_green_is_classified_but_space_still_unknown(self):
++  rgb,rad,ego,clock,d=self.args;roi=self.producer.observe(*self.args)['details']['lamp_roi'];b=bytearray(rgb.payload)
++  for y in range(roi[1],roi[3]):
++   for x in range(roi[0],roi[2]):b[4*(y*rgb.width+x):4*(y*rgb.width+x)+4]=bytes((0,255,0,255))
++  out=self.producer.observe(replace(rgb,payload=bytes(b)),rad,ego,clock,None)
++  self.assertEqual(Signal.GREEN,out['signal'].observation.state);self.assertFalse(out['corridor'].free_space)
++ def test_mismatched_frames_and_gt_pose_rejected(self):
++  rgb,rad,ego,clock,d=self.args
++  with self.assertRaises(ValueError):self.producer.observe(rgb,replace(rad,stamp=replace(rad.stamp,frame=rad.stamp.frame-1)),ego,clock,d)
++  with self.assertRaises(ValueError):self.producer.observe(rgb,rad,replace(ego,ego=replace(ego.ego,stamp=replace(ego.ego.stamp,source=Source.GROUND_TRUTH))),clock,d)
++ def test_positive_near_obstacle(self):
++  rgb,rad,ego,clock,d=self.args
++  out=self.producer.observe(rgb,replace(rad,detections=(RadarDetection(.5,0.,0.,0.),)),ego,clock,d)
++  self.assertEqual('RISK',out['details']['status']);self.assertFalse(out['corridor'].free_space)
++ def test_existing_pipeline_optional_hook_and_no_reused_color(self):
++  p=FrontPipeline.__new__(FrontPipeline);p.restart_observer=None
++  self.assertEqual({},p._restart_detail(*self.args))
++  p.restart_observer=self.producer
++  out=p._restart_detail(*self.args)
++  self.assertEqual(116743,out['restart_observation']['frame'])
++  self.assertFalse(p.restart_observation['corridor'].free_space)
++if __name__=='__main__':unittest.main()

@@ -1,0 +1,1045 @@
+--- before/src/autonomy/scenario_signal.py
++++ after/src/autonomy/scenario_signal.py
+@@ -105,12 +105,27 @@
+                     or self.lanes[p.segment] != (g.road_id, g.lane_id)):
+                 raise ValueError('SIGNAL_STOP_LANE_BINDING')
+         self.camera_sha256 = digest(asdict(camera))
+-        payload=dict(profile=profile, route=[asdict(p) for p in route.points], lanes=self.lanes,
+-            geometry=[asdict(g) for g in self.geometry], camera=asdict(camera), front_m=front_m,
+-            policy=asdict(policy))
++        self.sha256 = digest(self._content_payload())
++
++    def _content_payload(self):
++        payload=dict(profile=PROFILE, route=[asdict(p) for p in self.route.points], lanes=self.lanes,
++            geometry=[asdict(g) for g in self.geometry], camera=asdict(self.camera), front_m=self.front_m,
++            policy=asdict(self.policy))
+         # Preserve historical plans byte-for-byte unless explicitly selected.
+-        if initial_remote_hold:payload['initial_remote_hold']=True
+-        self.sha256 = digest(payload)
++        if self.initial_remote_hold:payload['initial_remote_hold']=True
++        return payload
++
++    def verify_integrity(self):
++        """Check selected content against its original digests without resealing it."""
++        try:
++            valid=(type(self.camera) is FrontSensorConfig and type(self.policy) is ColorPolicy
++                and type(self.initial_remote_hold) is bool
++                and self.camera_sha256==digest(asdict(self.camera))
++                and self.sha256==digest(self._content_payload()))
++        except (AttributeError, TypeError, ValueError, OverflowError) as exc:
++            raise ValueError('SIGNAL_PLAN_CONTENT_CHANGED') from exc
++        if not valid:
++            raise ValueError('SIGNAL_PLAN_CONTENT_CHANGED')
+ 
+     def boundaries(self):
+         return [SignalBoundary(g.identity, g.activate_s, g.stop_s) for g in self.geometry]
+--- before/src/autonomy/scenario_signal_trial.py
++++ after/src/autonomy/scenario_signal_trial.py
+@@ -132,6 +132,7 @@
+ 
+ def require_plan(world,phase,prepared,plan):
+     from .scenario_endpoint import require_scope,require_offline
++    if plan is not None:plan.verify_integrity()
+     if prepared is None or prepared.binding.profile!=PROFILE:
+         require_offline(world,phase);return
+     require_scope(world,phase,prepared)
+--- before/src/autonomy/adapters/scenario_actuation.py
++++ after/src/autonomy/adapters/scenario_actuation.py
+@@ -81,7 +81,7 @@
+         self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop and not self.moving_lead
+         if self.phase_enabled:
+             from .scenario_diagnostic import require_offline_profile
+-            require_offline_profile(phase_brake_profile,world,phase_contract)
++            require_offline_profile(phase_brake_profile,world,phase_contract,moving_lead_plan=getattr(self,'moving_lead_plan',None))
+             if brake_only:raise ValueError('PHASE_BRAKE_ONLY_SELECTION_CONFLICT')
+         if type(enabled) is not bool or not callable(validate_session) or not callable(exclusive_writer_check):
+             raise ValueError('Explicit actuation gate and session/writer validators required')
+--- before/src/autonomy/adapters/scenario_diagnostic.py
++++ after/src/autonomy/adapters/scenario_diagnostic.py
+@@ -7,13 +7,30 @@
+ MODE='PHASE_BRAKE_ONLY'
+ 
+ 
+-def require_offline_profile(profile,world,phase):
++def require_offline_profile(profile,world,phase,*,moving_lead_plan=None):
+     from ..scenario_moving_lead import PROFILE as MOVING_PROFILE
++    if moving_lead_plan is not None and profile!=MOVING_PROFILE:
++        raise ValueError('MOVING_LEAD_PROFILE_PLAN_MISMATCH')
+     if profile==MOVING_PROFILE:
+-        from ..scenario_moving_lead import require_scope,load_moving_lead
++        from ..scenario_moving_lead import require_scope,load_moving_lead,MovingLeadPlan
++        from ..scenario_signal import PreparedSignalPlan
+         from pathlib import Path
+         authority=getattr(phase.guard,'phase_live_authority',None)
+-        plan=load_moving_lead(authority.root if authority else Path(__file__).resolve().parents[3],live=authority is not None)
++        root=authority.root if authority else Path(__file__).resolve().parents[3]
++        if moving_lead_plan is None:
++            plan=load_moving_lead(root,live=authority is not None)
++        else:
++            plan=moving_lead_plan
++            if (type(plan) is not MovingLeadPlan or plan.signal_plan is not None
++                    and type(plan.signal_plan) is not PreparedSignalPlan):
++                raise ValueError('MOVING_LEAD_SELECTED_PLAN')
++            if plan.signal_plan is not None:plan.signal_plan.verify_integrity()
++            # Carry the selected composition through both session and actuator.
++            # Revalidate its canonical config; never drop the signal-plan hash.
++            expected=load_moving_lead(root,signal_plan=plan.signal_plan,live=authority is not None)
++            if (plan.sha256!=expected.sha256 or plan.config!=expected.config
++                    or plan.layout!=expected.layout or plan.route.points!=expected.route.points):
++                raise ValueError('MOVING_LEAD_SELECTED_PLAN')
+         require_scope(world,phase,plan);return
+     from ..scenario_endpoint import PROFILES as ENDPOINT_PROFILES,require_scope
+     if profile in ENDPOINT_PROFILES:
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ after/src/autonomy/adapters/scenario_sensors.py
+@@ -15,6 +15,8 @@
+ from ..sensor_coordinates import MapGeoReference, PlanarMount, PROFILE
+ from ..shadow_profiles import attributes
+ from ..sensor_contract import MeasurementOrigin, SimulationClock
++from ..sensor_binding import (SensorLeaseIdentity, RuntimeSensorBinding,
++                              BoundSensorPacket, bind_front_config, unwrap_sensor_packet)
+ from ..types import Source, Stamp
+ from ..m3_raw import FrontSensorConfig, SensorMount, RgbSpec, RadarSpec
+ from ..m3_sensor_bridge import extract_packet
+@@ -137,11 +139,13 @@
+             require_scope(world,phase,prepared_route);prepared_route.verify(world,phase.binding)
+         self.world,self.ego,self.api=world,ego,carla_api
+         self.session_id=session_id
++        # A phase-enabled lease retains the existing complete wire binding.
++        # Legacy local leases have no invented Run or configuration identity.
++        self.sensor_identity=SensorLeaseIdentity(session_id,world.id,ego.id,
++            getattr(getattr(world,'phase_contract',None),'binding',None))
++        self.sensor_bindings={};self._bound_sensors=[]
+         self.p1c=prepared_route is not None and prepared_route.binding.profile=='remote_route_signal_live10_v1'
+         if self.p1c:
+-            binding=world.phase_contract.binding
+-            if (binding.session_id!=session_id or binding.ego_id!=ego.id or binding.world_id!=world.id
+-                    or ego.get_world().id!=world.id):raise ValueError('P1C_SENSOR_SESSION_WORLD_BINDING')
+             self.signal_runtime_binding=dict(session_id=session_id,world_id=world.id,ego_id=ego.id,
+                 plan_sha256=signal_plan.sha256,logical_ego_reference=signal_plan.camera.parent_ego_reference)
+         self.folder=Path(folder);self.owned=[];self.errors=[];self.closed=False
+@@ -155,6 +159,7 @@
+         snapshot=world.get_snapshot()
+         self.start_clock=SimulationClock(snapshot.timestamp.elapsed_seconds,snapshot.frame)
+         try:
++            self._validate_lease_identity()
+             road_map=world.get_map()
+             geo=MapGeoReference.from_opendrive(road_map.to_opendrive(),map_id=road_map.name,projection=PROFILE)
+             self.provider=SensorEgoProvider(geo,PlanarMount(),TimingPolicy(.1,.1))
+@@ -173,15 +178,16 @@
+                 self.owned.append(sensor)  # Register before checks/listen can fail.
+                 if sensor.parent is None or sensor.parent.id!=ego.id or sensor.type_id!=name:
+                     raise RuntimeError('SENSOR_PARENT_MISMATCH')
+-                if self.p1c and (not sensor.is_alive or sensor.get_world().id!=world.id
++                if (type(sensor.id) is not int or sensor.id<=0 or not sensor.is_alive
++                        or sensor.get_world().id!=world.id or sensor.parent.get_world().id!=world.id
+                         or len({s.id for s in self.owned})!=len(self.owned)):
+-                    raise ValueError('P1C_SENSOR_IDENTITY_OR_DUPLICATE')
++                    raise ValueError('COMMON_SENSOR_IDENTITY_OR_DUPLICATE')
+                 for key,value in attrs.items():
+                     if key not in sensor.attributes or abs(float(sensor.attributes[key])-float(value))>1e-6:
+                         raise RuntimeError('ACTUAL_SENSOR_ATTRIBUTE_MISMATCH:'+key)
+                 self.sensor_manifest.append({'kind':kind,'id':sensor.id,'parent_id':ego.id,'attributes':dict(sensor.attributes),'mount_xyz':xyz})
+                 if kind in ('gnss','imu'):
+-                    sensor.listen(lambda data,k=kind,sid=sensor.id:self._localization_callback(k,sid,data))
++                    self._listen_bound(sensor,kind)
+                 else:
+                     cfg=FrontSensorConfig(f'{session_id}-{kind}-{sensor.id}',str(sensor.id),name,str(ego.id),
+                         SensorMount(xyz,(0.,0.,0.)),0.,RgbSpec(1280,720,90.) if kind=='rgb' else RadarSpec(90. if self.driving else 30.,10.,60.,1500))
+@@ -192,14 +198,15 @@
+                         # packet/ROI/wire consumers. Only its collector parent is
+                         # bound to the verified physical Ego, like Radar. Never
+                         # mutate/re-hash the static plan or invent a new sensor.
+-                        cfg=replace(signal_plan.camera,parent_ego_reference=str(sensor.parent.id))
++                        cfg=bind_front_config(cfg,signal_plan.camera,
++                            logical_ego_reference=session_id+'-hero')
+                         self.sensor_manifest[-1]['session_camera_binding']=dict(
+                             **self.signal_runtime_binding,actual_sensor_id=sensor.id,
+                             actual_parent_id=sensor.parent.id,packet_config=asdict(cfg),
+                             static_camera_sha256=signal_plan.camera_sha256)
+-                    if self.p1c:self.sensor_manifest[-1]['packet_config']=asdict(cfg)
++                    self.sensor_manifest[-1]['packet_config']=asdict(cfg)
+                     configs.append(cfg)
+-                    sensor.listen(lambda data,k=kind,c=cfg:self._front_callback(k,c,data))
++                    self._listen_bound(sensor,kind,cfg)
+             route=(moving_lead_plan.route if moving_lead_plan is not None else prepared_route.route if prepared_route is not None else
+                    load_stationary_lead_layout(project_root,getattr(getattr(world,'phase_contract',None),'guard',None).profile)[1] if getattr(world,'phase_brake_mode',False)
+                    else load_stationary_lead_bridge(project_root).follow.route)
+@@ -248,11 +255,58 @@
+             self.stream=(self.folder/'front-observations.jsonl').open('x',encoding='utf8')
+             (self.folder/'sensor-ownership.json').write_text(json.dumps({'session_id':session_id,'ego_id':ego.id,
+                 'world_id':world.id,'sensors':self.sensor_manifest,'signal_runtime_binding':self.signal_runtime_binding,
++                'sensor_identity':asdict(self.sensor_identity),
+                 'tick_owner':'scenario_runner'},indent=2),encoding='utf8')
+         except BaseException as exc:
+             phase=getattr(world,'phase_contract',None)
+             if phase is None or not phase.defer_failure(self,str(exc)):self.close()
+             raise
++
++    def _validate_lease_identity(self):
++        phase=getattr(self.world,'phase_contract',None)
++        try:
++            self.sensor_identity.check(self.session_id,self.world.id,self.ego.id,
++                                       getattr(phase,'binding',None))
++        except ValueError as exc:
++            raise RuntimeError(str(exc)) from exc
++        if not self.ego.is_alive or self.ego.get_world().id!=self.sensor_identity.world_id:
++            raise RuntimeError('COMMON_SENSOR_EGO_WORLD_IDENTITY')
++
++    def _validate_sensor_bindings(self):
++        # Owner-thread observation only. Callbacks never make Actor/World calls.
++        self._validate_lease_identity()
++        for sensor,binding in self._bound_sensors:
++            parent=sensor.parent
++            if (not sensor.is_alive or type(sensor.id) is not int or sensor.id!=binding.actor_id
++                    or sensor.type_id!=binding.sensor_type or parent is None
++                    or parent.id!=binding.identity.ego_id
++                    or sensor.get_world().id!=binding.identity.world_id
++                    or parent.get_world().id!=binding.identity.world_id):
++                raise RuntimeError('COMMON_SENSOR_RUNTIME_IDENTITY_LOST:'+binding.kind)
++
++    def _listen_bound(self,sensor,kind,config=None):
++        binding=RuntimeSensorBinding(self.sensor_identity,kind,sensor.id,sensor.type_id,config)
++        if kind in self.sensor_bindings:
++            raise ValueError('COMMON_SENSOR_DUPLICATE_KIND:'+kind)
++        self.sensor_bindings[kind]=binding
++        self._bound_sensors.append((sensor,binding))
++        self.sensor_manifest[-1]['runtime_binding']=asdict(binding)
++        # Registration precedes listen: even a synchronous first callback sees
++        # the exact same immutable binding as its collector and packet envelope.
++        sensor.listen(lambda data,b=binding:self._bound_callback(b,data))
++
++    def _bound_callback(self,binding,data):
++        if self.closed:return
++        try:
++            if (self.sensor_bindings.get(binding.kind) is not binding
++                    or binding.identity is not self.sensor_identity):
++                raise ValueError('COMMON_SENSOR_CALLBACK_BINDING')
++            if binding.kind in ('gnss','imu'):
++                self._localization_callback(binding.kind,binding.actor_id,data)
++            else:
++                self._front_callback(binding.kind,binding.front_config,data)
++        except Exception as exc:
++            if self.callback_error is None:self.callback_error=type(exc).__name__+':'+str(exc)
+ 
+     def _setup_depth(self,root,session_id,configs):
+         from ..scenario_local_restart import load
+@@ -387,21 +441,20 @@
+         if self.closed:return
+         try:
+             self._callback_record(kind,config.sensor_id,data)
+-            if getattr(self,'p1c',False):
+-                self.callbacks[kind]['last']['config_reference']=config.reference
+-                self.callbacks[kind]['last']['parent_ego_reference']=config.parent_ego_reference
++            self.callbacks[kind]['last']['config_reference']=config.reference
++            self.callbacks[kind]['last']['parent_ego_reference']=config.parent_ego_reference
++            binding=self.sensor_bindings[kind]
++            if config is not binding.front_config:raise ValueError('COMMON_SENSOR_CALLBACK_CONFIG')
+             packet=extract_packet(kind,data,config,time.monotonic_ns(),max_image_bytes=1280*720*4,max_detections=256)
+-            self.front_queue.put_nowait((kind,packet))
+-        except Exception as exc:self.callback_error=type(exc).__name__+':'+str(exc)
++            self.front_queue.put_nowait((kind,BoundSensorPacket(binding,packet)))
++        except Exception as exc:
++            if self.callback_error is None:self.callback_error=type(exc).__name__+':'+str(exc)
+ 
+     def read(self, clock, *, phase_wait=None):
+         if phase_wait:phase_wait.check()
+         if self.closed:raise RuntimeError('SENSOR_LEASE_CLOSED')
+-        if getattr(self,'p1c',False):
+-            b=self.world.phase_contract.binding;r=self.signal_runtime_binding
+-            if (b.session_id!=r['session_id'] or b.world_id!=r['world_id'] or self.world.id!=r['world_id']
+-                    or b.ego_id!=r['ego_id'] or self.ego.id!=r['ego_id']):
+-                raise RuntimeError('P1C_SENSOR_SESSION_WORLD_BINDING')
++        self._validate_sensor_bindings()
++        if self.callback_error:raise RuntimeError('SENSOR_CALLBACK:'+self.callback_error)
+         if any(not s.is_alive or s.parent is None or s.parent.id!=self.ego.id for s in self.owned):
+             raise RuntimeError('SENSOR_IDENTITY_LOST')
+         gnss,imu,raw=self.tap.collect(clock,time.monotonic(),**({'phase_wait':phase_wait} if phase_wait else {}))
+@@ -417,6 +470,13 @@
+                 kind,packet=(phase_wait.get(self.front_queue,deadline,time.monotonic) if phase_wait
+                              else self.front_queue.get(timeout=remaining))
+             except queue.Empty:raise RuntimeError('MISSING_FRONT_PACKET')
++            # RGB/Radar provenance is local to this lease, even if a different
++            # episode reused every numeric Actor ID and the same frame/time.
++            if kind!='depth':
++                expected=self.sensor_bindings.get(kind)
++                if expected is None:raise RuntimeError('COMMON_SENSOR_PACKET_KIND')
++                try:packet=unwrap_sensor_packet(packet,expected)
++                except ValueError as exc:raise RuntimeError(str(exc)) from exc
+             # Discard only pre-arming samples; later holes/stale never become absence.
+             stamp=packet.origin.stamp if kind=='depth' else packet.stamp
+             if stamp.frame<=self.start_clock.frame:continue
+--- before/src/autonomy/adapters/scenario_session.py
++++ after/src/autonomy/adapters/scenario_session.py
+@@ -77,7 +77,7 @@
+         self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop and not self.moving_lead
+         if self.phase_enabled:
+             from .scenario_diagnostic import require_offline_profile
+-            require_offline_profile(phase_brake_profile,world,phase_contract)
++            require_offline_profile(phase_brake_profile,world,phase_contract,moving_lead_plan=moving_lead_plan)
+             if brake_only or backend!='offline_remote' or time_contract!='sr_step_bound_v1':
+                 raise ValueError('PHASE_BRAKE_ONLY_SELECTION_CONFLICT')
+         if time_contract not in ('legacy','sr_step_bound_v1'):
+--- before/tests/test_p1c_sensor_flow.py
++++ after/tests/test_p1c_sensor_flow.py
+@@ -270,7 +270,7 @@
+                 self.assertTrue(all(not s.is_alive for s in r.raw.sensors))
+ 
+     def test_04_wrong_physical_parent_duplicate_and_spec_rejected_with_cleanup(self):
+-        for bad,reason in (('parent','SENSOR_PARENT_MISMATCH'),('duplicate','P1C_SENSOR_IDENTITY_OR_DUPLICATE'),
++        for bad,reason in (('parent','SENSOR_PARENT_MISMATCH'),('duplicate','COMMON_SENSOR_IDENTITY_OR_DUPLICATE'),
+                            ('spec','ACTUAL_SENSOR_ATTRIBUTE_MISMATCH')):
+             with self.subTest(bad=bad):
+                 r=Rig(session='offline-reject-'+bad,bad=bad)
+@@ -297,7 +297,7 @@
+             original=r.phase.binding
+             for changes in ({'session_id':'old-session'},{'world_id':999}):
+                 r.phase.binding=replace(original,**changes)
+-                with self.assertRaisesRegex(RuntimeError,'P1C_SENSOR_SESSION_WORLD_BINDING'):
++                with self.assertRaisesRegex(RuntimeError,'COMMON_SENSOR_'):
+                     r.loop.lease.read(SimulationClock(r.raw.frame*.05,r.raw.frame))
+             r.phase.binding=original
+         finally:r.close()
+@@ -308,7 +308,7 @@
+             r.raw.emit(r.signals);lease=r.loop.lease
+             rows=[lease.front_queue.get_nowait() for _ in range(2)]
+             for kind,p in rows:
+-                if kind=='rgb':p=replace(p,stamp=replace(p.stamp,source=Source.GROUND_TRUTH))
++                if kind=='rgb':p=replace(p,packet=replace(p.packet,stamp=replace(p.packet.stamp,source=Source.GROUND_TRUTH)))
+                 lease.front_queue.put_nowait((kind,p))
+             before=len(r.core.service.endpoint.step_counts)
+             r.loop.step()
+--- before/tests/test_scenario_hook.py
++++ after/tests/test_scenario_hook.py
+@@ -27,6 +27,7 @@
+     def __init__(self,sid,bp,parent):
+         self.id,self.type_id,self.parent=sid,bp.name,parent
+         self.attributes=dict(bp.attributes);self.is_alive=True;self.stopped=False
++    def get_world(self):return self.parent.get_world()
+     def listen(self,callback):self.callback=callback
+     def stop(self):self.stopped=True
+     def destroy(self):self.is_alive=False;return True
+--- before/tests/test_scenario_local_restart.py
++++ after/tests/test_scenario_local_restart.py
+@@ -170,18 +170,27 @@
+         lease=BorrowedSensorLease.__new__(BorrowedSensorLease)
+         with tempfile.TemporaryDirectory() as t:
+             lease.folder=Path(t);(lease.folder/'rgb').mkdir();(lease.folder/'depth').mkdir()
+-            lease.closed=False;lease.owned=[];lease.depth_enabled=True;lease.depth_producer=self.p
++            lease.closed=False;lease.owned=[];lease.depth_enabled=True;lease.depth_producer=self.p;lease.driving=False
+             lease.start_clock=NS(frame=19);lease.front_queue=queue.Queue();lease.callback_error=None
+             lease.tap=NS(collect=lambda *a,**kw:(None,None,{'collector_violation':False}))
+             lease.provider=NS(update=lambda *a:NS(status='READY',ego=NS(speed_mps=0.)))
+             lease.callbacks={};lease.stream=io.StringIO();lease._verify_depth_pose=lambda *a:None
++            from autonomy.sensor_binding import SensorLeaseIdentity,RuntimeSensorBinding,BoundSensorPacket
++            from autonomy.m3_raw import FrontSensorConfig,SensorMount,RgbSpec,RadarSpec
++            lease.session_id='offline-depth-read';lease.world=NS(id=1)
++            lease.ego=NS(id=12,is_alive=True,get_world=lambda:lease.world)
++            lease.sensor_identity=SensorLeaseIdentity(lease.session_id,1,12);lease._bound_sensors=[]
++            camera=FrontSensorConfig('offline-rgb','rgb','sensor.camera.rgb','12',SensorMount((1.5,0.,2.),(0.,0.,0.)),0.,RgbSpec(1280,720,90.))
++            radar=FrontSensorConfig('offline','radar','sensor.other.radar','12',camera.mounting,0.,RadarSpec(30.,10.,60.,1500))
++            lease.sensor_bindings={kind:RuntimeSensorBinding(lease.sensor_identity,kind,sid,cfg.sensor_type,cfg)
++                for kind,sid,cfg in [('rgb',10,camera),('radar',11,radar)]}
+             faults=[];fault=NS(is_set=lambda:bool(faults))
+             wait=NS(check=lambda:None,get=lambda q,*a:q.get_nowait(),phase=NS(failure_owner=object(),guard=NS(abort=faults.append,fault=fault)))
+             for i in (20,21,22):
+                 q=request5(i);st=q.local.depth_origin.stamp
+                 lease.front=NS(update=lambda *a,**k:(None,{}),restart_observation={'signal':NS(observation=NS(state=Signal.GREEN,stamp=st))})
+-                lease.front_queue.put(('rgb',NS(sensor_id='rgb',stamp=st,payload=b'RGB')))
+-                lease.front_queue.put(('radar',FrontRadarPacket('radar','offline',st,0.,())))
++                lease.front_queue.put(('rgb',BoundSensorPacket(lease.sensor_bindings['rgb'],NS(sensor_id='rgb',config_reference='offline-rgb',stamp=st,payload=b'RGB'))))
++                lease.front_queue.put(('radar',BoundSensorPacket(lease.sensor_bindings['radar'],FrontRadarPacket('radar','offline',st,0.,()))))
+                 lease.front_queue.put(('depth',DepthFrame(q.local.depth_origin,640,480,self.p.c['depth_fov'],pack(np.zeros((480,640))),(0.,)*6)))
+                 if i<22:lease.read(q.clock,phase_wait=wait)
+                 else:
+--- before/tests/test_scenario_moving_lead.py
++++ after/tests/test_scenario_moving_lead.py
+@@ -239,6 +239,39 @@
+             self.assertFalse(r.boundary.normal_stop_candidate());self.assertIsNone(r.loop.termination.request)
+         finally:rig.close()
+ 
++    def test_selected_plan_preserves_strict_run_config_and_signal_scope(self):
++        from autonomy.adapters.scenario_diagnostic import require_offline_profile
++        import test_scenario_signal as signal_fixture
++        rig=MovingRig();r=rig.r
++        try:
++            # Selected config and signal must describe the same canonical plan.
++            # Supplying a plan cannot authorize a new profile or actual feature.
++            bad_plans=(replace(rig.plan,sha256='0'*64),
++                replace(rig.plan,config={**rig.plan.config,'requested_speed_mps':99.}),
++                replace(rig.plan,signal_plan=signal_fixture.make_plan()))
++            for plan in bad_plans:
++                with self.subTest(plan=plan.sha256,signal=plan.signal_plan is not None):
++                    with self.assertRaisesRegex(ValueError,'MOVING_LEAD_'):
++                        require_offline_profile(PROFILE,r.world,r.phase,moving_lead_plan=plan)
++            with self.assertRaisesRegex(ValueError,'MOVING_LEAD_PROFILE_PLAN_MISMATCH'):
++                require_offline_profile('phase_brake_only_offline_v1',r.world,r.phase,moving_lead_plan=rig.plan)
++            with self.assertRaisesRegex(ValueError,'MOVING_LEAD_LIVE_SIGNAL_NOT_SELECTED'):
++                load_moving_lead(old.ROOT,live=True,signal_plan=signal_fixture.make_plan())
++            for field,value,reason in (('run_id','foreign-offline-run','MOVING_LEAD_RUNTIME_BINDING'),
++                                      ('core_config_sha256','1'*64,'MOVING_LEAD_PLAN_BINDING')):
++                with self.subTest(field=field):
++                    original=r.phase.binding;r.phase.binding=replace(original,**{field:value})
++                    try:
++                        with self.assertRaisesRegex(ValueError,reason):
++                            create_moving_lead_session(plan=rig.plan,root=old.ROOT,
++                                session_id=r.binding.session_id,world=r.world,current_world=lambda:r.world,
++                                ego=r.raw.ego,lead=r.raw.lead,output=r.out/'rejected-session',
++                                sensor_factory=r.session.factory,peer=r.peer,phase=r.phase,carla_api=old.API,
++                                exclusive_writer_check=lambda:True,stop_scenario=lambda:None,
++                                release_movement=lambda _:True)
++                    finally:r.phase.binding=original
++        finally:rig.close()
++
+     def test_duplicate_request_frame_does_not_step_twice(self):
+         rig=MovingRig();r=rig.r
+         try:
+--- before/tests/test_scenario_signal.py
++++ after/tests/test_scenario_signal.py
+@@ -136,6 +136,37 @@
+ 
+ 
+ class ContractTests(unittest.TestCase):
++    def test_selected_plan_integrity_rejects_content_changes_without_rehashing(self):
++        from autonomy.scenario_signal_trial import signal_plan
++        from autonomy.route import Route
++        for factory in (make_plan, lambda:signal_plan(ROOT,'offline-integrity-plan')):
++            original=factory();hashes=(original.sha256,original.camera_sha256)
++            original.verify_integrity()
++            # Historical False omits the optional key; True includes exactly True.
++            payload=dict(profile=PROFILE,route=[asdict(p) for p in original.route.points],
++                lanes=original.lanes,geometry=[asdict(g) for g in original.geometry],
++                camera=asdict(original.camera),front_m=original.front_m,policy=asdict(original.policy))
++            if original.initial_remote_hold:payload['initial_remote_hold']=True
++            expected=hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
++            self.assertEqual(expected,original.sha256)
++            changes=(
++                ('geometry',lambda p:(replace(p.geometry[0],stop_s=p.geometry[0].stop_s+.1),)+p.geometry[1:]),
++                ('camera',lambda p:replace(p.camera,reference=p.camera.reference+'-changed')),
++                ('policy',lambda p:replace(p.policy,min_pixels=p.policy.min_pixels+1)),
++                ('front_m',lambda p:p.front_m+.1),
++                ('initial_remote_hold',lambda p:not p.initial_remote_hold),
++                ('initial_remote_hold',lambda p:int(p.initial_remote_hold)),
++                ('lanes',lambda p:((p.lanes[0][0]+1,p.lanes[0][1]),)+p.lanes[1:]),
++                ('route',lambda p:Route((replace(p.route.points[0],x_m=p.route.points[0].x_m+.01),)+p.route.points[1:])),
++            )
++            for field,change in changes:
++                plan=factory();setattr(plan,field,change(plan))
++                with self.subTest(hold=original.initial_remote_hold,field=field):
++                    with self.assertRaisesRegex(ValueError,'SIGNAL_PLAN_CONTENT_CHANGED'):
++                        plan.verify_integrity()
++                    self.assertEqual(hashes,(plan.sha256,plan.camera_sha256))
++            self.assertEqual(hashes,(original.sha256,original.camera_sha256))
++
+     def test_retirement_endpoint_cap_and_red_crossing_rejection(self):
+         p=make_plan();prepared=replace(load_prepared_endpoint(ROOT,profile=ENDPOINT),route=p.route)
+         b=ScenarioBinding('offline-signal','offline-signal',17,3,prepared.binding.config_sha256)
+@@ -180,7 +211,20 @@
+             camera.spec.width,camera.spec.height,90.,'BGRA8',bytes(payload))
+         lease=BorrowedSensorLease.__new__(BorrowedSensorLease)
+         lease.closed=False;lease.owned=[];lease.callback_error=None;lease.front_queue=queue.Queue()
+-        lease.front_queue.put(('rgb',rgb));lease.front_queue.put(('radar',FrontRadarPacket('radar','radar-ref',rgb.stamp,0.,())))
++        from autonomy.sensor_binding import SensorLeaseIdentity,RuntimeSensorBinding,BoundSensorPacket
++        from autonomy.m3_raw import RadarSpec
++        # This focused read test omits Actor construction; the full P1C flow
++        # separately verifies the public constructor and physical ownership.
++        lease.session_id='offline-producer';lease.world=NS(id=1)
++        lease.ego=NS(id=3,is_alive=True,get_world=lambda:lease.world)
++        lease.sensor_identity=SensorLeaseIdentity(lease.session_id,1,3)
++        radar_config=FrontSensorConfig('radar-ref','radar','sensor.other.radar','3',
++            camera.mounting,0.,RadarSpec(30.,10.,60.,1500))
++        lease.sensor_bindings={kind:RuntimeSensorBinding(lease.sensor_identity,kind,sid,cfg.sensor_type,cfg)
++            for kind,sid,cfg in [('rgb',10,camera),('radar',11,radar_config)]}
++        lease._bound_sensors=[]
++        lease.front_queue.put(('rgb',BoundSensorPacket(lease.sensor_bindings['rgb'],rgb)))
++        lease.front_queue.put(('radar',BoundSensorPacket(lease.sensor_bindings['radar'],FrontRadarPacket('radar','radar-ref',rgb.stamp,0.,()))))
+         lease.tap=NS(collect=lambda *a,**kw:(None,None,{'collector_violation':False}))
+         lease.provider=NS(update=lambda *a:e);lease.start_clock=SimulationClock(c.timestamp_s-.05,c.frame-1)
+         lease.front=NS(update=lambda *a,**kw:(None,{'detection':{'status':'SUCCESS'}}))
+--- before/src/autonomy/sensor_binding.py
++++ after/src/autonomy/sensor_binding.py
+@@ -0,0 +1,130 @@
++"""Immutable sensor provenance values shared by the ScenarioRunner adapters.
++
++The adapter verifies live Actor ownership before constructing these values.
++No Actor, simulator access, transport, clock or global registration lives here.
++The envelope is an in-process lease boundary; it does not alter DDS schemas.
++"""
++from dataclasses import dataclass, replace
++
++from .m3_raw import FrontSensorConfig
++from .ros2_contract import ScenarioBinding, _scenario_binding
++
++
++def _text(value):
++    return type(value) is str and bool(value.strip())
++
++
++@dataclass(frozen=True)
++class SensorLeaseIdentity:
++    session_id: str
++    world_id: int
++    ego_id: int
++    scenario_binding: ScenarioBinding | None = None
++
++    def __post_init__(self):
++        if (not _text(self.session_id) or type(self.world_id) is not int
++                or self.world_id < 0 or type(self.ego_id) is not int or self.ego_id <= 0):
++            raise ValueError('COMMON_SENSOR_LEASE_IDENTITY')
++        binding = self.scenario_binding
++        if binding is not None:
++            if type(binding) is not ScenarioBinding:
++                raise ValueError('COMMON_SENSOR_SCENARIO_BINDING')
++            try:
++                _scenario_binding(binding)
++            except (TypeError, ValueError) as exc:
++                raise ValueError('COMMON_SENSOR_SCENARIO_BINDING') from exc
++            if (binding.session_id, binding.world_id, binding.ego_id) != (
++                    self.session_id, self.world_id, self.ego_id):
++                raise ValueError('COMMON_SENSOR_SCENARIO_BINDING')
++
++    def check(self, session_id, world_id, ego_id, scenario_binding=None):
++        """Compare all original scope values, including run/config when present."""
++        candidate = SensorLeaseIdentity(session_id, world_id, ego_id, scenario_binding)
++        if candidate != self:
++            raise ValueError('COMMON_SENSOR_LEASE_SCOPE_CHANGED')
++
++
++@dataclass(frozen=True)
++class RuntimeSensorBinding:
++    identity: SensorLeaseIdentity
++    kind: str
++    actor_id: int
++    sensor_type: str
++    front_config: FrontSensorConfig | None = None
++
++    def __post_init__(self):
++        expected = {
++            'gnss': 'sensor.other.gnss', 'imu': 'sensor.other.imu',
++            'rgb': 'sensor.camera.rgb', 'radar': 'sensor.other.radar',
++            'depth': 'sensor.camera.depth',
++        }
++        if (type(self.identity) is not SensorLeaseIdentity
++                or type(self.kind) is not str or self.kind not in expected
++                or type(self.actor_id) is not int or self.actor_id <= 0
++                or type(self.sensor_type) is not str
++                or self.sensor_type != expected[self.kind]):
++            raise ValueError('COMMON_SENSOR_RUNTIME_BINDING')
++        config = self.front_config
++        if self.kind in ('rgb', 'radar'):
++            if (type(config) is not FrontSensorConfig
++                    or config.sensor_type != self.sensor_type
++                    or config.parent_ego_reference != str(self.identity.ego_id)):
++                raise ValueError('COMMON_SENSOR_FRONT_BINDING')
++        elif config is not None:
++            raise ValueError('COMMON_SENSOR_FRONT_BINDING')
++
++    @property
++    def packet_sensor_id(self):
++        return self.front_config.sensor_id if self.front_config is not None else str(self.actor_id)
++
++
++def bind_front_config(actual, planned, *, logical_ego_reference):
++    """Preserve logical IDs/static plan; bind only the verified physical parent.
++
++    ``actual`` must come from an adapter-verified sensor. Logical role equality
++    is exact; numeric coercion, suffix matching and plan rehashing are absent.
++    """
++    if (type(actual) is not FrontSensorConfig or type(planned) is not FrontSensorConfig
++            or not _text(logical_ego_reference)):
++        raise ValueError('COMMON_SENSOR_FRONT_CONFIG')
++    if (actual.sensor_type, actual.mounting, actual.spec, actual.requested_sensor_tick_s) != (
++            planned.sensor_type, planned.mounting, planned.spec, planned.requested_sensor_tick_s):
++        raise ValueError('COMMON_SENSOR_STATIC_PLAN_MISMATCH')
++    if planned.parent_ego_reference not in (logical_ego_reference, actual.parent_ego_reference):
++        raise ValueError('COMMON_SENSOR_LOGICAL_PARENT_MISMATCH')
++    return replace(planned, parent_ego_reference=actual.parent_ego_reference)
++
++
++@dataclass(frozen=True)
++class BoundSensorPacket:
++    binding: RuntimeSensorBinding
++    packet: object
++
++    def __post_init__(self):
++        if type(self.binding) is not RuntimeSensorBinding:
++            raise ValueError('COMMON_SENSOR_PACKET_BINDING')
++
++
++def unwrap_sensor_packet(envelope, expected_binding):
++    """Accept only this lease's exact registered binding, then check source IDs.
++
++    Equal values from a different registration are insufficient: numeric IDs
++    can recur in later Worlds or sessions. Existing packet/collector validators
++    remain responsible for packet type, source, stamp, spec and freshness.
++    """
++    if (type(envelope) is not BoundSensorPacket
++            or type(expected_binding) is not RuntimeSensorBinding
++            or envelope.binding is not expected_binding
++            or envelope.binding != expected_binding):
++        raise ValueError('COMMON_SENSOR_PACKET_BINDING')
++    packet = envelope.packet
++    config = expected_binding.front_config
++    if config is not None:
++        if (getattr(packet, 'sensor_id', None) != config.sensor_id
++                or getattr(packet, 'config_reference', None) != config.reference):
++            raise ValueError('COMMON_SENSOR_PACKET_IDENTITY')
++    else:
++        origin = getattr(packet, 'origin', packet)
++        if getattr(origin, 'sensor_id', None) != expected_binding.packet_sensor_id:
++            raise ValueError('COMMON_SENSOR_PACKET_IDENTITY')
++    return packet
+--- before/tests/test_sensor_binding.py
++++ after/tests/test_sensor_binding.py
+@@ -0,0 +1,186 @@
++"""Pure value contracts; no simulator, DDS, model or live approval execution."""
++from dataclasses import FrozenInstanceError, replace
++from types import SimpleNamespace
++import unittest
++
++from autonomy.m3_raw import (
++    FrontSensorConfig, FrontRgbPacket, RadarSpec, RgbSpec, SensorMount,
++)
++from autonomy.ros2_contract import ScenarioBinding
++from autonomy.sensor_binding import (
++    BoundSensorPacket, RuntimeSensorBinding, SensorLeaseIdentity,
++    bind_front_config, unwrap_sensor_packet,
++)
++from autonomy.sensor_contract import GnssMeasurement, MeasurementOrigin
++from autonomy.types import Source, Stamp
++
++
++def scope(session='session-a', world=3, ego=112, run='run-a', digest='a' * 64):
++    binding = ScenarioBinding(run, session, world, ego, digest)
++    return SensorLeaseIdentity(session, world, ego, binding)
++
++
++def camera(parent='112', sensor='119', reference='session-a-rgb-119'):
++    return FrontSensorConfig(reference, sensor, 'sensor.camera.rgb', parent,
++        SensorMount((1.5, 0., 2.), (0., 0., 0.)), 0., RgbSpec(1280, 720, 90.))
++
++
++def rgb_binding(identity=None):
++    identity = scope() if identity is None else identity
++    return RuntimeSensorBinding(identity, 'rgb', 119, 'sensor.camera.rgb',
++                                camera(parent=str(identity.ego_id)))
++
++
++def rgb_packet(binding):
++    config = binding.front_config
++    return FrontRgbPacket(config.sensor_id, config.reference,
++        Stamp(Source.SENSOR, 1., 20, True), 4., 1280, 720, 90., 'BGRA8',
++        image_reference='opaque-record')
++
++
++class SensorBindingTests(unittest.TestCase):
++    def test_scope_retains_original_scenario_and_accepts_equal_values(self):
++        original = ScenarioBinding('run-a', 'session-a', 3, 112, 'a' * 64)
++        identity = SensorLeaseIdentity('session-a', 3, 112, original)
++        identity.check('session-a', 3, 112, replace(original))
++        self.assertIs(identity.scenario_binding, original)
++        legacy = SensorLeaseIdentity('legacy', 0, 17)
++        legacy.check('legacy', 0, 17, None)
++
++    def test_identity_rejects_invalid_exact_types(self):
++        for values in ((None, 3, 112), (' ', 3, 112), ('a', True, 112),
++                       ('a', 3., 112), ('a', -1, 112), ('a', 3, True),
++                       ('a', 3, 0), ('a', 3, 112.)):
++            with self.subTest(values=values), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_LEASE_IDENTITY'):
++                SensorLeaseIdentity(*values)
++
++    def test_supplied_scenario_binding_must_match_scope_and_codec_contract(self):
++        good = scope().scenario_binding
++        for bad in (object(), replace(good, session_id='elsewhere'),
++                    replace(good, world_id=4), replace(good, ego_id=113),
++                    replace(good, run_id=''), replace(good, core_config_sha256='bad'),
++                    replace(good, world_id=3.), replace(good, ego_id=True)):
++            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_SCENARIO_BINDING'):
++                SensorLeaseIdentity('session-a', 3, 112, bad)
++
++    def test_check_detects_entire_run_world_config_and_phase_presence(self):
++        identity = scope()
++        for other in (scope(run='run-b'), scope(session='session-b'), scope(world=4),
++                      scope(ego=113), scope(digest='b' * 64),
++                      SensorLeaseIdentity('session-a', 3, 112)):
++            with self.subTest(other=other), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_LEASE_SCOPE_CHANGED'):
++                identity.check(other.session_id, other.world_id, other.ego_id, other.scenario_binding)
++
++    def test_all_contract_values_are_frozen(self):
++        identity = scope()
++        runtime = rgb_binding(identity)
++        envelope = BoundSensorPacket(runtime, rgb_packet(runtime))
++        for value, name, replacement in ((identity, 'ego_id', 113),
++                (runtime, 'actor_id', 120), (envelope, 'packet', None)):
++            with self.subTest(name=name), self.assertRaises(FrozenInstanceError):
++                setattr(value, name, replacement)
++
++    def test_runtime_uses_logical_front_id_and_numeric_localization_id(self):
++        identity = scope()
++        config = camera(sensor='session-a-signal-rgb')
++        runtime = RuntimeSensorBinding(identity, 'rgb', 119, 'sensor.camera.rgb', config)
++        self.assertEqual('session-a-signal-rgb', runtime.packet_sensor_id)
++        for kind, sensor_type in (('gnss', 'sensor.other.gnss'),
++                                 ('imu', 'sensor.other.imu'), ('depth', 'sensor.camera.depth')):
++            self.assertEqual('117', RuntimeSensorBinding(identity, kind, 117, sensor_type).packet_sensor_id)
++
++    def test_runtime_rejects_kind_type_id_parent_and_front_config_mismatch(self):
++        good = rgb_binding()
++        cases = ({'identity': object()}, {'kind': []}, {'kind': 'unknown'},
++                 {'actor_id': True}, {'actor_id': 119.}, {'actor_id': 0},
++                 {'sensor_type': 'sensor.camera.depth'}, {'front_config': None},
++                 {'front_config': camera(parent='other-hero')},
++                 {'kind': 'gnss', 'sensor_type': 'sensor.other.gnss'})
++        for changes in cases:
++            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_'):
++                replace(good, **changes)
++
++    def test_planning_to_runtime_preserves_ids_and_static_values(self):
++        actual = camera()
++        planned = camera('session-a-hero', 'session-a-signal-rgb', 'planned-reference')
++        bound = bind_front_config(actual, planned, logical_ego_reference='session-a-hero')
++        self.assertEqual(replace(planned, parent_ego_reference='112'), bound)
++        self.assertEqual('session-a-hero', planned.parent_ego_reference)
++        self.assertEqual('session-a-signal-rgb', bound.sensor_id)
++        self.assertEqual('planned-reference', bound.reference)
++        self.assertEqual(actual, bind_front_config(actual, actual, logical_ego_reference='session-a-hero'))
++
++    def test_planning_rejects_static_and_wrong_logical_parent(self):
++        actual = camera()
++        planned = camera('session-a-hero')
++        radar = FrontSensorConfig('radar', '120', 'sensor.other.radar', 'session-a-hero',
++            actual.mounting, 0., RadarSpec(30., 10., 60., 1500))
++        for altered in (replace(planned, spec=RgbSpec(640, 480, 90.)),
++                        replace(planned, mounting=SensorMount((1.7, 0., 2.), (0., 0., 0.))),
++                        replace(planned, requested_sensor_tick_s=.1), radar):
++            with self.subTest(altered=altered), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_STATIC_PLAN_MISMATCH'):
++                bind_front_config(actual, altered, logical_ego_reference='session-a-hero')
++        for parent in ('other-hero', 'session-a-hero-extra', '0112'):
++            with self.subTest(parent=parent), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_LOGICAL_PARENT_MISMATCH'):
++                bind_front_config(actual, replace(planned, parent_ego_reference=parent),
++                                  logical_ego_reference='session-a-hero')
++
++    def test_planning_requires_typed_configs_and_logical_reference(self):
++        for actual, planned, role in ((None, camera(), 'hero'), (camera(), None, 'hero'),
++                                     (camera(), camera(), None), (camera(), camera(), ' ')):
++            with self.subTest(role=role), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_FRONT_CONFIG'):
++                bind_front_config(actual, planned, logical_ego_reference=role)
++
++    def test_packet_accepts_only_exact_registered_binding_even_if_values_equal(self):
++        registered = rgb_binding()
++        packet = rgb_packet(registered)
++        self.assertIs(packet, unwrap_sensor_packet(BoundSensorPacket(registered, packet), registered))
++        duplicate_registration = replace(registered)
++        self.assertEqual(registered, duplicate_registration)
++        with self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_PACKET_BINDING'):
++            unwrap_sensor_packet(BoundSensorPacket(duplicate_registration, packet), registered)
++
++    def test_reused_numeric_ids_in_other_session_or_world_cannot_supply_packet(self):
++        current = rgb_binding()
++        for old_identity in (scope(session='previous'), scope(world=999), scope(run='previous')):
++            old = rgb_binding(old_identity)
++            self.assertEqual(current.actor_id, old.actor_id)
++            self.assertEqual(current.packet_sensor_id, old.packet_sensor_id)
++            with self.subTest(identity=old_identity), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_PACKET_BINDING'):
++                unwrap_sensor_packet(BoundSensorPacket(old, rgb_packet(old)), current)
++
++    def test_packet_id_and_reference_rejected_without_changing_source_policy(self):
++        binding = rgb_binding()
++        packet = rgb_packet(binding)
++        for bad in (replace(packet, sensor_id='old-sensor'),
++                    replace(packet, config_reference='old-config'), object()):
++            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_PACKET_IDENTITY'):
++                unwrap_sensor_packet(BoundSensorPacket(binding, bad), binding)
++        gt = replace(packet, stamp=replace(packet.stamp, source=Source.GROUND_TRUTH))
++        self.assertIs(gt, unwrap_sensor_packet(BoundSensorPacket(binding, gt), binding))
++        # raw_packet_error/collectors still reject this source in their own layer.
++
++    def test_localization_and_depth_origin_use_registered_numeric_id(self):
++        identity = scope()
++        gnss_binding = RuntimeSensorBinding(identity, 'gnss', 117, 'sensor.other.gnss')
++        stamp = Stamp(Source.SENSOR, 1., 20, True)
++        gnss = GnssMeasurement('117', 0., 0., 0., stamp)
++        self.assertIs(gnss, unwrap_sensor_packet(BoundSensorPacket(gnss_binding, gnss), gnss_binding))
++        with self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_PACKET_IDENTITY'):
++            unwrap_sensor_packet(BoundSensorPacket(gnss_binding, replace(gnss, sensor_id='118')), gnss_binding)
++        depth_binding = RuntimeSensorBinding(identity, 'depth', 121, 'sensor.camera.depth')
++        depth = SimpleNamespace(origin=MeasurementOrigin('121', stamp))
++        self.assertIs(depth, unwrap_sensor_packet(BoundSensorPacket(depth_binding, depth), depth_binding))
++
++    def test_invalid_envelope_and_registration_rejected(self):
++        binding = rgb_binding()
++        with self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_PACKET_BINDING'):
++            BoundSensorPacket(object(), object())
++        for envelope, expected in ((object(), binding),
++                (BoundSensorPacket(binding, rgb_packet(binding)), object())):
++            with self.assertRaisesRegex(ValueError, 'COMMON_SENSOR_PACKET_BINDING'):
++                unwrap_sensor_packet(envelope, expected)
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- before/tests/test_sensor_binding_integration.py
++++ after/tests/test_sensor_binding_integration.py
+@@ -0,0 +1,262 @@
++"""Shared sensor ownership contracts, with synthetic external APIs only.
++
++No CARLA client, ROS participant, model, native process or actual Run is used.
++The P1C cases retain its production constructors, collectors and remote core.
++"""
++from dataclasses import replace
++from pathlib import Path
++from types import SimpleNamespace as NS
++import os
++import tempfile
++import unittest
++from unittest.mock import patch
++
++import test_scenario_hook as legacy
++import test_p1c_sensor_flow as flow
++from autonomy.adapters.scenario_sensors import BorrowedSensorLease
++from autonomy.sensor_contract import SimulationClock
++
++
++class SharedWorld(legacy.World):
++    """Faults affect only the external actor returned by spawn_actor."""
++
++    def __init__(self, fault=None):
++        super().__init__()
++        self.fault = fault
++
++    def spawn_actor(self, bp, mount, attach_to):
++        sensor = super().spawn_actor(bp, mount, attach_to)
++        sensor.get_world = lambda: self
++        if bp.name == 'sensor.other.radar':
++            if self.fault == 'duplicate':
++                sensor.id = self.sensors[-2].id
++            elif self.fault == 'dead':
++                sensor.is_alive = False
++            elif self.fault == 'world':
++                sensor.get_world = lambda: NS(id=self.id + 1)
++            elif self.fault == 'type':
++                sensor.type_id = 'sensor.camera.depth'
++            elif self.fault == 'listen':
++                def fail(_):
++                    raise RuntimeError('EXTERNAL_LISTEN_FAILURE')
++                sensor.listen = fail
++        return sensor
++
++
++class SensorBindingIntegrationTests(unittest.TestCase):
++    def make_lease(self, world, session='offline-standard-shared'):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        lease = BorrowedSensorLease(
++            world, world.ego, Path(tmp.name), carla_api=legacy.API,
++            project_root=legacy.ROOT, session_id=session, backend=legacy.Backend())
++        self.addCleanup(lease.close)
++        return lease
++
++    def make_rig(self, world_id, session):
++        # Scene is the external CARLA-shaped double; the production factory,
++        # session, sensor lease, validators and controller remain untouched.
++        scene_type = type('ScopedScene', (flow.Scene,), {'id': world_id})
++        with patch.object(flow, 'Scene', scene_type):
++            rig = flow.Rig(ego_id=112, base=117, session=session)
++        close = rig.close
++
++        def scoped_close():
++            evidence = os.environ.get('P1C_FLOW_EVIDENCE')
++            if evidence:
++                with patch.dict(os.environ, {
++                        'P1C_FLOW_EVIDENCE': str(Path(evidence) / ('world-' + str(world_id)))}):
++                    close()
++            else:
++                close()
++
++        rig.close = scoped_close
++        self.addCleanup(rig.close)
++        self.assertIsNone(rig.loop.termination.request)
++        return rig
++
++    @staticmethod
++    def ack_count(rig):
++        return sum(row['event'] == 'consume_ack' for row in rig.peer.io.phase.events)
++
++    def assert_fault_without_new_core_step(self, rig, before):
++        self.assertIsNotNone(rig.loop.termination.request)
++        self.assertTrue(rig.phase.guard.fault.is_set())
++        self.assertEqual(before, len(rig.core.service.endpoint.step_counts))
++        for _ in range(2):
++            self.assertEqual(0., rig.loop.step().throttle)
++        self.assertEqual(before, len(rig.core.service.endpoint.step_counts))
++
++    def test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type(self):
++        for fault in ('duplicate', 'dead', 'world', 'type'):
++            with self.subTest(fault=fault):
++                world = SharedWorld(fault)
++                lease = None
++                try:
++                    with self.assertRaises((ValueError, RuntimeError)):
++                        lease = self.make_lease(world, 'offline-standard-' + fault)
++                finally:
++                    if lease is not None:
++                        lease.close()
++                self.assertTrue(world.ego.is_alive)
++                self.assertTrue(all(not sensor.is_alive for sensor in world.sensors))
++
++    def test_shared_parent_world_change_rejected_before_localization(self):
++        world = SharedWorld()
++        lease = self.make_lease(world)
++        world.emit()
++        before = sum(row['count'] for row in lease.callbacks.values())
++        radar = world.sensors[-1]
++        radar.parent = NS(id=world.ego.id, get_world=lambda: NS(id=world.id + 1))
++        with self.assertRaises((ValueError, RuntimeError)):
++            lease.read(SimulationClock(world.frame * .05, world.frame))
++        self.assertEqual(before, sum(row['count'] for row in lease.callbacks.values()))
++
++    def test_distinct_world_sessions_may_reuse_numeric_actor_and_sensor_ids(self):
++        identities = []
++        for world_id, suffix in ((81, 'a'), (91, 'b')):
++            rig = self.make_rig(world_id, 'offline-standard-reuse-' + suffix)
++            lease = rig.loop.lease
++            identities.append(lease.sensor_identity)
++            self.assertEqual(112, lease.sensor_identity.ego_id)
++            self.assertEqual(world_id, lease.sensor_identity.world_id)
++            self.assertEqual(str(112), lease.front.camera.parent_ego_reference)
++            self.assertEqual(str(112), lease.front.radar.parent_ego_reference)
++            self.assertEqual(rig.signals.sha256, lease.signal_input.plan_sha256)
++            self.assertEqual(lease.sensor_bindings['rgb'].actor_id,
++                             next(s.id for s in rig.raw.sensors if s.type_id == 'sensor.camera.rgb'))
++            self.assertEqual(1, rig.boundary.normal_requests)
++            self.assertEqual(1, rig.boundary.normal_confirmations)
++            rig.close()
++            self.assertTrue(rig.raw.ego.is_alive)
++            self.assertTrue(rig.raw.lead.is_alive)
++            self.assertTrue(all(not s.is_alive for s in rig.raw.sensors))
++        self.assertNotEqual(identities[0], identities[1])
++
++    def test_previous_world_or_session_packet_rejected_with_reused_numeric_ids(self):
++        for mismatch in ('world', 'session'):
++            with self.subTest(mismatch=mismatch):
++                session = 'offline-standard-old-packet-' + mismatch
++                old = self.make_rig(81, session)
++                old.raw.emit(old.signals)
++                source_rows = [old.loop.lease.front_queue.get_nowait() for _ in range(2)]
++                old_rgb = next(packet for kind, packet in source_rows if kind == 'rgb')
++                old_frame = old.raw.frame
++                old.close()
++
++                current = self.make_rig(91 if mismatch == 'world' else 81,
++                                        session if mismatch == 'world' else session + '-current')
++                self.assertEqual(old_frame, current.raw.frame)
++                current.raw.emit(current.signals)
++                lease = current.loop.lease
++                target_rows = [lease.front_queue.get_nowait() for _ in range(2)]
++                for kind, packet in target_rows:
++                    lease.front_queue.put_nowait((kind, old_rgb if kind == 'rgb' else packet))
++                before = len(current.core.service.endpoint.step_counts)
++                current.loop.step()
++                self.assert_fault_without_new_core_step(current, before)
++
++    def test_previous_localization_callback_binding_rejected_before_acceptance(self):
++        old = self.make_rig(81, 'offline-standard-old-localization')
++        old_binding = old.loop.lease.sensor_bindings['gnss']
++        old.close()
++        current = self.make_rig(91, 'offline-standard-current-localization')
++        lease = current.loop.lease
++        point = current.plan.route.at(current.raw.previous_progress)
++        g, _ = flow.measurements(current.raw.frame, current.raw.frame * .05,
++                                 point, current.plan.start['yaw_rad'])
++        data = NS(frame=current.raw.frame, timestamp=current.raw.frame * .05,
++                  latitude=g.latitude_deg, longitude=g.longitude_deg, altitude=g.altitude_m)
++        before = lease.callbacks['gnss']['count']
++        rejected = False
++        try:
++            lease._bound_callback(old_binding, data)
++        except (ValueError, RuntimeError):
++            rejected = True
++        self.assertTrue(rejected or lease.callback_error is not None)
++        self.assertEqual(before, lease.callbacks['gnss']['count'])
++
++    def test_callback_after_owned_lease_close_is_discarded(self):
++        rig = self.make_rig(81, 'offline-standard-closed-callback')
++        lease = rig.loop.lease
++        binding = lease.sensor_bindings['gnss']
++        rig.close()
++        before = lease.callbacks['gnss']['count']
++        error = lease.callback_error
++        # A late external callback may arrive after stop/destroy. It must not
++        # reopen the provider or turn an already closed owner into a new fault.
++        lease._bound_callback(binding, NS(frame=999, timestamp=49.95))
++        self.assertEqual(before, lease.callbacks['gnss']['count'])
++        self.assertEqual(error, lease.callback_error)
++
++    def test_runtime_sensor_identity_changes_fault_before_next_core_step(self):
++        for change in ('id', 'type', 'world', 'parent-world'):
++            with self.subTest(change=change):
++                rig = self.make_rig(81, 'offline-standard-mutated-' + change)
++                sensor = next(s for s in rig.raw.sensors if s.type_id == 'sensor.other.radar')
++                if change == 'id':
++                    sensor.id += 1000
++                elif change == 'type':
++                    sensor.type_id = 'sensor.camera.depth'
++                elif change == 'world':
++                    sensor.get_world = lambda: NS(id=91)
++                else:
++                    sensor.parent = NS(id=rig.raw.ego.id, get_world=lambda: NS(id=91))
++                before = len(rig.core.service.endpoint.step_counts)
++                rig.loop.step()
++                self.assert_fault_without_new_core_step(rig, before)
++
++    def test_partial_listen_failure_cleans_owned_sensors_only(self):
++        world = SharedWorld('listen')
++        with self.assertRaisesRegex(RuntimeError, 'EXTERNAL_LISTEN_FAILURE'):
++            self.make_lease(world, 'offline-standard-partial-listen')
++        self.assertEqual(4, len(world.sensors))
++        self.assertTrue(all(not sensor.is_alive for sensor in world.sensors))
++        self.assertTrue(world.ego.is_alive)
++
++    def test_full_phase_run_and_config_binding_change_rejected(self):
++        for field, value in (('run_id', 'offline-standard-foreign-run'),
++                             ('core_config_sha256', 'b' * 64)):
++            with self.subTest(field=field):
++                rig = self.make_rig(81, 'offline-standard-phase-' + field)
++                original = rig.phase.binding
++                rig.phase.binding = replace(original, **{field: value})
++                try:
++                    with self.assertRaises((ValueError, RuntimeError)):
++                        rig.loop.lease.read(SimulationClock(rig.raw.frame * .05, rig.raw.frame))
++                finally:
++                    rig.phase.binding = original
++
++    def check_readback_fault(self, missing):
++        rig = self.make_rig(81, 'offline-standard-readback-' + ('missing' if missing else 'mismatch'))
++        rig.raw.emit(rig.signals)
++        rig.loop.step()
++        self.assertIsNone(rig.loop.termination.request)
++        self.assertEqual(rig.boundary.normal_confirmations + 1, rig.boundary.normal_requests)
++        before_steps = len(rig.core.service.endpoint.step_counts)
++        before_confirmations = rig.boundary.normal_confirmations
++        before_acks = self.ack_count(rig)
++        rig.world.tick()
++        if missing:
++            replacement = patch.object(rig.raw.ego, 'get_control',
++                                       side_effect=RuntimeError('EXTERNAL_READBACK_UNAVAILABLE'))
++        else:
++            replacement = patch.object(rig.raw.ego, 'get_control',
++                                       return_value=flow.API.VehicleControl(throttle=.7, brake=0., steer=0.))
++        with replacement:
++            rig.loop.step()
++        self.assertEqual(before_confirmations, rig.boundary.normal_confirmations)
++        self.assertEqual(before_acks, self.ack_count(rig))
++        self.assertFalse(rig.boundary.normal_stop_candidate())
++        self.assertTrue(rig.boundary.readback_errors)
++        self.assert_fault_without_new_core_step(rig, before_steps)
++
++    def test_p1c_readback_mismatch_cannot_credit_end_ack_or_resume(self):
++        self.check_readback_fault(False)
++
++    def test_p1c_missing_readback_cannot_credit_end_ack_or_resume(self):
++        self.check_readback_fault(True)
++
++
++if __name__ == '__main__':
++    unittest.main()

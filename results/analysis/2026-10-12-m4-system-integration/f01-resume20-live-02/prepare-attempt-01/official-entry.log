@@ -1,0 +1,32 @@
+{
+  "UTC": "2026-11-09T23:15:26.4222468+00:00",
+  "Status": "ACTUAL_OR_ADMIN_BLOCKED",
+  "Error": "ACTUAL_WRAPPER_EXIT_1",
+  "DistributionStarts": 1,
+  "HolderInvocations": 1,
+  "HolderExitCode": 0,
+  "HolderHasExited": true,
+  "FinalDistroState": "Running",
+  "PlanAttempts": 1,
+  "PlanExitCode": 0,
+  "FirewallUnchanged": true,
+  "WerAppKeyPresent": false,
+  "CarlaProcesses": [],
+  "CarlaConnections": [
+    {
+      "LocalPort": 2000,
+      "RemotePort": 0,
+      "OwningProcess": 22784,
+      "State": null
+    },
+    {
+      "LocalPort": 2000,
+      "RemotePort": 443,
+      "OwningProcess": 22784,
+      "State": 1
+    }
+  ],
+  "ActualWrapperExitCode": 1,
+  "CountsSource": "execution-closed.json and execution-budget; no inferred zero for CARLA/UAC"
+}
+

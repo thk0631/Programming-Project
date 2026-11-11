@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "world_id": 10886531918679658616,
+  "map": "Carla/Maps/Town02",
+  "junction_id": 188,
+  "routes": [
+    {
+      "route": "ego_route",
+      "samples": 65,
+      "connected": true
+    },
+    {
+      "route": "npc_route",
+      "samples": 73,
+      "connected": true
+    }
+  ],
+  "endpoint_adjustments": [
+    {
+      "road_id": 199,
+      "lane_id": -1,
+      "original_s": 17.999999999999925,
+      "lookup_s": 17.999899999999926
+    },
+    {
+      "road_id": 199,
+      "lane_id": -1,
+      "original_s": 17.999999999999925,
+      "lookup_s": 17.999899999999926
+    }
+  ],
+  "signal": {
+    "actor_id": 8,
+    "opendrive_id": "465",
+    "state": "Red",
+    "elapsed_s": 0.0,
+    "green_s": 10.0
+  },
+  "signal_changes": 0
+}

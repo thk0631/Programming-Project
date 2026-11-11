@@ -1,0 +1,29 @@
+test_depth_invalid_freshness_time_and_binding (test_f01_low_confidence_filter.FilterTests.test_depth_invalid_freshness_time_and_binding) ... ok
+test_explicit_selection_preserves_original_policy (test_f01_low_confidence_filter.FilterTests.test_explicit_selection_preserves_original_policy) ... ok
+test_four_seconds_and_new_detection_resets (test_f01_low_confidence_filter.FilterTests.test_four_seconds_and_new_detection_resets) ... ok
+test_inside_unknown_inward_and_weak_unobserved_hold (test_f01_low_confidence_filter.FilterTests.test_inside_unknown_inward_and_weak_unobserved_hold) ... ok
+test_low_confidence_physical_human_depth_stop (test_f01_low_confidence_filter.FilterTests.test_low_confidence_physical_human_depth_stop) ... ok
+test_multiple_candidates_and_third_unknown (test_f01_low_confidence_filter.FilterTests.test_multiple_candidates_and_third_unknown) ... ok
+test_new_weak_excluded_but_linked_weak_is_retained (test_f01_low_confidence_filter.FilterTests.test_new_weak_excluded_but_linked_weak_is_retained) ... ok
+test_official_codec_stale_and_transport (test_f01_low_confidence_filter.FilterTests.test_official_codec_stale_and_transport) ... ok
+cycle 0 s 0.0 v 0.0 npc -3.5 space 26.400000000000002 body -4.207690952922175 reason pedestrian_observed_approach
+cycle 100 s 18.86 v 0.01 npc -0.92 space 22.200000000000003 body -1.602630121356356 reason pedestrian_yield_hold
+cycle 200 s 18.86 v 0.0 npc 5.08 space 26.400000000000002 body 4.197117245975206 reason pedestrian_yield_hold
+test_official_four_seconds_to_destination (test_f01_low_confidence_filter.FilterTests.test_official_four_seconds_to_destination) ... FAIL
+test_official_reentry_and_second_four_second_window (test_f01_low_confidence_filter.FilterTests.test_official_reentry_and_second_four_second_window) ... ok
+test_weak_cone_requires_observed_intersection (test_f01_low_confidence_filter.FilterTests.test_weak_cone_requires_observed_intersection) ... ok
+
+======================================================================
+FAIL: test_official_four_seconds_to_destination (test_f01_low_confidence_filter.FilterTests.test_official_four_seconds_to_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_low_confidence_filter.py", line 181, in test_official_four_seconds_to_destination
+    scene.ResumeTests('test_command_driven_cross_stop_clear_resume_destination').test_command_driven_cross_stop_clear_resume_destination()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_resume20.py", line 291, in test_command_driven_cross_stop_clear_resume_destination
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:ValueError:scenario diagnostics must be finite JSON values', 'clock': {'timestamp_s': 14.5, 'frame': 290}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 12.35} is not None : {'reason': 'SAFETY_ABORT:ValueError:scenario diagnostics must be finite JSON values', 'clock': {'timestamp_s': 14.5, 'frame': 290}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 12.35}
+
+----------------------------------------------------------------------
+Ran 11 tests in 277.348s
+
+FAILED (failures=1)

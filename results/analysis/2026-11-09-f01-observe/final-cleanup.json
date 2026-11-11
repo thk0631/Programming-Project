@@ -1,0 +1,1314 @@
+{
+  "checks": {
+    "sensors": true,
+    "boundary": true,
+    "remote": true,
+    "phase": true,
+    "native": true,
+    "worker_exit": true,
+    "one_worker_stop": true,
+    "all_sensors_removed": true
+  },
+  "cleanup": {
+    "reason": "SCENARIO_ENDED",
+    "sensors": {
+      "errors": [],
+      "owned_sensor_ids": [
+        119,
+        120,
+        121,
+        122
+      ],
+      "sensor_manifest": [
+        {
+          "kind": "gnss",
+          "id": 119,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_lat_bias": "0.0",
+            "noise_lat_stddev": "0.0",
+            "noise_lon_bias": "0.0",
+            "noise_lon_stddev": "0.0",
+            "noise_alt_bias": "0.0",
+            "noise_alt_stddev": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-f01-observe-final-cleanup",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-f01-observe-final-cleanup",
+                "session_id": "offline-p1ae-f01-observe-final-cleanup",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+              }
+            },
+            "kind": "gnss",
+            "actor_id": 119,
+            "sensor_type": "sensor.other.gnss",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "imu",
+          "id": 120,
+          "parent_id": 112,
+          "attributes": {
+            "sensor_tick": "0.0",
+            "noise_seed": "2042",
+            "noise_accel_stddev_x": "0.0",
+            "noise_gyro_stddev_x": "0.0",
+            "noise_gyro_bias_x": "0.0",
+            "noise_accel_stddev_y": "0.0",
+            "noise_gyro_stddev_y": "0.0",
+            "noise_gyro_bias_y": "0.0",
+            "noise_accel_stddev_z": "0.0",
+            "noise_gyro_stddev_z": "0.0",
+            "noise_gyro_bias_z": "0.0"
+          },
+          "mount_xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-f01-observe-final-cleanup",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-f01-observe-final-cleanup",
+                "session_id": "offline-p1ae-f01-observe-final-cleanup",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+              }
+            },
+            "kind": "imu",
+            "actor_id": 120,
+            "sensor_type": "sensor.other.imu",
+            "front_config": null
+          }
+        },
+        {
+          "kind": "rgb",
+          "id": 121,
+          "parent_id": 112,
+          "attributes": {
+            "image_size_x": "1280",
+            "image_size_y": "720",
+            "fov": "90",
+            "sensor_tick": "0",
+            "lens_k": "0",
+            "lens_kcube": "0"
+          },
+          "mount_xyz": [
+            1.5,
+            0.0,
+            2.0
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-f01-observe-final-cleanup-rgb-121",
+            "sensor_id": "121",
+            "sensor_type": "sensor.camera.rgb",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                1.5,
+                0.0,
+                2.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "width": 1280,
+              "height": 720,
+              "horizontal_fov_deg": 90.0
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-f01-observe-final-cleanup",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-f01-observe-final-cleanup",
+                "session_id": "offline-p1ae-f01-observe-final-cleanup",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+              }
+            },
+            "kind": "rgb",
+            "actor_id": 121,
+            "sensor_type": "sensor.camera.rgb",
+            "front_config": {
+              "reference": "offline-p1ae-f01-observe-final-cleanup-rgb-121",
+              "sensor_id": "121",
+              "sensor_type": "sensor.camera.rgb",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  1.5,
+                  0.0,
+                  2.0
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "width": 1280,
+                "height": 720,
+                "horizontal_fov_deg": 90.0
+              }
+            }
+          }
+        },
+        {
+          "kind": "radar",
+          "id": 122,
+          "parent_id": 112,
+          "attributes": {
+            "horizontal_fov": "30",
+            "vertical_fov": "10",
+            "range": "60",
+            "points_per_second": "1500",
+            "sensor_tick": "0"
+          },
+          "mount_xyz": [
+            2.5399018287658692,
+            0.0,
+            0.8
+          ],
+          "packet_config": {
+            "reference": "offline-p1ae-f01-observe-final-cleanup-radar-122",
+            "sensor_id": "122",
+            "sensor_type": "sensor.other.radar",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                2.5399018287658692,
+                0.0,
+                0.8
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "horizontal_fov_deg": 30.0,
+              "vertical_fov_deg": 10.0,
+              "range_m": 60.0,
+              "points_per_second": 1500
+            }
+          },
+          "runtime_binding": {
+            "identity": {
+              "session_id": "offline-p1ae-f01-observe-final-cleanup",
+              "world_id": 17,
+              "ego_id": 112,
+              "scenario_binding": {
+                "run_id": "offline-p1ae-f01-observe-final-cleanup",
+                "session_id": "offline-p1ae-f01-observe-final-cleanup",
+                "world_id": 17,
+                "ego_id": 112,
+                "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+              }
+            },
+            "kind": "radar",
+            "actor_id": 122,
+            "sensor_type": "sensor.other.radar",
+            "front_config": {
+              "reference": "offline-p1ae-f01-observe-final-cleanup-radar-122",
+              "sensor_id": "122",
+              "sensor_type": "sensor.other.radar",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  2.5399018287658692,
+                  0.0,
+                  0.8
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "horizontal_fov_deg": 30.0,
+                "vertical_fov_deg": 10.0,
+                "range_m": 60.0,
+                "points_per_second": 1500
+              }
+            }
+          }
+        }
+      ],
+      "signal_runtime_binding": null
+    },
+    "core": {
+      "reason": "SCENARIO_ENDED",
+      "guard": {
+        "status": "CLOSED",
+        "reason": "PHASE_CLOSED",
+        "fault_wall": 4e-05
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "worker": {
+        "status": "PASS",
+        "exit_code": 0,
+        "errors": []
+      },
+      "errors": []
+    },
+    "follow_termination": {
+      "reason": "DEBUG_USER_STOP",
+      "clock": {
+        "timestamp_s": 2.7,
+        "frame": 54
+      },
+      "follow_active_start": {
+        "timestamp_s": 2.6500000000000004,
+        "frame": 53
+      },
+      "elapsed_follow_s": 0.04999999999999982,
+      "status": "DEBUG_COMPLETED_WITH_VIOLATIONS",
+      "brake_confirmed": true,
+      "error": null,
+      "observation": {
+        "policy": {
+          "version": "diagnostic_observe_v1",
+          "window_s": 60.0,
+          "preparation_s": 5.0,
+          "violations": "RECORD_CONTINUE",
+          "user_stop": "debug-stop.json"
+        },
+        "run_id": "offline-p1ae-f01-observe-final-cleanup",
+        "state": "ENDING",
+        "clock": {
+          "timestamp_s": 2.7,
+          "frame": 54
+        },
+        "remaining_sim_s": 58.3,
+        "normal_requests": 1,
+        "normal_readbacks": 1,
+        "observation_ticks": 0,
+        "control_fault": null,
+        "violations": {
+          "F01_NPC_ROAD_RELATIVE_GEOMETRY": 4
+        },
+        "first_violations": {
+          "F01_NPC_ROAD_RELATIVE_GEOMETRY": {
+            "code": "F01_NPC_ROAD_RELATIVE_GEOMETRY",
+            "clock": {
+              "timestamp_s": 2.5500000000000003,
+              "frame": 51
+            },
+            "values": {
+              "event": "F01_GEOMETRY",
+              "clock": {
+                "timestamp_s": 2.5500000000000003,
+                "frame": 51
+              },
+              "world_id": 17,
+              "session_id": "offline-p1ae-f01-observe-final-cleanup",
+              "ego_id": 112,
+              "actor_id": 114,
+              "actor_role": "f01_pedestrian",
+              "actor_type": "walker.pedestrian.0001",
+              "phase": "DRIVING",
+              "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+              "bodies": {
+                "ego": {
+                  "position_m": [
+                    136.50137329101562,
+                    105.44943237304688,
+                    0.38
+                  ],
+                  "rotation_deg": [
+                    0.0,
+                    -179.9610952484668,
+                    0.0
+                  ],
+                  "velocity_mps": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "vertices_m": [
+                    [
+                      138.95322914454803,
+                      106.3694574343897,
+                      0.0
+                    ],
+                    [
+                      138.95322914454803,
+                      106.3694574343897,
+                      1.49
+                    ],
+                    [
+                      138.9544763067361,
+                      104.53273785781126,
+                      0.0
+                    ],
+                    [
+                      138.9544763067361,
+                      104.53273785781126,
+                      1.49
+                    ],
+                    [
+                      134.06084844362962,
+                      106.36613542906147,
+                      0.0
+                    ],
+                    [
+                      134.06084844362962,
+                      106.36613542906147,
+                      1.49
+                    ],
+                    [
+                      134.0620956058177,
+                      104.52941585248303,
+                      0.0
+                    ],
+                    [
+                      134.0620956058177,
+                      104.52941585248303,
+                      1.49
+                    ]
+                  ],
+                  "speed_3d_mps": [
+                    0.0
+                  ],
+                  "speed_horizontal_mps": [
+                    0.0
+                  ]
+                },
+                "walker": {
+                  "position_m": [
+                    122.4986558436849,
+                    109.43990996560433,
+                    1.1715
+                  ],
+                  "rotation_deg": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "velocity_mps": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "vertices_m": [
+                    [
+                      122.2486558436849,
+                      109.18990996560433,
+                      0.24149999999999994
+                    ],
+                    [
+                      122.2486558436849,
+                      109.18990996560433,
+                      2.1015
+                    ],
+                    [
+                      122.2486558436849,
+                      109.68990996560433,
+                      0.24149999999999994
+                    ],
+                    [
+                      122.2486558436849,
+                      109.68990996560433,
+                      2.1015
+                    ],
+                    [
+                      122.7486558436849,
+                      109.18990996560433,
+                      0.24149999999999994
+                    ],
+                    [
+                      122.7486558436849,
+                      109.18990996560433,
+                      2.1015
+                    ],
+                    [
+                      122.7486558436849,
+                      109.68990996560433,
+                      0.24149999999999994
+                    ],
+                    [
+                      122.7486558436849,
+                      109.68990996560433,
+                      2.1015
+                    ]
+                  ],
+                  "speed_3d_mps": [
+                    0.0
+                  ],
+                  "speed_horizontal_mps": [
+                    0.0
+                  ]
+                },
+                "monitor": {
+                  "position_m": [
+                    56.50139230227501,
+                    105.39511109689333,
+                    0.3
+                  ],
+                  "rotation_deg": [
+                    0.0,
+                    -179.9610952484668,
+                    0.0
+                  ],
+                  "velocity_mps": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "vertices_m": [
+                    [
+                      58.953248155807415,
+                      106.31513615823616,
+                      0.0
+                    ],
+                    [
+                      58.953248155807415,
+                      106.31513615823616,
+                      1.49
+                    ],
+                    [
+                      58.954495317995494,
+                      104.47841658165771,
+                      0.0
+                    ],
+                    [
+                      58.954495317995494,
+                      104.47841658165771,
+                      1.49
+                    ],
+                    [
+                      54.06086745488899,
+                      106.31181415290793,
+                      0.0
+                    ],
+                    [
+                      54.06086745488899,
+                      106.31181415290793,
+                      1.49
+                    ],
+                    [
+                      54.06211461707707,
+                      104.47509457632948,
+                      0.0
+                    ],
+                    [
+                      54.06211461707707,
+                      104.47509457632948,
+                      1.49
+                    ]
+                  ],
+                  "speed_3d_mps": [
+                    0.0
+                  ],
+                  "speed_horizontal_mps": [
+                    0.0
+                  ]
+                }
+              },
+              "along_m": -1.2984405217686401e-15,
+              "lateral_m": 3.9999999999999956,
+              "speed_3d_mps": 0.0,
+              "speed_horizontal_mps": 0.0,
+              "finite": true,
+              "gap_m": 11.659305470373095,
+              "road": {
+                "road_id": 12,
+                "lane_id": -1,
+                "is_junction": false,
+                "position_m": [
+                  122.4986558436849,
+                  109.43990996560433,
+                  0.0
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "bbox_bottom_height_m": 0.24149999999999994
+              },
+              "predicates": {
+                "road": true,
+                "height": false,
+                "gap": true,
+                "corridor": true,
+                "speed": true
+              },
+              "bounds": {
+                "bottom_height_m": [
+                  -0.2,
+                  0.2
+                ],
+                "ready_bottom_max_m": null,
+                "height_is_ground_contact_measurement": false,
+                "height_is_readiness_gate": false,
+                "minimum_gap_m": 2.0,
+                "along_abs_max_m": 0.5,
+                "lateral_m": [
+                  -0.5,
+                  4.5
+                ],
+                "initial_lateral_m": [
+                  3.5,
+                  4.5
+                ],
+                "initial_horizontal_speed_max_mps": 0.2,
+                "normal_speed_max_mps": 1.2
+              },
+              "status": "READY",
+              "additional_ready": true
+            },
+            "handling": "RECORD_CONTINUE"
+          }
+        },
+        "last_violation": {
+          "code": "F01_NPC_ROAD_RELATIVE_GEOMETRY",
+          "clock": {
+            "timestamp_s": 2.75,
+            "frame": 55
+          },
+          "values": {
+            "event": "F01_GEOMETRY",
+            "clock": {
+              "timestamp_s": 2.75,
+              "frame": 55
+            },
+            "world_id": 17,
+            "session_id": "offline-p1ae-f01-observe-final-cleanup",
+            "ego_id": 112,
+            "actor_id": 114,
+            "actor_role": "f01_pedestrian",
+            "actor_type": "walker.pedestrian.0001",
+            "phase": "DRIVING",
+            "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+            "bodies": {
+              "ego": {
+                "position_m": [
+                  136.50137329101562,
+                  105.44943237304688,
+                  0.38
+                ],
+                "rotation_deg": [
+                  0.0,
+                  -179.9610952484668,
+                  0.0
+                ],
+                "velocity_mps": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "vertices_m": [
+                  [
+                    138.95322914454803,
+                    106.3694574343897,
+                    0.0
+                  ],
+                  [
+                    138.95322914454803,
+                    106.3694574343897,
+                    1.49
+                  ],
+                  [
+                    138.9544763067361,
+                    104.53273785781126,
+                    0.0
+                  ],
+                  [
+                    138.9544763067361,
+                    104.53273785781126,
+                    1.49
+                  ],
+                  [
+                    134.06084844362962,
+                    106.36613542906147,
+                    0.0
+                  ],
+                  [
+                    134.06084844362962,
+                    106.36613542906147,
+                    1.49
+                  ],
+                  [
+                    134.0620956058177,
+                    104.52941585248303,
+                    0.0
+                  ],
+                  [
+                    134.0620956058177,
+                    104.52941585248303,
+                    1.49
+                  ]
+                ],
+                "speed_3d_mps": [
+                  0.0
+                ],
+                "speed_horizontal_mps": [
+                  0.0
+                ]
+              },
+              "walker": {
+                "position_m": [
+                  122.4986558436849,
+                  109.43990996560433,
+                  1.1715
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "velocity_mps": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "vertices_m": [
+                  [
+                    122.2486558436849,
+                    109.18990996560433,
+                    0.24149999999999994
+                  ],
+                  [
+                    122.2486558436849,
+                    109.18990996560433,
+                    2.1015
+                  ],
+                  [
+                    122.2486558436849,
+                    109.68990996560433,
+                    0.24149999999999994
+                  ],
+                  [
+                    122.2486558436849,
+                    109.68990996560433,
+                    2.1015
+                  ],
+                  [
+                    122.7486558436849,
+                    109.18990996560433,
+                    0.24149999999999994
+                  ],
+                  [
+                    122.7486558436849,
+                    109.18990996560433,
+                    2.1015
+                  ],
+                  [
+                    122.7486558436849,
+                    109.68990996560433,
+                    0.24149999999999994
+                  ],
+                  [
+                    122.7486558436849,
+                    109.68990996560433,
+                    2.1015
+                  ]
+                ],
+                "speed_3d_mps": [
+                  0.0
+                ],
+                "speed_horizontal_mps": [
+                  0.0
+                ]
+              },
+              "monitor": {
+                "position_m": [
+                  56.50139230227501,
+                  105.39511109689333,
+                  0.3
+                ],
+                "rotation_deg": [
+                  0.0,
+                  -179.9610952484668,
+                  0.0
+                ],
+                "velocity_mps": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "vertices_m": [
+                  [
+                    58.953248155807415,
+                    106.31513615823616,
+                    0.0
+                  ],
+                  [
+                    58.953248155807415,
+                    106.31513615823616,
+                    1.49
+                  ],
+                  [
+                    58.954495317995494,
+                    104.47841658165771,
+                    0.0
+                  ],
+                  [
+                    58.954495317995494,
+                    104.47841658165771,
+                    1.49
+                  ],
+                  [
+                    54.06086745488899,
+                    106.31181415290793,
+                    0.0
+                  ],
+                  [
+                    54.06086745488899,
+                    106.31181415290793,
+                    1.49
+                  ],
+                  [
+                    54.06211461707707,
+                    104.47509457632948,
+                    0.0
+                  ],
+                  [
+                    54.06211461707707,
+                    104.47509457632948,
+                    1.49
+                  ]
+                ],
+                "speed_3d_mps": [
+                  0.0
+                ],
+                "speed_horizontal_mps": [
+                  0.0
+                ]
+              }
+            },
+            "along_m": -1.2984405217686401e-15,
+            "lateral_m": 3.9999999999999956,
+            "speed_3d_mps": 0.0,
+            "speed_horizontal_mps": 0.0,
+            "finite": true,
+            "gap_m": 11.659305470373095,
+            "road": {
+              "road_id": 12,
+              "lane_id": -1,
+              "is_junction": false,
+              "position_m": [
+                122.4986558436849,
+                109.43990996560433,
+                0.0
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "bbox_bottom_height_m": 0.24149999999999994
+            },
+            "predicates": {
+              "road": true,
+              "height": false,
+              "gap": true,
+              "corridor": true,
+              "speed": true
+            },
+            "bounds": {
+              "bottom_height_m": [
+                -0.2,
+                0.2
+              ],
+              "ready_bottom_max_m": null,
+              "height_is_ground_contact_measurement": false,
+              "height_is_readiness_gate": false,
+              "minimum_gap_m": 2.0,
+              "along_abs_max_m": 0.5,
+              "lateral_m": [
+                -0.5,
+                4.5
+              ],
+              "initial_lateral_m": [
+                3.5,
+                4.5
+              ],
+              "initial_horizontal_speed_max_mps": 0.2,
+              "normal_speed_max_mps": 1.2
+            },
+            "status": "READY",
+            "additional_ready": true
+          },
+          "handling": "RECORD_CONTINUE"
+        },
+        "geometry": {
+          "event": "F01_GEOMETRY",
+          "clock": {
+            "timestamp_s": 2.75,
+            "frame": 55
+          },
+          "world_id": 17,
+          "session_id": "offline-p1ae-f01-observe-final-cleanup",
+          "ego_id": 112,
+          "actor_id": 114,
+          "actor_role": "f01_pedestrian",
+          "actor_type": "walker.pedestrian.0001",
+          "phase": "DRIVING",
+          "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+          "bodies": {
+            "ego": {
+              "position_m": [
+                136.50137329101562,
+                105.44943237304688,
+                0.38
+              ],
+              "rotation_deg": [
+                0.0,
+                -179.9610952484668,
+                0.0
+              ],
+              "velocity_mps": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices_m": [
+                [
+                  138.95322914454803,
+                  106.3694574343897,
+                  0.0
+                ],
+                [
+                  138.95322914454803,
+                  106.3694574343897,
+                  1.49
+                ],
+                [
+                  138.9544763067361,
+                  104.53273785781126,
+                  0.0
+                ],
+                [
+                  138.9544763067361,
+                  104.53273785781126,
+                  1.49
+                ],
+                [
+                  134.06084844362962,
+                  106.36613542906147,
+                  0.0
+                ],
+                [
+                  134.06084844362962,
+                  106.36613542906147,
+                  1.49
+                ],
+                [
+                  134.0620956058177,
+                  104.52941585248303,
+                  0.0
+                ],
+                [
+                  134.0620956058177,
+                  104.52941585248303,
+                  1.49
+                ]
+              ],
+              "speed_3d_mps": [
+                0.0
+              ],
+              "speed_horizontal_mps": [
+                0.0
+              ]
+            },
+            "walker": {
+              "position_m": [
+                122.4986558436849,
+                109.43990996560433,
+                1.1715
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "velocity_mps": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices_m": [
+                [
+                  122.2486558436849,
+                  109.18990996560433,
+                  0.24149999999999994
+                ],
+                [
+                  122.2486558436849,
+                  109.18990996560433,
+                  2.1015
+                ],
+                [
+                  122.2486558436849,
+                  109.68990996560433,
+                  0.24149999999999994
+                ],
+                [
+                  122.2486558436849,
+                  109.68990996560433,
+                  2.1015
+                ],
+                [
+                  122.7486558436849,
+                  109.18990996560433,
+                  0.24149999999999994
+                ],
+                [
+                  122.7486558436849,
+                  109.18990996560433,
+                  2.1015
+                ],
+                [
+                  122.7486558436849,
+                  109.68990996560433,
+                  0.24149999999999994
+                ],
+                [
+                  122.7486558436849,
+                  109.68990996560433,
+                  2.1015
+                ]
+              ],
+              "speed_3d_mps": [
+                0.0
+              ],
+              "speed_horizontal_mps": [
+                0.0
+              ]
+            },
+            "monitor": {
+              "position_m": [
+                56.50139230227501,
+                105.39511109689333,
+                0.3
+              ],
+              "rotation_deg": [
+                0.0,
+                -179.9610952484668,
+                0.0
+              ],
+              "velocity_mps": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices_m": [
+                [
+                  58.953248155807415,
+                  106.31513615823616,
+                  0.0
+                ],
+                [
+                  58.953248155807415,
+                  106.31513615823616,
+                  1.49
+                ],
+                [
+                  58.954495317995494,
+                  104.47841658165771,
+                  0.0
+                ],
+                [
+                  58.954495317995494,
+                  104.47841658165771,
+                  1.49
+                ],
+                [
+                  54.06086745488899,
+                  106.31181415290793,
+                  0.0
+                ],
+                [
+                  54.06086745488899,
+                  106.31181415290793,
+                  1.49
+                ],
+                [
+                  54.06211461707707,
+                  104.47509457632948,
+                  0.0
+                ],
+                [
+                  54.06211461707707,
+                  104.47509457632948,
+                  1.49
+                ]
+              ],
+              "speed_3d_mps": [
+                0.0
+              ],
+              "speed_horizontal_mps": [
+                0.0
+              ]
+            }
+          },
+          "along_m": -1.2984405217686401e-15,
+          "lateral_m": 3.9999999999999956,
+          "speed_3d_mps": 0.0,
+          "speed_horizontal_mps": 0.0,
+          "finite": true,
+          "gap_m": 11.659305470373095,
+          "road": {
+            "road_id": 12,
+            "lane_id": -1,
+            "is_junction": false,
+            "position_m": [
+              122.4986558436849,
+              109.43990996560433,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "bbox_bottom_height_m": 0.24149999999999994
+          },
+          "predicates": {
+            "road": true,
+            "height": false,
+            "gap": true,
+            "corridor": true,
+            "speed": true
+          },
+          "bounds": {
+            "bottom_height_m": [
+              -0.2,
+              0.2
+            ],
+            "ready_bottom_max_m": null,
+            "height_is_ground_contact_measurement": false,
+            "height_is_readiness_gate": false,
+            "minimum_gap_m": 2.0,
+            "along_abs_max_m": 0.5,
+            "lateral_m": [
+              -0.5,
+              4.5
+            ],
+            "initial_lateral_m": [
+              3.5,
+              4.5
+            ],
+            "initial_horizontal_speed_max_mps": 0.2,
+            "normal_speed_max_mps": 1.2
+          },
+          "status": "READY",
+          "additional_ready": true
+        },
+        "preparation": {
+          "state": "PRE_DRIVE_READY",
+          "ready": true,
+          "reason": null,
+          "start_frame": 20,
+          "stable_since_frame": 30,
+          "speed_limit_mps": 0.2,
+          "hold_s": 1.0,
+          "timeout_s": 5.0,
+          "diagnostics": [],
+          "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+        },
+        "publish_error": null,
+        "f01": {
+          "complete": false,
+          "pre_risk_motion": false,
+          "new_risk": null,
+          "physical_speed_decrease": false,
+          "observation_loss_after_risk": false,
+          "one_second_stop": false,
+          "errors": [],
+          "source": "CONFIRMED_READBACKS_SENSOR_AND_INDEPENDENT_GT; NOT_PERCEPTION_INPUT"
+        },
+        "formal_pass": false
+      },
+      "formal_pass": false,
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "offline-p1ae-f01-observe-final-cleanup",
+          "session_id": "offline-p1ae-f01-observe-final-cleanup",
+          "world_id": 17,
+          "ego_id": 112,
+          "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+        },
+        "epoch": 1,
+        "frame": 53,
+        "request_id": "request-1",
+        "abort_s": null,
+        "deadline": 0.20004000000000002,
+        "reason": "DEBUG_USER_STOP",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 2.7,
+          "frame": 54
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.7,
+            "frame": 54,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 2.7,
+            "frame": 54
+          },
+          "readback_clock": {
+            "timestamp_s": 2.75,
+            "frame": 55
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "FINALIZATION:DEBUG_USER_STOP",
+          "matched": true
+        },
+        "kind": "TERMINAL",
+        "stop_s": 4e-05,
+        "confirmed_s": 4e-05
+      },
+      "meaning": "Command readback only; not physical stop or cleanup success"
+    },
+    "boundary": {
+      "errors": [],
+      "owned_collision_sensors_clean": true,
+      "borrowed_actors_destroyed": false
+    },
+    "scenario_actors_destroyed_by_project": false,
+    "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "performance": "NOT_RUN",
+    "deferred_detector_cleanup": [],
+    "phase_errors": [],
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-p1ae-f01-observe-final-cleanup",
+        "session_id": "offline-p1ae-f01-observe-final-cleanup",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+      },
+      "epoch": 1,
+      "frame": 53,
+      "request_id": "request-1",
+      "abort_s": null,
+      "deadline": 0.20004000000000002,
+      "reason": "DEBUG_USER_STOP",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 2.7,
+        "frame": 54
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.7,
+          "frame": 54,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 2.7,
+          "frame": 54
+        },
+        "readback_clock": {
+          "timestamp_s": 2.75,
+          "frame": 55
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:DEBUG_USER_STOP",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 4e-05,
+      "confirmed_s": 4e-05
+    },
+    "native_progress": "NO_CALL_IN_FLIGHT"
+  },
+  "actual": "NOT_RUN"
+}

@@ -1,0 +1,481 @@
+{
+  "status": "R85_IMPLEMENTED_ACTUAL_NOT_PASSED_POST_REPAIR_OFFLINE_PASS",
+  "run_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+  "trials": [
+    {
+      "trial": "trial-01",
+      "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+      "status": "NOT_PASSED",
+      "world_id": 2780782632185908796,
+      "earliest_fault": "INTERSECTION_INITIAL_PLACEMENT_INVALID",
+      "initial_placement": [
+        {
+          "frame": 115037,
+          "passed": false,
+          "ego_margin_m": -0.6187811011655464,
+          "npc_margin_m": -0.6187762200106537
+        }
+      ],
+      "geometry": {
+        "status": "PASS",
+        "world_id": 2780782632185908796,
+        "map": "Carla/Maps/Town02",
+        "junction_id": 76,
+        "routes": [
+          {
+            "route": "ego_route",
+            "samples": 467,
+            "connected": true
+          },
+          {
+            "route": "npc_route",
+            "samples": 186,
+            "connected": true
+          }
+        ],
+        "stop_line": {
+          "road": 11,
+          "lane": -1,
+          "s": 61.34772872924807,
+          "x": 63.633506774902344,
+          "y": 236.8822021484375
+        }
+      },
+      "actor_preparation": null,
+      "weather": "NOT_VERIFIED",
+      "dds_readiness": "NOT_RUN",
+      "normal_step_count": 0,
+      "normal_consume_count": 0,
+      "normal_apply_count": 0,
+      "normal_readback_count": 0,
+      "normal_cycle_count": 0,
+      "phase_ack_count": 0,
+      "phase_event_counts": {
+        "BRAKE_AUTHORIZED": 2,
+        "LOCAL_ABORT_AUTHORITY_REVOKED": 1,
+        "BRAKE_API_RETURNED": 1,
+        "BRAKE_CONFIRMATION_FAILED": 1
+      },
+      "positive_final_throttle": 0,
+      "all_brake_api_count": 2,
+      "bootstrap_brake_decisions": 0,
+      "warning": "normal_frames/actuation CYCLE_COMPLETE include preparation brakes; only remote epoch completion is a normal driving cycle",
+      "abort_brake_ms": null,
+      "abort_brake_status": "NOT_VERIFIED",
+      "cycle_deadline_fault": false,
+      "completed_cycle_timing": "NOT_RUN",
+      "callbacks": {},
+      "saved_sensor_frames": [],
+      "rgb_signals": [],
+      "driving": null,
+      "speed20": "NOT_RUN",
+      "cruise": "NOT_RUN",
+      "risk_yield": "NOT_RUN",
+      "resume": "NOT_RUN",
+      "junction_passage": "NOT_RUN",
+      "cleanup": {
+        "runtime_exit": 1,
+        "server_exit": 0,
+        "forced": false,
+        "owned_processes_after": [],
+        "ports_after": [],
+        "worker": {
+          "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+          "pid": 537,
+          "exit_code": 0,
+          "forced_kill": false,
+          "failure": null,
+          "errors": [],
+          "cooperative_eof_requested": true,
+          "kill_reason": null,
+          "alive": false
+        },
+        "remote_core_exit": null,
+        "remote_core_status": "NOT_CREATED",
+        "context": {
+          "status": "PASS"
+        },
+        "all_new_actor_cleanup": {
+          "status": "PASS",
+          "remaining_new_actors": [],
+          "world_id": 2780782632185908796,
+          "automatic_destroy": false
+        },
+        "world": "RESTORE_VERIFIED",
+        "windows": "RESTORED_READBACK_PASS",
+        "apply_exit": 0,
+        "restore_exit": 0,
+        "holder": {
+          "HasExited": true,
+          "UTC": "2026-11-03T14:48:20.2441190+00:00",
+          "ExitCode": 0,
+          "WindowsPid": 21328
+        },
+        "wsl_immediate": {
+          "UTC": "2026-11-03T14:48:20.2938389+00:00",
+          "Command": "wsl.exe --list --verbose",
+          "State": "Running",
+          "ExitCode": 0,
+          "Text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Running         2\r\n\r\n\r\n"
+        },
+        "wsl_followup": {
+          "Command": "wsl.exe --list --verbose",
+          "ExitCode": 0,
+          "Text": "  NAME            STATE           VERSION\n\n* Ubuntu-22.04    Stopped         2\n\n",
+          "ObservedUTC": "2026-11-03T14:49:38.3298632Z"
+        }
+      },
+      "source_checkpoints": [
+        {
+          "stage": "BEFORE_READY",
+          "start_s": 321.913728487,
+          "status": "PASS",
+          "end_s": 323.427235706
+        },
+        {
+          "stage": "AFTER_RESOURCE_CLOSE",
+          "start_s": 323.740606857,
+          "status": "PASS",
+          "end_s": 325.151749158
+        }
+      ]
+    },
+    {
+      "trial": "trial-02",
+      "run_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+      "status": "NOT_PASSED",
+      "world_id": 3490426050707128687,
+      "earliest_fault": "SAFETY_ABORT:ValueError:scenario Python type mismatch: TrafficSignalObservation",
+      "initial_placement": [
+        {
+          "frame": 114640,
+          "passed": true,
+          "ego_margin_m": 1.0816175869446858,
+          "npc_margin_m": 1.0816388699529926
+        },
+        {
+          "frame": 114640,
+          "passed": true,
+          "ego_margin_m": 1.0816175869446858,
+          "npc_margin_m": 1.0816388699529926
+        }
+      ],
+      "geometry": {
+        "status": "PASS",
+        "world_id": 3490426050707128687,
+        "map": "Carla/Maps/Town02",
+        "junction_id": 76,
+        "routes": [
+          {
+            "route": "ego_route",
+            "samples": 479,
+            "connected": true
+          },
+          {
+            "route": "npc_route",
+            "samples": 198,
+            "connected": true
+          }
+        ],
+        "stop_line": {
+          "road": 11,
+          "lane": -1,
+          "s": 61.34772872924807,
+          "x": 63.633506774902344,
+          "y": 236.8822021484375
+        }
+      },
+      "actor_preparation": {
+        "state": "PRE_DRIVE_READY",
+        "ready": true,
+        "reason": null,
+        "start_frame": 114640,
+        "stable_since_frame": 114646,
+        "speed_limit_mps": 0.2,
+        "hold_s": 1.0,
+        "timeout_s": 2.0,
+        "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+      },
+      "weather": "PASS",
+      "dds_readiness": "PASS",
+      "normal_step_count": 0,
+      "normal_consume_count": 0,
+      "normal_apply_count": 0,
+      "normal_readback_count": 0,
+      "normal_cycle_count": 0,
+      "phase_ack_count": 2,
+      "phase_event_counts": {
+        "BRAKE_AUTHORIZED": 31,
+        "DIAGNOSTIC_BOOTSTRAP_TICK": 29,
+        "TICK_AUTHORIZED": 29,
+        "TICK_NATIVE_CALL_ENTERED": 30,
+        "TICK_RETURNED": 30,
+        "READBACK_VERIFIED": 29,
+        "STARTUP_PREPARE_BUDGET_STARTED": 1,
+        "SENSOR_CREATION_START": 1,
+        "SENSOR_CREATION_RETURN": 1,
+        "FUNCTIONAL_FIRST_REQUEST": 1,
+        "FUNCTIONAL_FIRST_RESPONSE": 1,
+        "FUNCTIONAL_STARTUP_READY": 1,
+        "PREPARE_BUDGET_STARTED": 1,
+        "PREPARE_STARTED": 1,
+        "ACK_PARK": 1,
+        "REQUEST_STARTED": 1,
+        "ACK_BEGIN": 1,
+        "LOCAL_ABORT_AUTHORITY_REVOKED": 1,
+        "SR_OWNER_STOP_ENTRY": 1,
+        "BRAKE_API_RETURNED": 1,
+        "BRAKE_TICK_AUTHORIZED": 1,
+        "BRAKE_TICK_FRAME_WAIT_BOUND": 1,
+        "BRAKE_TICK_RETURN_OBSERVED": 1,
+        "ABORT_READBACK_OBSERVED": 1,
+        "BRAKE_COMMAND_CONFIRMED_NOT_PHYSICAL_STOP": 1
+      },
+      "positive_final_throttle": 0,
+      "all_brake_api_count": 31,
+      "bootstrap_brake_decisions": 29,
+      "warning": "normal_frames/actuation CYCLE_COMPLETE include preparation brakes; only remote epoch completion is a normal driving cycle",
+      "abort_brake_ms": 13.1959379999671,
+      "abort_brake_status": "CONFIRMED",
+      "cycle_deadline_fault": false,
+      "completed_cycle_timing": "NOT_RUN",
+      "callbacks": {
+        "gnss": 4,
+        "imu": 4,
+        "rgb": 4,
+        "radar": 4,
+        "depth": 4
+      },
+      "saved_sensor_frames": [
+        114667,
+        114668,
+        114669
+      ],
+      "rgb_signals": [
+        {
+          "frame": 114668,
+          "signal": {
+            "observation": {
+              "relevant": true,
+              "state": "red",
+              "stop_line_distance_m": 53.89771980507553,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.91692094132304,
+                "frame": 114668,
+                "valid": true
+              }
+            },
+            "evidence": {
+              "origins": [
+                {
+                  "sensor_id": "119",
+                  "stamp": {
+                    "source": "sensor",
+                    "timestamp_s": 266.91692094132304,
+                    "frame": 114668,
+                    "valid": true
+                  }
+                }
+              ],
+              "coverage_valid": true,
+              "invalid_reason": null
+            },
+            "reason": "IMAGE_COLOR",
+            "color_counts": [
+              [
+                "red",
+                6
+              ],
+              [
+                "yellow",
+                0
+              ],
+              [
+                "green",
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "frame": 114669,
+          "signal": {
+            "observation": {
+              "relevant": true,
+              "state": "red",
+              "stop_line_distance_m": 53.89771980507553,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "evidence": {
+              "origins": [
+                {
+                  "sensor_id": "119",
+                  "stamp": {
+                    "source": "sensor",
+                    "timestamp_s": 266.9669209420681,
+                    "frame": 114669,
+                    "valid": true
+                  }
+                }
+              ],
+              "coverage_valid": true,
+              "invalid_reason": null
+            },
+            "reason": "IMAGE_COLOR",
+            "color_counts": [
+              [
+                "red",
+                6
+              ],
+              [
+                "yellow",
+                0
+              ],
+              [
+                "green",
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "driving": {
+        "status": "NOT_PASSED",
+        "normal_cycles": 0,
+        "steady_before_npc_release": false,
+        "risk_count": 0,
+        "resume_count": 0,
+        "post_junction_count": 0,
+        "post_junction_s": 0.0,
+        "npc_motion": {
+          "status": "NOT_PASSED",
+          "complete_traversal": false,
+          "junction_entry_frame": null,
+          "junction_exit_frame": null,
+          "min_gap_m": 72.94337026709975
+        },
+        "initial_stopped": true,
+        "gt_cruise": false,
+        "risk_after_cruise": false,
+        "actual_rgb_green_at_risk": false,
+        "remote_risk_brake": false,
+        "gt_deceleration": false,
+        "npc_no_yield": false,
+        "npc_before_ego": false,
+        "first_risk_timestamp_s": null
+      },
+      "speed20": "NOT_RUN",
+      "cruise": "NOT_RUN",
+      "risk_yield": "NOT_RUN",
+      "resume": "NOT_RUN",
+      "junction_passage": "NOT_RUN",
+      "cleanup": {
+        "runtime_exit": 1,
+        "server_exit": 0,
+        "forced": false,
+        "owned_processes_after": [],
+        "ports_after": [],
+        "worker": {
+          "session_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+          "pid": 533,
+          "exit_code": 0,
+          "forced_kill": false,
+          "failure": null,
+          "errors": [],
+          "cooperative_eof_requested": true,
+          "kill_reason": null,
+          "alive": false
+        },
+        "remote_core_exit": 0,
+        "remote_core_status": "PASS",
+        "context": {
+          "status": "PASS"
+        },
+        "all_new_actor_cleanup": {
+          "status": "PASS",
+          "remaining_new_actors": [],
+          "world_id": 3490426050707128687,
+          "automatic_destroy": false
+        },
+        "world": "RESTORE_VERIFIED",
+        "windows": "RESTORED_READBACK_PASS",
+        "apply_exit": 0,
+        "restore_exit": 0,
+        "holder": {
+          "WindowsPid": 24832,
+          "UTC": "2026-11-03T14:57:27.3266959+00:00",
+          "ExitCode": 0,
+          "HasExited": true
+        },
+        "wsl_immediate": {
+          "UTC": "2026-11-03T14:57:27.3743588+00:00",
+          "Command": "wsl.exe --list --verbose",
+          "ExitCode": 0,
+          "State": "Running",
+          "Text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Running         2\r\n\r\n\r\n"
+        },
+        "wsl_followup": {
+          "Command": "wsl.exe --list --verbose",
+          "ExitCode": 0,
+          "Text": "  NAME            STATE           VERSION\n\n* Ubuntu-22.04    Stopped         2\n\n",
+          "ObservedUTC": "2026-11-03T14:57:57.4244611Z"
+        }
+      },
+      "source_checkpoints": [
+        {
+          "stage": "BEFORE_READY",
+          "start_s": 321.208419004,
+          "status": "PASS",
+          "end_s": 322.626638787
+        },
+        {
+          "stage": "AFTER_RESOURCE_CLOSE",
+          "start_s": 336.761941389,
+          "status": "PASS",
+          "end_s": 338.178641089
+        },
+        {
+          "stage": "BEFORE_READY",
+          "start_s": 329.770595618,
+          "status": "PASS",
+          "end_s": 331.196052
+        },
+        {
+          "stage": "AFTER_RESOURCE_CLOSE",
+          "start_s": 333.68313233,
+          "status": "PASS",
+          "end_s": 335.103178879
+        }
+      ]
+    }
+  ],
+  "actual_trials": 2,
+  "remaining_authorized_trials": 0,
+  "automatic_retries": 0,
+  "normal_driving_cycles": 0,
+  "achieved": "Actual map/route, corrected body placement, stabilization, sensor callbacks, DDS HELLO/READY and two phase ACKs; Abort brake readback",
+  "not_achieved": "20km/h reach/cruise, moving NPC risk/yield, measured clearance/resume, complete junction passage",
+  "actual35": "NOT_RUN",
+  "design35": "OFFLINE_ASSUMPTION_NOT_BRAKING_VALIDATION",
+  "post_trial02_repair": {
+    "file": "src/autonomy/adapters/scenario_sensors.py",
+    "function": "BorrowedSensorLease._make_driving_observation",
+    "changes": "unwrap M3 SignalEstimate.observation and preserve exact RGB origin",
+    "focused": 5,
+    "passed": 5,
+    "actual": "NOT_RUN"
+  },
+  "cleanup": {
+    "windows": "RESTORED_READBACK_PASS",
+    "wsl_followup": {
+      "text": "  NAME            STATE           VERSION\n\n* Ubuntu-22.04    Stopped         2\n\n"
+    }
+  },
+  "complete_m4": false
+}

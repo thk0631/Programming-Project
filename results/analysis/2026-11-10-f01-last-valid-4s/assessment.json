@@ -1,0 +1,79 @@
+{
+  "status": "EXPERIMENT_IMPLEMENTED_OFFLINE_PASS_ACTUAL_BLOCKED",
+  "archive_sha256": "72a71a92d0a64da63bd059cc04611aa7866f0efa170e4412d96f7cf0559bad68",
+  "policy": "pedestrian_last_valid_4s_v1",
+  "default_selected": false,
+  "focused_unique_final_pass": 9,
+  "raw_live06_frames": 464,
+  "live06_last_confident_detection_frame": 116710,
+  "last_valid_h6_frame": 116704,
+  "absence_start_frame": 116711,
+  "first_four_seconds_frame": 116791,
+  "first_four_and_half_seconds_frame": 116801,
+  "live06_resume_frame": null,
+  "blocker": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+  "weak_blockers_at_four_seconds": 15,
+  "raw_readback_116805": "NOT_A_NEW_SENSOR_REQUEST; LAST_SAVED_REQUEST_116804",
+  "comparisons": [
+    {
+      "label": "live05",
+      "frames": 1173,
+      "first_release": null,
+      "maximum_absence_s": 3.6000000536441803,
+      "last_reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION"
+    },
+    {
+      "label": "road12",
+      "frames": 547,
+      "first_release": null,
+      "maximum_absence_s": 5.4000000804662704,
+      "last_reason": "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN"
+    }
+  ],
+  "official": {
+    "normal": 664,
+    "controller": 664,
+    "apply": 664,
+    "readback": 664,
+    "ack": 1992,
+    "first_resume_input_frame": 381,
+    "first_resume_readback_frame": 382,
+    "absence_at_release_s": 4.5,
+    "first_target_mps": 0.05,
+    "destination_progress_m": 79.78109775304425,
+    "stop_one_second": true,
+    "destination_hold": true,
+    "final_brake": true,
+    "cleanup": true,
+    "scope": "SYNTHETIC_EXTERNAL_WORLD_PHYSICS_SENSOR_SCENE_BUS; NOT_ACTUAL_CARLA_DDS_SUCCESS"
+  },
+  "repeated_stop_resume": {
+    "normal": 573,
+    "readback": 573,
+    "releases": 2
+  },
+  "initial_errors": [
+    "E2E_FIXTURE_PEER_CORE_SELECTION_MISMATCH",
+    "E2E_FIXTURE_7_9_FLOAT_BOUNDARY_INTERRUPTED_NOT_RERUN_ACTUAL",
+    "COMPARISON_PRIVATE_IMPORT_NAMEERROR",
+    "OLD_SOURCE_SET_REJECTION_EXPECTED"
+  ],
+  "final_diagnostic_only_delta_verified": true,
+  "changed": [
+    "src/autonomy/adapters/pedestrian_clearance.py",
+    "src/autonomy/pedestrian_resume.py",
+    "src/autonomy/scenario_pedestrian_resume.py"
+  ],
+  "added": [
+    "config/scenarios/f01_resume_policy_selection.json",
+    "config/scenarios/pedestrian_last_valid_4s_v1.json",
+    "src/autonomy/pedestrian_last_valid_4s.py"
+  ],
+  "index_preserved": true,
+  "powershell_static": "STATIC_ONLY_PASS_ACTUAL_ENTRY_BLOCKED",
+  "current_windows_state": "NOT_QUERIED_NOT_PASS",
+  "actual_resources_started": 0,
+  "next_trial": "BLOCKED",
+  "new_run": null,
+  "powershell_execution_command": null
+}

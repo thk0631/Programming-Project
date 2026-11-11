@@ -1,0 +1,46 @@
+{
+  "Status": "EXACT_OWNER_VERIFIED_RPC_NOT_YET_VERIFIED",
+  "Snapshot": {
+    "Ports": [
+      {
+        "Protocol": "TCP",
+        "RemoteAddress": "0.0.0.0",
+        "OwningProcess": 23896,
+        "RemotePort": 0,
+        "LocalPort": 2002,
+        "LocalAddress": "0.0.0.0",
+        "State": ""
+      },
+      {
+        "Protocol": "TCP",
+        "RemoteAddress": "0.0.0.0",
+        "OwningProcess": 23896,
+        "RemotePort": 0,
+        "LocalPort": 2001,
+        "LocalAddress": "0.0.0.0",
+        "State": "FinWait1"
+      },
+      {
+        "Protocol": "TCP",
+        "RemoteAddress": "0.0.0.0",
+        "OwningProcess": 23896,
+        "RemotePort": 0,
+        "LocalPort": 2000,
+        "LocalAddress": "0.0.0.0",
+        "State": ""
+      }
+    ],
+    "UTC": "2026-11-10T05:21:52.0072212+00:00",
+    "Processes": [
+      {
+        "ParentPid": 17836,
+        "Pid": 23896,
+        "CommandLine": "\"D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe\" /Game/Carla/Maps/Town02 -windowed -ResX=1280 -ResY=720 -quality-level=Low -nosound -carla-rpc-port=2000 -NoSplash -EngineIni=\"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-02\\execution\\server\\M4-Engine.ini\" -log -stdout -FullStdOutLogOutput -FORCELOGFLUSH -abslog=\"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-02\\execution\\server\\Unreal.log\"",
+        "CreatedUTC": "2026-11-10T05:17:51.9532120Z",
+        "Executable": "D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe",
+        "Name": "CarlaUE4-Win64-Shipping.exe"
+      }
+    ]
+  },
+  "ListenObserved": false
+}

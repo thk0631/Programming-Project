@@ -1,0 +1,58 @@
+{
+  "status": "SAVED_110DEG_REPROCESS_COMPLETE_NOT_NEW_ACTUAL",
+  "frames": 514,
+  "calibration": {
+    "CALIBRATING": 2,
+    "CALIBRATED": 512
+  },
+  "space": {
+    "SPACE_UNKNOWN": 514
+  },
+  "floor_hist": {
+    "600": 514
+  },
+  "volume_hist": {
+    "598": 514
+  },
+  "plane_c_range_m": [
+    0.0067180452700578265,
+    0.006791207762309364
+  ],
+  "residual_p95_max_m": 2.868254810220426e-05,
+  "processing_max_s": 0.032818500003486406,
+  "first_three": [
+    {
+      "frame": 114997,
+      "calibration_state": "CALIBRATING",
+      "floor": 600,
+      "volume": 598,
+      "space": "SPACE_UNKNOWN",
+      "height_c_m": 0.006791207762309364,
+      "residual_p95": 2.868254810220426e-05,
+      "elapsed_s": 0.03248090000124648
+    },
+    {
+      "frame": 114998,
+      "calibration_state": "CALIBRATING",
+      "floor": 600,
+      "volume": 598,
+      "space": "SPACE_UNKNOWN",
+      "height_c_m": 0.0067180452700578265,
+      "residual_p95": 2.3523263821711993e-05,
+      "elapsed_s": 0.025173400004860014
+    },
+    {
+      "frame": 114999,
+      "calibration_state": "CALIBRATED",
+      "floor": 600,
+      "volume": 598,
+      "space": "SPACE_UNKNOWN",
+      "height_c_m": 0.0067180452700578265,
+      "residual_p95": 2.3523263821711993e-05,
+      "elapsed_s": 0.02533459999540355
+    }
+  ],
+  "new_fov_actual": "NOT_RUN",
+  "old_original_mutations": 0,
+  "new_model_inference": 0
+}

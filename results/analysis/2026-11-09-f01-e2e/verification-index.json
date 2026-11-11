@@ -1,0 +1,133 @@
+{
+  "unique_final_pass": 11,
+  "executions": [
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS",
+      "attempt": "flow-01"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_bad_parent_world_session_source_stale_duplicate",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "FAIL",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_missing_or_late_dds_response",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_old_session_and_world_packets",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_readback_failure",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS",
+      "attempt": "flow-03"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS",
+      "attempt": "final-04"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_duplicate_request_and_forged_release_do_not_apply",
+      "status": "PASS",
+      "attempt": "final-04"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_02_p1a10_endpoint_full_flow",
+      "status": "PASS",
+      "attempt": "final-04"
+    },
+    {
+      "test": "test_p1c_sensor_flow.FlowTests.test_03_distinct_runtime_ids_preserve_static_plan_and_callback_binding",
+      "status": "PASS",
+      "attempt": "final-04"
+    }
+  ],
+  "latest": [
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS",
+      "attempt": "final-04"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_bad_parent_world_session_source_stale_duplicate",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_missing_or_late_dds_response",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_old_session_and_world_packets",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_readback_failure",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step",
+      "status": "PASS",
+      "attempt": "flow-02"
+    },
+    {
+      "test": "test_f01_official_flow.OfficialTests.test_duplicate_request_and_forged_release_do_not_apply",
+      "status": "PASS",
+      "attempt": "final-04"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_02_p1a10_endpoint_full_flow",
+      "status": "PASS",
+      "attempt": "final-04"
+    },
+    {
+      "test": "test_p1c_sensor_flow.FlowTests.test_03_distinct_runtime_ids_preserve_static_plan_and_callback_binding",
+      "status": "PASS",
+      "attempt": "final-04"
+    }
+  ],
+  "actual": "NOT_RUN"
+}

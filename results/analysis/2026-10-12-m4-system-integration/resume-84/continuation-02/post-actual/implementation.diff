@@ -1,0 +1,122 @@
+--- ACTUAL/src/autonomy/adapters/scenario_sensors.py
++++ POST_ACTUAL_OFFLINE/src/autonomy/adapters/scenario_sensors.py
+@@ -208,24 +208,63 @@
+         self.owned.append(sensor)
+         if sensor.parent is None or sensor.parent.id!=ego.id or sensor.type_id!='sensor.camera.depth':raise RuntimeError('DEPTH_OWNER')
+         if any(abs(float(sensor.attributes[k])-float(v))>1e-6 for k,v in attrs.items()):raise RuntimeError('DEPTH_INTRINSIC_READBACK')
+-        import numpy as np
+-        relative=np.array(ego.get_transform().get_inverse_matrix())@np.array(sensor.get_transform().get_matrix())
+-        from .restart_depth import rotation
+-        if not np.allclose(relative[:3,3],xyz,atol=.01) or not np.allclose(relative[:3,:3],rotation(*rot),atol=.001):
+-            raise RuntimeError('DEPTH_EXTRINSIC_READBACK')
+         corners=[(v.x,v.y,v.z) for v in ego.bounding_box.get_local_vertices()]
+         if max(v[0] for v in corners)>=2.45 or max(abs(v[1]) for v in corners)>=1.5 or max(v[2] for v in corners)>=2.:
+             raise RuntimeError('DEPTH_SWEPT_FOOTPRINT_TOO_SMALL')
+-        calibration=dict(readback_verified=True,session_id=session_id,world_id=world.id,ego_id=ego.id,
+-            depth_id=sensor.id,relative_matrix=relative.tolist(),attributes=dict(sensor.attributes),
++        calibration=dict(readback_verified=False,session_id=session_id,world_id=world.id,ego_id=ego.id,
++            depth_id=sensor.id,requested_xyz=xyz,requested_rotation=rot,attributes=dict(sensor.attributes),
+             lamp_actor_id=light.id,opendrive_id='466',lamp_vertices=vertices,lane=[8,-1],ego_corners=corners,
+-            pose_validation='ACTUAL_STATIC_CALIBRATION_NOT_OCCUPANCY',ground_world_z_m=0.)
++            pose_validation='AWAITING_FIRST_SAME_FRAME_SNAPSHOT_AND_IMAGE',ground_world_z_m=0.)
++        self.depth_config=c;self.depth_sensor_id=sensor.id
+         self.depth_producer=DepthCorridor(c,calibration)
+         self.sensor_manifest.append(dict(kind='depth',id=sensor.id,parent_id=ego.id,attributes=dict(sensor.attributes),mount_xyz=xyz,mount_rotation=rot))
+         (self.folder/'depth').mkdir(exist_ok=False)
+         (self.folder/'depth-calibration.json').write_text(json.dumps(calibration,indent=2),encoding='utf8')
+         self.callbacks['depth']={'count':0,'last':None};self.depth_enabled=True
+         sensor.listen(lambda data:self._depth_callback(sensor.id,data))
++
++    def _verify_depth_pose(self,packet,clock):
++        """Read an existing SR snapshot; never tick or await a new frame here.
++
++        Actor getters at spawn use the last tick, which may predate this actor.
++        Calibration may become verified only with its first actual image and
++        an Ego/sensor snapshot at that same frame. Subsequent drift aborts.
++        """
++        import numpy as np
++        from .restart_depth import rotation,DepthCorridor
++        snapshot=self.world.get_snapshot();c=self.depth_config
++        row=dict(frame=clock.frame,timestamp_s=clock.timestamp_s,world_id=self.world.id,
++            snapshot_frame=snapshot.frame,snapshot_time_s=snapshot.timestamp.elapsed_seconds,
++            requested_xyz=c['depth_xyz'],requested_rotation=c['depth_rotation'],status='FAIL')
++        try:
++            if (self.world.id!=self.depth_producer.calibration['world_id'] or snapshot.frame!=clock.frame or
++                snapshot.timestamp.elapsed_seconds!=clock.timestamp_s or packet.origin.stamp.frame!=clock.frame or
++                packet.origin.stamp.timestamp_s!=clock.timestamp_s or packet.origin.sensor_id!=str(self.depth_sensor_id)):
++                raise RuntimeError('DEPTH_POSE_FRAME_WORLD_BINDING')
++            ego=snapshot.find(self.ego.id);sensor=snapshot.find(self.depth_sensor_id)
++            if ego is None or sensor is None:raise RuntimeError('DEPTH_POSE_ACTOR_ABSENT')
++            t=packet.transform;api=self.api
++            image=api.Transform(api.Location(x=t[0],y=t[1],z=t[2]),api.Rotation(pitch=t[3],yaw=t[4],roll=t[5]))
++            sm=np.array(sensor.get_transform().get_matrix());im=np.array(image.get_matrix())
++            relative=np.array(ego.get_transform().get_inverse_matrix())@sm
++            row.update(relative_matrix=relative.tolist(),image_matrix=im.tolist(),sensor_matrix=sm.tolist(),
++                translation_error_m=(relative[:3,3]-np.array(c['depth_xyz'])).tolist(),
++                rotation_max_error=float(abs(relative[:3,:3]-rotation(*c['depth_rotation'])).max()),
++                image_snapshot_max_error=float(abs(im-sm).max()))
++            if (not np.allclose(relative[:3,3],c['depth_xyz'],atol=.01,rtol=0) or
++                not np.allclose(relative[:3,:3],rotation(*c['depth_rotation']),atol=.001,rtol=0) or
++                not np.allclose(im,sm,atol=.01,rtol=0)):
++                raise RuntimeError('DEPTH_EXTRINSIC_READBACK')
++            row['status']='PASS'
++            if not self.depth_producer.calibration['readback_verified']:
++                calibration={**self.depth_producer.calibration,'readback_verified':True,'relative_matrix':relative.tolist(),
++                    'pose_validation':'SAME_FRAME_IMAGE_SNAPSHOT_NOT_OCCUPANCY','verified_frame':clock.frame}
++                self.depth_producer=DepthCorridor(c,calibration)
++                with (self.folder/'depth-calibration-verified.json').open('x',encoding='utf8') as f:json.dump(calibration,f,indent=2)
++        except BaseException as exc:
++            row['error']=type(exc).__name__+':'+str(exc);raise
++        finally:
++            with (self.folder/'depth-pose-readbacks.jsonl').open('a',encoding='utf8') as f:f.write(json.dumps(row,allow_nan=False)+'\n')
+ 
+     def _depth_callback(self,sensor_id,data):
+         if self.closed:return
+@@ -296,6 +335,7 @@
+                 frame=p.origin.stamp.frame,timestamp_s=p.origin.stamp.timestamp_s,transform=p.transform,
+                 status='ACQUIRED_NOT_YET_EVALUATED')
+         try:
++            if self.depth_enabled:self._verify_depth_pose(packets['depth'],clock)
+             selection,detail=self.front.update(packets['rgb'],packets['radar'],estimate,clock,
+                 **({'phase_wait':phase_wait} if phase_wait else {}))
+             row['producer']=detail
+--- ACTUAL/tests/test_scenario_local_restart.py
++++ POST_ACTUAL_OFFLINE/tests/test_scenario_local_restart.py
+@@ -148,7 +148,11 @@
+                 bounding_box=carla.BoundingBox(carla.Location(),carla.Vector3D(2.44,1.,.8)))
+             sensor=NS(id=13,parent=ego,type_id='sensor.camera.depth',attributes=attrs,is_alive=True,
+                 listen=lambda cb:events.append('listen'),stop=lambda:events.append('stop'),destroy=lambda:(events.append('destroy') or True))
+-            def spawn(bp,transform,attach_to):sensor.get_transform=lambda:transform;return sensor
++            sensor_snapshot={}
++            def spawn(bp,transform,attach_to):
++                sensor_snapshot['actor']=NS(get_transform=lambda:transform)
++                sensor.get_transform=lambda:carla.Transform() # Spawn-time cache predates new actor.
++                return sensor
+             light=NS(id=91,get_stop_waypoints=lambda:[NS(road_id=8,lane_id=-1)],
+                 get_light_boxes=lambda:[carla.BoundingBox(carla.Location(48.3,203.5,2.7),carla.Vector3D(.14,.23,.61))])
+             lease.ego=ego;lease.world=NS(id=5,spawn_actor=spawn,get_traffic_light_from_opendrive_id=lambda _:light,
+@@ -158,6 +162,24 @@
+             lease.sensor_manifest=[];lease._setup_depth(ROOT,'OFFLINE',configs)
+             self.assertTrue(lease.depth_enabled);self.assertEqual([sensor],lease.owned)
+             self.assertFalse(lease.depth_producer.calibrated)
++            self.assertFalse(lease.depth_producer.calibration['readback_verified'])
++            # First SR frame supplies both actor snapshots and image extrinsics.
++            q=request5();pose=(2.35,0.,3.2,-65.,0.,0.)
++            packet=DepthFrame(MeasurementOrigin('13',q.local.depth_origin.stamp),640,480,110.,b'',pose)
++            snap=NS(frame=q.clock.frame,timestamp=NS(elapsed_seconds=q.clock.timestamp_s),
++                find=lambda actor_id:ego if actor_id==12 else sensor_snapshot['actor'] if actor_id==13 else None)
++            lease.world.get_snapshot=lambda:snap
++            lease._verify_depth_pose(packet,q.clock)
++            self.assertTrue(lease.depth_producer.calibration['readback_verified'])
++            self.assertFalse(lease.depth_producer.calibrated) # Still needs three floor observations.
++            with self.assertRaisesRegex(RuntimeError,'DEPTH_EXTRINSIC_READBACK'):
++                lease._verify_depth_pose(replace(packet,transform=(0.,)*6),q.clock)
++            snap.frame-=1
++            with self.assertRaisesRegex(RuntimeError,'DEPTH_POSE_FRAME_WORLD_BINDING'):
++                lease._verify_depth_pose(packet,q.clock)
++            snap.frame+=1;snap.find=lambda _:None
++            with self.assertRaisesRegex(RuntimeError,'DEPTH_POSE_ACTOR_ABSENT'):
++                lease._verify_depth_pose(packet,q.clock)
+             lease.close();lease.close();lease._depth_callback(13,None)
+             self.assertEqual(['listen','stop','destroy'],events);self.assertEqual([],lease.errors)
+ 

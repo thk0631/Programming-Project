@@ -1,0 +1,15 @@
+test_official_first_request (test_f01_resume20.ResumeTests.test_official_first_request) ... FAIL
+test_scene_schema_and_static_geometry (test_f01_resume20.ResumeTests.test_scene_schema_and_static_geometry) ... ok
+
+======================================================================
+FAIL: test_official_first_request (test_f01_resume20.ResumeTests.test_official_first_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 130, in test_official_first_request
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': "SAFETY_ABORT:AttributeError:'NoneType' object has no attribute 'observation'", 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': None, 'elapsed_follow_s': None} is not None : {'reason': "SAFETY_ABORT:AttributeError:'NoneType' object has no attribute 'observation'", 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.075s
+
+FAILED (failures=1)

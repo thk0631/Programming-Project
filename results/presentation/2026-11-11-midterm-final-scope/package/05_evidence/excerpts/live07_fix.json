@@ -1,0 +1,98 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/analysis/2026-11-10-f01-path-resume-deadline/final-assessment.json",
+  "source_sha256": "71926f08c439feba4671275546794dee2bec891f8990c85883f1eb59869afd6c",
+  "selection": "기존 원인 분석/반사실적 재처리 수치 발췌. 새 실측 성공이 아님. 준비 Run/승인/실행 명령 제외.",
+  "data": {
+    "actual": "NOT_RUN",
+    "replay_frames": 2570,
+    "replays": [
+      {
+        "label": "live07",
+        "frames": 386,
+        "old_first_resume": null,
+        "first_resume": 110560,
+        "first_command": {
+          "steer": -0.00023865078222352014,
+          "throttle": 0.027950000000000003,
+          "brake": 0.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 283.6194365732372,
+            "frame": 110560,
+            "valid": true
+          }
+        },
+        "first_target_mps": 0.05,
+        "measured_path_risk_frames": 62,
+        "unsafe_resume": 0,
+        "same_target_frames": 342,
+        "max_reply_chars": 48555
+      },
+      {
+        "label": "live06-4s",
+        "frames": 464,
+        "old_first_resume": 116801,
+        "first_resume": 116801,
+        "first_command": {
+          "steer": 0.00046575023191666655,
+          "throttle": 0.027950000000000003,
+          "brake": 0.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 291.1064452677965,
+            "frame": 116801,
+            "valid": true
+          }
+        },
+        "first_target_mps": 0.05,
+        "measured_path_risk_frames": 61,
+        "unsafe_resume": 0,
+        "same_target_frames": 464,
+        "max_reply_chars": 55697
+      },
+      {
+        "label": "live05",
+        "frames": 1173,
+        "old_first_resume": null,
+        "first_resume": 103930,
+        "first_command": {
+          "steer": -0.00023865078222352014,
+          "throttle": 0.027950000000000003,
+          "brake": 0.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 286.9194850847125,
+            "frame": 103930,
+            "valid": true
+          }
+        },
+        "first_target_mps": 0.05,
+        "measured_path_risk_frames": 60,
+        "unsafe_resume": 0,
+        "same_target_frames": 342,
+        "max_reply_chars": 50986
+      },
+      {
+        "label": "road12-success",
+        "frames": 547,
+        "old_first_resume": null,
+        "first_resume": null,
+        "first_command": null,
+        "first_target_mps": null,
+        "measured_path_risk_frames": 75,
+        "unsafe_resume": 0,
+        "same_target_frames": 547,
+        "max_reply_chars": 62736
+      }
+    ],
+    "limitations": [
+      "Saved replay is counterfactual; synthetic physics/transport is not native CARLA/DDS performance",
+      "Road12 old successful physics is not reproduced by existing selected 4s policy; 547/547 targets unchanged",
+      "Original log lacks separate projection/filter/tracking/policy/Controller and post-completion logging timings",
+      "Legitimate unfinished cycle >0.2s still aborts; native crashes and future latency remain possible",
+      "Detected loss after visible restart can deliberately stop again for the 4s branch"
+    ],
+    "source_manifest_sha256": "32740e8b819f617107c8605aeb3872ea4964fbfe592736b424de8d2a5a8045b5"
+  }
+}

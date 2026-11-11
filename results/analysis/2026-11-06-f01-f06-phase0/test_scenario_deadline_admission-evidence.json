@@ -1,0 +1,1212 @@
+[
+  {
+    "case": "decode_expiry",
+    "core_unchanged": true,
+    "step_calls": 0,
+    "fault": "STREAM_TIMEOUT",
+    "deadline": 0.2,
+    "detected": 0.201
+  },
+  {
+    "case": "boundary",
+    "local_s": 0.199999,
+    "allowed": true,
+    "comparison": "elapsed > .2"
+  },
+  {
+    "case": "boundary",
+    "local_s": 0.2,
+    "allowed": true,
+    "comparison": "elapsed > .2"
+  },
+  {
+    "case": "boundary",
+    "local_s": 0.200001,
+    "allowed": false,
+    "comparison": "elapsed > .2"
+  },
+  {
+    "case": "observe_to_step_expiry",
+    "controller_unchanged": true,
+    "core_started_before_expiry": true,
+    "partial_core_state_retained": true,
+    "step_calls": 0,
+    "core_admitted_s": 0.199,
+    "step_admitted_s": null
+  },
+  {
+    "case": "shutdown_during_decode",
+    "new_steps": 0,
+    "deadlock": false,
+    "core_cleanup": {
+      "state": "NOT_CLOSED",
+      "reason": "CORE_CALL_STILL_RUNNING"
+    },
+    "note": "existing busy-close limitation retained, not cleanup PASS"
+  },
+  {
+    "case": "barrier_abort_admission",
+    "winner": "REJECTED",
+    "one_order": true,
+    "readmission_rejected": true,
+    "deadlock": false
+  },
+  {
+    "case": "legally_started_overrun",
+    "step_admitted_s": 0.199,
+    "fault_s": 0.201,
+    "step_calls": 1,
+    "state_mutation_retained": true,
+    "reply_count": 0,
+    "guard_completed_while_step_blocked": true
+  },
+  {
+    "case": "A163_dds_API_double",
+    "actual_dds": "NOT_RUN",
+    "requests": [
+      {
+        "frame": 112727,
+        "request_id": "request-1",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112728,
+        "request_id": "request-2",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112729,
+        "request_id": "request-3",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112730,
+        "request_id": "request-4",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112731,
+        "request_id": "request-5",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112732,
+        "request_id": "request-6",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112733,
+        "request_id": "request-7",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112734,
+        "request_id": "request-8",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112735,
+        "request_id": "request-9",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112736,
+        "request_id": "request-10",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112737,
+        "request_id": "request-11",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112738,
+        "request_id": "request-12",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112739,
+        "request_id": "request-13",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112740,
+        "request_id": "request-14",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112741,
+        "request_id": "request-15",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112742,
+        "request_id": "request-16",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112743,
+        "request_id": "request-17",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112744,
+        "request_id": "request-18",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112745,
+        "request_id": "request-19",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112746,
+        "request_id": "request-20",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112747,
+        "request_id": "request-21",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112748,
+        "request_id": "request-22",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112749,
+        "request_id": "request-23",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112750,
+        "request_id": "request-24",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112751,
+        "request_id": "request-25",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112752,
+        "request_id": "request-26",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112753,
+        "request_id": "request-27",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112754,
+        "request_id": "request-28",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112755,
+        "request_id": "request-29",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112756,
+        "request_id": "request-30",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112757,
+        "request_id": "request-31",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112758,
+        "request_id": "request-32",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112759,
+        "request_id": "request-33",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112760,
+        "request_id": "request-34",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112761,
+        "request_id": "request-35",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112762,
+        "request_id": "request-36",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112763,
+        "request_id": "request-37",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112764,
+        "request_id": "request-38",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112765,
+        "request_id": "request-39",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112766,
+        "request_id": "request-40",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112767,
+        "request_id": "request-41",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112768,
+        "request_id": "request-42",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112769,
+        "request_id": "request-43",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112770,
+        "request_id": "request-44",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112771,
+        "request_id": "request-45",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112772,
+        "request_id": "request-46",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112773,
+        "request_id": "request-47",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112774,
+        "request_id": "request-48",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112775,
+        "request_id": "request-49",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112776,
+        "request_id": "request-50",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112777,
+        "request_id": "request-51",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112778,
+        "request_id": "request-52",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112779,
+        "request_id": "request-53",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112780,
+        "request_id": "request-54",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112781,
+        "request_id": "request-55",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112782,
+        "request_id": "request-56",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112783,
+        "request_id": "request-57",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112784,
+        "request_id": "request-58",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112785,
+        "request_id": "request-59",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112786,
+        "request_id": "request-60",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112787,
+        "request_id": "request-61",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112788,
+        "request_id": "request-62",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112789,
+        "request_id": "request-63",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112790,
+        "request_id": "request-64",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112791,
+        "request_id": "request-65",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112792,
+        "request_id": "request-66",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112793,
+        "request_id": "request-67",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112794,
+        "request_id": "request-68",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112795,
+        "request_id": "request-69",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112796,
+        "request_id": "request-70",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112797,
+        "request_id": "request-71",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112798,
+        "request_id": "request-72",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112799,
+        "request_id": "request-73",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112800,
+        "request_id": "request-74",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112801,
+        "request_id": "request-75",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112802,
+        "request_id": "request-76",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112803,
+        "request_id": "request-77",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112804,
+        "request_id": "request-78",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112805,
+        "request_id": "request-79",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112806,
+        "request_id": "request-80",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112807,
+        "request_id": "request-81",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112808,
+        "request_id": "request-82",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112809,
+        "request_id": "request-83",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112810,
+        "request_id": "request-84",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112811,
+        "request_id": "request-85",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112812,
+        "request_id": "request-86",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112813,
+        "request_id": "request-87",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112814,
+        "request_id": "request-88",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112815,
+        "request_id": "request-89",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112816,
+        "request_id": "request-90",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112817,
+        "request_id": "request-91",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112818,
+        "request_id": "request-92",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112819,
+        "request_id": "request-93",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112820,
+        "request_id": "request-94",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112821,
+        "request_id": "request-95",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112822,
+        "request_id": "request-96",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112823,
+        "request_id": "request-97",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112824,
+        "request_id": "request-98",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112825,
+        "request_id": "request-99",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112826,
+        "request_id": "request-100",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112827,
+        "request_id": "request-101",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112828,
+        "request_id": "request-102",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112829,
+        "request_id": "request-103",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112830,
+        "request_id": "request-104",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112831,
+        "request_id": "request-105",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112832,
+        "request_id": "request-106",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112833,
+        "request_id": "request-107",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112834,
+        "request_id": "request-108",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112835,
+        "request_id": "request-109",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112836,
+        "request_id": "request-110",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112837,
+        "request_id": "request-111",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112838,
+        "request_id": "request-112",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112839,
+        "request_id": "request-113",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112840,
+        "request_id": "request-114",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112841,
+        "request_id": "request-115",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112842,
+        "request_id": "request-116",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112843,
+        "request_id": "request-117",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112844,
+        "request_id": "request-118",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112845,
+        "request_id": "request-119",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112846,
+        "request_id": "request-120",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112847,
+        "request_id": "request-121",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112848,
+        "request_id": "request-122",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112849,
+        "request_id": "request-123",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112850,
+        "request_id": "request-124",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112851,
+        "request_id": "request-125",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112852,
+        "request_id": "request-126",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112853,
+        "request_id": "request-127",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112854,
+        "request_id": "request-128",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112855,
+        "request_id": "request-129",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112856,
+        "request_id": "request-130",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112857,
+        "request_id": "request-131",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112858,
+        "request_id": "request-132",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112859,
+        "request_id": "request-133",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112860,
+        "request_id": "request-134",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112861,
+        "request_id": "request-135",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112862,
+        "request_id": "request-136",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112863,
+        "request_id": "request-137",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112864,
+        "request_id": "request-138",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112865,
+        "request_id": "request-139",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112866,
+        "request_id": "request-140",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112867,
+        "request_id": "request-141",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112868,
+        "request_id": "request-142",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112869,
+        "request_id": "request-143",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112870,
+        "request_id": "request-144",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112871,
+        "request_id": "request-145",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112872,
+        "request_id": "request-146",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112873,
+        "request_id": "request-147",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112874,
+        "request_id": "request-148",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112875,
+        "request_id": "request-149",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112876,
+        "request_id": "request-150",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112877,
+        "request_id": "request-151",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112878,
+        "request_id": "request-152",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112879,
+        "request_id": "request-153",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112880,
+        "request_id": "request-154",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112881,
+        "request_id": "request-155",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112882,
+        "request_id": "request-156",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112883,
+        "request_id": "request-157",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112884,
+        "request_id": "request-158",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112885,
+        "request_id": "request-159",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112886,
+        "request_id": "request-160",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112887,
+        "request_id": "request-161",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112888,
+        "request_id": "request-162",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      },
+      {
+        "frame": 112889,
+        "request_id": "request-163",
+        "command_target_state": "PASS",
+        "step": 1,
+        "consume": 1
+      }
+    ],
+    "smoke10_prefix": "PASS",
+    "controller_state_reference": "direct recalculation, not historical measurement"
+  }
+]

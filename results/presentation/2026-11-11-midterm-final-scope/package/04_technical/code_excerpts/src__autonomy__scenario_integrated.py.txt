@@ -1,0 +1,69 @@
+SOURCE: src/autonomy/scenario_integrated.py
+SOURCE_SHA256: 7abfab6d1a435e01400643f9142a1b76841430ebee803a031cbfa57ceaeb3206
+SOURCE_LINES: 155
+SELECTED_LINES: 1-38,136-155
+PURPOSE: 구간별 lead/F01과 복합 계약
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """Explicit six-feature Town02 contract; no actor/GT control inputs.
+0002: 
+0003: One prepared route, one core and one Controller. Lead evidence is accepted only
+0004: on the measured road7 straight. The successful F01 owner remains unchanged.
+0005: """
+0006: import copy
+0007: import hashlib
+0008: import json
+0009: import math
+0010: from dataclasses import asdict,replace
+0011: from pathlib import Path
+0012: 
+0013: NAME='town02_integrated_demo_v1'
+0014: SCHEMA='autonomy.scenario.integrated_demo.v1'
+0015: WINDOW_S=180.
+0016: LEAD_START=90.
+0017: LEAD_END=116.
+0018: PEDESTRIAN_START=153.99464631071965
+0019: 
+0020: def selected(prepared):
+0021:     return prepared is not None and prepared.config.get('integration')==NAME
+0022: 
+0023: def lead_active(prepared,ego):
+0024:     if not selected(prepared):return False
+0025:     from .m3_urban_ego import project_static
+0026:     return LEAD_START<=project_static(prepared.route,ego.position).s<=LEAD_END
+0027: 
+0028: def validate_lead_scope(prepared,ego,selection):
+0029:     active=lead_active(prepared,ego)
+0030:     if active!=(selection is not None):raise ValueError('INTEGRATED_LEAD_SEGMENT_SCOPE')
+0031:     if active:
+0032:         from .m3_urban_ego import project_static
+0033:         s=project_static(prepared.route,ego.position).s
+0034:         a=prepared.route.at(s);b=prepared.route.at(min(s+15.,135.))
+0035:         yaw=math.atan2(b.y_m-a.y_m,b.x_m-a.x_m)
+0036:         if abs(math.remainder(ego.yaw_rad-yaw,2*math.pi))>.05:
+0037:             raise ValueError('INTEGRATED_LEAD_NOT_ALIGNED_TO_STRAIGHT')
+0038:     return active
+
+[... selected range ...]
+
+0136: def check_request(request):
+0137:     from .ros2_contract import _scenario_selection
+0138:     from .m3_urban_ego import project_static
+0139:     # Peer/core/apply separately check the exact prepared plan. Codec checks the
+0140:     # selected schema and finite sensor-derived progress, never a GT stage flag.
+0141:     if request.endpoint.route_id!=NAME:raise ValueError('INTEGRATED_ROUTE_ID')
+0142:     if request.selection is not None:
+0143:         _scenario_selection(request.selection,request.clock)
+0144:         from .scenario_pedestrian import validate_lead_packet
+0145:         validate_lead_packet(request.selection,request.pedestrian,request.clock)
+0146: 
+0147: def check_reply(target,request,detail):
+0148:     progress=detail['prepared_route']['progress_m']
+0149:     active=LEAD_START<=progress<=LEAD_END
+0150:     if (progress<PEDESTRIAN_START)!=(detail['pedestrian_stop']['state']=='INACTIVE_BEFORE_ROAD19'):
+0151:         raise ValueError('INTEGRATED_REPLY_PEDESTRIAN_STAGE')
+0152:     if active!=(request.selection is not None):raise ValueError('INTEGRATED_REPLY_LEAD_SCOPE')
+0153:     if active:
+0154:         from .scenario_pedestrian import check_lead_target
+0155:         check_lead_target(target,request)

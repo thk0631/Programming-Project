@@ -1,0 +1,81 @@
+{
+  "status": "P1A_ACTUAL_LOW_SPEED_PASS",
+  "motion": {
+    "route_length_m": 40.000001623033995,
+    "progress_m": 39.75146640490428,
+    "gt_progress_from_readbacks_m": 39.75146640490428,
+    "gt_peak_kmh": 9.868977930501828,
+    "sensor_peak_kmh": 9.868471843022542,
+    "requested_max_kmh": 10,
+    "positive_throttle_applications": 337,
+    "normal_control_elapsed_sim_s": 18.350000273436308
+  },
+  "counts": {
+    "dds_requests": 367,
+    "dds_valid_consumed_replies": 367,
+    "remote_controller_steps": 367,
+    "normal_apply": 367,
+    "next_frame_readback": 367,
+    "phase_acks": 1101,
+    "first_frame": 61626,
+    "last_normal_frame": 61992
+  },
+  "endpoint": {
+    "sensor_error_m": 0.248535218968145,
+    "gt_error_m": 0.24853521819666632,
+    "signed_gt_remaining_m": 0.24853521812971735,
+    "sensor_speed_mps": 0.0,
+    "gt_speed_mps": 0.0,
+    "hold_s": 1.0000000149011612,
+    "hold_samples": 21,
+    "normal_endpoint_stop": true,
+    "complete": true,
+    "pre_drive_brake_confirmed": true
+  },
+  "timing": {
+    "cycle": {
+      "n": 367,
+      "mean_s": 0.07240983729427664,
+      "p50_s": 0.07188466000002336,
+      "p95_s": 0.08194300130000443,
+      "max_s": 0.10632933199997296
+    },
+    "requester_rtt_to_consume": {
+      "n": 367,
+      "mean_s": 0.01296870837874938,
+      "p50_s": 0.01288277100002233,
+      "p95_s": 0.013639026900000318,
+      "max_s": 0.028866660000005595
+    },
+    "cycle_deadline_violations": 0,
+    "clock_policy": "single owning process monotonic; no cross-process clock subtraction"
+  },
+  "cleanup": {
+    "actors": "PASS_NEW_ACTORS_ZERO",
+    "world": "RESTORE_VERIFIED",
+    "world_id": 11674020107778476178,
+    "map_load_calls": 0,
+    "settings": true,
+    "weather": true,
+    "observer_position_error_m": 0.0,
+    "observer_angle_error_deg": 0.0,
+    "peer_exit": 0,
+    "core_exit": 0,
+    "detector_exit": 0,
+    "server_exit": 0,
+    "forced_termination": false,
+    "remaining_carla_processes": 0,
+    "remaining_carla_ports": 0,
+    "holder_exit": 0,
+    "holder_stop_bytes": [
+      83,
+      84,
+      79,
+      80,
+      10
+    ],
+    "wsl_initial": "Stopped",
+    "wsl_final": "Stopped",
+    "windows": "RESTORED_READBACK_PASS_AFTER_SEPARATE_USER_APPROVAL"
+  }
+}

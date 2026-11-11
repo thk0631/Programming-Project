@@ -1,0 +1,599 @@
+--- before/src/autonomy/m3_follow.py
++++ current/src/autonomy/m3_follow.py
+@@ -82,6 +82,12 @@
+         stop_only=stop_only_packet is not None
+         driving=driving_observation is not None
+         endpoint=prepared_route is not None
++        from .scenario_pedestrian import with_lead
++        combined=with_lead(prepared_route)
++        if combined:
++            from .scenario_moving_lead import MovingLeadHold
++            if type(getattr(target_constraint,'lead_owner',None)) is not MovingLeadHold:
++                raise ValueError('F01_LEAD_OWNER_REQUIRED')
+         if turn_plan is not None:
+             from .scenario_turns import PreparedTurnPlan,PreparedMapRoute
+             if type(turn_plan) not in (PreparedTurnPlan,PreparedMapRoute) or turn_plan.prepared is not prepared_route:
+@@ -97,10 +103,13 @@
+         if endpoint:
+             from .scenario_endpoint import PreparedEndpoint
+             from .pedestrian_stop import PedestrianStopHold
+-            if type(prepared_route) is not PreparedEndpoint or prepared_route.route is not self.route or selection is not None or stop_only or driving or (target_constraint is not None and type(getattr(target_constraint,'f01_owner',None)) is not PedestrianStopHold):
++            if type(prepared_route) is not PreparedEndpoint or prepared_route.route is not self.route or (selection is not None and not combined) or stop_only or driving or (target_constraint is not None and type(getattr(target_constraint,'f01_owner',None)) is not PedestrianStopHold):
+                 raise ValueError('ENDPOINT_FOLLOW_SCOPE')
+             proof=prepared_route.proof(ego,self.hint)
+             age=0.
++            if combined:
++                reason=lead_input_error(selection,clock)
++                age=clock.timestamp_s-selection.observation.stamp.timestamp_s
+         elif driving:
+             from .intersection_driving import validate_observation, IntersectionDrivingConstraint
+             validate_observation(driving_observation,clock)
+@@ -137,7 +146,7 @@
+             # fabricated clear/absent-lead sensor observation. Constraint must stop.
+             lead=selection.observation if selection is not None else None
+             self.world=WorldState(ego,None if stop_only else lead,signal,route,ego.stamp)
+-            behavior=replace(self.behavior_config,lead_enabled=False) if endpoint or stop_only or (driving and lead is None) else self.behavior_config
++            behavior=replace(self.behavior_config,lead_enabled=False) if (endpoint and not combined) or stop_only or (driving and lead is None) else self.behavior_config
+             if signal_owner is not None:
+                 self.world,target=signal_owner.target(self.world,behavior,signals.measurement,clock)
+             else:target=decide(self.world,behavior)
+--- before/src/autonomy/ros2_contract.py
++++ current/src/autonomy/ros2_contract.py
+@@ -349,16 +349,22 @@
+     pedestrian: ConflictPacket
+ 
+ 
++from .scenario_pedestrian import LEAD_SCHEMA as PEDESTRIAN_LEAD_SCHEMA
++@dataclass(frozen=True)
++class ScenarioPedestrianLeadRequest(ScenarioPedestrianRequest):
++    selection: LeadSelection
++
++
+ def is_signal_request(request):
+-    return type(request) is ScenarioSignalRequest or (type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest) and request.signals is not None)
++    return type(request) is ScenarioSignalRequest or (type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest) and request.signals is not None)
+ 
+ 
+ def is_endpoint_request(request):
+-    return type(request) in (ScenarioEndpointRequest,ScenarioTurnRequest,ScenarioPedestrianRequest) or (type(request) is ScenarioSignalRequest and request.endpoint is not None)
++    return type(request) in (ScenarioEndpointRequest,ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest) or (type(request) is ScenarioSignalRequest and request.endpoint is not None)
+ 
+ 
+ def _scenario_request(request):
+-    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,ScenarioTurnRequest,ScenarioPedestrianRequest) else ScenarioRequest
++    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest) else ScenarioRequest
+     value = _scenario_value(request, cls, wire=False)
+     _scenario_binding(value.binding)
+     _scenario_text(value.request_id)
+@@ -383,13 +389,16 @@
+             or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
+             or not isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,.05,rel_tol=0,abs_tol=1e-7)):
+         raise ValueError('invalid ego lineage time')
+-    if cls is ScenarioPedestrianRequest:
++    if cls in (ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest):
+         validate_packet(value.pedestrian,value.binding,clock)
+         for e in value.pedestrian.evidence:
+             if tuple(o.sensor_id for o in e.origins[2:])!=tuple(o.sensor_id for o in origins):raise ValueError('F01_SENSOR_LINEAGE')
+             if not isclose(e.stamp.timestamp_s,clock.timestamp_s-(clock.frame-e.stamp.frame)*.05,abs_tol=1e-7):raise ValueError('F01_FRAME_TIME_BINDING')
+             if e.stamp.frame==clock.frame and tuple(e.origins[2:])!=tuple(origins):raise ValueError('F01_CURRENT_LINEAGE')
+-    if cls in (ScenarioTurnRequest,ScenarioPedestrianRequest):
++    if cls is ScenarioPedestrianLeadRequest:
++        from .scenario_pedestrian import validate_lead_packet
++        validate_lead_packet(value.selection,value.pedestrian,clock)
++    if cls in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest):
+         validate_endpoint_binding(value.endpoint,value.binding)
+         validate_turn_binding(value.turns,value.endpoint,value.signals)
+         if value.signals is not None:validate_signal_input(value.signals,clock)
+@@ -443,11 +452,11 @@
+             'abort_reason','controller_input_origin','signal_mode','freshness_bound_s',
+             'observation_validation_started_monotonic_s'}
+         if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):expected.add('conflict_constraint')
+-        pedestrian=type(request) is ScenarioPedestrianRequest
++        pedestrian=type(request) in (ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest)
+         if pedestrian:expected.add('pedestrian_stop')
+         signal=is_signal_request(request)
+         if signal:expected.add('route_signal')
+-        turn=type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest)
++        turn=type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest)
+         if turn:expected.add('prepared_turn')
+         endpoint=is_endpoint_request(request)
+         if endpoint:expected.add('prepared_route')
+@@ -459,6 +468,9 @@
+         if pedestrian:
+             from .scenario_pedestrian import check
+             check(d['pedestrian_stop'],target,request.pedestrian,request.clock)
++        if type(request) is ScenarioPedestrianLeadRequest:
++            from .scenario_pedestrian import check_lead_target
++            check_lead_target(target,request)
+         if turn:
+             p=d['prepared_turn']
+             if (set(p)!={'binding','segment','progress_m','road_id','lane_id','junction_id','curve_cap_mps','lookahead'}
+@@ -548,7 +560,7 @@
+         for reason in target.reasons:
+             _scenario_text(reason)
+         if (not core.finite(d['observation_age_s'])
+-                or d['observation_age_s'] != value.clock.timestamp_s-(request.clock.timestamp_s if endpoint else request.driving.crossing.stamp.timestamp_s if driving else request.conflicts.evidence[0].stamp.timestamp_s if moving else observation.stamp.timestamp_s)
++                or d['observation_age_s'] != value.clock.timestamp_s-(request.clock.timestamp_s if endpoint and type(request) is not ScenarioPedestrianLeadRequest else request.driving.crossing.stamp.timestamp_s if driving else request.conflicts.evidence[0].stamp.timestamp_s if moving else observation.stamp.timestamp_s)
+                 or not core.finite(d['observation_validation_started_monotonic_s'])
+                 or d['observation_validation_started_monotonic_s'] < 0):
+             raise ValueError('invalid observation timing detail')
+@@ -585,8 +597,9 @@
+ 
+ 
+ def scenario_schema(request):
++    if type(request) is ScenarioPedestrianLeadRequest:return PEDESTRIAN_LEAD_SCHEMA
+     if type(request) is ScenarioPedestrianRequest:return PEDESTRIAN_SCHEMA
+-    if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest):return MAP_SCHEMA if request.turns.profile==MAP_PROFILE else TURN_SCHEMA
++    if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest):return MAP_SCHEMA if request.turns.profile==MAP_PROFILE else TURN_SCHEMA
+     if type(request) is ScenarioSignalRequest:return SIGNAL_SCHEMA
+     if type(request) is ScenarioEndpointRequest:return ENDPOINT_SCHEMA
+     if type(request) is ScenarioDrivingRequest:return DRIVING_SCHEMA
+@@ -613,7 +626,7 @@
+     envelope=json.loads(text,object_pairs_hook=_unique)
+     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+     schema=envelope.get('schema')
+-    cls={PEDESTRIAN_SCHEMA:ScenarioPedestrianRequest,MAP_SCHEMA:ScenarioTurnRequest,TURN_SCHEMA:ScenarioTurnRequest,SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
++    cls={PEDESTRIAN_LEAD_SCHEMA:ScenarioPedestrianLeadRequest,PEDESTRIAN_SCHEMA:ScenarioPedestrianRequest,MAP_SCHEMA:ScenarioTurnRequest,TURN_SCHEMA:ScenarioTurnRequest,SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
+     if scenario_schema(value)!=schema:raise ValueError('SCENARIO_PROFILE_SCHEMA_MISMATCH')
+--- before/src/autonomy/scenario_pedestrian.py
++++ current/src/autonomy/scenario_pedestrian.py
+@@ -1,17 +1,28 @@
+ """Explicit F01 selection on the existing prepared route, OFFLINE only."""
+ from dataclasses import asdict
+-from math import sqrt,isclose,isfinite
++from math import sqrt,isclose,isfinite,atan2,sin,cos
+ from .scenario_turns import digest
+ from .crossing_yield import ConflictZone
+ from .m3_conflict_core import route_conflict_entry
+ from .pedestrian_stop import PedestrianStopHold
+ 
+ SCHEMA='autonomy.scenario.pedestrian_stop.v1'
++LEAD_SCHEMA='autonomy.scenario.pedestrian_moving_lead.v1'
++LEAD_POLICY='moving_lead_hold_v1'
+ 
+ def config(prepared):
+     c=prepared.config.get('f01')
+     if c is None:return None
+-    if (set(c)!={'profile','zone','front_m','half_width_m','max_age_s','sha256'}
++    expected={'profile','zone','front_m','half_width_m','max_age_s','sha256'}
++    if 'lead_policy' in c:
++        expected.add('lead_policy')
++        if c['lead_policy']!=LEAD_POLICY:raise ValueError('F01_LEAD_SELECTION')
++        # P1E distance/relative-speed semantics are straight-route only. Signed
++        # total yaw is insufficient: two opposite turns can cancel each other.
++        headings=[atan2(b.y_m-a.y_m,b.x_m-a.x_m) for a,b in zip(prepared.route.points,prepared.route.points[1:])]
++        if not headings or any(abs(atan2(sin(h-headings[0]),cos(h-headings[0])))>.01 for h in headings):
++            raise ValueError('F01_LEAD_STRAIGHT_ROUTE_ONLY')
++    if (set(c)!=expected
+             or c['profile']!='pedestrian_stop_hold_v1' or c['max_age_s']!=.1
+             or c['sha256']!=digest({k:v for k,v in c.items() if k!='sha256'})
+             or prepared.config['actual_enabled'] or not 0<c['front_m']<10
+@@ -19,6 +30,34 @@
+     if route_conflict_entry(prepared.route,ConflictZone(**c['zone']),c['half_width_m']) is None:
+         raise ValueError('F01_ZONE_NOT_ON_ROUTE')
+     return c
++
++
++def with_lead(prepared):
++    c=config(prepared) if prepared is not None else None
++    return c is not None and c.get('lead_policy')==LEAD_POLICY
++
++
++def validate_lead_packet(selection,packet,clock):
++    """Both features must be from the same original RGB/Radar production frame."""
++    from .ros2_contract import _scenario_selection
++    _scenario_selection(selection,clock)
++    for e in packet.evidence:
++        if (tuple(e.origins[:2])!=selection.evidence.origins or
++                (e.stamp.frame,e.stamp.timestamp_s)!=(selection.observation.stamp.frame,selection.observation.stamp.timestamp_s)):
++            raise ValueError('F01_LEAD_OBSERVATION_MIX')
++
++
++def check_lead_target(target,request):
++    """Stateless reply ceiling, using the existing lead policy, not another owner."""
++    from .behavior import decide,BehaviorConfig
++    from .types import WorldState,RouteProgress,TrafficSignalObservation,Signal
++    ego=request.estimate.ego
++    world=WorldState(ego,request.selection.observation,
++        TrafficSignalObservation(False,Signal.UNKNOWN,None,ego.stamp),
++        RouteProgress(target.target,0.,False,ego.stamp),ego.stamp)
++    ceiling=decide(world,BehaviorConfig())
++    if target.speed_mps>ceiling.speed_mps or 'lead_gap_limit' not in target.reasons:
++        raise ValueError('F01_LEAD_TARGET_CAP')
+ 
+ def owner(prepared,binding):
+     c=config(prepared)
+--- before/src/autonomy/scenario_turns.py
++++ current/src/autonomy/scenario_turns.py
+@@ -135,7 +135,8 @@
+         from .m3_urban import constrained_target, straight_lead_guard
+         proof=self.proof(world.ego,clock)
+         if world.lead is not None:
+-            reason=straight_lead_guard(world.lead,self.yaw_change,expected_lead=False)
++            from .scenario_pedestrian import with_lead
++            reason=straight_lead_guard(world.lead,self.yaw_change,expected_lead=with_lead(self.prepared))
+             if reason:raise ValueError(reason)
+         # P1C owns UNKNOWN hold. Do not turn UNKNOWN into GREEN or bypass it.
+         geometry_world=world
+@@ -189,7 +190,8 @@
+ 
+     def constrain(self,world,target,clock):
+         # Multiple turns can cancel signed yaw; that never validates curved lead metrics.
+-        if world.lead is not None and world.lead.exists:raise ValueError('MAP_ROUTE_LEAD_UNSUPPORTED')
++        from .scenario_pedestrian import with_lead
++        if world.lead is not None and world.lead.exists and not with_lead(self.prepared):raise ValueError('MAP_ROUTE_LEAD_UNSUPPORTED')
+         return super().constrain(world,target,clock)
+ 
+ 
+--- before/src/autonomy/adapters/scenario_backend.py
++++ current/src/autonomy/adapters/scenario_backend.py
+@@ -229,15 +229,15 @@
+             if self.state != 'RUNNING':
+                 raise RuntimeError('ENDPOINT_NOT_RUNNING_OR_REENTRANT')
+             request = decode_scenario_request(wire, self.binding)
+-            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,ScenarioTurnRequest,ScenarioPedestrianRequest,is_endpoint_request,is_signal_request
++            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,is_endpoint_request,is_signal_request
+             prepared=getattr(self.core,'prepared_route',None)
+             if is_endpoint_request(request)!=(prepared is not None):raise ValueError('ENDPOINT_CORE_SCOPE_MISMATCH')
+             if prepared is not None and request.endpoint!=prepared.binding:raise ValueError('ENDPOINT_CORE_ROUTE_MISMATCH')
+             if (type(request) is ScenarioDrivingRequest)!=(getattr(self.core,'driving_constraint',None) is not None):
+                 raise ValueError('DRIVING_CORE_SCOPE_MISMATCH')
+-            if (type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest))!=(getattr(self.core,'turn_plan',None) is not None):
++            if (type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest))!=(getattr(self.core,'turn_plan',None) is not None):
+                 raise ValueError('TURN_CORE_SCOPE_MISMATCH')
+-            if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest) and request.turns!=self.core.turn_plan.binding:
++            if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest) and request.turns!=self.core.turn_plan.binding:
+                 raise ValueError('TURN_CORE_PLAN_MISMATCH')
+             if is_signal_request(request)!=(getattr(self.core,'signal_owner',None) is not None):
+                 raise ValueError('SIGNAL_CORE_SCOPE_MISMATCH')
+@@ -255,10 +255,10 @@
+             options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest) else {}
+             if type(request) is ScenarioLocalRestartRequest:options['local']=request.local
+             if type(request) is ScenarioDrivingRequest:options['driving']=request.driving
+-            if type(request) is ScenarioPedestrianRequest:options['pedestrian']=request.pedestrian
++            if type(request) in (ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest):options['pedestrian']=request.pedestrian
+             if is_endpoint_request(request):options['endpoint']=request.endpoint
+             if is_signal_request(request):options['signals']=request.signals
+-            if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest):options['turns']=request.turns
++            if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest):options['turns']=request.turns
+             if admission is None:
+                 self.step_counts[request.request_id] = 1
+                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ current/src/autonomy/adapters/scenario_bridge.py
+@@ -132,6 +132,12 @@
+                     or conflict_config is not None or driving_constraint is not None
+                     or requested_speed_mps!=moving_lead_plan.config['requested_speed_mps']):
+                 raise ValueError('MOVING_LEAD_CORE_SCOPE')
++            self.moving_lead_hold=MovingLeadHold()
++        from ..scenario_pedestrian import with_lead
++        self.pedestrian_with_lead=with_lead(prepared_route)
++        if self.pedestrian_with_lead:
++            from ..scenario_moving_lead import MovingLeadHold
++            if self.moving_lead_hold is not None:raise ValueError('F01_DUPLICATE_LEAD_OWNER')
+             self.moving_lead_hold=MovingLeadHold()
+         self.pedestrian_owner=None
+         self.prepared_route=prepared_route
+@@ -219,7 +225,7 @@
+             if (self.turn_plan is None)!=(turns is None) or (turns is not None and turns!=self.turn_plan.binding):
+                 raise ValueError('TURN_CORE_BINDING')
+             if (self.prepared_route is None)!=(endpoint is None):raise ValueError('ENDPOINT_FEATURE_SCOPE')
+-            if self.prepared_route is not None and (endpoint!=self.prepared_route.binding or selection is not None):
++            if self.prepared_route is not None and (endpoint!=self.prepared_route.binding or (selection is not None and not self.pedestrian_with_lead)):
+                 raise ValueError('ENDPOINT_ROUTE_OR_LEAD_SCOPE')
+             if (self.conflict_constraint is None)!=(conflicts is None):
+                 raise ValueError('CONFLICT_FEATURE_SELECTION')
+@@ -236,6 +242,9 @@
+                 if abs(projected.s-driving.path.sensor_progress_m)>.05:
+                     raise ValueError('DRIVING_SENSOR_ROUTE_PROGRESS')
+                 constraint=self.driving_constraint.bind(driving,clock,estimate)
++            if self.pedestrian_with_lead:
++                from ..scenario_pedestrian import validate_lead_packet
++                validate_lead_packet(selection,pedestrian,clock)
+             if self.moving_lead_hold is not None:
+                 constraint=self.moving_lead_hold.bind(estimate,selection,clock)
+             if self.prepared_route is not None:
+@@ -247,11 +256,14 @@
+                     from dataclasses import asdict
+                     if self.pedestrian_owner is None:
+                         self.pedestrian_owner=owner(self.prepared_route,SimpleNamespace(**{k:getattr(pedestrian,k) for k in ('run_id','session_id','world_id','ego_id')}))
++                    lead_constraint=constraint
+                     def constraint(base):
++                        if lead_constraint is not None:base=lead_constraint(base)
+                         target=self.pedestrian_owner.constrain(base,estimate.ego,pedestrian,clock)
+                         self.pedestrian_owner.detail['base_target']=asdict(base)
+                         return target
+                     constraint.f01_owner=self.pedestrian_owner
++                    constraint.lead_owner=self.moving_lead_hold if self.pedestrian_with_lead else None
+             elif pedestrian is not None:raise ValueError('F01_CORE_SCOPE')
+             stop_only=None
+             if self.conflict_constraint and self.conflict_constraint.continuity is not None:
+--- before/src/autonomy/adapters/scenario_dds.py
++++ current/src/autonomy/adapters/scenario_dds.py
+@@ -449,15 +449,18 @@
+             if (self.turn_plan is None)!=(turns is None):raise ValueError('TURN_PEER_OPT_IN')
+             if turns is not None:
+                 from ..ros2_contract import ScenarioTurnRequest
+-                if turns!=self.turn_plan.binding or endpoint!=self.turn_plan.prepared.binding or selection is not None:
++                from ..scenario_pedestrian import with_lead
++                if turns!=self.turn_plan.binding or endpoint!=self.turn_plan.prepared.binding or (selection is not None and not with_lead(self.turn_plan.prepared)):
+                     raise ValueError('TURN_PEER_PLAN_MISMATCH')
+                 self.turn_plan.proof(estimate.ego,clock)
+                 request=ScenarioTurnRequest(self.binding,request.request_id,clock,estimate,None,endpoint,signals,turns)
+             self.io.record('request_created',request_id=request.request_id,frame=clock.frame)
+             if pedestrian is not None:
+-                from ..ros2_contract import ScenarioPedestrianRequest,ScenarioTurnRequest
++                from ..ros2_contract import ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioTurnRequest
++                from ..scenario_pedestrian import with_lead
+                 if type(request) is not ScenarioTurnRequest:raise ValueError('F01_PEER_SCOPE')
+-                request=ScenarioPedestrianRequest(request.binding,request.request_id,clock,estimate,selection,endpoint,signals,turns,pedestrian)
++                cls=ScenarioPedestrianLeadRequest if with_lead(self.turn_plan.prepared) else ScenarioPedestrianRequest
++                request=cls(request.binding,request.request_id,clock,estimate,selection,endpoint,signals,turns,pedestrian)
+             wire=self.tracker.submit(request)
+             # Include codec/queue time, not only time after publication begins.
+             started=self.tracker.sent_wall
+--- before/src/autonomy/adapters/scenario_endpoint_runtime.py
++++ current/src/autonomy/adapters/scenario_endpoint_runtime.py
+@@ -86,9 +86,10 @@
+                 request.endpoint,self.signal_input,self.turn_plan.binding)
+         core_detail={k:v for k,v in detail.items() if k not in ('sensors','ego_estimate')}
+         if self.prepared_route.config.get('f01'):
+-            from ..ros2_contract import ScenarioPedestrianRequest
+-            from ..scenario_pedestrian import check_geometry
+-            request=ScenarioPedestrianRequest(request.binding,request.request_id,clock,estimate,selection,
++            from ..ros2_contract import ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest
++            from ..scenario_pedestrian import check_geometry,with_lead
++            cls=ScenarioPedestrianLeadRequest if with_lead(self.prepared_route) else ScenarioPedestrianRequest
++            request=cls(request.binding,request.request_id,clock,estimate,selection,
+                 request.endpoint,self.signal_input,self.turn_plan.binding,self.pedestrian_input)
+             proof=core_detail['pedestrian_stop']
+             check_geometry(self.prepared_route,proof,estimate.ego,self.pedestrian_input)
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ current/src/autonomy/adapters/scenario_sensors.py
+@@ -126,6 +126,8 @@
+             from ..scenario_moving_lead import require_scope
+             phase=getattr(world,'phase_contract',None);require_scope(world,phase,moving_lead_plan)
+             if prepared_route is not None or moving_lead_plan.signal_plan is not signal_plan:raise ValueError('MOVING_LEAD_SENSOR_SCOPE')
++        from ..scenario_pedestrian import with_lead
++        self.pedestrian_with_lead=with_lead(prepared_route)
+         self.endpoint_binding=prepared_route.binding if prepared_route is not None else None
+         self.signal_runtime_binding=None
+         self.signal_plan=signal_plan;self.signal_input=None;self.signal_producer=None
+@@ -558,7 +560,7 @@
+         if phase_wait:phase_wait.check()
+         # Explicit closed-scene endpoint scope, not an assertion of CLEAR or
+         # a replacement for stale/failed front callbacks. Full producer logs stay.
+-        if getattr(self,'endpoint_binding',None) is not None:selection=None
++        if getattr(self,'endpoint_binding',None) is not None and not self.pedestrian_with_lead:selection=None
+         return estimate,selection,{'localization':raw,'front_status':detail.get('status','PRODUCED'),
+             'callbacks':self.callbacks,
+             'live_inference':{'status':detection.get('status','NOT_PRODUCED_THIS_FRAME'),
+--- before/src/autonomy/adapters/scenario_session.py
++++ current/src/autonomy/adapters/scenario_session.py
+@@ -503,8 +503,9 @@
+                 raise RuntimeError('READINESS_LOST_AFTER_START')
+             if self.bridge.state=='CREATED':self.bridge.start()
+             if self.session.endpoint:
+-                if selection is not None:raise ValueError('ENDPOINT_SENSOR_SCOPE_MISMATCH')
+-                command,detail=self.bridge.observe(estimate,None,clock,endpoint=self.session.prepared_route.binding,
++                from ..scenario_pedestrian import with_lead
++                if selection is not None and not with_lead(self.session.prepared_route):raise ValueError('ENDPOINT_SENSOR_SCOPE_MISMATCH')
++                command,detail=self.bridge.observe(estimate,selection,clock,endpoint=self.session.prepared_route.binding,
+                     **({'pedestrian':self.lease.front.conflict_packet} if self.session.prepared_route.config.get('f01') else {}),
+                     **({'turns':self.session.turn_plan.binding} if self.session.turn_plan is not None else {}),
+                     **({'signals':self.lease.signal_input} if self.session.signal_plan is not None else {}))
+--- /dev/null
++++ tests/test_f01_p1e_combined.py
+@@ -0,0 +1,210 @@
++"""Combined production flow; only external sensors, detector, World and Bus are doubles."""
++import json,os,unittest
++from pathlib import Path
++from dataclasses import replace,asdict
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++import test_p1d_sensor_flow as flow
++import test_generated_route as route
++import test_f01_official_flow as f01
++from autonomy.scenario_turns import digest
++from autonomy.m3_vehicle_detection import DetectionBatch,RawDetection
++from autonomy.types import Signal
++from autonomy.controller import Controller
++
++class Backend(flow.common.Backend):
++    person=False
++    def detect(self,image,*,phase_wait=None):
++        if phase_wait:phase_wait.check()
++        rows=(RawDetection((600.,300.,680.,719.),'car',.99,2),)
++        if self.person:rows+=(RawDetection((700.,300.,800.,600.),'person',.95,0),)
++        return DetectionBatch('SUCCESS',image.origin,self.metadata,rows,True)
++
++class Scene(flow.Scene):
++    gap=8.;relative_speed=0.
++    def emit(self):
++        radar=next(s for s in self.sensors if s.type_id.endswith('radar'));original=radar.callback
++        def receive(value):
++            # Independent prescribed sensor returns. No sensed actor IDs/locations.
++            value.extend(NS(depth=self.gap-.1+n*.001,azimuth=0.,altitude=0.,velocity=self.relative_speed) for n in range(8))
++            value.append(NS(depth=20.,azimuth=.15,altitude=0.,velocity=0.))
++            original(value)
++        radar.callback=receive
++        try:super().emit()
++        finally:radar.callback=original
++
++def rig(name,**kwargs):
++    d=route.canonical_stage('STRAIGHT');s=route.spec(d,name)
++    p=route.restore(json.dumps(s)).route.at(22.)
++    c=dict(profile='pedestrian_stop_hold_v1',lead_policy='moving_lead_hold_v1',
++        zone=dict(identity='f01-p1e-zone',coordinates='project_world_xy_m',x_min=p.x_m-4,x_max=p.x_m+4,y_min=p.y_m-4,y_max=p.y_m+4),
++        front_m=2.44,half_width_m=1.,max_age_s=.1)
++    c['sha256']=digest(c);s['vehicle_config']['f01']=c
++    with patch.object(flow,'Scene',Scene),patch.object(flow.common,'Backend',Backend):
++        return f01.RIG('STRAIGHT',name,plan_wire=json.dumps(s),plan_loader=route.restore,**kwargs)
++
++class CombinedTests(unittest.TestCase):
++    def setUp(self):
++        # Preserve exceptions hidden by the production latched-abort reply.
++        from autonomy.m3_follow import SensorFollowControl
++        import traceback
++        step=SensorFollowControl.step
++        def observed(owner,*a,**kw):
++            try:return step(owner,*a,**kw)
++            except Exception:
++                traceback.print_exc();raise
++        p=patch.object(SensorFollowControl,'step',observed);p.start();self.addCleanup(p.stop)
++
++    def test_follow_restart_then_person_hold_and_termination(self):
++        calls=[];original=Controller.step
++        def traced(owner,ego,target,dt):
++            calls.append(dict(owner=id(owner),frame=ego.stamp.frame,target=asdict(target)))
++            return original(owner,ego,target,dt)
++        with patch.object(Controller,'step',traced):
++            r=rig('offline-combined-complete')
++            try:
++                self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
++                r.cycle(color=Signal.GREEN);c=r.cycle(color=Signal.GREEN)
++                self.assertGreater(c.throttle,0.)
++                for s in (.025,.05,.075,.1):r.cycle(s,Signal.GREEN)
++                self.assertIn('lead_gap_limit',calls[-1]['target']['reasons'])
++                r.raw.gap=4.;r.raw.relative_speed=-.4
++                for _ in range(2):r.cycle(r.raw.progress+.025)
++                slowed=calls[-1]['target']['speed_mps']
++                self.assertLess(slowed,1.)
++                r.raw.gap=2.95;r.raw.relative_speed=0.
++                for _ in range(4):c=r.cycle()
++                core=r.core.endpoint.core
++                self.assertTrue(core.moving_lead_hold.holding)
++                self.assertFalse(core.pedestrian_owner.held)
++                self.assertEqual((0.,1.),(c.throttle,c.brake))
++                # Leader newly moves; departure permission is only from sensor evidence.
++                r.raw.gap=4.5;r.raw.relative_speed=1.5
++                for _ in range(2):c=r.cycle()
++                self.assertFalse(core.moving_lead_hold.holding)
++                self.assertEqual(1,core.moving_lead_hold.departures)
++                self.assertGreater(c.throttle,0.)
++                # Both raw classes occur in the same RGB with separate Radar support.
++                r.loop.lease.front.backend.person=True
++                for _ in range(2):c=r.cycle(r.raw.progress+.025)
++                self.assertGreater(core.follow.world.ego.speed_mps,.2)
++                self.assertTrue(core.pedestrian_owner.held)
++                self.assertEqual(0.,calls[-1]['target']['speed_mps'])
++                self.assertEqual((0.,1.),(c.throttle,c.brake))
++                r.loop.lease.front.backend.person=False
++                for i in range(25):
++                    if r.boundary.normal_stop_candidate():break
++                    r.raw.gap=2.95 if i<4 else 8.
++                    r.raw.relative_speed=0. if i<4 else 2.
++                    c=r.cycle(color=Signal.RED if i<4 else Signal.GREEN)
++                    self.assertEqual((0.,1.),(c.throttle,c.brake))
++                    if i==3:self.assertTrue(core.moving_lead_hold.holding)
++                self.assertTrue(r.boundary.pedestrian_complete)
++                self.assertEqual('UNKNOWN',core.pedestrian_owner.detail['observation_status'])
++                self.assertFalse(core.moving_lead_hold.holding)
++                self.assertEqual(2,core.moving_lead_hold.departures)
++                n=r.boundary.normal_requests
++                self.assertEqual(n,r.boundary.normal_confirmations)
++                self.assertEqual(n,len(calls));self.assertEqual(1,len({x['owner'] for x in calls}))
++                self.assertEqual([1]*n,list(r.core.endpoint.step_counts.values()))
++                self.assertEqual(r.core.endpoint.step_counts,r.peer.tracker.consumed)
++                self.assertEqual(3*n,len(r.phase.link.records))
++                r.loop.step();r.world.tick();r.loop.step()
++                self.assertEqual('PEDESTRIAN_STOP_HELD',r.loop.termination.result['status'])
++                self.assertTrue(r.loop.termination.result['brake_confirmed'])
++                result=dict(requests=n,controller_steps=len(calls),controller_instances=1,normal_applies=n,readbacks=n,acks=3*n,
++                    moving_lead_departures=core.moving_lead_hold.departures,pedestrian_held=core.pedestrian_owner.held,
++                    target_trace=calls,terminal=r.loop.termination.result,actual='NOT_RUN')
++            finally:r.close()
++        self.assertTrue(all(not s.is_alive for s in r.raw.sensors));self.assertEqual(1,r.worker_stops)
++        self.assertEqual([],r.cleanup['sensors']['errors']);self.assertTrue(r.raw.ego.is_alive and r.raw.lead.is_alive)
++        out=Path(os.environ['ROUTE_BINDING_EVIDENCE']);out.mkdir(parents=True,exist_ok=True)
++        (out/'combined-complete.json').write_text(json.dumps(result,indent=2),encoding='utf8')
++
++    def reuse(self,method):
++        with patch.object(flow,'Rig',lambda direction,session,**kw:rig('combined-'+session,**kw)):
++            getattr(flow.FlowTests(),method)()
++
++    def test_sensor_identity_source_stale_duplicate(self):
++        self.reuse('test_owner_and_packet_failures_latch_before_core')
++
++    def test_readback_mismatch_no_ack_or_restart(self):
++        self.reuse('test_readback_missing_or_mismatch_never_credits_ack_or_resumes')
++
++    def test_missing_late_dds(self):
++        with patch.object(f01,'rig',rig):f01.OfficialTests().test_missing_or_late_dds_response()
++
++    def test_mixed_observation_and_duplicate_request(self):
++        from autonomy.ros2_contract import encode_scenario_request,decode_scenario_request,scenario_schema
++        from autonomy.scenario_pedestrian import LEAD_SCHEMA
++        r=rig('offline-combined-mixed')
++        try:
++            captured=[];submit=r.peer.tracker.submit
++            def capture(request):captured.append(request);return submit(request)
++            r.peer.tracker.submit=capture
++            for _ in range(4):r.cycle(color=Signal.GREEN)
++            current=captured[-1];old=next(x for x in captured if x.selection.observation.stamp.frame!=current.selection.observation.stamp.frame)
++            self.assertEqual(LEAD_SCHEMA,scenario_schema(current))
++            with self.assertRaisesRegex(ValueError,'F01_LEAD_OBSERVATION_MIX'):
++                encode_scenario_request(replace(current,selection=old.selection))
++            wire=json.loads(encode_scenario_request(current));wire['schema']='autonomy.scenario.pedestrian_stop.v1'
++            with self.assertRaises(ValueError):decode_scenario_request(json.dumps(wire),r.binding)
++            n=len(r.core.endpoint.step_counts)
++            with self.assertRaises(Exception):r.core.endpoint.handle(encode_scenario_request(current))
++            self.assertEqual(n,len(r.core.endpoint.step_counts))
++        finally:r.close()
++
++    def test_single_owner_and_straight_scope(self):
++        from autonomy.adapters.scenario_backend import ScenarioCoreEndpoint
++        from autonomy.scenario_pedestrian import config
++        r=rig('offline-combined-owners')
++        try:
++            core=r.core.endpoint.core
++            identities=(core.moving_lead_hold,core.pedestrian_owner,core.follow.controller)
++            for _ in range(3):r.cycle(color=Signal.GREEN)
++            self.assertEqual(identities,(core.moving_lead_hold,core.pedestrian_owner,core.follow.controller))
++            with self.assertRaisesRegex(ValueError,'SINGLE_FRESH_SCENARIO_CORE_REQUIRED'):
++                ScenarioCoreEndpoint(r.binding,core,guard=r.cg)
++            # Reusing P1E never authorizes its radial metric on a curved route.
++            p=route.restore(json.dumps(route.spec(route.canonical_stage('LEFT'),'offline-curved-scope'))).prepared
++            c=dict(r.plan.prepared.config['f01'])
++            with self.assertRaisesRegex(ValueError,'F01_LEAD_STRAIGHT_ROUTE_ONLY'):
++                config(replace(p,config={**p.config,'f01':c}))
++        finally:r.close()
++
++    def test_wire_mix_and_unsafe_lead_reply_fail_brake(self):
++        for kind in ('mixed_request','lead_cap_reply'):
++            with self.subTest(kind=kind):
++                r=rig('offline-combined-wire-'+kind)
++                try:
++                    history=[];send=r.pio.send
++                    def capture(wire):history.append(json.loads(wire));return send(wire)
++                    r.pio.send=capture
++                    for _ in range(3):r.cycle(color=Signal.GREEN)
++                    before=r.boundary.normal_requests;steps=len(r.core.endpoint.step_counts)
++                    if kind=='mixed_request':
++                        def corrupt(wire):
++                            value=json.loads(wire);value['payload']['selection']=history[0]['payload']['selection']
++                            return send(json.dumps(value))
++                        r.pio.send=corrupt
++                    else:
++                        reply_send=r.cio.send
++                        def corrupt(wire):
++                            value=json.loads(wire);d=value['payload']['detail']
++                            d['target']['speed_mps']=4.;d['target']['stop_required']=False
++                            d['pedestrian_stop']['base_target']['speed_mps']=4.
++                            d['pedestrian_stop']['base_target']['stop_required']=False
++                            return reply_send(json.dumps(value))
++                        r.cio.send=corrupt
++                    r.raw.emit();r.loop.step()
++                    self.assertIsNotNone(r.loop.termination.request)
++                    self.assertEqual(before,r.boundary.normal_requests)
++                    self.assertEqual(before,len(r.peer.tracker.consumed))
++                    if kind=='mixed_request':self.assertEqual(steps,len(r.core.endpoint.step_counts))
++                    else:self.assertEqual(steps+1,len(r.core.endpoint.step_counts))
++                    after=len(r.core.endpoint.step_counts)
++                    r.world.tick();r.loop.step()
++                    self.assertTrue(r.loop.termination.result['brake_confirmed'])
++                    self.assertEqual((0.,1.),(r.raw.ego.commands[-1].throttle,r.raw.ego.commands[-1].brake))
++                    r.loop.step();self.assertEqual(after,len(r.core.endpoint.step_counts))
++                finally:r.close()

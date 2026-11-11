@@ -1,0 +1,163 @@
+SOURCE: src/autonomy/ros2_contract.py
+SOURCE_SHA256: fc5d1175411c61d694bab6a48748bf59c092738191f116f7593e74da62deaefa
+SOURCE_LINES: 695
+SELECTED_LINES: 117-169,360-380,621-695
+PURPOSE: strict JSON request/reply schema
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0117: class ScenarioBinding:
+0118:     run_id: str
+0119:     session_id: str
+0120:     world_id: int
+0121:     ego_id: int
+0122:     # Pinned by the caller: route + scenario config + approved speed/geometry/policy.
+0123:     # The codec compares this identity; it neither loads nor changes core settings.
+0124:     core_config_sha256: str
+0125: 
+0126: 
+0127: @dataclass(frozen=True)
+0128: class ScenarioRequest:
+0129:     binding: ScenarioBinding
+0130:     request_id: str
+0131:     clock: SimulationClock
+0132:     estimate: EgoEstimate
+0133:     selection: LeadSelection
+0134: 
+0135: 
+0136: from .scenario_conflict import ConflictPacket, SCHEMA as CONFLICT_SCHEMA, validate_packet
+0137: from .scenario_continuity import MovingConflictPacket, SCHEMA as MOVING_SCHEMA, validate_moving
+0138: 
+0139: 
+0140: @dataclass(frozen=True)
+0141: class ScenarioConflictRequest(ScenarioRequest):
+0142:     conflicts: ConflictPacket
+0143: 
+0144: 
+0145: @dataclass(frozen=True)
+0146: class ScenarioMovingRequest(ScenarioRequest):
+0147:     selection: LeadSelection | None
+0148:     conflicts: MovingConflictPacket
+0149: 
+0150: 
+0151: from .scenario_approach import SCHEMA as APPROACH_SCHEMA
+0152: 
+0153: @dataclass(frozen=True)
+0154: class ScenarioApproachRequest(ScenarioMovingRequest):
+0155:     pass
+0156: 
+0157: 
+0158: @dataclass(frozen=True)
+0159: class ScenarioReply:
+0160:     binding: ScenarioBinding
+0161:     request_id: str
+0162:     clock: SimulationClock
+0163:     valid: bool
+0164:     command: core.ControlCommand | None
+0165:     # Exact, whitelisted observe() result fields, before SR adds sensors/evaluation.
+0166:     detail: dict
+0167: 
+0168: 
+0169: def _scenario_json(value):
+
+[... selected range ...]
+
+0360: class ScenarioPedestrianEndpointRequest(ScenarioEndpointRequest):
+0361:     pedestrian: ConflictPacket
+0362: 
+0363: 
+0364: from .pedestrian_resume import PedestrianClearance,SCHEMA as PEDESTRIAN_RESUME_SCHEMA,PROFILE as PEDESTRIAN_RESUME_PROFILE
+0365: @dataclass(frozen=True)
+0366: class ScenarioPedestrianResumeRequest(ScenarioPedestrianEndpointRequest):
+0367:     clearance: PedestrianClearance
+0368: 
+0369: from .scenario_integrated import SCHEMA as INTEGRATED_SCHEMA
+0370: @dataclass(frozen=True)
+0371: class ScenarioIntegratedRequest(ScenarioPedestrianResumeRequest):
+0372:     selection: LeadSelection | None
+0373:     signals: SignalInput
+0374:     turns: TurnBinding
+0375: 
+0376: def is_signal_request(request):
+0377:     return type(request) is ScenarioSignalRequest or (type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioIntegratedRequest) and request.signals is not None)
+0378: 
+0379: 
+0380: def is_endpoint_request(request):
+
+[... selected range ...]
+
+0621: def _scenario_decode(text, cls, kind, schema=SCENARIO_SCHEMA):
+0622:     if type(text) is not str or len(text) > 65536:
+0623:         raise ValueError('invalid scenario envelope')
+0624:     try:
+0625:         env=json.loads(text,object_pairs_hook=_unique)
+0626:         if (type(env) is not dict or set(env) != {'schema','coordinates','kind','payload'}
+0627:                 or env['schema'] != schema or env['coordinates'] != COORDINATES or env['kind'] != kind):
+0628:             raise ValueError('invalid scenario envelope fields/version/kind')
+0629:         return _scenario_value(env['payload'],cls,wire=True)
+0630:     except (TypeError,KeyError,OverflowError,RecursionError) as exc:
+0631:         raise ValueError('malformed scenario value') from exc
+0632: 
+0633: 
+0634: def scenario_schema(request):
+0635:     if type(request) is ScenarioIntegratedRequest:return INTEGRATED_SCHEMA
+0636:     if type(request) in (ScenarioPedestrianResumeRequest,ScenarioIntegratedRequest):return PEDESTRIAN_RESUME_SCHEMA
+0637:     if type(request) is ScenarioPedestrianEndpointRequest:return PEDESTRIAN_ENDPOINT_SCHEMA
+0638:     if type(request) is ScenarioPedestrianLeadRequest:return PEDESTRIAN_LEAD_SCHEMA
+0639:     if type(request) is ScenarioPedestrianRequest:return PEDESTRIAN_SCHEMA
+0640:     if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioIntegratedRequest):return MAP_SCHEMA if request.turns.profile==MAP_PROFILE else TURN_SCHEMA
+0641:     if type(request) is ScenarioSignalRequest:return SIGNAL_SCHEMA
+0642:     if type(request) is ScenarioEndpointRequest:return ENDPOINT_SCHEMA
+0643:     if type(request) is ScenarioDrivingRequest:return DRIVING_SCHEMA
+0644:     return LOCAL_RESTART_SCHEMA if type(request) is ScenarioLocalRestartRequest else APPROACH_SCHEMA if type(request) is ScenarioApproachRequest else MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
+0645: 
+0646: 
+0647: def with_conflicts(request, conflicts, *, approach=False, local=None):
+0648:     if local is not None:return ScenarioLocalRestartRequest(request.binding,request.request_id,request.clock,request.estimate,request.selection,conflicts,local)
+0649:     cls=ScenarioApproachRequest if approach else ScenarioMovingRequest if type(conflicts) is MovingConflictPacket else ScenarioConflictRequest
+0650:     return cls(request.binding,request.request_id,request.clock,request.estimate,request.selection,conflicts)
+0651: 
+0652: 
+0653: def encode_scenario_request(request):
+0654:     """READY + valid sensed-lead request only; invalid readiness stays local."""
+0655:     value=_scenario_request(request)
+0656:     text=_scenario_encode(value,'request',scenario_schema(value))
+0657:     decode_scenario_request(text,value.binding)
+0658:     return text
+0659: 
+0660: 
+0661: def decode_scenario_request(text, expected_binding):
+0662:     _scenario_binding(expected_binding)
+0663:     if type(text) is not str or len(text)>65536:raise ValueError('invalid scenario envelope')
+0664:     envelope=json.loads(text,object_pairs_hook=_unique)
+0665:     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+0666:     schema=envelope.get('schema')
+0667:     cls={INTEGRATED_SCHEMA:ScenarioIntegratedRequest,PEDESTRIAN_RESUME_SCHEMA:ScenarioPedestrianResumeRequest,PEDESTRIAN_ENDPOINT_SCHEMA:ScenarioPedestrianEndpointRequest,PEDESTRIAN_LEAD_SCHEMA:ScenarioPedestrianLeadRequest,PEDESTRIAN_SCHEMA:ScenarioPedestrianRequest,MAP_SCHEMA:ScenarioTurnRequest,TURN_SCHEMA:ScenarioTurnRequest,SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+0668:     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+0669:     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
+0670:     if scenario_schema(value)!=schema:raise ValueError('SCENARIO_PROFILE_SCHEMA_MISMATCH')
+0671:     if value.binding != expected_binding:
+0672:         raise ValueError('scenario binding mismatch')
+0673:     return value
+0674: 
+0675: 
+0676: def scenario_reply_from_core(request, command, detail):
+0677:     """Wrap observe() outputs only. Does not call, reset or own a Controller."""
+0678:     if type(detail) is not dict:raise ValueError('core result dictionary required')
+0679:     # asdict(MotionTarget) retains Enum and tuple values in the existing core.
+0680:     # Normalize those representations only; all fields are validated below.
+0681:     detail=_scenario_plain(detail)
+0682:     return _scenario_reply(ScenarioReply(request.binding,request.request_id,request.clock,
+0683:         detail.get('state')=='RUNNING',command,detail),request)
+0684: 
+0685: 
+0686: def encode_scenario_reply(reply, request):
+0687:     value=_scenario_reply(reply,request)
+0688:     text=_scenario_encode(value,'reply',scenario_schema(request))
+0689:     decode_scenario_reply(text,request)
+0690:     return text
+0691: 
+0692: 
+0693: def decode_scenario_reply(text, request):
+0694:     return _scenario_reply(_scenario_decode(text,ScenarioReply,'reply',
+0695:         scenario_schema(request)),request)

@@ -1,0 +1,29 @@
+test_official_speed_action_reaches_explicit_controller (test_scenario_crossing_motion.MotionTests.test_official_speed_action_reaches_explicit_controller) ... ok
+test_optin_session_dds_core_fullbrake_readback_links (test_scenario_moving_crossing.MovingLivePathTest.test_optin_session_dds_core_fullbrake_readback_links) ... ERROR
+
+======================================================================
+ERROR: test_optin_session_dds_core_fullbrake_readback_links (test_scenario_moving_crossing.MovingLivePathTest.test_optin_session_dds_core_fullbrake_readback_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_crossing.py", line 185, in test_optin_session_dds_core_fullbrake_readback_links
+    r.world.tick();r.boundary.confirm_previous(r.now())
+    ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 412, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_phase_brake.py", line 54, in <lambda>
+    self.world=PacedWorld(self.raw,self.out,NS(request=lambda f:(f(),{'external_double':True})))
+                                                                 ^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 394, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 719, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.894s
+
+FAILED (errors=1)

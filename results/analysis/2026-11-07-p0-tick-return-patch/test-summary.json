@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "OFFLINE_ONLY",
+  "before": {
+    "invocations": 1,
+    "exit_code": 1,
+    "tests_run": 6,
+    "counts": {
+      "PASS": 3,
+      "FAIL": 3,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "original_log": "before-patch/test-output.txt"
+  },
+  "after": {
+    "invocations": 1,
+    "exit_code": 0,
+    "tests_run": 68,
+    "counts": {
+      "PASS": 68,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "unique": 68,
+    "duplicates": 0,
+    "elapsed_s": 55.26499999999942,
+    "original_log": "after-patch/test-output.txt",
+    "modules": {
+      "test_phase_return_pre_rpc_deadline": 7,
+      "test_scenario_brake_confirmation": 36,
+      "test_r85_c03_boundaries": 1,
+      "test_scenario_remote_follow": 9,
+      "test_scenario_conflict_stop": 15
+    }
+  },
+  "total_test_invocations": 2,
+  "total_test_executions": 74,
+  "unique_test_ids": 68,
+  "repeated_before_after": 6,
+  "newly_added_tests": 7,
+  "existing_regressions": 61,
+  "external_process_network_import_attempts": [],
+  "external_zip_59_pass": "README claim only; original execution log not supplied",
+  "actual": "NOT_RUN"
+}

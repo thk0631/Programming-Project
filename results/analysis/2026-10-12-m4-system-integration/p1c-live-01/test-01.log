@@ -1,0 +1,36 @@
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... ERROR
+test_environment_owned_snapshot_restore_and_no_ticks (test_scenario_signal_live_entry.Tests.test_environment_owned_snapshot_restore_and_no_ticks) ... ok
+test_exact_selection_speed_budget_and_source_binding (test_scenario_signal_live_entry.Tests.test_exact_selection_speed_budget_and_source_binding) ... ERROR
+test_late_stale_duplicate_unknown_use_existing_strict_contract (test_scenario_signal_live_entry.Tests.test_late_stale_duplicate_unknown_use_existing_strict_contract) ... ok
+test_missing_red_sequence_never_counts_endpoint_complete (test_scenario_signal_live_entry.Tests.test_missing_red_sequence_never_counts_endpoint_complete) ... ok
+test_official_runner_sensor_apply_and_session_plan (test_scenario_signal_live_entry.Tests.test_official_runner_sensor_apply_and_session_plan) ... ok
+test_official_xosc_only_selected_copy_and_schema (test_scenario_signal_live_entry.Tests.test_official_xosc_only_selected_copy_and_schema) ... ok
+
+======================================================================
+ERROR: test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 46, in test_actual_core_factory_rgb_red_green2_and_one_step
+    core=service.endpoint.core;ep=ScenarioCoreEndpoint(b,core);ep.start();calls=[]
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_backend.py", line 177, in __init__
+    raise ValueError('SINGLE_FRESH_SCENARIO_CORE_REQUIRED')
+ValueError: SINGLE_FRESH_SCENARIO_CORE_REQUIRED
+
+======================================================================
+ERROR: test_exact_selection_speed_budget_and_source_binding (test_scenario_signal_live_entry.Tests.test_exact_selection_speed_budget_and_source_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 23, in test_exact_selection_speed_budget_and_source_binding
+    a=approval();auth.validate(a);validate_approval(a)
+                                  ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 78, in validate_approval
+    reject_actual_diagnostic(data)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_diagnostic.py", line 64, in reject_actual_diagnostic
+    raise ValueError('PHASE_BRAKE_ONLY_ACTUAL_DISABLED')
+ValueError: PHASE_BRAKE_ONLY_ACTUAL_DISABLED
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.222s
+
+FAILED (errors=2)

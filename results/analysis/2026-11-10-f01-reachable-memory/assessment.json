@@ -1,0 +1,293 @@
+{
+  "status": "BLOCKED",
+  "implemented": "LAST_VALID_EVIDENCE_PRESERVATION_AND_CONDITIONAL_REACHABILITY",
+  "production_motion_bound": null,
+  "positive_live06_release_proven": false,
+  "transitions": [
+    {
+      "frame": 116444,
+      "before_state": "BRAKE_YIELD",
+      "before_released": false,
+      "after_state": "BRAKE_YIELD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "frame": 116594,
+      "before_state": "CLEARANCE_CONFIRM",
+      "before_released": false,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        5
+      ]
+    },
+    {
+      "frame": 116604,
+      "before_state": "RESUME",
+      "before_released": true,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        5
+      ]
+    },
+    {
+      "frame": 116650,
+      "before_state": "HOLD",
+      "before_released": false,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        5,
+        6
+      ]
+    },
+    {
+      "frame": 116684,
+      "before_state": "RESUME",
+      "before_released": true,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        5,
+        6
+      ]
+    },
+    {
+      "frame": 116704,
+      "before_state": "RESUME",
+      "before_released": true,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        5
+      ]
+    },
+    {
+      "frame": 116710,
+      "before_state": "HOLD",
+      "before_released": false,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        5,
+        6
+      ]
+    },
+    {
+      "frame": 116711,
+      "before_state": "HOLD",
+      "before_released": false,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "frame": 116804,
+      "before_state": "HOLD",
+      "before_released": false,
+      "after_state": "HOLD",
+      "after_released": false,
+      "after_target_mps": 0.0,
+      "blocking_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "live06",
+      "frames": 464,
+      "before_first_release": 116604,
+      "after_first_release": null,
+      "final_blockers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "functional_regression": "NOT_PASSED"
+    },
+    {
+      "label": "live05",
+      "frames": 1173,
+      "before_first_release": 103851,
+      "after_first_release": null,
+      "final_blockers": [
+        5
+      ],
+      "functional_regression": "NOT_PASSED"
+    },
+    {
+      "label": "road12",
+      "frames": 547,
+      "before_first_release": null,
+      "after_first_release": null,
+      "final_blockers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "functional_regression": "NOT_PASSED"
+    }
+  ],
+  "baseline_approach_and_initial_braking_commands": "IDENTICAL_THROUGH_116603",
+  "live06_raw_frames": 464,
+  "live06_raw_hashes": 928,
+  "live05_raw_window_frames": 66,
+  "road12_scope": "REUSED_HASHED_PROJECTION_CACHE_PLUS_ORIGINAL_DETECTOR_BOXES; CURRENT_CODEC_CORE_CONTROLLER",
+  "focused_tests": {
+    "unique_final_pass": 7,
+    "executions": 8,
+    "initial_fixture_failure": 1,
+    "first_log": "tests-01.log",
+    "correction_log": "tests-02.log"
+  },
+  "official_unbound": {
+    "normal": 238,
+    "controller": 238,
+    "readback": 238,
+    "final_brake": true,
+    "cleanup": true,
+    "scope": "SYNTHETIC_WORLD_SENSOR_BUS_NOT_ACTUAL_DDS"
+  },
+  "lost_release_and_destination_e2e": "NOT_PASSED_NO_VALIDATED_MOTION_BOUND",
+  "static_powershell": {
+    "old_manifest": "REJECTED_SOURCE_CHANGED",
+    "parses": [
+      {
+        "status": "PARSE_PASS",
+        "path": "results\\analysis\\2026-10-12-m4-system-integration\\f01-road19-live-06\\capture-current.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "results\\analysis\\2026-10-12-m4-system-integration\\f01-road19-live-06\\observe-once.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "results\\analysis\\2026-10-12-m4-system-integration\\f01-road19-live-06\\prepare-attempt-01\\invoke-admin.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "results\\analysis\\2026-10-12-m4-system-integration\\f01-road19-live-06\\prepare-attempt-01\\readback.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "results\\analysis\\2026-10-12-m4-system-integration\\f01-road19-live-06\\prepare-attempt-01\\run-once.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "scripts\\invoke_m4_live3_preparation.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "scripts\\invoke_m4_scenario_session.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "scripts\\prepare_m4_diagnostics.ps1"
+      },
+      {
+        "status": "PARSE_PASS",
+        "path": "scripts\\invoke_m4_diagnostics_logged.ps1"
+      }
+    ],
+    "approval_shape": "NOT_REBOUND_OR_PUBLISHED",
+    "status": "STATIC_ONLY_PASS_ACTUAL_ENTRY_BLOCKED",
+    "actual": "NOT_RUN",
+    "helper_admin_finally": "BOUND"
+  },
+  "current_windows_external_state": "NOT_QUERIED_NOT_PASS",
+  "actual_resources_started": 0,
+  "historic_live06": {
+    "run_id": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809",
+    "status": "DEBUG_OBSERVATION_COMPLETED",
+    "functional": {
+      "status": "F01_RESUME_NOT_VERIFIED",
+      "complete": false,
+      "pre_risk_motion": true,
+      "new_risk": {
+        "clock": {
+          "timestamp_s": 273.2564450018108,
+          "frame": 116444
+        },
+        "sensor_speed_mps": 4.774933182906921,
+        "gt_speed_mps": 4.283827334077632,
+        "pre_motion": true
+      },
+      "physical_speed_decrease": true,
+      "one_second_stop": true,
+      "physical_restart": true,
+      "walker_far_side": true,
+      "destination_hold": false,
+      "errors": [],
+      "formal_pass": false,
+      "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+    },
+    "cleanup": {
+      "detector_closed": true,
+      "core_closed": true,
+      "world_restored": true,
+      "actors_removed": true,
+      "runner_closed": true,
+      "server_closed": true,
+      "supervisor": true,
+      "resources": true,
+      "collision_cleanup": true,
+      "project_sensors_clean": true
+    },
+    "execution_closed": {
+      "AdditionalExecution": "FORBIDDEN",
+      "RestoreExit": 0,
+      "Failure": null,
+      "RunId": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809",
+      "UTC": "2026-11-10T10:03:58.0571778+00:00",
+      "ApplyExit": 0,
+      "SessionExit": 0
+    },
+    "windows_restore": "RESTORED_READBACK_PASS",
+    "final_wsl_stopped": "NOT_VERIFIED_FROM_NETWORK_RESULT"
+  },
+  "changed": [
+    "src/autonomy/adapters/pedestrian_clearance.py",
+    "src/autonomy/pedestrian_resume.py"
+  ],
+  "unchanged_sources": 352,
+  "index_preserved": true,
+  "new_run_id": null,
+  "execution_command": null
+}

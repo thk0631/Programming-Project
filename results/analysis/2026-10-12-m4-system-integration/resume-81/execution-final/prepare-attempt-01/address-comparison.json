@@ -1,0 +1,25 @@
+{
+  "WindowsAddress": "172.29.80.1",
+  "WindowsPrefix": 20,
+  "UbuntuAddress": "172.29.86.81",
+  "UbuntuPrefix": 20,
+  "LinuxDefaultGateway": "172.29.80.1",
+  "LinuxDevice": "eth0",
+  "LinuxHostRoute": [
+    {
+      "dst": "172.29.80.1",
+      "dev": "eth0",
+      "prefsrc": "172.29.86.81",
+      "flags": [],
+      "uid": 1000,
+      "cache": []
+    }
+  ],
+  "SameSubnet": true,
+  "HostRouteMatches": true,
+  "WindowsUp": true,
+  "WindowsConnectedRoute": "172.29.80.0/20",
+  "ConnectedRouteMatches": true,
+  "HistoricalAddressesMatch": true,
+  "Mode": "nat"
+}

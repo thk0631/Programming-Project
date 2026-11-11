@@ -1,0 +1,45 @@
+{
+  "core": {
+    "reason": "OSC_CONTROLLER_RESET",
+    "guard": {
+      "status": "CLOSED",
+      "reason": "ValueError:F01_NPC_INVALID_GEOMETRY",
+      "fault_wall": 320.392306508
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "worker": {
+      "status": "NOT_CREATED_OR_NOT_OWNED",
+      "exit_code": null,
+      "errors": []
+    },
+    "errors": []
+  },
+  "context": {
+    "status": "PASS"
+  },
+  "remote_core": null,
+  "errors": [],
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 318.502167408,
+      "status": "PASS",
+      "end_s": 320.041054899
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 320.526619666,
+      "status": "PASS",
+      "end_s": 322.104265107
+    }
+  ],
+  "consumed": {},
+  "ack_count": 0
+}

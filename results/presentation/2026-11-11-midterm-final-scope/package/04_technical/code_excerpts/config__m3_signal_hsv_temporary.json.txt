@@ -1,0 +1,30 @@
+SOURCE: config/m3_signal_hsv_temporary.json
+SOURCE_SHA256: fed01b85c31e422a8307cff7401fc759a86e79a0afb781ba1a66fff3deb9111d
+SOURCE_LINES: 22
+SELECTED_LINES: 1-22
+PURPOSE: temporary HSV calibration
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: {
+0002:   "hue_bands": {
+0003:     "RED": [
+0004:       330,
+0005:       30
+0006:     ],
+0007:     "YELLOW": [
+0008:       30.001,
+0009:       65
+0010:     ],
+0011:     "GREEN": [
+0012:       65.001,
+0013:       170
+0014:     ]
+0015:   },
+0016:   "minimum_pixels": 1,
+0017:   "minimum_fraction": 0.01,
+0018:   "min_saturation": 0.5,
+0019:   "min_value": 0.3,
+0020:   "scope": "temporary natural-01 calibration; not production",
+0021:   "source_run": "m3signal-20260929-b2b-natural-01"
+0022: }

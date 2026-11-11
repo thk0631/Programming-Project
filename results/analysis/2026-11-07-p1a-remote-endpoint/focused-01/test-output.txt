@@ -1,0 +1,331 @@
+test_config_route_hash_map_coordinates_scope_tamper (test_scenario_prepared_endpoint.BindingTests.test_config_route_hash_map_coordinates_scope_tamper) ... ok
+test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer (test_scenario_prepared_endpoint.BindingTests.test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer) ... ok
+test_offline_xosc_uses_prepared_poses_without_changing_original (test_scenario_prepared_endpoint.BindingTests.test_offline_xosc_uses_prepared_poses_without_changing_original) ... ok
+test_duplicate_and_gap_frame_never_credit_endpoint (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_and_gap_frame_never_credit_endpoint) ... ERROR
+test_either_speed_and_sensor_gt_position_mismatch_never_complete (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_either_speed_and_sensor_gt_position_mismatch_never_complete) ... ERROR
+test_endpoint_command_api_return_does_not_credit_hold (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_command_api_return_does_not_credit_hold) ... ERROR
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ERROR
+test_forced_final_brake_is_not_endpoint_success (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_forced_final_brake_is_not_endpoint_success) ... ERROR
+test_foreign_actual_world_and_legacy_approval_cannot_enable_profile (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_foreign_actual_world_and_legacy_approval_cannot_enable_profile) ... ERROR
+test_late_reply_no_consume_or_normal_apply (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply) ... ERROR
+test_readback_mismatch_no_success_and_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake) ... ERROR
+test_stale_or_missing_sensor_clock_blocks_without_step (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step) ... ERROR
+test_stationary_actor_loss_or_unexpected_signal_remains_veto (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stationary_actor_loss_or_unexpected_signal_remains_veto) ... ERROR
+test_twenty_request_single_core_proposal_apply_readback_and_acks (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks) ... ERROR
+test_wrong_route_binding_rejected_before_controller (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller) ... ERROR
+test_core_exception_safe_and_cleanup_idempotent (test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent) ... ok
+test_duplicate_skipped_and_wrong_time_ticks (test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks) ... ok
+test_existing_core_commands_and_world_unchanged (test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged) ... ok
+test_invalid_and_gt_inputs_stop (test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop) ... ok
+test_invalid_initial_clock_has_no_fabricated_stamp (test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp) ... ok
+test_missing_startup_wait_then_abort (test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort) ... ok
+test_ownership_and_actuation_fail_closed (test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed) ... ok
+test_real_config_to_core_without_actor_or_simulator (test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator) ... ok
+test_stale_lead_latches_no_resume (test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume) ... ok
+test_timeout_not_success_and_closed_rejects_input (test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input) ... ok
+test_xosc_geometry_and_contract (test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract) ... ok
+
+======================================================================
+ERROR: test_duplicate_and_gap_frame_never_credit_endpoint (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_and_gap_frame_never_credit_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_either_speed_and_sensor_gt_position_mismatch_never_complete (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_either_speed_and_sensor_gt_position_mismatch_never_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_endpoint_command_api_return_does_not_credit_hold (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_command_api_return_does_not_credit_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_forced_final_brake_is_not_endpoint_success (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_forced_final_brake_is_not_endpoint_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_foreign_actual_world_and_legacy_approval_cannot_enable_profile (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_foreign_actual_world_and_legacy_approval_cannot_enable_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_late_reply_no_consume_or_normal_apply (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_readback_mismatch_no_success_and_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_stale_or_missing_sensor_clock_blocks_without_step (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_stationary_actor_loss_or_unexpected_signal_remains_veto (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stationary_actor_loss_or_unexpected_signal_remains_veto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_twenty_request_single_core_proposal_apply_readback_and_acks (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_wrong_route_binding_rejected_before_controller (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 172, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 129, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 204, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 174, in boundary
+    result.arm(session_id)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 155, in arm
+    self.criteria.validate();self._binding()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 142, in _binding
+    self.validate_session(self.ego)
+TypeError: ProposalLoop.__init__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.423s
+
+FAILED (errors=12)

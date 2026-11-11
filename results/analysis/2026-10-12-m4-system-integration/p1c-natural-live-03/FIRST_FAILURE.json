@@ -1,0 +1,22 @@
+{
+  "status": "CONFIRMED_SOURCE_AND_ACTUAL_PATH",
+  "message": "Two distinct front sensors on the same ego required",
+  "path": [
+    "BorrowedSensorLease.__init__",
+    "FrontPipeline.__init__",
+    "RadarStartupCollector.__init__",
+    "FrontShadowCollector.__init__"
+  ],
+  "rgb_parent": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a-hero",
+  "radar_parent": "112",
+  "actual_ego_id": 112,
+  "producer": "scenario_signal_trial.py:signal_plan uses session_id + -hero for the immutable planned camera",
+  "substitution": "scenario_sensors.py:BorrowedSensorLease replaces actual RGB config with signal_plan.camera; Radar retains str(ego.id)",
+  "rejection": "m3_shadow_collector.py:FrontShadowCollector rejects unequal parent_ego_reference",
+  "evidence": [
+    "actual-source/src/autonomy/scenario_signal_trial.py",
+    "actual-source/src/autonomy/adapters/scenario_sensors.py",
+    "results\\m4\\m4sr-live3-818f0a8904964965a2dee17af95b6c7a\\sensors\\callback-summary.json"
+  ],
+  "limitation": "The full pair of config objects was not serialized before the constructor failure; values follow deterministically from frozen source, Run and actual Ego ID. No test/replay was run after this failure."
+}

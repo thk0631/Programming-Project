@@ -36,7 +36,7 @@ test_stale_mid_change_boundary_and_clock_faults (test_lane_change.LaneChangeTest
 FAIL: test_receding_multiple_returns_no_ttc_and_actual_clear_forbidden (test_lane_change_sensors.LaneSensorTests.test_receding_multiple_returns_no_ttc_and_actual_clear_forbidden)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_lane_change_sensors.py", line 150, in test_receding_multiple_returns_no_ttc_and_actual_clear_forbidden
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_lane_change_sensors.py", line 150, in test_receding_multiple_returns_no_ttc_and_actual_clear_forbidden
     self.assertEqual(assess_safety(forced,self.plan,.15,3),'NOT_READY')
 AssertionError: 'STALE' != 'NOT_READY'
 - STALE

@@ -1,0 +1,87 @@
+{
+  "status": "R84_PARTIAL_DEPTH_POSE_AND_V5_STOP_PASS_RESTART_NOT_PASSED",
+  "depth_raw_files": 514,
+  "depth_pose_pass": 514,
+  "calibration_true_frames": 0,
+  "rgb_signal_colors": {
+    "RED": 269,
+    "GREEN": 200,
+    "YELLOW": 43
+  },
+  "normal_requests": 511,
+  "ack": 1534,
+  "fresh_sensor_risk_frames": 54,
+  "motion": {
+    "status": "PASS",
+    "displacement_m": 27.433273342995527,
+    "distance_travelled_m": 27.43327512775923,
+    "max_target_speed_mps": 2.7675971089394946,
+    "first_motion_frame": 115012,
+    "first_motion_timestamp_s": 267.7036221437156,
+    "junction_entry_frame": 115022,
+    "junction_exit_frame": 115240,
+    "conflict_zone_frame": 115099,
+    "legal_green_entry": true,
+    "continuous_path": true,
+    "complete_traversal": true,
+    "motion_elapsed_s": 11.400000169873238,
+    "role": "INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY"
+  },
+  "cycle": {
+    "mean_s": 0.09105258514285543,
+    "max_s": 0.13595835599994643,
+    "count": 511,
+    "violations": 0
+  },
+  "cleanup": {
+    "peer_exit": 1,
+    "core_exit": 0,
+    "worker": {
+      "session_id": "m4sr-live3-4c3651fb6ba34cacb6bec31eaf2da21e",
+      "pid": 539,
+      "exit_code": 0,
+      "forced_kill": false,
+      "failure": null,
+      "errors": [],
+      "cooperative_eof_requested": true,
+      "kill_reason": null,
+      "alive": false
+    },
+    "server_exit": 0,
+    "forced_termination": false,
+    "core_context": {
+      "status": "PASS"
+    },
+    "peer_context": {
+      "status": "PASS"
+    },
+    "remaining_os": {
+      "ports": [],
+      "processes": []
+    },
+    "new_actors": {
+      "status": "PASS",
+      "remaining_new_actors": [],
+      "world_id": 202382673584931990,
+      "automatic_destroy": false
+    },
+    "world": "RESTORE_VERIFIED",
+    "world_id": 202382673584931990,
+    "settings": true,
+    "weather": true,
+    "view_position_error": 0.0,
+    "view_angle_error": 0.0,
+    "mapload": 0,
+    "windows": "RESTORED_READBACK_PASS",
+    "uac_apply_exit": 0,
+    "uac_restore_exit": 0,
+    "holder_exit": 0,
+    "wsl_immediate": "Running",
+    "wsl_followup": {
+      "utc": "2026-11-03T09:38:18.3888705+00:00",
+      "command": "wsl.exe --list --verbose",
+      "exit_code": 0,
+      "text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n"
+    }
+  }
+}

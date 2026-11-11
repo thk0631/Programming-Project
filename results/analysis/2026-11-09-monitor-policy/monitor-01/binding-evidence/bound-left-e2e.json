@@ -1,0 +1,108 @@
+{
+  "normal_requests": 414,
+  "steps": 414,
+  "consumes": 414,
+  "applies": 414,
+  "readbacks": 414,
+  "acks": 1242,
+  "endpoint": {
+    "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+    "sensor_remaining_m": 0.20000000000001705,
+    "gt_remaining_m": 0.20000000000000284,
+    "sensor_endpoint_distance_m": 0.20000000000001014,
+    "gt_endpoint_distance_m": 0.20000000000000212,
+    "position_tolerance_m": 0.5,
+    "position_ok": true,
+    "signals_passed": true,
+    "normal_endpoint_stop": true,
+    "command_applied": true,
+    "sensor_speed_mps": 0.0,
+    "gt_speed_mps": 0.0,
+    "stop_speed_mps": 0.2,
+    "both_speeds_ok": true,
+    "whole_body_margin_m": 1.0816280861487368,
+    "hold": {
+      "criterion": "elapsed_time_v1",
+      "required_s": 1.0,
+      "samples": 21,
+      "first_timestamp": 20.75,
+      "last_timestamp": 21.75,
+      "duration_s": 1.0,
+      "sample_count_20_pass": true,
+      "elapsed_time_pass": true,
+      "status": "PASS",
+      "consecutive_stop_samples": 21,
+      "stop_start_timestamp_s": 20.75,
+      "stop_end_timestamp_s": 21.75,
+      "stop_hold_duration_s": 1.0,
+      "time_tolerance_s": 7.549516567451064e-15
+    },
+    "complete": true
+  },
+  "signals": [
+    "467"
+  ],
+  "binding": {
+    "profile": "remote_prepared_map_route_v1",
+    "plan_sha256": "78712a2812ab2028a1cca9b4d1c75da62f4a1d82885c8e051a4125535cf147d0",
+    "route_sha256": "076eefc157880380c0d83a9c1dac01c32bc33b8b15525dbf54fc275a586a776c",
+    "coordinates": "project right-handed; CARLA y/yaw negated",
+    "signal_plan_sha256": "abfbea6ad20ce9ca4ca2429f2123bc3f5064c89f433184dbc2b03ddf702b5797"
+  },
+  "static_sources": "SAVED_MAP_HISTORICAL_OBSERVATIONS",
+  "physical_inputs": "SYNTHETIC_NOT_PHYSICAL_CLOSED_LOOP",
+  "callbacks": {
+    "gnss": {
+      "count": 417,
+      "last": {
+        "sensor_id": "119",
+        "frame": 435,
+        "timestamp_s": 21.75,
+        "source": "SENSOR",
+        "monotonic_ns": 11670562000000
+      }
+    },
+    "imu": {
+      "count": 417,
+      "last": {
+        "sensor_id": "120",
+        "frame": 435,
+        "timestamp_s": 21.75,
+        "source": "SENSOR",
+        "monotonic_ns": 11670562000000
+      }
+    },
+    "rgb": {
+      "count": 417,
+      "last": {
+        "sensor_id": "offline-saved-bound-left-rgb",
+        "frame": 435,
+        "timestamp_s": 21.75,
+        "source": "SENSOR",
+        "monotonic_ns": 11670562000000,
+        "config_reference": "offline-saved-bound-left-camera",
+        "parent_ego_reference": "112"
+      }
+    },
+    "radar": {
+      "count": 417,
+      "last": {
+        "sensor_id": "122",
+        "frame": 435,
+        "timestamp_s": 21.75,
+        "source": "SENSOR",
+        "monotonic_ns": 11670562000000,
+        "config_reference": "offline-saved-bound-left-radar-122",
+        "parent_ego_reference": "112"
+      }
+    }
+  },
+  "actual": "NOT_RUN",
+  "red_hold": {
+    "samples": 21,
+    "duration_s": 1.0
+  },
+  "unknown_and_green1_hold": true,
+  "fresh_green2_restarted": true,
+  "cleanup": "OWN_SENSORS_ONLY_BORROWED_ACTORS_PRESERVED"
+}

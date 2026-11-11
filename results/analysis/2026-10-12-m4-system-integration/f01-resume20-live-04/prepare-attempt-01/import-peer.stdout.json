@@ -1,0 +1,70 @@
+{
+  "role": "peer",
+  "utc": "2026-11-09T23:48:26.921073+00:00",
+  "pid": 399,
+  "argv": [
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex/results/analysis/2026-10-12-m4-system-integration/f01-resume20-live-04/prepare-attempt-01/import-only.py",
+    "peer"
+  ],
+  "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex",
+  "contexts_created": 0,
+  "dds_participants": 0,
+  "carla_clients": 0,
+  "imports": {
+    "autonomy.adapters.scenario_live3_runtime": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex/src/autonomy/adapters/scenario_live3_runtime.py",
+      "version": null
+    },
+    "autonomy.adapters.scenario_phase_dds": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex/src/autonomy/adapters/scenario_phase_dds.py",
+      "version": null
+    },
+    "carla": {
+      "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/carla/__init__.py",
+      "version": null
+    },
+    "py_trees": {
+      "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/py_trees/__init__.py",
+      "version": null
+    },
+    "scenario_runner": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py",
+      "version": null
+    },
+    "autonomy.adapters.scenario_runtime": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex/src/autonomy/adapters/scenario_runtime.py",
+      "version": null
+    }
+  },
+  "environment": {
+    "ROS_DISTRO": "humble",
+    "ROS_DOMAIN_ID": null,
+    "RMW_IMPLEMENTATION": null,
+    "ROS_LOCALHOST_ONLY": "0",
+    "WSL_DISTRO_NAME": "Ubuntu-22.04",
+    "BASH_ENV": null
+  },
+  "delivery_readback": {
+    "status": "PASS",
+    "run_id": "m4sr-live3-b72c88deedc7499380155eba410cb7c2",
+    "files": 6,
+    "manifest_sha256": "b8429179e8722d50871c339e2338c4e128efd556bf64e2dd0c5837fd9106afe6",
+    "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex/results/analysis/2026-10-12-m4-system-integration/f01-resume20-live-04/prepare-attempt-01",
+    "contexts": 0,
+    "participant_creation": 0
+  },
+  "live_environment": {
+    "python": "/home/USER/.venvs/m4-scenario-runner-0916/bin/python",
+    "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/?꾨줈洹몃옒諛랁봽濡쒖젥??Codex/Codex",
+    "rclpy": "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py",
+    "rmw": "rmw_fastrtps_cpp",
+    "clock_import": "Clock",
+    "string_import": "String"
+  },
+  "depth_dependency": {
+    "numpy": "1.24.4",
+    "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/numpy/__init__.py"
+  },
+  "existing_related_processes": [],
+  "status": "PASS"
+}

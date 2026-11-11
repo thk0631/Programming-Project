@@ -1,0 +1,732 @@
+[
+  {
+    "width": 640,
+    "height": 480,
+    "pitch_deg": -65,
+    "hfov": 120.0,
+    "vfov": 104.82182106205009,
+    "near": {
+      "scope": "SYNTHETIC_IDEAL_PLANE_R84_MEASURE_FUNCTION",
+      "floor_cells": 600,
+      "volume_cells": 600,
+      "cells": 600,
+      "ground_model": {
+        "coefficients_ego_z_ax_by_c": [
+          0.0004807803177432564,
+          0.0,
+          0.007109884500511121
+        ],
+        "samples": 964,
+        "inliers": 964,
+        "residual_p50_m": 1.634869485707749e-05,
+        "residual_p95_m": 2.621911264748429e-05,
+        "residual_max_inlier_m": 2.766642073670847e-05,
+        "support_tiles": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "support_height_body_bottom_m": 0.0037063956260681152,
+        "meaning": "LOW_CONTINUOUS_SUPPORT_CANDIDATE_NOT_SEMANTIC_ROAD_CLASS",
+        "reason": "MEASURED_SUPPORT_MODEL_VALID"
+      },
+      "space_status": "SPACE_CLEAR",
+      "elapsed_s": 0.038502299998071976
+    },
+    "runtime": {
+      "scope": "WINDOWS_CPU_SYNTHETIC_NOT_WSL_CARLA_ROS",
+      "construction_s": 0.007251100003486499,
+      "route_observe": {
+        "n": 5,
+        "min_s": 0.0557418999960646,
+        "median_s": 0.05883690000337083,
+        "p95_s": 0.06463851999724284,
+        "max_s": 0.0649007999963942
+      },
+      "calibration_and_timing_rows": [
+        {
+          "frame": 20,
+          "seconds": 0.013992500003951136,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 21,
+          "seconds": 0.012705799999821465,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 22,
+          "seconds": 0.06170810000185156,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 23,
+          "seconds": 0.057059899998421315,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 24,
+          "seconds": 0.0557418999960646,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 25,
+          "seconds": 0.05883690000337083,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 26,
+          "seconds": 0.0635894000006374,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 27,
+          "seconds": 0.0649007999963942,
+          "calibrated": true,
+          "prefix_m": 4.5
+        }
+      ],
+      "write_buffered_s": 0.0010524999961489812,
+      "hash_s": 0.0006279999943217263,
+      "measured_route_write_hash_max_s": 0.0665812999868649,
+      "excluded": "rendering/GPU,transfer,RGB/Radar inference,ROS,DDS,apply,tick,RPC,logging other than one synthetic buffered write; no fsync; not end-to-end .2s proof"
+    },
+    "raw": {
+      "bytes_per_frame": 1228800,
+      "sha256": "cfb54d754901d31da3f994f56fc895fc27899b432e804aa24cdbdad24ef1ae68",
+      "file": "results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\continuation-05\\synthetic-not-sensor\\w640-pitch-65.bgra",
+      "bytes_per_sim_second_20hz": 24576000,
+      "bytes_1600_frames": 1966080000,
+      "compressed_size_unknown": true
+    },
+    "interpretation": "ALL CANDIDATE OUTPUTS SYNTHETIC. Existing actual sensor remains640x480/-65. No cleared volume sent to DDS.",
+    "geometry": {
+      "geometric_prefix_m": 4.5,
+      "ideal_plane_support_prefix_m": 4.5
+    }
+  },
+  {
+    "width": 640,
+    "height": 480,
+    "pitch_deg": -55,
+    "hfov": 120.0,
+    "vfov": 104.82182106205009,
+    "near": {
+      "scope": "SYNTHETIC_IDEAL_PLANE_R84_MEASURE_FUNCTION",
+      "floor_cells": 600,
+      "volume_cells": 600,
+      "cells": 600,
+      "ground_model": {
+        "coefficients_ego_z_ax_by_c": [
+          0.0004855368168173368,
+          0.0,
+          0.007097865110035864
+        ],
+        "samples": 1090,
+        "inliers": 1090,
+        "residual_p50_m": 1.241647056111038e-05,
+        "residual_p95_m": 2.6091315816130847e-05,
+        "residual_max_inlier_m": 3.316565605067552e-05,
+        "support_tiles": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "support_height_body_bottom_m": 0.0037063956260681152,
+        "meaning": "LOW_CONTINUOUS_SUPPORT_CANDIDATE_NOT_SEMANTIC_ROAD_CLASS",
+        "reason": "MEASURED_SUPPORT_MODEL_VALID"
+      },
+      "space_status": "SPACE_CLEAR",
+      "elapsed_s": 0.023595200000272598
+    },
+    "runtime": {
+      "scope": "WINDOWS_CPU_SYNTHETIC_NOT_WSL_CARLA_ROS",
+      "construction_s": 0.008109100002911873,
+      "route_observe": {
+        "n": 5,
+        "min_s": 0.05213259999436559,
+        "median_s": 0.054008400002203416,
+        "p95_s": 0.054886459998670034,
+        "max_s": 0.0551019999984419
+      },
+      "calibration_and_timing_rows": [
+        {
+          "frame": 20,
+          "seconds": 0.013448099998640828,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 21,
+          "seconds": 0.013817700004437938,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 22,
+          "seconds": 0.05708690000028582,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 23,
+          "seconds": 0.05213259999436559,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 24,
+          "seconds": 0.0551019999984419,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 25,
+          "seconds": 0.054008400002203416,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 26,
+          "seconds": 0.05233609999413602,
+          "calibrated": true,
+          "prefix_m": 4.5
+        },
+        {
+          "frame": 27,
+          "seconds": 0.05402429999958258,
+          "calibrated": true,
+          "prefix_m": 4.5
+        }
+      ],
+      "write_buffered_s": 0.000916799996048212,
+      "hash_s": 0.0004982999962521717,
+      "measured_route_write_hash_max_s": 0.05651709999074228,
+      "excluded": "rendering/GPU,transfer,RGB/Radar inference,ROS,DDS,apply,tick,RPC,logging other than one synthetic buffered write; no fsync; not end-to-end .2s proof"
+    },
+    "raw": {
+      "bytes_per_frame": 1228800,
+      "sha256": "6a950628d412f5616ec608554126a75aacdc9503b9d4246983ff0a4391ea0337",
+      "file": "results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\continuation-05\\synthetic-not-sensor\\w640-pitch-55.bgra",
+      "bytes_per_sim_second_20hz": 24576000,
+      "bytes_1600_frames": 1966080000,
+      "compressed_size_unknown": true
+    },
+    "interpretation": "ALL CANDIDATE OUTPUTS SYNTHETIC. Existing actual sensor remains640x480/-65. No cleared volume sent to DDS.",
+    "geometry": {
+      "geometric_prefix_m": 21.700000000000003,
+      "ideal_plane_support_prefix_m": 4.5
+    }
+  },
+  {
+    "width": 1280,
+    "height": 960,
+    "pitch_deg": -55,
+    "hfov": 120.0,
+    "vfov": 104.82182106205009,
+    "near": {
+      "scope": "SYNTHETIC_IDEAL_PLANE_R84_MEASURE_FUNCTION",
+      "floor_cells": 600,
+      "volume_cells": 600,
+      "cells": 600,
+      "ground_model": {
+        "coefficients_ego_z_ax_by_c": [
+          0.00048248332976911877,
+          1.734723475976807e-18,
+          0.007108838722532238
+        ],
+        "samples": 4277,
+        "inliers": 4277,
+        "residual_p50_m": 1.383729756036095e-05,
+        "residual_p95_m": 2.8278908055869717e-05,
+        "residual_max_inlier_m": 3.1003910556789624e-05,
+        "support_tiles": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "support_height_body_bottom_m": 0.0037063956260681152,
+        "meaning": "LOW_CONTINUOUS_SUPPORT_CANDIDATE_NOT_SEMANTIC_ROAD_CLASS",
+        "reason": "MEASURED_SUPPORT_MODEL_VALID"
+      },
+      "space_status": "SPACE_CLEAR",
+      "elapsed_s": 0.07248389999585925
+    },
+    "runtime": {
+      "scope": "WINDOWS_CPU_SYNTHETIC_NOT_WSL_CARLA_ROS",
+      "construction_s": 0.024967299999843817,
+      "route_observe": {
+        "n": 5,
+        "min_s": 0.135082799999509,
+        "median_s": 0.14172580000013113,
+        "p95_s": 0.14491500000003726,
+        "max_s": 0.14561200000025565
+      },
+      "calibration_and_timing_rows": [
+        {
+          "frame": 20,
+          "seconds": 0.05624030000035418,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 21,
+          "seconds": 0.06246790000295732,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 22,
+          "seconds": 0.15505839999968885,
+          "calibrated": true,
+          "prefix_m": 8.200000000000001
+        },
+        {
+          "frame": 23,
+          "seconds": 0.14212699999916367,
+          "calibrated": true,
+          "prefix_m": 8.200000000000001
+        },
+        {
+          "frame": 24,
+          "seconds": 0.14111620000039693,
+          "calibrated": true,
+          "prefix_m": 8.200000000000001
+        },
+        {
+          "frame": 25,
+          "seconds": 0.135082799999509,
+          "calibrated": true,
+          "prefix_m": 8.200000000000001
+        },
+        {
+          "frame": 26,
+          "seconds": 0.14172580000013113,
+          "calibrated": true,
+          "prefix_m": 8.200000000000001
+        },
+        {
+          "frame": 27,
+          "seconds": 0.14561200000025565,
+          "calibrated": true,
+          "prefix_m": 8.200000000000001
+        }
+      ],
+      "write_buffered_s": 0.0025049999967450276,
+      "hash_s": 0.002224600000772625,
+      "measured_route_write_hash_max_s": 0.1503415999977733,
+      "excluded": "rendering/GPU,transfer,RGB/Radar inference,ROS,DDS,apply,tick,RPC,logging other than one synthetic buffered write; no fsync; not end-to-end .2s proof"
+    },
+    "raw": {
+      "bytes_per_frame": 4915200,
+      "sha256": "fa2d267839e09e8cb8e55060b24d920de89b3783ab986872b0aa54e68907070a",
+      "file": "results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\continuation-05\\synthetic-not-sensor\\w1280-pitch-55.bgra",
+      "bytes_per_sim_second_20hz": 98304000,
+      "bytes_1600_frames": 7864320000,
+      "compressed_size_unknown": true
+    },
+    "interpretation": "ALL CANDIDATE OUTPUTS SYNTHETIC. Existing actual sensor remains640x480/-65. No cleared volume sent to DDS.",
+    "geometry": {
+      "geometric_prefix_m": 22.200000000000003,
+      "ideal_plane_support_prefix_m": 8.200000000000001
+    }
+  },
+  {
+    "width": 1920,
+    "height": 1440,
+    "pitch_deg": -55,
+    "hfov": 120.0,
+    "vfov": 104.82182106205009,
+    "near": {
+      "scope": "SYNTHETIC_IDEAL_PLANE_R84_MEASURE_FUNCTION",
+      "floor_cells": 600,
+      "volume_cells": 600,
+      "cells": 600,
+      "ground_model": {
+        "coefficients_ego_z_ax_by_c": [
+          0.0004832905946668538,
+          0.0,
+          0.007103862053821855
+        ],
+        "samples": 9562,
+        "inliers": 9562,
+        "residual_p50_m": 1.1798655366060395e-05,
+        "residual_p95_m": 2.894816909393763e-05,
+        "residual_max_inlier_m": 3.365094406574884e-05,
+        "support_tiles": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "support_height_body_bottom_m": 0.0037063956260681152,
+        "meaning": "LOW_CONTINUOUS_SUPPORT_CANDIDATE_NOT_SEMANTIC_ROAD_CLASS",
+        "reason": "MEASURED_SUPPORT_MODEL_VALID"
+      },
+      "space_status": "SPACE_CLEAR",
+      "elapsed_s": 0.16865350000443868
+    },
+    "runtime": {
+      "scope": "WINDOWS_CPU_SYNTHETIC_NOT_WSL_CARLA_ROS",
+      "construction_s": 0.07505310000124155,
+      "route_observe": {
+        "n": 5,
+        "min_s": 0.21155800000269664,
+        "median_s": 0.2133488999970723,
+        "p95_s": 0.22031128000235184,
+        "max_s": 0.22116020000248682
+      },
+      "calibration_and_timing_rows": [
+        {
+          "frame": 20,
+          "seconds": 0.1481735999986995,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 21,
+          "seconds": 0.13424269999813987,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 22,
+          "seconds": 0.25791149999713525,
+          "calibrated": true,
+          "prefix_m": 11.5
+        },
+        {
+          "frame": 23,
+          "seconds": 0.21155800000269664,
+          "calibrated": true,
+          "prefix_m": 11.5
+        },
+        {
+          "frame": 24,
+          "seconds": 0.21691560000181198,
+          "calibrated": true,
+          "prefix_m": 11.5
+        },
+        {
+          "frame": 25,
+          "seconds": 0.22116020000248682,
+          "calibrated": true,
+          "prefix_m": 11.5
+        },
+        {
+          "frame": 26,
+          "seconds": 0.21246319999772822,
+          "calibrated": true,
+          "prefix_m": 11.5
+        },
+        {
+          "frame": 27,
+          "seconds": 0.2133488999970723,
+          "calibrated": true,
+          "prefix_m": 11.5
+        }
+      ],
+      "write_buffered_s": 0.0032694999972591177,
+      "hash_s": 0.005205300003581215,
+      "measured_route_write_hash_max_s": 0.22963500000332715,
+      "excluded": "rendering/GPU,transfer,RGB/Radar inference,ROS,DDS,apply,tick,RPC,logging other than one synthetic buffered write; no fsync; not end-to-end .2s proof"
+    },
+    "raw": {
+      "bytes_per_frame": 11059200,
+      "sha256": "6756206deef995006c123081b0852359135c0bb6e6c09c1f2688518c5c6c493a",
+      "file": "results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\continuation-05\\synthetic-not-sensor\\w1920-pitch-55.bgra",
+      "bytes_per_sim_second_20hz": 221184000,
+      "bytes_1600_frames": 17694720000,
+      "compressed_size_unknown": true
+    },
+    "interpretation": "ALL CANDIDATE OUTPUTS SYNTHETIC. Existing actual sensor remains640x480/-65. No cleared volume sent to DDS.",
+    "geometry": {
+      "geometric_prefix_m": 22.3,
+      "ideal_plane_support_prefix_m": 11.5
+    }
+  },
+  {
+    "width": 2560,
+    "height": 1920,
+    "pitch_deg": -55,
+    "hfov": 120.0,
+    "vfov": 104.82182106205009,
+    "near": {
+      "scope": "SYNTHETIC_IDEAL_PLANE_R84_MEASURE_FUNCTION",
+      "floor_cells": 600,
+      "volume_cells": 600,
+      "cells": 600,
+      "ground_model": {
+        "coefficients_ego_z_ax_by_c": [
+          0.00048481106955480606,
+          0.0,
+          0.0071004906274826415
+        ],
+        "samples": 16943,
+        "inliers": 16943,
+        "residual_p50_m": 1.3781750297535075e-05,
+        "residual_p95_m": 2.8928470475931764e-05,
+        "residual_max_inlier_m": 3.26345271681374e-05,
+        "support_tiles": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "support_height_body_bottom_m": 0.0037063956260681152,
+        "meaning": "LOW_CONTINUOUS_SUPPORT_CANDIDATE_NOT_SEMANTIC_ROAD_CLASS",
+        "reason": "MEASURED_SUPPORT_MODEL_VALID"
+      },
+      "space_status": "SPACE_CLEAR",
+      "elapsed_s": 0.2620653999983915
+    },
+    "runtime": {
+      "scope": "WINDOWS_CPU_SYNTHETIC_NOT_WSL_CARLA_ROS",
+      "construction_s": 0.10432220000075176,
+      "route_observe": {
+        "n": 5,
+        "min_s": 0.33156120000057854,
+        "median_s": 0.46343139999953564,
+        "p95_s": 0.4950142200003029,
+        "max_s": 0.49554989999887766
+      },
+      "calibration_and_timing_rows": [
+        {
+          "frame": 20,
+          "seconds": 0.2265179000023636,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 21,
+          "seconds": 0.21268000000418397,
+          "calibrated": false,
+          "prefix_m": 0.0
+        },
+        {
+          "frame": 22,
+          "seconds": 0.33601749999797903,
+          "calibrated": true,
+          "prefix_m": 14.5
+        },
+        {
+          "frame": 23,
+          "seconds": 0.33156120000057854,
+          "calibrated": true,
+          "prefix_m": 14.5
+        },
+        {
+          "frame": 24,
+          "seconds": 0.43890470000042114,
+          "calibrated": true,
+          "prefix_m": 14.5
+        },
+        {
+          "frame": 25,
+          "seconds": 0.46343139999953564,
+          "calibrated": true,
+          "prefix_m": 14.5
+        },
+        {
+          "frame": 26,
+          "seconds": 0.49287150000600377,
+          "calibrated": true,
+          "prefix_m": 14.5
+        },
+        {
+          "frame": 27,
+          "seconds": 0.49554989999887766,
+          "calibrated": true,
+          "prefix_m": 14.5
+        }
+      ],
+      "write_buffered_s": 0.009546099994622637,
+      "hash_s": 0.00904679999803193,
+      "measured_route_write_hash_max_s": 0.5141427999915322,
+      "excluded": "rendering/GPU,transfer,RGB/Radar inference,ROS,DDS,apply,tick,RPC,logging other than one synthetic buffered write; no fsync; not end-to-end .2s proof"
+    },
+    "raw": {
+      "bytes_per_frame": 19660800,
+      "sha256": "3e1fa8663345e1c6490bf4eee29f80948f108b958b33af64ae97604194fbc00c",
+      "file": "results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\continuation-05\\synthetic-not-sensor\\w2560-pitch-55.bgra",
+      "bytes_per_sim_second_20hz": 393216000,
+      "bytes_1600_frames": 31457280000,
+      "compressed_size_unknown": true
+    },
+    "interpretation": "ALL CANDIDATE OUTPUTS SYNTHETIC. Existing actual sensor remains640x480/-65. No cleared volume sent to DDS.",
+    "geometry": {
+      "geometric_prefix_m": 22.400000000000002,
+      "ideal_plane_support_prefix_m": 14.5
+    }
+  }
+]

@@ -1,0 +1,5 @@
+Read-only artifact inspection initially used Path.read_text() without encoding on a UTF-8 JSON manifest.
+UnicodeDecodeError: cp949 could not decode byte 0xed.
+The inspection was rerun with encoding='utf-8'; all 6 helper byte hashes matched.
+Python syntax was valid and PowerShell ParseInput reported no syntax errors; no command block was executed.
+No production code or prepared approval bytes were changed by this inspection correction.

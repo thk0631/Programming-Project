@@ -1,0 +1,36 @@
+test_duplicate_green_unknown_missing_and_new_green2 (test_scenario_signal.ContractTests.test_duplicate_green_unknown_missing_and_new_green2) ... ok
+test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership (test_scenario_signal.ContractTests.test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership) ... ok
+test_production_sensor_read_invokes_rgb_producer (test_scenario_signal.ContractTests.test_production_sensor_read_invokes_rgb_producer) ... ok
+test_retirement_endpoint_cap_and_red_crossing_rejection (test_scenario_signal.ContractTests.test_retirement_endpoint_cap_and_red_crossing_rejection) ... ok
+test_stale_gt_wrong_identity_roi_plan_and_lane_rejected (test_scenario_signal.ContractTests.test_stale_gt_wrong_identity_roi_plan_and_lane_rejected) ... ok
+test_version_strict_opt_in_endpoint_and_lead_minimum (test_scenario_signal.ContractTests.test_version_strict_opt_in_endpoint_and_lead_minimum) ... ok
+test_yellow_invalid_coverage_no_acceleration_and_no_active_road (test_scenario_signal.ContractTests.test_yellow_invalid_coverage_no_acceleration_and_no_active_road) ... ok
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... ok
+test_red_hold_release_and_green_restart_credit_require_readback (test_scenario_signal_live_entry.Tests.test_red_hold_release_and_green_restart_credit_require_readback) ... ok
+test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb (test_scenario_signal_live_entry.NaturalTests.test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb) ... ERROR
+test_start_requires_fresh_red_and_enough_unexpired_budget (test_scenario_signal_live_entry.NaturalTests.test_start_requires_fresh_red_and_enough_unexpired_budget) ... ok
+test_natural_expiry_early_green_and_readback_failure (test_scenario_signal_live_entry.NaturalTests.test_natural_expiry_early_green_and_readback_failure) ... ok
+test_official_xosc_only_selected_copy_and_schema (test_scenario_signal_live_entry.Tests.test_official_xosc_only_selected_copy_and_schema) ... ok
+test_sensor_callback_doubles_provider_core_and_owned_cleanup (test_scenario_hook.HookTests.test_sensor_callback_doubles_provider_core_and_owned_cleanup) ... ok
+test_partial_sensor_spawn_failure_cleans_only_owned (test_scenario_hook.HookTests.test_partial_sensor_spawn_failure_cleans_only_owned) ... ok
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ok
+test_readback_mismatch_no_success_and_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake) ... ok
+test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack) ... ok
+test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) ... ok
+
+======================================================================
+ERROR: test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb (test_scenario_signal_live_entry.NaturalTests.test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 467, in test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb
+    with self.assertRaisesRegex(ValueError,'START_NOT_VERIFIED'):b.step(NS(throttle=.2,brake=0.),None,None,clock,{},ready=True)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_signal_trial.py", line 220, in step
+    if kwargs.get('ready',False) and not self.sensor_flow_brake_confirmed:
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'SignalTrialActuation' object has no attribute 'sensor_flow_brake_confirmed'
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.649s
+
+FAILED (errors=1)

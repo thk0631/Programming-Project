@@ -1,0 +1,96 @@
+{
+  "Ownership": {
+    "Status": "WAITING_FOR_RPC_OWNERSHIP_WINDOW",
+    "PortStatus": "NOT_CONFIRMED",
+    "ReadyForRpcProbe": false,
+    "RpcStatus": "NOT_VERIFIED",
+    "Scope": "LIVE_RPC_OWNERSHIP",
+    "OsCommandSucceeded": true,
+    "TargetPort": 2000,
+    "ApprovedServerPid": 7700,
+    "ExpectedExecutable": "D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe",
+    "ExpectedCreatedUTC": "2026-11-03T09:29:35.2179884Z",
+    "ObservedUTC": "2026-11-03T09:31:22.1149266+00:00",
+    "AgeSeconds": 106.8969382,
+    "Ports": [
+      {
+        "LocalPort": 2002,
+        "OwningProcess": 7700,
+        "RawState": 6,
+        "RawType": "Microsoft.PowerShell.Cmdletization.GeneratedTypes.NetTCPConnection.State",
+        "NormalizedState": "FinWait1",
+        "Recognized": true,
+        "Incomplete": false
+      },
+      {
+        "LocalPort": 2001,
+        "OwningProcess": 7700,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      },
+      {
+        "LocalPort": 2000,
+        "OwningProcess": 7700,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      }
+    ],
+    "Reasons": [],
+    "ObservationIssues": [
+      "INCOMPLETE_PORT_OBSERVATION"
+    ]
+  },
+  "Os": {
+    "Status": "WAITING_FOR_COMPLETE_OBSERVATION",
+    "PortStatus": "NOT_CONFIRMED",
+    "ReadyForRpcProbe": false,
+    "RpcStatus": "NOT_VERIFIED",
+    "Scope": "LIVE_OS_OBSERVATION_ONLY",
+    "OsCommandSucceeded": true,
+    "TargetPort": 2000,
+    "ApprovedServerPid": 7700,
+    "ExpectedExecutable": "D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe",
+    "ExpectedCreatedUTC": "2026-11-03T09:29:35.2179884Z",
+    "ObservedUTC": "2026-11-03T09:31:22.1149266+00:00",
+    "AgeSeconds": 106.8969382,
+    "Ports": [
+      {
+        "LocalPort": 2002,
+        "OwningProcess": 7700,
+        "RawState": 6,
+        "RawType": "Microsoft.PowerShell.Cmdletization.GeneratedTypes.NetTCPConnection.State",
+        "NormalizedState": "FinWait1",
+        "Recognized": true,
+        "Incomplete": false
+      },
+      {
+        "LocalPort": 2001,
+        "OwningProcess": 7700,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      },
+      {
+        "LocalPort": 2000,
+        "OwningProcess": 7700,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      }
+    ],
+    "Reasons": [],
+    "ObservationIssues": [
+      "INCOMPLETE_PORT_OBSERVATION"
+    ]
+  }
+}

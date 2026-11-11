@@ -1,0 +1,41 @@
+# P1A 첫 저속 실제시험 연결 — 2026-11-07
+
+**P1A_ACTUAL_READY_AWAITING_APPROVAL. 실제 CARLA/WSL/RPC/ROS2/DDS/UAC 0회.**
+첨부 지시문 3절에 따른 새로운 직접 실행 승인을 기다린다. P1B는 보류하며 20km/h 실제 성공을 주장하지 않는다.
+
+## 구현
+
+- `scenario_endpoint.py`와 신규 `remote_prepared_endpoint_low_speed_v1.json`: 기존 Town02 road12/lane−1 직선 약40m 경로를 그대로 사용. 첫 실제 설정만 10km/h·60초·1201요청 이하로 고정한다. 원래 20km/h 오프라인 설정 및 기본 비활성은 보존했다. SR이 실제 지도/차로/방향/비교 오차를 차량 생성 전에 읽고 검증한다.
+- `invoke_m4_scenario_session.ps1`, `m4_live3_delivery.py`, `run_m4_scenario.py`, `scenario_live3_authority.py`, `scenario_live3_runtime.py`, `scenario_ros2_node.py`, `scenario_diagnostic.py`: 새 프로필에만 기존 sealed authority·단일사용 Run·소스 결속·단일 원격 코어·기존 전달 경로를 연결했다. 권한 없는 초안은 공식 consumer에서 거부된다.
+- `scenario_runtime.py`, `scenario_session.py`, `scenario_sensors.py`, `scenario_bridge.py`, `scenario_endpoint_runtime.py`, `scenario_phase.py`: prepared route를 실제 SR sensor/session/actuator에 전달한다. 제동의 다음 frame 확인 후에만 정상 원격 명령을 허용한다. 정상 요청1→Controller.step1→consume1→apply→다음 frame readback→END ACK를 유지한다.
+- 종점 위치 센서/GT 각각0.5m 이내, 각각속도0.2m/s 이하·연속1초, 정상 endpoint 명령/다음frame 확인, 실제 양의 이동≥1m 및 속도>0.2m/s, 최종제동확인과 정리를 모두 요구한다. timeout/강제제동/Abort는 성공이 아니다.
+- 기존 SR 소유 정차 monitor 차량은 시작점 약80m, 목적지 약40m 뒤에 배치한다. 가상의 lead 관측을 넣지 않으며, 최소gap2m·충돌·소유권 감독에만 사용한다. FOLLOW 최종gap 판정은 사용하지 않는다. 다른 차량·보행자·관련 신호·차로/경로 이탈은 기존 감독기로 차단한다.
+- 기본 direct/FOLLOW, R75/R78/R84/R85의 선택 분기·Controller 알고리즘·센서 설정은 유지했다. P0 `tick_returned`와 `PacedWorld.tick` 함수 원문 동일. 정상/Abort .2초, guard .05초, 첫 Abort anchor·최대1 회복tick을 유지한다.
+
+## 집중 검증
+
+최종 고유 **23 PASS**: 신규 Python15, 공식 PowerShell 함수/argv6, 직접 영향이 있는 기존 R75 정상경로1·기존 오프라인 endpoint 종점/정리1. 추가 공식 OpenSCENARIO XSD 검증 PASS. 이전 68/25/85 전체·163/threaded를 반복하지 않았다.
+
+원본 `focused-01.log`는8 PASS·3 ERROR·1 FAIL이다. 테스트의 RemotePhase 미구성, 과도한 합성 위치 점프, 출발제동 누락 시 더 이른 phase 차단 사유의 기대값을 수정했다. 편집 중 넓은 문자열 치환으로 생긴 불필요한 분기 및 readback fault 조건 변화도 코드 검토에서 제거했다. 최종 반복검사 `focused-02.log`12 PASS, 이후 추가3개 검사 PASS. 잘못 지정한 과거 테스트 클래스명 오류는 `factory-regression-01.log`에 보존하고, 정확한 한 사례만 `offline-endpoint-regression.log`에서 확인했다. 실패 로그를 성공 결과로 덮어쓰지 않았다.
+
+검증 수준은 **외부 API 대역/정적 연결**이다. 실제 지도 readback, 센서, 모델 추론, DDS 지연, 차량 동역학 및 제동은 아직 NOT_RUN. native tick/RPC 약1.232초 지연 원인은 UNKNOWN, 실제 Abort 제동은 NOT_VERIFIED다.
+
+## 준비된 단일 실행안
+
+- Run: `m4sr-live3-c13423a0ab36413ebf73b3bc2e729468`
+- profile: `remote_prepared_endpoint_v1`; scope: `REMOTE_PREPARED_ENDPOINT`
+- Town02/ClearNoon, 최대10km/h, 직선약40m에서 정상 목적지 정지. SR 소유 Ego1·정차 monitor1. WSL/CARLA/SR 각1회, peer/core/인지worker 각1개, 재시도0. 제어창60초 simulation/정상1201요청 이하, 기존600초 wall/정리20초 예약.
+- 기존 TCP/UDP 규칙2개만 Windows172.29.80.1↔WSL172.29.86.81·2000–2002·EdgeTraversal Block으로 임시 제한, 앱별 WER 미니덤프Type1/Count2. 정식 UAC Apply/Restore 각최대1회, 백업 및 독립 원복 확인. 기존 설정 원복이 확인되지 않거나 다른 실제 필수조건이 실패하면 실행 차단.
+- `execution/prepare-attempt-01/`에 공식 생성기로 helper6·`before.json`(소스 메타데이터)·`preflight-sources.json`을 생성해 바이트/해시/인코딩/줄바꿈을 확인했다. Windows 설정의 실제 before 백업은 승인 후 기존 진단도구가 별도로 생성한다.
+- `approval-draft.json`은 `execution_authorized=false`, `criteria_confirmed=false`이며 실행 승인서가 아니다. 실제용 `approval-pending-diagnostics.json`, 승인/예산 소진·실행 receipt, UAC 알림 기록은 아직 생성하지 않았다.
+- `source-manifest-candidate.json`은 기존 P1A manifest에서 운영 파일 집합을 선택하고 직접 변경된 파일/신규설정 해시만 갱신했다. 540개 전수 재감사는 하지 않았다. 기존 공식 Windows source consumer의 전체 승인 manifest 일치 검사만 수행했다.
+
+새 승인 후 **기존 공식 경로**의 정확한 호출은 아래와 같다. 아래 명령은 검증한 진입점/경로이며 **아직 실행하지 않았다**. 승인 기록·UAC 시작 알림을 공식 함수로 먼저 완성해야 한다.
+
+```powershell
+& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File 'scripts/invoke_m4_live3_preparation.ps1' -RecordDirectory 'results/analysis/2026-11-07-p1a-live-entry/execution/prepare-attempt-01' -Execute
+```
+
+작업 디렉터리는 프로젝트 루트다. 이 진입점이 디스크/소스/단일사용/네트워크/환경/권한/서버/RPC/ScenarioRunner/복구를 소유한다. 별도 launcher를 만들지 않았다. 준비중 실패·기한초과·잘못된 응답/readback·정리 실패 시 동일 승인 재시도 없이 중단한다. 실행 중 소스 동결 및 READY전/정리후 해시검사는 유지하며 순간 변경 검출을 보장하지 않는다.
+
+변경 전 원문은 `before/`, 최소diff는 `implementation.diff`, 파일해시는 `changed-sources.json`, Git 보존 확인은 `preservation.json`에 있다. 기존 raw와 V1/V2 본문을 수정하지 않았다. 다음 한 가지 작업은 **이 저속 단일시험에 대한 새 직접 승인**이며, 20km/h는 후속 별도 승인 대상이다.

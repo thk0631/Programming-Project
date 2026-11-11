@@ -1,0 +1,52 @@
+SOURCE: src/autonomy/m3_follow.py
+SOURCE_SHA256: 3157e6e744af64f8a44a9233f5b697838621eb81637b52d0afda490170bb4146
+SOURCE_LINES: 187
+SELECTED_LINES: 140-183
+PURPOSE: 센서 기반 단일 Controller 제약 조합
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0140:             reason=lead_input_error(selection,clock)
+0141:             if selection is not None:age=clock.timestamp_s-selection.observation.stamp.timestamp_s
+0142:         waiting=not endpoint and not driving and not stop_only and selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
+0143:         if self.abort_reason or reason:
+0144:             if not waiting and not self.abort_reason:self.abort_reason=reason
+0145:             target=MotionTarget(None,0.,True,Behavior.EMERGENCY_STOP,
+0146:                 (self.abort_reason or 'WAITING_FOR_FIRST_SENSOR_OBSERVATION',),
+0147:                 Stamp(Source.DERIVED,clock.timestamp_s,clock.frame,True))
+0148:             command=brake_candidate(clock)
+0149:         else:
+0150:             self.seen=True
+0151:             projection=self.route.project(ego.position,self.hint);self.hint=projection.segment
+0152:             route=RouteProgress(self.route.at(projection.s+4.+.3*ego.speed_mps),
+0153:                 min(1.,max(0.,projection.s/self.route.length)),False,ego.stamp)
+0154:             # Signal Behavior explicitly disabled for this single-lead scenario.
+0155:             # This is a scenario scope declaration, NOT camera signal perception.
+0156:             signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,ego.stamp)
+0157:             # Explicit route-only base in v3; None is a scope declaration, not a
+0158:             # fabricated clear/absent-lead sensor observation. Constraint must stop.
+0159:             lead=selection.observation if selection is not None else None
+0160:             self.world=WorldState(ego,None if stop_only else lead,signal,route,ego.stamp)
+0161:             behavior=replace(self.behavior_config,lead_enabled=False) if (endpoint and (not combined or lead is None)) or stop_only or (driving and lead is None) else self.behavior_config
+0162:             if signal_owner is not None:
+0163:                 self.world,target=signal_owner.target(self.world,behavior,signals.measurement,clock)
+0164:             else:target=decide(self.world,behavior)
+0165:             target=endpoint_target(target,self.route.length-projection.s)
+0166:             if turn_plan is not None:target,turn_proof=turn_plan.constrain(self.world,target,clock)
+0167:             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+0168:             if target_constraint is not None:target=target_constraint(target)
+0169:             if driving:
+0170:                 from .intersection_driving import allow_target
+0171:                 if not allow_target(target_constraint,target):raise ValueError('DRIVING_TARGET_REQUIRED')
+0172:             if stop_only and (not target.stop_required or target.speed_mps!=0):
+0173:                 from .scenario_approach import allow_target
+0174:                 from .scenario_local_restart import allow_target as allow_local_target
+0175:                 if not (allow_target(target_constraint,target) or allow_local_target(target_constraint,target)):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
+0176:             if admission is not None:admission.enter_step()
+0177:             command=self.controller.step(ego,target,.05)
+0178:         return command,dict(behavior=target.behavior.value,target=asdict(target),
+0179:             observation_status='VALID_ENDPOINT' if endpoint else 'VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if stop_only else 'WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
+0180:             **({'prepared_route':proof} if endpoint else {}),
+0181:             **({'prepared_turn':turn_proof} if turn_plan is not None else {}),
+0182:             observation=asdict(selection.observation) if selection else None,
+0183:             observation_age_s=age,abort_reason=self.abort_reason,

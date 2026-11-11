@@ -1,0 +1,33 @@
+test_strict_clearance_lineage_and_fault_cleanup (test_f01_resume20.ResumeTests.test_strict_clearance_lineage_and_fault_cleanup) ... ERROR
+test_new_profile_capacity_stop_and_loss_never_release (test_f01_resume20.ResumeTests.test_new_profile_capacity_stop_and_loss_never_release) ... ok
+test_stored_carla_map_crossing_and_occupancy_gate (test_f01_resume20.ResumeTests.test_stored_carla_map_crossing_and_occupancy_gate) ... ERROR
+test_scene_schema_and_static_geometry (test_f01_resume20.ResumeTests.test_scene_schema_and_static_geometry) ... ok
+
+======================================================================
+ERROR: test_strict_clearance_lineage_and_fault_cleanup (test_f01_resume20.ResumeTests.test_strict_clearance_lineage_and_fault_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 137, in test_strict_clearance_lineage_and_fault_cleanup
+    replace(c,depth=replace(c.depth,stamp=replace(c.depth.stamp,source=Source.GT))),
+                                                                       ^^^^^^^^^
+AttributeError: type object 'Source' has no attribute 'GT'
+
+======================================================================
+ERROR: test_stored_carla_map_crossing_and_occupancy_gate (test_f01_resume20.ResumeTests.test_stored_carla_map_crossing_and_occupancy_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 250, in test_stored_carla_map_crossing_and_occupancy_gate
+    proof=verify_map(world,carla,load(ROOT))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_pedestrian_resume.py", line 27, in verify_map
+    proof=ego_map(world,api,prepared);rows=[]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\scenario_endpoint.py", line 217, in verify_map
+    return dict(world_id=world.id,map=roadmap.name,route_binding=asdict(prepared.binding),points=rows,
+                         ^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'id'
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.379s
+
+FAILED (errors=2)

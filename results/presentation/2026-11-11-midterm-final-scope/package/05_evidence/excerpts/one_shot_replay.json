@@ -1,0 +1,29 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/analysis/2026-11-10-f01-one-shot-yield/final-assessment.json",
+  "source_sha256": "8227a917934201b82fe6536e6985b3937f0d92410d14d924726a0bce05115edd",
+  "selection": "기존 원인 분석/반사실적 재처리 수치 발췌. 새 실측 성공이 아님. 준비 Run/승인/실행 명령 제외.",
+  "data": {
+    "actual": "NOT_RUN",
+    "policy": "pedestrian_one_shot_yield_v1",
+    "raw_replay_frames": 506,
+    "first_resume_frame": 118115,
+    "completion_receipt_frame": 118116,
+    "old_restop_frame": 118151,
+    "new_target_at_old_restop_mps": 1.850000000000001,
+    "new_command_at_old_restop": {
+      "steer": -1.582655247334967e-05,
+      "throttle": 0.5087208313944525,
+      "brake": 0.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 284.6828105971217,
+        "frame": 118151,
+        "valid": true
+      }
+    },
+    "after_old_restop_frames": 128,
+    "after_release_pedestrian_hold_count": 0,
+    "source_manifest_sha256": "20f4e15d5c9b9455f337e27001f80f1309db44ff00c96199c561950e733b53b1"
+  }
+}

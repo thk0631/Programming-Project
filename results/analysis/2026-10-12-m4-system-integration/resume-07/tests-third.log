@@ -19,7 +19,7 @@ test_stop_cleanup_failure_still_destroys_both_owned_sensors (test_scenario_actua
 ERROR: test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed (test_scenario_resume07.PreparationTests.test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 78, in test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 78, in test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed
     if k in ('x','z'):gap['lead_transform']['location_m'][0 if k=='x' else 2]=v
                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
 TypeError: 'tuple' object does not support item assignment

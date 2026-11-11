@@ -1,0 +1,14 @@
+[('live06-4s', 464, 62, 116801), ('live04', 554, 61, None), ('live05', 1173, 61, None), ('road12-postresume', 583, 76, None), ('road12-success', 547, 76, None), ('road12-depth-failure', 563, 12, None)]
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-11-10-f01-low-confidence-filter\compare-preserved-policy.py", line 44, in <module>
+    req=_scenario_value(dict(raw,clearance=clear),ScenarioPedestrianResumeRequest,wire=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 191, in _scenario_value
+    raise ValueError('scenario union mismatch')
+ValueError: scenario union mismatch

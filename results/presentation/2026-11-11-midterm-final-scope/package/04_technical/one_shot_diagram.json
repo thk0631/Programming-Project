@@ -1,0 +1,65 @@
+{
+  "id": "D02",
+  "kind": "editable diagram specification",
+  "states": [
+    {
+      "id": "APPROACH",
+      "text": "20km/h 목표·위험감시"
+    },
+    {
+      "id": "BRAKE_HOLD",
+      "text": "위험감속·물리정지≥1s"
+    },
+    {
+      "id": "CLEARANCE",
+      "text": "현재경로밖/필요시4s소실 + Depth안전0.5s"
+    },
+    {
+      "id": "RESUME",
+      "text": "단일 Controller 재출발명령"
+    },
+    {
+      "id": "COMPLETED",
+      "text": "적용→다음frame readback→END ACK 완료"
+    },
+    {
+      "id": "DESTINATION",
+      "text": "경로주행·목적지1s정지"
+    }
+  ],
+  "edges": [
+    [
+      "APPROACH",
+      "BRAKE_HOLD",
+      "최초person위험"
+    ],
+    [
+      "BRAKE_HOLD",
+      "CLEARANCE",
+      "1초정지·미해결위험없음"
+    ],
+    [
+      "CLEARANCE",
+      "BRAKE_HOLD",
+      "안전조건미충족"
+    ],
+    [
+      "CLEARANCE",
+      "RESUME",
+      "0.5초연속확인"
+    ],
+    [
+      "RESUME",
+      "COMPLETED",
+      "matching apply/readback/ACK"
+    ],
+    [
+      "COMPLETED",
+      "DESTINATION",
+      "이Run의person-yield비활성"
+    ]
+  ],
+  "independent_guard": "모든상태에서Depth물리장애물/freshness/DDS/ACK/readback/Abort/최종제동유지",
+  "mandatory_warning": "완료뒤새사람/재진입도보행자전용정지비활성.단일한방향횡단실험만.",
+  "evidence": "C04/C10; technical_dossier section4 F01; pedestrian_one_shot.py excerpt"
+}

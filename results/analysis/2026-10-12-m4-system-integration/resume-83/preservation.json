@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "before_snapshot_files": 496,
+  "source_changed_during_execution": false,
+  "executed_manifest_files": 304,
+  "executed_test_files": 21,
+  "source_changes_before_execution": [
+    "config/scenarios/m4_approach_ego_route.json",
+    "config/scenarios/m4_intersection_approach.json",
+    "scripts/invoke_m4_scenario_session.ps1",
+    "scripts/m4_live3_delivery.py",
+    "scripts/run_m4_scenario.py",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "src/autonomy/adapters/scenario_approach_scene.py",
+    "src/autonomy/adapters/scenario_backend.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_diagnostic.py",
+    "src/autonomy/adapters/scenario_intersection_scene.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/adapters/scenario_live3_process.py",
+    "src/autonomy/adapters/scenario_live3_runtime.py",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "src/autonomy/adapters/scenario_termination.py",
+    "src/autonomy/m3_follow.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/scenario_approach.py",
+    "src/autonomy/scenario_conflict.py"
+  ],
+  "postactual_changes": [
+    "src/autonomy/adapters/scenario_approach_scene.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "tests/test_scenario_approach.py"
+  ],
+  "preexisting_unrelated_files_unchanged": 469,
+  "v1_exact": true,
+  "v2_previous_body_suffix_exact": true,
+  "docs_previous_bodies_exact": true,
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "branch": "main",
+  "prior_r82_raw_files_unchanged": 612,
+  "prior_r82_package_integrity": {
+    "status": "ARCHIVE_INTEGRITY_VERIFIED_NOT_FUNCTIONAL_PASS",
+    "actual_result": "INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS",
+    "archive": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-82\\continuation-01\\package\\CARLA_M4_R82_CONTINUATION01_ACTUAL_EVIDENCE_m4sr-live3-0c842c46f8b143a084f90d36ba054801.zip",
+    "bytes": 333087754,
+    "sha256": "b02ead56ce67599d545a852bbd6dfabac7c2cd44a4869892af8c0d160c9b99f6",
+    "source_files": 1455,
+    "metadata_files": 9,
+    "archive_files": 1464,
+    "crc": "PASS_ALL",
+    "member_sha256": "PASS_ALL",
+    "original_archive_equal": true,
+    "current_actual_and_previous_failed_actual_distinguished": true,
+    "source_changed_during_collection": false,
+    "actual_resources_during_collection": 0,
+    "missing": [
+      {
+        "path": "Desktop video/screenshot",
+        "status": "NOT_RECORDED",
+        "reason": "All244 raw same-run BGRA images included, four lossless display PNGs provided; no desktop video."
+      },
+      {
+        "path": "Elevated UAC separate stdout",
+        "status": "NOT_SEPARATELY_CAPTURED",
+        "reason": "Original admin PID/exit, before/applied/restored backups/readbacks and preparation output included."
+      },
+      {
+        "path": "Fault Abort / Ego movement / restart / object identity",
+        "status": "NOT_RUN_OR_NOT_VALIDATED",
+        "reason": "Outside this successful stationary-Ego normal termination diagnostic; not inferred."
+      },
+      {
+        "path": "Initial restricted read-only CIM query stderr standalone file",
+        "status": "NOT_SEPARATELY_CAPTURED",
+        "reason": "Tool output preserved in conversation; FIRST_ERROR describes access-unavailable and subsequent authorized read-only query."
+      },
+      {
+        "path": "Packaging process final stdout/stderr",
+        "status": "EXTERNAL_COLLECTION_LOG",
+        "reason": "Written after archive contents freeze; not actual execution originals."
+      }
+    ],
+    "excluded": [
+      {
+        "path": "prior full evidence ZIPs, binaries/models/installations",
+        "reason": "Preserved in place; no redundant packaging."
+      },
+      {
+        "path": "credentials/private keys/unrelated personal information/global environment",
+        "reason": "Not collected; sensitive-pattern exclusion below."
+      }
+    ]
+  },
+  "git_commit_push": 0,
+  "notion": 0,
+  "actual_retry": 0
+}

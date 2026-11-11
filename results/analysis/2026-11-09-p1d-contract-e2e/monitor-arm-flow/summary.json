@@ -1,0 +1,1358 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-p1d-contract-e2e/run_offline_checks.py",
+    "monitor-arm-flow",
+    "test_p1d_sensor_flow.FlowTests.test_left_complete",
+    "test_p1d_sensor_flow.FlowTests.test_right_complete"
+  ],
+  "tests_run": 2,
+  "success": true,
+  "elapsed_wall_s": 49.29699999999866,
+  "outcomes": [
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_left_complete",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_right_complete",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "turn_flow_summary": [
+    {
+      "direction": "LEFT",
+      "scope": "SYNTHETIC_EXTERNALS_NOT_ACTUAL",
+      "route_points": 213,
+      "route_length_m": 109.14000724945666,
+      "roads": [
+        5,
+        8,
+        224
+      ],
+      "binding": {
+        "profile": "remote_prepared_left_v1",
+        "plan_sha256": "e1d21aaafeba22782f832c191bdfe6ea959da81bc11dc21755f0cc12b0e3d93b",
+        "route_sha256": "77efbd06215baa58a4fb15d274dc0c71276e30178f0021435a322715569887e9",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "signal_plan_sha256": "896c1fa6fa83b88ecf24bf734103bc188a7620c75b17930b78ee0d6bed93c80b"
+      },
+      "independent_core_plan": true,
+      "normal_requests": 506,
+      "steps": 506,
+      "consumes": 506,
+      "applies": 506,
+      "readbacks": 506,
+      "acks": 1518,
+      "signals": [
+        {
+          "signal": "fixture-A",
+          "red_hold_s": 1.0,
+          "unknown_hold": true,
+          "green1_hold": true,
+          "green_frames": [
+            45,
+            46
+          ],
+          "released": true
+        },
+        {
+          "signal": "fixture-B",
+          "red_hold_s": 1.0,
+          "unknown_hold": true,
+          "green1_hold": true,
+          "green_frames": [
+            460,
+            461
+          ],
+          "released": true
+        }
+      ],
+      "curve_samples": [
+        {
+          "progress_m": 59.99999999913905,
+          "cap_mps": 5.4262028758003416,
+          "steer": 4.82214157011613e-07
+        },
+        {
+          "progress_m": 60.24999999945005,
+          "cap_mps": 5.4262028758003416,
+          "steer": 4.822141305735549e-07
+        },
+        {
+          "progress_m": 60.499999999760945,
+          "cap_mps": 5.286177966374497,
+          "steer": 4.822141129337627e-07
+        },
+        {
+          "progress_m": 60.75000000007178,
+          "cap_mps": 5.286177966374497,
+          "steer": 4.822140821086596e-07
+        },
+        {
+          "progress_m": 61.00000000038252,
+          "cap_mps": 5.1423416198287075,
+          "steer": 4.822140688720517e-07
+        },
+        {
+          "progress_m": 61.25000000069318,
+          "cap_mps": 5.1423416198287075,
+          "steer": 4.822140468336958e-07
+        },
+        {
+          "progress_m": 61.50000000100372,
+          "cap_mps": 4.99436454194744,
+          "steer": 4.964783670250108e-07
+        },
+        {
+          "progress_m": 61.7500000013142,
+          "cap_mps": 4.99436454194744,
+          "steer": 0.0008099809225458687
+        },
+        {
+          "progress_m": 61.99999999879328,
+          "cap_mps": 4.841867100685559,
+          "steer": 0.0016194915370822507
+        },
+        {
+          "progress_m": 62.24999999910357,
+          "cap_mps": 4.841867100685559,
+          "steer": 0.004051004877670886
+        },
+        {
+          "progress_m": 62.49999999941379,
+          "cap_mps": 4.684407845559618,
+          "steer": 0.007807542399880536
+        },
+        {
+          "progress_m": 62.749999999723926,
+          "cap_mps": 4.684407845559618,
+          "steer": 0.011566059793481537
+        },
+        {
+          "progress_m": 63.00000000003399,
+          "cap_mps": 4.521468423684923,
+          "steer": 0.018154772979271813
+        },
+        {
+          "progress_m": 63.25000000034396,
+          "cap_mps": 4.521468423684923,
+          "steer": 0.025079034815103127
+        },
+        {
+          "progress_m": 63.500000000653834,
+          "cap_mps": 4.352433405489296,
+          "steer": 0.032772496198875796
+        },
+        {
+          "progress_m": 63.750000000963645,
+          "cap_mps": 4.352433405489296,
+          "steer": 0.04286088733499314
+        },
+        {
+          "progress_m": 64.00000000127336,
+          "cap_mps": 4.1765627484881005,
+          "steer": 0.052962534614542825
+        },
+        {
+          "progress_m": 64.24999999875166,
+          "cap_mps": 4.1765627484881005,
+          "steer": 0.06491643344594127
+        },
+        {
+          "progress_m": 64.4999999990612,
+          "cap_mps": 3.9929533224040825,
+          "steer": 0.07817021093722856
+        },
+        {
+          "progress_m": 64.7499999993707,
+          "cap_mps": 3.9929533224040825,
+          "steer": 0.09141092928923604
+        },
+        {
+          "progress_m": 64.99999999968009,
+          "cap_mps": 3.800483663658762,
+          "steer": 0.10754852358580204
+        },
+        {
+          "progress_m": 65.24999999998938,
+          "cap_mps": 3.800483663658762,
+          "steer": 0.12383384220554554
+        },
+        {
+          "progress_m": 65.50000000029864,
+          "cap_mps": 3.5977320523597154,
+          "steer": 0.1408903596762085
+        },
+        {
+          "progress_m": 65.75000000060778,
+          "cap_mps": 3.5977320523597154,
+          "steer": 0.16003690310128138
+        },
+        {
+          "progress_m": 66.00000000091686,
+          "cap_mps": 3.3828502425345075,
+          "steer": 0.1789549003796822
+        },
+        {
+          "progress_m": 66.25000000122586,
+          "cap_mps": 3.3828502425345075,
+          "steer": 0.19949386412390904
+        },
+        {
+          "progress_m": 66.49999999870343,
+          "cap_mps": 3.153359415964996,
+          "steer": 0.22076056581001452
+        },
+        {
+          "progress_m": 66.74999999901227,
+          "cap_mps": 3.153359415964996,
+          "steer": 0.2414947468286253
+        },
+        {
+          "progress_m": 67.000000000242,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.26447816508973004
+        },
+        {
+          "progress_m": 67.2500000012265,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.2861337806780793
+        },
+        {
+          "progress_m": 67.49999999938015,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.30782121546653946
+        },
+        {
+          "progress_m": 67.75000000036559,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.29030417939661585
+        },
+        {
+          "progress_m": 68.00000000133137,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.31127980973758534
+        },
+        {
+          "progress_m": 68.2499999994789,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.33313814376468603
+        },
+        {
+          "progress_m": 68.50000000075264,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.29766516757055184
+        },
+        {
+          "progress_m": 68.75000000088723,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.3183482127022886
+        },
+        {
+          "progress_m": 68.9999999989327,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.28354063128850904
+        },
+        {
+          "progress_m": 69.25000000088849,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.3046770737448671
+        },
+        {
+          "progress_m": 69.50000000010819,
+          "cap_mps": 2.8472302990453042,
+          "steer": 0.3258211276301987
+        },
+        {
+          "progress_m": 69.75000000124471,
+          "cap_mps": 2.847223817524553,
+          "steer": 0.28981508076100193
+        },
+        {
+          "progress_m": 69.999999999112,
+          "cap_mps": 2.847223817524553,
+          "steer": 0.30993191918698504
+        },
+        {
+          "progress_m": 70.24999999964623,
+          "cap_mps": 2.847223817524553,
+          "steer": 0.33102644083531285
+        },
+        {
+          "progress_m": 70.50000000112236,
+          "cap_mps": 2.847223817524553,
+          "steer": 0.29361522215664154
+        },
+        {
+          "progress_m": 70.74999999945025,
+          "cap_mps": 2.847223817524553,
+          "steer": 0.313695160444643
+        },
+        {
+          "progress_m": 70.99999999991964,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2760371559807898
+        },
+        {
+          "progress_m": 71.25000000064448,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.29500486072827004
+        },
+        {
+          "progress_m": 71.49999999889243,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.31491196766143464
+        },
+        {
+          "progress_m": 71.74999999912144,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.27564918283130696
+        },
+        {
+          "progress_m": 71.99999999995778,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.29472922995267237
+        },
+        {
+          "progress_m": 72.25000000079383,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.3136943848444065
+        },
+        {
+          "progress_m": 72.50000000080556,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.27313312023115827
+        },
+        {
+          "progress_m": 72.7499999989979,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2920008616599189
+        },
+        {
+          "progress_m": 72.99999999913356,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2506076339570106
+        },
+        {
+          "progress_m": 73.25000000099003,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2688192407426183
+        },
+        {
+          "progress_m": 73.50000000077749,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.28688909242641447
+        },
+        {
+          "progress_m": 73.75000000015768,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2441618340046042
+        },
+        {
+          "progress_m": 73.99999999976423,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2620781044672044
+        },
+        {
+          "progress_m": 74.25000000064763,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.21829354904178572
+        },
+        {
+          "progress_m": 74.49999999998674,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.23580635235244016
+        },
+        {
+          "progress_m": 74.74999999932574,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.25312750301298304
+        },
+        {
+          "progress_m": 74.99999999940688,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.21736966630864982
+        },
+        {
+          "progress_m": 75.24999999982934,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.23495341284266402
+        },
+        {
+          "progress_m": 75.50000000052934,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.20941866073052262
+        },
+        {
+          "progress_m": 75.75000000001485,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.227145302912971
+        },
+        {
+          "progress_m": 75.99999999950025,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2444821325279665
+        },
+        {
+          "progress_m": 76.25000000009969,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2189015694136485
+        },
+        {
+          "progress_m": 76.49999999962797,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.23579339440805622
+        },
+        {
+          "progress_m": 76.74999999975218,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.20944981450864503
+        },
+        {
+          "progress_m": 76.99999999994685,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.22455463702810374
+        },
+        {
+          "progress_m": 77.2500000001414,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.23931062499866745
+        },
+        {
+          "progress_m": 77.49999999953485,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.21004744403517325
+        },
+        {
+          "progress_m": 77.74999999989349,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.2230508555377857
+        },
+        {
+          "progress_m": 78.00000000003901,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.1921795625276983
+        },
+        {
+          "progress_m": 78.25000000043019,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.20342247833471439
+        },
+        {
+          "progress_m": 78.49999999993348,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.21447528614062525
+        },
+        {
+          "progress_m": 78.7500000002054,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.18035183173493705
+        },
+        {
+          "progress_m": 78.99999999980588,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.18966715084663022
+        },
+        {
+          "progress_m": 79.24999999982312,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.15373164812498255
+        },
+        {
+          "progress_m": 79.50000000026365,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.16123831630279523
+        },
+        {
+          "progress_m": 79.750000000122,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.1686826694539753
+        },
+        {
+          "progress_m": 80.00000000016496,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.1290883912301272
+        },
+        {
+          "progress_m": 80.25000000007391,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.1346661669351956
+        },
+        {
+          "progress_m": 80.4999999999045,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.09313939445018478
+        },
+        {
+          "progress_m": 80.75000000009429,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.0967316024601565
+        },
+        {
+          "progress_m": 81.00000000001485,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.10032237024523007
+        },
+        {
+          "progress_m": 81.24999999995148,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.054889114243753666
+        },
+        {
+          "progress_m": 81.50000000001094,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.05640121319429592
+        },
+        {
+          "progress_m": 81.75000000000104,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.009653473680563681
+        },
+        {
+          "progress_m": 81.99999999999898,
+          "cap_mps": 2.8472071064904974,
+          "steer": 0.009705621844945394
+        },
+        {
+          "progress_m": 82.25000000000001,
+          "cap_mps": 2.8472071064904974,
+          "steer": 8.105929865096322e-07
+        },
+        {
+          "progress_m": 82.50000000000004,
+          "cap_mps": 2.8472071064904974,
+          "steer": 5.153029795382064e-07
+        }
+      ],
+      "sensor_binding": {
+        "session_id": "offline-complete-left",
+        "world_id": 17,
+        "ego_id": 112,
+        "plan_sha256": "896c1fa6fa83b88ecf24bf734103bc188a7620c75b17930b78ee0d6bed93c80b",
+        "logical_ego_reference": "offline-complete-left-hero"
+      },
+      "callbacks": {
+        "gnss": {
+          "count": 509,
+          "last": {
+            "sensor_id": "119",
+            "frame": 527,
+            "timestamp_s": 26.35,
+            "source": "SENSOR",
+            "monotonic_ns": 58489187000000
+          }
+        },
+        "imu": {
+          "count": 509,
+          "last": {
+            "sensor_id": "120",
+            "frame": 527,
+            "timestamp_s": 26.35,
+            "source": "SENSOR",
+            "monotonic_ns": 58489187000000
+          }
+        },
+        "rgb": {
+          "count": 509,
+          "last": {
+            "sensor_id": "offline-complete-left-rgb",
+            "frame": 527,
+            "timestamp_s": 26.35,
+            "source": "SENSOR",
+            "monotonic_ns": 58489187000000,
+            "config_reference": "offline-complete-left-camera",
+            "parent_ego_reference": "112"
+          }
+        },
+        "radar": {
+          "count": 509,
+          "last": {
+            "sensor_id": "122",
+            "frame": 527,
+            "timestamp_s": 26.35,
+            "source": "SENSOR",
+            "monotonic_ns": 58489187000000,
+            "config_reference": "offline-complete-left-radar-122",
+            "parent_ego_reference": "112"
+          }
+        }
+      },
+      "endpoint": {
+        "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+        "sensor_remaining_m": 0.19999999999997442,
+        "gt_remaining_m": 0.19999999999998863,
+        "sensor_endpoint_distance_m": 0.1999999999999746,
+        "gt_endpoint_distance_m": 0.19999999999999432,
+        "position_tolerance_m": 0.5,
+        "position_ok": true,
+        "signals_passed": true,
+        "normal_endpoint_stop": true,
+        "command_applied": true,
+        "sensor_speed_mps": 0.0,
+        "gt_speed_mps": 0.0,
+        "stop_speed_mps": 0.2,
+        "both_speeds_ok": true,
+        "whole_body_margin_m": 1.0799881249197454,
+        "hold": {
+          "criterion": "elapsed_time_v1",
+          "required_s": 1.0,
+          "samples": 21,
+          "first_timestamp": 25.35,
+          "last_timestamp": 26.35,
+          "duration_s": 1.0,
+          "sample_count_20_pass": true,
+          "elapsed_time_pass": true,
+          "status": "PASS",
+          "consecutive_stop_samples": 21,
+          "stop_start_timestamp_s": 25.35,
+          "stop_end_timestamp_s": 26.35,
+          "stop_hold_duration_s": 1.0,
+          "time_tolerance_s": 7.549516567451064e-15
+        },
+        "complete": true
+      },
+      "termination": {
+        "reason": "ENDPOINT_STOP_CANDIDATE",
+        "clock": {
+          "timestamp_s": 26.400000000000002,
+          "frame": 528
+        },
+        "follow_active_start": {
+          "timestamp_s": 1.1,
+          "frame": 22
+        },
+        "elapsed_follow_s": 25.3,
+        "status": "ENDPOINT_STOP_CANDIDATE",
+        "brake_confirmed": true,
+        "error": null,
+        "endpoint": {
+          "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+          "sensor_remaining_m": 0.19999999999997442,
+          "gt_remaining_m": 0.19999999999998863,
+          "sensor_endpoint_distance_m": 0.1999999999999746,
+          "gt_endpoint_distance_m": 0.19999999999999432,
+          "position_tolerance_m": 0.5,
+          "position_ok": true,
+          "signals_passed": true,
+          "normal_endpoint_stop": true,
+          "command_applied": true,
+          "sensor_speed_mps": 0.0,
+          "gt_speed_mps": 0.0,
+          "stop_speed_mps": 0.2,
+          "both_speeds_ok": true,
+          "whole_body_margin_m": 1.0799881249197454,
+          "hold": {
+            "criterion": "elapsed_time_v1",
+            "required_s": 1.0,
+            "samples": 21,
+            "first_timestamp": 25.35,
+            "last_timestamp": 26.35,
+            "duration_s": 1.0,
+            "sample_count_20_pass": true,
+            "elapsed_time_pass": true,
+            "status": "PASS",
+            "consecutive_stop_samples": 21,
+            "stop_start_timestamp_s": 25.35,
+            "stop_end_timestamp_s": 26.35,
+            "stop_hold_duration_s": 1.0,
+            "time_tolerance_s": 7.549516567451064e-15
+          },
+          "complete": true
+        },
+        "termination_mode": "prepared_route_endpoint",
+        "actual": "NOT_RUN",
+        "follow": "NOT_RUN",
+        "brake_confirmation": {
+          "binding": {
+            "run_id": "offline-complete-left",
+            "session_id": "offline-complete-left",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "efb88e074a0f565d8129dd038f19bc96402679010e0bd4625b8e2e47a796e004"
+          },
+          "epoch": 506,
+          "frame": 527,
+          "request_id": "request-506",
+          "abort_s": null,
+          "deadline": 0.20505999999999996,
+          "reason": "ENDPOINT_STOP_CANDIDATE",
+          "status": "CONFIRMED",
+          "error": null,
+          "clock": {
+            "timestamp_s": 26.400000000000002,
+            "frame": 528
+          },
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 26.400000000000002,
+              "frame": 528,
+              "valid": true
+            }
+          },
+          "api_returned": true,
+          "tick_used": true,
+          "readback": {
+            "event": "CONTROL_CONFIRMED",
+            "request_clock": {
+              "timestamp_s": 26.400000000000002,
+              "frame": 528
+            },
+            "readback_clock": {
+              "timestamp_s": 26.450000000000003,
+              "frame": 529
+            },
+            "expected": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "actual": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "flags": {
+              "hand_brake": false,
+              "reverse": false,
+              "manual_gear_shift": false
+            },
+            "gear": 0,
+            "reason": "FINALIZATION:ENDPOINT_STOP_CANDIDATE",
+            "matched": true
+          },
+          "kind": "TERMINAL",
+          "stop_s": 0.005059999999999962,
+          "confirmed_s": 0.005059999999999962
+        },
+        "meaning": "Command readback only; not physical stop or cleanup success"
+      },
+      "cleanup": "OWN_SENSORS_ONLY_PASS",
+      "worker_stops": 1,
+      "late_callbacks_ignored": true
+    },
+    {
+      "direction": "RIGHT",
+      "scope": "SYNTHETIC_EXTERNALS_NOT_ACTUAL",
+      "route_points": 124,
+      "route_length_m": 58.358140065474736,
+      "roads": [
+        4,
+        8,
+        232
+      ],
+      "binding": {
+        "profile": "remote_prepared_right_v1",
+        "plan_sha256": "71c5298ce0904ac2035b0866b2259b8bb7a433662a53942ca149a5fadf2ba8bf",
+        "route_sha256": "e1bd4eba09de4d3c207e043794f8ef2e3eb3057a8aefe7b9ddf948397dbe987f",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "signal_plan_sha256": "574370c658a393acaacc7afa696b9c71edd554fe904dbf5ce471486e1bdcc197"
+      },
+      "independent_core_plan": true,
+      "normal_requests": 303,
+      "steps": 303,
+      "consumes": 303,
+      "applies": 303,
+      "readbacks": 303,
+      "acks": 909,
+      "signals": [
+        {
+          "signal": "fixture-A",
+          "red_hold_s": 1.0,
+          "unknown_hold": true,
+          "green1_hold": true,
+          "green_frames": [
+            45,
+            46
+          ],
+          "released": true
+        },
+        {
+          "signal": "fixture-B",
+          "red_hold_s": 1.0,
+          "unknown_hold": true,
+          "green1_hold": true,
+          "green_frames": [
+            257,
+            258
+          ],
+          "released": true
+        }
+      ],
+      "curve_samples": [
+        {
+          "progress_m": 13.749999999978934,
+          "cap_mps": 5.471090055880324,
+          "steer": 5.160921261171608e-07
+        },
+        {
+          "progress_m": 14.000000000277621,
+          "cap_mps": 5.471090055880324,
+          "steer": 5.160920997425168e-07
+        },
+        {
+          "progress_m": 14.250000000576346,
+          "cap_mps": 5.332244015645935,
+          "steer": 5.160920777606783e-07
+        },
+        {
+          "progress_m": 14.500000000875117,
+          "cap_mps": 5.332244015645935,
+          "steer": 5.160920601817559e-07
+        },
+        {
+          "progress_m": 14.750000001173929,
+          "cap_mps": 5.189684584368419,
+          "steer": 5.16092029401116e-07
+        },
+        {
+          "progress_m": 14.999999998641457,
+          "cap_mps": 5.189684584368419,
+          "steer": 5.160922175116317e-07
+        },
+        {
+          "progress_m": 15.249999998940364,
+          "cap_mps": 5.0430968588825,
+          "steer": 5.160921922278552e-07
+        },
+        {
+          "progress_m": 15.49999999923932,
+          "cap_mps": 5.0430968588825,
+          "steer": 5.160921790505766e-07
+        },
+        {
+          "progress_m": 15.749999999538515,
+          "cap_mps": 4.892119325298102,
+          "steer": 5.161597355559216e-07
+        },
+        {
+          "progress_m": 15.999999999837753,
+          "cap_mps": 4.736330999391246,
+          "steer": 5.162272919783757e-07
+        },
+        {
+          "progress_m": 16.250000000136843,
+          "cap_mps": 4.736330999391246,
+          "steer": 5.162272611165859e-07
+        },
+        {
+          "progress_m": 16.500000000435982,
+          "cap_mps": 4.575241106065756,
+          "steer": 5.162272523386743e-07
+        },
+        {
+          "progress_m": 16.750000000735163,
+          "cap_mps": 4.575241106065756,
+          "steer": -0.0008659199508730786
+        },
+        {
+          "progress_m": 17.0000000010344,
+          "cap_mps": 4.408267834357145,
+          "steer": -0.003096848195086546
+        },
+        {
+          "progress_m": 17.25000000133348,
+          "cap_mps": 4.408267834357145,
+          "steer": -0.00701286304192008
+        },
+        {
+          "progress_m": 17.499999998801282,
+          "cap_mps": 4.408267834357145,
+          "steer": -0.013582241535442997
+        },
+        {
+          "progress_m": 17.749999999100673,
+          "cap_mps": 4.234716654307245,
+          "steer": -0.022009627406659456
+        },
+        {
+          "progress_m": 17.999999999400096,
+          "cap_mps": 4.234716654307245,
+          "steer": -0.032117603649860924
+        },
+        {
+          "progress_m": 18.249999999699572,
+          "cap_mps": 4.053742096521,
+          "steer": -0.044381593626478345
+        },
+        {
+          "progress_m": 18.499999999999105,
+          "cap_mps": 4.053742096521,
+          "steer": -0.05902030547397586
+        },
+        {
+          "progress_m": 18.750000000298677,
+          "cap_mps": 3.8643013376218205,
+          "steer": -0.07535704243095072
+        },
+        {
+          "progress_m": 19.000000000598316,
+          "cap_mps": 3.8643013376218205,
+          "steer": -0.09339300936037048
+        },
+        {
+          "progress_m": 19.250000000898005,
+          "cap_mps": 3.665081809562389,
+          "steer": -0.11420723317737502
+        },
+        {
+          "progress_m": 19.50000000119773,
+          "cap_mps": 3.665081809562389,
+          "steer": -0.1366906497136064
+        },
+        {
+          "progress_m": 19.749999998666194,
+          "cap_mps": 3.4543920613654207,
+          "steer": -0.1607419131239001
+        },
+        {
+          "progress_m": 19.99999999896604,
+          "cap_mps": 3.4543920613654207,
+          "steer": -0.1868598174264036
+        },
+        {
+          "progress_m": 20.249999999265928,
+          "cap_mps": 3.2299882904530417,
+          "steer": -0.21479958139156677
+        },
+        {
+          "progress_m": 20.499999999565873,
+          "cap_mps": 3.2299882904530417,
+          "steer": -0.24382177224729762
+        },
+        {
+          "progress_m": 20.749999999865878,
+          "cap_mps": 2.988783063272255,
+          "steer": -0.27377340749686147
+        },
+        {
+          "progress_m": 21.000000000165937,
+          "cap_mps": 2.988783063272255,
+          "steer": -0.3048296106741627
+        },
+        {
+          "progress_m": 21.250000000466038,
+          "cap_mps": 2.726320605164112,
+          "steer": -0.3356370560449169
+        },
+        {
+          "progress_m": 21.50000000076621,
+          "cap_mps": 2.726320605164112,
+          "steer": -0.36594246470322717
+        },
+        {
+          "progress_m": 21.75000000106642,
+          "cap_mps": 2.4357388786529914,
+          "steer": -0.39617730770837606
+        },
+        {
+          "progress_m": 22.0000000013667,
+          "cap_mps": 2.4357388786529914,
+          "steer": -0.4249758766463462
+        },
+        {
+          "progress_m": 22.250000001316252,
+          "cap_mps": 2.188772684075664,
+          "steer": -0.45178849128852266
+        },
+        {
+          "progress_m": 22.499999999299742,
+          "cap_mps": 2.188772684075664,
+          "steer": -0.44609917476809063
+        },
+        {
+          "progress_m": 22.750000001168416,
+          "cap_mps": 2.188765494923153,
+          "steer": -0.4320226513914976
+        },
+        {
+          "progress_m": 23.000000001282043,
+          "cap_mps": 2.188765494923153,
+          "steer": -0.45755167688922366
+        },
+        {
+          "progress_m": 23.249999999968868,
+          "cap_mps": 2.188765494923153,
+          "steer": -0.44362389130562546
+        },
+        {
+          "progress_m": 23.499999999666144,
+          "cap_mps": 2.1887527699608333,
+          "steer": -0.4287300458816201
+        },
+        {
+          "progress_m": 23.750000000408452,
+          "cap_mps": 2.1887527699608333,
+          "steer": -0.4537791456442773
+        },
+        {
+          "progress_m": 24.000000000023718,
+          "cap_mps": 2.1887527699608333,
+          "steer": -0.43901645214025287
+        },
+        {
+          "progress_m": 24.249999999223096,
+          "cap_mps": 2.188751350680336,
+          "steer": -0.423291195070807
+        },
+        {
+          "progress_m": 24.500000000339643,
+          "cap_mps": 2.188751350680336,
+          "steer": -0.40656699647220207
+        },
+        {
+          "progress_m": 24.74999999988916,
+          "cap_mps": 2.188751350680336,
+          "steer": -0.43245495732801387
+        },
+        {
+          "progress_m": 24.999999999364906,
+          "cap_mps": 2.188751350680336,
+          "steer": -0.41534865732485665
+        },
+        {
+          "progress_m": 25.250000000688622,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.39660145197564023
+        },
+        {
+          "progress_m": 25.49999999932977,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.41960208445587865
+        },
+        {
+          "progress_m": 25.75000000037915,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.39783040711469936
+        },
+        {
+          "progress_m": 26.000000000919677,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.37368153102133933
+        },
+        {
+          "progress_m": 26.249999999756387,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.39336766563431963
+        },
+        {
+          "progress_m": 26.499999999606086,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.36897807560877444
+        },
+        {
+          "progress_m": 26.7500000004981,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.34579513724297933
+        },
+        {
+          "progress_m": 27.000000000486,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.3626086389901691
+        },
+        {
+          "progress_m": 27.250000000535568,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.33649619816710363
+        },
+        {
+          "progress_m": 27.50000000040524,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.30825558782102136
+        },
+        {
+          "progress_m": 27.750000000180368,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.32232338595218724
+        },
+        {
+          "progress_m": 28.000000000042352,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.2907192485260925
+        },
+        {
+          "progress_m": 28.24999999952799,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.2567076095799144
+        },
+        {
+          "progress_m": 28.499999999787,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.2679115998034072
+        },
+        {
+          "progress_m": 28.75000000030897,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.22993788331398915
+        },
+        {
+          "progress_m": 29.00000000030686,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.18932627736638685
+        },
+        {
+          "progress_m": 29.250000000162707,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.14611667990562152
+        },
+        {
+          "progress_m": 29.500000000096975,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.1520022993639901
+        },
+        {
+          "progress_m": 29.749999999886988,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.1042526581134128
+        },
+        {
+          "progress_m": 29.99999999998666,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.05419069814054034
+        },
+        {
+          "progress_m": 30.24999999999131,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.05549736158650592
+        },
+        {
+          "progress_m": 30.500000000000174,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.00177907352679159
+        },
+        {
+          "progress_m": 30.750000000000043,
+          "cap_mps": 2.188739826077232,
+          "steer": -0.0017799248944007356
+        },
+        {
+          "progress_m": 31.000000000000114,
+          "cap_mps": 2.188739826077232,
+          "steer": 3.6982009834417283e-07
+        },
+        {
+          "progress_m": 31.249999999999993,
+          "cap_mps": 2.188739826077232,
+          "steer": 3.699345160570592e-07
+        }
+      ],
+      "sensor_binding": {
+        "session_id": "offline-complete-right",
+        "world_id": 17,
+        "ego_id": 112,
+        "plan_sha256": "574370c658a393acaacc7afa696b9c71edd554fe904dbf5ce471486e1bdcc197",
+        "logical_ego_reference": "offline-complete-right-hero"
+      },
+      "callbacks": {
+        "gnss": {
+          "count": 306,
+          "last": {
+            "sensor_id": "119",
+            "frame": 324,
+            "timestamp_s": 16.2,
+            "source": "SENSOR",
+            "monotonic_ns": 58505968000000
+          }
+        },
+        "imu": {
+          "count": 306,
+          "last": {
+            "sensor_id": "120",
+            "frame": 324,
+            "timestamp_s": 16.2,
+            "source": "SENSOR",
+            "monotonic_ns": 58505968000000
+          }
+        },
+        "rgb": {
+          "count": 306,
+          "last": {
+            "sensor_id": "offline-complete-right-rgb",
+            "frame": 324,
+            "timestamp_s": 16.2,
+            "source": "SENSOR",
+            "monotonic_ns": 58505968000000,
+            "config_reference": "offline-complete-right-camera",
+            "parent_ego_reference": "112"
+          }
+        },
+        "radar": {
+          "count": 306,
+          "last": {
+            "sensor_id": "122",
+            "frame": 324,
+            "timestamp_s": 16.2,
+            "source": "SENSOR",
+            "monotonic_ns": 58505968000000,
+            "config_reference": "offline-complete-right-radar-122",
+            "parent_ego_reference": "112"
+          }
+        }
+      },
+      "endpoint": {
+        "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+        "sensor_remaining_m": 0.1999999999999318,
+        "gt_remaining_m": 0.19999999999999574,
+        "sensor_endpoint_distance_m": 0.1999999999999287,
+        "gt_endpoint_distance_m": 0.19999999999999432,
+        "position_tolerance_m": 0.5,
+        "position_ok": true,
+        "signals_passed": true,
+        "normal_endpoint_stop": true,
+        "command_applied": true,
+        "sensor_speed_mps": 0.0,
+        "gt_speed_mps": 0.0,
+        "stop_speed_mps": 0.2,
+        "both_speeds_ok": true,
+        "whole_body_margin_m": 1.0799881249197454,
+        "hold": {
+          "criterion": "elapsed_time_v1",
+          "required_s": 1.0,
+          "samples": 21,
+          "first_timestamp": 15.200000000000001,
+          "last_timestamp": 16.2,
+          "duration_s": 0.9999999999999982,
+          "sample_count_20_pass": true,
+          "elapsed_time_pass": true,
+          "status": "PASS",
+          "consecutive_stop_samples": 21,
+          "stop_start_timestamp_s": 15.200000000000001,
+          "stop_end_timestamp_s": 16.2,
+          "stop_hold_duration_s": 0.9999999999999982,
+          "time_tolerance_s": 5.662137425588298e-15
+        },
+        "complete": true
+      },
+      "termination": {
+        "reason": "ENDPOINT_STOP_CANDIDATE",
+        "clock": {
+          "timestamp_s": 16.25,
+          "frame": 325
+        },
+        "follow_active_start": {
+          "timestamp_s": 1.1,
+          "frame": 22
+        },
+        "elapsed_follow_s": 15.15,
+        "status": "ENDPOINT_STOP_CANDIDATE",
+        "brake_confirmed": true,
+        "error": null,
+        "endpoint": {
+          "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+          "sensor_remaining_m": 0.1999999999999318,
+          "gt_remaining_m": 0.19999999999999574,
+          "sensor_endpoint_distance_m": 0.1999999999999287,
+          "gt_endpoint_distance_m": 0.19999999999999432,
+          "position_tolerance_m": 0.5,
+          "position_ok": true,
+          "signals_passed": true,
+          "normal_endpoint_stop": true,
+          "command_applied": true,
+          "sensor_speed_mps": 0.0,
+          "gt_speed_mps": 0.0,
+          "stop_speed_mps": 0.2,
+          "both_speeds_ok": true,
+          "whole_body_margin_m": 1.0799881249197454,
+          "hold": {
+            "criterion": "elapsed_time_v1",
+            "required_s": 1.0,
+            "samples": 21,
+            "first_timestamp": 15.200000000000001,
+            "last_timestamp": 16.2,
+            "duration_s": 0.9999999999999982,
+            "sample_count_20_pass": true,
+            "elapsed_time_pass": true,
+            "status": "PASS",
+            "consecutive_stop_samples": 21,
+            "stop_start_timestamp_s": 15.200000000000001,
+            "stop_end_timestamp_s": 16.2,
+            "stop_hold_duration_s": 0.9999999999999982,
+            "time_tolerance_s": 5.662137425588298e-15
+          },
+          "complete": true
+        },
+        "termination_mode": "prepared_route_endpoint",
+        "actual": "NOT_RUN",
+        "follow": "NOT_RUN",
+        "brake_confirmation": {
+          "binding": {
+            "run_id": "offline-complete-right",
+            "session_id": "offline-complete-right",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "de399b45ed0b80ec6ec4c23834b0a6df2523e29f2c5558da8d8fbb905dbda1f3"
+          },
+          "epoch": 303,
+          "frame": 324,
+          "request_id": "request-303",
+          "abort_s": null,
+          "deadline": 0.20303000000000002,
+          "reason": "ENDPOINT_STOP_CANDIDATE",
+          "status": "CONFIRMED",
+          "error": null,
+          "clock": {
+            "timestamp_s": 16.25,
+            "frame": 325
+          },
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 16.25,
+              "frame": 325,
+              "valid": true
+            }
+          },
+          "api_returned": true,
+          "tick_used": true,
+          "readback": {
+            "event": "CONTROL_CONFIRMED",
+            "request_clock": {
+              "timestamp_s": 16.25,
+              "frame": 325
+            },
+            "readback_clock": {
+              "timestamp_s": 16.3,
+              "frame": 326
+            },
+            "expected": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "actual": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "flags": {
+              "hand_brake": false,
+              "reverse": false,
+              "manual_gear_shift": false
+            },
+            "gear": 0,
+            "reason": "FINALIZATION:ENDPOINT_STOP_CANDIDATE",
+            "matched": true
+          },
+          "kind": "TERMINAL",
+          "stop_s": 0.003030000000000007,
+          "confirmed_s": 0.003030000000000007
+        },
+        "meaning": "Command readback only; not physical stop or cleanup success"
+      },
+      "cleanup": "OWN_SENSORS_ONLY_PASS",
+      "worker_stops": 1,
+      "late_callbacks_ignored": true
+    }
+  ]
+}

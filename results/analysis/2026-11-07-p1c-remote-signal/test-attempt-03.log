@@ -1,0 +1,27 @@
+test_retirement_endpoint_cap_and_red_crossing_rejection (test_scenario_signal.ContractTests.test_retirement_endpoint_cap_and_red_crossing_rejection) ... ok
+test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership (test_scenario_signal.ContractTests.test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership) ... ok
+test_production_sensor_read_invokes_rgb_producer (test_scenario_signal.ContractTests.test_production_sensor_read_invokes_rgb_producer) ... ERROR
+test_full_request_and_response_roundtrip (test_ros2_scenario_contract.ScenarioCodecTests.test_full_request_and_response_roundtrip) ... ok
+test_direct_core_accepts_decoded_types_and_unchanged_sequence (test_ros2_scenario_contract.ScenarioCodecTests.test_direct_core_accepts_decoded_types_and_unchanged_sequence) ... ok
+test_sensor_factory_binds_existing_lease_without_early_creation (test_scenario_prepared_endpoint.BindingTests.test_sensor_factory_binds_existing_lease_without_early_creation) ... ok
+test_twenty_request_single_core_proposal_apply_readback_and_acks (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks) ... ok
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ok
+
+======================================================================
+ERROR: test_production_sensor_read_invokes_rgb_producer (test_scenario_signal.ContractTests.test_production_sensor_read_invokes_rgb_producer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 187, in test_production_sensor_read_invokes_rgb_producer
+    got,_,_=lease.read(c)
+            ^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_sensors.py", line 382, in read
+    row={'clock':asdict(clock),'radar_raw':asdict(packets['radar']),
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\dataclasses.py", line 1328, in asdict
+    raise TypeError("asdict() should be called on dataclass instances")
+TypeError: asdict() should be called on dataclass instances
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.024s
+
+FAILED (errors=1)

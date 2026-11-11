@@ -1,0 +1,62 @@
+SOURCE: src/autonomy/adapters/scenario_ros2_node.py
+SOURCE_SHA256: 88522ab697611b0a3136ec5826071a5f32a74b9bb126f4a8d42a32290d483953
+SOURCE_LINES: 145
+SELECTED_LINES: 11-31,106-135
+PURPOSE: peer/core 노드 및 실행 경계
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0011: def create_scenario_io(binding, role, guard, *, context=None, use_sim_time=False, _test_api=None):
+0012:     """Caller owns an initialized rclpy Context. Test API is explicitly offline.
+0013: 
+0014: No ROS interface package beyond installed std_msgs is required. No actuator
+0015: topics, CARLA objects or use of general ThinCore. Namespace is session-bound.
+0016: """
+0017:     api=_test_api
+0018:     if _test_api is None and getattr(guard,'time_contract','legacy')!='legacy':
+0019:         from .scenario_live3_authority import require_guard
+0020:         require_guard(guard,binding,role)
+0021:     if api is None:
+0022:         from rclpy.node import Node
+0023:         from rclpy.executors import SingleThreadedExecutor
+0024:         from rclpy.parameter import Parameter
+0025:         from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, HistoryPolicy
+0026:         from std_msgs.msg import String
+0027:         api=SimpleNamespace(Node=Node,SingleThreadedExecutor=SingleThreadedExecutor,
+0028:             Parameter=Parameter,QoSProfile=QoSProfile,ReliabilityPolicy=ReliabilityPolicy,
+0029:             DurabilityPolicy=DurabilityPolicy,HistoryPolicy=HistoryPolicy,String=String)
+0030:     return ScenarioRosIO(binding,role,guard,api=api,context=context,use_sim_time=use_sim_time,
+0031:                          api_double=_test_api is not None)
+
+[... selected range ...]
+
+0106: def _assemble_phase_services(root,binding,role,guard,*,requested_speed_mps,worker=None,
+0107:                              context=None,_test_api=None):
+0108:     """Shared service wiring; callers must establish authority and lifetime first."""
+0109:     from .scenario_phase import CONTRACT, PhaseContract, RemotePhase
+0110:     from .scenario_phase_dds import DdsPhaseLink
+0111:     from .scenario_dds import ScenarioDdsPeer
+0112:     phase=RemotePhase(binding,guard) if role=='core' else None
+0113:     io=None
+0114:     try:
+0115:         io=create_scenario_io(binding,role,guard,context=context,use_sim_time=True,_test_api=_test_api)
+0116:         if role=='peer':
+0117:             link=DdsPhaseLink(io)
+0118:             phase=PhaseContract(binding,guard,link,offline_only=_test_api is not None)
+0119:             authority=getattr(guard,'phase_live_authority',None)
+0120:             options={}
+0121:             if authority is not None and authority.approval['phase_brake_profile']=='remote_straight_moving_lead_v1':
+0122:                 from ..scenario_moving_lead import load_moving_lead
+0123:                 options['moving_lead_plan']=load_moving_lead(root,live=True)
+0124:             if authority is not None and authority.approval['phase_brake_profile']=='remote_route_signal_live10_v1':
+0125:                 from ..scenario_signal_trial import signal_plan
+0126:                 options['signal_plan']=signal_plan(root,binding.session_id)
+0127:             from ..scenario_integrated import approval_selected,load_plan
+0128:             if authority is not None and approval_selected(authority.approval):
+0129:                 plan=load_plan(root,binding.session_id,live=True)
+0130:                 options.update(turn_plan=plan,signal_plan=plan.signal_plan)
+0131:             service=ScenarioDdsPeer(binding,io,worker,time_contract=CONTRACT,**options)
+0132:         else:service=load_scenario_dds_core(root,binding,io,requested_speed_mps=requested_speed_mps)
+0133:         return SimpleNamespace(io=io,guard=guard,phase=phase,service=service,
+0134:             time_contract=CONTRACT,actual=('NOT_RUN' if _test_api is not None else
+0135:                 'LIVE_RUNTIME' if getattr(guard,'phase_live_authority',None) is not None else 'ACTUAL_DDS_TEST_ONLY'),close=service.close)

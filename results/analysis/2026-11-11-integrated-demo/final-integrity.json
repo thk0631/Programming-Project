@@ -1,0 +1,47 @@
+{
+  "status": "PRESERVED_WITH_EXPLICIT_CHANGES",
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "index_unchanged": true,
+  "operating_before": 359,
+  "operating_unchanged": 357,
+  "operating_changed": [
+    "src/autonomy/adapters/scenario_endpoint_runtime.py",
+    "src/autonomy/adapters/scenario_observation.py"
+  ],
+  "operating_new": [
+    "src/autonomy/adapters/integrated_demo_candidate.py",
+    "config/scenarios/integrated_demo_candidate_v1.json"
+  ],
+  "operating_after": 361,
+  "new_test": "tests/test_integrated_demo_preparation.py",
+  "documentation_updated": [
+    "README.md",
+    "CHATGPT_HANDOFF_V2.md",
+    "AGENTS.md",
+    "STATUS.md",
+    "NEXT_ACTIONS.md"
+  ],
+  "missing_baseline_files": [],
+  "unexpected_baseline_changes": [],
+  "selected_live10_original_hashes": {
+    "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/final-result.json": "9ef8a9362336ae7091c3beedd36c8dcde21dc762a663a75f91c312aacd389629",
+    "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/endpoint-map-before-actors.json": "11e7231b29ce847bb312e2942ec10214a39a1fa955336774fabc8880a7c6870e",
+    "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/endpoint-readbacks.json": "55c11c41c11cbb62de43907bf8777e5bcfb7092ab637a819f811437dc6df8909",
+    "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/pedestrian-resume-readbacks.json": "af403b9e40cfba5fa1b4a8290203b726a4434f82b998fdb92afa1b7a30410a76"
+  },
+  "archive": "b005d19275ea3cb53cc4c5598c86cbc93d3c17e3efe39d654c29f1d5d0dc519f",
+  "prior_large_zip_verification": "REUSED_PREVIOUS_VERIFICATION_NOT_REHASHED",
+  "checks": {
+    "unique_final_pass": 7,
+    "executions": 9,
+    "pass_executions": 8,
+    "initial_fixture_errors": 1
+  },
+  "actual_run": "NOT_CREATED",
+  "actual": "NOT_RUN",
+  "source_manifest_sha256": "4544ffb494170097622e5e973304106957a8cc17aa62b8fe6a50e08da8586267",
+  "before_archive_entries": 625,
+  "before_project_files": 620,
+  "before_git_state_entries": 5
+}

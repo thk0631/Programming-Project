@@ -1,0 +1,36 @@
+{
+  "unique_final_pass": 60,
+  "executed_test_cases": 68,
+  "first_errors": 3,
+  "final_errors": 0,
+  "batches": [
+    {
+      "log": "focused-first.log",
+      "count": 48,
+      "pass_count": 47,
+      "errors": 1,
+      "exit": 1
+    },
+    {
+      "log": "focused-repair.log",
+      "count": 6,
+      "pass_count": 6,
+      "exit": 0
+    },
+    {
+      "log": "pipeline.log",
+      "count": 12,
+      "pass_count": 10,
+      "errors": 2,
+      "exit": 1
+    },
+    {
+      "log": "pipeline-repair.log",
+      "count": 2,
+      "pass_count": 2,
+      "exit": 0
+    }
+  ],
+  "errors": "New test clock stub corrupted owner callback: test corrected; pipeline PYTHONPATH missed scripts: environment corrected. First logs retained.",
+  "replay": "First interpreter lacked numpy; pre-existing bundled Python with numpy2.3.5 used, no installation. Saved RGB inference not rerun."
+}

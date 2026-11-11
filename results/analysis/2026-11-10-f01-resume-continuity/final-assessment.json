@@ -1,0 +1,127 @@
+{
+  "status": "READY_FOR_NEW_USER_SINGLE_TRIAL",
+  "actual": "NOT_RUN",
+  "run_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+  "checked_at": "2026-11-10T23:20:57.443291+09:00",
+  "source_count": 357,
+  "changed_operational": [
+    "config/scenarios/pedestrian_last_valid_4s_v1.json",
+    "scripts/invoke_m4_scenario_session.ps1",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/pedestrian_last_valid_4s.py",
+    "src/autonomy/pedestrian_resume.py"
+  ],
+  "unchanged_operational": 351,
+  "source_manifest_sha256": "1c0a7745105996e06ead1bef82bad2341980401664aeb0f4bee09b991c206d8a",
+  "helper_count": 6,
+  "helper_manifest_sha256": "597028e33ae420ca3a213776ac642bdb2038dbb9384873902d865d7554824c2e",
+  "preservation_archive": "results/analysis/2026-11-10-f01-resume-continuity/F01_LIVE08_BEFORE_CONTINUITY.zip",
+  "preservation_sha256": "5e9f6047d05f59bfd83a323b808f40f4aca236959930ba4beadc2936a73ff977",
+  "preserved_files": 952,
+  "live08_originals_unchanged": 851,
+  "prior_zips_unchanged": {
+    "results/analysis/2026-11-10-f01-last-valid-4s/F01_REACHABLE_REGION_UNBOUNDED_BLOCKED.zip": "72a71a92d0a64da63bd059cc04611aa7866f0efa170e4412d96f7cf0559bad68",
+    "results/analysis/2026-11-10-f01-low-confidence-filter/F01_LAST_VALID_4S_WEAK_REGION_BLOCKED.zip": "859efb0b822b867b5d830d27dcf8add4a8d75246f7423c46b8b522ffd143932f",
+    "results/analysis/2026-11-10-f01-path-resume-deadline/F01_LIVE07_BEFORE_PATH_RESUME.zip": "56314352141998517af76ac5310b392bc9c1ca46c7e874eee5c5078d89ac3295"
+  },
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "focused_cases_final_pass": 16,
+  "counts": {
+    "normal": 526,
+    "controller": 526,
+    "apply": 526,
+    "readback": 526,
+    "ack": 1578
+  },
+  "progress_m": 79.78109775304425,
+  "first_synthetic_resume_frame": 244,
+  "cycle_warning_count": 5,
+  "replay_frames": 2952,
+  "measured_path_risk_frames": 319,
+  "replays": [
+    {
+      "label": "live08",
+      "frames": 382,
+      "first_resume": 116634,
+      "last_frame": 116673,
+      "measured_path_risk_frames": 61,
+      "unsafe_resume": 0,
+      "changed_targets": 18,
+      "max_reply_chars": 51060,
+      "replay_sha256": "b466a8e409abb70553ac614e401b6fe24b4b124f9c864c66dfc7b037ab2411eb",
+      "projection_cache_sha256": "23b1febd41a417a9f6b0ae0f75c4883759d58f82ef752f4cfffe96819f5fe1b1",
+      "verified_raw_files": 764,
+      "final_depth_guard_output_identical": true
+    },
+    {
+      "label": "live07",
+      "frames": 386,
+      "first_resume": 110560,
+      "last_frame": 110603,
+      "measured_path_risk_frames": 62,
+      "unsafe_resume": 0,
+      "changed_targets": 0,
+      "max_reply_chars": 48581,
+      "replay_sha256": "1d5a303643744f4180da94b0a2c92d961a9d3f0b0cdb0ce170e7048441d551a7",
+      "projection_cache_sha256": "d37f8b9f3fbd382deb5311ef1413d00354b5ac0ee2ef1051998bd079ffabdc16",
+      "verified_raw_files": 772,
+      "final_depth_guard_output_identical": true
+    },
+    {
+      "label": "live06-4s",
+      "frames": 464,
+      "first_resume": 116801,
+      "last_frame": 116804,
+      "measured_path_risk_frames": 61,
+      "unsafe_resume": 0,
+      "changed_targets": 0,
+      "max_reply_chars": 55723,
+      "replay_sha256": "f408949caec63f7607e062d02aba93d9402c84ab9b41f9cba710b55418010f38",
+      "projection_cache_sha256": "1d99a77272819d404f15a56e5554f1000a33372dc8357b7d647f23269efe67be",
+      "verified_raw_files": 928,
+      "final_depth_guard_output_identical": true
+    },
+    {
+      "label": "live05",
+      "frames": 1173,
+      "first_resume": 103930,
+      "last_frame": 104760,
+      "measured_path_risk_frames": 60,
+      "unsafe_resume": 0,
+      "changed_targets": 0,
+      "max_reply_chars": 51012,
+      "replay_sha256": "430c2e6b81c0b5f53778a59f7c300d32fba94f1563588364e798c942365a722c",
+      "projection_cache_sha256": "1131124b74ed423b902d2e8c852487ec63d66b1e899f4c1ae62390e51f65527b",
+      "verified_raw_files": 2346,
+      "final_depth_guard_output_identical": true
+    },
+    {
+      "label": "road12-success",
+      "frames": 547,
+      "first_resume": null,
+      "last_frame": 110314,
+      "measured_path_risk_frames": 75,
+      "unsafe_resume": 0,
+      "changed_targets": 0,
+      "max_reply_chars": 62762,
+      "replay_sha256": "3e27bb194372cc041e1e3f040f9a78fedb6cd5381f46c9885c618a90c283afe6",
+      "projection_cache_sha256": "32d177dd8087a4480115a727ccb66b0c21b41cd6ee2c491563fbe3369c0e8845",
+      "verified_raw_files": 1094,
+      "final_depth_guard_output_identical": true
+    }
+  ],
+  "initial_failures": [
+    "No-reply fixture still pumped the queued response; corrected to drop I/O; timeout PASS",
+    "Two fixtures reused same active session; separated lifecycle; wrong readback/stall PASS",
+    "New negative test found old person behind Ego could mask short NEW Depth prefix; added current stopping-prefix gate; final test/flow PASS"
+  ],
+  "limitations": [
+    "Actual CARLA/DDS and present Windows external state NOT_RUN/NOT_QUERIED",
+    "live08 raw sensor inputs end at116673; no post116674 input to replay",
+    "Saved stationary Ego replay targets are counterfactual, not new physical movement",
+    "road12 old physical success remains unreproduced by selected4s policy; all547 targets unchanged",
+    "4s still applies before release; linked unknown candidates/current unobserved path still HOLD",
+    "Reply/command age and ACK200ms, stall2s, Abort200ms still abort on violation; no native crash guarantee"
+  ]
+}

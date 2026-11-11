@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_runtime.py", line 816, in execute
+    result['official_runner_return']=bool(runner.run())
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py", line 551, in run
+    result = self._run_openscenario()
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py", line 523, in _run_openscenario
+    result = self._load_and_run_scenario(config)
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py", line 382, in _load_and_run_scenario
+    if not self._load_and_wait_for_world(config.town, config.ego_vehicles):
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_runtime.py", line 525, in _load_and_wait_for_world
+    topology['ego_stop_boundary']=verify_stop_boundary(self.world,load(self.root))
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_approach_scene.py", line 19, in verify_stop_boundary
+    raise RuntimeError('APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP')
+RuntimeError: APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP

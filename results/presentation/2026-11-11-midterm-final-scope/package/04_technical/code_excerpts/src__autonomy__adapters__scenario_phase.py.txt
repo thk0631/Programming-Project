@@ -1,0 +1,152 @@
+SOURCE: src/autonomy/adapters/scenario_phase.py
+SOURCE_SHA256: 9d653416997d3975259991dc9b727aeb9223bc29f323981600d767661270e6f9
+SOURCE_LINES: 942
+SELECTED_LINES: 77-120,172-193,645-660,714-733,906-935
+PURPOSE: deadline·freshness·적용/readback/ACK
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0077:     def __init__(self, monotonic, *, offline_only=False, test_authority=None, live_authority=None, diagnostic_profile=None, normal_cycle_deadline_mode='strict'):
+0078:         self.phase_live_authority=live_authority
+0079:         self.phase_test_authority=test_authority
+0080:         if offline_only is not True:
+0081:             from .scenario_live3_authority import require_guard
+0082:             require_guard(self)
+0083:         self.offline_only=offline_only is True
+0084:         super().__init__(monotonic)
+0085:         from .scenario_live3_authority import FUNCTIONAL_V2_PROFILE,LIVE_PROFILES
+0086:         profile=live_authority.approval['phase_brake_profile'] if live_authority else diagnostic_profile
+0087:         self.profile=profile
+0088:         if diagnostic_profile is not None and (not offline_only or test_authority is not None or diagnostic_profile not in LIVE_PROFILES):
+0089:             raise ValueError('DIAGNOSTIC_TIME_AUTHORITY_REQUIRED')
+0090:         # Immutable by public API; profile is fixed before either participant starts.
+0091:         self._cycle_budget_s=10. if profile==FUNCTIONAL_V2_PROFILE else .2
+0092:         self.phase_owner=None
+0093:         self.deadline=None
+0094:         self.deadline_kind=None
+0095:         self.session_deadline=None
+0096:         mode=(live_authority.approval.get('normal_cycle_deadline_mode','strict')
+0097:               if live_authority else normal_cycle_deadline_mode)
+0098:         if (mode not in ('strict','diagnostic_only') or
+0099:                 (mode!='strict' and (profile!='remote_pedestrian_resume20_v1' or test_authority is not None)) or
+0100:                 (live_authority is not None and normal_cycle_deadline_mode!='strict')):
+0101:             raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
+0102:         if mode=='diagnostic_only' and live_authority:
+0103:             from .scenario_observation import selected
+0104:             if not selected(live_authority.approval):raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
+0105:         self.normal_cycle_deadline_mode=mode
+0106:         self.cycle_started=None;self.cycle_warned=False;self.ack_deadline=None
+0107:         self.cycle_warnings=[]
+0108: 
+0109:     def begin_cycle_locked(self,now):
+0110:         self.cycle_started=now;self.cycle_warned=False
+0111:         self.deadline=now+self.cycle_budget_s;self.deadline_kind='CYCLE'
+0112: 
+0113:     def wait_deadline(self):
+0114:         if self.deadline_kind=='CYCLE' and self.normal_cycle_deadline_mode=='diagnostic_only':
+0115:             # Finite stalled-operation watchdog, separate from the 200ms warning.
+0116:             return min(self.cycle_started+2.,self.ack_deadline or math.inf)
+0117:         return self.deadline
+0118: 
+0119:     @property
+0120:     def cycle_budget_s(self):return self._cycle_budget_s
+
+[... selected range ...]
+
+0172:             diagnostic=self.deadline_kind=='CYCLE' and self.normal_cycle_deadline_mode=='diagnostic_only'
+0173:             if diagnostic and now>self.deadline and not self.cycle_warned:
+0174:                 self.cycle_warned=True
+0175:                 evidence=dict(event='CYCLE_DEADLINE_WARNING',epoch=getattr(p,'epoch',None),
+0176:                     frame=getattr(p,'frame',None),stage=getattr(p,'stage',None),
+0177:                     local_s=now,elapsed_wall_s=now-self.cycle_started,threshold_s=self.cycle_budget_s)
+0178:                 self.cycle_warnings.append(evidence)
+0179:                 if isinstance(p,PhaseContract):p._event('CYCLE_DEADLINE_WARNING',elapsed_wall_s=now-self.cycle_started)
+0180:             if diagnostic and now>self.cycle_started+2.:
+0181:                 self._trip('CYCLE_IO_STALL_TIMEOUT',now)
+0182:             elif self.ack_deadline is not None and now>self.ack_deadline:
+0183:                 self._trip('PHASE_ACK_TIMEOUT',now)
+0184:             elif not diagnostic and self.deadline is not None and now > self.deadline:
+0185:                 self._trip(self.deadline_kind+'_DEADLINE', now)
+0186:                 self.fault_deadline=self.deadline
+0187:             elif self.pending is not None and now-self.pending > self.cycle_budget_s:
+0188:                 self._trip('REPLY_TIMEOUT', now)
+0189:             elif self.session_deadline is not None and now>self.session_deadline:
+0190:                 self._trip('SESSION_DEADLINE',now)
+0191:                 self.fault_deadline=self.session_deadline
+0192:         if self.fault.is_set():raise RuntimeError(self.reason)
+0193:         return now
+
+[... selected range ...]
+
+0645:             if self.guard.normal_cycle_deadline_mode=='diagnostic_only':
+0646:                 self.guard.ack_deadline=self.guard.last_wall+.2
+0647:         response=self.link.exchange(phase_wire(request),self.wait)
+0648:         self.accept_ack(response)
+0649: 
+0650:     def accept_ack(self, wire):
+0651:         try:
+0652:             ack=read_phase(wire,self.binding)
+0653:             with self.guard.lock:
+0654:                 self.guard._check();r=self.ack_expected
+0655:                 key=(ack.epoch,ack.stage)
+0656:                 if (r is None or ack != PhaseRecord(CONTRACT,r.binding,r.epoch,r.frame,
+0657:                         r.request_id,'ACK_'+r.stage,'core') or key in self.ack_used):
+0658:                     raise RuntimeError('PHASE_ACK_MISMATCH_OR_DUPLICATE')
+0659:                 self.ack_used.add(key);self.ack_expected=None;self._event(ack.stage)
+0660:                 self.guard.ack_deadline=None
+
+[... selected range ...]
+
+0714:             with self.guard.lock:self._brake_check_locked()
+0715:         live=self._world_clock()
+0716:         with self.guard.lock:
+0717:             if self.closed or self.apply_inflight is not None:raise RuntimeError('COMMAND_OWNER_CLOSED_OR_IN_FLIGHT')
+0718:             if normal:
+0719:                 self.guard._check()
+0720:                 if (self.guard.normal_cycle_deadline_mode=='diagnostic_only' and
+0721:                         (self.peer is None or self.peer.tracker.sent_wall is None or
+0722:                          self.guard.last_wall-self.peer.tracker.sent_wall>.2)):
+0723:                     raise RuntimeError('STALE_COMMAND_BEFORE_APPLY')
+0724:                 diagnostic=self.diagnostic_apply
+0725:                 matched=(diagnostic is not None and diagnostic==(self.epoch,self.request_id,clock,self.command,command))
+0726:                 if self.stage!='PROPOSAL' or clock!=self.clock or live!=clock or (command!=self.command and not matched):
+0727:                     raise RuntimeError('PHASE_APPLY_PERMIT')
+0728:                 if getattr(self.boundary,'phase_brake_only',False) and not matched:
+0729:                     raise RuntimeError('DIAGNOSTIC_OVERRIDE_REQUIRED')
+0730:                 if getattr(self.boundary,'endpoint',False) and (matched or self.guard.cycle_budget_s!=.2 or
+0731:                         self.epoch>int(self.boundary.prepared_route.config['window_s']/.05)+1 or command!=self.command):
+0732:                     raise RuntimeError('ENDPOINT_APPLY_PERMIT')
+0733:                 if getattr(self.boundary,'remote_follow',False) and (
+
+[... selected range ...]
+
+0906:         with self.guard.lock:
+0907:             if self.guard.fault.is_set() or self.terminal:
+0908:                 b=self.brake
+0909:                 self._event('ABORT_READBACK_OBSERVED',readback_frame=clock.frame,observed_s=self.guard.monotonic())
+0910:                 self._brake_check_locked()
+0911:                 r=boundary.confirmed_control
+0912:                 if (boundary is not self.boundary or self.inflight is not None or self.tick_receipt is None or
+0913:                         self.tick_receipt!={'frame':clock.frame,'epoch':b['epoch'],'kind':'BRAKE'} or
+0914:                         b['status']!='READBACK' or not r or r['request_clock']!=b['clock'] or
+0915:                         r['readback_clock']!=asdict(clock) or clock.frame!=b['clock']['frame']+1 or
+0916:                         r['actual']['throttle']!=0. or r['actual']['brake']!=1.):
+0917:                     self._brake_fail_locked('BRAKE_READBACK_BINDING');raise RuntimeError('BRAKE_READBACK_BINDING')
+0918:                 b.update(status='CONFIRMED',readback=r,confirmed_s=self.guard.last_wall)
+0919:                 self.recovery='CONFIRMED';self._event('BRAKE_COMMAND_CONFIRMED_NOT_PHYSICAL_STOP')
+0920:                 return
+0921:             self.guard._check()
+0922:             if (boundary is not self.boundary or self.inflight is not None or self.tick_receipt is None or
+0923:                     self.tick_receipt['frame']!=clock.frame or self.stage not in ('STARTUP','READBACK')):
+0924:                 raise RuntimeError('PHASE_READBACK_ORDER')
+0925:             self.bootstrap_readback=clock;self._event('READBACK_VERIFIED',readback_frame=clock.frame)
+0926:             normal=self.stage=='READBACK'
+0927:         if normal:
+0928:             self._roundtrip('END')  # no unbudgeted PARK/ACK gap after consume
+0929:             with self.guard.lock:
+0930:                 self.guard._check();self.stage='COMPLETE';self._event('CYCLE_COMPLETE')
+0931:                 # END ACK + next-frame readback finished under CYCLE's .2s.
+0932:                 # Retire only that completed lease, atomically. The existing
+0933:                 # next PREPARE 2s includes evaluation/logging before prepare();
+0934:                 # no idle gap, new tick permission, or control authority.
+0935:                 self.guard.deadline=self.guard.last_wall+2.

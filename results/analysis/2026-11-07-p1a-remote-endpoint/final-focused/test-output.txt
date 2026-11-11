@@ -1,0 +1,138 @@
+test_config_route_hash_map_coordinates_scope_tamper (test_scenario_prepared_endpoint.BindingTests.test_config_route_hash_map_coordinates_scope_tamper) ... ok
+test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer (test_scenario_prepared_endpoint.BindingTests.test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer) ... ok
+test_offline_xosc_uses_prepared_poses_without_changing_original (test_scenario_prepared_endpoint.BindingTests.test_offline_xosc_uses_prepared_poses_without_changing_original) ... ok
+test_sensor_factory_binds_existing_lease_without_early_creation (test_scenario_prepared_endpoint.BindingTests.test_sensor_factory_binds_existing_lease_without_early_creation) ... ok
+test_cleanup_error_vetoes_terminal_candidate_without_repeated_stop (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_cleanup_error_vetoes_terminal_candidate_without_repeated_stop) ... ok
+test_duplicate_and_gap_frame_never_credit_endpoint (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_and_gap_frame_never_credit_endpoint) ... ok
+test_duplicate_same_frame_stops_without_second_core_step (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_same_frame_stops_without_second_core_step) ... ok
+test_either_speed_and_sensor_gt_position_mismatch_never_complete (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_either_speed_and_sensor_gt_position_mismatch_never_complete) ... ok
+test_endpoint_cap_precedes_free_twenty_request (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_cap_precedes_free_twenty_request) ... ERROR
+test_endpoint_command_api_return_does_not_credit_hold (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_command_api_return_does_not_credit_hold) ... ok
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ok
+test_forced_final_brake_is_not_endpoint_success (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_forced_final_brake_is_not_endpoint_success) ... ok
+test_foreign_actual_world_and_legacy_approval_cannot_enable_profile (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_foreign_actual_world_and_legacy_approval_cannot_enable_profile) ... ok
+test_late_native_return_preserves_p0_then_one_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_native_return_preserves_p0_then_one_owner_brake) ... ok
+test_late_reply_no_consume_or_normal_apply (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply) ... ok
+test_missing_clock_or_illegal_lead_is_rejected_by_endpoint_codec (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_missing_clock_or_illegal_lead_is_rejected_by_endpoint_codec) ... ok
+test_post_codec_progress_forgery_is_rejected_before_actuation (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_post_codec_progress_forgery_is_rejected_before_actuation) ... ok
+test_readback_mismatch_no_success_and_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake) ... ok
+test_stale_or_missing_sensor_clock_blocks_without_step (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step) ... ok
+test_stationary_actor_loss_or_unexpected_signal_remains_veto (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stationary_actor_loss_or_unexpected_signal_remains_veto) ... ok
+test_twenty_request_single_core_proposal_apply_readback_and_acks (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks) ... ok
+test_unexpected_traffic_signal_veto_even_in_endpoint_scope (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_unexpected_traffic_signal_veto_even_in_endpoint_scope) ... ok
+test_wrong_route_binding_rejected_before_controller (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller) ... ok
+test_runner_routes_behavior_command_to_vehicle_before_evaluation (test_m3_follow.FollowRunnerTests.test_runner_routes_behavior_command_to_vehicle_before_evaluation) ... ok
+test_existing_rule_not_tuned_and_transition (test_m3_follow.FollowTests.test_existing_rule_not_tuned_and_transition) ... ok
+test_failure_safe (test_m3_follow.FollowTests.test_failure_safe) ... ok
+test_fresh_lead_follow_and_controller_response (test_m3_follow.FollowTests.test_fresh_lead_follow_and_controller_response) ... ok
+test_gt_inputs_rejected (test_m3_follow.FollowTests.test_gt_inputs_rejected) ... ok
+test_reuse_original_observation_stamp (test_m3_follow.FollowTests.test_reuse_original_observation_stamp) ... ok
+test_stale_safe_latched_never_absence (test_m3_follow.FollowTests.test_stale_safe_latched_never_absence) ... ok
+test_startup_wait_then_timeout (test_m3_follow.FollowTests.test_startup_wait_then_timeout) ... ok
+test_valid_absence_cruise (test_m3_follow.FollowTests.test_valid_absence_cruise) ... ok
+test_configuration_keeps_base_and_rejects_weak_or_unknown_policy (test_m3_urban_endpoint.CompletionTests.test_configuration_keeps_base_and_rejects_weak_or_unknown_policy) ... ok
+test_either_speed_excess_breaks_hold (test_m3_urban_endpoint.CompletionTests.test_either_speed_excess_breaks_hold) ... ok
+test_exact_speed_and_elapsed_time_boundaries (test_m3_urban_endpoint.CompletionTests.test_exact_speed_and_elapsed_time_boundaries) ... ok
+test_invalid_evaluation_is_not_success (test_m3_urban_endpoint.CompletionTests.test_invalid_evaluation_is_not_success) ... ok
+test_missing_frame_or_time_gap_cannot_count_as_hold (test_m3_urban_endpoint.CompletionTests.test_missing_frame_or_time_gap_cannot_count_as_hold) ... ok
+test_position_requires_both_origins_and_planar_distance (test_m3_urban_endpoint.CompletionTests.test_position_requires_both_origins_and_planar_distance) ... ok
+test_signal_retirement_safety_stop_and_applied_command_required (test_m3_urban_endpoint.CompletionTests.test_signal_retirement_safety_stop_and_applied_command_required) ... ok
+test_completed_stop_does_not_bypass_cleanup_or_collision (test_m3_urban_endpoint.EndpointRunnerTests.test_completed_stop_does_not_bypass_cleanup_or_collision) ... ok
+test_corridor_aborts_and_attempts_cleanup (test_m3_urban_endpoint.EndpointRunnerTests.test_corridor_aborts_and_attempts_cleanup) ... ok
+test_default_b_stop_still_ends_at_red (test_m3_urban_endpoint.EndpointRunnerTests.test_default_b_stop_still_ends_at_red) ... ok
+test_existing_output_directory_is_never_overwritten (test_m3_urban_endpoint.EndpointRunnerTests.test_existing_output_directory_is_never_overwritten) ... ok
+test_forever_red_is_timeout_not_endpoint_success (test_m3_urban_endpoint.EndpointRunnerTests.test_forever_red_is_timeout_not_endpoint_success) ... ok
+test_gt_evaluation_cannot_change_control_commands (test_m3_urban_endpoint.EndpointRunnerTests.test_gt_evaluation_cannot_change_control_commands) ... ok
+test_interruption_keeps_cause_and_attempts_all_cleanup (test_m3_urban_endpoint.EndpointRunnerTests.test_interruption_keeps_cause_and_attempts_all_cleanup) ... ok
+test_missing_stale_future_and_identity_preserve_abort (test_m3_urban_endpoint.EndpointRunnerTests.test_missing_stale_future_and_identity_preserve_abort) ... ok
+test_position_speed_and_hold_timeout_reasons (test_m3_urban_endpoint.EndpointRunnerTests.test_position_speed_and_hold_timeout_reasons) ... ok
+test_primary_command_error_and_secondary_cleanup_errors_preserved (test_m3_urban_endpoint.EndpointRunnerTests.test_primary_command_error_and_secondary_cleanup_errors_preserved) ... ok
+test_red_boundary_crossing_is_not_retirement_success (test_m3_urban_endpoint.EndpointRunnerTests.test_red_boundary_crossing_is_not_retirement_success) ... ok
+test_red_wait_green_two_then_endpoint_and_real_apply (test_m3_urban_endpoint.EndpointRunnerTests.test_red_wait_green_two_then_endpoint_and_real_apply) ... ok
+test_timeout_before_b_acquisition_is_distinct (test_m3_urban_endpoint.EndpointRunnerTests.test_timeout_before_b_acquisition_is_distinct) ... ok
+test_unknown_config_fails_before_external_snapshot (test_m3_urban_endpoint.EndpointRunnerTests.test_unknown_config_fails_before_external_snapshot) ... ok
+test_unknown_is_safe_stop_not_abort_or_success (test_m3_urban_endpoint.EndpointRunnerTests.test_unknown_is_safe_stop_not_abort_or_success) ... ok
+test_core_exception_safe_and_cleanup_idempotent (test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent) ... ok
+test_duplicate_skipped_and_wrong_time_ticks (test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks) ... ok
+test_existing_core_commands_and_world_unchanged (test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged) ... ok
+test_invalid_and_gt_inputs_stop (test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop) ... ok
+test_invalid_initial_clock_has_no_fabricated_stamp (test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp) ... ok
+test_missing_startup_wait_then_abort (test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort) ... ok
+test_ownership_and_actuation_fail_closed (test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed) ... ok
+test_real_config_to_core_without_actor_or_simulator (test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator) ... ok
+test_stale_lead_latches_no_resume (test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume) ... ok
+test_timeout_not_success_and_closed_rejects_input (test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input) ... ok
+test_xosc_geometry_and_contract (test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract) ... ok
+test_aborted_core_reply_and_no_command_preserved (test_ros2_scenario_contract.ScenarioCodecTests.test_aborted_core_reply_and_no_command_preserved) ... ok
+test_clock_types_nonfinite_and_negative_values_rejected (test_ros2_scenario_contract.ScenarioCodecTests.test_clock_types_nonfinite_and_negative_values_rejected) ... ok
+test_codec_is_stateless_not_a_replay_or_deadline_guard (test_ros2_scenario_contract.ScenarioCodecTests.test_codec_is_stateless_not_a_replay_or_deadline_guard) ... ok
+test_direct_core_accepts_decoded_types_and_unchanged_sequence (test_ros2_scenario_contract.ScenarioCodecTests.test_direct_core_accepts_decoded_types_and_unchanged_sequence) ... ok
+test_full_request_and_response_roundtrip (test_ros2_scenario_contract.ScenarioCodecTests.test_full_request_and_response_roundtrip) ... ok
+test_incomplete_or_inconsistent_lead_evidence_rejected (test_ros2_scenario_contract.ScenarioCodecTests.test_incomplete_or_inconsistent_lead_evidence_rejected) ... ok
+test_missing_extra_and_duplicate_fields_or_version_rejected (test_ros2_scenario_contract.ScenarioCodecTests.test_missing_extra_and_duplicate_fields_or_version_rejected) ... ok
+test_no_controller_call_or_state_change_during_codec (test_ros2_scenario_contract.ScenarioCodecTests.test_no_controller_call_or_state_change_during_codec) ... ok
+test_python_objects_and_wrong_scalar_types_rejected_before_encoding (test_ros2_scenario_contract.ScenarioCodecTests.test_python_objects_and_wrong_scalar_types_rejected_before_encoding) ... ok
+test_reply_command_range_stamp_and_validity_rejected (test_ros2_scenario_contract.ScenarioCodecTests.test_reply_command_range_stamp_and_validity_rejected) ... ok
+test_reply_correlation_mismatch_rejected (test_ros2_scenario_contract.ScenarioCodecTests.test_reply_correlation_mismatch_rejected) ... ok
+test_reply_envelope_missing_extra_and_stop_contradiction (test_ros2_scenario_contract.ScenarioCodecTests.test_reply_envelope_missing_extra_and_stop_contradiction) ... ok
+test_reused_original_lead_stamp_is_not_refreshed (test_ros2_scenario_contract.ScenarioCodecTests.test_reused_original_lead_stamp_is_not_refreshed) ... ok
+test_run_session_world_ego_and_config_mismatch_rejected (test_ros2_scenario_contract.ScenarioCodecTests.test_run_session_world_ego_and_config_mismatch_rejected) ... ok
+test_sensor_source_validity_and_four_origin_contract (test_ros2_scenario_contract.ScenarioCodecTests.test_sensor_source_validity_and_four_origin_contract) ... ok
+test_explicit_authority_only_and_brake_scope_unchanged (test_scenario_remote_follow.RemoteFollowTests.test_explicit_authority_only_and_brake_scope_unchanged) ... ok
+test_gt_speed_limit_blocks_and_brakes (test_scenario_remote_follow.RemoteFollowTests.test_gt_speed_limit_blocks_and_brakes) ... ok
+test_invalid_sensor_after_motion_never_continues (test_scenario_remote_follow.RemoteFollowTests.test_invalid_sensor_after_motion_never_continues) ... ok
+test_normal_terminal_brake_does_not_fabricate_abort (test_scenario_remote_follow.RemoteFollowTests.test_normal_terminal_brake_does_not_fabricate_abort) ... ok
+test_readback_mismatch_latches (test_scenario_remote_follow.RemoteFollowTests.test_readback_mismatch_latches) ... ok
+test_remote_proposal_next_frame_single_core_no_three_cycle_stop (test_scenario_remote_follow.RemoteFollowTests.test_remote_proposal_next_frame_single_core_no_three_cycle_stop) ... ok
+test_reply_late_over_point_two_not_consumed_and_brakes (test_scenario_remote_follow.RemoteFollowTests.test_reply_late_over_point_two_not_consumed_and_brakes) ... ok
+test_window_and_runtime_xosc_use_follow_active (test_scenario_remote_follow.RemoteFollowTests.test_window_and_runtime_xosc_use_follow_active) ... ok
+test_wrong_reply_binding_before_apply (test_scenario_remote_follow.RemoteFollowTests.test_wrong_reply_binding_before_apply) ... ok
+test_actual_float32_dt_stride_gap_roundoff_and_real_gap (test_scenario_conflict_stop.ConflictCodecTests.test_actual_float32_dt_stride_gap_roundoff_and_real_gap) ... ok
+test_malformed_mixed_world_frame_nonfinite_extra_and_unsupported_clear_rejected (test_scenario_conflict_stop.ConflictCodecTests.test_malformed_mixed_world_frame_nonfinite_extra_and_unsupported_clear_rejected) ... ok
+test_missing_feature_disabled_core_and_wrong_configuration_fail_closed (test_scenario_conflict_stop.ConflictCodecTests.test_missing_feature_disabled_core_and_wrong_configuration_fail_closed) ... ok
+test_official_front_packet_writer_original_hash_and_no_new_frame_on_skip (test_scenario_conflict_stop.ConflictCodecTests.test_official_front_packet_writer_original_hash_and_no_new_frame_on_skip) ... ok
+test_original_producer_person_surface_and_stride_skip (test_scenario_conflict_stop.ConflictCodecTests.test_original_producer_person_surface_and_stride_skip) ... ok
+test_same_frame_mutated_or_old_observation_cannot_reset_remote_history (test_scenario_conflict_stop.ConflictCodecTests.test_same_frame_mutated_or_old_observation_cannot_reset_remote_history) ... ok
+test_unknown_and_stale_evidence_stop_without_clear (test_scenario_conflict_stop.ConflictCodecTests.test_unknown_and_stale_evidence_stop_without_clear) ... ok
+test_vehicle_and_person_roundtrip_remote_constraint_single_step (test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step) ... ok
+test_exact_scope_old_profile_cannot_enable_conflict (test_scenario_conflict_stop.ConflictLivePathTests.test_exact_scope_old_profile_cannot_enable_conflict) ... ok
+test_five_requests_three_new_risks_remote_stop_apply_readback_no_override (test_scenario_conflict_stop.ConflictLivePathTests.test_five_requests_three_new_risks_remote_stop_apply_readback_no_override) ... ok
+test_late_reply_does_not_consume_or_apply_normal (test_scenario_conflict_stop.ConflictLivePathTests.test_late_reply_does_not_consume_or_apply_normal) ... ok
+test_missing_packet_blocks_and_latches_no_automatic_restart (test_scenario_conflict_stop.ConflictLivePathTests.test_missing_packet_blocks_and_latches_no_automatic_restart) ... ok
+test_positive_proposal_rejected_at_actuator_no_override_pass (test_scenario_conflict_stop.ConflictLivePathTests.test_positive_proposal_rejected_at_actuator_no_override_pass) ... ok
+test_unknown_until_twenty_requests_stops_without_false_risk_pass (test_scenario_conflict_stop.ConflictLivePathTests.test_unknown_until_twenty_requests_stops_without_false_risk_pass) ... ok
+test_wrong_packet_binding_no_core_step (test_scenario_conflict_stop.ConflictLivePathTests.test_wrong_packet_binding_no_core_step) ... ok
+test_codec_endpoint_real_controller_one_step_release_once_stop (test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop) ... ok
+test_fault_boundary_and_malformed_proof_do_not_resume (test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume) ... ok
+test_production_xosc_writer_retains_original_and_adds_park (test_scenario_local_restart.LocalCoreTests.test_production_xosc_writer_retains_original_and_adds_park) ... ok
+test_red_unknown_missing_cells_current_risk_block_release (test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release) ... ok
+test_production_sensor_read_rejected_calibration_calls_existing_abort (test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort) ... ERROR
+
+======================================================================
+ERROR: test_endpoint_cap_precedes_free_twenty_request (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_cap_precedes_free_twenty_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 242, in test_endpoint_cap_precedes_free_twenty_request
+    self.assertGreater(value,0.);self.assertLess(value,20/3.6)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 1267, in assertGreater
+    if not a > b:
+           ^^^^^
+TypeError: '>' not supported between instances of 'NoneType' and 'float'
+
+======================================================================
+ERROR: test_production_sensor_read_rejected_calibration_calls_existing_abort (test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 186, in test_production_sensor_read_rejected_calibration_calls_existing_abort
+    if i<22:lease.read(q.clock,phase_wait=wait)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_sensors.py", line 387, in read
+    if self.driving and estimate.status=='READY':
+       ^^^^^^^^^^^^
+AttributeError: 'BorrowedSensorLease' object has no attribute 'driving'
+
+----------------------------------------------------------------------
+Ran 109 tests in 54.732s
+
+FAILED (errors=2)

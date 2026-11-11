@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-83\prepare_actual.py", line 27, in <module>
+    assert checked.returncode==0,checked.stderr
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'ParentContainsErrorRecordException: C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\\xed\x94\x84\xeb\xa1\x9c\xea\xb7\xb8\xeb\x9e\x98\xeb\xb0\x8d\xed\x94\x84\xeb\xa1\x9c\xec\xa0\x9d\xed\x8a\xb8-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-83\\check_xsd.ps1:8\r\nLine |\r\n   8 |  try{while($reader.Read()){}}finally{$reader.Close()}\r\n     |            ~~~~~~~~~~~~~~\r\n     | Exception calling "Read" with "0" argument(s): "System does not support \'utf8\' encoding. Line 1, position 31."\r\n'

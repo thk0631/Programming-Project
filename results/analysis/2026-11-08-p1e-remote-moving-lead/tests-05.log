@@ -1,0 +1,16 @@
+test_red_unknown_green2_and_endpoint_remain_stricter_than_departure (test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure) ... FAIL
+test_duplicate_request_frame_does_not_step_twice (test_scenario_moving_lead.MovingTests.test_duplicate_request_frame_does_not_step_twice) ... ok
+test_scene_copy_keeps_sr_owner_start_latch_and_finite_session (test_scenario_moving_lead.MovingTests.test_scene_copy_keeps_sr_owner_start_latch_and_finite_session) ... ok
+
+======================================================================
+FAIL: test_red_unknown_green2_and_endpoint_remain_stricter_than_departure (test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 222, in test_red_unknown_green2_and_endpoint_remain_stricter_than_departure
+    self.assertIn('endpoint_limit',rig.targets[-1].reasons)
+AssertionError: 'endpoint_limit' not found in ('cruise_limit', 'lead_gap_limit')
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.324s
+
+FAILED (failures=1)

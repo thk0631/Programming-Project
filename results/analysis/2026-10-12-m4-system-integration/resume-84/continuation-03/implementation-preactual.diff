@@ -1,0 +1,25 @@
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ after/src/autonomy/adapters/scenario_sensors.py
+@@ -235,6 +235,9 @@
+         snapshot=self.world.get_snapshot();c=self.depth_config
+         row=dict(frame=clock.frame,timestamp_s=clock.timestamp_s,world_id=self.world.id,
+             snapshot_frame=snapshot.frame,snapshot_time_s=snapshot.timestamp.elapsed_seconds,
++            ego_id=self.ego.id,depth_id=self.depth_sensor_id,image_sensor_id=packet.origin.sensor_id,
++            image_frame=packet.origin.stamp.frame,image_timestamp_s=packet.origin.stamp.timestamp_s,
++            tolerance=dict(translation_m=.01,rotation_matrix_component=.001,image_matrix_component=.01,rtol=0),
+             requested_xyz=c['depth_xyz'],requested_rotation=c['depth_rotation'],status='FAIL')
+         try:
+             if (self.world.id!=self.depth_producer.calibration['world_id'] or snapshot.frame!=clock.frame or
+@@ -246,8 +249,12 @@
+             t=packet.transform;api=self.api
+             image=api.Transform(api.Location(x=t[0],y=t[1],z=t[2]),api.Rotation(pitch=t[3],yaw=t[4],roll=t[5]))
+             sm=np.array(sensor.get_transform().get_matrix());im=np.array(image.get_matrix())
++            em=np.array(ego.get_transform().get_matrix())
+             relative=np.array(ego.get_transform().get_inverse_matrix())@sm
++            target=np.eye(4);target[:3,:3]=rotation(*c['depth_rotation']);target[:3,3]=c['depth_xyz']
++            angle=float(np.degrees(np.arccos(np.clip((np.trace(target[:3,:3].T@relative[:3,:3])-1)/2,-1,1))))
+             row.update(relative_matrix=relative.tolist(),image_matrix=im.tolist(),sensor_matrix=sm.tolist(),
++                ego_matrix=em.tolist(),requested_matrix=target.tolist(),rotation_angle_error_deg=angle,
+                 translation_error_m=(relative[:3,3]-np.array(c['depth_xyz'])).tolist(),
+                 rotation_max_error=float(abs(relative[:3,:3]-rotation(*c['depth_rotation'])).max()),
+                 image_snapshot_max_error=float(abs(im-sm).max()))

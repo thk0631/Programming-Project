@@ -28,10 +28,10 @@ test_same_process_registration_first_tick_core_delivery_and_cleanup (test_scenar
 ERROR: test_runner_load_binds_official_action_to_this_session (test_scenario_resume15.Resume15Tests.test_runner_load_binds_official_action_to_this_session)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume15.py", line 183, in test_runner_load_binds_official_action_to_this_session
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume15.py", line 183, in test_runner_load_binds_official_action_to_this_session
     self.assertTrue(r._load_and_wait_for_world('Town02'))
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 330, in _load_and_wait_for_world
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 330, in _load_and_wait_for_world
     record_session_phase(write,self.client,self.root,self.approval['run_id'],carla_api.__file__,
                                                                              ^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute '__file__'. Did you mean: '__le__'?

@@ -1,0 +1,35 @@
+{
+  "actual": "NOT_RUN",
+  "bundles": [
+    {
+      "zip": "00_SUMMARY.zip",
+      "bytes": 967891,
+      "count": 12,
+      "sha256": "035a77ead2799b52d8465dcfbc774be598132c7e5a2a2738a044a0ffb51bdb39"
+    },
+    {
+      "zip": "01_SOURCE.zip",
+      "bytes": 997189,
+      "count": 348,
+      "sha256": "70f79c4366b40c4131969c4b87dc06ad7469ef112913c726f6a89efe3dd41fca"
+    },
+    {
+      "zip": "02_RUNTIME_LOGS.zip",
+      "bytes": 67479,
+      "count": 18,
+      "sha256": "a2212b16103d1a7c22a2695a3714e422b7e6b7d7bb8be0f0470bdd62745f3c3b"
+    },
+    {
+      "zip": "07_OFFLINE_CHECKS.zip",
+      "bytes": 64509,
+      "count": 10,
+      "sha256": "5c05652c033d10f8ff81dab08dfd78198607f730e3355008ba54eeb63489d3d8"
+    }
+  ],
+  "omitted_actual_categories": [
+    "03_SENSOR_DATA",
+    "04_DDS_CONTROL",
+    "05_ACTUAL_SCENARIO",
+    "06_WINDOWS_RESTORE"
+  ]
+}

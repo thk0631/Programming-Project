@@ -104,13 +104,13 @@ test_saved_baseline_first_171_rows_keep_167_commands (test_m3_pi_boundaries.Boun
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='sensor')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19235: illegal multibyte sequence
@@ -119,13 +119,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19235: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='clock')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19235: illegal multibyte sequence
@@ -134,13 +134,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19235: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='body')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 17788: illegal multibyte sequence
@@ -149,13 +149,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 17788: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='apply')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 17849: illegal multibyte sequence
@@ -164,13 +164,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 17849: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='traffic')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19245: illegal multibyte sequence
@@ -179,13 +179,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19245: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='signal')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19242: illegal multibyte sequence
@@ -194,13 +194,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19242: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='interrupt')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19243: illegal multibyte sequence
@@ -209,13 +209,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19243: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='timeout')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19236: illegal multibyte sequence
@@ -224,13 +224,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19236: ille
 ERROR: test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed (test_m3_pi_straight.RunnerTests.test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed) (fault='prepare')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 98, in test_sensor_body_command_traffic_signal_interrupt_and_timeout_fail_closed
     r,rows,a,assessment=self.run_case(fault)
                         ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 12600: illegal multibyte sequence
@@ -239,13 +239,13 @@ UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 12600: ille
 ERROR: test_storage_failure_retains_partial_rows_and_cleanup (test_m3_pi_straight.RunnerTests.test_storage_failure_retains_partial_rows_and_cleanup)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 113, in test_storage_failure_retains_partial_rows_and_cleanup
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 113, in test_storage_failure_retains_partial_rows_and_cleanup
     r,rows,a,_=self.run_case(writer_factory=BadWriter)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_straight.py", line 72, in run_case
     saved=json.loads((out/'result.json').read_text())
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
     return f.read()
            ^^^^^^^^
 UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 19257: illegal multibyte sequence

@@ -1,0 +1,80 @@
+test_p1a_p1e_first_official_request (test_f01_one_shot_boundaries.Boundaries.test_p1a_p1e_first_official_request) ... ERROR
+test_p1d_both_directions_first_official_request (test_f01_one_shot_boundaries.Boundaries.test_p1d_both_directions_first_official_request) ... Exception ignored in: <finalize object at 0x24331ed6ee0; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] ?ㅻⅨ ?꾨줈?몄뒪媛 ?뚯씪???ъ슜 以묒씠湲??뚮Ц???꾨줈?몄뒪媛 ?≪꽭???????놁뒿?덈떎: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{6089ecdd-07d2-40a0-9ec5-ea7613aa643a}\\Temp\\tmpobmfox2d\\ticks.jsonl'
+ok
+test_p1c_first_official_request (test_f01_one_shot_boundaries.Boundaries.test_p1c_first_official_request) ... ERROR
+test_four_seconds_preserved_and_safe_reacquisition_independent (test_f01_visible_departure.VisibleTests.test_four_seconds_preserved_and_safe_reacquisition_independent) ... ok
+test_visible_inside_unknown_or_third_hazard_hold (test_f01_visible_departure.VisibleTests.test_visible_inside_unknown_or_third_hazard_hold) ... ok
+test_cycle_exceeds_200ms_with_readback_and_ack_continues (test_f01_resume_continuity.TimingTests.test_cycle_exceeds_200ms_with_readback_and_ack_continues) ... Exception ignored in: <finalize object at 0x2433202fdc0; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] ?ㅻⅨ ?꾨줈?몄뒪媛 ?뚯씪???ъ슜 以묒씠湲??뚮Ц???꾨줈?몄뒪媛 ?≪꽭???????놁뒿?덈떎: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{6089ecdd-07d2-40a0-9ec5-ea7613aa643a}\\Temp\\tmpjldi0sfi\\ticks.jsonl'
+ok
+test_missing_ack_has_own_finite_bound (test_f01_resume_continuity.TimingTests.test_missing_ack_has_own_finite_bound) ... ok
+test_strict_mode_keeps_cycle_deadline (test_f01_resume_continuity.TimingTests.test_strict_mode_keeps_cycle_deadline) ... ok
+test_stale_command_before_apply_rejected (test_f01_resume_continuity.TimingTests.test_stale_command_before_apply_rejected) ... ok
+
+======================================================================
+ERROR: test_p1a_p1e_first_official_request (test_f01_one_shot_boundaries.Boundaries.test_p1a_p1e_first_official_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot_boundaries.py", line 57, in test_p1a_p1e_first_official_request
+    flow.FlowTests('test_01_official_factories_reach_first_remote_request').test_01_official_factories_reach_first_remote_request()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1ae_sensor_flow.py", line 222, in test_01_official_factories_reach_first_remote_request
+    r=Rig(moving=moving,label='first-'+str(moving))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1ae_sensor_flow.py", line 165, in __init__
+    runner._prepare_ego_vehicles([]);self.session=runner.project_session;self.loop=self.session.claim(scene.ego)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 814, in _prepare_ego_vehicles
+    weather_gate=self.weather_gate,prepared_route=getattr(self,'endpoint_prepared',None),moving_lead_plan=getattr(self,'moving_lead_plan',None),signal_plan=getattr(self,'signal_plan',None),turn_plan=self.integrated_plan,
+                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'IntegratedRunner' object has no attribute 'integrated_plan'
+
+======================================================================
+ERROR: test_p1c_first_official_request (test_f01_one_shot_boundaries.Boundaries.test_p1c_first_official_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_one_shot_boundaries.py", line 65, in test_p1c_first_official_request
+    r=flow.Rig(session='offline-one-shot-p1c-regression')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1c_sensor_flow.py", line 165, in __init__
+    runner._prepare_ego_vehicles([]);self.session=runner.project_session;self.loop=self.session.claim(scene.ego)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 814, in _prepare_ego_vehicles
+    weather_gate=self.weather_gate,prepared_route=getattr(self,'endpoint_prepared',None),moving_lead_plan=getattr(self,'moving_lead_plan',None),signal_plan=getattr(self,'signal_plan',None),turn_plan=self.integrated_plan,
+                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'IntegratedRunner' object has no attribute 'integrated_plan'
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.258s
+
+FAILED (errors=2)

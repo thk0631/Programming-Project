@@ -1,0 +1,119 @@
+{
+  "reason": "ENDPOINT_STOP_CANDIDATE",
+  "clock": {
+    "timestamp_s": 16.25,
+    "frame": 325
+  },
+  "follow_active_start": {
+    "timestamp_s": 1.1,
+    "frame": 22
+  },
+  "elapsed_follow_s": 15.15,
+  "status": "ENDPOINT_STOP_CANDIDATE",
+  "brake_confirmed": true,
+  "error": null,
+  "endpoint": {
+    "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+    "sensor_remaining_m": 0.1999999999999318,
+    "gt_remaining_m": 0.19999999999999574,
+    "sensor_endpoint_distance_m": 0.1999999999999287,
+    "gt_endpoint_distance_m": 0.19999999999999432,
+    "position_tolerance_m": 0.5,
+    "position_ok": true,
+    "signals_passed": true,
+    "normal_endpoint_stop": true,
+    "command_applied": true,
+    "sensor_speed_mps": 0.0,
+    "gt_speed_mps": 0.0,
+    "stop_speed_mps": 0.2,
+    "both_speeds_ok": true,
+    "whole_body_margin_m": 1.0799881249197454,
+    "hold": {
+      "criterion": "elapsed_time_v1",
+      "required_s": 1.0,
+      "samples": 21,
+      "first_timestamp": 15.200000000000001,
+      "last_timestamp": 16.2,
+      "duration_s": 0.9999999999999982,
+      "sample_count_20_pass": true,
+      "elapsed_time_pass": true,
+      "status": "PASS",
+      "consecutive_stop_samples": 21,
+      "stop_start_timestamp_s": 15.200000000000001,
+      "stop_end_timestamp_s": 16.2,
+      "stop_hold_duration_s": 0.9999999999999982,
+      "time_tolerance_s": 5.662137425588298e-15
+    },
+    "complete": true
+  },
+  "termination_mode": "prepared_route_endpoint",
+  "actual": "NOT_RUN",
+  "follow": "NOT_RUN",
+  "brake_confirmation": {
+    "binding": {
+      "run_id": "offline-complete-right",
+      "session_id": "offline-complete-right",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "de399b45ed0b80ec6ec4c23834b0a6df2523e29f2c5558da8d8fbb905dbda1f3"
+    },
+    "epoch": 303,
+    "frame": 324,
+    "request_id": "request-303",
+    "abort_s": null,
+    "deadline": 0.20303000000000002,
+    "reason": "ENDPOINT_STOP_CANDIDATE",
+    "status": "CONFIRMED",
+    "error": null,
+    "clock": {
+      "timestamp_s": 16.25,
+      "frame": 325
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 16.25,
+        "frame": 325,
+        "valid": true
+      }
+    },
+    "api_returned": true,
+    "tick_used": true,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 16.25,
+        "frame": 325
+      },
+      "readback_clock": {
+        "timestamp_s": 16.3,
+        "frame": 326
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "FINALIZATION:ENDPOINT_STOP_CANDIDATE",
+      "matched": true
+    },
+    "kind": "TERMINAL",
+    "stop_s": 0.003030000000000007,
+    "confirmed_s": 0.003030000000000007
+  },
+  "meaning": "Command readback only; not physical stop or cleanup success"
+}

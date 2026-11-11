@@ -1,0 +1,85 @@
+SOURCE: src/autonomy/m3_signal.py
+SOURCE_SHA256: f82ff140cfe93e7d7cee8314b3b3e11b86da06d8a5b6b6b71e908778cb3a8655
+SOURCE_LINES: 129
+SELECTED_LINES: 53-129
+PURPOSE: ROI HSV 및 앞범퍼 정지선 거리
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0053: def stop_line_distance(route, stop_s, ego, front_bumper_m, hint=0):
+0054:     """Project SENSOR/DERIVED ego front bumper, not actor GT or pole distance."""
+0055:     if (ego.stamp.source not in (Source.SENSOR,Source.DERIVED) or not ego.stamp.valid
+0056:         or not ego.position.valid() or not finite(ego.yaw_rad)
+0057:         or not finite(stop_s) or not 0<=stop_s<=route.length
+0058:         or not finite(front_bumper_m) or front_bumper_m<0):
+0059:         raise ValueError('Static stop arclength and valid sensor ego required')
+0060:     front=Point(ego.position.x_m+front_bumper_m*cos(ego.yaw_rad),
+0061:                 ego.position.y_m+front_bumper_m*sin(ego.yaw_rad),ego.position.z_m)
+0062:     return stop_s-route.project(front,hint).s
+0063: 
+0064: 
+0065: def projected_roi(camera_points, spec):
+0066:     """Reuse pinhole geometry; caller transforms static lamp bounds with sensor pose.
+0067:     Clipped/behind-camera bounds return None: not observed absence.
+0068:     """
+0069:     if not isinstance(spec,RgbSpec) or len(camera_points)<2:
+0070:         raise ValueError('Camera specification and lamp bounds required')
+0071:     if any(len(p)!=3 or not all(map(finite,p)) for p in camera_points):
+0072:         raise ValueError('Finite camera-local bounds required')
+0073:     uv=[project_camera(p,spec) for p in camera_points]
+0074:     if any(p is None for p in uv): return None
+0075:     box=(floor(min(p[0] for p in uv)),floor(min(p[1] for p in uv)),
+0076:          ceil(max(p[0] for p in uv)),ceil(max(p[1] for p in uv)))
+0077:     x0,y0,x1,y1=box
+0078:     return box if 0<=x0<x1<=spec.width and 0<=y0<y1<=spec.height else None
+0079: 
+0080: 
+0081: def observe_signal(packet, config, region, clock, policy, *, max_age_s):
+0082:     """Classify a supplied single-signal ROI; original Camera stamp is retained.
+0083:     Missing packets/type/config errors raise before any observation exists.
+0084:     Valid packets with bad coverage return an invalid observation, never absence.
+0085:     """
+0086:     if not isinstance(packet,FrontRgbPacket) or not isinstance(config,FrontSensorConfig) or not isinstance(config.spec,RgbSpec):
+0087:         raise ValueError('Typed Front RGB packet/config required')
+0088:     if not isinstance(region,SignalRegion) or not isinstance(policy,ColorPolicy):
+0089:         raise ValueError('Explicit static region and color policy required')
+0090:     if not finite(max_age_s) or max_age_s<0: raise ValueError('Explicit age policy required')
+0091:     if not isinstance(packet.stamp,Stamp): raise ValueError('Measurement stamp required')
+0092:     origins=(MeasurementOrigin(packet.sensor_id,packet.stamp),)
+0093:     def result(state, valid, coverage, reason, counts=()):
+0094:         relevant=region.relevant if type(region.relevant) is bool else True
+0095:         obs=TrafficSignalObservation(relevant,state,region.stop_line_distance_m if relevant else None,
+0096:              replace(packet.stamp,source=Source.DERIVED,valid=valid))
+0097:         return SignalEstimate(obs,ObservationEvidence(origins,coverage,None if coverage else reason),reason,counts)
+0098:     error=raw_packet_error(packet,config,clock,max_image_bytes=config.spec.width*config.spec.height*4,max_radar_detections=0)
+0099:     if error: return result(Signal.UNKNOWN,False,False,error)
+0100:     if not packet.stamp.fresh(clock.timestamp_s,max_age_s,clock.frame):
+0101:         return result(Signal.UNKNOWN,False,False,'STALE_IMAGE')
+0102:     if packet.payload is None: return result(Signal.UNKNOWN,False,False,'IMAGE_BYTES_UNAVAILABLE')
+0103:     if (type(region.relevant) is not bool or region.geometry_verified is not True
+0104:         or type(region.frame) is not int or region.frame!=packet.stamp.frame
+0105:         or region.timestamp_s!=packet.stamp.timestamp_s):
+0106:         return result(Signal.UNKNOWN,False,False,'UNVERIFIED_OR_MISALIGNED_GEOMETRY')
+0107:     if not region.relevant:
+0108:         if region.roi is not None or region.stop_line_distance_m is not None:
+0109:             return result(Signal.UNKNOWN,False,False,'INCONSISTENT_ABSENCE')
+0110:         return result(Signal.UNKNOWN,True,True,'VALID_ABSENCE')
+0111:     box=region.roi
+0112:     if (type(box) is not tuple or len(box)!=4 or any(type(v) is not int for v in box)
+0113:         or not (0<=box[0]<box[2]<=packet.width and 0<=box[1]<box[3]<=packet.height)
+0114:         or not finite(region.stop_line_distance_m)):
+0115:         return result(Signal.UNKNOWN,False,False,'INVALID_OR_OUT_OF_VIEW_ROI')
+0116:     counts={s:0 for s in (Signal.RED,Signal.YELLOW,Signal.GREEN)}
+0117:     for y in range(box[1],box[3]):
+0118:         for x in range(box[0],box[2]):
+0119:             i=4*(y*packet.width+x);b,g,r=packet.payload[i:i+3]
+0120:             hue,sat,value=rgb_to_hsv(r/255,g/255,b/255);hue*=360
+0121:             if sat<policy.min_saturation or value<policy.min_value: continue
+0122:             matches=[s for s,a,z in policy.bands if (a<=hue<=z if a<z else hue>=a or hue<=z)]
+0123:             if len(matches)>1: return result(Signal.UNKNOWN,True,True,'AMBIGUOUS_COLOR_POLICY')
+0124:             if matches: counts[matches[0]]+=1
+0125:     area=(box[2]-box[0])*(box[3]-box[1])
+0126:     supported=[s for s,n in counts.items() if n>=policy.min_pixels and n/area>=policy.min_fraction]
+0127:     state=supported[0] if len(supported)==1 else Signal.UNKNOWN
+0128:     return result(state,True,True,'IMAGE_COLOR' if len(supported)==1 else 'UNKNOWN_OR_AMBIGUOUS_IMAGE',
+0129:                   tuple((s.value,n) for s,n in counts.items()))

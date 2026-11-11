@@ -1,0 +1,8 @@
+{
+  "error": "FileNotFoundError: approval-pending-diagnostics.json",
+  "reason": "Publication verifier was invoked before OBSERVE; only unpublished draft exists.",
+  "actual": "NOT_RUN",
+  "publication": 0,
+  "claim": 0,
+  "correction": "Use unpublished draft as an explicit in-memory test input to the read-only verifier. Do not create a published approval."
+}

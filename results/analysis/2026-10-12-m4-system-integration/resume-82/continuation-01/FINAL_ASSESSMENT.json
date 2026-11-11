@@ -1,0 +1,569 @@
+{
+  "run_id": "m4sr-live3-0c842c46f8b143a084f90d36ba054801",
+  "actual_verdict": "INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS",
+  "checks": {
+    "target_motion": true,
+    "official": true,
+    "new_risk": true,
+    "base_speed_reduced": true,
+    "exact_normal_counts": true,
+    "no_positive": true,
+    "ack": true,
+    "windows": true,
+    "wsl": true,
+    "resources": true,
+    "source_unchanged": true,
+    "strict_cycle": true,
+    "full_junction_exit": true,
+    "green_release_and_entry": true,
+    "new_risk_after_entry": true,
+    "continuity_after_entry": true,
+    "npc_speed_limit": true,
+    "collisions_zero": true,
+    "runtime_and_children_clean": true,
+    "world_and_actors": true,
+    "no_force": true
+  },
+  "motion_final": {
+    "status": "PASS",
+    "displacement_m": 25.24205815636621,
+    "distance_travelled_m": 25.242059495291873,
+    "max_target_speed_mps": 2.7675971089394946,
+    "first_motion_frame": 111770,
+    "first_motion_timestamp_s": 267.39128203317523,
+    "junction_entry_frame": 111780,
+    "junction_exit_frame": 111998,
+    "conflict_zone_frame": 111857,
+    "legal_green_entry": true,
+    "continuous_path": true,
+    "complete_traversal": true,
+    "motion_elapsed_s": 11.500000171363354,
+    "role": "INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY"
+  },
+  "motion_at_termination": {
+    "status": "PASS",
+    "displacement_m": 25.034279138134806,
+    "distance_travelled_m": 25.034280469939745,
+    "max_target_speed_mps": 2.7675971089394946,
+    "first_motion_frame": 111770,
+    "first_motion_timestamp_s": 267.39128203317523,
+    "junction_entry_frame": 111780,
+    "junction_exit_frame": 111998,
+    "conflict_zone_frame": 111857,
+    "legal_green_entry": true,
+    "continuous_path": true,
+    "complete_traversal": true,
+    "motion_elapsed_s": 11.400000169873238,
+    "role": "INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY"
+  },
+  "npc_max_speed_kmh": 9.963349592182182,
+  "entry_sample": {
+    "frame": 111780,
+    "timestamp_s": 267.8912820406258,
+    "world_id": 10886531918679658616,
+    "ego_id": 112,
+    "actor_id": 113,
+    "ego": {
+      "vertices_xy": [
+        [
+          44.93280029296875,
+          202.77001953125
+        ],
+        [
+          44.933223724365234,
+          207.6623992919922
+        ],
+        [
+          46.76951217651367,
+          202.7698516845703
+        ],
+        [
+          46.769935607910156,
+          207.6622314453125
+        ]
+      ],
+      "center_xyz": [
+        45.85136795043945,
+        205.2098388671875,
+        0.21510589122772217
+      ],
+      "yaw_deg": -90.00496673583984,
+      "s_m": 3.0000000115687726,
+      "rear_s_m": 0.5475166491014675,
+      "front_s_m": 5.439910131878303,
+      "margin_m": 1.0816409182479094,
+      "heading_error_rad": 4.866840637163251e-06,
+      "route_lane": [
+        8,
+        -1
+      ],
+      "junction_id": -1,
+      "valid": true
+    },
+    "npc": {
+      "vertices_xy": [
+        [
+          29.885337829589844,
+          192.4842529296875
+        ],
+        [
+          29.886316299438477,
+          190.64755249023438
+        ],
+        [
+          29.89250946044922,
+          192.48426818847656
+        ],
+        [
+          29.89348793029785,
+          190.64755249023438
+        ],
+        [
+          34.77766036987305,
+          192.4868621826172
+        ],
+        [
+          34.77864074707031,
+          190.65016174316406
+        ],
+        [
+          34.78483200073242,
+          192.48687744140625
+        ],
+        [
+          34.78581237792969,
+          190.65016174316406
+        ]
+      ],
+      "center_xyz": [
+        32.3454704284668,
+        191.5672149658203,
+        0.21426959335803986
+      ],
+      "yaw_deg": 0.030558820813894272,
+      "s_m": 4.14639141646306,
+      "rear_s_m": 1.6866788619650879,
+      "front_s_m": 6.586313316635593,
+      "margin_m": 1.0813076603020382,
+      "heading_error_rad": 7.558839882884747e-05,
+      "route_lane": [
+        4,
+        -1
+      ],
+      "junction_id": -1,
+      "valid": true
+    },
+    "target_xyz_m": [
+      32.3454704284668,
+      191.5672149658203,
+      0.21426959335803986
+    ],
+    "target_yaw_deg": 0.030558820813894272,
+    "target_speed_mps": 2.437723500498261,
+    "ego_speed_mps": 0.0,
+    "footprint_gap_m": 14.44729288483313,
+    "target_inside_road": true,
+    "conflict_zone_occupied": false,
+    "entry_s_m": 6.50000258837803,
+    "exit_s_m": 24.500000666827003,
+    "stage": "JUNCTION",
+    "signal": {
+      "actor_id": 8,
+      "opendrive_id": "465",
+      "state": "Green",
+      "elapsed_s": 2.8499984741210938,
+      "green_s": 10.0
+    },
+    "role": "INDEPENDENT_GT_TOPOLOGY_SAFETY_EVALUATION_ONLY"
+  },
+  "exit_sample": {
+    "frame": 111998,
+    "timestamp_s": 278.79128220304847,
+    "world_id": 10886531918679658616,
+    "ego_id": 112,
+    "actor_id": 113,
+    "ego": {
+      "vertices_xy": [
+        [
+          44.93280029296875,
+          202.77001953125
+        ],
+        [
+          44.933223724365234,
+          207.6623992919922
+        ],
+        [
+          46.76951217651367,
+          202.7698516845703
+        ],
+        [
+          46.769935607910156,
+          207.6622314453125
+        ]
+      ],
+      "center_xyz": [
+        45.85136795043945,
+        205.2098388671875,
+        0.21510589122772217
+      ],
+      "yaw_deg": -90.00496673583984,
+      "s_m": 3.0000000115687726,
+      "rear_s_m": 0.5475166491014675,
+      "front_s_m": 5.439910131878303,
+      "margin_m": 1.0816409182479094,
+      "heading_error_rad": 4.866840637163251e-06,
+      "route_lane": [
+        8,
+        -1
+      ],
+      "junction_id": -1,
+      "valid": true
+    },
+    "npc": {
+      "vertices_xy": [
+        [
+          53.78036117553711,
+          192.5008544921875
+        ],
+        [
+          53.78138732910156,
+          190.6641387939453
+        ],
+        [
+          53.781517028808594,
+          192.5008544921875
+        ],
+        [
+          53.78253936767578,
+          190.6641387939453
+        ],
+        [
+          58.6727409362793,
+          192.5035858154297
+        ],
+        [
+          58.67376708984375,
+          190.6668701171875
+        ],
+        [
+          58.67389678955078,
+          192.5035858154297
+        ],
+        [
+          58.67491912841797,
+          190.6668701171875
+        ]
+      ],
+      "center_xyz": [
+        56.23335266113281,
+        191.5838623046875,
+        0.2154638171195984
+      ],
+      "yaw_deg": 0.03191930800676346,
+      "s_m": 28.03427876708449,
+      "rear_s_m": 25.581707304164812,
+      "front_s_m": 30.47542521289066,
+      "margin_m": 1.075549564324942,
+      "heading_error_rad": 9.933337977562994e-05,
+      "route_lane": [
+        5,
+        -1
+      ],
+      "junction_id": -1,
+      "valid": true
+    },
+    "target_xyz_m": [
+      56.23335266113281,
+      191.5838623046875,
+      0.2154638171195984
+    ],
+    "target_yaw_deg": 0.03191930800676346,
+    "target_speed_mps": 2.188476415898324,
+    "ego_speed_mps": 0.0,
+    "footprint_gap_m": 12.433998030572226,
+    "target_inside_road": true,
+    "conflict_zone_occupied": false,
+    "entry_s_m": 6.50000258837803,
+    "exit_s_m": 24.500000666827003,
+    "stage": "EXIT",
+    "signal": {
+      "actor_id": 8,
+      "opendrive_id": "465",
+      "state": "Red",
+      "elapsed_s": 0.7000001072883606,
+      "green_s": 10.0
+    },
+    "role": "INDEPENDENT_GT_TOPOLOGY_SAFETY_EVALUATION_ONLY"
+  },
+  "release": {
+    "utc": "2026-11-03T05:14:08.640734+00:00",
+    "monotonic_ns": 383197530245,
+    "pid": 494,
+    "thread_id": 494,
+    "stage": "INTERSECTION_SIGNAL_RELEASE",
+    "state": "OBSERVED",
+    "frame": 111756,
+    "simulation_time_s": 266.6912820227444,
+    "signal": {
+      "actor_id": 8,
+      "opendrive_id": "465",
+      "state": "Green",
+      "elapsed_s": 1.6499994993209839,
+      "green_s": 10.0,
+      "ready": true
+    }
+  },
+  "normal_requests": 242,
+  "normal_steps": 242,
+  "normal_consumes": 242,
+  "normal_applies": 242,
+  "normal_readbacks": 242,
+  "normal_ack": 726,
+  "new_risk_frames": [
+    111860,
+    111862,
+    111864,
+    111866,
+    111868,
+    111870,
+    111872,
+    111874,
+    111876,
+    111878,
+    111880,
+    111882,
+    111884,
+    111886,
+    111888,
+    111890,
+    111892,
+    111894,
+    111896,
+    111898,
+    111900,
+    111902,
+    111904,
+    111906,
+    111908,
+    111910,
+    111912,
+    111914,
+    111916,
+    111918,
+    111920,
+    111922,
+    111924,
+    111926,
+    111928,
+    111930,
+    111932,
+    111934,
+    111936,
+    111938,
+    111940,
+    111942,
+    111944,
+    111946,
+    111950
+  ],
+  "new_risk_count": 45,
+  "continuity_count": 12,
+  "continuity_after_entry_count": 12,
+  "risk_to_remote_stop": "2.7777777778m/s base ->0; sensor CONFLICT_RISK_STOP, unmodified remote proposal equals final full-brake API and next-frame readback",
+  "unknown_requests": 152,
+  "reused_measurement_requests": 121,
+  "sensor_callbacks": {
+    "gnss": {
+      "count": 246,
+      "last": {
+        "sensor_id": "117",
+        "frame": 112000,
+        "timestamp_s": 278.8912822045386,
+        "source": "SENSOR",
+        "monotonic_ns": 443937607030
+      }
+    },
+    "imu": {
+      "count": 246,
+      "last": {
+        "sensor_id": "118",
+        "frame": 112000,
+        "timestamp_s": 278.8912822045386,
+        "source": "SENSOR",
+        "monotonic_ns": 443937666639
+      }
+    },
+    "rgb": {
+      "count": 246,
+      "last": {
+        "sensor_id": "119",
+        "frame": 112000,
+        "timestamp_s": 278.8912822045386,
+        "source": "SENSOR",
+        "monotonic_ns": 443973113727
+      }
+    },
+    "radar": {
+      "count": 246,
+      "last": {
+        "sensor_id": "120",
+        "frame": 112000,
+        "timestamp_s": 278.8912822045386,
+        "source": "SENSOR",
+        "monotonic_ns": 443937818240
+      }
+    }
+  },
+  "stored_rgb_frames": 244,
+  "actual_inference": {
+    "anchor_s": 381.682071211,
+    "legacy_deadline_s": 383.682071211,
+    "deadline_s": 923.97972989,
+    "status": "SUCCESS",
+    "elapsed_s": 1.4928544880000345,
+    "legacy_first_request_2s_met": true
+  },
+  "timing_seconds": {
+    "cycle_begin_to_end_ack": {
+      "n": 242,
+      "min": 0.06840472999999747,
+      "mean": 0.08056955188016249,
+      "p50": 0.0786410179999848,
+      "p95": 0.09230932649998067,
+      "p99": 0.096883499010018,
+      "max": 0.10913991199998918,
+      "over_0_2_s": 0
+    },
+    "request_created_to_consume": {
+      "n": 242,
+      "min": 0.016854769000019587,
+      "mean": 0.02371854849999977,
+      "p50": 0.020526228500017396,
+      "p95": 0.03392403429999717,
+      "p99": 0.03716331279000883,
+      "max": 0.03919708200004379,
+      "over_0_2_s": 0
+    },
+    "publish_to_reply_receive": {
+      "n": 242,
+      "min": 0.00701673900005062,
+      "mean": 0.010822876128097335,
+      "p50": 0.009357647499996347,
+      "p95": 0.01626013085000011,
+      "p99": 0.01643739117000223,
+      "max": 0.019833120999976472,
+      "over_0_2_s": 0
+    },
+    "core_receive_to_process": {
+      "n": 242,
+      "min": 0.00015963999999257794,
+      "mean": 0.0005747086942087456,
+      "p50": 0.0006102950000013152,
+      "p95": 0.0009594732999801179,
+      "p99": 0.0009901143800033197,
+      "max": 0.0009947469999929126,
+      "over_0_2_s": 0
+    },
+    "core_compute": {
+      "n": 242,
+      "min": 0.005985599000041475,
+      "mean": 0.008696812561984592,
+      "p50": 0.008018326500007333,
+      "p95": 0.012169608650029317,
+      "p99": 0.014250025290008354,
+      "max": 0.018324292999977843,
+      "over_0_2_s": 0
+    },
+    "request_intervals": {
+      "n": 241,
+      "min": 0.1467192099999579,
+      "mean": 0.2511017601867218,
+      "p50": 0.30202145300000893,
+      "p95": 0.3550399730000322,
+      "p99": 0.3627380073999916,
+      "max": 0.37724151000003303,
+      "over_0_2_s": 122
+    }
+  },
+  "cycle_deadline_observed": false,
+  "terminal_brake_seconds": 0.035621530000014445,
+  "fault_abort_actual": "NOT_RUN",
+  "final_positive_throttle": 0,
+  "collisions": 0,
+  "min_bbox_gap_m": 10.274041256751728,
+  "ego_horizontal_displacement_m": 0.0,
+  "runtime_exit": 0,
+  "core_exit": 0,
+  "inference_exit": 0,
+  "server_exit": 0,
+  "supervisor_exit": 0,
+  "forced_termination": false,
+  "world_id": 10886531918679658616,
+  "world_restored": true,
+  "map_calls": 0,
+  "new_actor_remaining": [],
+  "initial_actor_count": 111,
+  "final_actor_count": 111,
+  "windows_restore": "RESTORED_READBACK_PASS",
+  "apply_exit": 0,
+  "restore_exit": 0,
+  "holder_exit": 0,
+  "initial_wsl": "Stopped",
+  "immediate_wsl": "Running",
+  "final_wsl": "Stopped",
+  "final_independent": {
+    "ExitCode": 0,
+    "NewStarts": 0,
+    "Processes": [],
+    "Command": "wsl.exe --list --verbose",
+    "UTC": "2026-11-03T05:16:14.2083870+00:00",
+    "WslText": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n",
+    "Ports": []
+  },
+  "context_cleanup": {
+    "status": "PASS"
+  },
+  "core_io": {
+    "status": "PASS",
+    "errors": [],
+    "phase_discarded": {
+      "tx": 0,
+      "rx": 0
+    }
+  },
+  "remote_cleanup": "PASS",
+  "worker_cleanup": {
+    "session_id": "m4sr-live3-0c842c46f8b143a084f90d36ba054801",
+    "pid": 534,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "actual_counts": {
+    "wsl_new": 1,
+    "carla": 1,
+    "sr": 1,
+    "peer": 1,
+    "core": 1,
+    "inference_worker": 1,
+    "apply": 1,
+    "restore": 1,
+    "retries": 0,
+    "driving_attempts": 0
+  },
+  "all_cleanup_pass": true,
+  "operating_changes": 0,
+  "tests_rerun": 0,
+  "prior_recording_error_recurred": false,
+  "limits": [
+    "Fixed Town02 junction188, stationary Ego only. No Ego approach, yield/restart or pedestrians.",
+    "Sensor continuity is tentative surface association, not object identity/velocity/clearance.",
+    "GT topology/motion is independent evaluation/safety only, not normal sensor/core input.",
+    "Request interval is distinct from cycle deadline; no wall-clock20Hz claim.",
+    "Previous R82 failure remains NOT_PASSED; this is a new single-run result. M4 INCOMPLETE."
+  ]
+}

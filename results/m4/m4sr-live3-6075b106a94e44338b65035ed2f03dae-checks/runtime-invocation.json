@@ -1,0 +1,30 @@
+{
+  "Executable": "wsl.exe",
+  "RunId": "m4sr-live3-6075b106a94e44338b65035ed2f03dae",
+  "WorkingDirectory": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+  "Arguments": [
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/scripts/m4_scenario_dds_bootstrap.bash",
+    "--python",
+    "/home/USER/.venvs/m4-scenario-runner-0916/bin/python",
+    "--script",
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/scripts/run_m4_scenario.py",
+    "--project-root",
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
+    "--output",
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m4/m4sr-live3-6075b106a94e44338b65035ed2f03dae",
+    "--approval",
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/f01-resume20-live-05/prepare-attempt-01/approval.json",
+    "--entry-session",
+    "m4sr-live3-6075b106a94e44338b65035ed2f03dae",
+    "--setup",
+    "/opt/ros/humble/setup.bash",
+    "--mode",
+    "approved-live3"
+  ]
+}

@@ -1,0 +1,56 @@
+SOURCE: src/autonomy/m3_radar_camera.py
+SOURCE_SHA256: c534d4be1b3562aca98eae8eb28ea5c1bfba8fc9d871a0813ced9b3f69e34e97
+SOURCE_LINES: 193
+SELECTED_LINES: 19-66
+PURPOSE: Radar→camera 투영
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0019: def polar_to_local(point):
+0020:     """Validated RadarDetection -> sensor-local Cartesian (m), not route-local."""
+0021:     d, a, e = point.depth_m, point.azimuth_rad, point.altitude_rad
+0022:     return (d*cos(e)*cos(a), d*cos(e)*sin(a), d*sin(e))
+0023: 
+0024: 
+0025: def _rotation(mount):
+0026:     # CARLA 0.9.16 LibCarla geom/Rotation.h RotateVector; inverse = transpose.
+0027:     p, y, r = map(radians, mount.rotation_deg)
+0028:     cp, sp, cy, sy, cr, sr = cos(p), sin(p), cos(y), sin(y), cos(r), sin(r)
+0029:     return ((cp*cy, cy*sp*sr-sy*cr, -cy*sp*cr-sy*sr),
+0030:             (cp*sy, sy*sp*sr+cy*cr, -sy*sp*cr+cy*sr), (sp, -cp*sr, cp*cr))
+0031: 
+0032: 
+0033: def radar_to_camera(point, radar_mount, camera_mount):
+0034:     """Static radar -> ego -> camera extrinsics; never read a GT vehicle pose."""
+0035:     rr, rc = _rotation(radar_mount), _rotation(camera_mount)
+0036:     ego = tuple(sum(rr[i][j]*point[j] for j in range(3))
+0037:                 + radar_mount.translation_m[i]-camera_mount.translation_m[i] for i in range(3))
+0038:     return tuple(sum(rc[j][i]*ego[j] for j in range(3)) for i in range(3))
+0039: 
+0040: 
+0041: def project_camera(point, spec):
+0042:     x, y, z = point
+0043:     if x <= 0:
+0044:         return None
+0045:     focal = spec.width/(2*tan(radians(spec.horizontal_fov_deg)/2))
+0046:     return (spec.width/2+focal*y/x, spec.height/2-focal*z/x)
+0047: 
+0048: 
+0049: class RadarCameraShadow:
+0050:     """Single-consumer bridge. Call under adapter bridge.lock, never a callback.
+0051: 
+0052:     History holds at most 64 frames * 256 detections (3.2 simulated seconds at
+0053:     20Hz). Detector results are consumed in single-worker publication order.
+0054:     Missing/evicted Radar is explicit, never replaced with a newer measurement.
+0055:     Records cap 128 matches the existing 8s runner's detector-result budget.
+0056:     """
+0057:     def __init__(self, session, camera, radar, *, history_frames=64, record_capacity=128):
+0058:         if (type(camera.spec) is not RgbSpec or type(radar.spec) is not RadarSpec
+0059:                 or camera.parent_ego_reference != radar.parent_ego_reference
+0060:                 or not session or type(history_frames) is not int or history_frames <= 0
+0061:                 or type(record_capacity) is not int or record_capacity <= 0):
+0062:             raise ValueError('INVALID_ASSOCIATION_CONFIGURATION')
+0063:         self.camera, self.radar = camera, radar
+0064:         self.generation = RadarGeneration(session, radar.sensor_id, radar.reference)
+0065:         self.history_frames, self.record_capacity = history_frames, record_capacity
+0066:         self._history = {}

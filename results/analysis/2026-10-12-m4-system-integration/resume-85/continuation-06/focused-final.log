@@ -1,0 +1,22 @@
+test_current_candidate_loads_and_optics_agree (test_r85_c06_depth_candidate.CandidateTests.test_current_candidate_loads_and_optics_agree) ... ok
+test_invalid_candidate_rejected_before_spawn (test_r85_c06_depth_candidate.CandidateTests.test_invalid_candidate_rejected_before_spawn) ... ok
+test_missing_candidate_field_is_rejected (test_r85_c06_depth_candidate.CandidateTests.test_missing_candidate_field_is_rejected) ... ok
+test_four_neighbour_sample_unchanged (test_r85_c06_depth_candidate.IndexedDepthTests.test_four_neighbour_sample_unchanged) ... ok
+test_ground_points_and_sparse_points_keep_same_transform (test_r85_c06_depth_candidate.IndexedDepthTests.test_ground_points_and_sparse_points_keep_same_transform) ... ok
+test_malformed_payload_rejected (test_r85_c06_depth_candidate.IndexedDepthTests.test_malformed_payload_rejected) ... ok
+test_sparse_and_grid_decode_exactly_match (test_r85_c06_depth_candidate.IndexedDepthTests.test_sparse_and_grid_decode_exactly_match) ... ok
+test_validity_keeps_zero_and_saturated_invalid (test_r85_c06_depth_candidate.IndexedDepthTests.test_validity_keeps_zero_and_saturated_invalid) ... ok
+test_duplicate_ack_latches_without_extension (test_scenario_phase.PhaseTests.test_duplicate_ack_latches_without_extension) ... ok
+test_expired_before_apply_no_normal_call (test_scenario_phase.PhaseTests.test_expired_before_apply_no_normal_call) ... ok
+test_tick_return_after_deadline_not_readback (test_scenario_phase.PhaseTests.test_tick_return_after_deadline_not_readback) ... ok
+test_rpc_exception_keeps_unknown_inflight_no_retry (test_scenario_phase.PhaseTests.test_rpc_exception_keeps_unknown_inflight_no_retry) ... ok
+test_readback_value_mismatch (test_scenario_phase.PhaseTests.test_readback_value_mismatch) ... ok
+test_response_loss_clock_frozen_late_rejected (test_scenario_phase.PhaseTests.test_response_loss_clock_frozen_late_rejected) ... ok
+test_abort_between_consume_check_and_commit (test_scenario_phase.PhaseTests.test_abort_between_consume_check_and_commit) ... ok
+test_final_readback_expiration_cannot_open_prepare (test_scenario_phase.PhaseTests.test_final_readback_expiration_cannot_open_prepare) ... ok
+test_core_close_busy_keeps_not_closed (test_scenario_phase.PhaseTests.test_core_close_busy_keeps_not_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.296s
+
+OK

@@ -1,0 +1,63 @@
+ M AGENTS.md
+ M CHATGPT_HANDOFF_V2.md
+ M NEXT_ACTIONS.md
+ M PROJECT.md
+ M STATUS.md
+ M docs/DECISIONS.md
+ M docs/DEVELOPMENT_LOG.md
+ M docs/M4_SYSTEM_INTEGRATION_2026-10-12.md
+ M experiments/m3_crossing_yield/offline-demo.json
+ M scripts/invoke_m4_scenario_session.ps1
+ M scripts/m4_live3_delivery.py
+ M scripts/m4_rpc_preparation.ps1
+ M scripts/m4_scenario_dds_bootstrap.bash
+ M scripts/run_m4_scenario.py
+ M scripts/run_m4_scenario_dds_environment.py
+ M src/autonomy/adapters/scenario_actuation.py
+ M src/autonomy/adapters/scenario_backend.py
+ M src/autonomy/adapters/scenario_bridge.py
+ M src/autonomy/adapters/scenario_crossing_scene.py
+ M src/autonomy/adapters/scenario_dds.py
+ M src/autonomy/adapters/scenario_detector_process.py
+ M src/autonomy/adapters/scenario_diagnostic.py
+ M src/autonomy/adapters/scenario_live3_authority.py
+ M src/autonomy/adapters/scenario_live3_process.py
+ M src/autonomy/adapters/scenario_live3_runtime.py
+ M src/autonomy/adapters/scenario_phase.py
+ M src/autonomy/adapters/scenario_ros2_node.py
+ M src/autonomy/adapters/scenario_runtime.py
+ M src/autonomy/adapters/scenario_sensors.py
+ M src/autonomy/adapters/scenario_session.py
+ M src/autonomy/adapters/scenario_termination.py
+ M src/autonomy/m3_follow.py
+ M src/autonomy/ros2_contract.py
+ M src/autonomy/scenario_conflict.py
+ M tests/check_m4_live3_entry.ps1
+ M tests/check_m4_r74_pipeline.py
+ M tests/test_scenario_crossing_recovery.py
+ M tests/test_scenario_dds_environment.py
+ M tests/test_scenario_functional_live3.py
+ M tests/test_scenario_phase_dds.py
+?? config/scenarios/m4_approach_ego_route.json
+?? config/scenarios/m4_intersection_approach.json
+?? config/scenarios/m4_intersection_conflict.json
+?? config/scenarios/m4_intersection_crossing.json
+?? config/scenarios/m4_intersection_ego_route.json
+?? config/scenarios/m4_local_depth_restart.json
+?? config/scenarios/m4_restart_observation.json
+?? src/autonomy/adapters/restart_depth.py
+?? src/autonomy/adapters/restart_observations.py
+?? src/autonomy/adapters/scenario_approach_scene.py
+?? src/autonomy/adapters/scenario_intersection_scene.py
+?? src/autonomy/adapters/scenario_restart_scene.py
+?? src/autonomy/scenario_approach.py
+?? src/autonomy/scenario_intersection.py
+?? src/autonomy/scenario_local_restart.py
+?? src/autonomy/scenario_restart.py
+?? tests/test_restart_observations.py
+?? tests/test_scenario_approach.py
+?? tests/test_scenario_approach_boundary.py
+?? tests/test_scenario_crossing_motion.py
+?? tests/test_scenario_intersection.py
+?? tests/test_scenario_local_restart.py
+?? tests/test_scenario_restart.py

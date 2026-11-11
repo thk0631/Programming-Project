@@ -1,0 +1,101 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "D:\\CARLA\\client-check\\Scripts\\python.exe",
+  "command": [
+    "results/analysis/2026-11-08-standardization/run_offline_checks.py",
+    "boundary-and-regression",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_distinct_world_sessions_may_reuse_numeric_actor_and_sensor_ids",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_previous_world_or_session_packet_rejected_with_reused_numeric_ids",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_previous_localization_callback_binding_rejected_before_acceptance",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_callback_after_owned_lease_close_is_discarded",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_runtime_sensor_identity_changes_fault_before_next_core_step",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_partial_listen_failure_cleans_owned_sensors_only",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_full_phase_run_and_config_binding_change_rejected",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_p1c_readback_mismatch_cannot_credit_end_ack_or_resume",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_p1c_missing_readback_cannot_credit_end_ack_or_resume",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step",
+    "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack",
+    "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+    "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit",
+    "test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed"
+  ],
+  "tests_run": 17,
+  "success": false,
+  "elapsed_wall_s": 38.86000000000058,
+  "outcomes": [
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_distinct_world_sessions_may_reuse_numeric_actor_and_sensor_ids",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_previous_world_or_session_packet_rejected_with_reused_numeric_ids",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_previous_localization_callback_binding_rejected_before_acceptance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_callback_after_owned_lease_close_is_discarded",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_runtime_sensor_identity_changes_fault_before_next_core_step",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_partial_listen_failure_cleans_owned_sensors_only",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_full_phase_run_and_config_binding_change_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_p1c_readback_mismatch_cannot_credit_end_ack_or_resume",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_p1c_missing_readback_cannot_credit_end_ack_or_resume",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+      "status": "ERROR"
+    },
+    {
+      "test": "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": []
+}

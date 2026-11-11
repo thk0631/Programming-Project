@@ -1,0 +1,634 @@
+--- before/src/autonomy/intersection_driving.py
++++ after/src/autonomy/intersection_driving.py
+@@ -0,0 +1,205 @@
++"""R85 opt-in route/arrival-time constraint. No actuation or simulator imports.
++
++Unknown space/identity is not clearance. Braking parameters are explicit inputs,
++not a claim that the MKZ has been measured at 35 km/h. Not in the live DDS profile.
++"""
++from dataclasses import dataclass, replace
++from math import inf, sqrt, isclose
++
++from .crossing_yield import ConflictZone, CrossingObservation, CrossingTrack, occupancy_interval
++from .sensor_contract import MeasurementOrigin
++from .types import Source, Signal, TrafficSignalObservation, finite
++
++
++@dataclass(frozen=True)
++class BrakingEnvelope:
++    deceleration_mps2: float
++    sensing_delay_s: float
++    command_delay_s: float
++    position_margin_m: float
++    speed_error_mps: float
++    supported_speed_mps: float
++    evidence_reference: str
++
++    def __post_init__(self):
++        values=(self.deceleration_mps2,self.sensing_delay_s,self.command_delay_s,
++                self.position_margin_m,self.speed_error_mps,self.supported_speed_mps)
++        if (not all(finite(v) and v>=0 for v in values) or self.deceleration_mps2<=0 or
++                self.command_delay_s<.2 or self.sensing_delay_s<.1 or
++                not 0<self.supported_speed_mps<=35/3.6 or not self.evidence_reference):
++            raise ValueError('BRAKING_ENVELOPE')
++
++    @property
++    def delay_s(self):return self.sensing_delay_s+self.command_delay_s
++
++    def stopping_distance(self, speed):
++        if not finite(speed) or speed<0:raise ValueError('SPEED')
++        v=speed+self.speed_error_mps
++        return self.position_margin_m+v*self.delay_s+v*v/(2*self.deceleration_mps2)
++
++    def admissible_speed(self, observed_room):
++        if not finite(observed_room) or observed_room<0:raise ValueError('ROOM')
++        a=self.deceleration_mps2;t=self.delay_s
++        value=sqrt((a*t)**2+2*a*max(0.,observed_room-self.position_margin_m))-a*t-self.speed_error_mps
++        return max(0.,min(self.supported_speed_mps,value))
++
++
++@dataclass(frozen=True)
++class ObservedPath:
++    """Distance ahead of front bumper, continuous from it; finite-resolution proof."""
++    origin: MeasurementOrigin
++    route_sha256: str
++    depth_sha256: str
++    sensor_progress_m: float
++    clear_distance_m: float
++    requested_distance_m: float
++    calibration_verified: bool
++    scope: str = 'SAMPLED_SWEPT_ROUTE_NOT_GLOBAL_CLEARANCE'
++
++
++@dataclass(frozen=True)
++class DrivingObservation:
++    path: ObservedPath
++    signal: TrafficSignalObservation
++    signal_origin: MeasurementOrigin
++    crossing: CrossingObservation
++
++
++def arrival_window(entry_gap, exit_gap, speed, speed_error, position_error, horizon):
++    """Constant-speed uncertainty interval, NOT a prediction of ego acceleration."""
++    if not all(finite(v) for v in (entry_gap,exit_gap,speed,speed_error,position_error,horizon)):
++        raise ValueError('ARRIVAL_FINITE')
++    if exit_gap<entry_gap or min(speed,speed_error,position_error)<0 or horizon<=0:
++        raise ValueError('ARRIVAL_RANGE')
++    if exit_gap+position_error<0:return None
++    high=speed+speed_error;low=max(0.,speed-speed_error)
++    # A stopped ego must still yield to a crossing actor before restarting.
++    if high==0:return (0.,horizon)
++    earliest=max(0.,entry_gap-position_error)/high
++    latest=max(0.,exit_gap+position_error)/low if low else inf
++    return None if earliest>horizon else (earliest,min(horizon,latest))
++
++
++def conflict_windows(zone, crossing, ego_window, horizon):
++    """Requires externally bounded full-object tracks, not radial/surface velocity."""
++    rows=[]
++    for track in crossing.tracks:
++        interval=occupancy_interval(track,zone,horizon)
++        overlap=(interval is not None and ego_window is not None and
++                 max(interval[0],ego_window[0])<=min(interval[1],ego_window[1]))
++        rows.append(dict(track_id=track.sensor_track_id,npc_window_s=interval,
++                         ego_window_s=ego_window,collision_possible=overlap))
++    return rows
++
++
++class IntersectionDrivingConstraint:
++    """Normal yield can release; faults cannot. Leaves the existing Controller owner.
++
++    The same-frame sensor contracts must be met before this hook is used. The
++    policy needs full-object tracks/observed exit and path coverage; tentative
++    R84 surface links cannot be substituted. A short depth view limits speed.
++    """
++    def __init__(self, *, zone, route_sha256, envelope, cruise_mps,
++                 conflict_entry_m, conflict_exit_m, front_m=2.45, rear_m=2.45,
++                 horizon_s=8., clear_hold_s=1.):
++        if (type(zone) is not ConflictZone or not zone.valid() or
++                zone.coordinates!='project_world_xy_m' or
++                type(envelope) is not BrakingEnvelope or
++                not all(finite(v) for v in (cruise_mps,conflict_entry_m,conflict_exit_m,front_m,rear_m,horizon_s,clear_hold_s)) or
++                not 0<cruise_mps<=envelope.supported_speed_mps or
++                conflict_exit_m<=conflict_entry_m or min(front_m,rear_m,horizon_s,clear_hold_s)<=0):
++            raise ValueError('DRIVING_CONFIG')
++        self.zone=zone;self.route_hash=route_sha256;self.envelope=envelope
++        self.cruise=cruise_mps;self.entry=conflict_entry_m;self.exit=conflict_exit_m
++        self.front=front_m;self.rear=rear_m;self.horizon=horizon_s;self.hold=clear_hold_s
++        self.last_frame=None;self.last_time=None;self.fault=None
++        self.state='APPROACH';self.must_exit=set();self.clear_since=None;self.details={}
++
++    def _validate(self, observation, clock):
++        if type(observation) is not DrivingObservation:raise ValueError('DRIVING_OBSERVATION')
++        p=observation.path;s=observation.signal;c=observation.crossing
++        if (type(p) is not ObservedPath or type(s) is not TrafficSignalObservation or
++                type(c) is not CrossingObservation or p.route_sha256!=self.route_hash or
++                p.scope!='SAMPLED_SWEPT_ROUTE_NOT_GLOBAL_CLEARANCE' or
++                not all(finite(v) for v in (p.sensor_progress_m,p.clear_distance_m,p.requested_distance_m)) or
++                not 0<=p.clear_distance_m<=p.requested_distance_m or
++                type(p.calibration_verified) is not bool):raise ValueError('PATH_BINDING')
++        for digest in (p.route_sha256,p.depth_sha256):
++            if len(digest)!=64 or any(v not in '0123456789abcdef' for v in digest):raise ValueError('PATH_HASH')
++        origins=(p.origin,observation.signal_origin)
++        if any(type(o) is not MeasurementOrigin or not o.sensor_id or o.stamp.source is not Source.SENSOR for o in origins):
++            raise ValueError('SENSOR_ORIGIN')
++        stamps=[o.stamp for o in origins]+[s.stamp,c.stamp]+[t.stamp for t in c.tracks]
++        if (any(x.source not in (Source.SENSOR,Source.DERIVED) or not x.valid or
++                x.frame!=clock.frame or x.timestamp_s!=clock.timestamp_s for x in stamps) or
++                c.zone_id!=self.zone.identity or c.coordinates!=self.zone.coordinates or
++                not c.sensor_ids or c.stamp.source is not Source.SENSOR or
++                len(set(t.sensor_track_id for t in c.tracks))!=len(c.tracks)):
++            raise ValueError('INPUT_LINEAGE')
++        if (any(type(t) is not CrossingTrack or not t.sensor_track_id or
++                t.velocity_kind!='CARTESIAN_TRACK_ESTIMATE' or
++                not all(finite(v) for v in (t.x_m,t.y_m,t.half_x_m,t.half_y_m,t.vx_mps,t.vy_mps,t.uncertainty_m)) or
++                min(t.half_x_m,t.half_y_m)<=0 or t.uncertainty_m<0 for t in c.tracks) or type(c.coverage_complete) is not bool or
++                type(c.occluded) is not bool or not finite(c.assessed_horizon_s) or c.assessed_horizon_s<0):
++            raise ValueError('TRACK_OR_COVERAGE')
++        if not s.relevant or s.state not in (Signal.RED,Signal.YELLOW,Signal.GREEN,Signal.UNKNOWN):
++            raise ValueError('SIGNAL_REQUIRED')
++        if not finite(s.stop_line_distance_m):raise ValueError('SIGNAL_DISTANCE')
++
++    def bind(self, observation, clock, estimate):
++        if self.last_frame is not None and (clock.frame!=self.last_frame+1 or
++                not isclose(clock.timestamp_s-self.last_time,.05,abs_tol=1e-7,rel_tol=0)):
++            self.fault=self.fault or 'NON_CONSECUTIVE_DRIVING_INPUT'
++        self.last_frame=clock.frame;self.last_time=clock.timestamp_s
++        try:self._validate(observation,clock)
++        except (ValueError,TypeError,AttributeError):
++            self.fault=self.fault or 'INVALID_DRIVING_OBSERVATION'
++        reasons=[];windows=[];cap=0.
++        if not self.fault:
++            p=observation.path;c=observation.crossing;s=observation.signal;e=self.envelope
++            speed=estimate.ego.speed_mps
++            if not finite(speed) or speed<0: self.fault='INVALID_SPEED'
++            else:
++                if speed>e.supported_speed_mps:self.fault='SPEED_ENVELOPE_EXCEEDED'
++                ego_window=arrival_window(self.entry-p.sensor_progress_m-self.front,
++                    self.exit-p.sensor_progress_m+self.rear,speed,e.speed_error_mps,e.position_margin_m,self.horizon)
++                # A permitted acceleration can arrive earlier than constant speed.
++                # Expand the interval down to the cruise-cap travel time, never
++                # exclude a collision because the ego is currently slower.
++                earliest=max(0.,self.entry-p.sensor_progress_m-self.front-e.position_margin_m)/max(self.cruise,speed+e.speed_error_mps)
++                if earliest<=self.horizon:
++                    ego_window=(min(earliest,ego_window[0]),ego_window[1]) if ego_window else (earliest,self.horizon)
++                windows=conflict_windows(self.zone,c,ego_window,self.horizon)
++                risky={r['track_id'] for r in windows if r['collision_possible']}
++                present={t.sensor_track_id:t for t in c.tracks}
++                self.must_exit.update(risky)
++                # A risky identity must be seen again outside its entire swept zone.
++                missing_exit={i for i in self.must_exit if i not in present or
++                    occupancy_interval(present[i],self.zone,self.horizon) is not None}
++                unknown=(not c.coverage_complete or c.occluded or not c.free_space_evidence or
++                         c.assessed_horizon_s<self.horizon or not p.calibration_verified)
++                if risky:reasons.append('SENSOR_COLLISION_WINDOW');self.state='YIELD'
++                if missing_exit:reasons.append('RISK_EXIT_NOT_OBSERVED')
++                if unknown:reasons.append('SPACE_OR_CONFLICT_COVERAGE_UNKNOWN')
++                if s.state is not Signal.GREEN:reasons.append('RGB_SIGNAL_NOT_GREEN')
++                if reasons:self.clear_since=None
++                elif self.state=='YIELD':
++                    self.clear_since=clock.timestamp_s if self.clear_since is None else self.clear_since
++                    if clock.timestamp_s-self.clear_since<self.hold:reasons.append('CLEAR_HOLD')
++                    else:self.state='RESUME';self.must_exit.clear()
++                cap=min(self.cruise,e.admissible_speed(p.clear_distance_m))
++                if e.stopping_distance(speed)>p.clear_distance_m:reasons.append('OBSERVED_PATH_TOO_SHORT')
++                # Red/yellow use front-bumper stopline minus 1 m. No artificial 8 m stop.
++                if s.state in (Signal.RED,Signal.YELLOW):
++                    cap=min(cap,e.admissible_speed(max(0.,s.stop_line_distance_m-1.)))
++                if reasons or self.fault:cap=0.
++                if not reasons and p.sensor_progress_m-self.rear>self.exit:self.state='POST_INTERSECTION'
++        if self.fault:cap=0.;reasons.append(self.fault)
++        if cap==0 and not reasons:reasons.append('NO_OBSERVED_MOTION_ROOM')
++        self.details=dict(state=self.state,fault=self.fault,reasons=list(reasons),
++            collision_windows=windows,unresolved_risk_tracks=sorted(self.must_exit),cap_mps=cap,
++            actual_calibration_claim=False,global_clearance=False)
++        def constrain(base):
++            return replace(base,speed_mps=min(base.speed_mps,cap),
++                stop_required=base.stop_required or cap==0.,reasons=(*base.reasons,*reasons))
++        return constrain
+--- before/src/autonomy/adapters/intersection_path_observations.py
++++ after/src/autonomy/adapters/intersection_path_observations.py
+@@ -0,0 +1,101 @@
++"""R85 measured path prefix using R84 depth decoding/projection/ground fit.
++
++This producer never extends the local plane merely because a ray is in view.
++Every queried floor/volume sample needs a current depth measurement. No map GT
++height, object absence or percentage acceptance substitutes for observed space.
++"""
++import hashlib
++from math import cos, sin
++from ..intersection_driving import ObservedPath
++from ..types import Source
++from .restart_depth import DepthCorridor, decode
++
++
++class RouteDepthProducer:
++    def __init__(self, route, route_sha256, config, calibration, *, front_m=2.45, half_width_m=1.5):
++        self.route=route;self.digest=route_sha256
++        self.depth=DepthCorridor(config,calibration)
++        self.front=front_m;self.half=half_width_m;self.hint=0
++        self.calibration_frames=[];self.previous_plane=None;self.last_clock=None;self.calibrated=False
++        if front_m<=0 or not 0<half_width_m<=2:raise ValueError('ROUTE_BODY')
++
++    def observe(self, frame, estimate, clock, *, requested_distance_m, pose_verified=False):
++        import numpy as np
++        if not np.isfinite(requested_distance_m) or not 0<requested_distance_m<=60:
++            raise ValueError('FINITE_ROUTE_LOOKAHEAD')
++        ego=estimate.ego;c=self.depth.c
++        if (estimate.status!='READY' or not ego.position.valid() or
++                ego.stamp.source not in (Source.DERIVED,Source.SENSOR) or
++                not ego.stamp.valid or ego.stamp.frame!=clock.frame or ego.stamp.timestamp_s!=clock.timestamp_s or
++                frame.origin.stamp.source is not Source.SENSOR or not frame.origin.stamp.valid or
++                frame.origin.stamp.frame!=clock.frame or frame.origin.stamp.timestamp_s!=clock.timestamp_s or
++                (frame.width,frame.height,frame.fov)!=(c['depth_width'],c['depth_height'],c['depth_fov'])):
++            raise ValueError('CURRENT_SENSOR_PATH_BINDING')
++        # Full sensor-Ego lineage is checked again by ScenarioCoreBridge.
++        if len(estimate.origins)!=4 or any(o.stamp.source is not Source.SENSOR or not o.stamp.valid for o in estimate.origins):
++            raise ValueError('PATH_EGO_ORIGINS')
++        if self.last_clock is not None and (clock.frame!=self.last_clock.frame+1 or
++                abs(clock.timestamp_s-self.last_clock.timestamp_s-.05)>1e-7):
++            self.calibrated=False;self.calibration_frames=[]
++        self.last_clock=clock
++        projection=self.route.project(ego.position,self.hint);self.hint=projection.segment
++        d=decode(frame.payload,frame.width,frame.height)
++        valid=np.isfinite(d)&(d>.01)&(d<999.)
++        points=(self.depth.rays*np.where(valid,d,0)[:,:,None])@self.depth.R.T+self.depth.t
++        coef,model=self.depth.ground(points,valid)
++        model_ok=self.depth.calibration.get('readback_verified') is True and coef is not None and pose_verified is True
++        if model_ok:
++            stable=self.previous_plane is None or bool((abs(coef-self.previous_plane)<=np.array([.01,.01,.015])).all())
++            if not stable:self.calibrated=False;self.calibration_frames=[]
++            if not self.calibrated and estimate.ego.speed_mps<=.05:
++                self.calibration_frames=(self.calibration_frames+[clock.frame])[-3:]
++                self.calibrated=len(self.calibration_frames)==3
++            self.previous_plane=coef
++        else:self.calibrated=False;self.calibration_frames=[]
++        verified=model_ok and self.calibrated
++        prefix=0.;details=[]
++        if verified:
++            cs,ss=cos(ego.yaw_rad),sin(ego.yaw_rad)
++            # No positive claim beyond the known route or across the first unknown.
++            room=min(requested_distance_m,max(0.,self.route.length-projection.s-self.front))
++            def coordinates(stations,lateral):
++                xy=[]
++                for station in stations:
++                    p=self.route.at(float(station));a=self.route.at(float(station-.01));b=self.route.at(float(station+.01))
++                    tangent=np.array([b.x_m-a.x_m,b.y_m-a.y_m]);tangent/=np.linalg.norm(tangent)
++                    for y in lateral:
++                        wx=p.x_m-tangent[1]*y-ego.position.x_m;wy=p.y_m+tangent[0]*y-ego.position.y_m
++                        xy.append((cs*wx+ss*wy,ss*wx-cs*wy))
++                return np.asarray(xy)
++            for k in range(int((room+1e-9)/.1)):
++                offset=k*.1
++                stations=projection.s+self.front+offset+(np.arange(4)+.5)*.025
++                lateral=np.arange(-self.half+.0125,self.half,.025)
++                xy=coordinates(stations,lateral);floor=np.column_stack((xy,xy@coef[:2]+coef[2]))
++                _,u,v,fov=self.depth.project(floor)
++                ui=np.clip(np.rint(u).astype(int),0,frame.width-1);vi=np.clip(np.rint(v).astype(int),0,frame.height-1)
++                measured=points[vi,ui]
++                residual=abs(measured[:,2]-measured[:,:2]@coef[:2]-coef[2])/np.sqrt(1+coef[:2]@coef[:2])
++                support=fov&valid[vi,ui]&(residual<=.02)&(np.linalg.norm(measured[:,:2]-xy,axis=1)<=.025)
++                # Reuse R84 5 cm volume lattice above the observed floor.
++                # Fail at first unsupported floor slice, avoiding pointless distant work.
++                volume_free=False;volume_fov=False
++                if support.all():
++                    vxy=coordinates(projection.s+self.front+offset+(np.arange(2)+.5)*.05,
++                                    np.arange(-self.half+.025,self.half,.05))
++                    base=np.column_stack((vxy,vxy@coef[:2]+coef[2]))
++                    volume=np.repeat(base,42,axis=0);volume[:,2]+=np.tile(.1+np.arange(42)*.05,len(base))
++                    vc,vd,vg=self.depth.sample(d,volume)
++                    volume_fov=bool(vg.all());volume_free=bool((vg&(np.min(vd,axis=0)>vc[:,0]+.02)).all())
++                passed=bool(support.all() and volume_free)
++                details.append(dict(offset_m=offset,floor_samples=len(support),floor_valid=int(support.sum()),
++                    floor_in_view=int(fov.sum()),volume_free=volume_free,volume_in_view=volume_fov,
++                    status='OBSERVED_FREE' if passed else 'UNKNOWN'))
++                if not passed:break
++                prefix=(k+1)*.1
++        proof=ObservedPath(frame.origin,self.digest,hashlib.sha256(frame.payload).hexdigest(),
++            projection.s,prefix,requested_distance_m,verified)
++        return proof,dict(model=model,prefix_m=prefix,slices=details,
++            meaning='FINITE_RESOLUTION_CURRENT_PATH_PREFIX',
++            floor_spacing_m=.025,volume_spacing_m=.05,
++            calibration_frames=list(self.calibration_frames),calibrated=verified)
+--- before/src/autonomy/adapters/intersection_surface_motion.py
++++ after/src/autonomy/adapters/intersection_surface_motion.py
+@@ -0,0 +1,67 @@
++"""Sensor-only surface motion estimate; positive hazard support, never clearance.
++
++RGB boxes/Radar surface patches may move on the same physical vehicle. This
++cannot supply a bounded full-vehicle track or prove its rear has left a junction.
++The output is intentionally not a CrossingTrack accepted by the driving core.
++"""
++from math import dist
++from ..scenario_continuity import iou
++from ..types import Source, finite
++
++
++def patch(points):
++    if len(points)<3:return None
++    pending=set(range(len(points)));groups=[]
++    while pending:
++        i=min(pending);pending.remove(i);group=[i];front=[i]
++        while front:
++            i=front.pop();near={j for j in pending if dist(points[i][:2],points[j][:2])<=.75}
++            pending-=near;group+=sorted(near);front+=sorted(near)
++        if len(group)>=3:groups.append(group)
++    if len(groups)!=1:return None
++    g=groups[0]
++    if any(dist(points[i][:2],points[j][:2])>1.5 for i in g for j in g):return None
++    center=tuple(sum(points[i][k] for i in g)/len(g) for k in (0,1))
++    return center,max(dist(center,points[i][:2]) for i in g)
++
++
++class SurfaceMotionProducer:
++    def __init__(self):self.previous=None;self.binding=None
++
++    def observe(self, packet):
++        binding=(packet.run_id,packet.session_id,packet.world_id,packet.ego_id,packet.config_sha256)
++        if self.binding is not None and self.binding!=binding:raise ValueError('MOTION_BINDING')
++        self.binding=binding;s=packet.evidence[0].stamp
++        if not s.valid or s.source is not Source.SENSOR:raise ValueError('MOTION_SOURCE')
++        rows=[]
++        for e in packet.evidence:
++            if e.stamp!=s:raise ValueError('MOTION_FRAME')
++            for o in e.objects:
++                if any(not finite(v) for point in o.world_surface_points_m for v in point):raise ValueError('MOTION_FINITE')
++                p=patch(o.world_surface_points_m)
++                if p is not None:rows.append((e.feature,o,p))
++        prior=[];dt=None
++        if self.previous is not None:
++            then,prior=self.previous;dt=s.timestamp_s-then.timestamp_s
++            if dt<=0 or s.frame<=then.frame:raise ValueError('MOTION_ORDER')
++            if s.frame-then.frame not in (1,2) or abs(dt-(s.frame-then.frame)*.05)>1e-7:prior=[]
++        matches=[[i for i,(f,po,pp) in enumerate(prior) if f==feature and
++            iou(o.bbox_xyxy_px,po.bbox_xyxy_px)>=.2 and dist(p[0],pp[0])<=.75]
++            for feature,o,p in rows]
++        result=[]
++        for (feature,o,p),indices in zip(rows,matches):
++            unique=len(indices)==1 and sum(indices[0] in m for m in matches)==1
++            item=dict(measurement_id=o.measurement_id,feature=feature,frame=s.frame,timestamp_s=s.timestamp_s,
++                surface_xy_m=p[0],radius_m=p[1],source='derived',
++                velocity_kind='SURFACE_DIFFERENCE_NOT_OBJECT_VELOCITY',
++                object_identity_verified=False,exit_confirmed=False,clearance_authority=False,
++                previous_measurement_id=None,velocity_mps=None,velocity_uncertainty_mps=None)
++            if unique:
++                _,old,op=prior[indices[0]]
++                item.update(previous_measurement_id=old.measurement_id,
++                    velocity_mps=tuple((p[0][k]-op[0][k])/dt for k in (0,1)),
++                    velocity_uncertainty_mps=(p[1]+op[1])/dt,
++                    uncertainty_meaning='Observed patch radius only; unbounded identity/surface-switch error remains')
++            result.append(item)
++        self.previous=(s,rows)
++        return result
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ after/src/autonomy/adapters/scenario_bridge.py
+@@ -79,11 +79,20 @@
+     Disposal callbacks must own sensors only, never the borrowed ego/world.
+     """
+     def __init__(self, route, *, wheelbase_m, max_steer_rad,
+-                 ownership=ScenarioOwnership(), requested_speed_mps=None, conflict_config=None):
++                 ownership=ScenarioOwnership(), requested_speed_mps=None, conflict_config=None,
++                 driving_constraint=None):
+         ownership.validate()
+         self.ownership = ownership
+         self._geometry = (wheelbase_m, max_steer_rad)
+         behavior = BehaviorConfig()
++        # R85 offline opt-in; no existing live profile/codec supplies this object.
++        if driving_constraint is not None:
++            from ..intersection_driving import IntersectionDrivingConstraint
++            if type(driving_constraint) is not IntersectionDrivingConstraint or conflict_config is not None:
++                raise ValueError('DRIVING_FEATURE_SCOPE')
++            from dataclasses import replace
++            behavior = replace(behavior, cruise_speed_mps=driving_constraint.cruise)
++        self.driving_constraint = driving_constraint
+         if requested_speed_mps is not None:
+             if (not finite(requested_speed_mps) or requested_speed_mps <= 0
+                     or requested_speed_mps > behavior.cruise_speed_mps):
+@@ -129,7 +138,7 @@
+                 {'state': self.state, 'reason': self.reason, 'applied': False,
+                  'actuation_enabled': False, 'command_is_proposal': True})
+ 
+-    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None):
++    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None, driving=None):
+         # Optional transport gate precedes last_clock, FOLLOW and Controller mutation.
+         if admission is not None:admission.enter_core()
+         if self.state == 'CLOSED':
+@@ -155,6 +164,12 @@
+             if type(self.conflict_constraint) is LocalRestartConstraint:
+                 constraint=self.conflict_constraint.bind_local(conflicts,clock,estimate,local)
+             elif local is not None:raise ValueError('LOCAL_SCOPE_MISMATCH')
++            if (self.driving_constraint is None)!=(driving is None):raise ValueError('DRIVING_SCOPE_MISMATCH')
++            if self.driving_constraint is not None:
++                projected=self.follow.route.project(estimate.ego.position,self.follow.hint)
++                if abs(projected.s-driving.path.sensor_progress_m)>.05:
++                    raise ValueError('DRIVING_SENSOR_ROUTE_PROGRESS')
++                constraint=self.driving_constraint.bind(driving,clock,estimate)
+             stop_only=None
+             if self.conflict_constraint and self.conflict_constraint.continuity is not None:
+                 from ..scenario_continuity import validate_stop_inputs
+@@ -191,7 +206,10 @@
+             if target_constraint is not None:
+                 command, detail = self.follow.step(ego,selection,clock,admission=admission,target_constraint=target_constraint,
+                     **({'stop_only_packet':stop_only_packet} if stop_only_packet is not None else {}))
+-                detail['conflict_constraint']=self.conflict_constraint.details
++                if self.conflict_constraint is not None:
++                    detail['conflict_constraint']=self.conflict_constraint.details
++                if self.driving_constraint is not None:
++                    detail['intersection_driving']=self.driving_constraint.details
+             elif admission is None:
+                 command, detail = self.follow.step(ego, selection, clock)
+             else:
+--- before/tests/test_intersection_driving.py
++++ after/tests/test_intersection_driving.py
+@@ -0,0 +1,191 @@
++"""R85 focused synthetic tests. None is an actual driving/braking claim."""
++from dataclasses import replace
++from types import SimpleNamespace
++import unittest
++
++from autonomy.intersection_driving import (BrakingEnvelope,ObservedPath,DrivingObservation,
++    IntersectionDrivingConstraint,arrival_window,conflict_windows)
++from autonomy.crossing_yield import CrossingTrack,CrossingObservation,ConflictZone
++from autonomy.types import Source,Stamp,Point,Signal,TrafficSignalObservation
++from autonomy.sensor_contract import MeasurementOrigin
++from autonomy.adapters.scenario_bridge import ScenarioCoreBridge
++from autonomy.adapters.intersection_surface_motion import SurfaceMotionProducer
++from autonomy.adapters.intersection_path_observations import RouteDepthProducer
++from autonomy.adapters.restart_depth import DepthFrame
++from test_scenario_bridge import ScenarioBridgeTests
++
++ZONE=ConflictZone('cross','project_world_xy_m',39.,43.,-2.,2.)
++HASH='a'*64
++
++def envelope():return BrakingEnvelope(2.,.1,.25,1.,.3,35/3.6,'SYNTHETIC_ONLY')
++def policy():return IntersectionDrivingConstraint(zone=ZONE,route_sha256=HASH,envelope=envelope(),
++    cruise_mps=22/3.6,conflict_entry_m=39.,conflict_exit_m=43.)
++
++def inputs(frame=20,speed=0.,progress=0.,tracks=(),clear=True,room=60.,green=True):
++    e,s,c=ScenarioBridgeTests().inputs(frame,speed,100.)
++    e=replace(e,ego=replace(e.ego,position=Point(progress,0)))
++    s=replace(s,observation=replace(s.observation,exists=False,on_route=False,gap_m=None,relative_speed_mps=None))
++    stamp=Stamp(Source.SENSOR,c.timestamp_s,c.frame,True)
++    origin=MeasurementOrigin('depth',stamp)
++    path=ObservedPath(origin,HASH,HASH,progress,room,60.,True)
++    signal=TrafficSignalObservation(True,Signal.GREEN if green else Signal.RED,35.-progress,e.ego.stamp)
++    crossing=CrossingObservation('cross','project_world_xy_m',('rgb','radar'),stamp,
++        tuple(replace(t,stamp=stamp) for t in tracks),clear,not clear,'SYNTHETIC_PROOF' if clear else None,8.)
++    return e,s,c,DrivingObservation(path,signal,MeasurementOrigin('rgb',stamp),crossing)
++
++def track(y=0.):return CrossingTrack('sensor-track',41.,y,2.5,1.,0.,2. if y else 0.,.2,Stamp(Source.SENSOR,1.,20,True))
++
++class EnvelopeTests(unittest.TestCase):
++    def test_distance_increases_and_inverse(self):
++        e=envelope();last=0.
++        for speed in (0.,10/3.6,20/3.6,25/3.6,35/3.6):
++            d=e.stopping_distance(speed);self.assertGreater(d,last);last=d
++            self.assertAlmostEqual(speed,e.admissible_speed(d))
++
++    def test_local_two_metres_does_not_allow20(self):
++        self.assertLess(envelope().admissible_speed(2.),20/3.6)
++        self.assertGreater(envelope().stopping_distance(35/3.6),25.)
++
++    def test_no_nonfinite_or_unsupported_speed(self):
++        with self.assertRaises(ValueError):replace(envelope(),deceleration_mps2=float('nan'))
++        with self.assertRaises(ValueError):replace(envelope(),supported_speed_mps=36/3.6)
++        with self.assertRaises(ValueError):replace(envelope(),command_delay_s=.1)
++
++    def test_arrival_overlap_and_noncollision_timing(self):
++        e,s,c,o=inputs(tracks=(track(),))
++        window=arrival_window(30.,40.,6.,.3,1.,8.)
++        self.assertTrue(conflict_windows(ZONE,o.crossing,window,8.)[0]['collision_possible'])
++        crossing=replace(o.crossing,tracks=(replace(track(),y_m=0.,vy_mps=10.),))
++        self.assertFalse(conflict_windows(ZONE,crossing,window,8.)[0]['collision_possible'])
++
++
++class DrivingBridgeTests(unittest.TestCase):
++    def bridge(self,p=None):
++        from autonomy.route import Route
++        b=ScenarioCoreBridge(Route([Point(0,0),Point(150,0)]),wheelbase_m=2.86,max_steer_rad=1.22,driving_constraint=p or policy())
++        b.start();return b
++
++    def test_existing_default_cannot_raise_speed(self):
++        from autonomy.route import Route
++        with self.assertRaises(ValueError):ScenarioCoreBridge(Route([Point(0,0),Point(150,0)]),
++            wheelbase_m=2.86,max_steer_rad=1.22,requested_speed_mps=35/3.6)
++
++    def test_synthetic_approach_yield_resume_passage_single_step(self):
++        b=self.bridge();steps=[];original=b.follow.controller.step
++        def count(*a,**kw):steps.append(a[0].stamp.frame);return original(*a,**kw)
++        b.follow.controller.step=count
++        values=[]
++        for frame in range(20,46):
++            actors=(track(),) if frame==21 else (track(20.),) if frame>21 else ()
++            e,s,c,o=inputs(frame,0.,55. if frame==45 else 0.,actors)
++            command,detail=b.observe(e,s,c,driving=o);values.append(command)
++            self.assertTrue(detail['command_is_proposal']);self.assertFalse(detail['applied'])
++        self.assertEqual(list(range(20,46)),steps)
++        self.assertGreater(values[0].throttle,0.)
++        self.assertEqual(values[1].brake,1.)
++        self.assertGreater(values[-1].throttle,0.)
++        self.assertEqual('POST_INTERSECTION',b.driving_constraint.state)
++
++    def test_missing_actor_is_not_observed_exit(self):
++        b=self.bridge()
++        for frame in range(20,45):
++            e,s,c,o=inputs(frame,tracks=(track(),) if frame==20 else ())
++            command,_=b.observe(e,s,c,driving=o)
++            self.assertEqual(1.,command.brake)
++        self.assertIn('sensor-track',b.driving_constraint.must_exit)
++
++    def test_unknown_space_never_releases(self):
++        b=self.bridge();e,s,c,o=inputs(clear=False)
++        command,_=b.observe(e,s,c,driving=o);self.assertEqual(1.,command.brake)
++        self.assertIn('SPACE_OR_CONFLICT_COVERAGE_UNKNOWN',b.driving_constraint.details['reasons'])
++
++    def test_observed_room_shorter_than_stopping_distance(self):
++        b=self.bridge();e,s,c,o=inputs(speed=20/3.6,room=2.)
++        command,_=b.observe(e,s,c,driving=o);self.assertEqual(1.,command.brake)
++        self.assertIn('OBSERVED_PATH_TOO_SHORT',b.driving_constraint.details['reasons'])
++
++    def test_rgb_red_veto_even_with_clear_space(self):
++        b=self.bridge();e,s,c,o=inputs(green=False)
++        command,_=b.observe(e,s,c,driving=o);self.assertEqual(1.,command.brake)
++
++    def test_stale_then_fresh_stays_fault(self):
++        b=self.bridge();e,s,c,o=inputs()
++        o=replace(o,path=replace(o.path,origin=replace(o.path.origin,stamp=replace(o.path.origin.stamp,frame=19))))
++        command,_=b.observe(e,s,c,driving=o);self.assertEqual(1.,command.brake)
++        e,s,c,o=inputs(21);command,_=b.observe(e,s,c,driving=o)
++        self.assertEqual(1.,command.brake);self.assertIsNotNone(b.driving_constraint.fault)
++
++    def test_gt_or_surface_radial_velocity_rejected(self):
++        for item in (replace(track(),stamp=Stamp(Source.GROUND_TRUTH,1.,20,True)),
++                     replace(track(),velocity_kind='RADAR_RADIAL'),replace(track(),vx_mps=float('nan'))):
++            b=self.bridge();e,s,c,o=inputs();o=replace(o,crossing=replace(o.crossing,tracks=(item,)))
++            command,_=b.observe(e,s,c,driving=o);self.assertEqual(1.,command.brake)
++            self.assertIsNotNone(b.driving_constraint.fault)
++
++    def test_driving_evidence_cannot_enter_old_scope(self):
++        from autonomy.route import Route
++        b=ScenarioCoreBridge(Route([Point(0,0),Point(150,0)]),wheelbase_m=2.86,max_steer_rad=1.22);b.start()
++        e,s,c,o=inputs();command,info=b.observe(e,s,c,driving=o)
++        self.assertEqual('ABORTED',info['state']);self.assertEqual(1.,command.brake)
++
++    def test_reported_progress_must_match_sensor_ego(self):
++        b=self.bridge();e,s,c,o=inputs()
++        o=replace(o,path=replace(o.path,sensor_progress_m=10.))
++        command,info=b.observe(e,s,c,driving=o)
++        self.assertEqual('ABORTED',info['state']);self.assertEqual(1.,command.brake)
++
++
++class SurfaceTests(unittest.TestCase):
++    def packet(self,frame,shift=0.,duplicate=False):
++        from autonomy.scenario_conflict import SurfaceObject,FeatureEvidence,ConflictPacket
++        s=Stamp(Source.SENSOR,frame*.05,frame,True)
++        obj=SurfaceObject(str(frame),0,2,'car',.9,(10.,10.,30.,30.),(0,1,2),
++            ((shift,0.,1.),(shift+.1,0.,1.),(shift,0.1,1.)),(1.,1.,1.),())
++        e=FeatureEvidence('crossing','UNKNOWN','outside',s,(),(obj,obj) if duplicate else (obj,))
++        return ConflictPacket('run','session',123,1,HASH,ZONE,(e,),HASH)
++
++    def test_actual_units_surface_velocity_not_object_exit(self):
++        p=SurfaceMotionProducer();p.observe(self.packet(20));r=p.observe(self.packet(21,.1))[0]
++        self.assertAlmostEqual(2.,r['velocity_mps'][0]);self.assertFalse(r['clearance_authority'])
++        self.assertFalse(r['exit_confirmed'])
++
++    def test_ambiguous_boxes_have_no_velocity(self):
++        p=SurfaceMotionProducer();p.observe(self.packet(20));r=p.observe(self.packet(21,.1,True))
++        self.assertTrue(all(x['velocity_mps'] is None for x in r))
++
++    def test_gap_resets_and_duplicate_rejected(self):
++        p=SurfaceMotionProducer();p.observe(self.packet(20))
++        self.assertIsNone(p.observe(self.packet(25,.1))[0]['velocity_mps'])
++        with self.assertRaises(ValueError):p.observe(self.packet(25,.1))
++
++
++class DepthPathTests(unittest.TestCase):
++    def test_unobserved_long_path_stays_unknown(self):
++        import numpy as np
++        from autonomy.route import Route
++        config=dict(depth_width=640,depth_height=480,depth_fov=120.,depth_xyz=[2.35,0.,3.2],depth_rotation=[-65.,0.,0.])
++        cal={'readback_verified':True,'ego_corners':[[-2.44,-1.,0.],[2.44,1.,1.5]]}
++        p=RouteDepthProducer(Route([Point(0,0),Point(100,0)]),HASH,config,cal)
++        rays=p.depth.rays@p.depth.R.T
++        d=np.where(rays[:,:,2]<-.01,(-.2-3.2)/np.minimum(rays[:,:,2],-.01),999.)
++        packed=np.clip(np.rint(d*(16777215./1000)),0,16777215).astype(np.uint32)
++        rgba=np.stack(((packed>>16)&255,(packed>>8)&255,packed&255,np.full_like(packed,255)),axis=-1).astype('uint8').tobytes()
++        for frame in (20,21,22):
++            e,s,c,o=inputs(frame)
++            dframe=DepthFrame(o.path.origin,640,480,120.,rgba,(2.35,0.,3.2,-65.,0.,0.))
++            proof,detail=p.observe(dframe,e,c,requested_distance_m=30.,pose_verified=True)
++        self.assertTrue(proof.calibration_verified)
++        self.assertGreater(proof.clear_distance_m,1.5)
++        self.assertLess(proof.clear_distance_m,10.)
++        self.assertNotEqual(30.,proof.clear_distance_m)
++
++    def test_missing_pose_readback_cannot_certify(self):
++        from autonomy.route import Route
++        config=dict(depth_width=640,depth_height=480,depth_fov=120.,depth_xyz=[2.35,0.,3.2],depth_rotation=[-65.,0.,0.])
++        p=RouteDepthProducer(Route([Point(0,0),Point(100,0)]),HASH,config,{'readback_verified':True})
++        e,s,c,o=inputs();f=DepthFrame(o.path.origin,640,480,120.,bytes(640*480*4),())
++        proof,_=p.observe(f,e,c,requested_distance_m=30.)
++        self.assertFalse(proof.calibration_verified);self.assertEqual(0.,proof.clear_distance_m)
++
++
++if __name__=='__main__':unittest.main()

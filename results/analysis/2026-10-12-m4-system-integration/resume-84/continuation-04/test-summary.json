@@ -1,0 +1,186 @@
+{
+  "unique_tests": 21,
+  "total_executions": 35,
+  "initial_errors": 2,
+  "final_unique_pass": 21,
+  "records": [
+    {
+      "test": "test_mismatched_frame_and_calibration_never_fabricated",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_obstacle_occlusion_invalid_maxrange_never_clear",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_packed_bytes_units_edges_and_rotation",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_codec_endpoint_real_controller_one_step_release_once_stop",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_fault_boundary_and_malformed_proof_do_not_resume",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_production_xosc_writer_retains_original_and_adds_park",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_red_unknown_missing_cells_current_risk_block_release",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_depth_lease_readback_ownership_close_and_late_callback",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_natural_green_wait_80s_and_npc_40s_are_distinct",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_real_session_codec_core_actuator_readback_ack_and_cleanup",
+      "result": "ok",
+      "log": "focused-tests-01.log"
+    },
+    {
+      "test": "test_complete_missing_depth_rejects_and_latches_after_three_new_frames",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_high_flat_surface_cannot_replace_ground",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_measured_height_and_tilt_not_world_zero",
+      "result": "ERROR",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_mismatched_frame_and_calibration_never_fabricated",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_obstacle_occlusion_invalid_maxrange_never_clear",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_packed_bytes_units_edges_and_rotation",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_required_volume_corners_and_footprint_are_visible_in_candidate",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_risk_before_calibration_cannot_skip_acquire_or_release",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_unstable_models_have_bounded_acquisition",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_depth_lease_readback_ownership_close_and_late_callback",
+      "result": "ok",
+      "log": "focused-tests-02.log"
+    },
+    {
+      "test": "test_complete_missing_depth_rejects_and_latches_after_three_new_frames",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_high_flat_surface_cannot_replace_ground",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_measured_height_and_tilt_not_world_zero",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_mismatched_frame_and_calibration_never_fabricated",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_obstacle_occlusion_invalid_maxrange_never_clear",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_packed_bytes_units_edges_and_rotation",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_required_volume_corners_and_footprint_are_visible_in_candidate",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_risk_before_calibration_cannot_skip_acquire_or_release",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_unstable_models_have_bounded_acquisition",
+      "result": "ok",
+      "log": "focused-tests-03.log"
+    },
+    {
+      "test": "test_production_sensor_read_rejected_calibration_calls_existing_abort",
+      "result": "ERROR",
+      "log": "focused-tests-04.log"
+    },
+    {
+      "test": "test_production_sensor_read_rejected_calibration_calls_existing_abort",
+      "result": "ok",
+      "log": "focused-tests-05.log"
+    },
+    {
+      "test": "test_absent_process_no_signal",
+      "result": "ok",
+      "log": "owner-tests-01.log"
+    },
+    {
+      "test": "test_other_argv_rejected_without_signal",
+      "result": "ok",
+      "log": "owner-tests-01.log"
+    },
+    {
+      "test": "test_owned_full_argv_interrupt_once",
+      "result": "ok",
+      "log": "owner-tests-01.log"
+    },
+    {
+      "test": "test_reused_pid_rejected_without_signal",
+      "result": "ok",
+      "log": "owner-tests-01.log"
+    }
+  ],
+  "prior_record_capacity_checks": "continuation-03/post-actual/test-01.log reused, unchanged1664",
+  "replay_count": 514,
+  "replay_new_actual": false
+}

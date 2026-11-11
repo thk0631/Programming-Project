@@ -1,0 +1,42 @@
+{
+  "modified": [
+    "src/autonomy/m3_follow.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/scenario_endpoint.py",
+    "src/autonomy/scenario_pedestrian.py",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "src/autonomy/adapters/scenario_backend.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_diagnostic.py",
+    "src/autonomy/adapters/scenario_endpoint_runtime.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/adapters/scenario_live3_runtime.py",
+    "src/autonomy/adapters/scenario_observation.py",
+    "src/autonomy/adapters/scenario_pedestrian_trial.py",
+    "src/autonomy/adapters/scenario_preparation.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "scripts/invoke_m4_scenario_session.ps1",
+    "scripts/m4_live3_delivery.py",
+    "scripts/run_m4_scenario.py",
+    "tests/test_f01_recovery.py"
+  ],
+  "new_operating": [
+    "config/scenarios/remote_pedestrian_resume20_v1.json",
+    "src/autonomy/adapters/pedestrian_clearance.py",
+    "src/autonomy/adapters/scenario_pedestrian_resume.py",
+    "src/autonomy/pedestrian_resume.py",
+    "src/autonomy/scenario_pedestrian_resume.py"
+  ],
+  "index_unchanged": true,
+  "baseline_count": 584,
+  "unchanged": 562,
+  "baseline_enumeration_note": "Existing .bash bootstrap was not included in the initial .py/.json/.ps1 snapshot; it was not created or edited by this task.",
+  "new_tests": [
+    "tests/test_f01_resume20.py",
+    "tests/check_f01_resume20.ps1",
+    "tests/check_f01_resume20_handoff.ps1"
+  ]
+}

@@ -1,0 +1,36 @@
+test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type) ... 
+  test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type) (fault='dead') ... FAIL
+  test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type) (fault='world') ... FAIL
+test_shared_parent_world_change_rejected_before_localization (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_parent_world_change_rejected_before_localization) ... FAIL
+
+======================================================================
+FAIL: test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type) (fault='dead')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_sensor_binding_integration.py", line 61, in test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type
+    with self.assertRaises((ValueError, RuntimeError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'RuntimeError'>) not raised
+
+======================================================================
+FAIL: test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type) (fault='world')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_sensor_binding_integration.py", line 61, in test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type
+    with self.assertRaises((ValueError, RuntimeError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'RuntimeError'>) not raised
+
+======================================================================
+FAIL: test_shared_parent_world_change_rejected_before_localization (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_parent_world_change_rejected_before_localization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_sensor_binding_integration.py", line 76, in test_shared_parent_world_change_rejected_before_localization
+    with self.assertRaises((ValueError, RuntimeError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'RuntimeError'>) not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.134s
+
+FAILED (failures=3)

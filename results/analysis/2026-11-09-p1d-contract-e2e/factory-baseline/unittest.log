@@ -1,0 +1,38 @@
+test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) ... 
+  test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='LEFT') ... ERROR
+  test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='RIGHT') ... ERROR
+
+======================================================================
+ERROR: test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='LEFT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 192, in test_factory_to_first_remote_request_both_directions
+    r=Rig(direction,'offline-factory-'+direction.lower())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 130, in __init__
+    self.wire=json.dumps(plan_spec(direction,session));self.plan=restore_plan(self.wire);self.core_plan=restore_plan(self.wire)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 53, in restore_plan
+    policy=d['policy'];policy['hue_bands']=tuple((Signal(s),lo,hi) for s,lo,hi in policy['hue_bands'])
+                                                                                  ~~~~~~^^^^^^^^^^^^^
+KeyError: 'hue_bands'
+
+======================================================================
+ERROR: test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='RIGHT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 192, in test_factory_to_first_remote_request_both_directions
+    r=Rig(direction,'offline-factory-'+direction.lower())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 130, in __init__
+    self.wire=json.dumps(plan_spec(direction,session));self.plan=restore_plan(self.wire);self.core_plan=restore_plan(self.wire)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 53, in restore_plan
+    policy=d['policy'];policy['hue_bands']=tuple((Signal(s),lo,hi) for s,lo,hi in policy['hue_bands'])
+                                                                                  ~~~~~~^^^^^^^^^^^^^
+KeyError: 'hue_bands'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+FAILED (errors=2)

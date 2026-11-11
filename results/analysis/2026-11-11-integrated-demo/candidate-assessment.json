@@ -1,0 +1,519 @@
+{
+  "status": "BLOCKED",
+  "actual": "NOT_RUN",
+  "map": "Town02",
+  "map_sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
+  "route_sha256": "8165b8f1c690928cbc88dfe2c035f12eb4c843c235887cee796fd2eddbe023ba",
+  "length_m": 236.88846138645695,
+  "start_carla_xyz": [
+    8.39908218383789,
+    191.55609130859375,
+    0.0
+  ],
+  "goal_carla_xyz": [
+    135.6593017578125,
+    306.55950927734375,
+    0.0
+  ],
+  "corridor": [
+    [
+      4,
+      -1,
+      -1
+    ],
+    [
+      232,
+      -1,
+      188
+    ],
+    [
+      8,
+      1,
+      -1
+    ],
+    [
+      92,
+      1,
+      76
+    ],
+    [
+      7,
+      1,
+      -1
+    ],
+    [
+      351,
+      1,
+      349
+    ],
+    [
+      19,
+      -1,
+      -1
+    ]
+  ],
+  "waypoint_edges_verified": 6,
+  "sampled_next_connections": 474,
+  "body": {
+    "samples": 475,
+    "minimum_margin_m": 0.5740028380525384,
+    "errors": [],
+    "scope": "HISTORICAL_BBOX_REPOSITIONED_ON_REAL_SAVED_MAP"
+  },
+  "turns": [
+    {
+      "road": 232,
+      "lane": -1,
+      "junction": 188,
+      "begin_m": 26.500002783723016,
+      "end_m": 38.35815545986131,
+      "yaw_change_deg": -89.96879349648948,
+      "direction": "RIGHT"
+    },
+    {
+      "road": 92,
+      "lane": 1,
+      "junction": 76,
+      "begin_m": 67.35815556968461,
+      "end_m": 87.3581709039253,
+      "yaw_change_deg": 0.0,
+      "direction": "STRAIGHT"
+    },
+    {
+      "road": 351,
+      "lane": 1,
+      "junction": 349,
+      "begin_m": 135.8581710871048,
+      "end_m": 153.49464628743658,
+      "yaw_change_deg": 89.9756088256836,
+      "direction": "LEFT"
+    }
+  ],
+  "segments": [
+    {
+      "road": 4,
+      "lane": -1,
+      "junction": -1,
+      "begin_m": 0.0,
+      "end_m": 25.999998916639257,
+      "yaw_change_deg": 0.0
+    },
+    {
+      "road": 232,
+      "lane": -1,
+      "junction": 188,
+      "begin_m": 26.500002783723016,
+      "end_m": 38.35815545986131,
+      "yaw_change_deg": -89.96879349648948
+    },
+    {
+      "road": 8,
+      "lane": 1,
+      "junction": -1,
+      "begin_m": 38.85817072074578,
+      "end_m": 66.85817082671284,
+      "yaw_change_deg": 0.0
+    },
+    {
+      "road": 92,
+      "lane": 1,
+      "junction": 76,
+      "begin_m": 67.35815556968461,
+      "end_m": 87.3581709039253,
+      "yaw_change_deg": 0.0
+    },
+    {
+      "road": 7,
+      "lane": 1,
+      "junction": -1,
+      "begin_m": 87.85814038810807,
+      "end_m": 135.35817108534403,
+      "yaw_change_deg": 0.0
+    },
+    {
+      "road": 351,
+      "lane": 1,
+      "junction": 349,
+      "begin_m": 135.8581710871048,
+      "end_m": 153.49464628743658,
+      "yaw_change_deg": 89.9756088256836
+    },
+    {
+      "road": 19,
+      "lane": -1,
+      "junction": -1,
+      "begin_m": 153.99464631071965,
+      "end_m": 236.88846138645695,
+      "yaw_change_deg": 0.0
+    }
+  ],
+  "signals": [
+    {
+      "identity": "477",
+      "road": 4,
+      "lane": -1,
+      "orientation": "+",
+      "map_approach_candidate": false,
+      "status": "HISTORICAL_STOP_ON_OTHER_LANE_RUNTIME_REBIND_REQUIRED",
+      "historical_records": [],
+      "measured_stops": [
+        {
+          "actor_id": 17,
+          "opendrive_id": "477",
+          "road": 4,
+          "lane": 1,
+          "s": 10.663704681396462,
+          "carla_xyz": [
+            14.064619064331055,
+            187.55868530273438,
+            0.0
+          ],
+          "yaw_deg": 180.02626037597656
+        }
+      ],
+      "route_stops": [],
+      "note": "Orientation is not proof of visibility or absence of interference."
+    },
+    {
+      "identity": "465",
+      "road": 4,
+      "lane": -1,
+      "orientation": "-",
+      "map_approach_candidate": true,
+      "status": "HISTORICAL_STOP_AVAILABLE_LAMP_UNBOUND",
+      "historical_records": [],
+      "measured_stops": [
+        {
+          "actor_id": 8,
+          "opendrive_id": "465",
+          "road": 4,
+          "lane": -1,
+          "s": 20.292133331298846,
+          "carla_xyz": [
+            23.691213607788086,
+            191.5631103515625,
+            0.0
+          ],
+          "yaw_deg": 0.02626265585422516
+        }
+      ],
+      "route_stops": [
+        {
+          "route_progress_m": 15.292133035031267,
+          "record": {
+            "actor_id": 8,
+            "opendrive_id": "465",
+            "road": 4,
+            "lane": -1,
+            "s": 20.292133331298846,
+            "carla_xyz": [
+              23.691213607788086,
+              191.5631103515625,
+              0.0
+            ],
+            "yaw_deg": 0.02626265585422516
+          }
+        }
+      ],
+      "note": "Orientation is not proof of visibility or absence of interference."
+    },
+    {
+      "identity": "461",
+      "road": 8,
+      "lane": 1,
+      "orientation": "+",
+      "map_approach_candidate": true,
+      "status": "HISTORICAL_STOP_LAMP_AVAILABLE_RUNTIME_REBIND_REQUIRED",
+      "historical_records": [
+        {
+          "xodr_id": "461",
+          "actor_id": 44,
+          "group_ids": [
+            42,
+            43,
+            44
+          ],
+          "stop_waypoints": [
+            {
+              "road": 8,
+              "lane": 1,
+              "s": 7.662140731811499,
+              "xyz": [
+                41.8526496887207,
+                -219.92803955078125,
+                0.0
+              ]
+            }
+          ],
+          "lamp_boxes": [
+            [
+              [
+                39.614288330078125,
+                -227.0948028564453,
+                2.114222764968872
+              ],
+              [
+                39.614288330078125,
+                -227.0948028564453,
+                3.3355963230133057
+              ],
+              [
+                39.61428451538086,
+                -226.64402770996094,
+                2.114222764968872
+              ],
+              [
+                39.61428451538086,
+                -226.64402770996094,
+                3.3355963230133057
+              ],
+              [
+                39.33711624145508,
+                -227.0948028564453,
+                2.114222764968872
+              ],
+              [
+                39.33711624145508,
+                -227.0948028564453,
+                3.3355963230133057
+              ],
+              [
+                39.33711242675781,
+                -226.64402770996094,
+                2.114222764968872
+              ],
+              [
+                39.33711242675781,
+                -226.64402770996094,
+                3.3355963230133057
+              ]
+            ]
+          ]
+        }
+      ],
+      "measured_stops": [
+        {
+          "actor_id": 21,
+          "opendrive_id": "461",
+          "road": 8,
+          "lane": 1,
+          "s": 7.662140731811499,
+          "carla_xyz": [
+            41.8526496887207,
+            219.92803955078125,
+            0.0
+          ],
+          "yaw_deg": 89.99503326416016
+        }
+      ],
+      "route_stops": [
+        {
+          "route_progress_m": 59.55275087733342,
+          "record": {
+            "actor_id": 21,
+            "opendrive_id": "461",
+            "road": 8,
+            "lane": 1,
+            "s": 7.662140731811499,
+            "carla_xyz": [
+              41.8526496887207,
+              219.92803955078125,
+              0.0
+            ],
+            "yaw_deg": 89.99503326416016
+          }
+        }
+      ],
+      "note": "Orientation is not proof of visibility or absence of interference."
+    },
+    {
+      "identity": "466",
+      "road": 8,
+      "lane": 1,
+      "orientation": "-",
+      "map_approach_candidate": false,
+      "status": "HISTORICAL_STOP_ON_OTHER_LANE_RUNTIME_REBIND_REQUIRED",
+      "historical_records": [],
+      "measured_stops": [
+        {
+          "actor_id": 9,
+          "opendrive_id": "466",
+          "road": 8,
+          "lane": -1,
+          "s": 16.795991897583026,
+          "carla_xyz": [
+            45.85185623168945,
+            210.79385375976562,
+            0.0
+          ],
+          "yaw_deg": -90.00496673583984
+        }
+      ],
+      "route_stops": [],
+      "note": "Orientation is not proof of visibility or absence of interference."
+    },
+    {
+      "identity": "475",
+      "road": 7,
+      "lane": 1,
+      "orientation": "+",
+      "map_approach_candidate": true,
+      "status": "HISTORICAL_STOP_AVAILABLE_LAMP_UNBOUND",
+      "historical_records": [],
+      "measured_stops": [
+        {
+          "actor_id": 23,
+          "opendrive_id": "475",
+          "road": 7,
+          "lane": 1,
+          "s": 13.769808349609358,
+          "carla_xyz": [
+            41.85805130004883,
+            282.19036865234375,
+            0.0
+          ],
+          "yaw_deg": 89.99503326416016
+        }
+      ],
+      "route_stops": [
+        {
+          "route_progress_m": 121.81508021364039,
+          "record": {
+            "actor_id": 23,
+            "opendrive_id": "475",
+            "road": 7,
+            "lane": 1,
+            "s": 13.769808349609358,
+            "carla_xyz": [
+              41.85805130004883,
+              282.19036865234375,
+              0.0
+            ],
+            "yaw_deg": 89.99503326416016
+          }
+        }
+      ],
+      "note": "Orientation is not proof of visibility or absence of interference."
+    },
+    {
+      "identity": "459",
+      "road": 7,
+      "lane": 1,
+      "orientation": "-",
+      "map_approach_candidate": false,
+      "status": "HISTORICAL_STOP_ON_OTHER_LANE_RUNTIME_REBIND_REQUIRED",
+      "historical_records": [],
+      "measured_stops": [
+        {
+          "actor_id": 19,
+          "opendrive_id": "459",
+          "road": 7,
+          "lane": -1,
+          "s": 36.81208419799807,
+          "carla_xyz": [
+            45.85605239868164,
+            259.1477355957031,
+            0.0
+          ],
+          "yaw_deg": -90.00496673583984
+        }
+      ],
+      "route_stops": [],
+      "note": "Orientation is not proof of visibility or absence of interference."
+    },
+    {
+      "identity": "476",
+      "road": 19,
+      "lane": -1,
+      "orientation": "+",
+      "map_approach_candidate": false,
+      "status": "HISTORICAL_STOP_ON_OTHER_LANE_RUNTIME_REBIND_REQUIRED",
+      "historical_records": [],
+      "measured_stops": [
+        {
+          "actor_id": 22,
+          "opendrive_id": "476",
+          "road": 19,
+          "lane": 1,
+          "s": 11.468084172083811,
+          "carla_xyz": [
+            64.12875366210938,
+            302.5352478027344,
+            0.0
+          ],
+          "yaw_deg": 180.01942443847656
+        }
+      ],
+      "route_stops": [],
+      "note": "Orientation is not proof of visibility or absence of interference."
+    }
+  ],
+  "pedestrian": {
+    "route_progress_m": 200.8884669292866,
+    "center": {
+      "x": 99.65930938720703,
+      "y": 306.54730224609375,
+      "z": 0.5
+    },
+    "start": {
+      "x": 99.65812326285756,
+      "y": 310.04730204510935,
+      "z": 0.5
+    },
+    "end": {
+      "x": 99.66202052857724,
+      "y": 298.54730270548674,
+      "z": 0.5
+    },
+    "action_status": "PLACEMENT_ONLY_NOT_SR_ACTION_BOUND"
+  },
+  "lead": {
+    "segment": {
+      "road": 7,
+      "lane": 1,
+      "junction": -1,
+      "begin_m": 87.85814038810807,
+      "end_m": 135.35817108534403,
+      "yaw_change_deg": 0.0
+    },
+    "status": "STRAIGHT_PLACEMENT_CANDIDATE_NOT_MOVING_LEAD_INTEGRATION"
+  },
+  "target_kmh": 20.0,
+  "caution_kmh": 25.0,
+  "blockers": [
+    "COMBINED_ONE_SHOT_TURN_SIGNAL_LEAD_CODEC_NOT_IMPLEMENTED",
+    "CURRENT_WINDOWS_RESIDUES_AND_DDS_CLEANUP_NOT_VERIFIED",
+    "CURRENT_WORLD_STOP_LAMP_REBIND_REQUIRED",
+    "MISSING_LAMP_BINDING:465",
+    "MISSING_LAMP_BINDING:475",
+    "NPC_MULTI_SEGMENT_ACTION_AND_READBACK_NOT_VALIDATED",
+    "P1E_WHOLE_ROUTE_STRAIGHT_ONLY_CONTRACT"
+  ],
+  "sources": {
+    "registration": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/registered-targets.json",
+      "sha256": "da88c0a49abcfaf141bab3272aec2bcf3f44d7b10d0244d7ef4863d1c7a922a4"
+    },
+    "front": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/front/config.json",
+      "sha256": "e205821e1b8126fa037828d78865d0156d6c528486b68666c16e3044050af817"
+    },
+    "result": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/result.json",
+      "sha256": "b7c173ea6a8272c530506c1da3da0879f58215005ba77c9291b3100d21f10539"
+    },
+    "pre": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/pre.json",
+      "sha256": "bbafd69b5821c646e7418700910c1a0b695ca0f5686576e9b257cc62da18f9be"
+    },
+    "policy": {
+      "path": "config/m3_signal_hsv_temporary.json",
+      "sha256": "fed01b85c31e422a8307cff7401fc759a86e79a0afb781ba1a66fff3deb9111d"
+    },
+    "live10_stops": {
+      "path": "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/endpoint-map-before-actors.json",
+      "sha256": "11e7231b29ce847bb312e2942ec10214a39a1fa955336774fabc8880a7c6870e",
+      "scope": "HISTORICAL_API_NOT_CURRENT_WORLD_NOT_PAINTED_LINE"
+    }
+  }
+}

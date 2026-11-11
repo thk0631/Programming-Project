@@ -1,0 +1,16 @@
+test_distinct_straight_factory_core_and_schema_binding (test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding) ... ERROR
+test_canonical_left_complete_official_flow (test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow) ... ok
+
+======================================================================
+ERROR: test_distinct_straight_factory_core_and_schema_binding (test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_generated_route.py", line 128, in test_distinct_straight_factory_core_and_schema_binding
+    request=r.peer.tracker.request
+            ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'RequestTracker' object has no attribute 'request'
+
+----------------------------------------------------------------------
+Ran 2 tests in 31.570s
+
+FAILED (errors=1)

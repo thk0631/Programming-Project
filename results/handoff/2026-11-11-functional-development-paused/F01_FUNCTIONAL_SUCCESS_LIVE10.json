@@ -1,0 +1,61 @@
+{
+  "development_status": "FUNCTIONAL_DEVELOPMENT_PAUSED",
+  "milestone": "F01_FUNCTIONAL_SUCCESS_LIVE10",
+  "run_id": "m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa",
+  "raw_status_unchanged": "DEBUG_INCOMPLETE",
+  "raw_formal_pass_unchanged": false,
+  "raw_m4_complete_unchanged": false,
+  "actual_functional_evidence": {
+    "status": "F01_RESUME_FUNCTIONAL_OBSERVED",
+    "complete": true,
+    "pre_risk_motion": true,
+    "new_risk": {
+      "clock": {
+        "timestamp_s": 273.0294915139675,
+        "frame": 109392
+      },
+      "sensor_speed_mps": 4.774933182906921,
+      "gt_speed_mps": 4.283827334077632,
+      "pre_motion": true
+    },
+    "physical_speed_decrease": true,
+    "one_second_stop": true,
+    "physical_restart": true,
+    "walker_far_side": true,
+    "destination_hold": true,
+    "errors": [],
+    "formal_pass": false,
+    "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+  },
+  "first_resume_frame": 109631,
+  "one_shot_completion_frame": 109632,
+  "post_completion_rows": 391,
+  "post_completion_pedestrian_held_rows": 0,
+  "progress_m": 79.75085138244445,
+  "max_gt_speed_kmh": 22.18506743393248,
+  "destination_hold_complete_frame": 109985,
+  "post_destination_issue": {
+    "status": "DEFERRED_POST_DESTINATION_CONTROL_ISSUE",
+    "frame": 110023,
+    "reason": "STALE_COMMAND_BEFORE_APPLY",
+    "exact_latency_root_cause": "UNKNOWN",
+    "brake_confirmed": true
+  },
+  "cleanup_issue": {
+    "status": "DEFERRED_CLEANUP_VERIFICATION_ISSUE",
+    "errors": [
+      "EXIT_TIMEOUT",
+      "DDS_CLEANUP_NOT_CONFIRMED"
+    ],
+    "windows_restore": "PASS",
+    "last_wsl_state": "Running",
+    "leak_proven": false,
+    "complete_cleanup_proven": false
+  },
+  "policy_limitation": "After first confirmed resume, all pedestrian-specific stopping, including new or reentering people, is disabled for this single-pedestrian experiment. Independent Depth and control protections remain.",
+  "source": {
+    "path": "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/final-result.json",
+    "sha256": "9ef8a9362336ae7091c3beedd36c8dcde21dc762a663a75f91c312aacd389629",
+    "bytes": 85229
+  }
+}

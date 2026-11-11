@@ -1,0 +1,13 @@
+test_official_sr_factory_selects_endpoint_actuator_sensor_and_session (test_scenario_endpoint_live_entry.EntryTests.test_official_sr_factory_selects_endpoint_actuator_sensor_and_session) ... ok
+test_remote_proposal_next_frame_single_core_no_three_cycle_stop (test_scenario_remote_follow.RemoteFollowTests.test_remote_proposal_next_frame_single_core_no_three_cycle_stop) ... ok
+ConnectedTests (unittest.loader._FailedTest.ConnectedTests) ... ERROR
+
+======================================================================
+ERROR: ConnectedTests (unittest.loader._FailedTest.ConnectedTests)
+----------------------------------------------------------------------
+AttributeError: module 'test_scenario_prepared_endpoint' has no attribute 'ConnectedTests'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.561s
+
+FAILED (errors=1)

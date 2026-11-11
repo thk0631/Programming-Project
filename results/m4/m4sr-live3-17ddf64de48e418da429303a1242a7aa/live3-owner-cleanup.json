@@ -1,0 +1,340 @@
+{
+  "core": {
+    "reason": "OSC_CONTROLLER_RESET",
+    "guard": {
+      "status": "CLOSED",
+      "reason": "scenario Python type mismatch: TrafficSignalObservation",
+      "fault_wall": 333.536529012
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "worker": {
+      "status": "PASS",
+      "exit_code": 0,
+      "errors": []
+    },
+    "errors": []
+  },
+  "context": {
+    "status": "PASS"
+  },
+  "remote_core": {
+    "status": "PASS",
+    "errors": [],
+    "actual": "LIVE_CORE",
+    "pid": 580,
+    "binding": {
+      "run_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+      "session_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+      "world_id": 3490426050707128687,
+      "ego_id": 112,
+      "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+    },
+    "cleanup": {
+      "guard": {
+        "status": "CLOSED",
+        "reason": "SESSION_CLOSED",
+        "fault_wall": 333.675927843
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "core": {
+        "state": "CLOSED",
+        "reason": "SESSION_CLOSED",
+        "sensor_cleanup_errors": [],
+        "scenario_performance": "NOT_EVALUATED",
+        "world_vehicle_cleanup": "EXTERNAL_OWNER_MUST_CONFIRM",
+        "actuation_enabled": false
+      }
+    },
+    "context": {
+      "status": "PASS"
+    },
+    "step_counts": {},
+    "events": [
+      {
+        "event": "startup_begin",
+        "local_s": 331.213108593,
+        "identity": {
+          "binding": {
+            "run_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+            "session_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+            "world_id": 3490426050707128687,
+            "ego_id": 112,
+            "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+          },
+          "role": "core",
+          "case_id": "NOT_SPECIFIED"
+        },
+        "start_s": 331.213072075,
+        "deadline_s": 339.213072075
+      },
+      {
+        "event": "startup_graph_snapshot",
+        "local_s": 331.213362345,
+        "query_start_s": 331.213212256,
+        "query_end_s": 331.213242722,
+        "expected_nodes": [
+          [
+            "scenario_core",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ],
+          [
+            "scenario_peer",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ]
+        ],
+        "expected_count": 2,
+        "raw_nodes": [
+          [
+            "scenario_core",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ],
+          [
+            "scenario_peer",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ]
+        ],
+        "normalized_nodes": [
+          [
+            "scenario_core",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ],
+          [
+            "scenario_peer",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ]
+        ],
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "status": "READY",
+        "predicates": {
+          "query_valid": true,
+          "no_unexpected": true,
+          "no_duplicate": true,
+          "exact_nodes": true,
+          "connection_conflict": false,
+          "connections_complete": true
+        },
+        "query_error": null,
+        "scope": "entire participant-visible graph; no namespace filtering",
+        "connections": {
+          "subscriptions": 1,
+          "publishers": 1,
+          "phase_subscriptions": 1,
+          "phase_publishers": 1
+        },
+        "connections_observed_s": 331.213208909,
+        "identity": {
+          "binding": {
+            "run_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+            "session_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+            "world_id": 3490426050707128687,
+            "ego_id": 112,
+            "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+          },
+          "role": "core",
+          "case_id": "NOT_SPECIFIED"
+        },
+        "owned_children": null,
+        "startup_start_s": 331.213072075,
+        "deadline_s": 339.213072075,
+        "elapsed_s": 0.00017064700000446464,
+        "hello_sent": false,
+        "hello_received": false,
+        "ready_received": false,
+        "phase": "STARTUP"
+      },
+      {
+        "event": "receive",
+        "local_s": 331.228589935,
+        "wire": "{\"binding\":{\"core_config_sha256\":\"d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de\",\"ego_id\":112,\"run_id\":\"m4sr-live3-17ddf64de48e418da429303a1242a7aa\",\"session_id\":\"m4sr-live3-17ddf64de48e418da429303a1242a7aa\",\"world_id\":3490426050707128687},\"kind\":\"HELLO\",\"nonce\":\"b63be2a699234f5db71adf80309f65af\",\"schema\":\"scenario.smoke.readiness.v1\"}",
+        "callback_s": 331.228573645
+      },
+      {
+        "event": "startup_probe_matched",
+        "local_s": 331.229272445,
+        "kind": "HELLO",
+        "received_s": 331.228573645
+      },
+      {
+        "event": "startup_ready_decision",
+        "local_s": 331.229275932,
+        "identity": {
+          "binding": {
+            "run_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+            "session_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+            "world_id": 3490426050707128687,
+            "ego_id": 112,
+            "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+          },
+          "role": "core",
+          "case_id": "NOT_SPECIFIED"
+        },
+        "graph": {
+          "query_start_s": 331.229130932,
+          "query_end_s": 331.229152051,
+          "expected_nodes": [
+            [
+              "scenario_core",
+              "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+            ],
+            [
+              "scenario_peer",
+              "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+            ]
+          ],
+          "expected_count": 2,
+          "raw_nodes": [
+            [
+              "scenario_core",
+              "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+            ],
+            [
+              "scenario_peer",
+              "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+            ]
+          ],
+          "normalized_nodes": [
+            [
+              "scenario_core",
+              "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+            ],
+            [
+              "scenario_peer",
+              "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+            ]
+          ],
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "status": "READY",
+          "predicates": {
+            "query_valid": true,
+            "no_unexpected": true,
+            "no_duplicate": true,
+            "exact_nodes": true,
+            "connection_conflict": false,
+            "connections_complete": true
+          },
+          "query_error": null,
+          "scope": "entire participant-visible graph; no namespace filtering",
+          "connections": {
+            "subscriptions": 1,
+            "publishers": 1,
+            "phase_subscriptions": 1,
+            "phase_publishers": 1
+          },
+          "connections_observed_s": 331.229126534,
+          "identity": {
+            "binding": {
+              "run_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+              "session_id": "m4sr-live3-17ddf64de48e418da429303a1242a7aa",
+              "world_id": 3490426050707128687,
+              "ego_id": 112,
+              "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+            },
+            "role": "core",
+            "case_id": "NOT_SPECIFIED"
+          },
+          "owned_children": null,
+          "startup_start_s": 331.213072075,
+          "deadline_s": 339.213072075,
+          "elapsed_s": 0.01607997600001454,
+          "hello_sent": false,
+          "hello_received": false,
+          "ready_received": false,
+          "phase": "STARTUP"
+        },
+        "start_s": 331.213072075,
+        "deadline_s": 339.213072075,
+        "decision_s": 331.229274208,
+        "probe_matched": true
+      },
+      {
+        "event": "graph_verified",
+        "local_s": 331.229277865,
+        "nodes": [
+          [
+            "scenario_core",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ],
+          [
+            "scenario_peer",
+            "/m4_scenario/s_d547f64d6f9f5dc7be6b384dd2f9e41baf00dc90f315c624b248ccd7316e3468"
+          ]
+        ]
+      },
+      {
+        "event": "graph_ready",
+        "local_s": 331.229278827,
+        "role": "core"
+      },
+      {
+        "event": "ready_reply_queued",
+        "local_s": 331.229301098,
+        "role": "core"
+      },
+      {
+        "event": "publish_start",
+        "local_s": 331.233861502,
+        "wire": "{\"binding\":{\"core_config_sha256\":\"d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de\",\"ego_id\":112,\"run_id\":\"m4sr-live3-17ddf64de48e418da429303a1242a7aa\",\"session_id\":\"m4sr-live3-17ddf64de48e418da429303a1242a7aa\",\"world_id\":3490426050707128687},\"kind\":\"READY\",\"nonce\":\"b63be2a699234f5db71adf80309f65af\",\"schema\":\"scenario.smoke.readiness.v1\"}"
+      },
+      {
+        "event": "publish_end",
+        "local_s": 331.233976046,
+        "wire": "{\"binding\":{\"core_config_sha256\":\"d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de\",\"ego_id\":112,\"run_id\":\"m4sr-live3-17ddf64de48e418da429303a1242a7aa\",\"session_id\":\"m4sr-live3-17ddf64de48e418da429303a1242a7aa\",\"world_id\":3490426050707128687},\"kind\":\"READY\",\"nonce\":\"b63be2a699234f5db71adf80309f65af\",\"schema\":\"scenario.smoke.readiness.v1\"}"
+      },
+      {
+        "event": "publish_return",
+        "local_start_s": 331.23386013,
+        "local_duration_s": 0.00011742800001002252
+      }
+    ],
+    "source_checkpoints": [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 329.770595618,
+        "status": "PASS",
+        "end_s": 331.196052
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 333.68313233,
+        "status": "PASS",
+        "end_s": 335.103178879
+      }
+    ],
+    "stop_lf": true
+  },
+  "errors": [],
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 321.208419004,
+      "status": "PASS",
+      "end_s": 322.626638787
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 336.761941389,
+      "status": "PASS",
+      "end_s": 338.178641089
+    }
+  ],
+  "consumed": {},
+  "ack_count": 2
+}

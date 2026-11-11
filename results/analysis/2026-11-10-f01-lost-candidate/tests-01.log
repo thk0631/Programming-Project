@@ -1,0 +1,42 @@
+test_existing_candidate_association_cases (test_f01_lost_candidate.LostCandidateTests.test_existing_candidate_association_cases) ... ok
+test_known_outside_requires_positive_current_space_and_continuity (test_f01_lost_candidate.LostCandidateTests.test_known_outside_requires_positive_current_space_and_continuity) ... ok
+test_official_flicker_release_through_destination (test_f01_lost_candidate.LostCandidateTests.test_official_flicker_release_through_destination) ... FAIL
+test_official_reentry_and_unknown_stop (test_f01_lost_candidate.LostCandidateTests.test_official_reentry_and_unknown_stop) ... FAIL
+test_official_stale_transport_and_cleanup (test_f01_lost_candidate.LostCandidateTests.test_official_stale_transport_and_cleanup) ... ok
+test_safe_memory_never_clears_new_risk_or_zero_candidates (test_f01_lost_candidate.LostCandidateTests.test_safe_memory_never_clears_new_risk_or_zero_candidates) ... ok
+test_two_safe_and_third_unknown_inside_or_inward_remain_hold (test_f01_lost_candidate.LostCandidateTests.test_two_safe_and_third_unknown_inside_or_inward_remain_hold) ... 
+  test_two_safe_and_third_unknown_inside_or_inward_remain_hold (test_f01_lost_candidate.LostCandidateTests.test_two_safe_and_third_unknown_inside_or_inward_remain_hold) (case='insufficient_margin') ... FAIL
+
+======================================================================
+FAIL: test_official_flicker_release_through_destination (test_f01_lost_candidate.LostCandidateTests.test_official_flicker_release_through_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_lost_candidate.py", line 62, in test_official_flicker_release_through_destination
+    scene.ResumeTests('test_command_driven_cross_stop_clear_resume_destination').test_command_driven_cross_stop_clear_resume_destination()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_resume20.py", line 291, in test_command_driven_cross_stop_clear_resume_destination
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:ValueError:scenario diagnostics must be finite JSON values', 'clock': {'timestamp_s': 2.2, 'frame': 44}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 0.050000000000000266} is not None : {'reason': 'SAFETY_ABORT:ValueError:scenario diagnostics must be finite JSON values', 'clock': {'timestamp_s': 2.2, 'frame': 44}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 0.050000000000000266}
+
+======================================================================
+FAIL: test_official_reentry_and_unknown_stop (test_f01_lost_candidate.LostCandidateTests.test_official_reentry_and_unknown_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_lost_candidate.py", line 69, in test_official_reentry_and_unknown_stop
+    prior.PathRiskTests('test_operating_multiple_one_risk_then_clear_reentry').test_operating_multiple_one_risk_then_clear_reentry()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_path_risk.py", line 114, in test_operating_multiple_one_risk_then_clear_reentry
+    self.assertTrue(owner.risk_seen);self.assertFalse(owner.released)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_two_safe_and_third_unknown_inside_or_inward_remain_hold (test_f01_lost_candidate.LostCandidateTests.test_two_safe_and_third_unknown_inside_or_inward_remain_hold) (case='insufficient_margin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_lost_candidate.py", line 49, in test_two_safe_and_third_unknown_inside_or_inward_remain_hold
+    self.assertFalse(p.observe(clear(prior.env(0,4),prior.env(1,-7)),i*.05,20.,80.))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 7 tests in 50.920s
+
+FAILED (failures=3)

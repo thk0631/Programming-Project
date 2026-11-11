@@ -1,0 +1,35 @@
+test_bad_parent_world_session_source_stale_duplicate (test_f01_official_flow.OfficialTests.test_bad_parent_world_session_source_stale_duplicate) ... ok
+test_complete (test_f01_official_flow.OfficialTests.test_complete) ... ok
+test_duplicate_request_and_forged_release_do_not_apply (test_f01_official_flow.OfficialTests.test_duplicate_request_and_forged_release_do_not_apply) ... ok
+test_missing_or_late_dds_response (test_f01_official_flow.OfficialTests.test_missing_or_late_dds_response) ... ok
+test_old_session_and_world_packets (test_f01_official_flow.OfficialTests.test_old_session_and_world_packets) ... ok
+test_readback_failure (test_f01_official_flow.OfficialTests.test_readback_failure) ... ok
+test_last_valid_evidence_survives_invalid_then_loss (test_f01_reachable_memory.ReachableMemoryTests.test_last_valid_evidence_survives_invalid_then_loss) ... ok
+test_conditional_growth_not_frozen_position_or_timeout_clear (test_f01_reachable_memory.ReachableMemoryTests.test_conditional_growth_not_frozen_position_or_timeout_clear) ... ok
+test_third_unknown_inside_inward_and_short_depth (test_f01_reachable_memory.ReachableMemoryTests.test_third_unknown_inside_inward_and_short_depth) ... ok
+test_known_observation_association_and_source_json (test_f01_reachable_memory.ReachableMemoryTests.test_known_observation_association_and_source_json) ... ok
+test_common_preparation_without_npc_gate_unchanged (test_f01_geometry_preparation.GeometryTests.test_common_preparation_without_npc_gate_unchanged) ... ok
+test_invalid_geometry_brakes_through_existing_owner_before_record_io (test_f01_geometry_preparation.GeometryTests.test_invalid_geometry_brakes_through_existing_owner_before_record_io) ... ok
+test_nonfinite_bad_road_height_gap_and_binding_fail_closed (test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed) ... ok
+test_npc_pending_uses_existing_timeout_and_hold (test_f01_geometry_preparation.GeometryTests.test_npc_pending_uses_existing_timeout_and_hold) ... ok
+test_road_relative_height_and_bbox_origin (test_f01_geometry_preparation.GeometryTests.test_road_relative_height_and_bbox_origin) ... ok
+test_settling_to_official_sensor_core_controller_readback_end (test_f01_geometry_preparation.GeometryTests.test_settling_to_official_sensor_core_controller_readback_end) ... ERROR
+test_saved_33_and_first_15_actual_commands (test_f01_recovery.RecoveryTests.test_saved_33_and_first_15_actual_commands) ... ok
+test_map_bbox_crossing_signals_and_schema (test_f01_road19.Road19Tests.test_map_bbox_crossing_signals_and_schema) ... ok
+test_signal_intrusion_missing_and_old_road_rejected (test_f01_road19.Road19Tests.test_signal_intrusion_missing_and_old_road_rejected) ... ok
+test_active_server_loss_never_confirms_brake (test_f01_road19.Road19Tests.test_active_server_loss_never_confirms_brake) ... ok
+
+======================================================================
+ERROR: test_settling_to_official_sensor_core_controller_readback_end (test_f01_geometry_preparation.GeometryTests.test_settling_to_official_sensor_core_controller_readback_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_geometry_preparation.py", line 41, in test_settling_to_official_sensor_core_controller_readback_end
+    folder=Path(os.environ['ROUTE_BINDING_EVIDENCE'])/'settling-e2e'
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 714, in __getitem__
+KeyError: 'ROUTE_BINDING_EVIDENCE'
+
+----------------------------------------------------------------------
+Ran 20 tests in 44.168s
+
+FAILED (errors=1)

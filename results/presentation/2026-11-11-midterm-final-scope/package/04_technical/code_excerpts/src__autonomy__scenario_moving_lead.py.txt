@@ -1,0 +1,149 @@
+SOURCE: src/autonomy/scenario_moving_lead.py
+SOURCE_SHA256: 8f8dfdc150fca7b55342b106c5464655f816aecd40c36e19ea1b85d6c5fc4dd9
+SOURCE_LINES: 141
+SELECTED_LINES: 1-141
+PURPOSE: 직선 선행차 상태관리
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """P1E straight moving-lead opt-in. Existing v1 lead wire, no actuator or GT.
+0002: 
+0003: This is normal yield-state memory, not object tracking or fault recovery.
+0004: Frame-local bbox indices are deliberately never used as persistent identity.
+0005: """
+0006: from dataclasses import dataclass, replace
+0007: import hashlib
+0008: import json
+0009: import math
+0010: from pathlib import Path
+0011: 
+0012: from .behavior import BehaviorConfig
+0013: from .m3_follow import lead_input_error
+0014: 
+0015: PROFILE = 'remote_straight_moving_lead_v1'
+0016: CONFIG = 'config/scenarios/remote_straight_moving_lead_v1.json'
+0017: LIVE_CONFIG = 'config/scenarios/remote_straight_moving_lead_live10_v1.json'
+0018: SCOPE = 'REMOTE_MOVING_LEAD_LIMITED'
+0019: LIVE_CYCLES = 601
+0020: 
+0021: 
+0022: @dataclass(frozen=True)
+0023: class MovingLeadPlan:
+0024:     route: object
+0025:     layout: dict
+0026:     config: dict
+0027:     sha256: str
+0028:     signal_plan: object = None
+0029: 
+0030:     def verify_binding(self, binding):
+0031:         if binding.core_config_sha256 != self.sha256:
+0032:             raise ValueError('MOVING_LEAD_PLAN_BINDING')
+0033: 
+0034: 
+0035: def load_moving_lead(root, *, signal_plan=None, live=False):
+0036:     from .adapters.scenario_bridge import load_stationary_lead_layout
+0037:     root = Path(root)
+0038:     payload = (root / CONFIG).read_bytes()
+0039:     config = json.loads(payload)
+0040:     expected = dict(profile=PROFILE, default_enabled=False, actual_enabled=False,
+0041:         requested_speed_mps=20/3.6, lead_max_speed_mps=10/3.6,
+0042:         scene_owner='scenario_runner', window_s=18.,
+0043:         stages=[dict(after_follow_active_s=t, speed_mps=s) for t,s in
+0044:                 ((0.,2.),(4.,.5),(7.,0.),(10.,1.5))])
+0045:     if config != expected:
+0046:         raise ValueError('MOVING_LEAD_OFFLINE_CONFIG')
+0047:     if live:
+0048:         live_bytes=(root/LIVE_CONFIG).read_bytes();trial=json.loads(live_bytes)
+0049:         if trial!=dict(profile=PROFILE,requested_speed_mps=10/3.6,window_s=30.,restart_after_active_s=12.):
+0050:             raise ValueError('MOVING_LEAD_LIVE_TRIAL_CONFIG')
+0051:         if signal_plan is not None:raise ValueError('MOVING_LEAD_LIVE_SIGNAL_NOT_SELECTED')
+0052:         config={**config,'actual_enabled':True,'requested_speed_mps':trial['requested_speed_mps'],
+0053:             'window_s':trial['window_s'],'stages':[dict(v) for v in config['stages']]}
+0054:         config['stages'][-1]['after_follow_active_s']=trial['restart_after_active_s']
+0055:         payload+=live_bytes
+0056:     layout, route = load_stationary_lead_layout(root)
+0057:     headings = [math.atan2(b.y_m-a.y_m,b.x_m-a.x_m)
+0058:                 for a,b in zip(route.points,route.points[1:])]
+0059:     if not headings or any(abs(math.atan2(math.sin(h-headings[0]),math.cos(h-headings[0])))>.01 for h in headings):
+0060:         raise ValueError('MOVING_LEAD_STRAIGHT_ROUTE_ONLY')
+0061:     if signal_plan is not None:
+0062:         if signal_plan.route.points != route.points:raise ValueError('MOVING_LEAD_SIGNAL_ROUTE')
+0063:         route = signal_plan.route
+0064:     digest = hashlib.sha256(payload + (root/'config/scenarios/m4_town02_stationary_lead.json').read_bytes()
+0065:         + (root/layout['route_file']).read_bytes()
+0066:         + (signal_plan.sha256.encode() if signal_plan is not None else b'')).hexdigest()
+0067:     return MovingLeadPlan(route,layout,config,digest,signal_plan)
+0068: 
+0069: 
+0070: class MovingLeadHold:
+0071:     def __init__(self):
+0072:         self.last = None
+0073:         self.ids = None
+0074:         self.holding = False
+0075:         self.departures = 0
+0076: 
+0077:     def bind(self, estimate, selection, clock):
+0078:         from .ros2_contract import _scenario_selection
+0079:         _scenario_selection(selection,clock)  # strict existing vehicle/lineage/finite support contract
+0080:         if lead_input_error(selection,clock):raise ValueError('MOVING_LEAD_INVALID_INPUT')
+0081:         obs = selection.observation
+0082:         diag = selection.diagnostics
+0083:         if min(diag['supporting_point_count'],diag['velocity_supporting_point_count']) < 6:
+0084:             raise ValueError('MOVING_LEAD_RADAR_SUPPORT')
+0085:         ids = tuple(o.sensor_id for o in selection.evidence.origins)
+0086:         if self.ids is not None and ids != self.ids:raise ValueError('MOVING_LEAD_SENSOR_IDENTITY')
+0087:         self.ids = ids
+0088:         key = (obs.stamp.frame,obs.stamp.timestamp_s)
+0089:         if self.last is not None and (key[0]<self.last[0][0] or key[1]<self.last[0][1]):
+0090:             raise ValueError('MOVING_LEAD_OBSERVATION_REGRESSION')
+0091:         new = self.last is None or key != self.last[0]
+0092:         if new and self.last is not None and (key[0]<=self.last[0][0] or key[1]<=self.last[0][1]):
+0093:             raise ValueError('MOVING_LEAD_FRAME_TIME_INCONSISTENT')
+0094:         if not new and selection != self.last[1]:raise ValueError('MOVING_LEAD_RELABELED_OBSERVATION')
+0095:         cfg=BehaviorConfig()
+0096:         gap = cfg.standstill_gap_m
+0097:         lead_speed=max(0.,estimate.ego.speed_mps+obs.relative_speed_mps)
+0098:         if (obs.gap_m <= gap or (key==(clock.frame,clock.timestamp_s) and
+0099:                 estimate.ego.speed_mps<=.2 and lead_speed<=.2 and
+0100:                 (obs.gap_m-gap)/cfg.time_headway_s<=.2)):
+0101:             self.holding=True
+0102:         elif self.holding and new and key==(clock.frame,clock.timestamp_s) and estimate.ego.speed_mps+obs.relative_speed_mps>.2:
+0103:             self.holding=False
+0104:             self.departures+=1
+0105:         self.last=(key,selection)
+0106:         hold=self.holding
+0107:         def constrain(target):
+0108:             return replace(target,speed_mps=0.,stop_required=True,
+0109:                 reasons=target.reasons+('moving_lead_wait_fresh_departure',)) if hold else target
+0110:         return constrain
+0111: 
+0112: 
+0113: def create_moving_lead_bridge(plan):
+0114:     from .adapters.scenario_bridge import ScenarioCoreBridge
+0115:     return ScenarioCoreBridge(plan.route,wheelbase_m=plan.layout['wheelbase_m'],
+0116:         max_steer_rad=plan.layout['max_steer_rad'],requested_speed_mps=plan.config['requested_speed_mps'],
+0117:         signal_plan=plan.signal_plan,moving_lead_plan=plan)
+0118: 
+0119: 
+0120: def require_authority(plan,guard,binding,role):
+0121:     """Existing sealed owner only; no TestWorld authority can enable this trial."""
+0122:     plan.verify_binding(binding)
+0123:     authority=getattr(guard,'phase_live_authority',None)
+0124:     if authority is None:
+0125:         if plan.config['actual_enabled'] or not guard.offline_only or getattr(guard,'phase_test_authority',None) is not None:
+0126:             raise ValueError('MOVING_LEAD_ACTUAL_DISABLED')
+0127:         return
+0128:     from .adapters.scenario_live3_authority import require
+0129:     require(authority,binding,role)
+0130:     if (authority.approval['phase_brake_profile']!=PROFILE or authority.approval['requested_speed_kmh']!=10
+0131:             or not plan.config['actual_enabled'] or plan.sha256!=load_moving_lead(authority.root,live=True).sha256):
+0132:         raise ValueError('MOVING_LEAD_LIVE_SCOPE')
+0133: 
+0134: 
+0135: def require_scope(world,phase,plan):
+0136:     authority=getattr(phase.guard,'phase_live_authority',None)
+0137:     if authority is None:
+0138:         from .scenario_endpoint import require_offline
+0139:         require_offline(world,phase)
+0140:     else:authority.world(world)
+0141:     require_authority(plan,phase.guard,phase.binding,'peer')

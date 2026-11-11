@@ -1,0 +1,175 @@
+SOURCE: src/autonomy/adapters/scenario_sensors.py
+SOURCE_SHA256: 06b26b2859548d14b7af11a2e29fd30fffc8b34d0771940dab59b166321814bd
+SOURCE_LINES: 666
+SELECTED_LINES: 32-115,168-200,249-292
+PURPOSE: 센서 callback/생산기 및 F01 매 frame 선택
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0032: class FrontPipeline:
+0033:     """Reuse M3 packet/startup/association/selection; bounded synchronous handoff.
+0034: 
+0035:     backend is the existing DetectorBackend contract (may be a separate M3
+0036:     process). This class contains no ML imports and no GT/actor data input.
+0037:     Caller owns backend timeout and cleanup. Live latency remains NOT_RUN.
+0038:     """
+0039:     def __init__(self, session, configs, backend, route, corners, lane_half_width=2., *, conflict_observer=None, restart_observer=None, record_capacity=256):
+0040:         self.camera,self.radar=configs
+0041:         self.backend,self.route,self.corners=backend,route,corners
+0042:         self.lane_half_width=lane_half_width
+0043:         self.startup=RadarStartupCollector(session,*configs,HistoryPolicy(16,16,128,1280*720*4,256))
+0044:         self.association=RadarCameraShadow(session,*configs,record_capacity=record_capacity)
+0045:         self.policy=CandidatePolicy('B3B4-collection-0.05-NOT-production',
+0046:             tuple((n,'VEHICLE') for n in ('car','motorcycle','bus','truck')),.05,'RGB',1280*720*4,300)
+0047:         self.latest=None;self.count=0
+0048:         # Explicit future M3 opt-in only; all actual M4 callers keep None.
+0049:         self.conflict_observer=conflict_observer
+0050:         self.restart_observer=restart_observer
+0051:         self.restart_observation=None
+0052:         self.conflict_packet=None;self.conflict_binding=None;self.conflict_config=None
+0053: 
+0054:     def _conflict_detail(self, detection, radar, estimate, clock, rgb=None):
+0055:         if self.conflict_observer is None:return {}
+0056:         if detection is None:
+0057:             # Intentional stride2 skip: retain original RGB AND radar evidence.
+0058:             # Reuse never advances producer continuity or claims an object exit.
+0059:             return {'conflict_observations':{k:asdict(v) for k,v in self.conflict_observer.last_evidence.items()},
+0060:                     'conflict_reused':True}
+0061:         normalization={}
+0062:         if getattr(self,'resume_person_selection',False):
+0063:             from .pedestrian_clearance import normalize_persons
+0064:             detection,normalization=normalize_persons(detection)
+0065:         self.conflict_observer.collect(detection,radar,estimate,clock)
+0066:         if getattr(self,'conflict_binding',None) is not None:
+0067:             from ..scenario_conflict import make_packet
+0068:             current=make_packet(self.conflict_binding,self.conflict_config,
+0069:                 self.conflict_observer.last_evidence,hashlib.sha256(rgb.payload).hexdigest())
+0070:             if getattr(self,'continuity_enabled',False):
+0071:                 from ..scenario_continuity import make_moving_packet
+0072:                 current=make_moving_packet(self.conflict_packet,current)
+0073:             self.conflict_packet=current
+0074:         return {'conflict_observations':{k:asdict(v) for k,v in self.conflict_observer.last_evidence.items()},
+0075:                 **({'person_normalization':normalization} if normalization else {})}
+0076: 
+0077:     def update(self, rgb, radar, estimate, clock, *, phase_wait=None):
+0078:         if phase_wait:phase_wait.check()
+0079:         validity=self.startup.push(radar,clock=clock)
+0080:         self.association.retain(radar,validity.radar_velocity,clock=clock)
+0081:         self.startup.push(rgb,clock=clock)
+0082:         self.count+=1
+0083:         if estimate.status!='READY':return None,{'status':'EGO_INITIALIZING'}
+0084:         # First READY input is processed, then every other frame (existing stride2).
+0085:         if self.count % 2 and self.latest is not None and not getattr(self,'force_each_frame',False):
+0086:             restart_detail=self._restart_detail(rgb,radar,estimate,clock,None)
+0087:             return self.latest,{'status':'REUSED_ORIGINAL_OBSERVATION',**restart_detail,
+0088:                 **self._conflict_detail(None,radar,estimate,clock)}
+0089:         backend=self.backend
+0090:         if phase_wait:
+0091:             # Only the wait-side API changes, never image/preprocessing/model.
+0092:             from .scenario_phase import PhaseDetectorWait
+0093:             backend=PhaseDetectorWait(backend,phase_wait)
+0094:         detection=detect_candidates(rgb,self.camera,backend,self.policy,clock=clock)
+0095:         self.current_detection=detection
+0096:         if phase_wait:phase_wait.check()
+0097:         if detection.status!='SUCCESS':raise RuntimeError('DETECTOR:'+str(detection.failure_reason))
+0098:         self.association.consume((SimpleNamespace(detection=detection,
+0099:             age_frames_at_publication=0,age_simulation_s_at_publication=0.),))
+0100:         row=self.association.records()[-1]
+0101:         camera=MeasurementOrigin(row['camera_sensor_id'],Stamp(Source.SENSOR,row['camera_timestamp_s'],row['camera_frame'],True))
+0102:         radar_origin=MeasurementOrigin(row['radar_sensor_id'],Stamp(Source.SENSOR,row['radar_timestamp_s'],row['radar_frame'],True))
+0103:         v=row['radar_velocity_validity']
+0104:         packet=SensorLeadFrame(camera,radar_origin,
+0105:             tuple(LeadCandidate(c['raw_detection_index'],'VEHICLE',c['confidence'],tuple(c['bbox_xyxy_px'])) for c in row['candidates']),
+0106:             tuple(LeadPoint(tuple(p['radar_local_xyz_m']),p['raw']['velocity_mps'],tuple(p['candidate_indices']),p['status']=='AMBIGUOUS') for p in row['points']),
+0107:             all(v.get(k) is True for k in ('startup_eligible','raw_packet_valid','raw_velocity_field_valid')) and v['stamp']['valid'] is True,
+0108:             row['reason'] if row['status']!='SUCCESS' else None)
+0109:         self.latest=select_lead(packet,estimate.ego,self.route,self.radar.mounting,self.corners,
+0110:             lane_half_width_m=self.lane_half_width,clock=clock,max_age_s=.25,minimum_support=6)
+0111:         return self.latest,{'association':row,'detection':asdict(detection),'selection':asdict(self.latest),
+0112:             **self._restart_detail(rgb,radar,estimate,clock,detection),
+0113:             **self._conflict_detail(detection,radar,estimate,clock,rgb)}
+0114: 
+0115:     def _restart_detail(self,rgb,radar,estimate,clock,detection):
+
+[... selected range ...]
+
+0168:         self.callbacks={kind:{'count':0,'last':None} for kind in ('gnss','imu','rgb','radar')}
+0169:         self.lifecycle=LifecycleJournal(self.folder)
+0170:         snapshot=world.get_snapshot()
+0171:         self.start_clock=SimulationClock(snapshot.timestamp.elapsed_seconds,snapshot.frame)
+0172:         try:
+0173:             self._validate_lease_identity()
+0174:             road_map=world.get_map()
+0175:             geo=MapGeoReference.from_opendrive(road_map.to_opendrive(),map_id=road_map.name,projection=PROFILE)
+0176:             self.provider=SensorEgoProvider(geo,PlanarMount(),TimingPolicy(.1,.1))
+0177:             self.tap=ControlTap(self.folder/'localization',self.provider)
+0178:             corners=[(v.x,v.y,v.z) for v in ego.bounding_box.get_local_vertices()]
+0179:             specs=front_specs(corners)
+0180:             if self.driving:specs['radar'][1]['horizontal_fov']='90'
+0181:             self.sensor_manifest=[];configs=[]
+0182:             for kind,name in [('gnss','sensor.other.gnss'),('imu','sensor.other.imu'),('rgb','sensor.camera.rgb'),('radar','sensor.other.radar')]:
+0183:                 xyz,attrs=((0.,0.,0.),attributes('N0',kind,2042)) if kind in ('gnss','imu') else specs[kind]
+0184:                 bp=world.get_blueprint_library().find(name)
+0185:                 for key,value in attrs.items():
+0186:                     if not bp.has_attribute(key):raise RuntimeError('UNSUPPORTED_SENSOR_ATTRIBUTE:'+key)
+0187:                     bp.set_attribute(key,value)
+0188:                 sensor=world.spawn_actor(bp,carla_api.Transform(carla_api.Location(x=xyz[0],y=xyz[1],z=xyz[2])),attach_to=ego)
+0189:                 self.owned.append(sensor)  # Register before checks/listen can fail.
+0190:                 if sensor.parent is None or sensor.parent.id!=ego.id or sensor.type_id!=name:
+0191:                     raise RuntimeError('SENSOR_PARENT_MISMATCH')
+0192:                 if (type(sensor.id) is not int or sensor.id<=0 or not sensor.is_alive
+0193:                         or sensor.get_world().id!=world.id or sensor.parent.get_world().id!=world.id
+0194:                         or len({s.id for s in self.owned})!=len(self.owned)):
+0195:                     raise ValueError('COMMON_SENSOR_IDENTITY_OR_DUPLICATE')
+0196:                 for key,value in attrs.items():
+0197:                     if key not in sensor.attributes or abs(float(sensor.attributes[key])-float(value))>1e-6:
+0198:                         raise RuntimeError('ACTUAL_SENSOR_ATTRIBUTE_MISMATCH:'+key)
+0199:                 self.sensor_manifest.append({'kind':kind,'id':sensor.id,'parent_id':ego.id,'attributes':dict(sensor.attributes),'mount_xyz':xyz})
+0200:                 if kind in ('gnss','imu'):
+
+[... selected range ...]
+
+0249:             if prepared_route is not None and prepared_route.config.get('f01'):
+0250:                 from ..scenario_pedestrian import config
+0251:                 from ..crossing_yield import ConflictZone
+0252:                 from .conflict_observations import ConflictObservationAdapter
+0253:                 cfg=config(prepared_route);phase=world.phase_contract;zone=ConflictZone(**cfg['zone'])
+0254:                 self.front.conflict_observer=ConflictObservationAdapter(*configs,zones={'crossing':zone,'pedestrian':zone},max_age_s=.1,geometry_evidence=cfg['sha256'],bounded_wire=True)
+0255:                 self.front.conflict_config=cfg;self.front.conflict_binding=phase.binding
+0256:                 if self.resume20:
+0257:                     self.front.resume_person_selection=True
+0258:                     self.front.force_each_frame=True
+0259:                     self._setup_resume_depth(prepared_route)
+0260:             from ..scenario_conflict import PROFILE as CONFLICT_PROFILE,load_config
+0261:             phase=getattr(world,'phase_contract',None)
+0262:             if phase is not None and phase.guard.profile in (CONFLICT_PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+0263:                 from .conflict_observations import ConflictObservationAdapter
+0264:                 from ..crossing_yield import ConflictZone
+0265:                 cfg=load_config(project_root,'intersection_crossing_stop_v1' if phase.guard.profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1') else phase.guard.profile);zone=ConflictZone(**cfg['zone'])
+0266:                 self.front.conflict_observer=ConflictObservationAdapter(*configs,
+0267:                     zones={'crossing':zone,'pedestrian':zone},max_age_s=cfg['max_age_s'],
+0268:                     geometry_evidence=cfg['sha256'])
+0269:                 self.front.conflict_config=cfg;self.front.conflict_binding=phase.binding
+0270:                 if self.resume20:
+0271:                     self.front.force_each_frame=True
+0272:                     self._setup_resume_depth(prepared_route)
+0273:                 self.front.continuity_enabled=phase.guard.profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+0274:             if phase is not None and phase.guard.profile=='intersection_local_depth_restart_v1':
+0275:                 self._setup_depth(project_root,session_id,configs)
+0276:             if self.driving:
+0277:                 from ..scenario_driving import load,conflict_config
+0278:                 from .conflict_observations import ConflictObservationAdapter
+0279:                 from .intersection_object_tracks import BodyPrior,BoundedObjectProducer
+0280:                 from ..crossing_yield import ConflictZone
+0281:                 cfg=conflict_config(project_root);c=load(project_root);zone=ConflictZone(**cfg['zone'])
+0282:                 self.front.conflict_observer=ConflictObservationAdapter(*configs,zones={'crossing':zone,'pedestrian':zone},
+0283:                     max_age_s=.1,geometry_evidence=cfg['sha256'])
+0284:                 self.front.conflict_config=cfg;self.front.conflict_binding=phase.binding
+0285:                 if self.resume20:
+0286:                     self.front.force_each_frame=True
+0287:                     self._setup_resume_depth(prepared_route)
+0288:                 self.front.continuity_enabled=True
+0289:                 self.driving_objects=BoundedObjectProducer(zone,BodyPrior(c['body_diameter_bound_m'],c['maximum_speed_mps'],.25,cfg['sha256']),
+0290:                     c['npc_route'],width=configs[0].spec.width,height=configs[0].spec.height)
+0291:                 self.driving_route=route
+0292:                 self._setup_depth(project_root,session_id,configs)

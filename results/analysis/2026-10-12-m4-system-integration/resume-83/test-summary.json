@@ -1,0 +1,223 @@
+{
+  "actual_test_retries": 0,
+  "preactual_python_unique": 20,
+  "preactual_latest_pass": 20,
+  "preactual_invocations": 9,
+  "reported_executions": 27,
+  "attempts": [
+    {
+      "path": "test-01.log",
+      "reported_count": 10,
+      "passed": true,
+      "status": "PASS",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.ApproachTests.test_actual_stop_waypoint_missing_or_downstream_design_block",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_forged_reply_cannot_label_risk_as_approach",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_initial_geometry_and_connected_map_no_client",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_old_v3_unknown_still_full_brake",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_room_speed_heading_veto_remote",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_scope_old_profiles_unmodified",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_unknown_stop_and_boundary_stop_not_success",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_v3_cannot_open_new_core_and_v4_cannot_open_old_core",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_xosc_actual_writer_no_duplicate_actions_original_unchanged",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "path": "test-02.log",
+      "reported_count": 1,
+      "passed": false,
+      "status": "FAILED_OR_ERROR",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart",
+          "result": "ERROR"
+        }
+      ]
+    },
+    {
+      "path": "test-03.log",
+      "reported_count": 1,
+      "passed": false,
+      "status": "FAILED_OR_ERROR",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart",
+          "result": "ERROR"
+        }
+      ]
+    },
+    {
+      "path": "test-04.log",
+      "reported_count": 1,
+      "passed": false,
+      "status": "FAILED_OR_ERROR",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart",
+          "result": "FAIL"
+        }
+      ]
+    },
+    {
+      "path": "test-05.log",
+      "reported_count": 1,
+      "passed": true,
+      "status": "PASS",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "path": "test-06.log",
+      "reported_count": 9,
+      "passed": true,
+      "status": "PASS",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.ApproachTests.test_independent_red_signal_boundary_and_speed_veto",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_stale_and_missing_stop_no_acceleration",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_approach.ApproachTests.test_approach_termination_requires_ego_risk_stop_even_after_npc_exit",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_intersection.IntersectionTests.test_runtime_xosc_reuses_proven_sr_control_not_broken_route_action",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_intersection.IntersectionTests.test_full_traversal_and_after_entry_sensor_evidence_required",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_conflict_stop.ConflictCodecTests.test_unknown_and_stale_evidence_stop_without_clear",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_live3_execution.LivePathTests.test_wrong_reply_binding",
+          "result": "ok"
+        },
+        {
+          "test": "test_scenario_live3_execution.LivePathTests.test_duplicate_reply_no_second_consumption",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "path": "test-07.log",
+      "reported_count": 2,
+      "passed": false,
+      "status": "FAILED_OR_ERROR",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.ApproachTests.test_unknown_stop_and_boundary_stop_not_success",
+          "result": "ok"
+        },
+        {
+          "test": "unittest.loader._FailedTest.test_actual_owner_classes_dds_double_core_apply_readback_no_restart",
+          "result": "ERROR"
+        }
+      ]
+    },
+    {
+      "path": "test-08.log",
+      "reported_count": 1,
+      "passed": false,
+      "status": "FAILED_OR_ERROR",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart",
+          "result": "ERROR"
+        }
+      ]
+    },
+    {
+      "path": "test-09.log",
+      "reported_count": 1,
+      "passed": true,
+      "status": "PASS",
+      "outcomes": [
+        {
+          "test": "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart",
+          "result": "ok"
+        }
+      ]
+    }
+  ],
+  "unique_latest": {
+    "test_scenario_approach.ApproachTests.test_actual_stop_waypoint_missing_or_downstream_design_block": "ok",
+    "test_scenario_approach.ApproachTests.test_forged_reply_cannot_label_risk_as_approach": "ok",
+    "test_scenario_approach.ApproachTests.test_initial_geometry_and_connected_map_no_client": "ok",
+    "test_scenario_approach.ApproachTests.test_old_v3_unknown_still_full_brake": "ok",
+    "test_scenario_approach.ApproachTests.test_room_speed_heading_veto_remote": "ok",
+    "test_scenario_approach.ApproachTests.test_scope_old_profiles_unmodified": "ok",
+    "test_scenario_approach.ApproachTests.test_unknown_stop_and_boundary_stop_not_success": "ok",
+    "test_scenario_approach.ApproachTests.test_v3_cannot_open_new_core_and_v4_cannot_open_old_core": "ok",
+    "test_scenario_approach.ApproachTests.test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step": "ok",
+    "test_scenario_approach.ApproachTests.test_xosc_actual_writer_no_duplicate_actions_original_unchanged": "ok",
+    "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart": "ok",
+    "test_scenario_approach.ApproachTests.test_independent_red_signal_boundary_and_speed_veto": "ok",
+    "test_scenario_approach.ApproachTests.test_stale_and_missing_stop_no_acceleration": "ok",
+    "test_scenario_approach.ApproachTests.test_approach_termination_requires_ego_risk_stop_even_after_npc_exit": "ok",
+    "test_scenario_intersection.IntersectionTests.test_runtime_xosc_reuses_proven_sr_control_not_broken_route_action": "ok",
+    "test_scenario_intersection.IntersectionTests.test_full_traversal_and_after_entry_sensor_evidence_required": "ok",
+    "test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step": "ok",
+    "test_scenario_conflict_stop.ConflictCodecTests.test_unknown_and_stale_evidence_stop_without_clear": "ok",
+    "test_scenario_live3_execution.LivePathTests.test_wrong_reply_binding": "ok",
+    "test_scenario_live3_execution.LivePathTests.test_duplicate_reply_no_second_consumption": "ok"
+  },
+  "production_powershell_checks": 9,
+  "official_xsd": {
+    "status": "PASS",
+    "actual": "NOT_RUN",
+    "validator": "System.Xml official XSD; not runtime parser",
+    "schema_sha256": "e75a4475573866acf921db8849d6d5195bd66d155b6bcc78daaeb590b723354a",
+    "xosc_sha256": "889055738c91279ec6176f7e92024cc7f75429abea70fbd7b140eccc65e1dcd1"
+  },
+  "postactual_checks": 3,
+  "postactual_new_unique": 2,
+  "first_errors_preserved": true,
+  "limits": "Offline external ROS/physical test doubles; not actual control evidence. PowerShell checks call actual functions but do not dispatch. XSD validation is not official runtime parser completion."
+}

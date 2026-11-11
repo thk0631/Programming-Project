@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "status": "PASS",
+      "case": "old-real-redirection-fails-before-target"
+    },
+    {
+      "case": "real-target-success",
+      "exit_code": 0,
+      "cleanup": true,
+      "status": "PASS"
+    },
+    {
+      "case": "real-target-throw",
+      "exit_code": 1,
+      "cleanup": true,
+      "status": "PASS"
+    },
+    {
+      "case": "real-target-error",
+      "exit_code": 0,
+      "cleanup": true,
+      "status": "PASS"
+    },
+    {
+      "case": "real-target-exit7",
+      "exit_code": 7,
+      "cleanup": true,
+      "status": "PASS"
+    },
+    {
+      "case": "real-target-logfail",
+      "exit_code": 0,
+      "cleanup": true,
+      "status": "PASS"
+    }
+  ],
+  "external_windows_mutation": false,
+  "uac": false,
+  "actual": false,
+  "status": "PASS",
+  "count": 6
+}

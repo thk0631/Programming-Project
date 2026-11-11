@@ -1,0 +1,1 @@
+First exploratory map calculation mistakenly treated CARLA-prefixed XOSC as right-handed OSC. It is invalid evidence. Official openscenario_configuration.py:153-155 enables use_carla_coordinate_system; openscenario_parser.py:641-652 therefore passes y/yaw unchanged. All retained reconstruction uses this verified path. No runtime code or original was changed by this calculation.

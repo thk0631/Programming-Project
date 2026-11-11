@@ -1,0 +1,19 @@
+E
+======================================================================
+ERROR: test_exact_profile_and_saved_map_xosc (test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_live_entry.py", line 210, in test_exact_profile_and_saved_map_xosc
+    router=maps.router();rows=[]
+           ^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_generated_route.py", line 34, in router
+    def router():return SavedMapRouter(XODR,expected_sha256=TOWN02_SHA256)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\generated_route.py", line 27, in __init__
+    import carla
+ModuleNotFoundError: No module named 'carla'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (errors=1)

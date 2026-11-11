@@ -1,0 +1,409 @@
+{
+  "run_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+  "status": "FAILED_OR_INCOMPLETE",
+  "runtime_parser": "PASS",
+  "actual_driving": "NOT_EXERCISED",
+  "ros2_in_control_path": true,
+  "errors": [
+    "F01_TRIAL_NOT_CONFIRMED"
+  ],
+  "pacing_scope": "SR manager ticks after world preparation; official initialization/batch ticks are not claimed paced",
+  "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "ports": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "official_runner_return": true,
+  "remaining_actors": {
+    "vehicle.*": [],
+    "walker.*": [],
+    "sensor.*": []
+  },
+  "all_new_actor_cleanup": {
+    "status": "PASS",
+    "remaining_new_actors": [],
+    "world_id": 12866492209470237212,
+    "automatic_destroy": false
+  },
+  "weather_precheck": {
+    "status": "PASS",
+    "classification": "ENVIRONMENT_PRECHECK",
+    "reason": null,
+    "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+  },
+  "normal_frames": 1,
+  "pedestrian_trial": {
+    "status": "NOT_PASSED",
+    "complete": false,
+    "pre_risk_motion": false,
+    "new_risk": null,
+    "physical_speed_decrease": false,
+    "observation_loss_after_risk": false,
+    "one_second_stop": false,
+    "errors": [],
+    "source": "CONFIRMED_READBACKS_SENSOR_AND_INDEPENDENT_GT; NOT_PERCEPTION_INPUT"
+  },
+  "scope": "REMOTE_PREPARED_ENDPOINT",
+  "live3_termination": {
+    "reason": "SAFETY_ABORT:RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+    "clock": {
+      "timestamp_s": 266.1266468092799,
+      "frame": 111492
+    },
+    "follow_active_start": null,
+    "elapsed_follow_s": null,
+    "status": "NOT_PASSED",
+    "brake_confirmed": true,
+    "error": "TERMINAL_SAFETY:F01_GT_SPEED_CAP",
+    "endpoint": null,
+    "termination_mode": "pedestrian_stop_hold",
+    "pedestrian_stop": {
+      "complete": false,
+      "stop_start_s": null
+    },
+    "actual": "EXERCISED",
+    "follow": "NOT_RUN",
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+        "session_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+        "world_id": 12866492209470237212,
+        "ego_id": 112,
+        "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+      },
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "abort_s": 325.930396413,
+      "deadline": 326.13039641299997,
+      "reason": "RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 266.1266468092799,
+        "frame": 111492
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1266468092799,
+          "frame": 111492,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 266.1266468092799,
+          "frame": 111492
+        },
+        "readback_clock": {
+          "timestamp_s": 266.176646810025,
+          "frame": 111493
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": 0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "LATCHED_EMERGENCY:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+        "matched": true
+      },
+      "confirmed_s": 325.951131687
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "diagnostic_requests": 0,
+  "diagnostic_confirmations": 0,
+  "actor_preparation": {
+    "state": "PHYSICS_SETTLING",
+    "ready": false,
+    "reason": null,
+    "start_frame": 111492,
+    "stable_since_frame": null,
+    "speed_limit_mps": 0.2,
+    "hold_s": 1.0,
+    "timeout_s": 2.0,
+    "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+  },
+  "diagnostic_cleanup": {
+    "reason": "OSC_CONTROLLER_RESET",
+    "sensors": {
+      "errors": [],
+      "status": "NO_COMPLETED_SENSOR_LEASE; CHECK_DEFERRED_CONSTRUCTOR_RESOURCES"
+    },
+    "core": {
+      "reason": "OSC_CONTROLLER_RESET",
+      "guard": {
+        "status": "CLOSED",
+        "reason": "RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+        "fault_wall": 325.930396413
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "worker": {
+        "status": "NOT_CREATED_OR_NOT_OWNED",
+        "exit_code": null,
+        "errors": []
+      },
+      "errors": []
+    },
+    "follow_termination": {
+      "reason": "SAFETY_ABORT:RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+      "clock": {
+        "timestamp_s": 266.1266468092799,
+        "frame": 111492
+      },
+      "follow_active_start": null,
+      "elapsed_follow_s": null,
+      "status": "NOT_PASSED",
+      "brake_confirmed": true,
+      "error": "TERMINAL_SAFETY:F01_GT_SPEED_CAP",
+      "endpoint": null,
+      "termination_mode": "pedestrian_stop_hold",
+      "pedestrian_stop": {
+        "complete": false,
+        "stop_start_s": null
+      },
+      "actual": "EXERCISED",
+      "follow": "NOT_RUN",
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+          "session_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+          "world_id": 12866492209470237212,
+          "ego_id": 112,
+          "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+        },
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "abort_s": 325.930396413,
+        "deadline": 326.13039641299997,
+        "reason": "RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 266.1266468092799,
+          "frame": 111492
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 266.1266468092799,
+            "frame": 111492,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 266.1266468092799,
+            "frame": 111492
+          },
+          "readback_clock": {
+            "timestamp_s": 266.176646810025,
+            "frame": 111493
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": 0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "LATCHED_EMERGENCY:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+          "matched": true
+        },
+        "confirmed_s": 325.951131687
+      },
+      "meaning": "Command readback only; not physical stop or cleanup success"
+    },
+    "boundary": {
+      "errors": [],
+      "owned_collision_sensors_clean": true,
+      "borrowed_actors_destroyed": false
+    },
+    "scenario_actors_destroyed_by_project": false,
+    "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "performance": "NOT_RUN",
+    "deferred_detector_cleanup": [],
+    "phase_errors": [],
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+        "session_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+        "world_id": 12866492209470237212,
+        "ego_id": 112,
+        "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+      },
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "abort_s": 325.930396413,
+      "deadline": 326.13039641299997,
+      "reason": "RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 266.1266468092799,
+        "frame": 111492
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1266468092799,
+          "frame": 111492,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 266.1266468092799,
+          "frame": 111492
+        },
+        "readback_clock": {
+          "timestamp_s": 266.176646810025,
+          "frame": 111493
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": 0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "LATCHED_EMERGENCY:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+        "matched": true
+      },
+      "confirmed_s": 325.951131687
+    },
+    "native_progress": "NO_CALL_IN_FLIGHT"
+  },
+  "endpoint": {
+    "status": "NOT_APPLICABLE_F01_TERMINATION",
+    "last": null,
+    "motion": [],
+    "pre_drive_brake_confirmed": false,
+    "route_binding": {
+      "profile": "remote_pedestrian_stop_live5_v1",
+      "config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75",
+      "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+      "route_id": "town02_road12_endpoint_40m_v1",
+      "map_name": "Town02",
+      "coordinates": "project right-handed; CARLA y/yaw negated",
+      "dt_s": 0.05
+    },
+    "collision_cleanup": true
+  },
+  "pending_evaluation": {
+    "status": "NOT_RUN",
+    "reason": "FOLLOW_GAP_NOT_ENDPOINT_SUCCESS"
+  },
+  "worker_cleanup": {
+    "session_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+    "pid": 537,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "live3_cleanup": {
+    "core": {
+      "reason": "OSC_CONTROLLER_RESET",
+      "guard": {
+        "status": "CLOSED",
+        "reason": "RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+        "fault_wall": 325.930396413
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "worker": {
+        "status": "NOT_CREATED_OR_NOT_OWNED",
+        "exit_code": null,
+        "errors": []
+      },
+      "errors": []
+    },
+    "context": {
+      "status": "PASS"
+    },
+    "remote_core": null,
+    "errors": [],
+    "source_checkpoints": [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 324.164186274,
+        "status": "PASS",
+        "end_s": 325.694029207
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 326.067986778,
+        "status": "PASS",
+        "end_s": 327.598579726
+      }
+    ],
+    "consumed": {},
+    "ack_count": 0
+  },
+  "world_restored": true
+}

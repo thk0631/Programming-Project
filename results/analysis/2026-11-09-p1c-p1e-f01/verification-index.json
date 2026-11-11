@@ -1,0 +1,178 @@
+{
+  "unique_tests": 15,
+  "executions": 18,
+  "outcomes": {
+    "FAIL": 2,
+    "PASS": 15,
+    "ERROR": 1
+  },
+  "final": [
+    {
+      "attempt": "flow-02",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete",
+      "status": "PASS"
+    },
+    {
+      "attempt": "flow-02",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_person_then_signal_complete",
+      "status": "PASS"
+    },
+    {
+      "attempt": "flow-01",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_signal_wire_faults_brake_without_resume",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_p1c_sensor_flow.FlowTests.test_03_distinct_runtime_ids_preserve_static_plan_and_callback_binding",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_sensor_identity_source_stale_duplicate",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_readback_mismatch_no_ack_or_restart",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_missing_late_dds",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_mixed_observation_and_duplicate_request",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_single_owner_and_straight_scope",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_wire_mix_and_unsafe_lead_reply_fail_brake",
+      "status": "PASS"
+    },
+    {
+      "attempt": "apply-05",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_apply_failure_no_normal_credit_or_restart",
+      "status": "PASS"
+    },
+    {
+      "attempt": "green-06",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_replayed_green_does_not_become_green2",
+      "status": "PASS"
+    }
+  ],
+  "history": [
+    {
+      "attempt": "flow-01",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "flow-01",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_person_then_signal_complete",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "flow-01",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_signal_wire_faults_brake_without_resume",
+      "status": "PASS"
+    },
+    {
+      "attempt": "flow-02",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete",
+      "status": "PASS"
+    },
+    {
+      "attempt": "flow-02",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_person_then_signal_complete",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_official_flow.OfficialTests.test_complete",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_p1c_sensor_flow.FlowTests.test_03_distinct_runtime_ids_preserve_static_plan_and_callback_binding",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_sensor_identity_source_stale_duplicate",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_readback_mismatch_no_ack_or_restart",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_missing_late_dds",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_mixed_observation_and_duplicate_request",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_single_owner_and_straight_scope",
+      "status": "PASS"
+    },
+    {
+      "attempt": "regression-03",
+      "test": "test_f01_p1e_combined.CombinedTests.test_wire_mix_and_unsafe_lead_reply_fail_brake",
+      "status": "PASS"
+    },
+    {
+      "attempt": "apply-04",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_apply_failure_no_normal_credit_or_restart",
+      "status": "ERROR"
+    },
+    {
+      "attempt": "apply-05",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_apply_failure_no_normal_credit_or_restart",
+      "status": "PASS"
+    },
+    {
+      "attempt": "green-06",
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_replayed_green_does_not_become_green2",
+      "status": "PASS"
+    }
+  ]
+}

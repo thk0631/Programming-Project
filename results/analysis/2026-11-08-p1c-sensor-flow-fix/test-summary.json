@@ -1,0 +1,141 @@
+{
+  "scope": "OFFLINE_SYNTHETIC_EXTERNALS_ONLY",
+  "unique_tests": 29,
+  "latest_statuses": {
+    "ok": 29
+  },
+  "executions": 39,
+  "duplicates": 10,
+  "attempts": [
+    {
+      "file": "test-01.log",
+      "cases": 2,
+      "statuses": {
+        "ERROR": 2
+      },
+      "sha256": "29a6715776cad5aeefbbebac498ad2e1bc9f0fbfc0150fcca78ca5480d38db34",
+      "note": "Second test header interrupted by ResourceWarning; final ERROR block and Ran 2 establish the count."
+    },
+    {
+      "file": "test-02.log",
+      "cases": 2,
+      "statuses": {
+        "ERROR": 2
+      },
+      "sha256": "612f4be98c6a7214452c44a97536ad20164f42def361bbe6c710e87fe2c25b48"
+    },
+    {
+      "file": "test-03.log",
+      "cases": 2,
+      "statuses": {
+        "ERROR": 2
+      },
+      "sha256": "83304d5264134ad34ab6b1a2d805ebbac3eed008097fe046d27a2b748a264ba0"
+    },
+    {
+      "file": "test-04.log",
+      "cases": 2,
+      "statuses": {
+        "ok": 1,
+        "FAIL": 1
+      },
+      "sha256": "a9af3a66bfd499f73b0f854c6e225fb96a3fb3b27457646ae54f97f7b5dc62c8"
+    },
+    {
+      "file": "test-05.log",
+      "cases": 1,
+      "statuses": {
+        "ERROR": 1
+      },
+      "sha256": "b3f80dfecc67713dc7a5d22b968cfce0b2eefc5ce607d3d4624812e89ab15e40"
+    },
+    {
+      "file": "test-06.log",
+      "cases": 1,
+      "statuses": {
+        "FAIL": 1
+      },
+      "sha256": "1aafdd388e3f2649c2700d36bd07bc5c262494756a6883b394e667e746866842"
+    },
+    {
+      "file": "test-07.log",
+      "cases": 1,
+      "statuses": {
+        "ok": 1
+      },
+      "sha256": "d8b95097185d39c0f49b5463c7fb2670b3a7935c795a2096a722822a9f7c18c1"
+    },
+    {
+      "file": "test-08.log",
+      "cases": 6,
+      "statuses": {
+        "ok": 6
+      },
+      "sha256": "2294857951717de96755e5ac64dbdaa84ce8d8335e2acfc88c9c04108123ce40"
+    },
+    {
+      "file": "test-09-related.log",
+      "cases": 19,
+      "statuses": {
+        "ok": 18,
+        "ERROR": 1
+      },
+      "sha256": "4b04682f21d82ff78f80269241078c4acc49b454a4a3326a0ea79e27b98bbd97"
+    },
+    {
+      "file": "test-10-fixture-corrected.log",
+      "cases": 1,
+      "statuses": {
+        "ok": 1
+      },
+      "sha256": "f5d49f29044b6a8ed63d99f0fe80966977f9e418025aa29d6fdb3eb3f175342a"
+    },
+    {
+      "file": "test-11-safety.log",
+      "cases": 2,
+      "statuses": {
+        "ok": 2
+      },
+      "sha256": "d88f655d37ecce89f157139d2a0f301650b5bc514776dbe06abe11bbaa71bc7f"
+    }
+  ],
+  "tests": {
+    "test_p1c_sensor_flow.FlowTests.test_01_original_failure_same_factory.test_01_original_failure_same_factory": "ok",
+    "test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow.test_02_complete_actual_profile_flow": "ok",
+    "test_p1c_sensor_flow.FlowTests.test_03_distinct_runtime_ids_preserve_static_plan_and_callback_binding.test_03_distinct_runtime_ids_preserve_static_plan_and_callback_binding": "ok",
+    "test_p1c_sensor_flow.FlowTests.test_04_wrong_physical_parent_duplicate_and_spec_rejected_with_cleanup.test_04_wrong_physical_parent_duplicate_and_spec_rejected_with_cleanup": "ok",
+    "test_p1c_sensor_flow.FlowTests.test_05_wrong_mount_plan_rejected_before_normal.test_05_wrong_mount_plan_rejected_before_normal": "ok",
+    "test_p1c_sensor_flow.FlowTests.test_06_previous_session_or_world_rejected.test_06_previous_session_or_world_rejected": "ok",
+    "test_p1c_sensor_flow.FlowTests.test_07_wrong_packet_source_aborts_and_never_resumes.test_07_wrong_packet_source_aborts_and_never_resumes": "ok",
+    "test_p1c_sensor_flow.FlowTests.test_08_positive_before_first_remote_readback_is_blocked.test_08_positive_before_first_remote_readback_is_blocked": "ok",
+    "test_scenario_signal.ContractTests.test_duplicate_green_unknown_missing_and_new_green2.test_duplicate_green_unknown_missing_and_new_green2": "ok",
+    "test_scenario_signal.ContractTests.test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership.test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership": "ok",
+    "test_scenario_signal.ContractTests.test_production_sensor_read_invokes_rgb_producer.test_production_sensor_read_invokes_rgb_producer": "ok",
+    "test_scenario_signal.ContractTests.test_retirement_endpoint_cap_and_red_crossing_rejection.test_retirement_endpoint_cap_and_red_crossing_rejection": "ok",
+    "test_scenario_signal.ContractTests.test_stale_gt_wrong_identity_roi_plan_and_lane_rejected.test_stale_gt_wrong_identity_roi_plan_and_lane_rejected": "ok",
+    "test_scenario_signal.ContractTests.test_version_strict_opt_in_endpoint_and_lead_minimum.test_version_strict_opt_in_endpoint_and_lead_minimum": "ok",
+    "test_scenario_signal.ContractTests.test_yellow_invalid_coverage_no_acceleration_and_no_active_road.test_yellow_invalid_coverage_no_acceleration_and_no_active_road": "ok",
+    "test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step.test_actual_core_factory_rgb_red_green2_and_one_step": "ok",
+    "test_scenario_signal_live_entry.Tests.test_red_hold_release_and_green_restart_credit_require_readback.test_red_hold_release_and_green_restart_credit_require_readback": "ok",
+    "test_scenario_signal_live_entry.NaturalTests.test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb.test_gate_runs_before_actual_actuator_and_does_not_credit_green_without_rgb": "ok",
+    "test_scenario_signal_live_entry.NaturalTests.test_start_requires_fresh_red_and_enough_unexpired_budget.test_start_requires_fresh_red_and_enough_unexpired_budget": "ok",
+    "test_scenario_signal_live_entry.NaturalTests.test_natural_expiry_early_green_and_readback_failure.test_natural_expiry_early_green_and_readback_failure": "ok",
+    "test_scenario_signal_live_entry.Tests.test_official_xosc_only_selected_copy_and_schema.test_official_xosc_only_selected_copy_and_schema": "ok",
+    "test_scenario_hook.HookTests.test_sensor_callback_doubles_provider_core_and_owned_cleanup.test_sensor_callback_doubles_provider_core_and_owned_cleanup": "ok",
+    "test_scenario_hook.HookTests.test_partial_sensor_spawn_failure_cleans_only_owned.test_partial_sensor_spawn_failure_cleans_only_owned": "ok",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup": "ok",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake.test_readback_mismatch_no_success_and_owner_brake": "ok",
+    "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack.test_moving_slower_stop_fresh_departure_single_core_readback_ack": "ok",
+    "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit": "ok",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply.test_late_reply_no_consume_or_normal_apply": "ok",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step.test_stale_or_missing_sensor_clock_blocks_without_step": "ok"
+  },
+  "external_resources_started": 0,
+  "actual": "NOT_RUN",
+  "first_errors": "test-01..03: fixture interfaces; test-04: detector external signature; test-05..06: production association record capacity; test-09: isolated __new__ fixture missing new field",
+  "historical_case_outcomes": {
+    "ok": 29,
+    "ERROR": 8,
+    "FAIL": 2
+  }
+}

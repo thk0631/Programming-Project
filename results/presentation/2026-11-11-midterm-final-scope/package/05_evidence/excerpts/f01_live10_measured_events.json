@@ -1,0 +1,280 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/pedestrian-resume-readbacks.json",
+  "source_sha256": "af403b9e40cfba5fa1b4a8290203b726a4434f82b998fdb92afa1b7a30410a76",
+  "selection": "기존 734개 readback 행의 수치를 직접 집계하고 지정5개 frame을 발췌. 거대한 policy 추적 이력만 제외.",
+  "data": {
+    "readback_rows": 734,
+    "first_frame": 109289,
+    "last_frame": 110022,
+    "maximum_gt_speed_kmh": 22.18506743393248,
+    "last_progress_m": 79.75085138244445,
+    "gt_speed_at_or_above25_count": 0,
+    "pedestrian_hold_after_completion_count": 0,
+    "selected_rows": [
+      {
+        "clock": {
+          "timestamp_s": 267.87949143722653,
+          "frame": 109289
+        },
+        "progress_m": 0.0,
+        "sensor_progress_m": 9.12365294425399e-10,
+        "sensor_speed_mps": 0.0,
+        "gt_speed_mps": 8.388630049759204e-08,
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 267.87949143722653,
+            "frame": 109289,
+            "valid": true
+          }
+        },
+        "policy": {
+          "state": "APPROACH",
+          "reason": "pedestrian_observed_approach",
+          "fault": null,
+          "risk_seen": false,
+          "held": false,
+          "released": false,
+          "cap_mps": 0.0,
+          "clearance_since_s": null,
+          "stopped_since_s": null,
+          "progress_m": 9.12372338673426e-10,
+          "base_target": {
+            "target": {
+              "x_m": 59.65930915063217,
+              "y_m": -306.5337524413196,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 267.87949143722653,
+              "frame": 109289,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "clock": {
+          "timestamp_s": 284.9794916920364,
+          "frame": 109631
+        },
+        "progress_m": 21.767533130699462,
+        "sensor_progress_m": 21.767533130611923,
+        "sensor_speed_mps": 0.0,
+        "gt_speed_mps": 0.0,
+        "command": {
+          "steer": -0.00023865078222352014,
+          "throttle": 0.027950000000000003,
+          "brake": 0.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 284.9794916920364,
+            "frame": 109631,
+            "valid": true
+          }
+        },
+        "policy": {
+          "state": "RESUME",
+          "reason": "pedestrian_sensor_clear_resume",
+          "fault": null,
+          "risk_seen": true,
+          "held": false,
+          "released": true,
+          "cap_mps": 0.05,
+          "clearance_since_s": 284.4794916845858,
+          "stopped_since_s": 273.22949151694775,
+          "progress_m": 21.767533130611927,
+          "base_target": {
+            "target": {
+              "x_m": 81.42684102559596,
+              "y_m": -306.5411135980121,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 284.9794916920364,
+              "frame": 109631,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "clock": {
+          "timestamp_s": 285.02949169278145,
+          "frame": 109632
+        },
+        "progress_m": 21.7675483894875,
+        "sensor_progress_m": 21.76754838864197,
+        "sensor_speed_mps": 0.00030516061684715936,
+        "gt_speed_mps": 9.484161759267382e-05,
+        "command": {
+          "steer": -0.0002386389407802742,
+          "throttle": 0.056179415215182445,
+          "brake": 0.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 285.02949169278145,
+            "frame": 109632,
+            "valid": true
+          }
+        },
+        "policy": {
+          "state": "RESUME",
+          "reason": "pedestrian_one_shot_completed_depth_limited",
+          "fault": null,
+          "risk_seen": true,
+          "held": false,
+          "released": true,
+          "cap_mps": 0.1,
+          "clearance_since_s": 284.4794916845858,
+          "stopped_since_s": 273.22949151694775,
+          "progress_m": 21.767548388641973,
+          "base_target": {
+            "target": {
+              "x_m": 81.4269478318039,
+              "y_m": -306.5411136371257,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 285.02949169278145,
+              "frame": 109632,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "clock": {
+          "timestamp_s": 302.67949195578694,
+          "frame": 109985
+        },
+        "progress_m": 79.75085138244445,
+        "sensor_progress_m": 79.75085138150719,
+        "sensor_speed_mps": 0.0,
+        "gt_speed_mps": 0.0,
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 302.67949195578694,
+            "frame": 109985,
+            "valid": true
+          }
+        },
+        "policy": {
+          "state": "ROUTE_CRUISE",
+          "reason": "pedestrian_one_shot_completed_depth_limited",
+          "fault": null,
+          "risk_seen": true,
+          "held": false,
+          "released": true,
+          "cap_mps": 5.555555555555555,
+          "clearance_since_s": 284.4794916845858,
+          "stopped_since_s": 273.22949151694775,
+          "progress_m": 79.75085138150719,
+          "base_target": {
+            "target": {
+              "x_m": 135.6593017578125,
+              "y_m": -306.55950927734375,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "endpoint_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 302.67949195578694,
+              "frame": 109985,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "clock": {
+          "timestamp_s": 304.5294919833541,
+          "frame": 110022
+        },
+        "progress_m": 79.75085138244445,
+        "sensor_progress_m": 79.75085138150719,
+        "sensor_speed_mps": 0.0,
+        "gt_speed_mps": 0.0,
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 304.5294919833541,
+            "frame": 110022,
+            "valid": true
+          }
+        },
+        "policy": {
+          "state": "ROUTE_CRUISE",
+          "reason": "pedestrian_one_shot_completed_depth_limited",
+          "fault": null,
+          "risk_seen": true,
+          "held": false,
+          "released": true,
+          "cap_mps": 5.555555555555555,
+          "clearance_since_s": 284.4794916845858,
+          "stopped_since_s": 273.22949151694775,
+          "progress_m": 79.75085138150719,
+          "base_target": {
+            "target": {
+              "x_m": 135.6593017578125,
+              "y_m": -306.55950927734375,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "endpoint_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 304.5294919833541,
+              "frame": 110022,
+              "valid": true
+            }
+          }
+        }
+      }
+    ],
+    "calculation_notice": "기존 readback 행의 직접 집계이며 새 모델 추론·제어 재계산·물리 실험이 아니다."
+  }
+}

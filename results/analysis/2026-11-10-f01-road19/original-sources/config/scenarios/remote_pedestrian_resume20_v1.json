@@ -1,0 +1,53 @@
+{
+  "profile": "remote_pedestrian_resume20_v1",
+  "default_enabled": false,
+  "actual_enabled": true,
+  "requested_speed_mps": 5.555555555555555,
+  "speed_limit_mps": 6.944444444444445,
+  "speed_limit_handling": "CAUTION_RECORD_ONLY",
+  "crossing_s_m": 44.0,
+  "lateral_start_m": -3.5,
+  "lateral_end_m": 8.0,
+  "far_side_clear_lateral_m": 6.3,
+  "walker_speed_mps": 1.2,
+  "trigger_distance_m": [
+    30.0,
+    34.0
+  ],
+  "trigger_speed_mps": [
+    4.5,
+    6.944444444444445
+  ],
+  "trigger_ttc_s": [
+    4.0,
+    7.6
+  ],
+  "minimum_actor_gap_m": 2.0,
+  "stop_hold_s": 1.0,
+  "window_s": 60.0,
+  "max_requests": 1201,
+  "pedestrian_model": "walker.pedestrian.0001",
+  "pedestrian_role": "f01_pedestrian",
+  "depth_width": 960,
+  "depth_height": 720,
+  "depth_fov": 135.0,
+  "depth_xyz": [
+    2.35,
+    0.0,
+    2.4
+  ],
+  "depth_rotation": [
+    -40.0,
+    0.0,
+    0.0
+  ],
+  "depth_range_m": 35.0,
+  "depth_sample_spacing_m": 0.15,
+  "depth_error_margin_m": 0.02,
+  "depth_body_headroom_m": 0.2,
+  "rgb_extent_margin_m": 0.4,
+  "clear_confirmation_s": 0.5,
+  "spectator_interval_s": 0.2,
+  "participation": "ONE_EGO_ONE_WALKER_NO_MONITOR",
+  "clearance": "RGB_BODY_ENVELOPE_AND_CURRENT_DEPTH_VOLUME"
+}

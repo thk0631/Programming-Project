@@ -1,0 +1,14 @@
+[ENDING] frame=229 remaining=49.55s request/readback=176/176 speedXY=0km/h vz=0m/s walkerGap=6.606m bboxBottom=0.24149999999999994m
+  prep=PRE_DRIVE_READY, F01 risk=True, stop1s=True, loss=True
+  Ego progress=5.295m, NPC start=True, stop=True, travel=6.000m
+  CONFIRMED frame=228->229 base/target=1.111/0.000m/s throttle=0.000 brake=1.000 reason=pedestrian_stop_latched
+  LAST APPLY frame=229 throttle=0.000 brake=1.000 reason=FINALIZATION:DEBUG_USER_STOP
+  HEIGHT diagnostic count=210 stateChanges=0 state=ROAD_REFERENCE_VALID; bbox/road reference is not measured foot contact
+[ENDING] frame=1220 remaining=0.00s request/readback=1/1 speedXY=0km/h vz=0m/s walkerGap=11.659m bboxBottom=0.24149999999999994m
+  prep=PRE_DRIVE_READY, F01 risk=False, stop1s=False, loss=False
+  Ego progress=0.000m, NPC start=False, stop=False, travel=0.000m
+  CONFIRMED frame=53->54 base/target=1.111/1.111m/s throttle=0.621 brake=0.000 reason=pedestrian_unverified_boundary_approach
+  LAST APPLY frame=54 throttle=0.000 brake=1.000 reason=LATCHED_EMERGENCY:SAFETY_ABORT:ValueError:CONFLICT_OBJECT_BOUND
+  HEIGHT diagnostic count=1201 stateChanges=0 state=ROAD_REFERENCE_VALID; bbox/road reference is not measured foot contact
+  BRAKED OBSERVATION: SAFETY_ABORT:ValueError:CONFLICT_OBJECT_BOUND
+STOP 전달됨. SR 종료 제동과 정리, UAC Restore가 끝날 때까지 창을 유지하세요.

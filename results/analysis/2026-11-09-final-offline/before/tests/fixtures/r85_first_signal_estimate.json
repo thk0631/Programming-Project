@@ -1,0 +1,101 @@
+{
+  "source": "results\\m4\\m4sr-live3-17ddf64de48e418da429303a1242a7aa\\sensors\\front-observations.jsonl",
+  "source_sha256": "3da6b14f064a7688d3ada1e90ee452c4d4d23c8295144f60d4d05d45f10b2b7a",
+  "actual_not_rerun": true,
+  "clock": {
+    "timestamp_s": 266.9669209420681,
+    "frame": 114669
+  },
+  "observation": {
+    "path": {
+      "origin": {
+        "sensor_id": "121",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 266.9669209420681,
+          "frame": 114669,
+          "valid": true
+        }
+      },
+      "route_sha256": "e65c069b00dd799a7dd57cb106ae9cb80a1d2d8e16328be9982ac599de190470",
+      "depth_sha256": "a71b2182f6e7e956cc0129817cf3735a59e91eae5d2ab306783958816f30f584",
+      "sensor_progress_m": 3.000008190058268,
+      "clear_distance_m": 0.0,
+      "requested_distance_m": 4.5,
+      "calibration_verified": false,
+      "scope": "SAMPLED_SWEPT_ROUTE_NOT_GLOBAL_CLEARANCE"
+    },
+    "signal": {
+      "observation": {
+        "relevant": true,
+        "state": "red",
+        "stop_line_distance_m": 53.89771980507553,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.9669209420681,
+          "frame": 114669,
+          "valid": true
+        }
+      },
+      "evidence": {
+        "origins": [
+          {
+            "sensor_id": "119",
+            "stamp": {
+              "source": "sensor",
+              "timestamp_s": 266.9669209420681,
+              "frame": 114669,
+              "valid": true
+            }
+          }
+        ],
+        "coverage_valid": true,
+        "invalid_reason": null
+      },
+      "reason": "IMAGE_COLOR",
+      "color_counts": [
+        [
+          "red",
+          6
+        ],
+        [
+          "yellow",
+          0
+        ],
+        [
+          "green",
+          0
+        ]
+      ]
+    },
+    "signal_origin": {
+      "sensor_id": "119",
+      "stamp": {
+        "source": "sensor",
+        "timestamp_s": 266.9669209420681,
+        "frame": 114669,
+        "valid": true
+      }
+    },
+    "crossing": {
+      "zone_id": "town02-j76-left-crossing",
+      "coordinates": "project_world_xy_m",
+      "sensor_ids": [
+        "119",
+        "120"
+      ],
+      "stamp": {
+        "source": "sensor",
+        "timestamp_s": 266.91692094132304,
+        "frame": 114668,
+        "valid": true
+      },
+      "tracks": [],
+      "coverage_complete": false,
+      "occluded": true,
+      "free_space_evidence": null,
+      "assessed_horizon_s": 0.0
+    },
+    "route_bounds": []
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "request": {
+    "reason": "SAFETY_ABORT:RuntimeError:SENSOR_PARENT_MISMATCH",
+    "clock": {
+      "timestamp_s": 2.0500000000000003,
+      "frame": 41
+    },
+    "follow_active_start": null,
+    "elapsed_follow_s": null
+  },
+  "result": {
+    "reason": "SAFETY_ABORT:RuntimeError:SENSOR_PARENT_MISMATCH",
+    "clock": {
+      "timestamp_s": 2.0500000000000003,
+      "frame": 41
+    },
+    "follow_active_start": null,
+    "elapsed_follow_s": null,
+    "status": "NOT_PASSED",
+    "brake_confirmed": true,
+    "error": "CLEANUP_BEFORE_CONFIRMATION",
+    "endpoint": null,
+    "termination_mode": "prepared_route_endpoint",
+    "actual": "EXERCISED",
+    "follow": "NOT_RUN",
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-reject-parent",
+        "session_id": "offline-reject-parent",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "9c06a65cf77fa015e0b25f37f78bf6cb32c39cd56f44d819bdb601840f7b5124"
+      },
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "abort_s": 0.0,
+      "deadline": 0.2,
+      "reason": "SENSOR_PARENT_MISMATCH",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 2.0500000000000003,
+        "frame": 41
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41
+        },
+        "readback_clock": {
+          "timestamp_s": 2.1,
+          "frame": 42
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:SENSOR_PARENT_MISMATCH",
+        "matched": true
+      },
+      "confirmed_s": 0.0
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "normal": 0,
+  "cleanup": {
+    "reason": "SCENARIO_ENDED",
+    "sensors": {
+      "errors": [],
+      "status": "NO_COMPLETED_SENSOR_LEASE; CHECK_DEFERRED_CONSTRUCTOR_RESOURCES"
+    },
+    "core": {
+      "reason": "SCENARIO_ENDED",
+      "guard": {
+        "status": "CLOSED",
+        "reason": "SENSOR_PARENT_MISMATCH",
+        "fault_wall": 0.0
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "worker": {
+        "status": "PASS",
+        "exit_code": 0,
+        "errors": []
+      },
+      "errors": []
+    },
+    "follow_termination": {
+      "reason": "SAFETY_ABORT:RuntimeError:SENSOR_PARENT_MISMATCH",
+      "clock": {
+        "timestamp_s": 2.0500000000000003,
+        "frame": 41
+      },
+      "follow_active_start": null,
+      "elapsed_follow_s": null,
+      "status": "NOT_PASSED",
+      "brake_confirmed": true,
+      "error": "CLEANUP_BEFORE_CONFIRMATION",
+      "endpoint": null,
+      "termination_mode": "prepared_route_endpoint",
+      "actual": "EXERCISED",
+      "follow": "NOT_RUN",
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "offline-reject-parent",
+          "session_id": "offline-reject-parent",
+          "world_id": 17,
+          "ego_id": 112,
+          "core_config_sha256": "9c06a65cf77fa015e0b25f37f78bf6cb32c39cd56f44d819bdb601840f7b5124"
+        },
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "abort_s": 0.0,
+        "deadline": 0.2,
+        "reason": "SENSOR_PARENT_MISMATCH",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.0500000000000003,
+            "frame": 41,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 2.0500000000000003,
+            "frame": 41
+          },
+          "readback_clock": {
+            "timestamp_s": 2.1,
+            "frame": 42
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:SENSOR_PARENT_MISMATCH",
+          "matched": true
+        },
+        "confirmed_s": 0.0
+      },
+      "meaning": "Command readback only; not physical stop or cleanup success"
+    },
+    "boundary": {
+      "errors": [],
+      "owned_collision_sensors_clean": true,
+      "borrowed_actors_destroyed": false
+    },
+    "scenario_actors_destroyed_by_project": false,
+    "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "performance": "NOT_RUN",
+    "deferred_detector_cleanup": [
+      {
+        "errors": [],
+        "owned_sensor_ids": [
+          119,
+          120,
+          121,
+          122
+        ],
+        "sensor_manifest": [
+          {
+            "kind": "gnss",
+            "id": 119,
+            "parent_id": 112,
+            "attributes": {
+              "sensor_tick": "0.0",
+              "noise_seed": "2042",
+              "noise_lat_bias": "0.0",
+              "noise_lat_stddev": "0.0",
+              "noise_lon_bias": "0.0",
+              "noise_lon_stddev": "0.0",
+              "noise_alt_bias": "0.0",
+              "noise_alt_stddev": "0.0"
+            },
+            "mount_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "imu",
+            "id": 120,
+            "parent_id": 112,
+            "attributes": {
+              "sensor_tick": "0.0",
+              "noise_seed": "2042",
+              "noise_accel_stddev_x": "0.0",
+              "noise_gyro_stddev_x": "0.0",
+              "noise_gyro_bias_x": "0.0",
+              "noise_accel_stddev_y": "0.0",
+              "noise_gyro_stddev_y": "0.0",
+              "noise_gyro_bias_y": "0.0",
+              "noise_accel_stddev_z": "0.0",
+              "noise_gyro_stddev_z": "0.0",
+              "noise_gyro_bias_z": "0.0"
+            },
+            "mount_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "rgb",
+            "id": 121,
+            "parent_id": 112,
+            "attributes": {
+              "image_size_x": "1280",
+              "image_size_y": "720",
+              "fov": "90",
+              "sensor_tick": "0",
+              "lens_k": "0",
+              "lens_kcube": "0"
+            },
+            "mount_xyz": [
+              1.5,
+              0.0,
+              2.0
+            ],
+            "session_camera_binding": {
+              "session_id": "offline-reject-parent",
+              "world_id": 17,
+              "ego_id": 112,
+              "plan_sha256": "6650e81649934e553c97b63c2413a5c2eeabdfb3165f48bf81d38959b7b87c18",
+              "logical_ego_reference": "offline-reject-parent-hero",
+              "actual_sensor_id": 121,
+              "actual_parent_id": 112,
+              "packet_config": {
+                "reference": "offline-reject-parent-signal-rgb",
+                "sensor_id": "offline-reject-parent-signal-rgb",
+                "sensor_type": "sensor.camera.rgb",
+                "parent_ego_reference": "112",
+                "mounting": {
+                  "translation_m": [
+                    1.5,
+                    0.0,
+                    2.0
+                  ],
+                  "rotation_deg": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "requested_sensor_tick_s": 0.0,
+                "spec": {
+                  "width": 1280,
+                  "height": 720,
+                  "horizontal_fov_deg": 90.0
+                }
+              },
+              "static_camera_sha256": "77ce66361b18f8fa7edac311625e227da44d2e154eb02f091e0eb179ca9a5fb0"
+            },
+            "packet_config": {
+              "reference": "offline-reject-parent-signal-rgb",
+              "sensor_id": "offline-reject-parent-signal-rgb",
+              "sensor_type": "sensor.camera.rgb",
+              "parent_ego_reference": "112",
+              "mounting": {
+                "translation_m": [
+                  1.5,
+                  0.0,
+                  2.0
+                ],
+                "rotation_deg": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "requested_sensor_tick_s": 0.0,
+              "spec": {
+                "width": 1280,
+                "height": 720,
+                "horizontal_fov_deg": 90.0
+              }
+            }
+          }
+        ],
+        "signal_runtime_binding": {
+          "session_id": "offline-reject-parent",
+          "world_id": 17,
+          "ego_id": 112,
+          "plan_sha256": "6650e81649934e553c97b63c2413a5c2eeabdfb3165f48bf81d38959b7b87c18",
+          "logical_ego_reference": "offline-reject-parent-hero"
+        }
+      }
+    ],
+    "phase_errors": [],
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-reject-parent",
+        "session_id": "offline-reject-parent",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "9c06a65cf77fa015e0b25f37f78bf6cb32c39cd56f44d819bdb601840f7b5124"
+      },
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "abort_s": 0.0,
+      "deadline": 0.2,
+      "reason": "SENSOR_PARENT_MISMATCH",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 2.0500000000000003,
+        "frame": 41
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41
+        },
+        "readback_clock": {
+          "timestamp_s": 2.1,
+          "frame": 42
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:SENSOR_PARENT_MISMATCH",
+        "matched": true
+      },
+      "confirmed_s": 0.0
+    },
+    "native_progress": "NO_CALL_IN_FLIGHT"
+  },
+  "signal_rows": []
+}

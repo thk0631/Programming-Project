@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "unique_current_checks": 12,
+  "checks": {
+    "test_scenario_moving_crossing.SceneTests.test_motion_eval_safety_is_separate_and_stationary_fails": "ok",
+    "test_scenario_moving_crossing.SceneTests.test_profile_scope_preserves_old_budgets": "ok",
+    "test_scenario_moving_crossing.SceneTests.test_xosc_only_new_run_one_target_official_speed_parameter": "ok",
+    "test_scenario_crossing_motion.MotionTests.test_actual_tree_target_controller_evidence_readonly": "ok",
+    "test_scenario_crossing_motion.MotionTests.test_missing_motion_evidence_fail_closed": "ok",
+    "test_scenario_crossing_motion.MotionTests.test_movement_and_after_motion_risks_required": "ok",
+    "test_scenario_crossing_motion.MotionTests.test_official_speed_action_reaches_explicit_controller": "ok",
+    "test_scenario_crossing_motion.MotionTests.test_stationary_risk_links_cannot_complete": "ok",
+    "test_scenario_crossing_motion.MotionTests.test_vertical_settling_not_motion": "ok",
+    "test_scenario_crossing_recovery.NoLeadLivePathTests.test_optin_session_dds_core_fullbrake_readback_links": "ok",
+    "test_scenario_conflict_stop.ConflictLivePathTests.test_five_requests_three_new_risks_remote_stop_apply_readback_no_override": "ok",
+    "test_scenario_conflict_stop.ConflictLivePathTests.test_unknown_until_twenty_requests_stops_without_false_risk_pass": "ok"
+  },
+  "attempts": [
+    {
+      "file": "focused-tests-01.log",
+      "pass_count": 3,
+      "fail_count": 2
+    },
+    {
+      "file": "focused-tests-02.log",
+      "pass_count": 5,
+      "fail_count": 2
+    },
+    {
+      "file": "focused-tests-03.log",
+      "pass_count": 1,
+      "fail_count": 1
+    },
+    {
+      "file": "focused-tests-04.log",
+      "pass_count": 0,
+      "fail_count": 1
+    },
+    {
+      "file": "focused-tests-05.log",
+      "pass_count": 1,
+      "fail_count": 0
+    },
+    {
+      "file": "focused-tests-06.log",
+      "pass_count": 2,
+      "fail_count": 0
+    }
+  ],
+  "legacy_fixture_issue": "test_scenario_moving_crossing.MovingLivePathTest.test_optin_session_dds_core_fullbrake_readback_links",
+  "actual": 0
+}

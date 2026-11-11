@@ -1,0 +1,44 @@
+{
+  "status": "P1C_BODY_LANE_OFFLINE_FIXED",
+  "actual": "NOT_RUN",
+  "run_id": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a",
+  "python_unique_pass": 12,
+  "python_method_attempts": 13,
+  "first_attempt": {
+    "pass_count": 11,
+    "error_count": 1,
+    "reason": "client-check interpreter lacks lxml; preserved test-01.log"
+  },
+  "followup": {
+    "count": 1,
+    "status": "PASS",
+    "reason": "existing lxml-capable Codex interpreter; no install/no source change"
+  },
+  "powershell_entry_checks": 5,
+  "map_library": "local CARLA 0.9.16 Map; Client/RPC0",
+  "expected_delta": [
+    "config/scenarios/remote_route_signal_live10_v1.json",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "src/autonomy/adapters/scenario_signal_trial.py",
+    "src/autonomy/adapters/scenario_turn_geometry.py",
+    "src/autonomy/scenario_signal_trial.py"
+  ],
+  "operating_files": 337,
+  "changed_operating_files": 5,
+  "unchanged_operating_files": 332,
+  "modified_existing_tests": 1,
+  "new_test_files": 1,
+  "source_manifest_sha256": "5e309b4181ab2d41c2d8ee1cfea1682f4060a596bddb42f680321c1c3117f465",
+  "existing_success_profile_and_controller_unchanged": true,
+  "prior_actual_raw": "untouched; referenced directly, no ZIP re-extraction",
+  "git_head": "e905c75dc44f44325c549273e84308286c946217",
+  "git_index_unchanged": true,
+  "execution_authorized": false,
+  "claims": 0,
+  "WSL": 0,
+  "CARLA_SERVER": 0,
+  "ROS_DDS": 0,
+  "UAC": 0,
+  "launcher": "VERIFIED_READ_ONLY_PASS; first restricted port query error preserved, not treated as PASS",
+  "preparation": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\p1c-natural-live-03\\prepare-attempt-01"
+}

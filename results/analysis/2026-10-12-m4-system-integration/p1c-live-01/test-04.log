@@ -1,0 +1,15 @@
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... FAIL
+
+======================================================================
+FAIL: test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 64, in test_actual_core_factory_rgb_red_green2_and_one_step
+    reply=decode_scenario_reply(ep.handle(encode_scenario_request(req)),req);self.assertTrue(reply.valid,reply.detail);outputs.append(reply)
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'state': 'ABORTED', 'reason': 'CORE_EXCEPTION:ValueError', 'applied': False, 'actuation_enabled': False, 'command_is_proposal': True}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+FAILED (failures=1)

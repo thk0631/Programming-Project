@@ -1,0 +1,53 @@
+test_distinct_world_sessions_may_reuse_numeric_actor_and_sensor_ids (test_sensor_binding_integration.SensorBindingIntegrationTests.test_distinct_world_sessions_may_reuse_numeric_actor_and_sensor_ids) ... ok
+test_previous_world_or_session_packet_rejected_with_reused_numeric_ids (test_sensor_binding_integration.SensorBindingIntegrationTests.test_previous_world_or_session_packet_rejected_with_reused_numeric_ids) ... ok
+test_previous_localization_callback_binding_rejected_before_acceptance (test_sensor_binding_integration.SensorBindingIntegrationTests.test_previous_localization_callback_binding_rejected_before_acceptance) ... ok
+test_callback_after_owned_lease_close_is_discarded (test_sensor_binding_integration.SensorBindingIntegrationTests.test_callback_after_owned_lease_close_is_discarded) ... ok
+test_runtime_sensor_identity_changes_fault_before_next_core_step (test_sensor_binding_integration.SensorBindingIntegrationTests.test_runtime_sensor_identity_changes_fault_before_next_core_step) ... ok
+test_partial_listen_failure_cleans_owned_sensors_only (test_sensor_binding_integration.SensorBindingIntegrationTests.test_partial_listen_failure_cleans_owned_sensors_only) ... ok
+test_full_phase_run_and_config_binding_change_rejected (test_sensor_binding_integration.SensorBindingIntegrationTests.test_full_phase_run_and_config_binding_change_rejected) ... ok
+test_p1c_readback_mismatch_cannot_credit_end_ack_or_resume (test_sensor_binding_integration.SensorBindingIntegrationTests.test_p1c_readback_mismatch_cannot_credit_end_ack_or_resume) ... ok
+test_p1c_missing_readback_cannot_credit_end_ack_or_resume (test_sensor_binding_integration.SensorBindingIntegrationTests.test_p1c_missing_readback_cannot_credit_end_ack_or_resume) ... ok
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ok
+test_readback_mismatch_no_success_and_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake) ... ok
+test_late_reply_no_consume_or_normal_apply (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply) ... ok
+test_stale_or_missing_sensor_clock_blocks_without_step (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step) ... ok
+test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack) ... ok
+test_red_unknown_green2_and_endpoint_remain_stricter_than_departure (test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure) ... ERROR
+test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) ... ok
+test_wrong_binding_schema_and_reply_steer_cannot_be_consumed (test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed) ... ok
+
+======================================================================
+ERROR: test_red_unknown_green2_and_endpoint_remain_stricter_than_departure (test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 223, in test_red_unknown_green2_and_endpoint_remain_stricter_than_departure
+    rig=MovingRig(signal);r=rig.r
+        ^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 79, in __init__
+    old.Rig.__init__(self.r)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 71, in session
+    return create_moving_lead_session(**kw,plan=self.plan,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_moving_lead_runtime.py", line 126, in create_moving_lead_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 80, in __init__
+    require_offline_profile(phase_brake_profile,world,phase_contract)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_diagnostic.py", line 17, in require_offline_profile
+    require_scope(world,phase,plan);return
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_moving_lead.py", line 141, in require_scope
+    require_authority(plan,phase.guard,phase.binding,'peer')
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_moving_lead.py", line 122, in require_authority
+    plan.verify_binding(binding)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_moving_lead.py", line 32, in verify_binding
+    raise ValueError('MOVING_LEAD_PLAN_BINDING')
+ValueError: MOVING_LEAD_PLAN_BINDING
+
+----------------------------------------------------------------------
+Ran 17 tests in 38.572s
+
+FAILED (errors=1)

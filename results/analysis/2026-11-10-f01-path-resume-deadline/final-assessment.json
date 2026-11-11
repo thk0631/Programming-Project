@@ -1,0 +1,134 @@
+{
+  "status": "READY_FOR_NEW_USER_SINGLE_TRIAL",
+  "actual": "NOT_RUN",
+  "run_id": "m4sr-live3-4df0c5bf05ef436787611c32f3439570",
+  "checked_at": "2026-11-10T22:32:04.895696+09:00",
+  "source_count": 357,
+  "source_manifest_sha256": "32740e8b819f617107c8605aeb3872ea4964fbfe592736b424de8d2a5a8045b5",
+  "helper_count": 6,
+  "changed_operational": [
+    "config/scenarios/pedestrian_last_valid_4s_v1.json",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/pedestrian_last_valid_4s.py"
+  ],
+  "unchanged_operational": 354,
+  "preserved_zip": "results\\analysis\\2026-11-10-f01-path-resume-deadline\\F01_LIVE07_BEFORE_PATH_RESUME.zip",
+  "preserved_zip_sha256": "56314352141998517af76ac5310b392bc9c1ca46c7e874eee5c5078d89ac3295",
+  "preserved_before_edit_files": 758,
+  "live07_original_files_unchanged": 1279,
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "old_zips_unchanged": {
+    "results/analysis/2026-11-10-f01-low-confidence-filter/F01_LAST_VALID_4S_WEAK_REGION_BLOCKED.zip": "859efb0b822b867b5d830d27dcf8add4a8d75246f7423c46b8b522ffd143932f",
+    "results/analysis/2026-11-10-f01-last-valid-4s/F01_REACHABLE_REGION_UNBOUNDED_BLOCKED.zip": "72a71a92d0a64da63bd059cc04611aa7866f0efa170e4412d96f7cf0559bad68"
+  },
+  "python_test_cases": 24,
+  "test_logs": [
+    "focused-02.log",
+    "deadline-regression.log",
+    "official-visible-01.log",
+    "official-absence-01.log",
+    "fault-check.log"
+  ],
+  "replay_frames": 2570,
+  "measured_path_risk_frames": 258,
+  "replays": [
+    {
+      "label": "live07",
+      "frames": 386,
+      "old_first_resume": null,
+      "first_resume": 110560,
+      "first_command": {
+        "steer": -0.00023865078222352014,
+        "throttle": 0.027950000000000003,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 283.6194365732372,
+          "frame": 110560,
+          "valid": true
+        }
+      },
+      "first_target_mps": 0.05,
+      "measured_path_risk_frames": 62,
+      "unsafe_resume": 0,
+      "same_target_frames": 342,
+      "max_reply_chars": 48555
+    },
+    {
+      "label": "live06-4s",
+      "frames": 464,
+      "old_first_resume": 116801,
+      "first_resume": 116801,
+      "first_command": {
+        "steer": 0.00046575023191666655,
+        "throttle": 0.027950000000000003,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 291.1064452677965,
+          "frame": 116801,
+          "valid": true
+        }
+      },
+      "first_target_mps": 0.05,
+      "measured_path_risk_frames": 61,
+      "unsafe_resume": 0,
+      "same_target_frames": 464,
+      "max_reply_chars": 55697
+    },
+    {
+      "label": "live05",
+      "frames": 1173,
+      "old_first_resume": null,
+      "first_resume": 103930,
+      "first_command": {
+        "steer": -0.00023865078222352014,
+        "throttle": 0.027950000000000003,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 286.9194850847125,
+          "frame": 103930,
+          "valid": true
+        }
+      },
+      "first_target_mps": 0.05,
+      "measured_path_risk_frames": 60,
+      "unsafe_resume": 0,
+      "same_target_frames": 342,
+      "max_reply_chars": 50986
+    },
+    {
+      "label": "road12-success",
+      "frames": 547,
+      "old_first_resume": null,
+      "first_resume": null,
+      "first_command": null,
+      "first_target_mps": null,
+      "measured_path_risk_frames": 75,
+      "unsafe_resume": 0,
+      "same_target_frames": 547,
+      "max_reply_chars": 62736
+    }
+  ],
+  "flow": {
+    "normal": 669,
+    "controller": 669,
+    "apply": 669,
+    "readback": 669,
+    "ack": 2007
+  },
+  "progress_m": 79.78045288743395,
+  "windows_state": "NOT_QUERIED_BY_CODEX; FRESH_USER_ENTRY_GATE_REQUIRED",
+  "limitations": [
+    "Saved replay is counterfactual; synthetic physics/transport is not native CARLA/DDS performance",
+    "Road12 old successful physics is not reproduced by existing selected 4s policy; 547/547 targets unchanged",
+    "Original log lacks separate projection/filter/tracking/policy/Controller and post-completion logging timings",
+    "Legitimate unfinished cycle >0.2s still aborts; native crashes and future latency remain possible",
+    "Detected loss after visible restart can deliberately stop again for the 4s branch"
+  ],
+  "initial_errors": [
+    "Archive verification used Windows backslashes; corrected ZIP-key comparison before any source edit",
+    "First focused invocation had missing NumPy import path; no case body ran; corrected environment, all scoped cases PASS"
+  ]
+}

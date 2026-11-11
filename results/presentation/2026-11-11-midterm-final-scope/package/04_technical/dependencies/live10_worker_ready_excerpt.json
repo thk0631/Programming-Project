@@ -1,0 +1,26 @@
+{
+  "source": "results\\m4\\m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa\\worker\\requests.jsonl",
+  "source_line": 1,
+  "run_id": "m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa",
+  "record": {
+    "kind": "READY",
+    "session_id": "m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa",
+    "metadata": {
+      "backend_name": "rfdetr",
+      "model_config_id": "RFDETRNano-384-fp32-eager",
+      "device": "cuda:0",
+      "version": "1.10.1",
+      "weights_identifier": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "environment": {
+      "numpy": "2.2.6",
+      "torch": "2.10.0+cu128",
+      "rfdetr": "1.10.1",
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "cuda_device": "NVIDIA GeForce RTX 4060 Ti"
+    },
+    "readiness": "MODEL_LOADED_FIRST_INFERENCE_NOT_RUN",
+    "completed_inferences": 0,
+    "live_sensor_readiness": "NOT_VERIFIED"
+  }
+}

@@ -1,0 +1,258 @@
+--- config/scenarios/f01_resume_policy_selection.json (preserved)
++++ config/scenarios/f01_resume_policy_selection.json
+@@ -1,3 +1,3 @@
+ {
+-  "resume_policy": "pedestrian_last_valid_4s_v1"
++  "resume_policy": "pedestrian_one_shot_yield_v1"
+ }
+--- src/autonomy/adapters/pedestrian_clearance.py (preserved)
++++ src/autonomy/adapters/pedestrian_clearance.py
+@@ -252,7 +252,7 @@
+             self.prepared.binding.route_sha256,frame.origin,MeasurementOrigin(rgb.sensor_id,rgb.stamp),
+             hashlib.sha256(frame.payload).hexdigest(),hashlib.sha256(rgb.payload).hexdigest(),progress,prefix,
+             min(32,len(persons)),body[0] if body else None,body[1] if body else None,body is not None,calibrated,reason,tuple(candidates),half_width)
+-        if c.get('resume_policy')=='pedestrian_last_valid_4s_v1':
++        if c.get('resume_policy') in ('pedestrian_last_valid_4s_v1','pedestrian_one_shot_yield_v1'):
+             from ..pedestrian_resume import LossEvidence4s,PersonMeasurement4s
+             weak=weak_path_regions(detection,self.camera,progress,self.prepared.route.length,prefix,calibrated,half_width) if fresh else ()
+             loss=LossEvidence4s(c['resume_policy'],clock.frame,clock.timestamp_s,fresh and len(weak)<=512,
+--- src/autonomy/adapters/scenario_backend.py (preserved)
++++ src/autonomy/adapters/scenario_backend.py
+@@ -192,6 +192,19 @@
+         self.reason = None
+         self.step_counts = {}
+         self._step_lock = Lock()
++        self.one_shot_pending=None
++        if prepared is not None and prepared.config.get('resume_policy')=='pedestrian_one_shot_yield_v1':
++            from .scenario_phase import RemotePhase
++            if guard is None or type(guard.phase_owner) is not RemotePhase:
++                raise ValueError('F01_ONE_SHOT_REMOTE_PHASE_REQUIRED')
++            if guard.phase_owner.end_confirmed_callback is not None:raise ValueError('F01_ONE_SHOT_DUPLICATE_OWNER')
++            guard.phase_owner.end_confirmed_callback=self._confirm_one_shot_end
++
++    def _confirm_one_shot_end(self,record):
++        if self.one_shot_pending is None:raise ValueError('F01_ONE_SHOT_NO_PENDING_REPLY')
++        request,reply=self.one_shot_pending
++        self.core.pedestrian_owner.confirm_resume_end(record,request,reply)
++        self.one_shot_pending=None
+ 
+     @property
+     def state(self):
+@@ -271,6 +284,9 @@
+                 raise RuntimeError(self.reason or 'ENDPOINT_ABORTED_DURING_STEP')
+             reply = scenario_reply_from_core(request, command, detail)
+             result = encode_scenario_reply(reply, request)
++            if hasattr(self.core.pedestrian_owner,'confirm_resume_end') and reply.valid:
++                if self.one_shot_pending is not None:raise ValueError('F01_ONE_SHOT_UNCONFIRMED_PREVIOUS')
++                self.one_shot_pending=(request,reply)
+             if not reply.valid:
+                 self._abort(detail.get('reason') or 'INVALID_CORE_REPLY')
+             return result
+--- src/autonomy/adapters/scenario_pedestrian_trial.py (preserved)
++++ src/autonomy/adapters/scenario_pedestrian_trial.py
+@@ -78,6 +78,7 @@
+     def __init__(self,*args,pedestrian,**kwargs):
+         self.trial=TrialEvaluation();self.trial_pending=None;self.pedestrian_actor=pedestrian
+         self.geometry_first=None;self.geometry_failure=None;self.geometry_latest=None
++        self.pedestrian_yield_completed=False
+         super().__init__(*args,**kwargs)
+         self.npc_map=self.world.get_map()  # immutable map geometry, not a live actor query
+         from ..pedestrian_resume import PROFILE as RP
+@@ -247,6 +248,10 @@
+         return super().close()
+ 
+     def _endpoint_valid(self,proposal,estimate,selection,clock,detail):
++        if self.prepared_route.config.get('resume_policy')=='pedestrian_one_shot_yield_v1':
++            one=detail['pedestrian_stop']['path_departure'].get('one_shot',{})
++            if one.get('pedestrian_yield_completed') is not self.pedestrian_yield_completed:
++                raise ValueError('F01_ONE_SHOT_PEER_READBACK_LATCH_MISMATCH')
+         if self.debug_observe and estimate.ego.speed_mps>self.prepared_route.config['speed_limit_mps']:
+             self.debug_observe.violation('F01_SENSOR_SPEED_CAP',clock,dict(speed_mps=estimate.ego.speed_mps))
+         if (not self.debug_observe and estimate.ego.speed_mps>self.prepared_route.config['speed_limit_mps'] or
+@@ -264,6 +269,14 @@
+         result=super().confirm_previous(clock)
+         if result and pending is not None and result['reason'].startswith('NORMAL_SENSOR_'):
+             row=self.endpoint_rows[-1]
++            packet,proof,target,proposal=pending
++            if (self.prepared_route.config.get('resume_policy')=='pedestrian_one_shot_yield_v1'
++                    and proof['state']=='RESUME' and proof['released'] and not proof['held']
++                    and not proof['fault'] and target['speed_mps']>0 and result['actual']['brake']<1.):
++                if not self.pedestrian_yield_completed:
++                    self._record(dict(event='F01_ONE_SHOT_YIELD_COMPLETED',clock=row['clock'],
++                        readback_clock=result['readback_clock'],scope='PERSON_YIELD_ONLY_DEPTH_CONTRACTS_REMAIN'))
++                self.pedestrian_yield_completed=True
+             if self.debug_observe:
+                 packet,proof,target,proposal=pending
+                 self.debug_observe.confirmed_control=dict(clock=row['clock'],readback_clock=result['readback_clock'],
+--- src/autonomy/adapters/scenario_phase.py (preserved)
++++ src/autonomy/adapters/scenario_phase.py
+@@ -223,6 +223,7 @@
+         self.binding,self.guard=binding,guard
+         self.epoch=0;self.frame=None;self.request_id='';self.stage='STARTUP'
+         guard.phase_owner=self
++        self.end_confirmed_callback=None
+ 
+     def validate_request_locked(self, request):
+         if (self.stage != 'REQUEST' or request.binding != self.binding or
+@@ -274,6 +275,7 @@
+                 raise RuntimeError('END_ACK_COMPLETION_MISMATCH')
+             if self.guard.session_deadline is None:raise RuntimeError('CORE_SESSION_BOUND_REQUIRED')
+             self.stage='COMPLETE'
++            if self.end_confirmed_callback is not None:self.end_confirmed_callback(record)
+             self.guard.deadline=None;self.guard.deadline_kind=None
+ 
+ 
+--- src/autonomy/m3_follow.py (preserved)
++++ src/autonomy/m3_follow.py
+@@ -105,6 +105,9 @@
+             from .pedestrian_stop import PedestrianStopHold
+             from .pedestrian_resume import PedestrianObservedResume,PROFILE as RESUME_PROFILE
+             expected_owner=PedestrianObservedResume if prepared_route.binding.profile==RESUME_PROFILE else PedestrianStopHold
++            if prepared_route.binding.profile==RESUME_PROFILE and prepared_route.config.get('resume_policy')=='pedestrian_one_shot_yield_v1':
++                from .pedestrian_one_shot import OneShotYield
++                expected_owner=OneShotYield
+             if type(prepared_route) is not PreparedEndpoint or prepared_route.route is not self.route or (selection is not None and not combined) or stop_only or driving or (target_constraint is not None and type(getattr(target_constraint,'f01_owner',None)) is not expected_owner):
+                 raise ValueError('ENDPOINT_FOLLOW_SCOPE')
+             proof=prepared_route.proof(ego,self.hint)
+--- src/autonomy/pedestrian_last_valid_4s.py (preserved)
++++ src/autonomy/pedestrian_last_valid_4s.py
+@@ -17,7 +17,7 @@
+ 
+ def validate_evidence(c,clock):
+     e=c.loss_4s
+-    if (type(e) is not LossEvidence4s or e.policy!=POLICY or e.frame!=clock.frame or
++    if (type(e) is not LossEvidence4s or e.policy not in (POLICY,'pedestrian_one_shot_yield_v1') or e.frame!=clock.frame or
+         e.timestamp_s!=clock.timestamp_s or type(e.detector_fresh) is not bool or
+         len(e.measurements)!=c.person_count or len(e.weak_regions)>512):raise ValueError('F01_4S_EVIDENCE_BINDING')
+     for i,m in enumerate(e.measurements):
+--- src/autonomy/pedestrian_resume.py (preserved)
++++ src/autonomy/pedestrian_resume.py
+@@ -396,15 +396,19 @@
+         selected=prepared.config.get('resume_policy',POLICY)
+         if selected != POLICY:
+             from .pedestrian_last_valid_4s import POLICY as LAST_VALID_POLICY,LastValid4s
+-            if selected != LAST_VALID_POLICY:raise ValueError('F01_UNKNOWN_RESUME_POLICY')
++            if selected not in (LAST_VALID_POLICY,'pedestrian_one_shot_yield_v1'):raise ValueError('F01_UNKNOWN_RESUME_POLICY')
+             self.departure=LastValid4s()
+ 
+     def constrain(self, base, ego, packet, clock, clearance):
+         p=self.prepared;c=p.config['f01'];now=clock.timestamp_s
+         was_released=self.released
++        completed=getattr(self,'pedestrian_yield_completed',False)
+         try:
+             validate_packet(packet,self.binding,clock,config=c)
+             validate_clearance(clearance,self.binding,packet,clock,p.binding.route_sha256)
++            selected=p.config.get('resume_policy',POLICY)
++            if selected!=POLICY and (clearance.loss_4s is None or clearance.loss_4s.policy!=selected):
++                raise ValueError('F01_RESUME_POLICY_EVIDENCE_MIX')
+             ids=(clearance.depth.sensor_id,clearance.rgb.sensor_id)
+             if self.sensor_ids is not None and ids!=self.sensor_ids:raise ValueError('F01_CLEARANCE_SENSOR_CHANGED')
+             self.sensor_ids=ids
+@@ -417,21 +421,23 @@
+                 raise ValueError('F01_RESUME_FRAME_CONTINUITY')
+             self.last=clock
+             e=packet.evidence[1]
+-            if any(x.reason=='CONFLICT_CAPACITY_STOP' for x in packet.evidence):self.fault='CAPACITY_STOP'
+-            if clearance.reason=='PERSON_CAPACITY_UNKNOWN':self.fault='CAPACITY_STOP'
++            if any(x.reason=='CONFLICT_CAPACITY_STOP' and (not completed or x.feature!='pedestrian') for x in packet.evidence):self.fault='CAPACITY_STOP'
++            if not completed and clearance.reason=='PERSON_CAPACITY_UNKNOWN':self.fault='CAPACITY_STOP'
+             if any(not x.stamp.fresh(now,.1,clock.frame) or x.status in ('INVALID','STALE') for x in packet.evidence):self.fault='INVALID_RISK_EVIDENCE'
++            independent_risk=completed and any(x.feature!='pedestrian' and x.status=='RISK' for x in packet.evidence)
+             risk=any(x.status=='RISK' for x in packet.evidence)
+-            path_clear=self.departure.observe(clearance,now,s,p.route.length,horizon_s=.35+ego.speed_mps/2.)
++            path_clear=True if completed else self.departure.observe(clearance,now,s,p.route.length,horizon_s=.35+ego.speed_mps/2.)
++            if completed and (not clearance.loss_4s.detector_fresh):self.fault='INVALID_RISK_EVIDENCE'
+             # A fresh measured candidate intersecting the swept body is a veto
+             # even if the older fixed crossing-zone packet has no RISK label.
+             path_risk=any(v.observed and v.s_max_m>=s-c['front_m'] and
+                           v.s_min_m<=p.route.length+c['front_m'] and
+                           v.lateral_min_m<clearance.path_half_width_m and
+                           v.lateral_max_m> -clearance.path_half_width_m for v in clearance.candidates)
+-            risk = risk or path_risk
+-            if self.released and clearance.candidates and not clearance.body_observed and not self.departure.memory_clear:
++            risk = (risk or path_risk) and not completed
++            if not completed and self.released and clearance.candidates and not clearance.body_observed and not self.departure.memory_clear:
+                 self.released=False;self.clear_since=None;self.state='HOLD'
+-            if self.released and (self.departure.missing_blockers or self.departure.unresolved or self.departure.unresolved_overflow):
++            if not completed and self.released and (self.departure.missing_blockers or self.departure.unresolved or self.departure.unresolved_overflow):
+                 self.released=False;self.clear_since=None;self.state='HOLD'
+             if risk:
+                 self.risk_seen=True;self.released=False;self.state='BRAKE_YIELD';self.clear_since=None
+@@ -466,6 +472,7 @@
+             space_cap=max(0.,sqrt(.7*.7+4.*max(0.,space-2.))-.7)
+             boundary=max(0.,p.config['crossing_s_m']-2.-s-c['front_m']-2.)
+             limit=min(20/3.6,space_cap)
++            if independent_risk:limit=0.
+             if not self.risk_seen:limit=min(limit,sqrt(4.*boundary))
+             if self.risk_seen and not self.released:limit=0.
+             if self.released:
+@@ -475,7 +482,7 @@
+             if self.fault:limit=0.;self.state='FAULT_HOLD'
+             if self.fault:self.released=False
+             if hasattr(self.departure,'set_release'):self.departure.set_release(self.released)
+-            reason=('pedestrian_resume_fault_hold' if self.fault else 'pedestrian_sensor_clear_resume' if self.released
++            reason=('pedestrian_resume_fault_hold' if self.fault else 'independent_crossing_risk_hold' if independent_risk else 'pedestrian_one_shot_completed_depth_limited' if completed else 'pedestrian_sensor_clear_resume' if self.released
+                     else 'pedestrian_yield_hold' if self.risk_seen else 'pedestrian_observed_approach')
+             speed=min(base.speed_mps,limit)
+             target=replace(base,speed_mps=speed,stop_required=base.stop_required or speed==0.,reasons=(*base.reasons,reason))
+@@ -497,8 +504,24 @@
+     fields={'state','reason','fault','risk_seen','held','released','cap_mps','clearance_since_s','stopped_since_s','progress_m','base_target','clearance','path_departure'}
+     if set(proof)!=fields or proof['clearance']!=_scenario_plain(request.clearance):raise ValueError('F01_RESUME_PROOF')
+     if any(type(proof[k]) is not bool for k in ('risk_seen','held','released')):raise ValueError('F01_RESUME_STATE')
++    one=proof['path_departure'].get('one_shot')
++    completed=False
++    if request.clearance.loss_4s is not None and request.clearance.loss_4s.policy=='pedestrian_one_shot_yield_v1' and one is None:
++        raise ValueError('F01_ONE_SHOT_PROOF_REQUIRED')
++    if one is not None:
++        from .pedestrian_one_shot import POLICY as ONE
++        if (request.clearance.loss_4s is None or request.clearance.loss_4s.policy!=ONE
++                or one.get('policy')!=ONE or type(one.get('pedestrian_yield_completed')) is not bool):
++            raise ValueError('F01_ONE_SHOT_PROOF_SCOPE')
++        completed=one['pedestrian_yield_completed']
++        if completed:
++            r=one.get('completion')
++            if (not isinstance(r,dict) or r.get('run_id')!=request.binding.run_id
++                    or r.get('session_id')!=request.binding.session_id or r.get('ego_id')!=request.binding.ego_id
++                    or type(r.get('request_frame')) is not int or r['request_frame']>=request.clock.frame
++                    or r.get('readback_frame')!=r['request_frame']+1):raise ValueError('F01_ONE_SHOT_PROOF_RECEIPT')
+     cap=proof['cap_mps'];b=_scenario_value(proof['base_target'],MotionTarget,wire=True)
+     if (not isfinite(cap) or not 0<=cap<=20/3.6 or
+-            ((proof['held'] or proof['fault'] is not None or any(e.status=='RISK' or e.reason=='CONFLICT_CAPACITY_STOP' for e in request.pedestrian.evidence)) and cap!=0.) or
++            ((proof['held'] or proof['fault'] is not None or any((e.status=='RISK' or e.reason=='CONFLICT_CAPACITY_STOP') and (not completed or e.feature!='pedestrian') for e in request.pedestrian.evidence)) and cap!=0.) or
+             target!=replace(b,speed_mps=min(b.speed_mps,cap),stop_required=b.stop_required or min(b.speed_mps,cap)==0.,
+                            reasons=(*b.reasons,proof['reason']))):raise ValueError('F01_RESUME_TARGET')
+--- src/autonomy/scenario_pedestrian.py (preserved)
++++ src/autonomy/scenario_pedestrian.py
+@@ -66,7 +66,11 @@
+ def owner(prepared,binding):
+     c=config(prepared)
+     from .pedestrian_resume import PROFILE as RP,PedestrianObservedResume
+-    if prepared.binding.profile==RP:return PedestrianObservedResume(prepared,binding)
++    if prepared.binding.profile==RP:
++        if prepared.config.get('resume_policy')=='pedestrian_one_shot_yield_v1':
++            from .pedestrian_one_shot import OneShotYield
++            return OneShotYield(prepared,binding)
++        return PedestrianObservedResume(prepared,binding)
+     return PedestrianStopHold(prepared.route,ConflictZone(**c['zone']),binding=binding,config=c,
+                               front_m=c['front_m'],half_width_m=c['half_width_m'])
+ 
+--- src/autonomy/scenario_pedestrian_resume.py (preserved)
++++ src/autonomy/scenario_pedestrian_resume.py
+@@ -39,10 +39,16 @@
+     policy_raw=b''
+     if selected!=POLICY:
+         from .pedestrian_last_valid_4s import POLICY as NEW_POLICY,SETTINGS as NEW_SETTINGS
+-        if selected!=NEW_POLICY:raise ValueError('F01_RESUME_UNKNOWN_POLICY')
++        from .pedestrian_one_shot import POLICY as ONE,SETTINGS as ONE_SETTINGS
++        if selected not in (NEW_POLICY,ONE):raise ValueError('F01_RESUME_UNKNOWN_POLICY')
+         policy_raw=(root/'config/scenarios/pedestrian_last_valid_4s_v1.json').read_bytes()
+         if json.loads(policy_raw)!=NEW_SETTINGS:raise ValueError('F01_4S_EXACT_SELECTION')
+         cfg.update(resume_policy=selected,resume_policy_parameters=NEW_SETTINGS.copy())
++        if selected==ONE:
++            one_raw=(root/'config/scenarios/pedestrian_one_shot_yield_v1.json').read_bytes()
++            if json.loads(one_raw)!=ONE_SETTINGS:raise ValueError('F01_ONE_SHOT_EXACT_SELECTION')
++            policy_raw+=one_raw
++            cfg['one_shot_parameters']=ONE_SETTINGS.copy()
+     sha=hashlib.sha256(raw+route_raw+policy_raw).hexdigest()
+     binding=EndpointRouteBinding(PROFILE,sha,c['route_sha256'],cfg['route_id'],'Town02',COORDINATES,.05)
+     return PreparedEndpoint(binding,route,cfg,points[0],points[-1],None)

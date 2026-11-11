@@ -1,0 +1,204 @@
+{
+  "status": "P1C_ACTUAL_ENVIRONMENT_BLOCKED",
+  "run_id": "m4sr-live3-d8166738b3094779908ad7b9252b8999",
+  "date": "2026-11-08",
+  "first_failure": {
+    "code": "P1C_RED_APPLY_READBACK",
+    "stage": "P1C_ENVIRONMENT_RED",
+    "utc": "2026-11-07T17:59:42.279826+00:00",
+    "before_vehicles": true,
+    "file": "src/autonomy/adapters/scenario_signal_trial.py",
+    "function": "SignalEnvironment.arm",
+    "confirmed": "freeze(True)/set_state(Red) immediately followed by is_frozen/get_state check rejected the observed values",
+    "unknown": "Which actor/field/value mismatched was not saved. Actual setter failure versus snapshot update timing is UNKNOWN.",
+    "scope": "No relaxation, code repair, retry or new trial was performed"
+  },
+  "actual": {
+    "wsl_starts": 1,
+    "server_starts": 1,
+    "scenario_runner_processes": 1,
+    "scenario_manager_normal_run_entered": false,
+    "peer_sr_host_process": 1,
+    "remote_core_processes": 0,
+    "dds_participants": 0,
+    "inference_workers": 1,
+    "inferences": 0,
+    "vehicles_created": 0,
+    "project_sensors_created": 0,
+    "normal_requests": 0,
+    "controller_steps": 0,
+    "consumes": 0,
+    "applies": 0,
+    "next_frame_readbacks": 0,
+    "phase_acks": 0,
+    "positive_throttle": 0,
+    "driving_attempts": 0,
+    "automatic_retries": 0,
+    "uac_apply": 1,
+    "uac_restore": 1
+  },
+  "function": {
+    "red_stop": {
+      "status": "NOT_RUN",
+      "position": null,
+      "duration_s": null
+    },
+    "green2": "NOT_RUN",
+    "restart": "NOT_RUN",
+    "destination_stop": "NOT_RUN",
+    "max_speed_kmh": null,
+    "travel_m": null,
+    "control_latency": "NOT_RUN",
+    "cycle_deadline": "NOT_RUN",
+    "abort_braking": "NOT_RUN_NOT_A_SAFETY_PASS",
+    "rgb_camera_binding": "NOT_RUN"
+  },
+  "binding": {
+    "current_map": "Town02",
+    "world_id": 12457799215659757253,
+    "static_map_signal": "PASS",
+    "signal": {
+      "xodr_id": "467",
+      "actor_id": 10,
+      "group_ids": [
+        8,
+        9,
+        10
+      ],
+      "stop_waypoints": [
+        {
+          "road": 5,
+          "lane": 1,
+          "s": 12.681889038085915,
+          "xyz": [
+            65.38279724121094,
+            -187.58221435546875,
+            0.0
+          ]
+        }
+      ],
+      "lamp_boxes": [
+        [
+          [
+            58.171993255615234,
+            -185.4610595703125,
+            2.114222764968872
+          ],
+          [
+            58.171993255615234,
+            -185.4610595703125,
+            3.3355963230133057
+          ],
+          [
+            58.449180603027344,
+            -185.4610595703125,
+            2.114222764968872
+          ],
+          [
+            58.449180603027344,
+            -185.4610595703125,
+            3.3355963230133057
+          ],
+          [
+            58.17198944091797,
+            -185.01028442382812,
+            2.114222764968872
+          ],
+          [
+            58.17198944091797,
+            -185.01028442382812,
+            3.3355963230133057
+          ],
+          [
+            58.44917678833008,
+            -185.01028442382812,
+            2.114222764968872
+          ],
+          [
+            58.44917678833008,
+            -185.01028442382812,
+            3.3355963230133057
+          ]
+        ]
+      ]
+    },
+    "actual_sensor_binding": "NOT_RUN",
+    "clearnoon_apply": "NOT_VERIFIED_PRECHECK_STOPPED",
+    "map_loads": 0,
+    "world_boundaries": [
+      {
+        "stage": "WORLD_A_INITIAL_RPC",
+        "world_id": 12457799215659757253,
+        "frame": 87137,
+        "simulation_time_s": 252.54303399845958
+      },
+      {
+        "stage": "WORLD_B_SR_INITIALIZED",
+        "world_id": 12457799215659757253,
+        "frame": 90994,
+        "simulation_time_s": 265.4409930035472
+      },
+      {
+        "stage": "WORLD_D_AFTER_CLEANUP",
+        "world_id": 12457799215659757253,
+        "frame": 91024,
+        "simulation_time_s": 265.6306287050247
+      },
+      {
+        "stage": "WORLD_E_AFTER_RESTORE",
+        "world_id": 12457799215659757253,
+        "frame": 91097,
+        "simulation_time_s": 265.8695536069572
+      }
+    ]
+  },
+  "timing": {
+    "signal_environment_red_call_to_failure_ms": 6.22901,
+    "meaning": "Setup call latency, NOT a normal control-cycle measurement",
+    "preparation_rpc": "RPC_PREPARATION_GATE_PASS"
+  },
+  "cleanup": {
+    "new_actors": "PASS_ZERO",
+    "remaining_new_actors": [],
+    "initial_actor_ids_preserved": true,
+    "final_total_initial_actors": 111,
+    "world_settings_weather_view": "RESTORE_VERIFIED",
+    "signal_group": {
+      "status": "FAIL",
+      "errors": [
+        "READBACK_MISMATCH",
+        "READBACK_MISMATCH",
+        "READBACK_MISMATCH"
+      ],
+      "restored_ids": [
+        8,
+        9,
+        10
+      ]
+    },
+    "signal_restore_status": "FAIL",
+    "signal_note": "Restore calls attempted, comparison failed for ids8/9/10. Server then exited0; no live CARLA session remains. World settings/weather/view PASS does not cover signal actors.",
+    "worker_exit_code": 0,
+    "peer_sr_exit_code": 1,
+    "remote_core": "NOT_STARTED",
+    "server_exit_code": 0,
+    "server_forced_termination": false,
+    "windows": "RESTORED_READBACK_PASS",
+    "apply_exit_code": 0,
+    "restore_exit_code": 0,
+    "holder_exit_code": 0,
+    "holder_stop": "STOP_LF",
+    "wsl_immediate": "Running",
+    "wsl_final": "Stopped",
+    "remaining_owned_processes": 0,
+    "remaining_ports": 0,
+    "all_cleanup_pass": false
+  },
+  "authorization": {
+    "consumed": true,
+    "reuse": "FORBIDDEN",
+    "additional_uac_required_now": false,
+    "note": "No Windows recovery remains; signal restore cannot be verified after server shutdown. New CARLA execution requires new approval."
+  },
+  "next_action": "SignalEnvironment.arm/close의 적용 직후 확인을 기존 SR 진행/새 snapshot 경계와 연결하는 최소 수정. 먼저 API 관측 갱신 계약을 확인; 추가 tick·deadline 완화·실제 재시험은 이번에 수행하지 않음."
+}

@@ -1,0 +1,183 @@
+{
+  "meaning": "Document source identification only; no test or operating code executed",
+  "manifest_path": "results/analysis/2026-11-11-integrated-system/verified-source-final.json",
+  "manifest_sha256": "c14e9abaf6564cd39db34bdfb5c7fac720de52cff25eea8fb22d2079fba97f23",
+  "source_count_checked": 29,
+  "all_selected_match": true,
+  "files": [
+    {
+      "path": "src/autonomy/controller.py",
+      "actual_sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+      "manifest_sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/m3_follow.py",
+      "actual_sha256": "3157e6e744af64f8a44a9233f5b697838621eb81637b52d0afda490170bb4146",
+      "manifest_sha256": "3157e6e744af64f8a44a9233f5b697838621eb81637b52d0afda490170bb4146",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/behavior.py",
+      "actual_sha256": "51222cad0a67c256d52507d3f4c07fdfdef02cfadb19ae0a870b2a68d290394f",
+      "manifest_sha256": "51222cad0a67c256d52507d3f4c07fdfdef02cfadb19ae0a870b2a68d290394f",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/m3_urban.py",
+      "actual_sha256": "94a41dd9a0f896322ea70b673dc070719cdba2ba8c4e9763e0279d829b586966",
+      "manifest_sha256": "94a41dd9a0f896322ea70b673dc070719cdba2ba8c4e9763e0279d829b586966",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/localization.py",
+      "actual_sha256": "7f02c13aeac6efa62e32683d6ba02f6f7983d3a5af3c65a05adbf5d1c6f83bd9",
+      "manifest_sha256": "7f02c13aeac6efa62e32683d6ba02f6f7983d3a5af3c65a05adbf5d1c6f83bd9",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/m3_front_adapter.py",
+      "actual_sha256": "d98626ee8b05d4cc7c4da94babdf6f5c3c88ff9831f085e8f0feb4633a8bb732",
+      "manifest_sha256": "d98626ee8b05d4cc7c4da94babdf6f5c3c88ff9831f085e8f0feb4633a8bb732",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_sensors.py",
+      "actual_sha256": "06b26b2859548d14b7af11a2e29fd30fffc8b34d0771940dab59b166321814bd",
+      "manifest_sha256": "06b26b2859548d14b7af11a2e29fd30fffc8b34d0771940dab59b166321814bd",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/m3_radar_camera.py",
+      "actual_sha256": "c534d4be1b3562aca98eae8eb28ea5c1bfba8fc9d871a0813ced9b3f69e34e97",
+      "manifest_sha256": "c534d4be1b3562aca98eae8eb28ea5c1bfba8fc9d871a0813ced9b3f69e34e97",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/m3_signal.py",
+      "actual_sha256": "f82ff140cfe93e7d7cee8314b3b3e11b86da06d8a5b6b6b71e908778cb3a8655",
+      "manifest_sha256": "f82ff140cfe93e7d7cee8314b3b3e11b86da06d8a5b6b6b71e908778cb3a8655",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/scenario_turns.py",
+      "actual_sha256": "cd012f0e20d3300559a8ee598d8a9cc055c8421ce65461770f4fe33116262793",
+      "manifest_sha256": "cd012f0e20d3300559a8ee598d8a9cc055c8421ce65461770f4fe33116262793",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/scenario_moving_lead.py",
+      "actual_sha256": "8f8dfdc150fca7b55342b106c5464655f816aecd40c36e19ea1b85d6c5fc4dd9",
+      "manifest_sha256": "8f8dfdc150fca7b55342b106c5464655f816aecd40c36e19ea1b85d6c5fc4dd9",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/restart_depth.py",
+      "actual_sha256": "b9f12cdd9c70ed6d44c2244e09bcb0d0b4bd13ae324b58aeef8bc2ca63e77d6d",
+      "manifest_sha256": "b9f12cdd9c70ed6d44c2244e09bcb0d0b4bd13ae324b58aeef8bc2ca63e77d6d",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/pedestrian_clearance.py",
+      "actual_sha256": "b0826d133901c2819226523c2dbaa6f9a8b4c87911e9fd19555e5c5f7f95b5be",
+      "manifest_sha256": "b0826d133901c2819226523c2dbaa6f9a8b4c87911e9fd19555e5c5f7f95b5be",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/pedestrian_resume.py",
+      "actual_sha256": "6bbe532a3f5be1f9232775ec834b90916a60503dd74d5e47b96b8d0649c23cef",
+      "manifest_sha256": "6bbe532a3f5be1f9232775ec834b90916a60503dd74d5e47b96b8d0649c23cef",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/pedestrian_last_valid_4s.py",
+      "actual_sha256": "0db5515afcc9bce6b1dff794f6abbafd32e9b06518763ad18ef41cc008bbe748",
+      "manifest_sha256": "0db5515afcc9bce6b1dff794f6abbafd32e9b06518763ad18ef41cc008bbe748",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/pedestrian_one_shot.py",
+      "actual_sha256": "66cb8753257346ba179497f4051cf97240591c778503633d3b347f50ef73bac7",
+      "manifest_sha256": "66cb8753257346ba179497f4051cf97240591c778503633d3b347f50ef73bac7",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/scenario_pedestrian_resume.py",
+      "actual_sha256": "badf22fb99e15f4db55b904222de0625ee3dd1862f1768280687d73898e7127f",
+      "manifest_sha256": "badf22fb99e15f4db55b904222de0625ee3dd1862f1768280687d73898e7127f",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_dds.py",
+      "actual_sha256": "acfd46f92b910fbfd1f941e00b88999d85898d06669adbe5c0566083dfb5cac7",
+      "manifest_sha256": "acfd46f92b910fbfd1f941e00b88999d85898d06669adbe5c0566083dfb5cac7",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_ros2_node.py",
+      "actual_sha256": "88522ab697611b0a3136ec5826071a5f32a74b9bb126f4a8d42a32290d483953",
+      "manifest_sha256": "88522ab697611b0a3136ec5826071a5f32a74b9bb126f4a8d42a32290d483953",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_phase_dds.py",
+      "actual_sha256": "b2b898131d6144721b63ec3e873d63ec6b3ef86d266fa8f0347cdcd95fdeb986",
+      "manifest_sha256": "b2b898131d6144721b63ec3e873d63ec6b3ef86d266fa8f0347cdcd95fdeb986",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/ros2_contract.py",
+      "actual_sha256": "fc5d1175411c61d694bab6a48748bf59c092738191f116f7593e74da62deaefa",
+      "manifest_sha256": "fc5d1175411c61d694bab6a48748bf59c092738191f116f7593e74da62deaefa",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_bridge.py",
+      "actual_sha256": "eed5930c31994bff41fcfd55f36f9f9c5f47c71f2ee2e34e6c405d122c7df036",
+      "manifest_sha256": "eed5930c31994bff41fcfd55f36f9f9c5f47c71f2ee2e34e6c405d122c7df036",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_phase.py",
+      "actual_sha256": "9d653416997d3975259991dc9b727aeb9223bc29f323981600d767661270e6f9",
+      "manifest_sha256": "9d653416997d3975259991dc9b727aeb9223bc29f323981600d767661270e6f9",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_session.py",
+      "actual_sha256": "d938fdfe6f022e6fe99d9fa98ae37893f655a250ba7f290c4d324646c499ff93",
+      "manifest_sha256": "d938fdfe6f022e6fe99d9fa98ae37893f655a250ba7f290c4d324646c499ff93",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/scenario_integrated.py",
+      "actual_sha256": "7abfab6d1a435e01400643f9142a1b76841430ebee803a031cbfa57ceaeb3206",
+      "manifest_sha256": "7abfab6d1a435e01400643f9142a1b76841430ebee803a031cbfa57ceaeb3206",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_integrated_runtime.py",
+      "actual_sha256": "ba76b2eafeffb4238ab2ac9eefe61ec8957ea9504afe841f7598788c39552c72",
+      "manifest_sha256": "ba76b2eafeffb4238ab2ac9eefe61ec8957ea9504afe841f7598788c39552c72",
+      "matches": true
+    },
+    {
+      "path": "config/m3_signal_hsv_temporary.json",
+      "actual_sha256": "fed01b85c31e422a8307cff7401fc759a86e79a0afb781ba1a66fff3deb9111d",
+      "manifest_sha256": "fed01b85c31e422a8307cff7401fc759a86e79a0afb781ba1a66fff3deb9111d",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/m3_sensor_lead.py",
+      "actual_sha256": "7e5a152ea0ca5f43198d31a38035eca8d668542f7b320e4facc70f9c15d71818",
+      "manifest_sha256": "7e5a152ea0ca5f43198d31a38035eca8d668542f7b320e4facc70f9c15d71818",
+      "matches": true
+    },
+    {
+      "path": "src/autonomy/m3_gap.py",
+      "actual_sha256": "c29171e61d4fe29229701673e82ad494b564229c5ddb472ebe61ad79f2471ae5",
+      "manifest_sha256": "c29171e61d4fe29229701673e82ad494b564229c5ddb472ebe61ad79f2471ae5",
+      "matches": true
+    }
+  ]
+}

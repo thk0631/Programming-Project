@@ -1,0 +1,149 @@
+{
+  "requests": 70,
+  "controller": 70,
+  "apply": 70,
+  "readback": 70,
+  "ack": 210,
+  "trial": {
+    "complete": true,
+    "pre_risk_motion": true,
+    "new_risk": {
+      "clock": {
+        "timestamp_s": 4.5,
+        "frame": 90
+      },
+      "sensor_speed_mps": 0.5999999994759492,
+      "gt_speed_mps": 0.6000000000000005,
+      "pre_motion": true
+    },
+    "physical_speed_decrease": true,
+    "observation_loss_after_risk": true,
+    "one_second_stop": true,
+    "errors": [],
+    "source": "CONFIRMED_READBACKS_SENSOR_AND_INDEPENDENT_GT; NOT_PERCEPTION_INPUT"
+  },
+  "terminal": {
+    "reason": "PEDESTRIAN_STOP_HELD",
+    "clock": {
+      "timestamp_s": 5.65,
+      "frame": 113
+    },
+    "follow_active_start": {
+      "timestamp_s": 2.15,
+      "frame": 43
+    },
+    "elapsed_follow_s": 3.5000000000000004,
+    "status": "PEDESTRIAN_STOP_HELD",
+    "brake_confirmed": true,
+    "error": null,
+    "endpoint": {
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 38.57000162429001,
+      "gt_remaining_m": 38.570001623033995,
+      "sensor_endpoint_distance_m": 38.570001624229874,
+      "gt_endpoint_distance_m": 38.57000162297386,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": true,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.75,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false
+    },
+    "termination_mode": "pedestrian_stop_hold",
+    "pedestrian_stop": {
+      "complete": true,
+      "stop_start_s": 4.6000000000000005
+    },
+    "actual": "EXERCISED",
+    "follow": "NOT_RUN",
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-p1ae-f01-complete",
+        "session_id": "offline-p1ae-f01-complete",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "3d331581f506c42bb439bb3d83aeab930ef0efd6f6f7443c7ca4a871ea289dd2"
+      },
+      "epoch": 70,
+      "frame": 112,
+      "request_id": "request-70",
+      "abort_s": null,
+      "deadline": 0.2028,
+      "reason": "PEDESTRIAN_STOP_HELD",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 5.65,
+        "frame": 113
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 5.65,
+          "frame": 113,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 5.65,
+          "frame": 113
+        },
+        "readback_clock": {
+          "timestamp_s": 5.7,
+          "frame": 114
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:PEDESTRIAN_STOP_HELD",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 0.0028000000000000065,
+      "confirmed_s": 0.0028000000000000065
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "actual": "NOT_RUN"
+}

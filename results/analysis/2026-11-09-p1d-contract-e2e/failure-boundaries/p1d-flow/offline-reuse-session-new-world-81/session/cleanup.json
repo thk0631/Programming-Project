@@ -1,0 +1,458 @@
+{
+  "reason": "SCENARIO_ENDED",
+  "sensors": {
+    "errors": [],
+    "owned_sensor_ids": [
+      119,
+      120,
+      121,
+      122
+    ],
+    "sensor_manifest": [
+      {
+        "kind": "gnss",
+        "id": 119,
+        "parent_id": 112,
+        "attributes": {
+          "sensor_tick": "0.0",
+          "noise_seed": "2042",
+          "noise_lat_bias": "0.0",
+          "noise_lat_stddev": "0.0",
+          "noise_lon_bias": "0.0",
+          "noise_lon_stddev": "0.0",
+          "noise_alt_bias": "0.0",
+          "noise_alt_stddev": "0.0"
+        },
+        "mount_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "runtime_binding": {
+          "identity": {
+            "session_id": "offline-reuse-session-new",
+            "world_id": 81,
+            "ego_id": 112,
+            "scenario_binding": {
+              "run_id": "offline-reuse-session-new",
+              "session_id": "offline-reuse-session-new",
+              "world_id": 81,
+              "ego_id": 112,
+              "core_config_sha256": "1ed13a73a9ce4ee458a945bf37afec1e88d98246eccd0e2c098a6c1e5a8588b3"
+            }
+          },
+          "kind": "gnss",
+          "actor_id": 119,
+          "sensor_type": "sensor.other.gnss",
+          "front_config": null
+        }
+      },
+      {
+        "kind": "imu",
+        "id": 120,
+        "parent_id": 112,
+        "attributes": {
+          "sensor_tick": "0.0",
+          "noise_seed": "2042",
+          "noise_accel_stddev_x": "0.0",
+          "noise_gyro_stddev_x": "0.0",
+          "noise_gyro_bias_x": "0.0",
+          "noise_accel_stddev_y": "0.0",
+          "noise_gyro_stddev_y": "0.0",
+          "noise_gyro_bias_y": "0.0",
+          "noise_accel_stddev_z": "0.0",
+          "noise_gyro_stddev_z": "0.0",
+          "noise_gyro_bias_z": "0.0"
+        },
+        "mount_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "runtime_binding": {
+          "identity": {
+            "session_id": "offline-reuse-session-new",
+            "world_id": 81,
+            "ego_id": 112,
+            "scenario_binding": {
+              "run_id": "offline-reuse-session-new",
+              "session_id": "offline-reuse-session-new",
+              "world_id": 81,
+              "ego_id": 112,
+              "core_config_sha256": "1ed13a73a9ce4ee458a945bf37afec1e88d98246eccd0e2c098a6c1e5a8588b3"
+            }
+          },
+          "kind": "imu",
+          "actor_id": 120,
+          "sensor_type": "sensor.other.imu",
+          "front_config": null
+        }
+      },
+      {
+        "kind": "rgb",
+        "id": 121,
+        "parent_id": 112,
+        "attributes": {
+          "image_size_x": "1280",
+          "image_size_y": "720",
+          "fov": "90",
+          "sensor_tick": "0",
+          "lens_k": "0",
+          "lens_kcube": "0"
+        },
+        "mount_xyz": [
+          1.5,
+          0.0,
+          2.0
+        ],
+        "session_camera_binding": {
+          "session_id": "offline-reuse-session-new",
+          "world_id": 81,
+          "ego_id": 112,
+          "plan_sha256": "d2c5042390c9b25db1ef98982c79a65b122ade383c32ccaf88e74899a2a0926b",
+          "logical_ego_reference": "offline-reuse-session-new-hero",
+          "actual_sensor_id": 121,
+          "actual_parent_id": 112,
+          "packet_config": {
+            "reference": "offline-reuse-session-new-camera",
+            "sensor_id": "offline-reuse-session-new-rgb",
+            "sensor_type": "sensor.camera.rgb",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                1.5,
+                0.0,
+                2.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "width": 1280,
+              "height": 720,
+              "horizontal_fov_deg": 90.0
+            }
+          },
+          "static_camera_sha256": "e8027611429755fb2218aa4fd1716fcfbb88aaa946da021f026b0ed941b24f86"
+        },
+        "packet_config": {
+          "reference": "offline-reuse-session-new-camera",
+          "sensor_id": "offline-reuse-session-new-rgb",
+          "sensor_type": "sensor.camera.rgb",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              1.5,
+              0.0,
+              2.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "width": 1280,
+            "height": 720,
+            "horizontal_fov_deg": 90.0
+          }
+        },
+        "runtime_binding": {
+          "identity": {
+            "session_id": "offline-reuse-session-new",
+            "world_id": 81,
+            "ego_id": 112,
+            "scenario_binding": {
+              "run_id": "offline-reuse-session-new",
+              "session_id": "offline-reuse-session-new",
+              "world_id": 81,
+              "ego_id": 112,
+              "core_config_sha256": "1ed13a73a9ce4ee458a945bf37afec1e88d98246eccd0e2c098a6c1e5a8588b3"
+            }
+          },
+          "kind": "rgb",
+          "actor_id": 121,
+          "sensor_type": "sensor.camera.rgb",
+          "front_config": {
+            "reference": "offline-reuse-session-new-camera",
+            "sensor_id": "offline-reuse-session-new-rgb",
+            "sensor_type": "sensor.camera.rgb",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                1.5,
+                0.0,
+                2.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "width": 1280,
+              "height": 720,
+              "horizontal_fov_deg": 90.0
+            }
+          }
+        }
+      },
+      {
+        "kind": "radar",
+        "id": 122,
+        "parent_id": 112,
+        "attributes": {
+          "horizontal_fov": "30",
+          "vertical_fov": "10",
+          "range": "60",
+          "points_per_second": "1500",
+          "sensor_tick": "0"
+        },
+        "mount_xyz": [
+          2.54,
+          0.0,
+          0.8
+        ],
+        "packet_config": {
+          "reference": "offline-reuse-session-new-radar-122",
+          "sensor_id": "122",
+          "sensor_type": "sensor.other.radar",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              2.54,
+              0.0,
+              0.8
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "horizontal_fov_deg": 30.0,
+            "vertical_fov_deg": 10.0,
+            "range_m": 60.0,
+            "points_per_second": 1500
+          }
+        },
+        "runtime_binding": {
+          "identity": {
+            "session_id": "offline-reuse-session-new",
+            "world_id": 81,
+            "ego_id": 112,
+            "scenario_binding": {
+              "run_id": "offline-reuse-session-new",
+              "session_id": "offline-reuse-session-new",
+              "world_id": 81,
+              "ego_id": 112,
+              "core_config_sha256": "1ed13a73a9ce4ee458a945bf37afec1e88d98246eccd0e2c098a6c1e5a8588b3"
+            }
+          },
+          "kind": "radar",
+          "actor_id": 122,
+          "sensor_type": "sensor.other.radar",
+          "front_config": {
+            "reference": "offline-reuse-session-new-radar-122",
+            "sensor_id": "122",
+            "sensor_type": "sensor.other.radar",
+            "parent_ego_reference": "112",
+            "mounting": {
+              "translation_m": [
+                2.54,
+                0.0,
+                0.8
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "requested_sensor_tick_s": 0.0,
+            "spec": {
+              "horizontal_fov_deg": 30.0,
+              "vertical_fov_deg": 10.0,
+              "range_m": 60.0,
+              "points_per_second": 1500
+            }
+          }
+        }
+      }
+    ],
+    "signal_runtime_binding": {
+      "session_id": "offline-reuse-session-new",
+      "world_id": 81,
+      "ego_id": 112,
+      "plan_sha256": "d2c5042390c9b25db1ef98982c79a65b122ade383c32ccaf88e74899a2a0926b",
+      "logical_ego_reference": "offline-reuse-session-new-hero"
+    }
+  },
+  "core": {
+    "reason": "SCENARIO_ENDED",
+    "guard": {
+      "status": "CLOSED",
+      "reason": "SAFETY_ABORT:RuntimeError:COMMON_SENSOR_PACKET_BINDING",
+      "fault_wall": 1e-05
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "worker": {
+      "status": "PASS",
+      "exit_code": 0,
+      "errors": []
+    },
+    "errors": []
+  },
+  "follow_termination": {
+    "reason": "SAFETY_ABORT:RuntimeError:COMMON_SENSOR_PACKET_BINDING",
+    "clock": {
+      "timestamp_s": 1.1500000000000001,
+      "frame": 23
+    },
+    "follow_active_start": {
+      "timestamp_s": 1.1,
+      "frame": 22
+    },
+    "elapsed_follow_s": 0.050000000000000044,
+    "status": "NOT_PASSED",
+    "brake_confirmed": false,
+    "error": "BRAKE_READBACK_NOT_READY",
+    "endpoint": {
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 58.35814006643412,
+      "gt_remaining_m": 58.358140065474736,
+      "sensor_endpoint_distance_m": 43.10329136643303,
+      "gt_endpoint_distance_m": 43.10329136582866,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799862195115266,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false
+    },
+    "termination_mode": "prepared_route_endpoint",
+    "actual": "NOT_RUN",
+    "follow": "NOT_RUN",
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-reuse-session-new",
+        "session_id": "offline-reuse-session-new",
+        "world_id": 81,
+        "ego_id": 112,
+        "core_config_sha256": "1ed13a73a9ce4ee458a945bf37afec1e88d98246eccd0e2c098a6c1e5a8588b3"
+      },
+      "epoch": 2,
+      "frame": 23,
+      "request_id": "",
+      "abort_s": 1e-05,
+      "deadline": 0.20001000000000002,
+      "reason": "SAFETY_ABORT:RuntimeError:COMMON_SENSOR_PACKET_BINDING",
+      "status": "NOT_VERIFIED",
+      "error": "BRAKE_READBACK_NOT_READY",
+      "clock": {
+        "timestamp_s": 1.1500000000000001,
+        "frame": 23
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1500000000000001,
+          "frame": 23,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": false,
+      "readback": null
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "boundary": {
+    "errors": [],
+    "owned_collision_sensors_clean": true,
+    "borrowed_actors_destroyed": false
+  },
+  "scenario_actors_destroyed_by_project": false,
+  "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "performance": "NOT_RUN",
+  "deferred_detector_cleanup": [],
+  "phase_errors": [],
+  "brake_confirmation": {
+    "binding": {
+      "run_id": "offline-reuse-session-new",
+      "session_id": "offline-reuse-session-new",
+      "world_id": 81,
+      "ego_id": 112,
+      "core_config_sha256": "1ed13a73a9ce4ee458a945bf37afec1e88d98246eccd0e2c098a6c1e5a8588b3"
+    },
+    "epoch": 2,
+    "frame": 23,
+    "request_id": "",
+    "abort_s": 1e-05,
+    "deadline": 0.20001000000000002,
+    "reason": "SAFETY_ABORT:RuntimeError:COMMON_SENSOR_PACKET_BINDING",
+    "status": "NOT_VERIFIED",
+    "error": "BRAKE_READBACK_NOT_READY",
+    "clock": {
+      "timestamp_s": 1.1500000000000001,
+      "frame": 23
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 1.1500000000000001,
+        "frame": 23,
+        "valid": true
+      }
+    },
+    "api_returned": true,
+    "tick_used": false,
+    "readback": null
+  },
+  "native_progress": "NO_CALL_IN_FLIGHT"
+}

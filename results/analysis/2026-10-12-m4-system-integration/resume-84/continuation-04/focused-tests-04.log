@@ -1,0 +1,20 @@
+test_production_sensor_read_rejected_calibration_calls_existing_abort (test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort) ... ERROR
+
+======================================================================
+ERROR: test_production_sensor_read_rejected_calibration_calls_existing_abort (test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 185, in test_production_sensor_read_rejected_calibration_calls_existing_abort
+    if i<22:lease.read(q.clock,phase_wait=wait)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_sensors.py", line 337, in read
+    row={'clock':asdict(clock),'radar_raw':asdict(packets['radar']),
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\dataclasses.py", line 1328, in asdict
+    raise TypeError("asdict() should be called on dataclass instances")
+TypeError: asdict() should be called on dataclass instances
+
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+FAILED (errors=1)

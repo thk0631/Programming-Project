@@ -1,0 +1,115 @@
+{
+  "actual": "NOT_RUN",
+  "sequence": [
+    "P1C",
+    "LEFT",
+    "RIGHT"
+  ],
+  "sides": [
+    {
+      "side": "LEFT",
+      "profile": "remote_prepared_left_v1",
+      "status": "BLOCKED",
+      "source": {
+        "file": "config/m3_urban_town02_candidate.json",
+        "sha256": "7beb92d3d49cf670db1dd79256948fea7b29efb68f130e09af1647dc9e7e2a91"
+      },
+      "points": 213,
+      "corridor": [
+        [
+          5,
+          1,
+          -1
+        ],
+        [
+          224,
+          1,
+          188
+        ],
+        [
+          8,
+          1,
+          -1
+        ]
+      ],
+      "actual_enabled": false,
+      "missing": [
+        "current-session 467/461 static lamp/stop and camera binding",
+        "canonical stationary monitor beyond final endpoint",
+        "sealed turn-specific actual authority/entry connection"
+      ],
+      "preserved": [
+        "turn codec",
+        "single Controller",
+        "curvature cap",
+        "body/corridor supervisor",
+        "next-frame readback"
+      ],
+      "future_budget": {
+        "ego": 1,
+        "stationary_monitor": 1,
+        "speed_cap_kmh": 10,
+        "normal_requests_max": 1201,
+        "simulation_s": 60,
+        "wall_s": 600,
+        "cleanup_reserve_s": 20,
+        "automatic_retries": 0
+      },
+      "run_id": null,
+      "authorization": "NOT_CREATED; each side requires separate approval after binding"
+    },
+    {
+      "side": "RIGHT",
+      "profile": "remote_prepared_right_v1",
+      "status": "BLOCKED",
+      "source": {
+        "file": "config/scenarios/p1d_right_town02_candidate.json",
+        "sha256": "f67784a20f74518c092b6281aa49f70e87f0e24a1bfd737a3b3e325ed04fc98d"
+      },
+      "points": 124,
+      "corridor": [
+        [
+          4,
+          -1,
+          -1
+        ],
+        [
+          232,
+          -1,
+          188
+        ],
+        [
+          8,
+          1,
+          -1
+        ]
+      ],
+      "actual_enabled": false,
+      "missing": [
+        "current-session governing signal association; unsignalized status NOT_VERIFIED",
+        "canonical stationary monitor beyond final endpoint",
+        "sealed turn-specific actual authority/entry connection"
+      ],
+      "preserved": [
+        "turn codec",
+        "single Controller",
+        "curvature cap",
+        "body/corridor supervisor",
+        "next-frame readback"
+      ],
+      "future_budget": {
+        "ego": 1,
+        "stationary_monitor": 1,
+        "speed_cap_kmh": 10,
+        "normal_requests_max": 1201,
+        "simulation_s": 60,
+        "wall_s": 600,
+        "cleanup_reserve_s": 20,
+        "automatic_retries": 0
+      },
+      "run_id": null,
+      "authorization": "NOT_CREATED; each side requires separate approval after binding"
+    }
+  ],
+  "note": "User explicitly requested stopping after P1C approval preparation. No turn authority unlocked without the missing static bindings."
+}

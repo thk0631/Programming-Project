@@ -1,0 +1,225 @@
+{
+  "status": "R84_PARTIAL_DEPTH_POSE_AND_V5_STOP_PASS_RESTART_NOT_PASSED",
+  "run_id": "m4sr-live3-4c3651fb6ba34cacb6bec31eaf2da21e",
+  "actual_attempts": 1,
+  "retries": 0,
+  "wsl_starts": 1,
+  "server_starts": 1,
+  "sr_sessions": 1,
+  "ros_peer": 1,
+  "ros_core": 1,
+  "inference_workers": 1,
+  "first_function_block": "DEPTH_GROUND_REFERENCE_MISMATCH_CALIBRATION_FALSE",
+  "terminal_error": "SAFETY_ABORT:RuntimeError:ASSOCIATION_RECORD_BUDGET_EXCEEDED",
+  "operator_stop": {
+    "RunId": "m4sr-live3-4c3651fb6ba34cacb6bec31eaf2da21e",
+    "UTC": "2026-11-03T09:37:01.4929890+00:00",
+    "Reason": "Persistent actual floor calibration failure: 0/600 cells, max residual .639465m. Ego full brake, positive throttle0. End rather than pretend valid waiting.",
+    "Mechanism": "Existing Signal-OwnedWsl; PID/start_ticks/argv verified before SIGINT; no second actual",
+    "SourceSHA256": "5FA93254836C5D338CA80A1373003860326EE229C29CDF3D807BB3097E856AA8",
+    "Result": "FAILED",
+    "Error": "OWNED_WSL_INTERRUPT_FAILED"
+  },
+  "operator_signal_sent": false,
+  "depth_callbacks": 515,
+  "depth_raw_files": 514,
+  "depth_pose_checks": 514,
+  "depth_pose_pass": 514,
+  "depth_translation_max_m": 1.2802244265142093e-05,
+  "depth_rotation_angle_max_deg": 0.0,
+  "calibration_true_frames": 0,
+  "floor_cells_max": 0,
+  "volume_cells_max": 0,
+  "rgb_signal_colors": {
+    "RED": 269,
+    "GREEN": 200,
+    "YELLOW": 43
+  },
+  "local_space": "NOT_VERIFIED",
+  "global_unknown_preserved": true,
+  "normal_requests": 511,
+  "normal_readbacks": 511,
+  "controller_steps": 511,
+  "consumes": 511,
+  "request_once": true,
+  "ack": 1534,
+  "normal_states": {
+    "ACQUIRE": 79,
+    "YIELD_HOLD": 108,
+    "WAIT_LOCAL_CLEAR_AND_GREEN": 324
+  },
+  "fresh_sensor_risk_frames": 54,
+  "motion": {
+    "status": "PASS",
+    "displacement_m": 27.433273342995527,
+    "distance_travelled_m": 27.43327512775923,
+    "max_target_speed_mps": 2.7675971089394946,
+    "first_motion_frame": 115012,
+    "first_motion_timestamp_s": 267.7036221437156,
+    "junction_entry_frame": 115022,
+    "junction_exit_frame": 115240,
+    "conflict_zone_frame": 115099,
+    "legal_green_entry": true,
+    "continuous_path": true,
+    "complete_traversal": true,
+    "motion_elapsed_s": 11.400000169873238,
+    "role": "INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY"
+  },
+  "positive_final_throttle": 0,
+  "approach": "NOT_RUN",
+  "restart": "NOT_RUN",
+  "restart_distance_m": null,
+  "max_ego_sensor_speed_mps": 0.0,
+  "cycle": {
+    "mean_s": 0.09105258514285543,
+    "max_s": 0.13595835599994643,
+    "count": 511,
+    "violations": 0
+  },
+  "abort_brake": {
+    "binding": {
+      "run_id": "m4sr-live3-4c3651fb6ba34cacb6bec31eaf2da21e",
+      "session_id": "m4sr-live3-4c3651fb6ba34cacb6bec31eaf2da21e",
+      "world_id": 202382673584931990,
+      "ego_id": 112,
+      "core_config_sha256": "55f2acdcd190177f30d3acade11d2ce0460bbc392e91b893c8ca02f6746f0415"
+    },
+    "epoch": 512,
+    "frame": 115510,
+    "request_id": "",
+    "abort_s": 517.484126582,
+    "deadline": 517.6841265820001,
+    "reason": "ASSOCIATION_RECORD_BUDGET_EXCEEDED",
+    "status": "CONFIRMED",
+    "error": null,
+    "clock": {
+      "timestamp_s": 292.60362251475453,
+      "frame": 115510
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 292.60362251475453,
+        "frame": 115510,
+        "valid": true
+      }
+    },
+    "api_returned": true,
+    "tick_used": true,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 292.60362251475453,
+        "frame": 115510
+      },
+      "readback_clock": {
+        "timestamp_s": 292.6536225154996,
+        "frame": 115511
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": 0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:ASSOCIATION_RECORD_BUDGET_EXCEEDED",
+      "matched": true
+    },
+    "confirmed_s": 517.498625549
+  },
+  "cleanup": {
+    "peer_exit": 1,
+    "core_exit": 0,
+    "worker": {
+      "session_id": "m4sr-live3-4c3651fb6ba34cacb6bec31eaf2da21e",
+      "pid": 539,
+      "exit_code": 0,
+      "forced_kill": false,
+      "failure": null,
+      "errors": [],
+      "cooperative_eof_requested": true,
+      "kill_reason": null,
+      "alive": false
+    },
+    "server_exit": 0,
+    "forced_termination": false,
+    "core_context": {
+      "status": "PASS"
+    },
+    "peer_context": {
+      "status": "PASS"
+    },
+    "remaining_os": {
+      "ports": [],
+      "processes": []
+    },
+    "new_actors": {
+      "status": "PASS",
+      "remaining_new_actors": [],
+      "world_id": 202382673584931990,
+      "automatic_destroy": false
+    },
+    "world": "RESTORE_VERIFIED",
+    "world_id": 202382673584931990,
+    "settings": true,
+    "weather": true,
+    "view_position_error": 0.0,
+    "view_angle_error": 0.0,
+    "mapload": 0,
+    "windows": "RESTORED_READBACK_PASS",
+    "uac_apply_exit": 0,
+    "uac_restore_exit": 0,
+    "holder_exit": 0,
+    "wsl_immediate": "Running",
+    "wsl_followup": {
+      "utc": "2026-11-03T09:38:18.3888705+00:00",
+      "command": "wsl.exe --list --verbose",
+      "exit_code": 0,
+      "text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n"
+    }
+  },
+  "source_freeze": [
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 356.28182083,
+        "status": "PASS",
+        "end_s": 357.656347884
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 522.949806807,
+        "status": "PASS",
+        "end_s": 524.314722595
+      }
+    ],
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 364.285786091,
+        "status": "PASS",
+        "end_s": 365.674138664
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 517.960677319,
+        "status": "PASS",
+        "end_s": 519.33901622
+      }
+    ]
+  ],
+  "m4": "INCOMPLETE"
+}

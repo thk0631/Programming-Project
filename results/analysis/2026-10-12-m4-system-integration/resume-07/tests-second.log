@@ -19,10 +19,10 @@ test_stop_cleanup_failure_still_destroys_both_owned_sensors (test_scenario_actua
 ERROR: test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate (test_scenario_resume07.PreparationTests.test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 114, in test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 114, in test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate
     self.world.frame=41;loop.step();self.assertEqual('INITIALIZING',loop.gate.state)
                         ^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 151, in step
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 151, in step
     if decision.state=='ABORT':raise RuntimeError(decision.reason)
                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: None
@@ -31,7 +31,7 @@ RuntimeError: None
 ERROR: test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed (test_scenario_resume07.PreparationTests.test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 79, in test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 79, in test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed
     else:gap['lead_gt_velocity_world_mps'][0 if k=='speed' else 2]=v
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: 'tuple' object does not support item assignment

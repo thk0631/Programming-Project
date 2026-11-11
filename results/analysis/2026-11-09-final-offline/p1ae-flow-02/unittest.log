@@ -1,0 +1,16 @@
+test_01_official_factories_reach_first_remote_request (test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request) ... ok
+test_02_p1a10_endpoint_full_flow (test_p1ae_sensor_flow.FlowTests.test_02_p1a10_endpoint_full_flow) ... ok
+test_03_p1e_moving_slow_stop_fresh_restart_full_flow (test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow) ... FAIL
+
+======================================================================
+FAIL: test_03_p1e_moving_slow_stop_fresh_restart_full_flow (test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1ae_sensor_flow.py", line 245, in test_03_p1e_moving_slow_stop_fresh_restart_full_flow
+    delta=min(.075,gap-2.95)
+AssertionError: False is not true : {'moving': True, 'slowed': True, 'stopped_1s': True, 'fresh_departure': False, 'reapproach_1m': False, 'complete': False, 'confirmed_samples': 219, 'stop_start': 9.600000000000001, 'stop_progress': 13.747270055926027, 'peak_ego_kmh': 7.200000000000038, 'scope': 'READBACK_AND_SENSOR_WITH_INDEPENDENT_GT_EVALUATION'}
+
+----------------------------------------------------------------------
+Ran 3 tests in 88.598s
+
+FAILED (failures=1)

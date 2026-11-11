@@ -1,0 +1,14 @@
+test_legacy_collector_selection_remains_opt_in (test_f01_observation_recovery.RecoveryTests.test_legacy_collector_selection_remains_opt_in) ... ERROR
+
+======================================================================
+ERROR: test_legacy_collector_selection_remains_opt_in (test_f01_observation_recovery.RecoveryTests.test_legacy_collector_selection_remains_opt_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_observation_recovery.py", line 160, in test_legacy_collector_selection_remains_opt_in
+    from autonomy.adapters.scenario_sensors import FrontShadowCollector
+ImportError: cannot import name 'FrontShadowCollector' from 'autonomy.adapters.scenario_sensors' (C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_sensors.py). Did you mean: 'm3_shadow_collector'?
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

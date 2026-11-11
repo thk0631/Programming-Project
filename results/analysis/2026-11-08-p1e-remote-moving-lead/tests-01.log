@@ -1,0 +1,151 @@
+test_late_reply_is_not_consumed_and_aborts (test_scenario_moving_lead.MovingTests.test_late_reply_is_not_consumed_and_aborts) ... ERROR
+test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack) ... ERROR
+test_plan_and_actual_scope_no_creation_on_sensor_factory (test_scenario_moving_lead.MovingTests.test_plan_and_actual_scope_no_creation_on_sensor_factory) ... ok
+test_producer_negative_classes_support_source_and_distinguish_absence (test_scenario_moving_lead.MovingTests.test_producer_negative_classes_support_source_and_distinguish_absence) ... ERROR
+test_reused_relabelled_regressed_origins_never_release_stop (test_scenario_moving_lead.MovingTests.test_reused_relabelled_regressed_origins_never_release_stop) ... ERROR
+test_sensor_loss_fault_latches_no_reacceleration (test_scenario_moving_lead.MovingTests.test_sensor_loss_fault_latches_no_reacceleration) ... ERROR
+
+======================================================================
+ERROR: test_late_reply_is_not_consumed_and_aborts (test_scenario_moving_lead.MovingTests.test_late_reply_is_not_consumed_and_aborts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 154, in test_late_reply_is_not_consumed_and_aborts
+    rig=MovingRig();r=rig.r
+        ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 69, in __init__
+    old.Rig.__init__(self.r)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    try:self.loop=self.session.claim(self.raw.ego)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 156, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 231, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_moving_lead_runtime.py", line 73, in boundary
+    try:result.arm(session_id)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 158, in arm
+    self.criteria.validate();self._binding()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 44, in validate
+    raise ValueError('EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED')
+ValueError: EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED
+
+======================================================================
+ERROR: test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 91, in test_moving_slower_stop_fresh_departure_single_core_readback_ack
+    rig=MovingRig();r=rig.r
+        ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 69, in __init__
+    old.Rig.__init__(self.r)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    try:self.loop=self.session.claim(self.raw.ego)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 156, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 231, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_moving_lead_runtime.py", line 73, in boundary
+    try:result.arm(session_id)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 158, in arm
+    self.criteria.validate();self._binding()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 44, in validate
+    raise ValueError('EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED')
+ValueError: EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED
+
+======================================================================
+ERROR: test_producer_negative_classes_support_source_and_distinguish_absence (test_scenario_moving_lead.MovingTests.test_producer_negative_classes_support_source_and_distinguish_absence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 119, in test_producer_negative_classes_support_source_and_distinguish_absence
+    rig=MovingRig()
+        ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 69, in __init__
+    old.Rig.__init__(self.r)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    try:self.loop=self.session.claim(self.raw.ego)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 156, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 231, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_moving_lead_runtime.py", line 73, in boundary
+    try:result.arm(session_id)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 158, in arm
+    self.criteria.validate();self._binding()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 44, in validate
+    raise ValueError('EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED')
+ValueError: EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED
+
+======================================================================
+ERROR: test_reused_relabelled_regressed_origins_never_release_stop (test_scenario_moving_lead.MovingTests.test_reused_relabelled_regressed_origins_never_release_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 164, in test_reused_relabelled_regressed_origins_never_release_stop
+    rig=MovingRig()
+        ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 69, in __init__
+    old.Rig.__init__(self.r)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    try:self.loop=self.session.claim(self.raw.ego)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 156, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 231, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_moving_lead_runtime.py", line 73, in boundary
+    try:result.arm(session_id)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 158, in arm
+    self.criteria.validate();self._binding()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 44, in validate
+    raise ValueError('EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED')
+ValueError: EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED
+
+======================================================================
+ERROR: test_sensor_loss_fault_latches_no_reacceleration (test_scenario_moving_lead.MovingTests.test_sensor_loss_fault_latches_no_reacceleration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 141, in test_sensor_loss_fault_latches_no_reacceleration
+    rig=MovingRig();r=rig.r
+        ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 69, in __init__
+    old.Rig.__init__(self.r)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 110, in __init__
+    try:self.loop=self.session.claim(self.raw.ego)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 156, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 231, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_moving_lead_runtime.py", line 73, in boundary
+    try:result.arm(session_id)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 158, in arm
+    self.criteria.validate();self._binding()
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 44, in validate
+    raise ValueError('EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED')
+ValueError: EXPLICIT_APPROVED_TRIAL_CRITERIA_REQUIRED
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.065s
+
+FAILED (errors=5)

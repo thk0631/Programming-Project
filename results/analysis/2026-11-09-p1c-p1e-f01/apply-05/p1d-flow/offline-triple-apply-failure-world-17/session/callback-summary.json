@@ -1,0 +1,46 @@
+{
+  "gnss": {
+    "count": 7,
+    "last": {
+      "sensor_id": "119",
+      "frame": 25,
+      "timestamp_s": 1.25,
+      "source": "SENSOR",
+      "monotonic_ns": 38430500000000
+    }
+  },
+  "imu": {
+    "count": 7,
+    "last": {
+      "sensor_id": "120",
+      "frame": 25,
+      "timestamp_s": 1.25,
+      "source": "SENSOR",
+      "monotonic_ns": 38430500000000
+    }
+  },
+  "rgb": {
+    "count": 7,
+    "last": {
+      "sensor_id": "offline-triple-apply-failure-rgb",
+      "frame": 25,
+      "timestamp_s": 1.25,
+      "source": "SENSOR",
+      "monotonic_ns": 38430500000000,
+      "config_reference": "offline-triple-apply-failure-camera",
+      "parent_ego_reference": "112"
+    }
+  },
+  "radar": {
+    "count": 7,
+    "last": {
+      "sensor_id": "122",
+      "frame": 25,
+      "timestamp_s": 1.25,
+      "source": "SENSOR",
+      "monotonic_ns": 38430500000000,
+      "config_reference": "offline-triple-apply-failure-radar-122",
+      "parent_ego_reference": "112"
+    }
+  }
+}

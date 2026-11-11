@@ -1,0 +1,68 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-08-standardization/run_offline_checks.py",
+    "integrity-focused",
+    "test_scenario_signal.ContractTests",
+    "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+    "test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope",
+    "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit",
+    "test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed"
+  ],
+  "tests_run": 12,
+  "success": true,
+  "elapsed_wall_s": 3.063000000001921,
+  "outcomes": [
+    {
+      "test": "test_scenario_signal.ContractTests.test_duplicate_green_unknown_missing_and_new_green2",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_production_sensor_read_invokes_rgb_producer",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_retirement_endpoint_cap_and_red_crossing_rejection",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_selected_plan_integrity_rejects_content_changes_without_rehashing",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_stale_gt_wrong_identity_roi_plan_and_lane_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_version_strict_opt_in_endpoint_and_lead_minimum",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_yellow_invalid_coverage_no_acceleration_and_no_active_road",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": []
+}

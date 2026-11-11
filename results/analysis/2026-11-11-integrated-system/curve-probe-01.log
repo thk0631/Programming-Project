@@ -1,0 +1,20 @@
+PROGRESS 0 0.0 0.0 APPROACH
+PROGRESS 50 8.199 5.277 APPROACH
+PROGRESS 100 21.89 5.138 APPROACH
+PROGRESS 150 27.271 0.0 APPROACH
+PROGRESS 200 27.271 0.0 APPROACH
+test_continuous_route (test_integrated_demo_flow.IntegrationTests.test_continuous_route) ... FAIL
+
+======================================================================
+FAIL: test_continuous_route (test_integrated_demo_flow.IntegrationTests.test_continuous_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 168, in test_continuous_route
+    if n>=int(os.environ.get('INTEGRATED_MAX_CYCLES','3600')):raise AssertionError('FOCUSED_PREFIX_LIMIT')
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FOCUSED_PREFIX_LIMIT
+
+----------------------------------------------------------------------
+Ran 1 test in 31.072s
+
+FAILED (failures=1)

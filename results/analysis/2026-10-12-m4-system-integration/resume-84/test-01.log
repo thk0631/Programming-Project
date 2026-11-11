@@ -1,0 +1,56 @@
+test_duplicate_not_new_confirmation (test_scenario_restart.RestartTests.test_duplicate_not_new_confirmation) ... ERROR
+test_missing_or_occluded_or_red (test_scenario_restart.RestartTests.test_missing_or_occluded_or_red) ... ok
+test_no_prior_risk (test_scenario_restart.RestartTests.test_no_prior_risk) ... ok
+test_risk_recurrence_latches (test_scenario_restart.RestartTests.test_risk_recurrence_latches) ... ERROR
+test_three_frames_and_baseline_controller (test_scenario_restart.RestartTests.test_three_frames_and_baseline_controller) ... ERROR
+test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step (test_scenario_approach.ApproachTests.test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step) ... ok
+
+======================================================================
+ERROR: test_duplicate_not_new_confirmation (test_scenario_restart.RestartTests.test_duplicate_not_new_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_restart.py", line 37, in test_duplicate_not_new_confirmation
+    self.go(1,'RISK');self.go(2);self.assertTrue(self.go(2).stop_required)
+                      ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_restart.py", line 17, in go
+    return self.g.constrain(b,clock=SimulationClock(f*.05,f),sensor_speed_mps=speed,sensor_progress_m=progress,boundary_room_m=9.,risk=risk,corridor=e,signal=signal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_restart.py", line 107, in constrain
+    signal.evidence.coverage_complete is not True or not signal.evidence.origins or
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ObservationEvidence' object has no attribute 'coverage_complete'
+
+======================================================================
+ERROR: test_risk_recurrence_latches (test_scenario_restart.RestartTests.test_risk_recurrence_latches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_restart.py", line 33, in test_risk_recurrence_latches
+    self.go(1,'RISK');self.go(2);self.go(3);self.go(4)
+                      ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_restart.py", line 17, in go
+    return self.g.constrain(b,clock=SimulationClock(f*.05,f),sensor_speed_mps=speed,sensor_progress_m=progress,boundary_room_m=9.,risk=risk,corridor=e,signal=signal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_restart.py", line 107, in constrain
+    signal.evidence.coverage_complete is not True or not signal.evidence.origins or
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ObservationEvidence' object has no attribute 'coverage_complete'
+
+======================================================================
+ERROR: test_three_frames_and_baseline_controller (test_scenario_restart.RestartTests.test_three_frames_and_baseline_controller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_restart.py", line 20, in test_three_frames_and_baseline_controller
+    self.assertTrue(self.go(2).stop_required);self.assertTrue(self.go(3).stop_required)
+                    ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_restart.py", line 17, in go
+    return self.g.constrain(b,clock=SimulationClock(f*.05,f),sensor_speed_mps=speed,sensor_progress_m=progress,boundary_room_m=9.,risk=risk,corridor=e,signal=signal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_restart.py", line 107, in constrain
+    signal.evidence.coverage_complete is not True or not signal.evidence.origins or
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ObservationEvidence' object has no attribute 'coverage_complete'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.047s
+
+FAILED (errors=3)

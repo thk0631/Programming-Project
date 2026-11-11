@@ -1,0 +1,34 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-f01-target4-actual/run_offline_checks.py",
+    "target4-01",
+    "test_f01_live_entry.EntryTests.test_official_live_entry_complete",
+    "test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc",
+    "test_f01_live_entry.EntryTests.test_final_assessor_requires_f01_and_external_cleanup"
+  ],
+  "tests_run": 3,
+  "success": false,
+  "elapsed_wall_s": 0.5780000000013388,
+  "outcomes": [
+    {
+      "test": "test_f01_live_entry.EntryTests.test_official_live_entry_complete",
+      "status": "ERROR"
+    },
+    {
+      "test": "test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc",
+      "status": "ERROR"
+    },
+    {
+      "test": "test_f01_live_entry.EntryTests.test_final_assessor_requires_f01_and_external_cleanup",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": [],
+  "test_p1ae_sensor_flow": []
+}

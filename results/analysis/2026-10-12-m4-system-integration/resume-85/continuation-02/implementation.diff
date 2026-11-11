@@ -1,0 +1,56 @@
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ executed/src/autonomy/adapters/scenario_bridge.py
+@@ -56,10 +56,14 @@
+     """Load the one approved offline scenario. Actor/GT setup stays outside core."""
+     config,route=load_stationary_lead_layout(project_root,profile)
+     from ..scenario_driving import PROFILE as DP,policy
+-    return ScenarioCoreBridge(route, wheelbase_m=config['wheelbase_m'],
++    bridge=ScenarioCoreBridge(route, wheelbase_m=config['wheelbase_m'],
+                               max_steer_rad=config['max_steer_rad'],
+                               requested_speed_mps=requested_speed_mps,conflict_config=conflict_config,
+                               driving_constraint=policy(project_root) if profile==DP else None)
++    if profile==DP:
++        from ..scenario_driving import initial_route_hint
++        bridge.follow.hint=initial_route_hint(project_root)
++    return bridge
+ 
+ 
+ @dataclass(frozen=True)
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ executed/src/autonomy/adapters/scenario_sensors.py
+@@ -383,6 +383,9 @@
+                 if self.driving_path is None:
+                     self.driving_path=RouteDepthProducer(self.driving_route,self.depth_config['route_sha256'],
+                         self.depth_config,self.depth_producer.calibration)
++                    c=self.depth_config;p0=c['actors']['hero']
++                    self.driving_path.hint=min(range(len(c['ego_route'])-1),key=lambda i:
++                        (c['ego_route'][i]['x']-p0['carla_x_m'])**2+(c['ego_route'][i]['y']-p0['carla_y_m'])**2)
+                 path,path_detail=self.driving_path.observe(p,estimate,clock,requested_distance_m=4.5,
+                     pose_verified=self.depth_producer.calibration['readback_verified'])
+                 packet=self.front.conflict_packet;stamp=packet.evidence[0].stamp
+--- before/src/autonomy/intersection_driving.py
++++ executed/src/autonomy/intersection_driving.py
+@@ -265,7 +265,7 @@
+                 if risky:reasons.append('SENSOR_COLLISION_WINDOW');self.state='YIELD'
+                 if missing_exit:reasons.append('RISK_EXIT_NOT_OBSERVED')
+                 if unknown:reasons.append('SPACE_OR_CONFLICT_COVERAGE_UNKNOWN')
+-                if not self.signal_entered and s.state is not Signal.GREEN and not bounded_approach:reasons.append('RGB_SIGNAL_NOT_GREEN')
++                if not self.signal_entered and s.state is not Signal.GREEN:reasons.append('RGB_SIGNAL_NOT_GREEN')
+                 if reasons:self.clear_since=None;self.clear_frames=[]
+                 elif self.state=='YIELD':
+                     self.clear_since=c.stamp.timestamp_s if self.clear_since is None else self.clear_since
+--- before/src/autonomy/scenario_driving.py
++++ executed/src/autonomy/scenario_driving.py
+@@ -23,6 +23,12 @@
+     c=load(root);out=copy.deepcopy(base)
+     out.update(actors=c['actors'],route_file=ROUTE,route_sha256=c['route_sha256'])
+     return out
++
++def initial_route_hint(root):
++    """Static spawn-based search cursor; subsequent projections use sensor Ego."""
++    c=load(root);p=c['actors']['hero']
++    return min(range(len(c['ego_route'])-1),key=lambda i:
++        (c['ego_route'][i]['x']-p['carla_x_m'])**2+(c['ego_route'][i]['y']-p['carla_y_m'])**2)
+ 
+ def conflict_config(root):
+     c=load(root)

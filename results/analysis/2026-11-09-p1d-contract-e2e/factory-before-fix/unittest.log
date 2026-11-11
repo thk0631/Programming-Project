@@ -1,0 +1,62 @@
+test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) ... 
+  test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='LEFT') ... ERROR
+  test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='RIGHT') ... ERROR
+
+======================================================================
+ERROR: test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='LEFT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 192, in test_factory_to_first_remote_request_both_directions
+    r=Rig(direction,'offline-factory-'+direction.lower())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 159, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 156, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 252, in __init__
+    if self.actor_preparation is None:self._start_sensors()
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 281, in _start_sensors
+    self.lease=self.session.factory(self.session.world,self.actor,self.session.output)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 214, in sensors
+    return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_sensors.py", line 225, in __init__
+    if configs[0]!=expected:raise ValueError('SIGNAL_ACTUAL_CAMERA_BINDING')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: SIGNAL_ACTUAL_CAMERA_BINDING
+
+======================================================================
+ERROR: test_factory_to_first_remote_request_both_directions (test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions) (direction='RIGHT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 192, in test_factory_to_first_remote_request_both_directions
+    r=Rig(direction,'offline-factory-'+direction.lower())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 159, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 156, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 252, in __init__
+    if self.actor_preparation is None:self._start_sensors()
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 281, in _start_sensors
+    self.lease=self.session.factory(self.session.world,self.actor,self.session.output)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 214, in sensors
+    return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_sensors.py", line 225, in __init__
+    if configs[0]!=expected:raise ValueError('SIGNAL_ACTUAL_CAMERA_BINDING')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: SIGNAL_ACTUAL_CAMERA_BINDING
+
+----------------------------------------------------------------------
+Ran 1 test in 0.214s
+
+FAILED (errors=2)

@@ -1,0 +1,341 @@
+--- before/config/scenarios/m4_approach_ego_route.json
++++ after/config/scenarios/m4_approach_ego_route.json
+@@ -4,6 +4,76 @@
+   "source": "STATIC_MAP_ROUTE_NOT_ACTOR_OBSERVATION",
+   "route": [
+     {
++      "x_m": 45.85327911376953,
++      "y_m": -227.2098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85323715209961,
++      "y_m": -226.7098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85319519042969,
++      "y_m": -226.2098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.8531494140625,
++      "y_m": -225.7098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85310745239258,
++      "y_m": -225.2098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85306167602539,
++      "y_m": -224.7098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85301971435547,
++      "y_m": -224.2098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85297775268555,
++      "y_m": -223.7098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85293197631836,
++      "y_m": -223.2098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85289001464844,
++      "y_m": -222.7098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.852848052978516,
++      "y_m": -222.2098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85280227661133,
++      "y_m": -221.7098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.852760314941406,
++      "y_m": -221.2098388671875,
++      "z_m": 0.0
++    },
++    {
++      "x_m": 45.85271453857422,
++      "y_m": -220.7098388671875,
++      "z_m": 0.0
++    },
++    {
+       "x_m": 45.8526725769043,
+       "y_m": -220.2098388671875,
+       "z_m": 0.0
+--- before/config/scenarios/m4_intersection_approach.json
++++ after/config/scenarios/m4_intersection_approach.json
+@@ -13,8 +13,8 @@
+   "actors": {
+     "hero": {
+       "blueprint": "vehicle.lincoln.mkz_2020",
+-      "carla_x_m": 45.852413177490234,
+-      "carla_y_m": 217.2098388671875,
++      "carla_x_m": 45.85301971435547,
++      "carla_y_m": 224.2098388671875,
+       "carla_spawn_z_m": 0.5,
+       "carla_yaw_rad": -1.5708830126883786
+     },
+@@ -27,6 +27,160 @@
+     }
+   },
+   "ego_route": [
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 0.37999916076660156,
++      "junction_id": -1,
++      "x": 45.85327911376953,
++      "y": 227.2098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 0.8799991607666016,
++      "junction_id": -1,
++      "x": 45.85323715209961,
++      "y": 226.7098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 1.3799991607666016,
++      "junction_id": -1,
++      "x": 45.85319519042969,
++      "y": 226.2098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 1.8799991607666016,
++      "junction_id": -1,
++      "x": 45.8531494140625,
++      "y": 225.7098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 2.3799991607666016,
++      "junction_id": -1,
++      "x": 45.85310745239258,
++      "y": 225.2098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 2.8799991607666016,
++      "junction_id": -1,
++      "x": 45.85306167602539,
++      "y": 224.7098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 3.3799991607666016,
++      "junction_id": -1,
++      "x": 45.85301971435547,
++      "y": 224.2098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 3.8799991607666016,
++      "junction_id": -1,
++      "x": 45.85297775268555,
++      "y": 223.7098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 4.379999160766602,
++      "junction_id": -1,
++      "x": 45.85293197631836,
++      "y": 223.2098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 4.879999160766602,
++      "junction_id": -1,
++      "x": 45.85289001464844,
++      "y": 222.7098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 5.379999160766602,
++      "junction_id": -1,
++      "x": 45.852848052978516,
++      "y": 222.2098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 5.879999160766602,
++      "junction_id": -1,
++      "x": 45.85280227661133,
++      "y": 221.7098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 6.379999160766602,
++      "junction_id": -1,
++      "x": 45.852760314941406,
++      "y": 221.2098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
++    {
++      "road_id": 8,
++      "lane_id": -1,
++      "s": 6.879999160766602,
++      "junction_id": -1,
++      "x": 45.85271453857422,
++      "y": 220.7098388671875,
++      "z": 0.0,
++      "yaw_rad": -1.5708830126883786,
++      "lane_width_m": 4.0
++    },
+     {
+       "road_id": 8,
+       "lane_id": -1,
+@@ -1842,20 +1996,27 @@
+   "minimum_footprint_gap_m": 2.0,
+   "exit_rear_margin_m": 1.0,
+   "route_file": "config/scenarios/m4_approach_ego_route.json",
+-  "route_sha256": "b0e7e3ffe46719976a86252c484c0da89e020e9a70644b2c672a1019a23610c2",
++  "route_sha256": "a28f30e799256ebd0c005d655dab388e410e8a3bfce21774ef05d813bfa6b790",
+   "xodr_sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
+   "signal_policy": "READ_ONLY_GREEN_ENTRY_NO_SIGNAL_MUTATION",
+   "route_execution": "SR_OWNED_STRAIGHT_LONGITUDINAL; LEGAL_CORRIDOR_GT_VETO; NO_DEFAULT_LOCALPLANNER",
+   "ego_design_boundary_source": {
+-    "kind": "ONE_METRE_UPSTREAM_OF_MAP_SIGNAL_OR_JUNCTION_NOT_A_MEASURED_STOP_LINE",
+-    "signal_id": "466",
+-    "x_m": 48.51900863647461,
+-    "y_m": 203.3509063720703,
++    "kind": "ONE_METRE_UPSTREAM_OF_SAVED_ACTUAL_STOP_WAYPOINT_AND_JUNCTION",
++    "reference_file": "results/m3/m3-signal-shadow-20260928-prep/signals-static.json",
++    "reference_sha256": "998a70f18f8cf165f12eff3091139c659458984ccc7dc984323e26a02818854f",
++    "historical_actor_id_not_reused": 32,
++    "stop_road_id": 8,
++    "stop_lane_id": -1,
++    "stop_s": 16.795991897583008,
++    "stop_x_m": 45.85185623168945,
++    "stop_y_m": 210.79385375976562,
++    "stop_progress_m": 16.41598516919958,
++    "margin_m": 1.0,
+     "actual_stop_waypoint_readback_required": true
+   },
+   "approach_target_mps": 0.6,
+-  "ego_junction_entry_s_m": 21.00000008140343,
+-  "ego_no_go_s_m": 15.858708668110086,
++  "ego_junction_entry_s_m": 28.000000107727846,
++  "ego_no_go_s_m": 15.41598516919958,
+   "braking_budget_m": 6.3,
+   "front_offset_m": 2.45,
+   "sensor_geometry_margin_m": 0.25,
+--- before/src/autonomy/adapters/scenario_approach_scene.py
++++ after/src/autonomy/adapters/scenario_approach_scene.py
+@@ -25,9 +25,25 @@
+    evidence['returned_waypoints'].append(row)
+    if w.road_id==8 and w.lane_id==-1:evidence['stop_waypoint_progress_m'].append(projection['s_m'])
+   positions=evidence['stop_waypoint_progress_m']
++  reference=c.get('ego_design_boundary_source',{})
++  evidence['comparisons']=[dict(lhs_design_no_go_m=c['ego_no_go_s_m'],rhs_stop_progress_m=s,
++       operator='<',passes=c['ego_no_go_s_m']<s,upstream_margin_m=s-c['ego_no_go_s_m']) for s in positions]
+   if not positions or any(not math.isfinite(s) or c['ego_no_go_s_m']>=s for s in positions):
+    evidence['failure_detail']='NO_ROAD8_LANE_MINUS1_WAYPOINT' if not positions else 'DESIGN_NOT_STRICTLY_UPSTREAM_OR_NONFINITE'
+    raise RuntimeError('APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP')
++  if reference.get('kind')=='ONE_METRE_UPSTREAM_OF_SAVED_ACTUAL_STOP_WAYPOINT_AND_JUNCTION':
++   selected=[w for w in evidence['returned_waypoints'] if (w['road_id'],w['lane_id'])==(8,-1)]
++   evidence['opendrive_id']=light.get_opendrive_id()
++   t=light.get_transform();evidence['signal_location_xyz']=[t.location.x,t.location.y,t.location.z]
++   evidence['saved_stop_reference']=reference
++   evidence['stop_reference_agreement']=[dict(delta_s_m=w['s']-reference['stop_s'],
++       xy_error_m=math.hypot(w['x_m']-reference['stop_x_m'],w['y_m']-reference['stop_y_m'])) for w in selected]
++   evidence['junction_comparison']=dict(lhs_design_no_go_m=c['ego_no_go_s_m'],rhs_junction_entry_m=c['ego_junction_entry_s_m'],margin_m=c['ego_junction_entry_s_m']-c['ego_no_go_s_m'])
++   if (str(evidence['opendrive_id'])!=c['ego_signal_opendrive_id'] or
++       any(abs(v['delta_s_m'])>.1 or v['xy_error_m']>.1 for v in evidence['stop_reference_agreement']) or
++       any(s-c['ego_no_go_s_m']<reference['margin_m']-.1-1e-6 for s in positions) or
++       c['ego_junction_entry_s_m']-c['ego_no_go_s_m']<reference['margin_m']):
++    raise RuntimeError('APPROACH_ACTUAL_STOP_REFERENCE_MISMATCH')
+   evidence['status']='PASS'
+  except Exception as exc:
+   evidence.update(status='FAIL',error=type(exc).__name__+':'+str(exc))
+@@ -43,6 +59,9 @@
+  r['ego_signal']=dict(actor_id=light.id,opendrive_id=c['ego_signal_opendrive_id'],state=str(light.get_state()).split('.')[-1])
+  r['ego_no_go_remaining_m']=c['ego_no_go_s_m']-r['ego']['front_s_m']
+  r['ego_junction_entry_s_m']=c['ego_junction_entry_s_m'];r['ego_no_go_s_m']=c['ego_no_go_s_m']
++ if 'stop_progress_m' in c['ego_design_boundary_source']:
++  r['ego_saved_stop_reference_remaining_m']=c['ego_design_boundary_source']['stop_progress_m']-r['ego']['front_s_m']
++  r['stop_reference_scope']='SAVED_ACTUAL_REFERENCE_CURRENT_READBACK_VERIFIED_WITHIN_0_1M_BEFORE_ACTORS'
+  return r
+ 
+ def safety_errors(r,c):
+--- before/src/autonomy/scenario_approach.py
++++ after/src/autonomy/scenario_approach.py
+@@ -21,6 +21,12 @@
+   raise ValueError('APPROACH_FIXED_CONTRACT')
+  if hashlib.sha256((Path(root)/ROUTE).read_bytes()).hexdigest()!=c['route_sha256']:
+   raise ValueError('APPROACH_ROUTE_HASH')
++ reference=c['ego_design_boundary_source']
++ if (reference.get('kind')!='ONE_METRE_UPSTREAM_OF_SAVED_ACTUAL_STOP_WAYPOINT_AND_JUNCTION' or
++     (reference['stop_road_id'],reference['stop_lane_id'])!=(8,-1) or reference['margin_m']!=1. or
++     not all(math.isfinite(c[k]) for k in ('ego_no_go_s_m','ego_junction_entry_s_m')) or
++     abs(c['ego_no_go_s_m']-(min(reference['stop_progress_m'],c['ego_junction_entry_s_m'])-reference['margin_m']))>1e-6):
++  raise ValueError('APPROACH_STOP_REFERENCE_CONTRACT')
+  return c
+ 
+ def layout(root,base):

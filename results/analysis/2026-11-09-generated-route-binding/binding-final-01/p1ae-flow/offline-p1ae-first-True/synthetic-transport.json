@@ -1,0 +1,253 @@
+{
+  "scope": "IN_MEMORY_ROS_API_DOUBLE_NOT_ACTUAL_DDS",
+  "messages": [
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/phase_request",
+      "{\"accepted\":null,\"ack_for\":\"\",\"kind\":\"REQUEST\",\"phase_id\":\"1:PARK:43:\",\"reason\":\"\",\"record\":{\"binding\":{\"core_config_sha256\":\"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\",\"ego_id\":112,\"run_id\":\"offline-p1ae-first-True\",\"session_id\":\"offline-p1ae-first-True\",\"world_id\":17},\"epoch\":1,\"frame\":43,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"},\"time_policy\":\"sr_step_bound_v1\",\"wire_version\":\"scenario_phase_transport_v1\"}"
+    ],
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/phase_ack",
+      "{\"accepted\":true,\"ack_for\":\"1:PARK:43:\",\"kind\":\"ACK\",\"phase_id\":\"1:PARK:43:\",\"reason\":\"REMOTE_TRANSITION_ACCEPTED\",\"record\":{\"binding\":{\"core_config_sha256\":\"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\",\"ego_id\":112,\"run_id\":\"offline-p1ae-first-True\",\"session_id\":\"offline-p1ae-first-True\",\"world_id\":17},\"epoch\":1,\"frame\":43,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"},\"time_policy\":\"sr_step_bound_v1\",\"wire_version\":\"scenario_phase_transport_v1\"}"
+    ],
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/phase_request",
+      "{\"accepted\":null,\"ack_for\":\"\",\"kind\":\"REQUEST\",\"phase_id\":\"1:BEGIN:43:request-1\",\"reason\":\"\",\"record\":{\"binding\":{\"core_config_sha256\":\"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\",\"ego_id\":112,\"run_id\":\"offline-p1ae-first-True\",\"session_id\":\"offline-p1ae-first-True\",\"world_id\":17},\"epoch\":1,\"frame\":43,\"request_id\":\"request-1\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"},\"time_policy\":\"sr_step_bound_v1\",\"wire_version\":\"scenario_phase_transport_v1\"}"
+    ],
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/phase_ack",
+      "{\"accepted\":true,\"ack_for\":\"1:BEGIN:43:request-1\",\"kind\":\"ACK\",\"phase_id\":\"1:BEGIN:43:request-1\",\"reason\":\"REMOTE_TRANSITION_ACCEPTED\",\"record\":{\"binding\":{\"core_config_sha256\":\"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\",\"ego_id\":112,\"run_id\":\"offline-p1ae-first-True\",\"session_id\":\"offline-p1ae-first-True\",\"world_id\":17},\"epoch\":1,\"frame\":43,\"request_id\":\"request-1\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"},\"time_policy\":\"sr_step_bound_v1\",\"wire_version\":\"scenario_phase_transport_v1\"}"
+    ],
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/request",
+      "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"request\", \"payload\": {\"binding\": {\"run_id\": \"offline-p1ae-first-True\", \"session_id\": \"offline-p1ae-first-True\", \"world_id\": 17, \"ego_id\": 112, \"core_config_sha256\": \"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\"}, \"request_id\": \"request-1\", \"clock\": {\"timestamp_s\": 2.15, \"frame\": 43}, \"estimate\": {\"status\": \"READY\", \"ego\": {\"position\": {\"x_m\": 136.50137329008368, \"y_m\": -105.44943237304688, \"z_m\": 0.0}, \"speed_mps\": 0.0, \"yaw_rad\": 3.1409136375808684, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 2.15, \"frame\": 43, \"valid\": true}}, \"origins\": [{\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 2.1, \"frame\": 42, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 2.1, \"frame\": 42, \"valid\": true}}, {\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 2.15, \"frame\": 43, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 2.15, \"frame\": 43, \"valid\": true}}]}, \"selection\": {\"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.047970055897038, \"relative_speed_mps\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 2.1, \"frame\": 42, \"valid\": true}}, \"evidence\": {\"origins\": [{\"sensor_id\": \"121\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 2.1, \"frame\": 42, \"valid\": true}}, {\"sensor_id\": \"122\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 2.1, \"frame\": 42, \"valid\": true}}], \"coverage_valid\": true, \"invalid_reason\": null}, \"candidate_index\": 0, \"bbox\": [0, 0, 1280, 720], \"diagnostics\": {\"reason\": null, \"confidence\": 0.99, \"supporting_point_count\": 8, \"velocity_supporting_point_count\": 8, \"ambiguity_present\": false, \"eligible_candidate_count\": 1, \"route_rejected_indices\": [], \"measurement_age_s\": 0.0, \"minimum_support\": 6, \"support_rejected\": []}}}}"
+    ],
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/reply",
+      "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"offline-p1ae-first-True\", \"session_id\": \"offline-p1ae-first-True\", \"world_id\": 17, \"ego_id\": 112, \"core_config_sha256\": \"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\"}, \"request_id\": \"request-1\", \"clock\": {\"timestamp_s\": 2.15, \"frame\": 43}, \"valid\": true, \"command\": {\"steer\": -1.8533842724469343e-13, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 2.15, \"frame\": 43, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 2.15, \"frame\": 43, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.047970055897038, \"relative_speed_mps\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 2.1, \"frame\": 42, \"valid\": true}}, \"observation_age_s\": 0.04999999999999982, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 10064.453, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    ],
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/phase_request",
+      "{\"accepted\":null,\"ack_for\":\"\",\"kind\":\"REQUEST\",\"phase_id\":\"1:END:43:request-1\",\"reason\":\"\",\"record\":{\"binding\":{\"core_config_sha256\":\"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\",\"ego_id\":112,\"run_id\":\"offline-p1ae-first-True\",\"session_id\":\"offline-p1ae-first-True\",\"world_id\":17},\"epoch\":1,\"frame\":43,\"request_id\":\"request-1\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"},\"time_policy\":\"sr_step_bound_v1\",\"wire_version\":\"scenario_phase_transport_v1\"}"
+    ],
+    [
+      "/m4_scenario/s_09879431ea7bdbb0fb6fa3753b149fcc48fab6d6f804eb8829016a7de3463bc3/phase_ack",
+      "{\"accepted\":true,\"ack_for\":\"1:END:43:request-1\",\"kind\":\"ACK\",\"phase_id\":\"1:END:43:request-1\",\"reason\":\"REMOTE_TRANSITION_ACCEPTED\",\"record\":{\"binding\":{\"core_config_sha256\":\"b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05\",\"ego_id\":112,\"run_id\":\"offline-p1ae-first-True\",\"session_id\":\"offline-p1ae-first-True\",\"world_id\":17},\"epoch\":1,\"frame\":43,\"request_id\":\"request-1\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"},\"time_policy\":\"sr_step_bound_v1\",\"wire_version\":\"scenario_phase_transport_v1\"}"
+    ]
+  ],
+  "controller_calls": [
+    {
+      "frame": 43,
+      "target": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 2.7777777777777777,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.15,
+          "frame": 43,
+          "valid": true
+        }
+      }
+    }
+  ],
+  "peer_phase": [
+    {
+      "event": "enqueue",
+      "local_s": 0.0,
+      "phase_id": "1:PARK:43:",
+      "rejection": false
+    },
+    {
+      "event": "publish_start",
+      "local_s": 0.0
+    },
+    {
+      "event": "publish_return",
+      "local_s": 0.0
+    },
+    {
+      "event": "receive",
+      "local_s": 0.0,
+      "phase_id": "1:PARK:43:"
+    },
+    {
+      "event": "consume_ack",
+      "local_s": 1e-05,
+      "phase_id": "1:PARK:43:",
+      "received_s": 0.0
+    },
+    {
+      "event": "enqueue",
+      "local_s": 1e-05,
+      "phase_id": "1:BEGIN:43:request-1",
+      "rejection": false
+    },
+    {
+      "event": "publish_start",
+      "local_s": 1e-05
+    },
+    {
+      "event": "publish_return",
+      "local_s": 1e-05
+    },
+    {
+      "event": "receive",
+      "local_s": 1e-05,
+      "phase_id": "1:BEGIN:43:request-1"
+    },
+    {
+      "event": "consume_ack",
+      "local_s": 2e-05,
+      "phase_id": "1:BEGIN:43:request-1",
+      "received_s": 1e-05
+    },
+    {
+      "event": "enqueue",
+      "local_s": 3.0000000000000004e-05,
+      "phase_id": "1:END:43:request-1",
+      "rejection": false
+    },
+    {
+      "event": "publish_start",
+      "local_s": 3.0000000000000004e-05
+    },
+    {
+      "event": "publish_return",
+      "local_s": 3.0000000000000004e-05
+    },
+    {
+      "event": "receive",
+      "local_s": 3.0000000000000004e-05,
+      "phase_id": "1:END:43:request-1"
+    },
+    {
+      "event": "consume_ack",
+      "local_s": 4e-05,
+      "phase_id": "1:END:43:request-1",
+      "received_s": 3.0000000000000004e-05
+    },
+    {
+      "event": "close",
+      "local_s": 4e-05,
+      "discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    }
+  ],
+  "core_phase": [
+    {
+      "event": "receive",
+      "local_s": 0.0,
+      "phase_id": "1:PARK:43:"
+    },
+    {
+      "event": "handler_start",
+      "local_s": 0.0,
+      "phase_id": "1:PARK:43:",
+      "received_s": 0.0
+    },
+    {
+      "event": "enqueue",
+      "local_s": 0.0,
+      "phase_id": "1:PARK:43:",
+      "rejection": false
+    },
+    {
+      "event": "handler_return",
+      "local_s": 0.0,
+      "phase_id": "1:PARK:43:"
+    },
+    {
+      "event": "publish_start",
+      "local_s": 0.0
+    },
+    {
+      "event": "publish_return",
+      "local_s": 0.0
+    },
+    {
+      "event": "receive",
+      "local_s": 1e-05,
+      "phase_id": "1:BEGIN:43:request-1"
+    },
+    {
+      "event": "handler_start",
+      "local_s": 1e-05,
+      "phase_id": "1:BEGIN:43:request-1",
+      "received_s": 1e-05
+    },
+    {
+      "event": "enqueue",
+      "local_s": 1e-05,
+      "phase_id": "1:BEGIN:43:request-1",
+      "rejection": false
+    },
+    {
+      "event": "handler_return",
+      "local_s": 1e-05,
+      "phase_id": "1:BEGIN:43:request-1"
+    },
+    {
+      "event": "publish_start",
+      "local_s": 1e-05
+    },
+    {
+      "event": "publish_return",
+      "local_s": 1e-05
+    },
+    {
+      "event": "receive",
+      "local_s": 3.0000000000000004e-05,
+      "phase_id": "1:END:43:request-1"
+    },
+    {
+      "event": "handler_start",
+      "local_s": 3.0000000000000004e-05,
+      "phase_id": "1:END:43:request-1",
+      "received_s": 3.0000000000000004e-05
+    },
+    {
+      "event": "enqueue",
+      "local_s": 3.0000000000000004e-05,
+      "phase_id": "1:END:43:request-1",
+      "rejection": false
+    },
+    {
+      "event": "handler_return",
+      "local_s": 3.0000000000000004e-05,
+      "phase_id": "1:END:43:request-1"
+    },
+    {
+      "event": "publish_start",
+      "local_s": 3.0000000000000004e-05
+    },
+    {
+      "event": "publish_return",
+      "local_s": 3.0000000000000004e-05
+    },
+    {
+      "event": "core_end_complete",
+      "local_s": 3.0000000000000004e-05,
+      "phase_id": "1:END:43:request-1",
+      "session_deadline_s": 580.0
+    },
+    {
+      "event": "close",
+      "local_s": 4e-05,
+      "discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    }
+  ]
+}

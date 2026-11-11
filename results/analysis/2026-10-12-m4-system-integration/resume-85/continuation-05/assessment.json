@@ -1,0 +1,60 @@
+{
+  "status": "SENSOR_DESIGN_SELECTED_ACTUAL_NOT_RUN",
+  "selected": {
+    "kind": "R85_SENSOR_DESIGN_ONLY_NOT_AN_APPROVAL_OR_RUNTIME_CONFIG",
+    "enabled": false,
+    "intended_map": "Town02",
+    "intended_junction": 76,
+    "blueprint": "sensor.camera.depth",
+    "mount": {
+      "x": 2.35,
+      "y": 0.0,
+      "z": 3.2,
+      "pitch": -56.5,
+      "yaw": 0.0,
+      "roll": 0.0
+    },
+    "attributes": {
+      "image_size_x": "1920",
+      "image_size_y": "1440",
+      "fov": "120.0",
+      "sensor_tick": "0",
+      "lens_k": "0",
+      "lens_kcube": "0"
+    },
+    "derived_vfov_deg": 104.82182106205009,
+    "analysis_lookahead_m": 30.0,
+    "minimum_actual_room_20_m": 11.328549382716048,
+    "minimum_actual_room_35_m": 29.117901234567903,
+    "nominal_joint_geometry_prefix_m": 12.7,
+    "actual_room_m": null,
+    "old_R84_runtime_config": "config/scenarios/m4_local_depth_restart.json",
+    "old_R84_change": false,
+    "current_R85_runtime_change": false,
+    "approval": false
+  },
+  "stationary_candidate_selected": true,
+  "actual_stationary_ready": false,
+  "actual_20kmh_ready": false,
+  "measured_actual_prefix_unchanged_m": 4.5,
+  "theoretical_selected_prefix_m": 12.7,
+  "first_checks_pass": 8,
+  "first_checks_fail": 0,
+  "unique_checks": 8,
+  "source_files_changed": [],
+  "actual": {
+    "carla": 0,
+    "wsl": 0,
+    "dds": 0,
+    "uac": 0,
+    "sensor_changes": 0,
+    "driving": 0
+  },
+  "timing_contract": "PREPARE_NOT_CYCLE; see timing-contract-assessment.json",
+  "limits": [
+    "ideal flat plane only",
+    "Windows CPU not WSL/GPU/full runtime",
+    "no new camera readback",
+    "35 optics requires additional separately approved implementation"
+  ]
+}

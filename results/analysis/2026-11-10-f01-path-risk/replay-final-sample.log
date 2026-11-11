@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-11-10-f01-path-risk\replay.py", line 68, in run
+    base=_scenario_value(json.loads(json.dumps(owner.detail['base_target'])),MotionTarget,wire=True)
+                                               ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

@@ -1,0 +1,938 @@
+{
+  "python_ast_pass": [
+    "experiments/m3_conflict_tracking/producer.py",
+    "experiments/m3_conflict_tracking/test_producer.py",
+    "experiments/m3_crossing_yield/crossing_yield.py",
+    "experiments/m3_crossing_yield/test_crossing_yield.py",
+    "scripts/check_m4_scenario_dds.py",
+    "scripts/evaluate_m5_results.py",
+    "scripts/m4_dds_startup.py",
+    "scripts/m4_live3_delivery.py",
+    "scripts/m4_phase_c7.py",
+    "scripts/m4_phase_dds_suite.py",
+    "scripts/m4_phase_replay.py",
+    "scripts/m4_phase_test_world.py",
+    "scripts/m4_readonly_rpc_probe.py",
+    "scripts/m4_scenario_b.py",
+    "scripts/m4_scenario_c.py",
+    "scripts/m4_scenario_c_batch.py",
+    "scripts/run_m4_live3_core.py",
+    "scripts/run_m4_scenario.py",
+    "scripts/run_m4_scenario_dds_environment.py",
+    "src/autonomy/adapters/conflict_observations.py",
+    "src/autonomy/adapters/m2_control_adapter.py",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "src/autonomy/adapters/scenario_backend.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_crossing_scene.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_detector_process.py",
+    "src/autonomy/adapters/scenario_diagnostic.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/adapters/scenario_live3_process.py",
+    "src/autonomy/adapters/scenario_live3_runtime.py",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/adapters/scenario_phase_dds.py",
+    "src/autonomy/adapters/scenario_phase_runtime.py",
+    "src/autonomy/adapters/scenario_phase_test_authority.py",
+    "src/autonomy/adapters/scenario_ros2_node.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "src/autonomy/adapters/scenario_termination.py",
+    "src/autonomy/crossing_yield.py",
+    "src/autonomy/evaluation.py",
+    "src/autonomy/m3_conflict_core.py",
+    "src/autonomy/m3_follow.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/scenario_conflict.py",
+    "src/autonomy/scenario_continuity.py",
+    "tests/check_m4_r74_pipeline.py",
+    "tests/test_conflict_feature_support.py",
+    "tests/test_m3_conflict_core.py",
+    "tests/test_m3_conflict_observations.py",
+    "tests/test_m4_live3_delivery.py",
+    "tests/test_m4_live3_delivery_budget.py",
+    "tests/test_m4_r70_probe.py",
+    "tests/test_m4_uac_notification.py",
+    "tests/test_m5_evaluation.py",
+    "tests/test_scenario_brake_confirmation.py",
+    "tests/test_scenario_c01_actual_driver.py",
+    "tests/test_scenario_c_batch.py",
+    "tests/test_scenario_conflict_stop.py",
+    "tests/test_scenario_consume_commit.py",
+    "tests/test_scenario_crossing_recovery.py",
+    "tests/test_scenario_dds_c.py",
+    "tests/test_scenario_dds_environment.py",
+    "tests/test_scenario_functional_live3.py",
+    "tests/test_scenario_functional_v2.py",
+    "tests/test_scenario_live3_execution.py",
+    "tests/test_scenario_live3_runtime.py",
+    "tests/test_scenario_moving_crossing.py",
+    "tests/test_scenario_phase.py",
+    "tests/test_scenario_phase_actual_test.py",
+    "tests/test_scenario_phase_brake.py",
+    "tests/test_scenario_phase_c7.py",
+    "tests/test_scenario_phase_dds.py",
+    "tests/test_scenario_phase_end.py",
+    "tests/test_scenario_phase_replay.py",
+    "tests/test_scenario_remote_follow.py",
+    "tests/test_scenario_runtime.py",
+    "tests/test_scenario_source_checkpoint.py",
+    "tests/test_scenario_startup_graph.py"
+  ],
+  "json_parse_pass": [
+    "config/scenarios/m4_conflict_stop_diagnostic.json",
+    "config/scenarios/m4_moving_crossing.json",
+    "experiments/m3_crossing_yield/offline-demo.json"
+  ],
+  "local_absolute_imports": [
+    {
+      "from": "experiments/m3_conflict_tracking/producer.py",
+      "module": "autonomy.crossing_yield",
+      "resolved": "src/autonomy/crossing_yield.py"
+    },
+    {
+      "from": "experiments/m3_conflict_tracking/producer.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "experiments/m3_conflict_tracking/test_producer.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "experiments/m3_crossing_yield/crossing_yield.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "experiments/m3_crossing_yield/test_crossing_yield.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "experiments/m3_crossing_yield/test_crossing_yield.py",
+      "module": "autonomy.controller",
+      "resolved": "src/autonomy/controller.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy",
+      "resolved": "src/autonomy/__init__.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.adapters.scenario_bridge",
+      "resolved": "src/autonomy/adapters/scenario_bridge.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.adapters.scenario_backend",
+      "resolved": "src/autonomy/adapters/scenario_backend.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.adapters.scenario_dds",
+      "resolved": "src/autonomy/adapters/scenario_dds.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.adapters.scenario_ros2_node",
+      "resolved": "src/autonomy/adapters/scenario_ros2_node.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.adapters.scenario_worker",
+      "resolved": "src/autonomy/adapters/scenario_worker.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.m3_sensor_lead",
+      "resolved": "src/autonomy/m3_sensor_lead.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "scripts/check_m4_scenario_dds.py",
+      "module": "autonomy.adapters.scenario_ros2_node",
+      "resolved": "src/autonomy/adapters/scenario_ros2_node.py"
+    },
+    {
+      "from": "scripts/evaluate_m5_results.py",
+      "module": "autonomy.evaluation",
+      "resolved": "src/autonomy/evaluation.py"
+    },
+    {
+      "from": "scripts/m4_phase_c7.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "scripts/m4_phase_dds_suite.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "scripts/m4_phase_dds_suite.py",
+      "module": "autonomy.adapters.scenario_phase_dds",
+      "resolved": "src/autonomy/adapters/scenario_phase_dds.py"
+    },
+    {
+      "from": "scripts/m4_phase_replay.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "scripts/m4_phase_test_world.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "scripts/m4_phase_test_world.py",
+      "module": "autonomy.adapters.scenario_actuation",
+      "resolved": "src/autonomy/adapters/scenario_actuation.py"
+    },
+    {
+      "from": "scripts/m4_phase_test_world.py",
+      "module": "autonomy.adapters.scenario_session",
+      "resolved": "src/autonomy/adapters/scenario_session.py"
+    },
+    {
+      "from": "scripts/m4_phase_test_world.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "scripts/m4_phase_test_world.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "scripts/m4_phase_test_world.py",
+      "module": "autonomy.adapters.scenario_bridge",
+      "resolved": "src/autonomy/adapters/scenario_bridge.py"
+    },
+    {
+      "from": "scripts/run_m4_live3_core.py",
+      "module": "autonomy.adapters.scenario_live3_process",
+      "resolved": "src/autonomy/adapters/scenario_live3_process.py"
+    },
+    {
+      "from": "scripts/run_m4_scenario.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "scripts/run_m4_scenario.py",
+      "module": "autonomy.adapters.session_identity",
+      "resolved": "src/autonomy/adapters/session_identity.py"
+    },
+    {
+      "from": "scripts/run_m4_scenario.py",
+      "module": "autonomy.adapters.scenario_live3_authority",
+      "resolved": "src/autonomy/adapters/scenario_live3_authority.py"
+    },
+    {
+      "from": "src/autonomy/crossing_yield.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "src/autonomy/crossing_yield.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/check_m4_r74_pipeline.py",
+      "module": "autonomy.adapters.scenario_live3_authority",
+      "resolved": "src/autonomy/adapters/scenario_live3_authority.py"
+    },
+    {
+      "from": "tests/check_m4_r74_pipeline.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_conflict_feature_support.py",
+      "module": "autonomy.adapters.conflict_observations",
+      "resolved": "src/autonomy/adapters/conflict_observations.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_core.py",
+      "module": "autonomy.crossing_yield",
+      "resolved": "src/autonomy/crossing_yield.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_core.py",
+      "module": "autonomy.m3_conflict_core",
+      "resolved": "src/autonomy/m3_conflict_core.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_core.py",
+      "module": "autonomy.adapters.conflict_observations",
+      "resolved": "src/autonomy/adapters/conflict_observations.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_core.py",
+      "module": "autonomy.m3_urban",
+      "resolved": "src/autonomy/m3_urban.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_core.py",
+      "module": "autonomy.controller",
+      "resolved": "src/autonomy/controller.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_core.py",
+      "module": "autonomy.route",
+      "resolved": "src/autonomy/route.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_core.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_observations.py",
+      "module": "autonomy.adapters.conflict_observations",
+      "resolved": "src/autonomy/adapters/conflict_observations.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_observations.py",
+      "module": "autonomy.m3_raw",
+      "resolved": "src/autonomy/m3_raw.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_observations.py",
+      "module": "autonomy.m3_vehicle_detection",
+      "resolved": "src/autonomy/m3_vehicle_detection.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_observations.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_observations.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_m3_conflict_observations.py",
+      "module": "autonomy.adapters.scenario_sensors",
+      "resolved": "src/autonomy/adapters/scenario_sensors.py"
+    },
+    {
+      "from": "tests/test_m4_r70_probe.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_m5_evaluation.py",
+      "module": "autonomy.evaluation",
+      "resolved": "src/autonomy/evaluation.py"
+    },
+    {
+      "from": "tests/test_scenario_brake_confirmation.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "tests/test_scenario_brake_confirmation.py",
+      "module": "autonomy.m2_readiness",
+      "resolved": "src/autonomy/m2_readiness.py"
+    },
+    {
+      "from": "tests/test_scenario_brake_confirmation.py",
+      "module": "autonomy.adapters.m2_control_adapter",
+      "resolved": "src/autonomy/adapters/m2_control_adapter.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.scenario_conflict",
+      "resolved": "src/autonomy/scenario_conflict.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.ros2_contract",
+      "resolved": "src/autonomy/ros2_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.adapters.scenario_bridge",
+      "resolved": "src/autonomy/adapters/scenario_bridge.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.adapters.scenario_backend",
+      "resolved": "src/autonomy/adapters/scenario_backend.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.adapters.scenario_sensors",
+      "resolved": "src/autonomy/adapters/scenario_sensors.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.adapters.scenario_sensors",
+      "resolved": "src/autonomy/adapters/scenario_sensors.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_conflict_stop.py",
+      "module": "autonomy.m2_readiness",
+      "resolved": "src/autonomy/m2_readiness.py"
+    },
+    {
+      "from": "tests/test_scenario_consume_commit.py",
+      "module": "autonomy.adapters.scenario_backend",
+      "resolved": "src/autonomy/adapters/scenario_backend.py"
+    },
+    {
+      "from": "tests/test_scenario_consume_commit.py",
+      "module": "autonomy.adapters.scenario_dds",
+      "resolved": "src/autonomy/adapters/scenario_dds.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.scenario_continuity",
+      "resolved": "src/autonomy/scenario_continuity.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.scenario_conflict",
+      "resolved": "src/autonomy/scenario_conflict.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.ros2_contract",
+      "resolved": "src/autonomy/ros2_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.adapters.scenario_bridge",
+      "resolved": "src/autonomy/adapters/scenario_bridge.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.adapters.scenario_backend",
+      "resolved": "src/autonomy/adapters/scenario_backend.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.m3_sensor_lead",
+      "resolved": "src/autonomy/m3_sensor_lead.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.adapters.scenario_session",
+      "resolved": "src/autonomy/adapters/scenario_session.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.adapters.scenario_actuation",
+      "resolved": "src/autonomy/adapters/scenario_actuation.py"
+    },
+    {
+      "from": "tests/test_scenario_crossing_recovery.py",
+      "module": "autonomy.crossing_yield",
+      "resolved": "src/autonomy/crossing_yield.py"
+    },
+    {
+      "from": "tests/test_scenario_dds_c.py",
+      "module": "autonomy.adapters.scenario_dds",
+      "resolved": "src/autonomy/adapters/scenario_dds.py"
+    },
+    {
+      "from": "tests/test_scenario_dds_c.py",
+      "module": "autonomy.adapters.scenario_worker",
+      "resolved": "src/autonomy/adapters/scenario_worker.py"
+    },
+    {
+      "from": "tests/test_scenario_dds_c.py",
+      "module": "autonomy.adapters.scenario_backend",
+      "resolved": "src/autonomy/adapters/scenario_backend.py"
+    },
+    {
+      "from": "tests/test_scenario_dds_c.py",
+      "module": "autonomy.adapters.scenario_backend",
+      "resolved": "src/autonomy/adapters/scenario_backend.py"
+    },
+    {
+      "from": "tests/test_scenario_functional_live3.py",
+      "module": "autonomy.adapters.scenario_live3_authority",
+      "resolved": "src/autonomy/adapters/scenario_live3_authority.py"
+    },
+    {
+      "from": "tests/test_scenario_functional_live3.py",
+      "module": "autonomy.adapters.scenario_diagnostic",
+      "resolved": "src/autonomy/adapters/scenario_diagnostic.py"
+    },
+    {
+      "from": "tests/test_scenario_functional_live3.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "tests/test_scenario_functional_live3.py",
+      "module": "autonomy.adapters.scenario_detector_process",
+      "resolved": "src/autonomy/adapters/scenario_detector_process.py"
+    },
+    {
+      "from": "tests/test_scenario_functional_v2.py",
+      "module": "autonomy.adapters.scenario_live3_runtime",
+      "resolved": "src/autonomy/adapters/scenario_live3_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_functional_v2.py",
+      "module": "autonomy.adapters.scenario_live3_authority",
+      "resolved": "src/autonomy/adapters/scenario_live3_authority.py"
+    },
+    {
+      "from": "tests/test_scenario_functional_v2.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters.scenario_live3_runtime",
+      "resolved": "src/autonomy/adapters/scenario_live3_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_execution.py",
+      "module": "autonomy.adapters.scenario_worker",
+      "resolved": "src/autonomy/adapters/scenario_worker.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_runtime.py",
+      "module": "autonomy.adapters.scenario_live3_runtime",
+      "resolved": "src/autonomy/adapters/scenario_live3_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_runtime.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_live3_runtime.py",
+      "module": "autonomy.adapters.scenario_diagnostic",
+      "resolved": "src/autonomy/adapters/scenario_diagnostic.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.scenario_continuity",
+      "resolved": "src/autonomy/scenario_continuity.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.scenario_conflict",
+      "resolved": "src/autonomy/scenario_conflict.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.ros2_contract",
+      "resolved": "src/autonomy/ros2_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_backend",
+      "resolved": "src/autonomy/adapters/scenario_backend.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_bridge",
+      "resolved": "src/autonomy/adapters/scenario_bridge.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_termination",
+      "resolved": "src/autonomy/adapters/scenario_termination.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_sensors",
+      "resolved": "src/autonomy/adapters/scenario_sensors.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_live3_authority",
+      "resolved": "src/autonomy/adapters/scenario_live3_authority.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_session",
+      "resolved": "src/autonomy/adapters/scenario_session.py"
+    },
+    {
+      "from": "tests/test_scenario_moving_crossing.py",
+      "module": "autonomy.adapters.scenario_actuation",
+      "resolved": "src/autonomy/adapters/scenario_actuation.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_dds",
+      "resolved": "src/autonomy/adapters/scenario_dds.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_ros2_node",
+      "resolved": "src/autonomy/adapters/scenario_ros2_node.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_session",
+      "resolved": "src/autonomy/adapters/scenario_session.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_actuation",
+      "resolved": "src/autonomy/adapters/scenario_actuation.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_worker",
+      "resolved": "src/autonomy/adapters/scenario_worker.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.m2_readiness",
+      "resolved": "src/autonomy/m2_readiness.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.m2_control_adapter",
+      "resolved": "src/autonomy/adapters/m2_control_adapter.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_sensors",
+      "resolved": "src/autonomy/adapters/scenario_sensors.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_detector_process",
+      "resolved": "src/autonomy/adapters/scenario_detector_process.py"
+    },
+    {
+      "from": "tests/test_scenario_phase.py",
+      "module": "autonomy.adapters.scenario_phase_test_authority",
+      "resolved": "src/autonomy/adapters/scenario_phase_test_authority.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_actual_test.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_diagnostic",
+      "resolved": "src/autonomy/adapters/scenario_diagnostic.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_phase_runtime",
+      "resolved": "src/autonomy/adapters/scenario_phase_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_ros2_node",
+      "resolved": "src/autonomy/adapters/scenario_ros2_node.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_session",
+      "resolved": "src/autonomy/adapters/scenario_session.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_actuation",
+      "resolved": "src/autonomy/adapters/scenario_actuation.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_bridge",
+      "resolved": "src/autonomy/adapters/scenario_bridge.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_worker",
+      "resolved": "src/autonomy/adapters/scenario_worker.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.m2_readiness",
+      "resolved": "src/autonomy/m2_readiness.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_diagnostic",
+      "resolved": "src/autonomy/adapters/scenario_diagnostic.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_brake.py",
+      "module": "autonomy.controller",
+      "resolved": "src/autonomy/controller.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_c7.py",
+      "module": "autonomy.adapters.scenario_diagnostic",
+      "resolved": "src/autonomy/adapters/scenario_diagnostic.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_dds.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_dds.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_end.py",
+      "module": "autonomy.adapters.scenario_phase",
+      "resolved": "src/autonomy/adapters/scenario_phase.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_end.py",
+      "module": "autonomy.adapters.scenario_phase_dds",
+      "resolved": "src/autonomy/adapters/scenario_phase_dds.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_end.py",
+      "module": "autonomy.adapters.scenario_ros2_node",
+      "resolved": "src/autonomy/adapters/scenario_ros2_node.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_end.py",
+      "module": "autonomy.adapters.scenario_phase_test_authority",
+      "resolved": "src/autonomy/adapters/scenario_phase_test_authority.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_end.py",
+      "module": "autonomy.ros2_contract",
+      "resolved": "src/autonomy/ros2_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_phase_end.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_remote_follow.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_remote_follow.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_remote_follow.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_remote_follow.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.adapters.scenario_session",
+      "resolved": "src/autonomy/adapters/scenario_session.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.adapters.scenario_sensors",
+      "resolved": "src/autonomy/adapters/scenario_sensors.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.adapters.scenario_bridge",
+      "resolved": "src/autonomy/adapters/scenario_bridge.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.behavior",
+      "resolved": "src/autonomy/behavior.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.m3_tick_pacing",
+      "resolved": "src/autonomy/m3_tick_pacing.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.sensor_contract",
+      "resolved": "src/autonomy/sensor_contract.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.types",
+      "resolved": "src/autonomy/types.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.adapters.scenario_weather",
+      "resolved": "src/autonomy/adapters/scenario_weather.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.adapters.scenario_runtime",
+      "resolved": "src/autonomy/adapters/scenario_runtime.py"
+    },
+    {
+      "from": "tests/test_scenario_runtime.py",
+      "module": "autonomy.adapters.scenario_preparation",
+      "resolved": "src/autonomy/adapters/scenario_preparation.py"
+    },
+    {
+      "from": "tests/test_scenario_source_checkpoint.py",
+      "module": "autonomy.adapters",
+      "resolved": "src/autonomy/adapters/__init__.py"
+    },
+    {
+      "from": "tests/test_scenario_source_checkpoint.py",
+      "module": "autonomy.adapters.scenario_live3_process",
+      "resolved": "src/autonomy/adapters/scenario_live3_process.py"
+    }
+  ],
+  "missing_local_modules": [],
+  "functional_tests_run": 0
+}

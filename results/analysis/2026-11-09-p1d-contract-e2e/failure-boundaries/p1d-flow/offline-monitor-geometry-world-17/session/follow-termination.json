@@ -1,0 +1,75 @@
+{
+  "reason": "SAFETY_ABORT:CLEANUP:SCENARIO_ENDED",
+  "clock": {
+    "timestamp_s": 1.1,
+    "frame": 22
+  },
+  "follow_active_start": {
+    "timestamp_s": 1.1,
+    "frame": 22
+  },
+  "elapsed_follow_s": 0.0,
+  "status": "NOT_PASSED",
+  "brake_confirmed": false,
+  "error": "WAIT_BRAKE",
+  "endpoint": {
+    "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+    "sensor_remaining_m": 58.35814006643412,
+    "gt_remaining_m": 58.358140065474736,
+    "sensor_endpoint_distance_m": 43.10329136643303,
+    "gt_endpoint_distance_m": 43.10329136582866,
+    "position_tolerance_m": 0.5,
+    "position_ok": false,
+    "signals_passed": false,
+    "normal_endpoint_stop": false,
+    "command_applied": true,
+    "sensor_speed_mps": 0.0,
+    "gt_speed_mps": 0.0,
+    "stop_speed_mps": 0.2,
+    "both_speeds_ok": true,
+    "whole_body_margin_m": 1.0799862195115266,
+    "hold": {
+      "criterion": "elapsed_time_v1",
+      "required_s": 1.0,
+      "samples": 0,
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "duration_s": 0.0,
+      "sample_count_20_pass": false,
+      "elapsed_time_pass": false,
+      "status": "FAIL",
+      "consecutive_stop_samples": 0,
+      "stop_start_timestamp_s": null,
+      "stop_end_timestamp_s": null,
+      "stop_hold_duration_s": 0.0,
+      "time_tolerance_s": 0.0
+    },
+    "complete": false
+  },
+  "termination_mode": "prepared_route_endpoint",
+  "actual": "NOT_RUN",
+  "follow": "NOT_RUN",
+  "brake_confirmation": {
+    "binding": {
+      "run_id": "offline-monitor-geometry",
+      "session_id": "offline-monitor-geometry",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "89fb9aa59b2adba3bdc6f1d575d7490d3a64bba780e29103a2fb08458c5af178"
+    },
+    "epoch": 1,
+    "frame": 22,
+    "request_id": "request-1",
+    "abort_s": 1e-05,
+    "deadline": 0.20001000000000002,
+    "reason": "SAFETY_ABORT:CLEANUP:SCENARIO_ENDED",
+    "status": "NOT_VERIFIED",
+    "error": "WAIT_BRAKE",
+    "clock": null,
+    "command": null,
+    "api_returned": false,
+    "tick_used": false,
+    "readback": null
+  },
+  "meaning": "Command readback only; not physical stop or cleanup success"
+}

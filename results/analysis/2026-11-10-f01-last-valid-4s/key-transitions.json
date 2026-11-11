@@ -1,0 +1,5443 @@
+[
+  {
+    "frame": 116704,
+    "time_s": 286.2564451955259,
+    "state": "HOLD",
+    "released": false,
+    "target_mps": 0.0,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 286.2564451955259,
+        "frame": 116704,
+        "valid": true
+      }
+    },
+    "diagnostics": {
+      "reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+      "tracks": [
+        {
+          "id": 1,
+          "first_frame": 116415,
+          "last_frame": 116704,
+          "bbox": [
+            359.333740234375,
+            379.0577697753906,
+            377.8958740234375,
+            427.54840087890625
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "samples": 130,
+          "anchor": 6.366047280425958,
+          "nonclosing": true,
+          "safe_since": 286.05644519254565,
+          "unknown": false,
+          "trend_mps": -0.20153228597931278,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.2564451955259,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.7274023306162,
+            46.82831435605391
+          ],
+          "current_space_frame": 116704,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.476302114297117,
+          "last_valid_confidence": 0.5182037949562073,
+          "last_valid_depth_m": 20.198235031272485
+        },
+        {
+          "id": 2,
+          "first_frame": 116423,
+          "last_frame": 116704,
+          "bbox": [
+            359.333740234375,
+            379.0577697753906,
+            377.8958740234375,
+            427.54840087890625
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "samples": 122,
+          "anchor": 6.837646780952992,
+          "nonclosing": true,
+          "safe_since": 286.05644519254565,
+          "unknown": false,
+          "trend_mps": -0.20153228597931278,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.2564451955259,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.7274023306162,
+            46.82831435605391
+          ],
+          "current_space_frame": 116704,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.476302114297117,
+          "last_valid_confidence": 0.5182037949562073,
+          "last_valid_depth_m": 20.198235031272485
+        },
+        {
+          "id": 3,
+          "first_frame": 116432,
+          "last_frame": 116704,
+          "bbox": [
+            359.333740234375,
+            379.0577697753906,
+            377.8958740234375,
+            427.54840087890625
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "samples": 111,
+          "anchor": 7.508728200041727,
+          "nonclosing": true,
+          "safe_since": 286.05644519254565,
+          "unknown": false,
+          "trend_mps": -0.20153228597931278,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.2564451955259,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.7274023306162,
+            46.82831435605391
+          ],
+          "current_space_frame": 116704,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.476302114297117,
+          "last_valid_confidence": 0.5182037949562073,
+          "last_valid_depth_m": 20.198235031272485
+        },
+        {
+          "id": 4,
+          "first_frame": 116439,
+          "last_frame": 116704,
+          "bbox": [
+            359.333740234375,
+            379.0577697753906,
+            377.8958740234375,
+            427.54840087890625
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "samples": 152,
+          "anchor": 4.484332392311132,
+          "nonclosing": true,
+          "safe_since": 286.05644519254565,
+          "unknown": false,
+          "trend_mps": -0.20153228597931278,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.7274023306162,
+            "s_max_m": 44.82831435605391,
+            "lateral_min_m": 6.976302114297117,
+            "lateral_max_m": 8.868779331904348,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              359.333740234375,
+              379.0577697753906,
+              377.8958740234375,
+              427.54840087890625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.2564451955259,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.476302114297117,
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.7274023306162,
+            46.82831435605391
+          ],
+          "current_space_frame": 116704,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "last_valid_confidence": 0.5182037949562073,
+          "last_valid_depth_m": 20.198235031272485,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.2564451955259
+        },
+        {
+          "id": 5,
+          "first_frame": 116446,
+          "last_frame": 116593,
+          "bbox": [
+            356.8847961425781,
+            387.1114196777344,
+            369.00311279296875,
+            416.27850341796875
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "samples": 8,
+          "anchor": 9.60399687397124,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": -0.06924586852821019,
+          "last_safe_frame": 116593,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 280.70644511282444,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 5.550000082701445,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.41042157939037,
+            48.51054209156062
+          ],
+          "current_space_frame": 116704,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 280.70644511282444,
+          "last_measured_s": 280.70644511282444,
+          "last_valid_frame": 116593,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "b50ddc84d071c5de36877402453f2bffab74c729a0d46505f36d69b8b94a61ec",
+            "depth_sha256": "b1f45abfc37db572bf8ee1854f23cefe1d35785b2cb4e6b3b2f47ceec3df49ab"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.219967184122156,
+          "last_valid_confidence": 0.5455804467201233,
+          "last_valid_depth_m": 23.691770208455477
+        },
+        {
+          "id": 6,
+          "first_frame": 116650,
+          "last_frame": 116704,
+          "bbox": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "samples": 4,
+          "anchor": 9.751759061799067,
+          "nonclosing": true,
+          "safe_since": 286.2564451955259,
+          "unknown": false,
+          "trend_mps": 0.007360357587577567,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.2564451955259,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.56752057838218,
+            48.668487685671835
+          ],
+          "current_space_frame": 116704,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.22626303627508,
+          "last_valid_confidence": 0.5010912418365479,
+          "last_valid_depth_m": 22.03689245572731
+        }
+      ],
+      "missing_blockers": [],
+      "unlocalized_rgb_regions": [
+        null
+      ],
+      "overflow": false,
+      "identity_claim": "NONE",
+      "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+      "motion_bound_basis": "UNBOUND",
+      "shared_observation_groups": [
+        {
+          "bbox": [
+            359.333740234375,
+            379.0577697753906,
+            377.8958740234375,
+            427.54840087890625
+          ],
+          "hypotheses": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "policy": "pedestrian_last_valid_4s_v1",
+      "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+      "loss_start_sim_s": null,
+      "absence_elapsed_sim_s": 0.0,
+      "required_absence_sim_s": 4.0,
+      "last_observation": {
+        "frame": 116704,
+        "timestamp_s": 286.2564451955259,
+        "confident_person_count": 2,
+        "detector_fresh": true,
+        "depth_valid": true
+      },
+      "static_assumption_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weak_unresolved_end_s_m": 82.4499970076609,
+      "current_weak_blockers": [
+        {
+          "raw_index": 31,
+          "confidence": 0.10134456306695938,
+          "bbox_xyxy_px": [
+            626.7957153320312,
+            354.8933410644531,
+            634.8284912109375,
+            372.3602294921875
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 35,
+          "confidence": 0.09526143968105316,
+          "bbox_xyxy_px": [
+            615.108154296875,
+            356.8294982910156,
+            623.5608520507812,
+            372.6044921875
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 36,
+          "confidence": 0.0932481586933136,
+          "bbox_xyxy_px": [
+            632.5919799804688,
+            361.7605285644531,
+            641.082763671875,
+            376.1615295410156
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 38,
+          "confidence": 0.09013917297124863,
+          "bbox_xyxy_px": [
+            632.1303100585938,
+            355.7799377441406,
+            641.0248413085938,
+            372.45599365234375
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 43,
+          "confidence": 0.0860271081328392,
+          "bbox_xyxy_px": [
+            637.4689331054688,
+            363.3449401855469,
+            644.6173706054688,
+            377.17803955078125
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 46,
+          "confidence": 0.08408861607313156,
+          "bbox_xyxy_px": [
+            662.0123901367188,
+            367.7356262207031,
+            670.4528198242188,
+            383.0136413574219
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 73.04328868907128,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 47,
+          "confidence": 0.08407795429229736,
+          "bbox_xyxy_px": [
+            635.3783569335938,
+            359.0067138671875,
+            643.397216796875,
+            375.2437438964844
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 50,
+          "confidence": 0.08083687722682953,
+          "bbox_xyxy_px": [
+            648.4244384765625,
+            370.3522644042969,
+            656.6723022460938,
+            384.77679443359375
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 53,
+          "confidence": 0.0784924179315567,
+          "bbox_xyxy_px": [
+            617.137451171875,
+            355.7455749511719,
+            625.0377807617188,
+            372.8137512207031
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 55,
+          "confidence": 0.07618795335292816,
+          "bbox_xyxy_px": [
+            658.1796875,
+            369.81512451171875,
+            667.1199951171875,
+            384.178466796875
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 56,
+          "confidence": 0.0756012499332428,
+          "bbox_xyxy_px": [
+            615.1615600585938,
+            359.50323486328125,
+            621.2835083007812,
+            371.87335205078125
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 67,
+          "confidence": 0.06983083486557007,
+          "bbox_xyxy_px": [
+            638.49609375,
+            363.1953430175781,
+            646.9000244140625,
+            376.954345703125
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 80,
+          "confidence": 0.062276508659124374,
+          "bbox_xyxy_px": [
+            597.7534790039062,
+            361.4390869140625,
+            607.553466796875,
+            375.5864562988281
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 56.60369003777056,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 81,
+          "confidence": 0.06158589571714401,
+          "bbox_xyxy_px": [
+            643.1755981445312,
+            350.6030578613281,
+            653.7500610351562,
+            370.5060729980469
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 106,
+          "confidence": 0.05392194166779518,
+          "bbox_xyxy_px": [
+            674.834228515625,
+            370.1524353027344,
+            684.5714721679688,
+            384.5482177734375
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 54.31078813534398,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 110,
+          "confidence": 0.051823690533638,
+          "bbox_xyxy_px": [
+            648.800537109375,
+            355.1224670410156,
+            659.2849731445312,
+            374.9015808105469
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 113,
+          "confidence": 0.05091000720858574,
+          "bbox_xyxy_px": [
+            658.5513916015625,
+            375.26806640625,
+            671.6324462890625,
+            389.77740478515625
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 116,
+          "confidence": 0.050631508231163025,
+          "bbox_xyxy_px": [
+            612.2185668945312,
+            345.5056457519531,
+            623.3422241210938,
+            370.3835754394531
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 119,
+          "confidence": 0.05038905516266823,
+          "bbox_xyxy_px": [
+            636.3628540039062,
+            345.0052185058594,
+            648.8712158203125,
+            364.76123046875
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 120,
+          "confidence": 0.05001651495695114,
+          "bbox_xyxy_px": [
+            657.83056640625,
+            354.83502197265625,
+            669.45947265625,
+            376.34576416015625
+          ],
+          "start_s_m": 26.02300660674312,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        }
+      ]
+    }
+  },
+  {
+    "frame": 116710,
+    "time_s": 286.55644519999623,
+    "state": "HOLD",
+    "released": false,
+    "target_mps": 0.0,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 286.55644519999623,
+        "frame": 116710,
+        "valid": true
+      }
+    },
+    "diagnostics": {
+      "reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+      "tracks": [
+        {
+          "id": 1,
+          "first_frame": 116415,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 132,
+          "anchor": 6.366047280425958,
+          "nonclosing": true,
+          "safe_since": 286.55644519999623,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116710,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 2,
+          "first_frame": 116423,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 124,
+          "anchor": 6.837646780952992,
+          "nonclosing": true,
+          "safe_since": 286.55644519999623,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116710,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 3,
+          "first_frame": 116432,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 113,
+          "anchor": 7.508728200041727,
+          "nonclosing": true,
+          "safe_since": 286.55644519999623,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116710,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 4,
+          "first_frame": 116439,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 154,
+          "anchor": 4.484332392311132,
+          "nonclosing": true,
+          "safe_since": 286.55644519999623,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.0,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116710,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "CURRENT_OBSERVED",
+          "blocking": false,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": false,
+          "last_safe_time_s": 286.55644519999623
+        },
+        {
+          "id": 5,
+          "first_frame": 116446,
+          "last_frame": 116593,
+          "bbox": [
+            356.8847961425781,
+            387.1114196777344,
+            369.00311279296875,
+            416.27850341796875
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "samples": 8,
+          "anchor": 9.60399687397124,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": -0.06924586852821019,
+          "last_safe_frame": 116593,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 280.70644511282444,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 5.850000087171793,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.41042157939037,
+            48.51054209156062
+          ],
+          "current_space_frame": 116710,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 280.70644511282444,
+          "last_measured_s": 280.70644511282444,
+          "last_valid_frame": 116593,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "b50ddc84d071c5de36877402453f2bffab74c729a0d46505f36d69b8b94a61ec",
+            "depth_sha256": "b1f45abfc37db572bf8ee1854f23cefe1d35785b2cb4e6b3b2f47ceec3df49ab"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.219967184122156,
+          "last_valid_confidence": 0.5455804467201233,
+          "last_valid_depth_m": 23.691770208455477
+        },
+        {
+          "id": 6,
+          "first_frame": 116650,
+          "last_frame": 116710,
+          "bbox": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "samples": 4,
+          "anchor": 9.751759061799067,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": true,
+          "trend_mps": 0.007360357587577567,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": false,
+          "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+          "present": true,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.30000000447034836,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.56752057838218,
+            48.668487685671835
+          ],
+          "current_space_frame": 116710,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "DEGRADED_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.22626303627508,
+          "last_valid_confidence": 0.5010912418365479,
+          "last_valid_depth_m": 22.03689245572731
+        }
+      ],
+      "missing_blockers": [],
+      "unlocalized_rgb_regions": [
+        null
+      ],
+      "overflow": false,
+      "identity_claim": "NONE",
+      "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+      "motion_bound_basis": "UNBOUND",
+      "shared_observation_groups": [
+        {
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "hypotheses": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "policy": "pedestrian_last_valid_4s_v1",
+      "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+      "loss_start_sim_s": null,
+      "absence_elapsed_sim_s": 0.0,
+      "required_absence_sim_s": 4.0,
+      "last_observation": {
+        "frame": 116710,
+        "timestamp_s": 286.55644519999623,
+        "confident_person_count": 2,
+        "detector_fresh": true,
+        "depth_valid": true
+      },
+      "static_assumption_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weak_unresolved_end_s_m": 82.4499970076609,
+      "current_weak_blockers": [
+        {
+          "raw_index": 50,
+          "confidence": 0.07744839787483215,
+          "bbox_xyxy_px": [
+            619.4625244140625,
+            355.5972900390625,
+            628.4006958007812,
+            373.83392333984375
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 51,
+          "confidence": 0.07736840099096298,
+          "bbox_xyxy_px": [
+            630.8504638671875,
+            359.4815368652344,
+            640.179931640625,
+            377.850341796875
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 52,
+          "confidence": 0.07636549323797226,
+          "bbox_xyxy_px": [
+            628.6192626953125,
+            356.69091796875,
+            637.01220703125,
+            375.5887756347656
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 53,
+          "confidence": 0.07596717774868011,
+          "bbox_xyxy_px": [
+            610.7742919921875,
+            357.43804931640625,
+            617.5899658203125,
+            372.9180908203125
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 72.28835926460636,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 55,
+          "confidence": 0.07379972189664841,
+          "bbox_xyxy_px": [
+            644.900634765625,
+            357.9965515136719,
+            654.1427612304688,
+            378.66619873046875
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 57,
+          "confidence": 0.07331489026546478,
+          "bbox_xyxy_px": [
+            626.3536987304688,
+            359.6616516113281,
+            634.0062255859375,
+            376.9261474609375
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 61,
+          "confidence": 0.07145503908395767,
+          "bbox_xyxy_px": [
+            643.9932861328125,
+            358.5938720703125,
+            652.5228271484375,
+            377.7785949707031
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 65,
+          "confidence": 0.06926079094409943,
+          "bbox_xyxy_px": [
+            652.045166015625,
+            365.4689636230469,
+            659.434326171875,
+            382.3938293457031
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 66,
+          "confidence": 0.068700410425663,
+          "bbox_xyxy_px": [
+            669.6172485351562,
+            361.6408996582031,
+            679.394287109375,
+            382.3751220703125
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 60.01355623955418,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 67,
+          "confidence": 0.06717786192893982,
+          "bbox_xyxy_px": [
+            596.5802612304688,
+            351.443359375,
+            605.9666748046875,
+            373.2841796875
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 55.22146138385513,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 69,
+          "confidence": 0.06563173234462738,
+          "bbox_xyxy_px": [
+            657.7388916015625,
+            355.08026123046875,
+            670.6073608398438,
+            377.26708984375
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 70,
+          "confidence": 0.06494715064764023,
+          "bbox_xyxy_px": [
+            668.967529296875,
+            369.2556457519531,
+            678.6292114257812,
+            386.32196044921875
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 60.851038066954516,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 75,
+          "confidence": 0.06385292112827301,
+          "bbox_xyxy_px": [
+            627.1978759765625,
+            350.62841796875,
+            635.72900390625,
+            370.3624267578125
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 84,
+          "confidence": 0.05840316414833069,
+          "bbox_xyxy_px": [
+            643.6383666992188,
+            347.7403564453125,
+            654.1522827148438,
+            371.033203125
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 86,
+          "confidence": 0.057981837540864944,
+          "bbox_xyxy_px": [
+            657.2692260742188,
+            344.8345031738281,
+            667.4715576171875,
+            362.7512512207031
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 89,
+          "confidence": 0.05733468383550644,
+          "bbox_xyxy_px": [
+            661.5112915039062,
+            375.9901428222656,
+            673.7201538085938,
+            392.6617126464844
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 74.45494983054056,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 96,
+          "confidence": 0.05623895674943924,
+          "bbox_xyxy_px": [
+            637.487060546875,
+            344.7711181640625,
+            647.9973754882812,
+            362.8171691894531
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 99,
+          "confidence": 0.05606408417224884,
+          "bbox_xyxy_px": [
+            670.2958984375,
+            375.71295166015625,
+            681.0409545898438,
+            392.1009216308594
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 59.17984985436155,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 105,
+          "confidence": 0.05302178114652634,
+          "bbox_xyxy_px": [
+            636.4719848632812,
+            346.98077392578125,
+            645.7769775390625,
+            367.4441833496094
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 108,
+          "confidence": 0.05205855518579483,
+          "bbox_xyxy_px": [
+            667.1130981445312,
+            344.0196228027344,
+            680.7091674804688,
+            373.49530029296875
+          ],
+          "start_s_m": 26.202671252118233,
+          "end_s_m": 63.479734853550234,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        }
+      ]
+    }
+  },
+  {
+    "frame": 116711,
+    "time_s": 286.6064452007413,
+    "state": "HOLD",
+    "released": false,
+    "target_mps": 0.0,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 286.6064452007413,
+        "frame": 116711,
+        "valid": true
+      }
+    },
+    "diagnostics": {
+      "reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+      "tracks": [
+        {
+          "id": 1,
+          "first_frame": 116415,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 132,
+          "anchor": 6.366047280425958,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.05000000074505806,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116711,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 2,
+          "first_frame": 116423,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 124,
+          "anchor": 6.837646780952992,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.05000000074505806,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116711,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 3,
+          "first_frame": 116432,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 113,
+          "anchor": 7.508728200041727,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.05000000074505806,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116711,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 4,
+          "first_frame": 116439,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 154,
+          "anchor": 4.484332392311132,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.05000000074505806,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116711,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623
+        },
+        {
+          "id": 5,
+          "first_frame": 116446,
+          "last_frame": 116593,
+          "bbox": [
+            356.8847961425781,
+            387.1114196777344,
+            369.00311279296875,
+            416.27850341796875
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "samples": 8,
+          "anchor": 9.60399687397124,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": -0.06924586852821019,
+          "last_safe_frame": 116593,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 280.70644511282444,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 5.900000087916851,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.41042157939037,
+            48.51054209156062
+          ],
+          "current_space_frame": 116711,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 280.70644511282444,
+          "last_measured_s": 280.70644511282444,
+          "last_valid_frame": 116593,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "b50ddc84d071c5de36877402453f2bffab74c729a0d46505f36d69b8b94a61ec",
+            "depth_sha256": "b1f45abfc37db572bf8ee1854f23cefe1d35785b2cb4e6b3b2f47ceec3df49ab"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.219967184122156,
+          "last_valid_confidence": 0.5455804467201233,
+          "last_valid_depth_m": 23.691770208455477
+        },
+        {
+          "id": 6,
+          "first_frame": 116650,
+          "last_frame": 116710,
+          "bbox": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "samples": 4,
+          "anchor": 9.751759061799067,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": true,
+          "trend_mps": 0.007360357587577567,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": false,
+          "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 0.3500000052154064,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.56752057838218,
+            48.668487685671835
+          ],
+          "current_space_frame": 116711,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.22626303627508,
+          "last_valid_confidence": 0.5010912418365479,
+          "last_valid_depth_m": 22.03689245572731
+        }
+      ],
+      "missing_blockers": [],
+      "unlocalized_rgb_regions": [
+        null
+      ],
+      "overflow": false,
+      "identity_claim": "NONE",
+      "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+      "motion_bound_basis": "UNBOUND",
+      "shared_observation_groups": [],
+      "policy": "pedestrian_last_valid_4s_v1",
+      "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+      "loss_start_sim_s": 286.6064452007413,
+      "absence_elapsed_sim_s": 0.0,
+      "required_absence_sim_s": 4.0,
+      "last_observation": {
+        "frame": 116711,
+        "timestamp_s": 286.6064452007413,
+        "confident_person_count": 0,
+        "detector_fresh": true,
+        "depth_valid": true
+      },
+      "static_assumption_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weak_unresolved_end_s_m": 82.4499970076609,
+      "current_weak_blockers": [
+        {
+          "raw_index": 37,
+          "confidence": 0.09619837999343872,
+          "bbox_xyxy_px": [
+            622.953369140625,
+            358.60443115234375,
+            631.0636596679688,
+            373.00836181640625
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 44,
+          "confidence": 0.08258792012929916,
+          "bbox_xyxy_px": [
+            626.7972412109375,
+            358.0885925292969,
+            633.4441528320312,
+            373.32464599609375
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 47,
+          "confidence": 0.08161494880914688,
+          "bbox_xyxy_px": [
+            661.7982177734375,
+            370.2860412597656,
+            668.67236328125,
+            385.3227233886719
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 73.75195513314195,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 50,
+          "confidence": 0.07806570082902908,
+          "bbox_xyxy_px": [
+            643.9659423828125,
+            366.5667724609375,
+            651.7265625,
+            381.51409912109375
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 53,
+          "confidence": 0.07541665434837341,
+          "bbox_xyxy_px": [
+            634.6663818359375,
+            361.14508056640625,
+            643.1607055664062,
+            375.7807312011719
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 57,
+          "confidence": 0.07504800707101822,
+          "bbox_xyxy_px": [
+            598.4037475585938,
+            362.18365478515625,
+            606.063720703125,
+            375.5429382324219
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 55.322599415722976,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 58,
+          "confidence": 0.0748702809214592,
+          "bbox_xyxy_px": [
+            629.0687255859375,
+            360.2051696777344,
+            636.9815673828125,
+            374.13568115234375
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 59,
+          "confidence": 0.0747142806649208,
+          "bbox_xyxy_px": [
+            628.2357177734375,
+            360.4869689941406,
+            635.2545166015625,
+            375.08477783203125
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 60,
+          "confidence": 0.07389041781425476,
+          "bbox_xyxy_px": [
+            611.351806640625,
+            359.3384094238281,
+            617.4964599609375,
+            371.50714111328125
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 72.08392504882735,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 63,
+          "confidence": 0.06963837891817093,
+          "bbox_xyxy_px": [
+            629.3565673828125,
+            355.6270446777344,
+            637.38623046875,
+            372.5283203125
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 66,
+          "confidence": 0.0673888549208641,
+          "bbox_xyxy_px": [
+            667.2518310546875,
+            366.594970703125,
+            676.6201171875,
+            385.32244873046875
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 63.27978716175697,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 79,
+          "confidence": 0.061496518552303314,
+          "bbox_xyxy_px": [
+            662.1812744140625,
+            374.382080078125,
+            674.78466796875,
+            390.2557067871094
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 72.83159130062964,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 83,
+          "confidence": 0.05868444964289665,
+          "bbox_xyxy_px": [
+            639.5728759765625,
+            351.2273864746094,
+            648.1613159179688,
+            368.36407470703125
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 94,
+          "confidence": 0.05513787269592285,
+          "bbox_xyxy_px": [
+            641.6409912109375,
+            356.6787109375,
+            649.1629638671875,
+            373.2014465332031
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 95,
+          "confidence": 0.05510781705379486,
+          "bbox_xyxy_px": [
+            650.6771240234375,
+            349.5009460449219,
+            661.36376953125,
+            369.5993957519531
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 96,
+          "confidence": 0.05501837655901909,
+          "bbox_xyxy_px": [
+            637.061279296875,
+            348.5158996582031,
+            645.4513549804688,
+            364.9737243652344
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 99,
+          "confidence": 0.05410606786608696,
+          "bbox_xyxy_px": [
+            657.85498046875,
+            350.4033203125,
+            668.08935546875,
+            372.5685729980469
+          ],
+          "start_s_m": 26.212742064276988,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        }
+      ]
+    }
+  },
+  {
+    "frame": 116790,
+    "time_s": 290.5564452596009,
+    "state": "HOLD",
+    "released": false,
+    "target_mps": 0.0,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 290.5564452596009,
+        "frame": 116790,
+        "valid": true
+      }
+    },
+    "diagnostics": {
+      "reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+      "tracks": [
+        {
+          "id": 1,
+          "first_frame": 116415,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 132,
+          "anchor": 6.366047280425958,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.000000059604645,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116790,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 2,
+          "first_frame": 116423,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 124,
+          "anchor": 6.837646780952992,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.000000059604645,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116790,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 3,
+          "first_frame": 116432,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 113,
+          "anchor": 7.508728200041727,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.000000059604645,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116790,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 4,
+          "first_frame": 116439,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 154,
+          "anchor": 4.484332392311132,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.000000059604645,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116790,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623
+        },
+        {
+          "id": 5,
+          "first_frame": 116446,
+          "last_frame": 116593,
+          "bbox": [
+            356.8847961425781,
+            387.1114196777344,
+            369.00311279296875,
+            416.27850341796875
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "samples": 8,
+          "anchor": 9.60399687397124,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": -0.06924586852821019,
+          "last_safe_frame": 116593,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 280.70644511282444,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 9.850000146776438,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.41042157939037,
+            48.51054209156062
+          ],
+          "current_space_frame": 116790,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 280.70644511282444,
+          "last_measured_s": 280.70644511282444,
+          "last_valid_frame": 116593,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "b50ddc84d071c5de36877402453f2bffab74c729a0d46505f36d69b8b94a61ec",
+            "depth_sha256": "b1f45abfc37db572bf8ee1854f23cefe1d35785b2cb4e6b3b2f47ceec3df49ab"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.219967184122156,
+          "last_valid_confidence": 0.5455804467201233,
+          "last_valid_depth_m": 23.691770208455477
+        },
+        {
+          "id": 6,
+          "first_frame": 116650,
+          "last_frame": 116710,
+          "bbox": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "samples": 4,
+          "anchor": 9.751759061799067,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": true,
+          "trend_mps": 0.007360357587577567,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": false,
+          "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.300000064074993,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.56752057838218,
+            48.668487685671835
+          ],
+          "current_space_frame": 116790,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.22626303627508,
+          "last_valid_confidence": 0.5010912418365479,
+          "last_valid_depth_m": 22.03689245572731
+        }
+      ],
+      "missing_blockers": [],
+      "unlocalized_rgb_regions": [
+        null
+      ],
+      "overflow": false,
+      "identity_claim": "NONE",
+      "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+      "motion_bound_basis": "UNBOUND",
+      "shared_observation_groups": [],
+      "policy": "pedestrian_last_valid_4s_v1",
+      "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+      "loss_start_sim_s": 286.6064452007413,
+      "absence_elapsed_sim_s": 3.9500000588595867,
+      "required_absence_sim_s": 4.0,
+      "last_observation": {
+        "frame": 116790,
+        "timestamp_s": 290.5564452596009,
+        "confident_person_count": 0,
+        "detector_fresh": true,
+        "depth_valid": true
+      },
+      "static_assumption_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weak_unresolved_end_s_m": 82.4499970076609,
+      "current_weak_blockers": [
+        {
+          "raw_index": 18,
+          "confidence": 0.13345648348331451,
+          "bbox_xyxy_px": [
+            619.1041259765625,
+            357.1689453125,
+            627.022216796875,
+            371.7497863769531
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 37,
+          "confidence": 0.10610739886760712,
+          "bbox_xyxy_px": [
+            609.660888671875,
+            358.1128234863281,
+            616.8944702148438,
+            370.08843994140625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 70.74812365689576,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 41,
+          "confidence": 0.0929548516869545,
+          "bbox_xyxy_px": [
+            629.8734130859375,
+            359.045166015625,
+            637.1716918945312,
+            373.6552429199219
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 42,
+          "confidence": 0.09269659966230392,
+          "bbox_xyxy_px": [
+            621.4379272460938,
+            358.1795959472656,
+            629.7244873046875,
+            372.02178955078125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 50,
+          "confidence": 0.08718624711036682,
+          "bbox_xyxy_px": [
+            622.4501342773438,
+            358.0758361816406,
+            630.4755249023438,
+            372.3290710449219
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 54,
+          "confidence": 0.08309806883335114,
+          "bbox_xyxy_px": [
+            622.333251953125,
+            358.2563781738281,
+            631.3208618164062,
+            372.265625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 63,
+          "confidence": 0.07594891637563705,
+          "bbox_xyxy_px": [
+            624.2951049804688,
+            359.4263916015625,
+            632.2701416015625,
+            373.0214538574219
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 66,
+          "confidence": 0.07220114022493362,
+          "bbox_xyxy_px": [
+            634.8934936523438,
+            354.1112060546875,
+            643.8934326171875,
+            372.1387634277344
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 67,
+          "confidence": 0.07170432806015015,
+          "bbox_xyxy_px": [
+            630.857421875,
+            351.906005859375,
+            640.3826904296875,
+            369.4024963378906
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 73,
+          "confidence": 0.06696270406246185,
+          "bbox_xyxy_px": [
+            620.8710327148438,
+            349.7525634765625,
+            632.2015380859375,
+            369.59930419921875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 89,
+          "confidence": 0.05947640910744667,
+          "bbox_xyxy_px": [
+            673.2439575195312,
+            365.7952575683594,
+            683.2477416992188,
+            383.0662536621094
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 55.988355147003944,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 95,
+          "confidence": 0.05776972696185112,
+          "bbox_xyxy_px": [
+            657.2280883789062,
+            367.4322204589844,
+            668.1991577148438,
+            383.5586853027344
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 97,
+          "confidence": 0.056799884885549545,
+          "bbox_xyxy_px": [
+            662.1173095703125,
+            374.0389099121094,
+            678.168212890625,
+            390.6994934082031
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 72.98251278403546,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        }
+      ]
+    }
+  },
+  {
+    "frame": 116791,
+    "time_s": 290.60644526034594,
+    "state": "HOLD",
+    "released": false,
+    "target_mps": 0.0,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 290.60644526034594,
+        "frame": 116791,
+        "valid": true
+      }
+    },
+    "diagnostics": {
+      "reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+      "tracks": [
+        {
+          "id": 1,
+          "first_frame": 116415,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 132,
+          "anchor": 6.366047280425958,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.050000060349703,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116791,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 2,
+          "first_frame": 116423,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 124,
+          "anchor": 6.837646780952992,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.050000060349703,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116791,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 3,
+          "first_frame": 116432,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 113,
+          "anchor": 7.508728200041727,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.050000060349703,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116791,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 4,
+          "first_frame": 116439,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 154,
+          "anchor": 4.484332392311132,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.050000060349703,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116791,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623
+        },
+        {
+          "id": 5,
+          "first_frame": 116446,
+          "last_frame": 116593,
+          "bbox": [
+            356.8847961425781,
+            387.1114196777344,
+            369.00311279296875,
+            416.27850341796875
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "samples": 8,
+          "anchor": 9.60399687397124,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": -0.06924586852821019,
+          "last_safe_frame": 116593,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 280.70644511282444,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 9.900000147521496,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.41042157939037,
+            48.51054209156062
+          ],
+          "current_space_frame": 116791,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 280.70644511282444,
+          "last_measured_s": 280.70644511282444,
+          "last_valid_frame": 116593,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "b50ddc84d071c5de36877402453f2bffab74c729a0d46505f36d69b8b94a61ec",
+            "depth_sha256": "b1f45abfc37db572bf8ee1854f23cefe1d35785b2cb4e6b3b2f47ceec3df49ab"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.219967184122156,
+          "last_valid_confidence": 0.5455804467201233,
+          "last_valid_depth_m": 23.691770208455477
+        },
+        {
+          "id": 6,
+          "first_frame": 116650,
+          "last_frame": 116710,
+          "bbox": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "samples": 4,
+          "anchor": 9.751759061799067,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": true,
+          "trend_mps": 0.007360357587577567,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": false,
+          "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.350000064820051,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.56752057838218,
+            48.668487685671835
+          ],
+          "current_space_frame": 116791,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.22626303627508,
+          "last_valid_confidence": 0.5010912418365479,
+          "last_valid_depth_m": 22.03689245572731
+        }
+      ],
+      "missing_blockers": [],
+      "unlocalized_rgb_regions": [
+        null
+      ],
+      "overflow": false,
+      "identity_claim": "NONE",
+      "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+      "motion_bound_basis": "UNBOUND",
+      "shared_observation_groups": [],
+      "policy": "pedestrian_last_valid_4s_v1",
+      "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+      "loss_start_sim_s": 286.6064452007413,
+      "absence_elapsed_sim_s": 4.000000059604645,
+      "required_absence_sim_s": 4.0,
+      "last_observation": {
+        "frame": 116791,
+        "timestamp_s": 290.60644526034594,
+        "confident_person_count": 0,
+        "detector_fresh": true,
+        "depth_valid": true
+      },
+      "static_assumption_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weak_unresolved_end_s_m": 82.4499970076609,
+      "current_weak_blockers": [
+        {
+          "raw_index": 20,
+          "confidence": 0.13063088059425354,
+          "bbox_xyxy_px": [
+            618.498291015625,
+            357.4307556152344,
+            626.19140625,
+            371.75927734375
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 37,
+          "confidence": 0.10383620113134384,
+          "bbox_xyxy_px": [
+            609.356689453125,
+            358.0624694824219,
+            616.9482421875,
+            370.08612060546875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 70.86430665490478,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 43,
+          "confidence": 0.09446797519922256,
+          "bbox_xyxy_px": [
+            627.752197265625,
+            359.20025634765625,
+            634.5113525390625,
+            374.2613830566406
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 50,
+          "confidence": 0.08762660622596741,
+          "bbox_xyxy_px": [
+            621.7969970703125,
+            358.5043029785156,
+            630.1881103515625,
+            372.29559326171875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 54,
+          "confidence": 0.0828222781419754,
+          "bbox_xyxy_px": [
+            622.2848510742188,
+            358.78936767578125,
+            631.863525390625,
+            372.61480712890625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 55,
+          "confidence": 0.08278484642505646,
+          "bbox_xyxy_px": [
+            621.85400390625,
+            358.1520690917969,
+            630.2510986328125,
+            372.4093017578125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 61,
+          "confidence": 0.07665112614631653,
+          "bbox_xyxy_px": [
+            633.4481811523438,
+            357.2032165527344,
+            642.0528564453125,
+            374.56719970703125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 68,
+          "confidence": 0.07221769541501999,
+          "bbox_xyxy_px": [
+            623.5569458007812,
+            359.9042663574219,
+            631.8798217773438,
+            373.27581787109375
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 74,
+          "confidence": 0.06546168029308319,
+          "bbox_xyxy_px": [
+            631.1172485351562,
+            351.9851989746094,
+            640.8521118164062,
+            370.047119140625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 87,
+          "confidence": 0.06077824905514717,
+          "bbox_xyxy_px": [
+            617.7431030273438,
+            347.0451965332031,
+            630.7185668945312,
+            366.0591735839844
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 93,
+          "confidence": 0.057413309812545776,
+          "bbox_xyxy_px": [
+            675.6079711914062,
+            374.2178955078125,
+            687.4239501953125,
+            391.7259826660156
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 53.82706595334061,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 94,
+          "confidence": 0.057384490966796875,
+          "bbox_xyxy_px": [
+            673.5476684570312,
+            366.70452880859375,
+            683.8751220703125,
+            383.6814880371094
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 55.6925550182377,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 96,
+          "confidence": 0.05704443156719208,
+          "bbox_xyxy_px": [
+            657.0340576171875,
+            367.81964111328125,
+            668.49462890625,
+            383.7190856933594
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 102,
+          "confidence": 0.055664386600255966,
+          "bbox_xyxy_px": [
+            633.7944946289062,
+            362.992919921875,
+            644.1278076171875,
+            377.6827392578125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 103,
+          "confidence": 0.0550360344350338,
+          "bbox_xyxy_px": [
+            661.9837646484375,
+            373.8601989746094,
+            678.3566284179688,
+            390.52508544921875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 73.30141049807138,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        }
+      ]
+    }
+  },
+  {
+    "frame": 116801,
+    "time_s": 291.1064452677965,
+    "state": "HOLD",
+    "released": false,
+    "target_mps": 0.0,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 291.1064452677965,
+        "frame": 116801,
+        "valid": true
+      }
+    },
+    "diagnostics": {
+      "reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+      "tracks": [
+        {
+          "id": 1,
+          "first_frame": 116415,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 132,
+          "anchor": 6.366047280425958,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.550000067800283,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116801,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 2,
+          "first_frame": 116423,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 124,
+          "anchor": 6.837646780952992,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.550000067800283,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116801,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 3,
+          "first_frame": 116432,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 113,
+          "anchor": 7.508728200041727,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.550000067800283,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116801,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 4,
+          "first_frame": 116439,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 154,
+          "anchor": 4.484332392311132,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.550000067800283,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116801,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623
+        },
+        {
+          "id": 5,
+          "first_frame": 116446,
+          "last_frame": 116593,
+          "bbox": [
+            356.8847961425781,
+            387.1114196777344,
+            369.00311279296875,
+            416.27850341796875
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "samples": 8,
+          "anchor": 9.60399687397124,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": -0.06924586852821019,
+          "last_safe_frame": 116593,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 280.70644511282444,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 10.400000154972076,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.41042157939037,
+            48.51054209156062
+          ],
+          "current_space_frame": 116801,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 280.70644511282444,
+          "last_measured_s": 280.70644511282444,
+          "last_valid_frame": 116593,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "b50ddc84d071c5de36877402453f2bffab74c729a0d46505f36d69b8b94a61ec",
+            "depth_sha256": "b1f45abfc37db572bf8ee1854f23cefe1d35785b2cb4e6b3b2f47ceec3df49ab"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.219967184122156,
+          "last_valid_confidence": 0.5455804467201233,
+          "last_valid_depth_m": 23.691770208455477
+        },
+        {
+          "id": 6,
+          "first_frame": 116650,
+          "last_frame": 116710,
+          "bbox": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "samples": 4,
+          "anchor": 9.751759061799067,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": true,
+          "trend_mps": 0.007360357587577567,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": false,
+          "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.850000072270632,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.56752057838218,
+            48.668487685671835
+          ],
+          "current_space_frame": 116801,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.22626303627508,
+          "last_valid_confidence": 0.5010912418365479,
+          "last_valid_depth_m": 22.03689245572731
+        }
+      ],
+      "missing_blockers": [],
+      "unlocalized_rgb_regions": [
+        null
+      ],
+      "overflow": false,
+      "identity_claim": "NONE",
+      "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+      "motion_bound_basis": "UNBOUND",
+      "shared_observation_groups": [],
+      "policy": "pedestrian_last_valid_4s_v1",
+      "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+      "loss_start_sim_s": 286.6064452007413,
+      "absence_elapsed_sim_s": 4.500000067055225,
+      "required_absence_sim_s": 4.0,
+      "last_observation": {
+        "frame": 116801,
+        "timestamp_s": 291.1064452677965,
+        "confident_person_count": 0,
+        "detector_fresh": true,
+        "depth_valid": true
+      },
+      "static_assumption_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weak_unresolved_end_s_m": 82.4499970076609,
+      "current_weak_blockers": [
+        {
+          "raw_index": 23,
+          "confidence": 0.12441931664943695,
+          "bbox_xyxy_px": [
+            619.1312255859375,
+            357.8820495605469,
+            625.8776245117188,
+            371.95196533203125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 38,
+          "confidence": 0.1031368225812912,
+          "bbox_xyxy_px": [
+            610.1723022460938,
+            358.3139343261719,
+            617.5770263671875,
+            370.2625732421875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 72.26830144928957,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 41,
+          "confidence": 0.09554901719093323,
+          "bbox_xyxy_px": [
+            633.5147705078125,
+            360.4469299316406,
+            641.1475219726562,
+            375.37432861328125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 50,
+          "confidence": 0.08595293760299683,
+          "bbox_xyxy_px": [
+            620.845703125,
+            358.64666748046875,
+            629.3329467773438,
+            371.9231262207031
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 53,
+          "confidence": 0.0850968286395073,
+          "bbox_xyxy_px": [
+            622.0144653320312,
+            358.0824279785156,
+            630.1357421875,
+            372.3424072265625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 54,
+          "confidence": 0.08348888903856277,
+          "bbox_xyxy_px": [
+            622.851318359375,
+            358.8142395019531,
+            632.18212890625,
+            372.5816650390625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 64,
+          "confidence": 0.07537666708230972,
+          "bbox_xyxy_px": [
+            623.9114990234375,
+            359.6270446777344,
+            631.884765625,
+            373.12261962890625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 66,
+          "confidence": 0.07428374886512756,
+          "bbox_xyxy_px": [
+            636.2449951171875,
+            355.9526062011719,
+            645.4879760742188,
+            374.00408935546875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 80,
+          "confidence": 0.06348554790019989,
+          "bbox_xyxy_px": [
+            633.0521240234375,
+            351.9068298339844,
+            642.7073974609375,
+            370.0148620605469
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 92,
+          "confidence": 0.05778888612985611,
+          "bbox_xyxy_px": [
+            656.6268920898438,
+            366.5316162109375,
+            667.593505859375,
+            382.7156066894531
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 98,
+          "confidence": 0.05656612664461136,
+          "bbox_xyxy_px": [
+            673.45703125,
+            366.0684509277344,
+            683.6639404296875,
+            383.29278564453125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 55.78023344439626,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 101,
+          "confidence": 0.05557519569993019,
+          "bbox_xyxy_px": [
+            662.0135498046875,
+            373.74053955078125,
+            678.190185546875,
+            390.476318359375
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 73.22991648372584,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 104,
+          "confidence": 0.054952431470155716,
+          "bbox_xyxy_px": [
+            650.9708251953125,
+            348.9167175292969,
+            663.8762817382812,
+            368.871337890625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 109,
+          "confidence": 0.052612412720918655,
+          "bbox_xyxy_px": [
+            618.0651245117188,
+            344.4530944824219,
+            633.4495849609375,
+            367.18408203125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        }
+      ]
+    }
+  },
+  {
+    "frame": 116804,
+    "time_s": 291.2564452700317,
+    "state": "HOLD",
+    "released": false,
+    "target_mps": 0.0,
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 291.2564452700317,
+        "frame": 116804,
+        "valid": true
+      }
+    },
+    "diagnostics": {
+      "reason": "LOW_CONFIDENCE_UNOBSERVED_PATH_REGION",
+      "tracks": [
+        {
+          "id": 1,
+          "first_frame": 116415,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 132,
+          "anchor": 6.366047280425958,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.700000070035458,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116804,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 2,
+          "first_frame": 116423,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 124,
+          "anchor": 6.837646780952992,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.700000070035458,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116804,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 3,
+          "first_frame": 116432,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 113,
+          "anchor": 7.508728200041727,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.700000070035458,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116804,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623,
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216
+        },
+        {
+          "id": 4,
+          "first_frame": 116439,
+          "last_frame": 116710,
+          "bbox": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "last": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "samples": 154,
+          "anchor": 4.484332392311132,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": 0.26358767109183334,
+          "last_safe_frame": 116710,
+          "last_safe_evidence": {
+            "index": 0,
+            "s_min_m": 42.775398321372734,
+            "s_max_m": 44.87625061457701,
+            "lateral_min_m": 6.984524222130028,
+            "lateral_max_m": 8.90737457660825,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.1872863769531,
+              379.7760009765625,
+              375.7383728027344,
+              427.705810546875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "last_measured_s": 286.55644519999623,
+          "last_valid_frame": 116710,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "25a77983baa0766deb97c427e2e9df9e90a43811182e150cfe6a4443b654dd3b",
+            "depth_sha256": "e9239438c287ad33faf54748f96382319825d429c00f06b43d022755f03e401e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 5.484524222130028,
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 4.700000070035458,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            40.775398321372734,
+            46.87625061457701
+          ],
+          "current_space_frame": 116804,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "last_valid_confidence": 0.6277490258216858,
+          "last_valid_depth_m": 20.06711959144216,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.55644519999623
+        },
+        {
+          "id": 5,
+          "first_frame": 116446,
+          "last_frame": 116593,
+          "bbox": [
+            356.8847961425781,
+            387.1114196777344,
+            369.00311279296875,
+            416.27850341796875
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "samples": 8,
+          "anchor": 9.60399687397124,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": false,
+          "trend_mps": -0.06924586852821019,
+          "last_safe_frame": 116593,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.41042157939037,
+            "s_max_m": 46.51054209156062,
+            "lateral_min_m": 8.719967184122156,
+            "lateral_max_m": 10.502776154749096,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              356.8847961425781,
+              387.1114196777344,
+              369.00311279296875,
+              416.27850341796875
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 280.70644511282444,
+          "current_measurement_valid": true,
+          "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 10.55000015720725,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.41042157939037,
+            48.51054209156062
+          ],
+          "current_space_frame": 116804,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 280.70644511282444,
+          "last_measured_s": 280.70644511282444,
+          "last_valid_frame": 116593,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "b50ddc84d071c5de36877402453f2bffab74c729a0d46505f36d69b8b94a61ec",
+            "depth_sha256": "b1f45abfc37db572bf8ee1854f23cefe1d35785b2cb4e6b3b2f47ceec3df49ab"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.219967184122156,
+          "last_valid_confidence": 0.5455804467201233,
+          "last_valid_depth_m": 23.691770208455477
+        },
+        {
+          "id": 6,
+          "first_frame": 116650,
+          "last_frame": 116710,
+          "bbox": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "last": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "samples": 4,
+          "anchor": 9.751759061799067,
+          "nonclosing": true,
+          "safe_since": null,
+          "unknown": true,
+          "trend_mps": 0.007360357587577567,
+          "last_safe_frame": 116704,
+          "last_safe_evidence": {
+            "index": 1,
+            "s_min_m": 44.56752057838218,
+            "s_max_m": 46.668487685671835,
+            "lateral_min_m": 8.72626303627508,
+            "lateral_max_m": 10.684753262254254,
+            "observed": true,
+            "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "bbox_xyxy_px": [
+              328.7886047363281,
+              389.82769775390625,
+              345.76226806640625,
+              423.23052978515625
+            ]
+          },
+          "association_count": 1,
+          "last_seen_s": 286.55644519999623,
+          "current_measurement_valid": false,
+          "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+          "present": false,
+          "reachability": {
+            "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+            "age_s": 5.000000074505806,
+            "radius_m": null,
+            "envelope": null,
+            "bound_mps": null
+          },
+          "lateral_reachable_region_observed": false,
+          "reachable_path_separated": false,
+          "path_region_s_m": [
+            42.56752057838218,
+            48.668487685671835
+          ],
+          "current_space_frame": 116804,
+          "current_space_observed": true,
+          "last_safety_proven": false,
+          "state": "LOST_WITH_LAST_VALID_POSITION",
+          "blocking": false,
+          "position_semantics": "LAST_VALID_MEASUREMENT",
+          "static_position_assumption_eligible": true,
+          "reachable_policy_blocking": true,
+          "last_safe_time_s": 286.2564451955259,
+          "last_measured_s": 286.2564451955259,
+          "last_valid_frame": 116704,
+          "last_valid_sensor_hashes": {
+            "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+            "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+          },
+          "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+          "last_valid_gap_m": 7.22626303627508,
+          "last_valid_confidence": 0.5010912418365479,
+          "last_valid_depth_m": 22.03689245572731
+        }
+      ],
+      "missing_blockers": [],
+      "unlocalized_rgb_regions": [
+        null
+      ],
+      "overflow": false,
+      "identity_claim": "NONE",
+      "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+      "motion_bound_basis": "UNBOUND",
+      "shared_observation_groups": [],
+      "policy": "pedestrian_last_valid_4s_v1",
+      "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+      "loss_start_sim_s": 286.6064452007413,
+      "absence_elapsed_sim_s": 4.6500000692903996,
+      "required_absence_sim_s": 4.0,
+      "last_observation": {
+        "frame": 116804,
+        "timestamp_s": 291.2564452700317,
+        "confident_person_count": 0,
+        "detector_fresh": true,
+        "depth_valid": true
+      },
+      "static_assumption_hypotheses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "weak_unresolved_end_s_m": 82.4499970076609,
+      "current_weak_blockers": [
+        {
+          "raw_index": 16,
+          "confidence": 0.14448794722557068,
+          "bbox_xyxy_px": [
+            619.5477905273438,
+            358.0108642578125,
+            626.6287841796875,
+            372.1532287597656
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 32,
+          "confidence": 0.11081741750240326,
+          "bbox_xyxy_px": [
+            609.7105712890625,
+            358.43115234375,
+            616.9911499023438,
+            370.2507629394531
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 70.95744230951476,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 43,
+          "confidence": 0.09273941814899445,
+          "bbox_xyxy_px": [
+            621.9813842773438,
+            358.6694641113281,
+            631.1638793945312,
+            372.4614562988281
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 44,
+          "confidence": 0.0923730656504631,
+          "bbox_xyxy_px": [
+            620.7657470703125,
+            358.6781005859375,
+            628.9193725585938,
+            372.106201171875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 54,
+          "confidence": 0.08441106975078583,
+          "bbox_xyxy_px": [
+            629.8064575195312,
+            360.0815734863281,
+            636.6405639648438,
+            374.3349609375
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 55,
+          "confidence": 0.08419597148895264,
+          "bbox_xyxy_px": [
+            622.4138793945312,
+            358.3990173339844,
+            630.644775390625,
+            372.53009033203125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 62,
+          "confidence": 0.07694490253925323,
+          "bbox_xyxy_px": [
+            624.048828125,
+            359.8360290527344,
+            632.059814453125,
+            373.29608154296875
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 65,
+          "confidence": 0.07450377941131592,
+          "bbox_xyxy_px": [
+            635.496337890625,
+            355.18731689453125,
+            645.1478271484375,
+            373.804931640625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 81,
+          "confidence": 0.06330461800098419,
+          "bbox_xyxy_px": [
+            621.4169921875,
+            349.2548522949219,
+            633.5973510742188,
+            368.89239501953125
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 92,
+          "confidence": 0.05889430642127991,
+          "bbox_xyxy_px": [
+            631.8211669921875,
+            352.3976745605469,
+            641.6644897460938,
+            370.2466735839844
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 94,
+          "confidence": 0.05770254135131836,
+          "bbox_xyxy_px": [
+            673.1898193359375,
+            365.4674072265625,
+            683.2928466796875,
+            382.7992858886719
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 56.04168814727197,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 95,
+          "confidence": 0.056796710938215256,
+          "bbox_xyxy_px": [
+            657.06005859375,
+            367.69287109375,
+            667.864990234375,
+            383.6009216308594
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 82.4499970076609,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        },
+        {
+          "raw_index": 97,
+          "confidence": 0.05632024630904198,
+          "bbox_xyxy_px": [
+            661.9811401367188,
+            373.65142822265625,
+            678.091796875,
+            390.46392822265625
+          ],
+          "start_s_m": 26.212413998227127,
+          "end_s_m": 73.30772039372337,
+          "status": "UNOBSERVED_PATH_INTERSECTION"
+        }
+      ]
+    }
+  }
+]

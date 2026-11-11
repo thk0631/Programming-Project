@@ -1,0 +1,34 @@
+{
+  "status": "F01_GEOMETRY_PREPARATION_OFFLINE_PASS",
+  "run_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+  "source_count": 346,
+  "changed_production_files": [
+    "src/autonomy/adapters/scenario_pedestrian_trial.py",
+    "src/autonomy/adapters/scenario_preparation.py",
+    "src/autonomy/adapters/scenario_runtime.py"
+  ],
+  "unchanged_production_count": 343,
+  "unique_python_tests": 8,
+  "python_method_executions": 14,
+  "separate_delivery_checks": 2,
+  "standard_e2e": {
+    "normal": 70,
+    "controller": 70,
+    "apply": 70,
+    "readback": 70,
+    "ack": 210
+  },
+  "settling_e2e": {
+    "normal": 70,
+    "controller": 70,
+    "apply": 70,
+    "readback": 70,
+    "ack": 210
+  },
+  "index_preserved": true,
+  "observation_ready": false,
+  "approval_published": false,
+  "actual": "NOT_RUN",
+  "m4": "INCOMPLETE",
+  "command_sha256": "549030ad32cafc31b7f3ece61c9e31541f2ec40b2591c2e5d21dddc31b8b6983"
+}

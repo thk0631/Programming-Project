@@ -1,0 +1,19 @@
+test_scene_copy_keeps_sr_owner_start_latch_and_finite_session (test_scenario_moving_lead.MovingTests.test_scene_copy_keeps_sr_owner_start_latch_and_finite_session) ... ok
+test_production_sensor_read_rejected_calibration_calls_existing_abort (test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort) ... ERROR
+
+======================================================================
+ERROR: test_production_sensor_read_rejected_calibration_calls_existing_abort (test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 195, in test_production_sensor_read_rejected_calibration_calls_existing_abort
+    if i<22:lease.read(q.clock,phase_wait=wait)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_sensors.py", line 510, in read
+    if self.driving and estimate.status=='READY':
+       ^^^^^^^^^^^^
+AttributeError: 'BorrowedSensorLease' object has no attribute 'driving'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.095s
+
+FAILED (errors=1)

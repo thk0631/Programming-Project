@@ -1,0 +1,14 @@
+cycle 0 s 0.0 v 0.0 npc -3.5 space 26.400000000000002 body -4.207690952922175 reason pedestrian_observed_approach
+cycle 100 s 18.86 v 0.01 npc -0.92 space 22.200000000000003 body -1.602630121356356 reason pedestrian_yield_hold
+cycle 200 s 18.86 v 0.0 npc 5.08 space 26.400000000000002 body 4.197117245975206 reason pedestrian_yield_hold
+cycle 300 s 18.86 v 0.0 npc 7.9 space 26.400000000000002 body None reason pedestrian_yield_hold
+cycle 400 s 22.75 v 2.81 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+cycle 500 s 47.47 v 5.75 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+cycle 600 s 74.95 v 4.13 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+test_official_four_seconds_to_destination (test_f01_low_confidence_filter.FilterTests.test_official_four_seconds_to_destination) ... ok
+test_new_weak_excluded_but_linked_weak_is_retained (test_f01_low_confidence_filter.FilterTests.test_new_weak_excluded_but_linked_weak_is_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 195.249s
+
+OK

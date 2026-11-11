@@ -1,0 +1,821 @@
+{
+  "status": "P1A_SELECTED_CHECKS_PASS_WITH_PREEXISTING_FIXTURE_ERROR_DISCLOSED",
+  "accepted_unique_tests": 110,
+  "new_profile_final": {
+    "PASS": 25,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "related_regression": {
+    "PASS": 85
+  },
+  "stages": [
+    {
+      "stage": "focused-01",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 14,
+        "FAIL": 0,
+        "ERROR": 12,
+        "SKIP": 0
+      },
+      "tests": 26,
+      "elapsed_s": 0.9849999999996726,
+      "summary": "focused-01/test-summary.json",
+      "stdout": "focused-01-console.txt",
+      "details": "focused-01/test-output.txt"
+    },
+    {
+      "stage": "focused-02",
+      "exit_code": 0,
+      "counts": {
+        "PASS": 15,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "tests": 15,
+      "elapsed_s": 4.046999999999571,
+      "summary": "focused-02/test-summary.json",
+      "stdout": "focused-02-console.txt",
+      "details": "focused-02/test-output.txt"
+    },
+    {
+      "stage": "focused-03",
+      "exit_code": 0,
+      "counts": {
+        "PASS": 21,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "tests": 21,
+      "elapsed_s": 5.3289999999997235,
+      "summary": "focused-03/test-summary.json",
+      "stdout": "focused-03-console.txt",
+      "details": "focused-03/test-output.txt"
+    },
+    {
+      "stage": "final-focused",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 107,
+        "FAIL": 0,
+        "ERROR": 2,
+        "SKIP": 0
+      },
+      "tests": 109,
+      "elapsed_s": 55.86000000000058,
+      "summary": "final-focused/test-summary.json",
+      "stdout": "final-focused-console.txt",
+      "details": "final-focused/test-output.txt"
+    },
+    {
+      "stage": "baseline-r84-fixture",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "tests": 1,
+      "elapsed_s": 0.9840000000003783,
+      "summary": "baseline-r84-fixture/test-summary.json",
+      "stdout": "baseline-r84-fixture-console.txt",
+      "details": "baseline-r84-fixture/test-output.txt"
+    },
+    {
+      "stage": "final-endpoint",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "tests": 25,
+      "elapsed_s": 6.719000000000051,
+      "summary": "final-endpoint/test-summary.json",
+      "stdout": "final-endpoint-console.txt",
+      "details": "final-endpoint/test-output.txt"
+    },
+    {
+      "stage": "cap-diagnostic",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "tests": 1,
+      "elapsed_s": 0.6719999999995707,
+      "summary": "cap-diagnostic/test-summary.json",
+      "stdout": "cap-diagnostic-console.txt",
+      "details": "cap-diagnostic/test-output.txt"
+    },
+    {
+      "stage": "verified-endpoint",
+      "exit_code": 0,
+      "counts": {
+        "PASS": 25,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "tests": 25,
+      "elapsed_s": 6.780999999999949,
+      "summary": "verified-endpoint/test-summary.json",
+      "stdout": "verified-endpoint-console.txt",
+      "details": "verified-endpoint/test-output.txt"
+    }
+  ],
+  "total_invocations": 8,
+  "total_executions": 223,
+  "all_unique_ids": 111,
+  "repeated_executions": 112,
+  "all_attempt_counts": {
+    "PASS": 206,
+    "ERROR": 16,
+    "FAIL": 1
+  },
+  "first_failure": "focused-01: endpoint validator signature; corrected in endpoint factory without changing base API",
+  "legacy_fixture_error": {
+    "id": "test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort",
+    "preexisting_confirmed": true,
+    "baseline": "baseline-r84-fixture/test-output.txt",
+    "current": "final-focused/test-output.txt",
+    "reason": "__new__ fixture omits existing constructor driving=False; old fixture unchanged",
+    "equivalent_final_test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_legacy_sensor_read_with_constructor_default_driving_scope"
+  },
+  "related_source_scope": "final-focused passed 85 old cases; subsequent production delta only endpoint deferred-cleanup veto; verified-endpoint covers it",
+  "final_tests": [
+    {
+      "id": "test_scenario_prepared_endpoint.BindingTests.test_config_route_hash_map_coordinates_scope_tamper",
+      "status": "PASS",
+      "elapsed_s": 0.125,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.BindingTests.test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.BindingTests.test_offline_xosc_uses_prepared_poses_without_changing_original",
+      "status": "PASS",
+      "elapsed_s": 0.03099999999994907,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.BindingTests.test_sensor_factory_binds_existing_lease_without_early_creation",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_cleanup_error_vetoes_terminal_candidate_without_repeated_stop",
+      "status": "PASS",
+      "elapsed_s": 0.8600000000005821,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_deferred_cleanup_failure_vetoes_endpoint",
+      "status": "PASS",
+      "elapsed_s": 0.8279999999995198,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_and_gap_frame_never_credit_endpoint",
+      "status": "PASS",
+      "elapsed_s": 0.09400000000005093,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_same_frame_stops_without_second_core_step",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_either_speed_and_sensor_gt_position_mismatch_never_complete",
+      "status": "PASS",
+      "elapsed_s": 1.5929999999998472,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_cap_precedes_free_twenty_request",
+      "status": "PASS",
+      "elapsed_s": 0.21900000000005093,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_command_api_return_does_not_credit_hold",
+      "status": "PASS",
+      "elapsed_s": 0.25,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+      "status": "PASS",
+      "elapsed_s": 0.8440000000000509,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_forced_final_brake_is_not_endpoint_success",
+      "status": "PASS",
+      "elapsed_s": 0.07799999999951979,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_foreign_actual_world_and_legacy_approval_cannot_enable_profile",
+      "status": "PASS",
+      "elapsed_s": 0.06300000000010186,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_native_return_preserves_p0_then_one_owner_brake",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply",
+      "status": "PASS",
+      "elapsed_s": 0.07799999999951979,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_legacy_sensor_read_with_constructor_default_driving_scope",
+      "status": "PASS",
+      "elapsed_s": 0.3900000000003274,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_missing_clock_or_illegal_lead_is_rejected_by_endpoint_codec",
+      "status": "PASS",
+      "elapsed_s": 0.06300000000010186,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_post_codec_progress_forgery_is_rejected_before_actuation",
+      "status": "PASS",
+      "elapsed_s": 0.09400000000005093,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake",
+      "status": "PASS",
+      "elapsed_s": 0.0929999999998472,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step",
+      "status": "PASS",
+      "elapsed_s": 0.04699999999957072,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stationary_actor_loss_or_unexpected_signal_remains_veto",
+      "status": "PASS",
+      "elapsed_s": 0.06300000000010186,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_unexpected_traffic_signal_veto_even_in_endpoint_scope",
+      "status": "PASS",
+      "elapsed_s": 0.10899999999946886,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    }
+  ],
+  "related_tests": [
+    {
+      "id": "test_m3_follow.FollowRunnerTests.test_runner_routes_behavior_command_to_vehicle_before_evaluation",
+      "status": "PASS",
+      "elapsed_s": 0.0929999999998472,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_existing_rule_not_tuned_and_transition",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_failure_safe",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_fresh_lead_follow_and_controller_response",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_gt_inputs_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_reuse_original_observation_stamp",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_stale_safe_latched_never_absence",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_startup_wait_then_timeout",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_follow.FollowTests.test_valid_absence_cruise",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.CompletionTests.test_configuration_keeps_base_and_rejects_weak_or_unknown_policy",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.CompletionTests.test_either_speed_excess_breaks_hold",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.CompletionTests.test_exact_speed_and_elapsed_time_boundaries",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.CompletionTests.test_invalid_evaluation_is_not_success",
+      "status": "PASS",
+      "elapsed_s": 0.016000000000531145,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.CompletionTests.test_missing_frame_or_time_gap_cannot_count_as_hold",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.CompletionTests.test_position_requires_both_origins_and_planar_distance",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.CompletionTests.test_signal_retirement_safety_stop_and_applied_command_required",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_completed_stop_does_not_bypass_cleanup_or_collision",
+      "status": "PASS",
+      "elapsed_s": 0.46900000000005093,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_corridor_aborts_and_attempts_cleanup",
+      "status": "PASS",
+      "elapsed_s": 0.0929999999998472,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_default_b_stop_still_ends_at_red",
+      "status": "PASS",
+      "elapsed_s": 0.06300000000010186,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_existing_output_directory_is_never_overwritten",
+      "status": "PASS",
+      "elapsed_s": 0.01599999999962165,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_forever_red_is_timeout_not_endpoint_success",
+      "status": "PASS",
+      "elapsed_s": 0.0929999999998472,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_gt_evaluation_cannot_change_control_commands",
+      "status": "PASS",
+      "elapsed_s": 0.1570000000001528,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_interruption_keeps_cause_and_attempts_all_cleanup",
+      "status": "PASS",
+      "elapsed_s": 0.0929999999998472,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_missing_stale_future_and_identity_preserve_abort",
+      "status": "PASS",
+      "elapsed_s": 0.3280000000004293,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_position_speed_and_hold_timeout_reasons",
+      "status": "PASS",
+      "elapsed_s": 0.4539999999997235,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_primary_command_error_and_secondary_cleanup_errors_preserved",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_red_boundary_crossing_is_not_retirement_success",
+      "status": "PASS",
+      "elapsed_s": 0.07799999999951979,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_red_wait_green_two_then_endpoint_and_real_apply",
+      "status": "PASS",
+      "elapsed_s": 0.09400000000005093,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_timeout_before_b_acquisition_is_distinct",
+      "status": "PASS",
+      "elapsed_s": 0.06199999999989814,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_unknown_config_fails_before_external_snapshot",
+      "status": "PASS",
+      "elapsed_s": 0.03099999999994907,
+      "reason": null
+    },
+    {
+      "id": "test_m3_urban_endpoint.EndpointRunnerTests.test_unknown_is_safe_stop_not_abort_or_success",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract",
+      "status": "PASS",
+      "elapsed_s": 0.01599999999962165,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_aborted_core_reply_and_no_command_preserved",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_clock_types_nonfinite_and_negative_values_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.016000000000531145,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_codec_is_stateless_not_a_replay_or_deadline_guard",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_direct_core_accepts_decoded_types_and_unchanged_sequence",
+      "status": "PASS",
+      "elapsed_s": 0.03099999999994907,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_full_request_and_response_roundtrip",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_incomplete_or_inconsistent_lead_evidence_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.01599999999962165,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_missing_extra_and_duplicate_fields_or_version_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.015000000000327418,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_no_controller_call_or_state_change_during_codec",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_python_objects_and_wrong_scalar_types_rejected_before_encoding",
+      "status": "PASS",
+      "elapsed_s": 0.01599999999962165,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_reply_command_range_stamp_and_validity_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_reply_correlation_mismatch_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.015000000000327418,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_reply_envelope_missing_extra_and_stop_contradiction",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_reused_original_lead_stamp_is_not_refreshed",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_run_session_world_ego_and_config_mismatch_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.01599999999962165,
+      "reason": null
+    },
+    {
+      "id": "test_ros2_scenario_contract.ScenarioCodecTests.test_sensor_source_validity_and_four_origin_contract",
+      "status": "PASS",
+      "elapsed_s": 0.016000000000531145,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_explicit_authority_only_and_brake_scope_unchanged",
+      "status": "PASS",
+      "elapsed_s": 3.25,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_gt_speed_limit_blocks_and_brakes",
+      "status": "PASS",
+      "elapsed_s": 2.639999999999418,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_invalid_sensor_after_motion_never_continues",
+      "status": "PASS",
+      "elapsed_s": 2.641000000000531,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_normal_terminal_brake_does_not_fabricate_abort",
+      "status": "PASS",
+      "elapsed_s": 2.608999999999469,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_readback_mismatch_latches",
+      "status": "PASS",
+      "elapsed_s": 2.563000000000102,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_remote_proposal_next_frame_single_core_no_three_cycle_stop",
+      "status": "PASS",
+      "elapsed_s": 2.594000000000051,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_reply_late_over_point_two_not_consumed_and_brakes",
+      "status": "PASS",
+      "elapsed_s": 2.6400000000003274,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_window_and_runtime_xosc_use_follow_active",
+      "status": "PASS",
+      "elapsed_s": 2.57799999999952,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_remote_follow.RemoteFollowTests.test_wrong_reply_binding_before_apply",
+      "status": "PASS",
+      "elapsed_s": 2.594000000000051,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_actual_float32_dt_stride_gap_roundoff_and_real_gap",
+      "status": "PASS",
+      "elapsed_s": 0.03099999999994907,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_malformed_mixed_world_frame_nonfinite_extra_and_unsupported_clear_rejected",
+      "status": "PASS",
+      "elapsed_s": 0.016000000000531145,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_missing_feature_disabled_core_and_wrong_configuration_fail_closed",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_official_front_packet_writer_original_hash_and_no_new_frame_on_skip",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_original_producer_person_surface_and_stride_skip",
+      "status": "PASS",
+      "elapsed_s": 0.01599999999962165,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_same_frame_mutated_or_old_observation_cannot_reset_remote_history",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_unknown_and_stale_evidence_stop_without_clear",
+      "status": "PASS",
+      "elapsed_s": 0.015000000000327418,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step",
+      "status": "PASS",
+      "elapsed_s": 0.03099999999994907,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictLivePathTests.test_exact_scope_old_profile_cannot_enable_conflict",
+      "status": "PASS",
+      "elapsed_s": 2.9849999999996726,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictLivePathTests.test_five_requests_three_new_risks_remote_stop_apply_readback_no_override",
+      "status": "PASS",
+      "elapsed_s": 2.780999999999949,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictLivePathTests.test_late_reply_does_not_consume_or_apply_normal",
+      "status": "PASS",
+      "elapsed_s": 2.641000000000531,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictLivePathTests.test_missing_packet_blocks_and_latches_no_automatic_restart",
+      "status": "PASS",
+      "elapsed_s": 2.625,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictLivePathTests.test_positive_proposal_rejected_at_actuator_no_override_pass",
+      "status": "PASS",
+      "elapsed_s": 2.625,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictLivePathTests.test_unknown_until_twenty_requests_stops_without_false_risk_pass",
+      "status": "PASS",
+      "elapsed_s": 3.061999999999898,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_conflict_stop.ConflictLivePathTests.test_wrong_packet_binding_no_core_step",
+      "status": "PASS",
+      "elapsed_s": 2.6719999999995707,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop",
+      "status": "PASS",
+      "elapsed_s": 1.844000000000051,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume",
+      "status": "PASS",
+      "elapsed_s": 0.07800000000042928,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_local_restart.LocalCoreTests.test_production_xosc_writer_retains_original_and_adds_park",
+      "status": "PASS",
+      "elapsed_s": 0.03099999999994907,
+      "reason": null
+    },
+    {
+      "id": "test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release",
+      "status": "PASS",
+      "elapsed_s": 1.75,
+      "reason": null
+    }
+  ],
+  "actual": "NOT_RUN",
+  "ros2_dds": "NOT_RUN",
+  "carla": "NOT_RUN"
+}

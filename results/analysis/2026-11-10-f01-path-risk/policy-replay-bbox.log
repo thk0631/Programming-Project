@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-11-10-f01-path-risk\replay-policy.py", line 41, in <module>
+    request=_scenario_value({**raw,'clearance':rebuilt},ScenarioPedestrianResumeRequest,wire=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 215, in _scenario_value
+    return tuple(_scenario_value(v, item_type, wire=wire) for v in value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 215, in <genexpr>
+    return tuple(_scenario_value(v, item_type, wire=wire) for v in value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 191, in _scenario_value
+    raise ValueError('scenario union mismatch')
+ValueError: scenario union mismatch

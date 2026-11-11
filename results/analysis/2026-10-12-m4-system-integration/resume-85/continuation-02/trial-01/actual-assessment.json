@@ -1,0 +1,647 @@
+{
+  "status": "R85_ACTUAL_NOT_PASSED_479_CYCLES_CYCLE_DEADLINE",
+  "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+  "actual_trials": 1,
+  "remaining_authorized_trials": 0,
+  "automatic_retries": 0,
+  "route": "Town02 junction76 left turn road11->99->7; user explicitly selected existing left turn",
+  "normal_request_count": 480,
+  "normal_reply_count": 480,
+  "normal_step_count": 480,
+  "normal_consume_count": 480,
+  "normal_apply_count": 480,
+  "normal_readback_count": 479,
+  "normal_completed_cycles": 479,
+  "phase_ack_count": 1439,
+  "first_frame": 116824,
+  "last_request_frame": 117303,
+  "last_returned_frame": 117304,
+  "actual_active_simulation_s": 24.00000035762787,
+  "positive_final_throttle": 0,
+  "all_applications_including_preparation": 510,
+  "max_gt_speed_kmh": 0.0,
+  "actual_ego_progress_m": 0.0,
+  "gt_progress_spread_m": 0.0,
+  "collisions": 0,
+  "request_signal_counts": {
+    "red": 268,
+    "green": 200,
+    "yellow": 12
+  },
+  "all_saved_signal_counts": {
+    "red": 269,
+    "green": 200,
+    "yellow": 12
+  },
+  "request_occluded_count": 480,
+  "whole_body_track_counts": {
+    "0": 480
+  },
+  "proposal_reasons": {
+    "cruise_limit": 480,
+    "SPACE_OR_CONFLICT_COVERAGE_UNKNOWN": 480,
+    "RGB_SIGNAL_NOT_GREEN": 280
+  },
+  "last_rejected": [
+    [
+      "119/117303/7",
+      "INSUFFICIENT_ROUTE_SUPPORT"
+    ],
+    [
+      "119/117303/11",
+      "INSUFFICIENT_ROUTE_SUPPORT"
+    ],
+    [
+      "119/117303/17",
+      "INSUFFICIENT_ROUTE_SUPPORT"
+    ],
+    [
+      "119/117303/18",
+      "INSUFFICIENT_ROUTE_SUPPORT"
+    ],
+    [
+      "119/117303/23",
+      "INSUFFICIENT_ROUTE_SUPPORT"
+    ]
+  ],
+  "readiness": {
+    "state": "PRE_DRIVE_READY",
+    "ready": true,
+    "reason": null,
+    "start_frame": 116795,
+    "stable_since_frame": 116801,
+    "speed_limit_mps": 0.2,
+    "hold_s": 1.0,
+    "timeout_s": 2.0,
+    "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+  },
+  "weather": "PASS",
+  "driving": {
+    "status": "NOT_PASSED",
+    "normal_cycles": 479,
+    "steady_before_npc_release": false,
+    "risk_count": 0,
+    "resume_count": 0,
+    "post_junction_count": 0,
+    "post_junction_s": 0.0,
+    "npc_motion": {
+      "status": "NOT_PASSED",
+      "complete_traversal": false,
+      "junction_entry_frame": null,
+      "junction_exit_frame": null,
+      "min_gap_m": 72.94337026709975
+    },
+    "initial_stopped": true,
+    "gt_cruise": false,
+    "risk_after_cruise": false,
+    "actual_rgb_green_at_risk": false,
+    "remote_risk_brake": false,
+    "gt_deceleration": false,
+    "npc_no_yield": false,
+    "npc_before_ego": false,
+    "first_risk_timestamp_s": null
+  },
+  "speed20": "NOT_RUN_NO_MOTION",
+  "cruise": "NOT_RUN",
+  "risk_yield": "NOT_RUN",
+  "resume": "NOT_RUN",
+  "junction_passage": "NOT_RUN",
+  "actual35": "NOT_RUN",
+  "timing": {
+    "request_to_consume": {
+      "count": 480,
+      "mean_s": 0.01356336705624912,
+      "p50_s": 0.013537890000009156,
+      "p95_s": 0.014120586500001763,
+      "p99_s": 0.01459707857002968,
+      "max_s": 0.01878595599998789,
+      "over_point2": 0
+    },
+    "dds_publish_to_reply_receive": {
+      "count": 480,
+      "mean_s": 0.005769671864582904,
+      "p50_s": 0.005738353499992854,
+      "p95_s": 0.005924235550037338,
+      "p99_s": 0.006018796239969786,
+      "max_s": 0.010606988999995792,
+      "over_point2": 0
+    },
+    "core_compute": {
+      "count": 480,
+      "mean_s": 0.003152724729165731,
+      "p50_s": 0.0030943344999911915,
+      "p95_s": 0.003666808850005054,
+      "p99_s": 0.003981228970023949,
+      "max_s": 0.009772376000000804,
+      "over_point2": 0
+    },
+    "completed_cycle": {
+      "count": 479,
+      "mean_s": 0.0738234515073057,
+      "p50_s": 0.07459439299998394,
+      "p95_s": 0.07901788290000696,
+      "p99_s": 0.08286029767996181,
+      "max_s": 0.09072203400000944,
+      "over_point2": 0
+    },
+    "request_interval": {
+      "count": 479,
+      "mean_s": 0.32341698590187895,
+      "p50_s": 0.3766365860000178,
+      "p95_s": 0.4346324918000278,
+      "p99_s": 0.45953345811997764,
+      "max_s": 0.48959858799997846,
+      "over_point2": 479
+    },
+    "paced_tick_plus_return_validation": {
+      "count": 480,
+      "mean_s": 0.009068905916666667,
+      "p50_s": 0.0063912125,
+      "p95_s": 0.0075408152499999975,
+      "p99_s": 0.009681433339999998,
+      "max_s": 1.231811007,
+      "over_point2": 1
+    }
+  },
+  "fault": {
+    "reason": "SAFETY_ABORT:CYCLE_DEADLINE",
+    "epoch": 480,
+    "frame": 117303,
+    "request_to_consume_s": 0.013817112999959136,
+    "core_compute_s": 0.00280422800000224,
+    "normal_deadline": 485.154547755,
+    "abort_s": 485.155409447,
+    "deadline_detection_lateness_s": 0.0008616920000008577,
+    "combined_tick_s": 1.231811007,
+    "native_rpc_vs_return_validation": "UNKNOWN_NO_FRESH_NATIVE_RETURN_MARKER",
+    "abort_brake": {
+      "binding": {
+        "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+        "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+        "world_id": 1489204943837645237,
+        "ego_id": 112,
+        "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+      },
+      "epoch": 480,
+      "frame": 117303,
+      "request_id": "request-480",
+      "abort_s": 485.155409447,
+      "deadline": 485.355409447,
+      "reason": "CYCLE_DEADLINE",
+      "status": "NOT_VERIFIED",
+      "error": "BRAKE_CONFIRMATION_TIMEOUT",
+      "clock": null,
+      "command": null,
+      "api_returned": false,
+      "tick_used": false,
+      "readback": null
+    },
+    "local_events": [
+      {
+        "event": "PREPARE_STARTED",
+        "stage": "PREPARE",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "",
+        "local_s": 484.618427043,
+        "deadline": 486.617457575,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "ACK_PARK",
+        "stage": "PREPARE",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "",
+        "local_s": 484.630832048,
+        "deadline": 486.617457575,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "REQUEST_STARTED",
+        "stage": "REQUEST",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 484.954547755,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "ACK_BEGIN",
+        "stage": "REQUEST",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 484.972162445,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "CONSUMED_PROPOSAL",
+        "stage": "PROPOSAL",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 484.985989165,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "APPLY_AUTHORIZED",
+        "stage": "APPLY_IN_FLIGHT",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 485.002853155,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "APPLY_RETURNED_TICK_AVAILABLE",
+        "stage": "APPLIED",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 485.002879405,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 485.011084193,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304,
+        "kind": "NORMAL"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 485.011107848,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "LOCAL_ABORT_AUTHORITY_REVOKED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 485.155405389,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135357035181632,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304,
+        "abort": {
+          "binding": {
+            "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+            "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+            "world_id": 1489204943837645237,
+            "ego_id": 112,
+            "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+          },
+          "epoch": 480,
+          "frame": 117303,
+          "request_id": "request-480",
+          "abort_s": 485.155409447,
+          "deadline": 485.355409447,
+          "reason": "CYCLE_DEADLINE",
+          "status": "WAIT_BRAKE",
+          "error": null,
+          "clock": null,
+          "command": null,
+          "api_returned": false,
+          "tick_used": false,
+          "readback": null
+        }
+      },
+      {
+        "event": "BRAKE_CONFIRMATION_FAILED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 485.390148979,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135357026788928,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304,
+        "error": "BRAKE_CONFIRMATION_TIMEOUT"
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 485.390148979,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304,
+        "returned_frame": 117304
+      },
+      {
+        "event": "NORMAL_TICK_RETURNED_AFTER_ABORT",
+        "stage": "ABORT_RETURNED",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 486.241475939,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304
+      },
+      {
+        "event": "SR_OWNER_STOP_ENTRY",
+        "stage": "ABORT_RETURNED",
+        "epoch": 480,
+        "frame": 117303,
+        "request_id": "request-480",
+        "local_s": 486.241475939,
+        "deadline": 485.154547755,
+        "pid": 500,
+        "thread_id": 135359482671104,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+          "world_id": 1489204943837645237,
+          "ego_id": 112,
+          "core_config_sha256": "d4506938e5a7795f33ead13c51e19f5b20be8fcbf931780376f9fa8d61edc7de"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 117304,
+        "observed_s": 486.242777507
+      }
+    ],
+    "source_hash_move": "BEFORE_READY/AFTER_RESOURCE_CLOSE PASS; not first core compute timeout"
+  },
+  "cleanup": {
+    "runtime_exit": 1,
+    "server_exit": 0,
+    "forced": false,
+    "processes_after": [],
+    "ports_after": [],
+    "peer_context": {
+      "status": "PASS"
+    },
+    "peer_io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "remote_core_exit": 1,
+    "remote_core_status": "FAIL",
+    "remote_core_cleanup": {
+      "guard": {
+        "status": "CLOSED",
+        "reason": "CYCLE_DEADLINE",
+        "fault_wall": 485.160156369
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "core": {
+        "state": "CLOSED",
+        "reason": "CYCLE_DEADLINE",
+        "sensor_cleanup_errors": [],
+        "scenario_performance": "NOT_EVALUATED",
+        "world_vehicle_cleanup": "EXTERNAL_OWNER_MUST_CONFIRM",
+        "actuation_enabled": false
+      }
+    },
+    "remote_context": {
+      "status": "PASS"
+    },
+    "core_parent_exit": {
+      "pid": 589,
+      "exit_code": 1,
+      "alive": false,
+      "forced": false
+    },
+    "worker": {
+      "session_id": "m4sr-live3-b350938b39074e1b9993b04701de7d69",
+      "pid": 540,
+      "exit_code": 0,
+      "forced_kill": false,
+      "failure": null,
+      "errors": [],
+      "cooperative_eof_requested": true,
+      "kill_reason": null,
+      "alive": false
+    },
+    "all_new_actor_cleanup": {
+      "status": "PASS",
+      "remaining_new_actors": [],
+      "world_id": 1489204943837645237,
+      "automatic_destroy": false
+    },
+    "world": "RESTORE_VERIFIED",
+    "settings": true,
+    "weather": true,
+    "view_position_error": 0.0,
+    "map_load_calls": 0,
+    "windows": "RESTORED_READBACK_PASS",
+    "apply_exit": 0,
+    "restore_exit": 0,
+    "holder": {
+      "HasExited": true,
+      "UTC": "2026-11-03T15:43:29.4038762+00:00",
+      "ExitCode": 0,
+      "WindowsPid": 20476
+    },
+    "wsl_immediate": {
+      "Text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Running         2\r\n\r\n\r\n",
+      "UTC": "2026-11-03T15:43:29.4506845+00:00",
+      "State": "Running",
+      "ExitCode": 0,
+      "Command": "wsl.exe --list --verbose"
+    },
+    "wsl_followup": {
+      "observed_utc": "2026-11-03T15:45:52.5870090Z",
+      "command": "wsl.exe --list --verbose",
+      "exit_code": 0,
+      "stdout": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n",
+      "starts": 0
+    }
+  },
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 318.160096008,
+      "status": "PASS",
+      "end_s": 319.568848664
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 488.899141818,
+      "status": "PASS",
+      "end_s": 490.433602999
+    },
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 326.356699823,
+      "status": "PASS",
+      "end_s": 327.760092144
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 485.166488848,
+      "status": "PASS",
+      "end_s": 486.517680905
+    }
+  ],
+  "complete_m4": false
+}

@@ -1,0 +1,16 @@
+test_official_live_entry_complete (test_f01_live_entry.EntryTests.test_official_live_entry_complete) ... ok
+test_exact_profile_and_saved_map_xosc (test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc) ... ERROR
+
+======================================================================
+ERROR: test_exact_profile_and_saved_map_xosc (test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_live_entry.py", line 100, in test_exact_profile_and_saved_map_xosc
+    schema.assertValid(etree.parse(str(x)))
+  File "src/lxml/etree.pyx", line 3818, in lxml.etree._Validator.assertValid
+lxml.etree.DocumentInvalid: Element 'ManeuverGroup': This element is not expected., line 149
+
+----------------------------------------------------------------------
+Ran 2 tests in 11.135s
+
+FAILED (errors=1)

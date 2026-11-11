@@ -1,0 +1,14 @@
+test_actual_owner_classes_dds_double_core_apply_readback_no_restart (test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart) ... FAIL
+
+======================================================================
+FAIL: test_actual_owner_classes_dds_double_core_apply_readback_no_restart (test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_approach.py", line 142, in test_actual_owner_classes_dds_double_core_apply_readback_no_restart
+    self.assertFalse(r.child.guard.fault.is_set(),(r.child.guard.reason,r.loop.termination.request,r.core.service.endpoint.core.reason))
+AssertionError: True is not false : ('SAFETY_ABORT:ValueError:CONTINUITY_BINDING_CHANGED', {'reason': 'SAFETY_ABORT:ValueError:CONTINUITY_BINDING_CHANGED', 'clock': {'timestamp_s': 10.05, 'frame': 201}, 'follow_active_start': None, 'elapsed_follow_s': None}, None)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.996s
+
+FAILED (failures=1)

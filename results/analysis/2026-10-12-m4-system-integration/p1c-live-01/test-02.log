@@ -1,0 +1,17 @@
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... ERROR
+test_exact_selection_speed_budget_and_source_binding (test_scenario_signal_live_entry.Tests.test_exact_selection_speed_budget_and_source_binding) ... ok
+test_actual_runtime_peer_construction_sealed_no_real_resources (test_scenario_signal_live_entry.Tests.test_actual_runtime_peer_construction_sealed_no_real_resources) ... ok
+
+======================================================================
+ERROR: test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 61, in test_actual_core_factory_rgb_red_green2_and_one_step
+    req=decode_scenario_request(encode_scenario_request(req))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode_scenario_request() missing 1 required positional argument: 'expected_binding'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.120s
+
+FAILED (errors=1)

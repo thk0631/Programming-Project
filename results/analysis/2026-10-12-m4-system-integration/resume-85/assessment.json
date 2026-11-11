@@ -1,0 +1,38 @@
+{
+  "status": "R85_PARTIAL_IMPLEMENTATION_ACTUAL_BLOCKED",
+  "integrated20_kmh": "NOT_RUN",
+  "integrated35_kmh": "NOT_RUN",
+  "supported35_kmh": "NOT_VERIFIED",
+  "implemented": [
+    "Parameterized stopping distance and observed-distance speed cap",
+    "Ego/NPC arrival intervals and sensor-derived yield/conditional resume constraint",
+    "Optional existing ScenarioCoreBridge/Controller single-step connection, proposals only",
+    "Current depth route-prefix producer reusing measured R84 ground/projection",
+    "Tentative RGB/Radar surface motion diagnostic, never full-object clearance"
+  ],
+  "blockers": [
+    "Saved depth certifies only a 4.5 m sampled path prefix; no 20-35 km/h corridor evidence.",
+    "Surface motion does not bound whole-vehicle extent/identity/exit; no normal clearance producer.",
+    "Saved M3 20 km/h run has no high-speed full-brake trial and baseline overshoot remains.",
+    "Road8 upstream of junction188 is only28.38m; extending approach crosses junction76 and needs its signal/route handling.",
+    "R84 NPC green-entry policy differs from Ego-green/non-yielding-NPC R85 scenario.",
+    "R85 driving observation has no live DDS codec/authority/SR dispatch; v5 preserved, no fake local-to-global clearance.",
+    "Signal retirement through junction and whole swept vehicle coverage on the curved exit need integration."
+  ],
+  "actual_tests": 0,
+  "server_starts": 0,
+  "wsl_starts": 0,
+  "dds_sessions": 0,
+  "uac_apply": 0,
+  "uac_restore": 0,
+  "new_actual_run_id": null,
+  "actual_approval_consumption_receipts": 0,
+  "environment_changes": 0,
+  "actual_budget_max": 2,
+  "existing_r84_result": "PRESERVED_LIMITED_UPSTREAM_RESTART_ACTUAL_PASS",
+  "m4": "INCOMPLETE",
+  "new_synthetic_functional_check": "PASS_NOT_ACTUAL",
+  "prior_complete_to_park_timeout": "OPEN_NOT_RETESTED",
+  "git_commit": 0,
+  "git_push": 0
+}

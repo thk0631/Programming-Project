@@ -1,0 +1,54 @@
+--- before/src/autonomy/adapters/scenario_endpoint_runtime.py
++++ current/src/autonomy/adapters/scenario_endpoint_runtime.py
+@@ -239,7 +239,7 @@
+         if getattr(self.boundary(),'debug_observe',None):
+             if not clock.valid() or self.last_clock and clock.frame<self.last_clock.frame:raise RuntimeError('INVALID_OBSERVATION_CLOCK')
+             self.last_clock=clock
+-            return self.boundary().debug_observe.decision(clock)
++            return self.boundary().debug_observe.decision(clock,normal_stop=normal_stop)
+         # Shared clock/window validation; no final-gap predicate is used.
+         reason=super().decision(clock,normal_stop=normal_stop)
+         return ('PEDESTRIAN_STOP_HELD' if self.boundary().permanent_pedestrian else 'ENDPOINT_STOP_CANDIDATE') if reason=='NORMAL_STOP_CANDIDATE' else reason
+--- before/src/autonomy/adapters/scenario_observation.py
++++ current/src/autonomy/adapters/scenario_observation.py
+@@ -34,6 +34,7 @@
+         self.walker_last=None;self.walker_distance=0.;self.npc_started=False;self.npc_stopped=False
+         self.parameter_writer=None;self.publish_error=None
+         self.remote_cleanup=None;self.diagnostics={};self.confirmed_control=None
++        self.completion_trigger=None
+ 
+     def diagnostic(self,code,clock,values):
+         """One initial value, latest value and state transitions; not a violation."""
+@@ -51,13 +52,23 @@
+         if code not in self.first:self.first[code]=row
+         self.last=row
+ 
+-    def decision(self,clock):
++    def decision(self,clock,*,normal_stop=False):
+         if self.start is None:self.start=clock
+         stop=self.boundary.output.parent/POLICY['user_stop']
+         if stop.exists():
+             data=json.loads(stop.read_text(encoding='utf-8-sig'))
+             if data!={'run_id':self.boundary.session_id,'action':'STOP'}:raise ValueError('DEBUG_STOP_BINDING')
+             self.ending=True;return 'DEBUG_USER_STOP'
++        # Credit only the owner's fully confirmed endpoint predicate. The
++        # stop-only pedestrian experiment still observes its full window.
++        # Reuse the established terminal reason so final brake, END/ACK and
++        # owned worker cleanup take the normal finalization path.
++        if (normal_stop and
++                self.boundary.prepared_route.binding.profile=='remote_pedestrian_resume20_v1' and
++                self.boundary.normal_stop_candidate()):
++            self.completion_trigger='DESTINATION_STOP_CONFIRMED'
++            self.ending=True
++            return 'DEBUG_OBSERVATION_COMPLETE'
+         if clock.timestamp_s-self.start.timestamp_s>=POLICY['window_s']-1e-7:
+             self.ending=True;return 'DEBUG_OBSERVATION_COMPLETE'
+         return None
+@@ -91,6 +102,7 @@
+             remote_cleanup=self.remote_cleanup,diagnostics=self.diagnostics,
+             npc=dict(started=self.npc_started,stopped=self.npc_stopped,distance_m=self.walker_distance),
+             confirmed_control=self.confirmed_control,last_application=b.last_application,
++            completion_trigger=self.completion_trigger,
+             violations=self.violation_counts,first_violations=self.first,last_violation=self.last,
+             geometry=b.geometry_latest,preparation=b.preparation.summary(),publish_error=self.publish_error,
+             f01=b.trial.summary(),formal_pass=False))

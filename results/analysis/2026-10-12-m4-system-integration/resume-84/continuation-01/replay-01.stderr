@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-84\continuation-01\replay_observations.py", line 63, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-84\continuation-01\replay_observations.py", line 55, in main
+    detail=pipeline._restart_detail(*args)['restart_observation'];timing.append(time.perf_counter()-t)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_sensors.py", line 109, in _restart_detail
+    self.restart_observation=self.restart_observer.observe(rgb,radar,estimate,clock,detection)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\restart_observations.py", line 55, in observe
+    if errors:raise ValueError(';'.join(errors))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: INVALID_IMAGE_STORAGE

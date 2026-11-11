@@ -1,0 +1,14 @@
+test_signal_wait_within_profile_window_does_not_exhaust_collector (test_p1d_sensor_flow.FlowTests.test_signal_wait_within_profile_window_does_not_exhaust_collector) ... FAIL
+
+======================================================================
+FAIL: test_signal_wait_within_profile_window_does_not_exhaust_collector (test_p1d_sensor_flow.FlowTests.test_signal_wait_within_profile_window_does_not_exhaust_collector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 197, in test_signal_wait_within_profile_window_does_not_exhaust_collector
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:ASSOCIATION_RECORD_BUDGET_EXCEEDED', 'clock': {'timestamp_s': 26.650000000000002, 'frame': 533}, 'follow_active_start': {'timestamp_s': 1.1, 'frame': 22}, 'elapsed_follow_s': 25.55} is not None : {'reason': 'SAFETY_ABORT:RuntimeError:ASSOCIATION_RECORD_BUDGET_EXCEEDED', 'clock': {'timestamp_s': 26.650000000000002, 'frame': 533}, 'follow_active_start': {'timestamp_s': 1.1, 'frame': 22}, 'elapsed_follow_s': 25.55}
+
+----------------------------------------------------------------------
+Ran 1 test in 32.877s
+
+FAILED (failures=1)

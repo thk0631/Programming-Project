@@ -1,0 +1,124 @@
+SOURCE: src/autonomy/adapters/scenario_bridge.py
+SOURCE_SHA256: eed5930c31994bff41fcfd55f36f9f9c5f47c71f2ee2e34e6c405d122c7df036
+SOURCE_LINES: 358
+SELECTED_LINES: 152-175,245-333
+PURPOSE: 독립 core의 기능 결합과 단일 Controller
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0152:         self.signal_owner=None
+0153:         if signal_plan is not None:
+0154:             from ..scenario_signal import RemoteRouteSignals
+0155:             if signal_plan.route.points!=route.points or conflict_config is not None or driving_constraint is not None:
+0156:                 raise ValueError('SIGNAL_CORE_SCOPE')
+0157:             # Bind to the same prepared polyline object used by the one Controller.
+0158:             if signal_plan.route is not route:
+0159:                 raise ValueError('SIGNAL_CORE_ROUTE_OBJECT')
+0160:             self.signal_owner=RemoteRouteSignals(signal_plan)
+0161:         self.driving_constraint = driving_constraint
+0162:         if requested_speed_mps is not None:
+0163:             if (not finite(requested_speed_mps) or requested_speed_mps <= 0
+0164:                     or requested_speed_mps > behavior.cruise_speed_mps):
+0165:                 raise ValueError('Trial request must be a positive cap within existing cruise')
+0166:             from dataclasses import replace
+0167:             behavior = replace(behavior, cruise_speed_mps=requested_speed_mps)
+0168:         self.follow = SensorFollowControl(route, Controller(wheelbase_m, max_steer_rad),
+0169:                                           behavior_config=behavior)
+0170:         self.state = 'CREATED'
+0171:         self.reason = None
+0172:         self.last_clock = None
+0173:         self._disposals = []
+0174:         self.cleanup_errors = []
+0175:         from ..scenario_conflict import ConflictStopConstraint
+
+[... selected range ...]
+
+0245:             from ..scenario_integrated import selected,validate_lead_scope
+0246:             integrated=selected(self.prepared_route)
+0247:             active=validate_lead_scope(self.prepared_route,estimate.ego,selection) if integrated else self.pedestrian_with_lead
+0248:             if self.pedestrian_with_lead and active:
+0249:                 from ..scenario_pedestrian import validate_lead_packet
+0250:                 validate_lead_packet(selection,pedestrian,clock)
+0251:             if self.moving_lead_hold is not None and (not integrated or active):
+0252:                 constraint=self.moving_lead_hold.bind(estimate,selection,clock)
+0253:             elif integrated and self.moving_lead_hold.holding:raise ValueError('INTEGRATED_LEAD_EXIT_WHILE_HELD')
+0254:             if self.prepared_route is not None:
+0255:                 from ..scenario_pedestrian import config,owner
+0256:                 f01=config(self.prepared_route)
+0257:                 if (f01 is not None)!=(pedestrian is not None):raise ValueError('F01_CORE_OPT_IN')
+0258:                 if f01 is not None:
+0259:                     from types import SimpleNamespace
+0260:                     from dataclasses import asdict
+0261:                     if self.pedestrian_owner is None:
+0262:                         self.pedestrian_owner=owner(self.prepared_route,SimpleNamespace(**{k:getattr(pedestrian,k) for k in ('run_id','session_id','world_id','ego_id')}))
+0263:                     lead_constraint=constraint
+0264:                     def constraint(base):
+0265:                         if lead_constraint is not None:base=lead_constraint(base)
+0266:                         from ..pedestrian_resume import PROFILE as RP
+0267:                         kwargs={'clearance':clearance} if self.prepared_route.binding.profile==RP else {}
+0268:                         if not kwargs and clearance is not None:raise ValueError('F01_CLEARANCE_OPT_IN')
+0269:                         target=self.pedestrian_owner.constrain(base,estimate.ego,pedestrian,clock,**kwargs)
+0270:                         self.pedestrian_owner.detail['base_target']=asdict(base)
+0271:                         return target
+0272:                     constraint.f01_owner=self.pedestrian_owner
+0273:                     constraint.lead_owner=self.moving_lead_hold if self.pedestrian_with_lead else None
+0274:             elif pedestrian is not None:raise ValueError('F01_CORE_SCOPE')
+0275:             stop_only=None
+0276:             if self.conflict_constraint and self.conflict_constraint.continuity is not None:
+0277:                 from ..scenario_continuity import validate_stop_inputs
+0278:                 validate_stop_inputs(conflicts,selection,clock,estimate=estimate,config=self.conflict_constraint.config)
+0279:                 stop_only=conflicts
+0280:             return self._observe_ready(estimate, selection, clock, admission=admission,target_constraint=constraint,stop_only_packet=stop_only,driving=driving,signals=signals)
+0281:         except (AttributeError, TypeError, ValueError, OverflowError):
+0282:             return self._stop('MALFORMED_SENSOR_INPUT', clock)
+0283: 
+0284:     def _observe_ready(self, estimate, selection, clock, *, admission=None,target_constraint=None,stop_only_packet=None,driving=None,signals=None):
+0285:         ego = estimate.ego
+0286:         if (type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED)
+0287:                 or not ego.stamp.fresh(clock.timestamp_s, 0., clock.frame)
+0288:                 or ego.stamp.frame != clock.frame or not ego.position.valid()
+0289:                 or not finite(ego.speed_mps) or ego.speed_mps < 0 or not finite(ego.yaw_rad)):
+0290:             return self._stop('INVALID_EGO', clock)
+0291:         origins = estimate.origins
+0292:         # SensorEgoProvider derives speed from two consecutive GNSS/IMU pairs.
+0293:         if (type(origins) is not tuple or len(origins) != 4
+0294:                 or len({o.sensor_id for o in origins}) != 2
+0295:                 or [o.sensor_id for o in origins[:2]] != [o.sensor_id for o in origins[2:]]
+0296:                 or any(not isinstance(o.sensor_id, str) or not o.sensor_id
+0297:                        or o.stamp.source is not Source.SENSOR
+0298:                        or not o.stamp.fresh(clock.timestamp_s, .1, clock.frame)
+0299:                        or o.stamp.frame != clock.frame-(1 if i<2 else 0)
+0300:                        for i,o in enumerate(origins))
+0301:                 or origins[0].stamp.timestamp_s != origins[1].stamp.timestamp_s
+0302:                 or origins[2].stamp.timestamp_s != origins[3].stamp.timestamp_s
+0303:                 or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
+0304:                 or not math.isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,
+0305:                                     .05,rel_tol=0,abs_tol=1e-7)):
+0306:             return self._stop('INVALID_EGO_LINEAGE', clock)
+0307:         try:
+0308:             if self.signal_owner is not None:
+0309:                 command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route,
+0310:                     signal_owner=self.signal_owner,signals=signals,turn_plan=self.turn_plan,target_constraint=target_constraint)
+0311:             elif self.prepared_route is not None:
+0312:                 command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route,turn_plan=self.turn_plan,target_constraint=target_constraint)
+0313:             elif target_constraint is not None:
+0314:                 command, detail = self.follow.step(ego,selection,clock,admission=admission,target_constraint=target_constraint,
+0315:                     **({'driving_observation':driving} if driving is not None else {}),
+0316:                     **({'stop_only_packet':stop_only_packet} if stop_only_packet is not None else {}))
+0317:                 if self.conflict_constraint is not None:
+0318:                     detail['conflict_constraint']=self.conflict_constraint.details
+0319:                 if self.driving_constraint is not None:
+0320:                     detail['intersection_driving']=self.driving_constraint.details
+0321:             elif admission is None:
+0322:                 command, detail = self.follow.step(ego, selection, clock)
+0323:             else:
+0324:                 command, detail = self.follow.step(ego, selection, clock, admission=admission)
+0325:         except ControlAdmissionError:
+0326:             raise  # Latched by transport; do not reset or hide partial core state.
+0327:         except Exception as exc:
+0328:             return self._stop('CORE_EXCEPTION:'+type(exc).__name__, clock)
+0329:         if self.pedestrian_owner is not None:detail['pedestrian_stop']=self.pedestrian_owner.detail
+0330:         if self.follow.abort_reason:
+0331:             return self._stop(self.follow.abort_reason, clock)
+0332:         return command, {**detail, 'state': self.state, 'applied': False,
+0333:                          'actuation_enabled': False, 'command_is_proposal': True}

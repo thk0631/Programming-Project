@@ -1,0 +1,130 @@
+{
+  "status": "P1A_ACTUAL_PARTIAL_OR_FAILED",
+  "run_id": "m4sr-live3-c13423a0ab36413ebf73b3bc2e729468",
+  "session_id": "m4sr-live3-c13423a0ab36413ebf73b3bc2e729468",
+  "profile": "remote_prepared_endpoint_v1",
+  "scope": "REMOTE_PREPARED_ENDPOINT",
+  "requested_speed_kmh": 10,
+  "attempt_status": "PREPARATION_BLOCKED_BEFORE_CARLA",
+  "first_observed_failure": "DIAGNOSTICS_APPLY_FAILED",
+  "administrator_result": {
+    "Action": "Apply",
+    "ApprovalId": "m4-live3-c13423a0ab36413ebf73b3bc2e729468",
+    "StartedUTC": "2026-11-07T12:04:54.9690723+00:00",
+    "Status": "EXIT_OBSERVED",
+    "ExitCode": 1,
+    "Error": null,
+    "Pid": 30000,
+    "ScriptSHA256": "bcccc9a9a3b74029efe92976492ea529a1777d386ecb0694634bc5c02972ec66",
+    "EndedUTC": "2026-11-07T12:04:58.1939594+00:00"
+  },
+  "confirmed_defect": "The generated diagnostics-settings path is outside the exact existing diagnostic allow-root. Original path statements reject it offline. Plan returns before this validation.",
+  "inference": "The path rejection explains Apply exit 1 consistently; actual elevated child stderr/exception was not captured, so its precise first exception remains NOT_VERIFIED.",
+  "counts": {
+    "preparation_attempts": 1,
+    "wsl_new_starts": 1,
+    "uac_apply_requests": 1,
+    "uac_restore_requests": 0,
+    "carla_starts": 0,
+    "scenario_runner_actual": 0,
+    "ros2_peer_contexts": 0,
+    "ros2_core_contexts": 0,
+    "dds_sessions": 0,
+    "inference_workers": 0,
+    "controller_steps": 0,
+    "consume": 0,
+    "apply": 0,
+    "next_frame_readback": 0,
+    "driving_attempts": 0,
+    "retries": 0
+  },
+  "counts_basis": "run-once.ps1 stops on Apply exit before approval.json/session entry; execution-closed.json SessionExit=null; no runtime/diagnostics-settings directory; import probes Contexts=0. Network result independently confirms no CARLA process/connection.",
+  "actual_functional": {
+    "map": "NOT_RUN",
+    "sensors": "NOT_RUN",
+    "motion": "NOT_RUN",
+    "endpoint_stop": "NOT_RUN",
+    "strict_cycle": "NOT_RUN",
+    "actual_abort_brake": "NOT_VERIFIED",
+    "native_rpc_delay_cause": "UNKNOWN",
+    "20kmh": "NOT_RUN"
+  },
+  "cleanup": {
+    "windows": "UNCHANGED_INDEPENDENT_READBACK_PASS",
+    "restore": "NOT_NEEDED_NOT_RUN_NO_SETTINGS_BACKUP_OR_CHANGE",
+    "firewall_stores": [
+      "PersistentStore",
+      "ActiveStore"
+    ],
+    "wer_app_key_present": false,
+    "holder_stop": "STOP_LF_OWNER_STOP",
+    "holder_exit": 0,
+    "import_probe_exits": [
+      0,
+      0
+    ],
+    "carla_exit": "NOT_RUN",
+    "actor_world_restore": "NOT_RUN",
+    "carla_processes": 0,
+    "carla_connections": 0,
+    "wsl_immediate": "Running",
+    "wsl_followup": {
+      "new_distro_starts": 0,
+      "exit_code": 0,
+      "command": "wsl.exe --list --verbose",
+      "text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n",
+      "observed_utc": "2026-11-07T12:06:30.4205894+00:00"
+    },
+    "forced_termination": false
+  },
+  "authorization": "new direct approval consumed for this attempt; delivery claimed + UAC Apply receipt; no reuse or retry; remaining CARLA budget cannot restart this closed attempt",
+  "offline_checks": {
+    "before_actual_unique_pass": 23,
+    "official_xosc_schema": "PASS",
+    "post_failure_unique_pass": 7,
+    "total_distinct_pass": 30,
+    "failures_preserved": [
+      "focused-01.log",
+      "factory-regression-01.log",
+      "post-failure/path-tests-01.log"
+    ],
+    "post_failure_test_fixture_error": "Dynamic AST scriptblock lacked PSScriptRoot; test supplies real root; production code was unchanged between the two path-test attempts."
+  },
+  "post_failure_repair": {
+    "files": [
+      {
+        "path": "scripts/prepare_m4_diagnostics.ps1",
+        "before_sha256": "bcccc9a9a3b74029efe92976492ea529a1777d386ecb0694634bc5c02972ec66",
+        "after_sha256": "9705ad1807660323ada3ba6b023605cfd1c82bf1276a2435f091b803e0552a15",
+        "bytes": 13612,
+        "actual_execution": "NOT_RUN"
+      },
+      {
+        "path": "scripts/invoke_m4_live3_preparation.ps1",
+        "before_sha256": "ead9c0bb7f968afb8eef872587309a972306dfa2e1932bb57218d5fa58f52d7e",
+        "after_sha256": "7781917477790847121e9a23353e46082007e97717f61e199dab64b0aca5587c",
+        "bytes": 19732,
+        "actual_execution": "NOT_RUN"
+      },
+      {
+        "path": "tests/check_p1a_diagnostics_path.ps1",
+        "before_sha256": null,
+        "after_sha256": "932d15bb5365cd34277439e138692217dcb456993879f497db7d5a88e8243533",
+        "bytes": 6396,
+        "actual_execution": "NOT_RUN"
+      }
+    ],
+    "execution": "OFFLINE_ONLY_NOT_ACTUAL",
+    "policy": "Same allow-root and authority; read-only shared path validation now runs before delivery claim, WSL and UAC. Plan/environment/admin behavior unchanged."
+  },
+  "next_action": "Fresh authorized low-speed P1A attempt using a final preparation folder inside results/analysis/2026-10-12-m4-system-integration/ and a new manifest/Run/Session/approval. Do not reuse this attempt.",
+  "source_manifest_during_attempt": {
+    "path": "results\\analysis\\2026-11-07-p1a-live-entry\\execution\\prepare-attempt-01\\preflight-sources.json",
+    "sha256": "bcf22d725bd7145187281bd876bf92865011ec837fc177bbd2b996cd2cab6a7d",
+    "files": 323,
+    "snapshots_verified": true
+  },
+  "post_failure_manifest_candidate": "results\\analysis\\2026-11-07-p1a-live-entry\\post-failure\\source-manifest-candidate.json",
+  "sensitive_data": "No credentials intentionally collected. Package selected project artifacts only; no global environment, home, model weights or previous sensor raw.",
+  "utc": "2026-11-07T12:14:51.701449+00:00"
+}

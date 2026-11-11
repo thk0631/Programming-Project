@@ -1,0 +1,217 @@
+{
+  "world_id": 239341416753837384,
+  "map": "Carla/Maps/Town02",
+  "route_binding": {
+    "profile": "remote_pedestrian_stop_live5_v1",
+    "config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75",
+    "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+    "route_id": "town02_road12_endpoint_40m_v1",
+    "map_name": "Town02",
+    "coordinates": "project right-handed; CARLA y/yaw negated",
+    "dt_s": 0.05
+  },
+  "points": [
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313338977456693,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313232421875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313232421875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313338977456693,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313232421875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313232421875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.002738963262595814,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00273895263671875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313232421875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313232421875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313338977456693,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00273895263671875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00273895263671875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.002738963262595814,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00273895263671875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00273895263671875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.002746592627610853,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00273895263671875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00273895263671875,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.00274658203125,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 0.0027313338977456693,
+      "heading_error_rad": 0.0
+    },
+    {
+      "road": 12,
+      "lane": -1,
+      "junction": false,
+      "error_m": 7.62939453125e-05,
+      "heading_error_rad": 0.0
+    }
+  ],
+  "scope": "MAP_GEOMETRY_ONLY; dynamic traffic veto remains in actuation",
+  "npc_path": [
+    {
+      "lateral_m": 4.0,
+      "road": 12,
+      "lane": 1,
+      "width_m": 4.0
+    },
+    {
+      "lateral_m": 3.0,
+      "road": 12,
+      "lane": 1,
+      "width_m": 4.0
+    },
+    {
+      "lateral_m": 1.0,
+      "road": 12,
+      "lane": -1,
+      "width_m": 4.0
+    },
+    {
+      "lateral_m": 0.0,
+      "road": 12,
+      "lane": -1,
+      "width_m": 4.0
+    }
+  ],
+  "budget": {
+    "speed_kmh": 5.0,
+    "requested_speed_kmh": 4.0,
+    "latency_s": 0.35000000000000003,
+    "deceleration_assumption_mps2": 2.0,
+    "target_model_trigger_after_s": 0.8999999999999999,
+    "target_model_risk_after_trigger_s": 2.5,
+    "target_model_available_m": 5.782320393456353,
+    "time_scope": "Nominal simulation geometry only; not measured braking or worst-case wall latency",
+    "nominal_zone_entry_camera_angle_deg": 10.583740667708215,
+    "nominal_zone_entry_radar_angle_deg": 12.115122223176813,
+    "nominal_horizontal_fov_pass": true,
+    "optics_source": "existing front_specs RGB90/Radar30; current mounts must be rebound",
+    "required_m": 2.9683641975308643,
+    "nominal_available_m": 5.0878759490119085,
+    "model_margin_m": 2.119511751481044,
+    "geometric_budget_pass": true,
+    "physical_braking": "ACTUAL_NOT_VERIFIED",
+    "visibility_occlusion_and_person_radar": "ACTUAL_NOT_VERIFIED"
+  },
+  "dynamic_visibility": "ACTUAL_NOT_VERIFIED"
+}

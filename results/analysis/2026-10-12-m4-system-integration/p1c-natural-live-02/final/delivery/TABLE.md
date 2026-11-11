@@ -1,0 +1,8 @@
+| ZIP | bytes | files | SHA-256 |
+|---|---:|---:|---|
+| [00_SUMMARY.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-02/final/delivery/00_SUMMARY.zip) | 2147403 | 33 | `7d32b852f7837c722c48a2ddf2578f185f598a4495909108b788c986b973b4b1` |
+| [01_SOURCE.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-02/final/delivery/01_SOURCE.zip) | 1091975 | 351 | `956eb7e4dd932c8790b3cad3622285215a46cb181b31ece2436598096c6042ad` |
+| [02_RUNTIME_LOGS.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-02/final/delivery/02_RUNTIME_LOGS.zip) | 192314 | 93 | `9b9f9f30868226424f036d0b479c238a56f0eb5734968c8f46136bff5a18f58f` |
+| [04_DDS_CONTROL.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-02/final/delivery/04_DDS_CONTROL.zip) | 6926 | 9 | `55cb4957cac7984945a385b3066923b6db7b0513b9cafc43c359aef98320ed1a` |
+| [05_SCENARIO.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-02/final/delivery/05_SCENARIO.zip) | 25503 | 28 | `504b002d291c10614947eb633450c05420df85af3950b13129e97bcc0a4ffd15` |
+| [06_RECOVERY.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-02/final/delivery/06_RECOVERY.zip) | 233211 | 275 | `abb9a78c73565687581143d409d3c95f0eaefbd623ff309742b8574ed5c1adb2` |

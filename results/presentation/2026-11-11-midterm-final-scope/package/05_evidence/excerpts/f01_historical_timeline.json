@@ -1,0 +1,146 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "docs/PROJECT_HANDOFF_2026-11-11.md",
+  "source_sha256": "4822b766bf215eca8b2bdb6d6162a2c88e3b0375f47471ccd997e18ecb17cba8",
+  "selection": "원본 인수인계 154~187행. live03/live04 번호 정정 및 H6 Depth0 가정 정정 포함.",
+  "data": {
+    "lines": [
+      {
+        "line": 154,
+        "text": "## 6. F01 시간순 개발 이력"
+      },
+      {
+        "line": 155,
+        "text": ""
+      },
+      {
+        "line": 156,
+        "text": "각 entry는 `results/analysis/2026-10-12-m4-system-integration/f01-road19-live-NN/`, 실제 runtime은 `results/m4/<Run>/`다. entry `preparation.json`은 준비 당시 문서이며 실제 수행 여부는 runtime/승인/종료 원본과 대조한다. source/helper manifest는 entry `prepare-attempt-01/approval*.json`, 실제 source는 runtime `source-manifest.json`이다."
+      },
+      {
+        "line": 157,
+        "text": ""
+      },
+      {
+        "line": 158,
+        "text": "**번호 정정:** 일부 과거 분석 표는 `48f735…`를 live-04라고 불렀다. 실제 폴더는 **live-03**이다. live-04의 Run은 `0bbb328…`이고 실제 주행이 없었다. 과거 문서는 편집하지 않고 여기서 Run ID를 기준으로 구분한다."
+      },
+      {
+        "line": 159,
+        "text": ""
+      },
+      {
+        "line": 160,
+        "text": "| 폴더 / Run | 정책·핵심 변경 | 실제 성공과 실패 | 다음 판본에서의 대응 |"
+      },
+      {
+        "line": 161,
+        "text": "|---|---|---|---|"
+      },
+      {
+        "line": 162,
+        "text": "| live-03 / `m4sr-live3-48f735d6ef4d429886d67ec2b09cca9e` | 기존 관측 기반 보행자 재출발을 road19에 적용,354소스 | 실제554정상readback,위험정지;복수person `MULTIPLE_PERSON_BOXES_AMBIGUOUS`,재출발없음,23.515046m | 사람 수 대신 후보별 경로위험·측정불확실성 평가 |"
+      },
+      {
+        "line": 163,
+        "text": "| live-04 / `m4sr-live3-0bbb32806c3544c499a38521fc2d43ed` | 경로위험 수정판354소스 준비 | **ACTUAL_NOT_RUN**.읽기전용환경PASS후 승인발행/claim/runtime없음. OOBSERVE는 사용자 보고이며 입력 원문 미저장 | 새 단일사용live05 준비; 소진/미완료 entry재사용 안 함 |"
+      },
+      {
+        "line": 164,
+        "text": "| live-05 / `m4sr-live3-69adc78ee1a344d9901827464ec681fa` | 경로위험 평가,354소스 | 실제1173요청;103841확인→103861HOLD;과거 소실가설 미해결로재출발없음,21.767533m | 마지막 안전 이력·소실 후보 공간 확인 관리 보완. Restore누락은recovery-01에서별도PASS |"
+      },
+      {
+        "line": 165,
+        "text": "| live-06 / `m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809` | 안전이력 기반 소실후보 관리,354소스 | 실제464요청;116604첫재출발→116650H6새위험정지→116684두번째재출발→116711이후H6LOST차단,23.762414m | unbounded도달영역판은BLOCKED보존→선택형4초정적가정→신규저신뢰필터 |"
+      },
+      {
+        "line": 166,
+        "text": "| live-07 / `m4sr-live3-fcaec198ed694bc5b524e1975aacc2d6` | `pedestrian_last_valid_4s_v1`,신규confidence<.5필터,357소스 | 실제386요청;110603현재안전한고신뢰사람도timer resetHOLD;110604CYCLE_DEADLINE,재출발없음 | 현재안전한가시후보A/소실4초B분리;완료주기deadline폐기/다음PREPARE이관 |"
+      },
+      {
+        "line": 167,
+        "text": "| live-08 / `m4sr-live3-4df0c5bf05ef436787611c32f3439570` | 현재가시경로밖재출발,357소스 | 실제116634RESUME·물리재출발;116656소실HOLD;116674CYCLE_DEADLINE,21.862534m | 승인된후보단순소실연속성;F01debug일반주기만diagnostic-only |"
+      },
+      {
+        "line": 168,
+        "text": "| live-09 / `m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e` | 재출발연속성+주기진단모드,357소스 | 실제506요청;118115RESUME,118137~144소실유지;118151H5접근판정재정지,22.537026m | 단일횡단가정의선택형one-shot추가 |"
+      },
+      {
+        "line": 169,
+        "text": "| live-10 / `m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa` | `pedestrian_one_shot_yield_v1`,359소스 | 실제734요청;109631RESUME/109632완료,이후personHOLD0,79.750851m·목적지1초성공.종점후stale/종료미확인 | 기능성공확정·개발중단. 잔여문제보류,이번수정없음 |"
+      },
+      {
+        "line": 170,
+        "text": ""
+      },
+      {
+        "line": 171,
+        "text": "### 문제별 남겨야 할 해석"
+      },
+      {
+        "line": 172,
+        "text": ""
+      },
+      {
+        "line": 173,
+        "text": "1. **H1~H6는 실제 사람 수가 아닌 추적 가설**이다. 같은 RGB 관측을 공유해도 동일 신원이나 실제 오검출이라고 임의 확정하지 않았다. 과거 가설 연결 실패와 신규 독립 후보 사이의 모호성을 기록했다."
+      },
+      {
+        "line": 174,
+        "text": "2. live05는 103801 분류 모호, 103841 경로 이격 약6.70m에서 확인 상태에 진입했다. 103861에는 약7.01m인데도 과거 미확인 후보가 남아 HOLD했다. waiting_reason만으로 현재 보행자가 위험했다고 단정하지 않는다. 후보별 진단은 `results/analysis/2026-11-10-f01-lost-candidate/`에 있다."
+      },
+      {
+        "line": 175,
+        "text": "3. live06 H6의 마지막 정상 위치는116704, 횡방향 범위 약8.73~10.68m·최소 경로 이격 약7.23m였다. 116710은 Depth 표본0이 아니라129표본/지지율 약67.91%가70% 기준에 미달한 사례다. 116711 confidence는 약.3485였다. 이후 실제 위치·신원은 UNKNOWN이다. `results/analysis/2026-11-10-f01-reachable-memory/README.md`에서 잘못된 ‘Depth0’ 가정을 정정했다."
+      },
+      {
+        "line": 176,
+        "text": "4. 검증된 속도 상한 없이 소실 후 이동 가능 영역을 유한하게 제한할 수 없어 보수판은 재출발 BLOCKED였다. 이 판본을 삭제하지 않고 ZIP으로 보존했다."
+      },
+      {
+        "line": 177,
+        "text": "5. 4초 정책 초기판은116791에서4초를 충족해도 저신뢰15후보,116801에서14후보의 `LOW_CONFIDENCE_UNOBSERVED_PATH_REGION`으로 HOLD했다. 신규·비연결 confidence<.5를 운영 person 차단에서 제외하고 원본·제외 진단은 유지했다. 기존 신뢰 추적과 연결될 가능성이 있으면 일괄 삭제하지 않는다."
+      },
+      {
+        "line": 178,
+        "text": "6. 고신뢰 검출과 경로 위험을 혼동했다. 현재 위치가 유효하고 경로 밖·비접근인데도 `CONFIDENT_PERSON_DETECTED_TIMER_RESET`으로 차단하던 조건을 A/B 분기로 수정했다. 고신뢰 존재 자체는 위험이 아니다."
+      },
+      {
+        "line": 179,
+        "text": "7. live08의 안전 재출발 뒤 동일 후보 소실 때4초 대기로 되돌아가던 연속성을 수정했으나, live09 H5의 횡방향 중심 변화 약18cm·추정 접근속도 약−0.90m/s가 재정지를 유발했다. 당시 경로 이격은 약7.12m였다. 측정 흔들림인지 실제 재접근인지는 원본만으로 확정하지 않는다."
+      },
+      {
+        "line": 180,
+        "text": "8. one-shot은 이를 일반 안전 문제의 해결로 주장하지 않는다. 사용자의 단일 횡단 실험 전제에 따라 첫 완료 후 person 정지를 비활성화한 별도 정책이다."
+      },
+      {
+        "line": 181,
+        "text": "9. CYCLE_DEADLINE의 wall-clock과 simulation 경과시간을 구분한다. live07의19.3 simulation초는 한 주기 처리시간이 아니다. live08의 약110.4ms 미분해 구간을 ACK 지연으로 단정하지 않는다. 일반200ms 진단 모드 전환은 정상 주기에만 적용했고 freshness/ACK/Abort/guard는 유지했다."
+      },
+      {
+        "line": 182,
+        "text": "10. live10은 목적지 이후 freshness와 정리 확인 실패를 남겼다. 기능 성공을 위해 공식 실패를 지우지 않는다."
+      },
+      {
+        "line": 183,
+        "text": ""
+      },
+      {
+        "line": 184,
+        "text": "### 기존 검사·재처리 재사용 색인 (이번 재실행0)"
+      },
+      {
+        "line": 185,
+        "text": ""
+      },
+      {
+        "line": 186,
+        "text": "| 개발 단계 | 저장 결과 | 해석 |"
+      },
+      {
+        "line": 187,
+        "text": "|---|---|---|"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+test_saved_same_input_and_remote_state (test_f01_route_space.RouteSpaceTests.test_saved_same_input_and_remote_state) ... ok
+test_new_view_obstruction_invalid_and_normal_binding (test_f01_route_space.RouteSpaceTests.test_new_view_obstruction_invalid_and_normal_binding) ... FAIL
+
+======================================================================
+FAIL: test_new_view_obstruction_invalid_and_normal_binding (test_f01_route_space.RouteSpaceTests.test_new_view_obstruction_invalid_and_normal_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_route_space.py", line 110, in test_new_view_obstruction_invalid_and_normal_binding
+    self.assertGreater(r.loop.lease.clearance_input.visible_distance_m,12.)
+AssertionError: 0.0 not greater than 12.0
+
+----------------------------------------------------------------------
+Ran 2 tests in 12.279s
+
+FAILED (failures=1)

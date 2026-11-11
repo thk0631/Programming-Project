@@ -1,0 +1,59 @@
+{
+  "actual": false,
+  "depth_cpu_scope": "Windows real route / synthetic depth; paired5 samples, excludes rendering/inference/disk/RPC/DDS",
+  "before_median_s": 0.20972389999951702,
+  "after_median_s": 0.11118430000351509,
+  "after_max_s": 0.12216430000262335,
+  "median_reduction_fraction": 0.4698539365147647,
+  "stage": "PREPARE before BEGIN, not active CYCLE",
+  "prepare_s": 2.0,
+  "cycle_s": 0.2,
+  "abort_s": 0.2,
+  "guard_s": 0.05,
+  "overall_wall_s": 600,
+  "cleanup_reserve_s": 20,
+  "control_sim_s": 80,
+  "max_requests": 1600,
+  "raw_depth_bytes_frame": 11059200,
+  "raw_depth_bytes_1600": 17694720000,
+  "depth_rgb_raw_bytes_1600": 23592960000,
+  "depth_bytes_80_sim_at_20hz": 17694720000,
+  "depth_cpu_1600_extrapolated_s": 177.89488000562415,
+  "old_actual_request_interval_mean_s": 0.32341698590187895,
+  "old_actual_1600_intervals_plus_cleanup_s": 537.4671774430063,
+  "old_actual_remaining_startup_and_added_load_s": 62.532822556993665,
+  "current_full_loop_wall": "UNKNOWN; do not add CPU duration to old loop without removing old CPU share",
+  "memory_available": "NOT_VERIFIED",
+  "disk_readonly": [
+    {
+      "Name": "C:\\",
+      "AvailableFreeSpace": 70579474432,
+      "TotalSize": 499019411456
+    },
+    {
+      "Name": "D:\\",
+      "AvailableFreeSpace": 338131816448,
+      "TotalSize": 1000186310656
+    }
+  ],
+  "allocation_estimates": {
+    "persistent_rays_bytes": 66355200,
+    "removed_full_points_bytes": 66355200,
+    "removed_full_decoded_depth_bytes": 22118400,
+    "ground_pixels_unchanged": 172800
+  },
+  "simulation_stage_planning": {
+    "calibration": "3 new stationary frames minimum; initialization overhead unmeasured",
+    "red_wait": "c02 first GREEN request269: 13.4sim seconds; current initial phase UNKNOWN",
+    "accelerate": "M3 20km/h attainment18.2246m is historical other scenario, not R85 guarantee",
+    "cruise_s": 2.0,
+    "npc_motion_max_s": 40.0,
+    "turn_distance_m": 20.187915206720902,
+    "turn_speed_cap_mps": 2.0,
+    "post_junction_hold_s": 2.0,
+    "yield_release": "requires sensor whole-body exit and GREEN; no upper latency proof",
+    "current_route_complete_possible": false,
+    "reason": "near mandatory volume out of FOV at s72-85m: 0m observed prefix"
+  },
+  "budget_verdict": "NOT_VERIFIED_FOR_COMPLETE_RUN; do not silently extend600/80/1600"
+}

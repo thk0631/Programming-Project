@@ -1,0 +1,418 @@
+{
+  "status": "P1C_NATURAL_PHASE_ACQUIRED_DRIVING_BLOCKED",
+  "run_id": "m4sr-live3-0cf2c84881aa4f2b8dd9595c5392970a",
+  "date": "2026-11-08",
+  "overall": "NOT_PASSED",
+  "raw_status": "FAILED_OR_INCOMPLETE",
+  "first_failure": {
+    "code": "TURN_BODY_LANE_NOT_APPROVED",
+    "stage": "FIRST_ACTOR_PREPARATION_COLLECT",
+    "file": "src/autonomy/adapters/scenario_turn_geometry.py",
+    "function": "body_geometry",
+    "caller": "scenario_actuation.py:ScenarioActuation._collect",
+    "confirmed": "One projected bounding-box waypoint was rejected by the approved (road,lane,junction) corridor check. Vehicles had been created; no normal sensor/controller request had started.",
+    "unknown": "Rejected vertex, actual road/lane/junction tuple, and ego versus monitor call site were not logged. Cannot distinguish invalid placement from representation mismatch from this receipt.",
+    "downstream_errors": [
+      "P1C_SIGNAL_SEQUENCE_NOT_COMPLETE",
+      "ENDPOINT_NORMAL_STOP_NOT_CONFIRMED"
+    ],
+    "source_repairs": 0,
+    "retries": 0
+  },
+  "natural_phase": {
+    "status": "PASS",
+    "evidence": "RPC environment preparation, NOT RGB perception",
+    "ticks": 112,
+    "budget": {
+      "nominal_cycle_s": 45.0,
+      "max_ticks": 911,
+      "max_simulation_s": 45.55,
+      "quantization_frames": 9,
+      "readback_margin_frames": 2
+    },
+    "first": {
+      "snapshot_frame": 114193,
+      "simulation_timestamp": 262.6271640062332,
+      "end_frame": 114193,
+      "values": [
+        {
+          "id": 8,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 9,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 10,
+          "state": "Green",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 7.569863319396973
+        }
+      ]
+    },
+    "confirmed": {
+      "snapshot_frame": 114305,
+      "simulation_timestamp": 268.2271640896797,
+      "end_frame": 114305,
+      "values": [
+        {
+          "id": 8,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 9,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 10,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.10000000149011612
+        }
+      ]
+    },
+    "elapsed_simulation_s": 5.600000083446503,
+    "traffic_light_mutations": 0,
+    "signal_restore": "NOT_NEEDED"
+  },
+  "actual": {
+    "wsl_starts": 1,
+    "carla_starts": 1,
+    "scenario_runner_processes": 1,
+    "peer_sr_host_processes": 1,
+    "remote_core_processes": 0,
+    "inference_workers": 1,
+    "inferences": 0,
+    "vehicles_created": 2,
+    "vehicle_ids": [
+      112,
+      113
+    ],
+    "collision_sensors_created": 2,
+    "collision_sensor_ids": [
+      114,
+      115
+    ],
+    "friction_actor_id": 116,
+    "rgb_radar_gnss_imu_sensors_created": 0,
+    "normal_requests": 0,
+    "controller_steps": 0,
+    "consumes": 0,
+    "normal_applies": 0,
+    "normal_next_frame_readbacks": 0,
+    "phase_acks": 0,
+    "positive_throttle": 0,
+    "trial_attempts": 1,
+    "automatic_retries": 0,
+    "uac_apply": 1,
+    "uac_restore": 1,
+    "raw_normal_frames": 1,
+    "raw_normal_frames_note": "SR callback count is not a Controller command or successful control cycle"
+  },
+  "function": {
+    "rgb_signal": "NOT_RUN",
+    "red_stop": "NOT_RUN",
+    "green2": "NOT_RUN",
+    "restart": "NOT_RUN",
+    "destination_stop": "NOT_RUN",
+    "travel_m": null,
+    "max_speed_kmh": null,
+    "endpoint_error_m": null,
+    "normal_cycle_latency": "NOT_RUN",
+    "normal_cycle_deadline": "NOT_RUN",
+    "actual_driving": "NOT_EXERCISED",
+    "dds_request_reply": "NOT_RUN"
+  },
+  "abort": {
+    "status": "COMMAND_READBACK_PASS_NOT_PHYSICAL_STOP",
+    "reason": "ValueError:TURN_BODY_LANE_NOT_APPROVED",
+    "abort_s": 323.34754752,
+    "deadline_s": 323.54754751999997,
+    "confirmed_s": 323.365709663,
+    "elapsed_ms": 18.162143000040487,
+    "within_0_2s": true,
+    "readback": {
+      "session_id": "m4sr-live3-0cf2c84881aa4f2b8dd9595c5392970a",
+      "utc": "2026-11-08T11:31:51.488292+00:00",
+      "monotonic_ns": 323365687663,
+      "pid": 482,
+      "thread_id": 482,
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 268.477164093405,
+        "frame": 114310
+      },
+      "readback_clock": {
+        "timestamp_s": 268.52716409415007,
+        "frame": 114311
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": 0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:ValueError:TURN_BODY_LANE_NOT_APPROVED",
+      "matched": true
+    },
+    "recovery_tick_count": 1,
+    "safety_contract": "Normal/Abort0.2s,guard0.05s unchanged; one startup failure does not validate all emergency-driving cases"
+  },
+  "binding": {
+    "map": "Town02",
+    "world_id": 2831198231721603146,
+    "world_boundaries": [
+      {
+        "stage": "WORLD_A_INITIAL_RPC",
+        "world_id": 2831198231721603146,
+        "frame": 109276,
+        "simulation_time_s": 249.79635460302234
+      },
+      {
+        "stage": "WORLD_B_SR_INITIALIZED",
+        "world_id": 2831198231721603146,
+        "frame": 114305,
+        "simulation_time_s": 268.2271640896797
+      },
+      {
+        "stage": "WORLD_C_EGO_LEAD_CREATED",
+        "world_id": 2831198231721603146,
+        "frame": 114309,
+        "simulation_time_s": 268.42716409265995
+      },
+      {
+        "stage": "WORLD_D_AFTER_CLEANUP",
+        "world_id": 2831198231721603146,
+        "frame": 114334,
+        "simulation_time_s": 268.6906745955348
+      },
+      {
+        "stage": "WORLD_E_AFTER_RESTORE",
+        "world_id": 2831198231721603146,
+        "frame": 114394,
+        "simulation_time_s": 268.85695769637823
+      }
+    ],
+    "weather_precheck": {
+      "status": "PASS",
+      "classification": "ENVIRONMENT_PRECHECK",
+      "reason": null,
+      "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+    },
+    "static_signal": {
+      "xodr_id": "467",
+      "actor_id": 10,
+      "group_ids": [
+        8,
+        9,
+        10
+      ],
+      "stop_waypoints": [
+        {
+          "road": 5,
+          "lane": 1,
+          "s": 12.681889038085915,
+          "xyz": [
+            65.38279724121094,
+            -187.58221435546875,
+            0.0
+          ]
+        }
+      ],
+      "lamp_boxes": [
+        [
+          [
+            58.171993255615234,
+            -185.4610595703125,
+            2.114222764968872
+          ],
+          [
+            58.171993255615234,
+            -185.4610595703125,
+            3.3355963230133057
+          ],
+          [
+            58.449180603027344,
+            -185.4610595703125,
+            2.114222764968872
+          ],
+          [
+            58.449180603027344,
+            -185.4610595703125,
+            3.3355963230133057
+          ],
+          [
+            58.17198944091797,
+            -185.01028442382812,
+            2.114222764968872
+          ],
+          [
+            58.17198944091797,
+            -185.01028442382812,
+            3.3355963230133057
+          ],
+          [
+            58.44917678833008,
+            -185.01028442382812,
+            2.114222764968872
+          ],
+          [
+            58.44917678833008,
+            -185.01028442382812,
+            3.3355963230133057
+          ]
+        ]
+      ]
+    },
+    "map_loads": 0
+  },
+  "cleanup": {
+    "new_actors": "PASS_ZERO",
+    "remaining_new_actors": [],
+    "initial_actor_ids_preserved": true,
+    "initial_actor_count": 111,
+    "final_actor_count": 111,
+    "world_settings_weather_view": "RESTORE_VERIFIED",
+    "signal_restore_status": "NOT_NEEDED",
+    "signal_group": {
+      "status": "NOT_NEEDED",
+      "mode": "NATURAL_CYCLE_READ_ONLY_V1",
+      "mutation_count": 0,
+      "changed": false,
+      "errors": [],
+      "restored_ids": [],
+      "reason": "READ_ONLY_NATURAL_CYCLE_NO_REWIND",
+      "initial": {
+        "snapshot_frame": 114193,
+        "simulation_timestamp": 262.6271640062332,
+        "end_frame": 114193,
+        "values": [
+          {
+            "id": 8,
+            "state": "Red",
+            "frozen": false,
+            "red": 2.0,
+            "yellow": 3.0,
+            "green": 10.0,
+            "elapsed": 0.0
+          },
+          {
+            "id": 9,
+            "state": "Red",
+            "frozen": false,
+            "red": 2.0,
+            "yellow": 3.0,
+            "green": 10.0,
+            "elapsed": 0.0
+          },
+          {
+            "id": 10,
+            "state": "Green",
+            "frozen": false,
+            "red": 2.0,
+            "yellow": 3.0,
+            "green": 10.0,
+            "elapsed": 7.569863319396973
+          }
+        ]
+      },
+      "last_observed": {
+        "snapshot_frame": 114305,
+        "simulation_timestamp": 268.2271640896797,
+        "end_frame": 114305,
+        "values": [
+          {
+            "id": 8,
+            "state": "Red",
+            "frozen": false,
+            "red": 2.0,
+            "yellow": 3.0,
+            "green": 10.0,
+            "elapsed": 0.0
+          },
+          {
+            "id": 9,
+            "state": "Red",
+            "frozen": false,
+            "red": 2.0,
+            "yellow": 3.0,
+            "green": 10.0,
+            "elapsed": 0.0
+          },
+          {
+            "id": 10,
+            "state": "Red",
+            "frozen": false,
+            "red": 2.0,
+            "yellow": 3.0,
+            "green": 10.0,
+            "elapsed": 0.10000000149011612
+          }
+        ]
+      }
+    },
+    "peer_sr_exit_code": 1,
+    "peer_context_io": {
+      "status": "PASS"
+    },
+    "remote_core": "NOT_STARTED",
+    "inference_worker_exit_code": 0,
+    "server_exit_code": 0,
+    "server_forced_termination": false,
+    "windows": "RESTORED_READBACK_PASS",
+    "apply_exit_code": 0,
+    "restore_exit_code": 0,
+    "holder_exit_code": 0,
+    "holder_stop": "STOP_LF",
+    "wsl_immediate": "Running",
+    "wsl_final": "Stopped",
+    "remaining_owned_processes": 0,
+    "remaining_ports": 0,
+    "resource_recovery_pass": true,
+    "normal_execution_success": false,
+    "distinction": "SR/peer exit1 preserved; resource recovery PASS does not mean normal session completion"
+  },
+  "authorization": {
+    "consumed": true,
+    "reuse": "FORBIDDEN",
+    "additional_recovery_approval_required": false
+  },
+  "next_action": "P1C signal_supervision_plan의 approved_corridor와 실제 차체 waypoint(ego/monitor)를 대조하는 최소 수정·집중 검증. 안전 검사를 삭제하지 않으며 새 실제시험은 별도 승인."
+}

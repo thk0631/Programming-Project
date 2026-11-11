@@ -1,0 +1,546 @@
+test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) ... 
+  test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) (kind='lane') ... FAIL
+  test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) (kind='margin') ... ERROR
+Exception ignored in: <finalize object at 0x1f0118b3020; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp9gfxvz9t\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp9gfxvz9t\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+  test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) (kind='heading') ... ERROR
+test_both_saved_routes_through_remote_curve_steer_endpoint_readback (test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback) ... Exception ignored in: <finalize object at 0x1f01194ed00; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp2b1lf1cl\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp2b1lf1cl\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+  test_both_saved_routes_through_remote_curve_steer_endpoint_readback (test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback) (direction='LEFT') ... ERROR
+Exception ignored in: <finalize object at 0x1f0118a9f80; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpvf99s55x\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpvf99s55x\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+  test_both_saved_routes_through_remote_curve_steer_endpoint_readback (test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback) (direction='RIGHT') ... ERROR
+test_route_direction_discontinuity_lane_and_pose_rejected (test_scenario_turns.TurnsTests.test_route_direction_discontinuity_lane_and_pose_rejected) ... Exception ignored in: <finalize object at 0x1f011a4a020; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmptwko9tq6\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmptwko9tq6\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_sensor_factory_uses_exact_turn_route_and_no_actual_enable (test_scenario_turns.TurnsTests.test_sensor_factory_uses_exact_turn_route_and_no_actual_enable) ... Exception ignored in: <finalize object at 0x1f01194f260; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpnhcbn2f9\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpnhcbn2f9\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_signal_unknown_and_missing_readback_never_endpoint_success (test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success) ... ERROR
+test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) ... Exception ignored in: <finalize object at 0x1f011a5bca0; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpatsrn5ad\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpatsrn5ad\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+  test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='LEFT') ... ERROR
+Exception ignored in: <finalize object at 0x1f0119b4800; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpdkm02ay0\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpdkm02ay0\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+  test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='RIGHT') ... ERROR
+test_wrong_binding_schema_and_reply_steer_cannot_be_consumed (test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed) ... Exception ignored in: <finalize object at 0x1f01194ece0; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp4rz8smfy\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp4rz8smfy\\ticks.jsonl' mode='xb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... Exception ignored in: <finalize object at 0x1f011963c00; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp87nui6je\\ticks.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py:287: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp87nui6je\\ticks.jsonl' mode='xb' closefd=True>
+  if hasattr(lock, '_release_save'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint (test_scenario_signal.ConnectedTests.test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint) ... ERROR
+
+======================================================================
+ERROR: test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) (kind='margin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 204, in test_body_lane_unknown_and_corridor_veto
+    rig=TurnRig();r=rig.r
+        ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) (kind='heading')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 204, in test_body_lane_unknown_and_corridor_veto
+    rig=TurnRig();r=rig.r
+        ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_both_saved_routes_through_remote_curve_steer_endpoint_readback (test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback) (direction='LEFT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 120, in test_both_saved_routes_through_remote_curve_steer_endpoint_readback
+    rig=TurnRig(direction);r=rig.r
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_both_saved_routes_through_remote_curve_steer_endpoint_readback (test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback) (direction='RIGHT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 120, in test_both_saved_routes_through_remote_curve_steer_endpoint_readback
+    rig=TurnRig(direction);r=rig.r
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_route_direction_discontinuity_lane_and_pose_rejected (test_scenario_turns.TurnsTests.test_route_direction_discontinuity_lane_and_pose_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 172, in test_route_direction_discontinuity_lane_and_pose_rejected
+    rig=TurnRig()
+        ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_sensor_factory_uses_exact_turn_route_and_no_actual_enable (test_scenario_turns.TurnsTests.test_sensor_factory_uses_exact_turn_route_and_no_actual_enable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 237, in test_sensor_factory_uses_exact_turn_route_and_no_actual_enable
+    from autonomy.adapters.scenario_live3_authority import ALLOWED_PROFILES
+ImportError: cannot import name 'ALLOWED_PROFILES' from 'autonomy.adapters.scenario_live3_authority' (C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_live3_authority.py)
+
+======================================================================
+ERROR: test_signal_unknown_and_missing_readback_never_endpoint_success (test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 219, in test_signal_unknown_and_missing_readback_never_endpoint_success
+    rig=TurnRig(signals=True);r=rig.r
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='LEFT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 148, in test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit
+    rig=TurnRig(direction,signals=True);r=rig.r;sp=rig.plan.signal_plan
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='RIGHT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 148, in test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit
+    rig=TurnRig(direction,signals=True);r=rig.r;sp=rig.plan.signal_plan
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_wrong_binding_schema_and_reply_steer_cannot_be_consumed (test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 180, in test_wrong_binding_schema_and_reply_steer_cannot_be_consumed
+    rig=TurnRig();r=rig.r
+        ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 100, in session
+    return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 187, in setUp
+    def setUp(self):self.r=Rig()
+                           ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+ERROR: test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint (test_scenario_signal.ConnectedTests.test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 95, in test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint
+    rig=SignalRig();r=rig.r
+        ^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 88, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 106, in __init__
+    self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 84, in session
+    return real_session(**kw,signal_plan=self.plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 247, in create_prepared_endpoint_session
+    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 98, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+FAIL: test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) (kind='lane')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 204, in test_body_lane_unknown_and_corridor_veto
+    rig=TurnRig();r=rig.r
+        ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 105, in __init__
+    self.r=old.Rig()
+           ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 116, in __init__
+    if self.loop.termination.request:raise AssertionError(self.loop.termination.request)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:INVALID_EGO_NUMERIC', 'clock': {'timestamp_s': 1.05, 'frame': 21}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.495s
+
+FAILED (failures=1, errors=12)
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpxrbdnn5j\\ticks.jsonl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 666, in _exitfunc
+    f()
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmpxrbdnn5j\\ticks.jsonl'
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp1qv30nvc\\ticks.jsonl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 666, in _exitfunc
+    f()
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp1qv30nvc\\ticks.jsonl'
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp5nb0g4th\\session\\endpoint\\actuation-evaluation.jsonl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 666, in _exitfunc
+    f()
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{30522c00-dcf4-43db-87de-978c2059ddd5}\\Temp\\tmp5nb0g4th\\session\\endpoint\\actuation-evaluation.jsonl'

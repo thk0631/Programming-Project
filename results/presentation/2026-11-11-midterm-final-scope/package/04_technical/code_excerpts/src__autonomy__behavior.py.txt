@@ -1,0 +1,59 @@
+SOURCE: src/autonomy/behavior.py
+SOURCE_SHA256: 51222cad0a67c256d52507d3f4c07fdfdef02cfadb19ae0a870b2a68d290394f
+SOURCE_LINES: 81
+SELECTED_LINES: 9-20,46-81
+PURPOSE: 신호·선행차 안전 속도 제약
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0009: @dataclass(frozen=True)
+0010: class BehaviorConfig:
+0011:     cruise_speed_mps: float = kmh_to_mps(20)
+0012:     max_age_s: float = 0.5
+0013:     standstill_gap_m: float = 3.0
+0014:     time_headway_s: float = 1.5
+0015:     signal_buffer_m: float = 2.0
+0016:     deceleration_mps2: float = 2.0
+0017:     lead_enabled: bool = True
+0018: 
+0019:     def __post_init__(self) -> None:
+0020:         if type(self.lead_enabled) is not bool:
+
+[... selected range ...]
+
+0046:     if any(type(flag) is not bool for flag in flags):
+0047:         return stop("invalid_flags")
+0048:     if (not ego.position.valid() or not finite(ego.speed_mps) or ego.speed_mps < 0
+0049:             or not finite(ego.yaw_rad) or not finite(route.progress)
+0050:             or not 0 <= route.progress <= 1):
+0051:         return stop("invalid_ego_or_route")
+0052:     if lead is not None and not lead.exists and (lead.on_route or lead.gap_m is not None or lead.relative_speed_mps is not None):
+0053:         return stop("inconsistent_absent_lead")
+0054:     if lead is not None and lead.exists and (not finite(lead.gap_m) or lead.gap_m < 0 or not finite(lead.relative_speed_mps)):
+0055:         return stop("invalid_lead")
+0056:     if not isinstance(signal.state, Signal):
+0057:         return stop("invalid_signal")
+0058:     if signal.relevant and (signal.state == Signal.UNKNOWN or not finite(signal.stop_line_distance_m)):
+0059:         return stop("unknown_or_invalid_signal")
+0060:     if route.finished:
+0061:         if route.progress != 1.0:
+0062:             return stop("inconsistent_finished_route")
+0063:         return stop("route_finished", Behavior.FINISHED)
+0064:     if route.target is None or not route.target.valid():
+0065:         return stop("missing_route_target")
+0066: 
+0067:     constraints = [(config.cruise_speed_mps, Behavior.CRUISE, "cruise_limit")]
+0068:     if lead is not None and lead.exists and lead.on_route:
+0069:         lead_speed = max(0.0, ego.speed_mps + lead.relative_speed_mps)
+0070:         room = max(0.0, lead.gap_m - config.standstill_gap_m)
+0071:         # 근거리에서는 움직이는 대상도 따라 출발하지 않도록 별도 0 제약.
+0072:         cap = 0.0 if room == 0 else min(room / config.time_headway_s,
+0073:                                        sqrt(lead_speed ** 2 + 2 * config.deceleration_mps2 * room))
+0074:         constraints.append((cap, Behavior.FOLLOW, "lead_gap_limit"))
+0075:     if signal.relevant and signal.state in (Signal.RED, Signal.YELLOW):
+0076:         room = max(0.0, signal.stop_line_distance_m - config.signal_buffer_m)
+0077:         constraints.append((sqrt(2 * config.deceleration_mps2 * room),
+0078:                             Behavior.STOP_SIGNAL, "signal_stop_limit"))
+0079:     speed, behavior, _ = min(constraints, key=lambda item: item[0])
+0080:     return MotionTarget(route.target, speed, speed == 0, behavior,
+0081:                         tuple(item[2] for item in constraints), output_stamp)

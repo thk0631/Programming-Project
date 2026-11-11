@@ -1,0 +1,15 @@
+test_01_original_failure_same_factory (test_p1c_sensor_flow.FlowTests.test_01_original_failure_same_factory) ... ok
+test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow) ... FAIL
+
+======================================================================
+FAIL: test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 199, in test_02_complete_actual_profile_flow
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:DETECTOR:BACKEND_EXCEPTION:TypeError', 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': None, 'elapsed_follow_s': None} is not None : {'reason': 'SAFETY_ABORT:RuntimeError:DETECTOR:BACKEND_EXCEPTION:TypeError', 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.621s
+
+FAILED (failures=1)

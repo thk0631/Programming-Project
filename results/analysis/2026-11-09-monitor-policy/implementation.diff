@@ -1,0 +1,141 @@
+--- before/src/autonomy/adapters/generated_route_binding.py
++++ after/src/autonomy/adapters/generated_route_binding.py
+@@ -68,6 +68,60 @@
+         actor=NS(bounding_box=NS(get_world_vertices=lambda t:self._vertices(row)))
+         return body_geometry(NS(document=doc,route=route),actor,NS(get_transform=lambda:self._pose(row)),
+                              self.router.map,self.router.api)[0]
++
++    def monitor_selection(self, document, route):
++        """Finite same-lane downstream candidates; no destination substitution.
++
++        Half-metre placement and .05-rad heading errors are the existing
++        EndpointActuation limits. Rotation displacement is bounded by r*angle.
++        Gap includes a conservative bound between adjacent route samples.
++        Rejection is a finite-search result, not general impossibility proof.
++        """
++        rows=document['route'];end=rows[-1];sign=-1 if end['lane_id']>0 else 1
++        road=self.xml.find(f"road[@id='{end['road_id']}']")
++        room=end['s'] if sign<0 else float(road.get('length'))-end['s']
++        radius=max(math.hypot(x,y) for x,y,z in self.corners)
++        rotation=radius*.05;pad=.5+rotation
++        policy=dict(name='SAME_LANE_FINITE_V1',preferred_offset_m=8.,step_m=.25,
++                    downstream_sign=sign,available_center_distance_m=room,
++                    position_error_per_actor_m=.5,heading_error_per_actor_rad=.05,
++                    rotation_displacement_bound_m=rotation,minimum_gap_m=2.,
++                    interval_coverage='FINITE_SAMPLES_NOT_CONTINUOUS_FEASIBILITY_PROOF')
++        offsets=[8.]+[i*.25 for i in range(1,int(room/.25)+1) if i*.25!=8.]
++        offsets=[v for v in offsets if v<room]
++        footprints=[[[v.x,v.y] for v in self._vertices(p)] for p in rows]
++        sweep=max((math.hypot(b['x_m']-a['x_m'],b['y_m']-a['y_m'])+
++                   radius*abs(math.remainder(b['yaw_rad']-a['yaw_rad'],2*math.pi))
++                   for a,b in zip(rows,rows[1:])),default=0.)
++        route_margins=[self._body(document,route,p) for p in rows]
++        trials=[];selected=None
++        for offset in offsets:
++            trial=dict(offset_m=offset,s=end['s']+sign*offset)
++            try:
++                row={**end,**self.router.address(end['road_id'],end['lane_id'],trial['s']), 's':trial['s']}
++                margin=self._body(document,route,row)
++                # Expanded corner box contains all admitted planar pose errors.
++                for v in self._vertices(row):
++                    for dx,dy in ((-pad,-pad),(-pad,pad),(pad,-pad),(pad,pad)):
++                        w=self.router.map.get_waypoint(self.router.api.Location(x=v.x+dx,y=v.y+dy,z=v.z),
++                            project_to_road=False,lane_type=self.router.api.LaneType.Driving)
++                        if w is None or (w.road_id,w.lane_id,w.section_id,w.is_junction)!=(end['road_id'],end['lane_id'],end['section_id'],False):
++                            raise ValueError('MONITOR_UNCERTAINTY_BODY_OUTSIDE_SAME_LANE')
++                fp=[[v.x,v.y] for v in self._vertices(row)]
++                gaps=[footprint_gap(f,fp) for f in footprints]
++                lower=min(gaps)-2*pad-sweep
++                trial.update(monitor=row,body_margin_m=margin,endpoint_gap_m=gaps[-1],
++                    minimum_sample_gap_m=min(gaps),worst_route_gap_m=lower,
++                    route_interpolation_displacement_bound_m=sweep)
++                if min(margin,min(route_margins))-pad<0:raise ValueError('MONITOR_OR_ROUTE_BODY_UNCERTAINTY_MARGIN')
++                if lower<2.:raise ValueError('MONITOR_MINIMUM_GAP_WITH_PLACEMENT_TOLERANCE')
++                trial['status']='PASS'
++                if selected is None:selected=trial
++            except ValueError as exc:trial.update(status='REJECT',reason=str(exc))
++            trials.append(trial)
++        return dict(policy=policy,candidates=trials,selected=selected,
++                    minimum_route_margin_m=min(route_margins),
++                    status='SELECTED' if selected else 'NO_FEASIBLE_SAMPLED_SAME_LANE_CANDIDATE')
+ 
+     def analyze(self,document,session_id):
+         if digest(self._evidence())!=self._evidence_seal:raise ValueError('ROUTE_EVIDENCE_CONTENT_CHANGED')
+@@ -171,10 +225,9 @@
+         try:
+             margins=[self._body(d,route,p) for p in rows]
+             if min(margins)<0:raise ValueError('BODY_OUTSIDE_ROUTE_STRIP')
+-            end=rows[-1];w=self.router.map.get_waypoint_xodr(end['road_id'],end['lane_id'],end['s'])
+-            candidates=[v for v in w.next(8.) if (v.road_id,v.lane_id,v.section_id,v.is_junction)==(end['road_id'],end['lane_id'],end['section_id'],False)]
+-            if len(candidates)!=1:raise ValueError('MONITOR_NO_SAME_LANE_ROOM')
+-            w=candidates[0];monitor={**end,**self.router.address(w.road_id,w.lane_id,w.s), 's':w.s}
++            placement=self.monitor_selection(d,route);body['placement']=placement
++            if placement['selected'] is None:raise ValueError('MONITOR_NO_SAME_LANE_ROOM')
++            monitor=placement['selected']['monitor'];end=rows[-1]
+             margin=self._body(d,route,monitor)
+             if margin<0:raise ValueError('MONITOR_BODY_OUTSIDE_ROUTE_STRIP')
+             gap=footprint_gap([[v.x,v.y] for v in self._vertices(end)],[[v.x,v.y] for v in self._vertices(monitor)])
+--- /dev/null
++++ tests/test_monitor_policy.py
+@@ -0,0 +1,61 @@
++"""Real saved-map placement; no runtime process or success geometry doubles."""
++import copy
++import json
++import unittest
++from autonomy.m3_urban_ego import route_from
++from autonomy.scenario_turns import digest
++import test_generated_route_binding as prior
++import test_generated_route_final as grp
++
++EVIDENCE=[]
++def record(name,d):
++    prior.emit(name,d);EVIDENCE.append(dict(case=name,**d))
++
++class MonitorTests(unittest.TestCase):
++    def test_original_goal_unchanged_rejected_and_right_independent(self):
++        b=prior.binder()
++        for kind in ('LEFT','RIGHT'):
++            d=grp.generated(kind);before=copy.deepcopy(d)
++            s=b.analyze(d,'offline-monitor-'+kind)
++            self.assertEqual(before,d);self.assertEqual(before,s['document'])
++            self.assertIn('MONITOR_NO_SAME_LANE_ROOM',s['evidence_binding']['issues'])
++            self.assertIsNone(s['monitor'])
++            if kind=='RIGHT':self.assertIn('UNBOUND_SIGNAL:465',s['evidence_binding']['issues'])
++            else:self.assertAlmostEqual(d['inputs']['goal']['address'][3],5.,places=4)
++            record('original-'+kind,s)
++
++    def test_supported_selection_repeat_restore_and_tampering(self):
++        b=prior.binder();d=prior.generated('LEFT');s=b.select(d,'offline-monitor-supported')
++        self.assertEqual(d,s['document']);self.assertEqual(digest(s),digest(b.select(d,s['session_id'])))
++        chosen=s['evidence_binding']['body']['placement']['selected']
++        self.assertGreaterEqual(chosen['worst_route_gap_m'],2.)
++        self.assertLess(s['monitor']['s'],d['route'][-1]['s'])
++        a=prior.restore(json.dumps(s));c=prior.restore(json.dumps(s));self.assertEqual(a.binding,c.binding)
++        for key in ('monitor','policy','gap'):
++            bad=copy.deepcopy(s)
++            if key=='monitor':bad['monitor']['yaw_rad']+=.06
++            elif key=='policy':bad['evidence_binding']['body']['placement']['policy']['step_m']=1.
++            else:bad['evidence_binding']['body']['placement']['selected']['worst_route_gap_m']=99.
++            with self.subTest(key=key),self.assertRaises(ValueError):prior.restore(json.dumps(bad))
++        # Existing nominal eight-metre placement is still recorded, but its
++        # former position-only proof is not a heading/sweep uncertainty proof.
++        trials=s['evidence_binding']['body']['placement']['candidates']
++        self.assertEqual(trials[0]['offset_m'],8.)
++        self.assertTrue(any(t['status']=='REJECT' for t in trials))
++        record('supported-selection',s)
++
++    def test_original_max_nominal_room_is_insufficient(self):
++        b=prior.binder();d=grp.generated('LEFT');end=d['route'][-1]
++        p=b.monitor_selection(d,route_from(d))
++        # Road8's final five metres are straight; even a point center at s=0
++        # has less separation than two recorded half-bodies +2m+pose errors.
++        addresses=[b.router.address(8,1,s) for s in (.001,1.,2.,3.,4.,5.)]
++        self.assertLess(max(x['yaw_rad'] for x in addresses)-min(x['yaw_rad'] for x in addresses),1e-6)
++        body_length=max(x for x,y,z in b.corners)-min(x for x,y,z in b.corners)
++        required=body_length+2.+1.
++        self.assertLess(end['s'],required)
++        self.assertEqual(p['status'],'NO_FEASIBLE_SAMPLED_SAME_LANE_CANDIDATE')
++        record('necessary-straight-center-bound',dict(available_center_separation_upper_m=end['s'],
++            required_nominal_collinear_separation_m=required,recorded_body_length_m=body_length,
++            deficit_m=required-end['s'],scope='SAME_LANE_CENTERLINE_NOMINAL_PLACEMENT; finite lateral/heading configurations not a universal proof',
++            body_corners=b.corners,addresses=addresses,placement=p))

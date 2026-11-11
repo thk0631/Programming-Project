@@ -1,0 +1,49 @@
+{
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "branch": "main",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "git_identity_unchanged": true,
+  "baseline_operating_files": 337,
+  "changed_operating_files": [
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "src/autonomy/adapters/scenario_signal_trial.py",
+    "src/autonomy/scenario_signal.py",
+    "src/autonomy/scenario_signal_trial.py"
+  ],
+  "unchanged_operating_files": 332,
+  "unexpected_source_additions": [],
+  "before_files": [
+    {
+      "path": "tests/test_scenario_signal_live_entry.py",
+      "sha256": "dd74dfe7a8be45b7c8278042a0131c1a984ec8d568ef6cbac562069295065ab5"
+    },
+    {
+      "path": "src/autonomy/scenario_signal.py",
+      "sha256": "e0dd7ce419c2c888123300150c5ea825fbfa0d92daf03411c1cdef931d137899"
+    },
+    {
+      "path": "src/autonomy/scenario_signal_trial.py",
+      "sha256": "3691f283d69d5e0c059750a6de6ee2cd58bccb710f5b7661ad718ea01a104ee9"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_sensors.py",
+      "sha256": "6d1c4d8fb237d186f8275e667059633b4744504aca908c36ccef2452bb45631e"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_session.py",
+      "sha256": "4f62cb5d7fe1f0251f1926d2bec0d54111b42c903549c15eb29b78304bb88b20"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_signal_trial.py",
+      "sha256": "960300042e8aed62b6677393eeca46338c28eaab2c099b61620b5e57cf6a34e2"
+    }
+  ],
+  "actual": 0,
+  "WSL": 0,
+  "UAC": 0,
+  "DDS_participants": 0,
+  "git_mutations": 0,
+  "old_actual_files_modified": 0,
+  "launcher_first_read": "Port query denied in restricted context; its CanStart is NOT_VERIFIED. Superseded by complete read-only verified result; no trial retried."
+}

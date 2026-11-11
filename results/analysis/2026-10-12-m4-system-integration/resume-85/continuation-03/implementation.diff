@@ -1,0 +1,80 @@
+--- before/src/autonomy/intersection_driving.py
++++ candidate/src/autonomy/intersection_driving.py
+@@ -259,7 +259,11 @@
+                     # measured full-body bound is mandatory; empty detections
+                     # never grant permission and global coverage stays false.
+                     retired=(self.state in ('RESUME','POST_INTERSECTION') and not self.must_exit)
+-                    unknown=(c.coverage_complete or c.free_space_evidence is not None or c.occluded or
++                    # Unresolved crossing coverage is not local path occupancy.
++                    # Only initial upstream motion may use independent depth proof;
++                    # it never clears a risky identity or grants junction entry.
++                    local_approach=bounded_approach and not c.tracks
++                    unknown=(c.coverage_complete or c.free_space_evidence is not None or (c.occluded and not local_approach) or
+                         (len(c.tracks)!=1 and not ((retired or bounded_approach) and len(c.tracks)==0)) or
+                         not p.calibration_verified or p.clear_distance_m<self.near_path_required)
+                 if risky:reasons.append('SENSOR_COLLISION_WINDOW');self.state='YIELD'
+@@ -274,7 +278,7 @@
+                     else:self.state='RESUME';self.must_exit.clear()
+                 cap=min(self.cruise,e.admissible_speed(p.clear_distance_m))
+                 if self.controlled_single_crossing:
+-                    cap=self.cruise
++                    cap=min(self.cruise,e.admissible_speed(p.clear_distance_m))
+                     if bounded_approach and (not c.tracks or s.state is not Signal.GREEN):
+                         cap=min(cap,e.admissible_speed(upstream_room))
+                     # Long-range RGB/Radar conflict evidence and near-field
+--- before/src/autonomy/adapters/intersection_object_tracks.py
++++ candidate/src/autonomy/adapters/intersection_object_tracks.py
+@@ -99,6 +99,12 @@
+             body_prior_sha256=self.prior.evidence_sha256,body_bound_m=self.prior.diameter_m,
+             bound_kind='SURFACE_UNION_EXPANDED_BY_STATIC_MAX_BODY_DIAMETER',
+             velocity_kind='UNKNOWN_FORWARD_ONLY_SCENE_PRIOR_SPEED_INTERVAL',
+-            npc_route_sha256=self.contract[0],global_clearance=False)
++            npc_route_sha256=self.contract[0],global_clearance=False,
++            uncertainty_reason=('AMBIGUOUS_ASSOCIATION' if ambiguous else
++                'CONTINUITY_NOT_ESTABLISHED' if current and not tracks else
++                'ROUTE_ASSOCIATION_UNRESOLVED' if evidence.objects and not tracks else
++                'NO_BOUNDED_OBJECT' if not tracks else 'BOUNDED_OBJECT'),
++            physical_occlusion='NOT_MEASURED',
++            uncertainty_scope='CROSSING_ROUTE_NOT_LOCAL_DEPTH_PATH')
+         return CrossingObservation(self.zone.identity,self.zone.coordinates,tuple(o.sensor_id for o in evidence.origins[:2]),
+             s,tracks,False,bool(evidence.objects and not tracks),None,0.)
+--- before/src/autonomy/adapters/scenario_runtime.py
++++ candidate/src/autonomy/adapters/scenario_runtime.py
+@@ -414,16 +414,20 @@
+                 if phase:
+                     phase.tick_not_issued();phase.owner_tick_failure(exc)
+                 raise
++            if phase:phase._event('NATIVE_TICK_START',observed_s=phase.guard.monotonic())
+             try:result=self._world.tick(*call_args,**call_kwargs)
+             except BaseException as exc:
+                 if phase:
+                     phase.tick_failed(exc);phase.owner_tick_failure(exc)
+                 raise
++            if phase:phase._event('NATIVE_TICK_RETURN',observed_s=phase.guard.monotonic(),returned_frame=result)
+             try:
+                 if phase:phase.tick_returned(self,result)
+             except BaseException as exc:
+                 if phase:phase.owner_tick_failure(exc)
+                 raise
++            finally:
++                if phase:phase._event('POST_TICK_VALIDATION_END',observed_s=phase.guard.monotonic())
+             return result
+         frame,row=self._pacer.request(issued)
+         self._stream.write(json.dumps(dict(frame=frame,**row))+'\n');self._stream.flush()
+--- before/src/autonomy/adapters/scenario_phase.py
++++ candidate/src/autonomy/adapters/scenario_phase.py
+@@ -746,6 +746,14 @@
+     @latched_transition
+     def tick_returned(self,port,frame):
+         with self.guard.lock:
++            if self.inflight and self.inflight[2]=='NORMAL' and self.guard.fault.is_set():
++                try:self._brake_check_locked()
++                except RuntimeError:
++                    # Native has returned; an expired Abort cannot be verified
++                    # by starting a fresh blocking settings RPC. No new tick.
++                    self.inflight=None;self.tick_native_started=False
++                    self._event('LATE_NORMAL_RETURN_SNAPSHOT_NOT_VERIFIED',observed_s=self.guard.monotonic(),returned_frame=frame)
++                    raise
+             if self.inflight and self.inflight[2]=='BRAKE':
+                 self._event('BRAKE_TICK_RETURN_OBSERVED',observed_s=self.guard.monotonic(),returned_frame=frame)
+                 try:self._brake_check_locked()

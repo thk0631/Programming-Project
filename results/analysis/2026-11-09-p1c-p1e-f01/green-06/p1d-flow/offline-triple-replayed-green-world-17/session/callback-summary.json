@@ -1,0 +1,46 @@
+{
+  "gnss": {
+    "count": 6,
+    "last": {
+      "sensor_id": "119",
+      "frame": 24,
+      "timestamp_s": 1.2000000000000002,
+      "source": "SENSOR",
+      "monotonic_ns": 38483312000000
+    }
+  },
+  "imu": {
+    "count": 6,
+    "last": {
+      "sensor_id": "120",
+      "frame": 24,
+      "timestamp_s": 1.2000000000000002,
+      "source": "SENSOR",
+      "monotonic_ns": 38483312000000
+    }
+  },
+  "rgb": {
+    "count": 6,
+    "last": {
+      "sensor_id": "offline-triple-replayed-green-rgb",
+      "frame": 24,
+      "timestamp_s": 1.2000000000000002,
+      "source": "SENSOR",
+      "monotonic_ns": 38483312000000,
+      "config_reference": "offline-triple-replayed-green-camera",
+      "parent_ego_reference": "112"
+    }
+  },
+  "radar": {
+    "count": 6,
+    "last": {
+      "sensor_id": "122",
+      "frame": 24,
+      "timestamp_s": 1.2000000000000002,
+      "source": "SENSOR",
+      "monotonic_ns": 38483328000000,
+      "config_reference": "offline-triple-replayed-green-radar-122",
+      "parent_ego_reference": "112"
+    }
+  }
+}

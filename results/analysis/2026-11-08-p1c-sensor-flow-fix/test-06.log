@@ -1,0 +1,17 @@
+test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow) ... FAIL
+
+======================================================================
+FAIL: test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 221, in test_02_complete_actual_profile_flow
+    c=r.step();self.assertEqual(0,c.throttle)
+      ^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 180, in step
+    raise AssertionError('TERMINATED_BEFORE_OWNER_TICK: '+repr(self.loop.termination.result))
+AssertionError: TERMINATED_BEFORE_OWNER_TICK: {'reason': 'SAFETY_ABORT:RuntimeError:ASSOCIATION_RECORD_BUDGET_EXCEEDED', 'clock': {'timestamp_s': 27.75, 'frame': 555}, 'follow_active_start': {'timestamp_s': 2.2, 'frame': 44}, 'elapsed_follow_s': 25.55, 'status': 'NOT_PASSED', 'brake_confirmed': True, 'error': None, 'endpoint': {'scope': 'EVALUATION_ONLY_NO_CONTROL_FEEDBACK', 'sensor_remaining_m': 5.999999238773569, 'gt_remaining_m': 5.999999238178347, 'sensor_endpoint_distance_m': 5.999999238560153, 'gt_endpoint_distance_m': 5.999999237964932, 'position_tolerance_m': 0.5, 'position_ok': False, 'signals_passed': False, 'normal_endpoint_stop': False, 'command_applied': True, 'sensor_speed_mps': 0.0, 'gt_speed_mps': 0.0, 'stop_speed_mps': 0.2, 'both_speeds_ok': True, 'whole_body_margin_m': 1.0816386109554408, 'hold': {'criterion': 'elapsed_time_v1', 'required_s': 1.0, 'samples': 0, 'first_timestamp': None, 'last_timestamp': None, 'duration_s': 0.0, 'sample_count_20_pass': False, 'elapsed_time_pass': False, 'status': 'FAIL', 'consecutive_stop_samples': 0, 'stop_start_timestamp_s': None, 'stop_end_timestamp_s': None, 'stop_hold_duration_s': 0.0, 'time_tolerance_s': 0.0}, 'complete': False}, 'termination_mode': 'prepared_route_endpoint', 'actual': 'EXERCISED', 'follow': 'NOT_RUN', 'brake_confirmation': {'binding': {'run_id': 'offline-p1c-flow', 'session_id': 'offline-p1c-flow', 'world_id': 17, 'ego_id': 112, 'core_config_sha256': '9c06a65cf77fa015e0b25f37f78bf6cb32c39cd56f44d819bdb601840f7b5124'}, 'epoch': 512, 'frame': 555, 'request_id': '', 'abort_s': 0.020449999999999337, 'deadline': 0.22044999999999934, 'reason': 'ASSOCIATION_RECORD_BUDGET_EXCEEDED', 'status': 'CONFIRMED', 'error': None, 'clock': {'timestamp_s': 27.75, 'frame': 555}, 'command': {'steer': 0.0, 'throttle': 0.0, 'brake': 1.0, 'stamp': {'source': <Source.DERIVED: 'derived'>, 'timestamp_s': 27.75, 'frame': 555, 'valid': True}}, 'api_returned': True, 'tick_used': True, 'readback': {'event': 'CONTROL_CONFIRMED', 'request_clock': {'timestamp_s': 27.75, 'frame': 555}, 'readback_clock': {'timestamp_s': 27.8, 'frame': 556}, 'expected': {'throttle': 0.0, 'brake': 1.0, 'steer': -0.0}, 'actual': {'throttle': 0.0, 'brake': 1.0, 'steer': -0.0}, 'flags': {'hand_brake': False, 'reverse': False, 'manual_gear_shift': False}, 'gear': 0, 'reason': 'LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:ASSOCIATION_RECORD_BUDGET_EXCEEDED', 'matched': True}, 'confirmed_s': 0.020449999999999337}, 'meaning': 'Command readback only; not physical stop or cleanup success'}
+
+----------------------------------------------------------------------
+Ran 1 test in 68.257s
+
+FAILED (failures=1)

@@ -1,0 +1,61 @@
+SOURCE: src/autonomy/pedestrian_one_shot.py
+SOURCE_SHA256: 66cb8753257346ba179497f4051cf97240591c778503633d3b347f50ef73bac7
+SOURCE_LINES: 53
+SELECTED_LINES: 1-53
+PURPOSE: first RESUME apply/readback/ACK 이후 person yield 비활성화
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """Opt-in single-crossing CARLA experiment; not a general pedestrian policy.
+0002: 
+0003: END is sent only after SR applies the proposal and verifies next-frame readback.
+0004: The core latches completion after publishing its matching END ACK. A new session
+0005: always creates a fresh owner. Person re-entry after this latch is intentionally
+0006: not protected by pedestrian yield; independent Depth/contract brakes remain.
+0007: """
+0008: from dataclasses import asdict
+0009: from .pedestrian_resume import PedestrianObservedResume, PROFILE
+0010: 
+0011: POLICY = 'pedestrian_one_shot_yield_v1'
+0012: SETTINGS = dict(policy=POLICY, base_policy='pedestrian_last_valid_4s_v1',
+0013:     completion='FIRST_SAFE_RESUME_APPLIED_NEXT_FRAME_READBACK_END_ACK',
+0014:     after_completion='DISABLE_PERSON_YIELD_KEEP_DEPTH_AND_CONTRACT_PROTECTION',
+0015:     scope='CARLA_SINGLE_CROSSING_NO_RETURN_EXPERIMENT',
+0016:     map='Town02', road_id=19, lane_id=-1, default_enabled=False)
+0017: 
+0018: 
+0019: class OneShotYield(PedestrianObservedResume):
+0020:     def __init__(self, prepared, binding):
+0021:         if (prepared.binding.profile != PROFILE or prepared.config.get('resume_policy') != POLICY
+0022:                 or any(prepared.config.get(k) != v for k,v in
+0023:                        dict(map='Town02',road_id=19,lane_id=-1).items())):
+0024:             raise ValueError('F01_ONE_SHOT_SCOPE')
+0025:         super().__init__(prepared,binding)
+0026:         self.pedestrian_yield_completed=False
+0027:         self.completion=None
+0028: 
+0029:     def confirm_resume_end(self, record, request, reply):
+0030:         if self.pedestrian_yield_completed:return
+0031:         if (record.binding != asdict(request.binding) or record.request_id != request.request_id
+0032:                 or record.frame != request.clock.frame or record.stage != 'ACK_END'
+0033:                 or record.sender != 'core' or request.binding.run_id != self.binding.run_id
+0034:                 or request.binding.session_id != self.binding.session_id):
+0035:             raise ValueError('F01_ONE_SHOT_END_BINDING')
+0036:         d=self.detail
+0037:         if (d and d['state']=='RESUME' and d['released'] and not d['held'] and not d['fault']
+0038:                 and self.risk_seen and self.last==request.clock and self.stopped_since is not None
+0039:                 and request.clock.timestamp_s-self.stopped_since>=1.-1e-7
+0040:                 and self.clear_since is not None and request.clock.timestamp_s-self.clear_since>=.5-1e-7
+0041:                 and reply.valid and reply.detail['target']['speed_mps']>0 and reply.command.brake<1.):
+0042:             self.pedestrian_yield_completed=True
+0043:             self.completion=dict(request_id=request.request_id,request_frame=record.frame,
+0044:                 readback_frame=record.frame+1,epoch=record.epoch,
+0045:                 evidence='SR_APPLY_NEXT_FRAME_READBACK_THEN_MATCHING_END_ACK',
+0046:                 run_id=self.binding.run_id,session_id=self.binding.session_id,ego_id=self.binding.ego_id)
+0047: 
+0048:     def constrain(self,*args,**kwargs):
+0049:         result=super().constrain(*args,**kwargs)
+0050:         self.detail['path_departure']['one_shot']=dict(policy=POLICY,
+0051:             pedestrian_yield_completed=self.pedestrian_yield_completed,completion=self.completion,
+0052:             limitation='PERSON_REENTRY_YIELD_DISABLED_AFTER_FIRST_CONFIRMED_RESUME')
+0053:         return result

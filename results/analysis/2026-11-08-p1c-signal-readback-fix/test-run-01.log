@@ -1,0 +1,21 @@
+test_group_only_authority_never_calls_global_freeze (test_scenario_signal_live_entry.ReadbackTests.test_group_only_authority_never_calls_global_freeze) ... ok
+test_no_signal_validation_means_no_ego_or_control (test_scenario_signal_live_entry.ReadbackTests.test_no_signal_validation_means_no_ego_or_control) ... ok
+test_red_fresh_mismatch_and_identity_fail_closed (test_scenario_signal_live_entry.ReadbackTests.test_red_fresh_mismatch_and_identity_fail_closed) ... ok
+test_restore_stale_one_actor_mismatch_and_exception_not_pass (test_scenario_signal_live_entry.ReadbackTests.test_restore_stale_one_actor_mismatch_and_exception_not_pass) ... ok
+test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn (test_scenario_signal_live_entry.ReadbackTests.test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn) ... ok
+test_environment_owned_snapshot_restore_and_no_ticks (test_scenario_signal_live_entry.Tests.test_environment_owned_snapshot_restore_and_no_ticks) ... ok
+test_official_runner_sensor_apply_and_session_plan (test_scenario_signal_live_entry.Tests.test_official_runner_sensor_apply_and_session_plan) ... ok
+test_red_hold_release_and_green_restart_credit_require_readback (test_scenario_signal_live_entry.Tests.test_red_hold_release_and_green_restart_credit_require_readback) ... ok
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... ok
+test_official_sr_factory_selects_endpoint_actuator_sensor_and_session (test_scenario_endpoint_live_entry.EntryTests.test_official_sr_factory_selects_endpoint_actuator_sensor_and_session) ... ok
+Tests (unittest.loader._FailedTest.Tests) ... ERROR
+
+======================================================================
+ERROR: Tests (unittest.loader._FailedTest.Tests)
+----------------------------------------------------------------------
+AttributeError: module 'test_scenario_moving_lead_live_entry' has no attribute 'Tests'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.101s
+
+FAILED (errors=1)

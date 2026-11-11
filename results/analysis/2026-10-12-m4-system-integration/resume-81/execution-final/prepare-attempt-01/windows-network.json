@@ -1,0 +1,62 @@
+{
+  "UTC": "2026-11-03T03:28:54.7256017+00:00",
+  "IPv4": [
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "InterfaceIndex": 34,
+      "IPAddress": "172.29.80.1",
+      "PrefixLength": 20,
+      "AddressState": 4
+    }
+  ],
+  "Adapters": [
+    {
+      "Name": "vEthernet (WSL (Hyper-V firewall))",
+      "ifIndex": 34,
+      "Status": "Up",
+      "InterfaceDescription": "Hyper-V Virtual Ethernet Adapter"
+    }
+  ],
+  "Routes": [
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "InterfaceIndex": 34,
+      "DestinationPrefix": "255.255.255.255/32",
+      "NextHop": "0.0.0.0",
+      "RouteMetric": 256,
+      "State": 0
+    },
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "InterfaceIndex": 34,
+      "DestinationPrefix": "224.0.0.0/4",
+      "NextHop": "0.0.0.0",
+      "RouteMetric": 256,
+      "State": 0
+    },
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "InterfaceIndex": 34,
+      "DestinationPrefix": "172.29.95.255/32",
+      "NextHop": "0.0.0.0",
+      "RouteMetric": 256,
+      "State": 0
+    },
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "InterfaceIndex": 34,
+      "DestinationPrefix": "172.29.80.1/32",
+      "NextHop": "0.0.0.0",
+      "RouteMetric": 256,
+      "State": 0
+    },
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "InterfaceIndex": 34,
+      "DestinationPrefix": "172.29.80.0/20",
+      "NextHop": "0.0.0.0",
+      "RouteMetric": 256,
+      "State": 0
+    }
+  ]
+}

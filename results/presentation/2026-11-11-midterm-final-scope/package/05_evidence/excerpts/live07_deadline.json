@@ -1,0 +1,43 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/analysis/2026-11-10-f01-path-resume-deadline/deadline-analysis.json",
+  "source_sha256": "32884c9d9ab00a2c3d427c09497e0f2536420caa9fa863d3981eba624e7cc43e",
+  "selection": "기존 원인 분석/반사실적 재처리 수치 발췌. 새 실측 성공이 아님. 준비 Run/승인/실행 명령 제외.",
+  "data": {
+    "run_id": "m4sr-live3-fcaec198ed694bc5b524e1975aacc2d6",
+    "frame": 110603,
+    "readback_frame": 110604,
+    "epoch": 386,
+    "normal_budget_ms": 200.0,
+    "abort_budget_ms": 200.0,
+    "guard_poll_ms": 50.0,
+    "stages": {
+      "prepare_to_request_ms": 323.361353,
+      "prepare_to_detector_start_ms": 103.825442,
+      "detector_ms": 144.2798179999727,
+      "detector_end_to_request_ms": 75.256093,
+      "begin_ack_ms": 27.737472,
+      "request_build_codec_admission_ms": 99.72562600000856,
+      "peer_publish_to_reply_receive_ms": 21.16928899999948,
+      "core_compute_including_policy_controller_codec_ms": 19.628157999932228,
+      "reply_validation_to_consumed_ms": 4.626942000072631,
+      "proposal_to_apply_ms": 15.194451,
+      "apply_api_ms": 0.028083,
+      "native_tick_ms": 3.227262,
+      "tick_return_to_readback_ms": 3.859801,
+      "end_ack_ms": 11.174363,
+      "completed_cycle_ms": 194.683187,
+      "completion_to_false_abort_ms": 8.879975
+    },
+    "first_fault": "CYCLE_DEADLINE_AFTER_CYCLE_COMPLETE",
+    "root_cause": "SR PhaseContract.readback set COMPLETE but retained expired CYCLE deadline; next guard check tripped completed lease",
+    "fix": "Atomically retire completed CYCLE after final guarded END ACK and start existing next PREPARE 2s, never renew it in prepare()",
+    "unmeasured": [
+      "Sensor callback latency separate from preparation/ACK/sync",
+      "RGB/Depth projection vs producer logging",
+      "Candidate filtering vs tracking vs policy vs Controller within core compute",
+      "Exact post-completion guard caller and 8.88ms bookkeeping split"
+    ],
+    "clocks": "SR/peer deltas only within owner monotonic; core compute delta only within core clock; simulation 19.3s is NOT cycle latency"
+  }
+}

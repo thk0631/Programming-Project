@@ -1,0 +1,802 @@
+{
+  "status": "PASS",
+  "actual": "NOT_RUN",
+  "cases": [
+    {
+      "case": "ACTUAL_RED",
+      "status": "PASS",
+      "request_json": {
+        "schema": "autonomy.scenario.intersection_driving.v1",
+        "coordinates": "project_right_handed_m_rad_left_positive_steer",
+        "kind": "request",
+        "payload": {
+          "binding": {
+            "run_id": "offline-r85-c02",
+            "session_id": "offline-r85-c02",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "request_id": "request-1",
+          "clock": {
+            "timestamp_s": 266.9669209420681,
+            "frame": 114669
+          },
+          "estimate": {
+            "status": "READY",
+            "ego": {
+              "position": {
+                "x_m": 119.98121641994769,
+                "y_m": -236.91641234883463,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": 3.1409823021030845,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "origins": [
+              {
+                "sensor_id": "gnss",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9169209420681,
+                  "frame": 114668,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "imu",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9169209420681,
+                  "frame": 114668,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "gnss",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "imu",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              }
+            ]
+          },
+          "selection": null,
+          "driving": {
+            "path": {
+              "origin": {
+                "sensor_id": "121",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              "route_sha256": "e65c069b00dd799a7dd57cb106ae9cb80a1d2d8e16328be9982ac599de190470",
+              "depth_sha256": "a71b2182f6e7e956cc0129817cf3735a59e91eae5d2ab306783958816f30f584",
+              "sensor_progress_m": 3.000008190058268,
+              "clear_distance_m": 0.0,
+              "requested_distance_m": 4.5,
+              "calibration_verified": false,
+              "scope": "SAMPLED_SWEPT_ROUTE_NOT_GLOBAL_CLEARANCE"
+            },
+            "signal": {
+              "relevant": true,
+              "state": "red",
+              "stop_line_distance_m": 53.89771980507553,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "signal_origin": {
+              "sensor_id": "119",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "crossing": {
+              "zone_id": "town02-j76-left-crossing",
+              "coordinates": "project_world_xy_m",
+              "sensor_ids": [
+                "119",
+                "120"
+              ],
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 266.91692094132304,
+                "frame": 114668,
+                "valid": true
+              },
+              "tracks": [],
+              "coverage_complete": false,
+              "occluded": true,
+              "free_space_evidence": null,
+              "assessed_horizon_s": 0.0
+            },
+            "route_bounds": []
+          }
+        }
+      },
+      "reply_json": {
+        "schema": "autonomy.scenario.intersection_driving.v1",
+        "coordinates": "project_right_handed_m_rad_left_positive_steer",
+        "kind": "reply",
+        "payload": {
+          "binding": {
+            "run_id": "offline-r85-c02",
+            "session_id": "offline-r85-c02",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "request_id": "request-1",
+          "clock": {
+            "timestamp_s": 266.9669209420681,
+            "frame": 114669
+          },
+          "valid": true,
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 266.9669209420681,
+              "frame": 114669,
+              "valid": true
+            }
+          },
+          "detail": {
+            "behavior": "CRUISE",
+            "target": {
+              "target": {
+                "x_m": 115.98121716129904,
+                "y_m": -236.91397778404354,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "stop_required": true,
+              "behavior": "CRUISE",
+              "reasons": [
+                "cruise_limit",
+                "SPACE_OR_CONFLICT_COVERAGE_UNKNOWN",
+                "RGB_SIGNAL_NOT_GREEN"
+              ],
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "observation_status": "VALID_DRIVING",
+            "observation": null,
+            "observation_age_s": 0.05000000074505806,
+            "abort_reason": null,
+            "controller_input_origin": "SENSOR_ONLY",
+            "signal_mode": "RGB_DRIVING_CONSTRAINT",
+            "freshness_bound_s": 0.25,
+            "observation_validation_started_monotonic_s": 59577.296,
+            "intersection_driving": {
+              "state": "APPROACH",
+              "fault": null,
+              "reasons": [
+                "SPACE_OR_CONFLICT_COVERAGE_UNKNOWN",
+                "RGB_SIGNAL_NOT_GREEN"
+              ],
+              "collision_windows": [],
+              "unresolved_risk_tracks": [],
+              "cap_mps": 0.0,
+              "actual_calibration_claim": false,
+              "global_clearance": false,
+              "base_target": {
+                "target": {
+                  "x_m": 115.98121716129904,
+                  "y_m": -236.91397778404354,
+                  "z_m": 0.0
+                },
+                "speed_mps": 5.555555555555555,
+                "stop_required": false,
+                "behavior": "CRUISE",
+                "reasons": [
+                  "cruise_limit"
+                ],
+                "stamp": {
+                  "source": "derived",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              "constrained_target": {
+                "target": {
+                  "x_m": 115.98121716129904,
+                  "y_m": -236.91397778404354,
+                  "z_m": 0.0
+                },
+                "speed_mps": 0.0,
+                "stop_required": true,
+                "behavior": "CRUISE",
+                "reasons": [
+                  "cruise_limit",
+                  "SPACE_OR_CONFLICT_COVERAGE_UNKNOWN",
+                  "RGB_SIGNAL_NOT_GREEN"
+                ],
+                "stamp": {
+                  "source": "derived",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              }
+            },
+            "state": "RUNNING",
+            "applied": false,
+            "actuation_enabled": false,
+            "command_is_proposal": true
+          }
+        }
+      },
+      "step": 1,
+      "consume": {
+        "request-1": 1
+      },
+      "provenance": "Saved actual RED signal/path/crossing, SYNTHETIC stationary Ego pose/origins; no CARLA/DDS I/O"
+    },
+    {
+      "case": "SYNTHETIC_GREEN",
+      "status": "PASS",
+      "request_json": {
+        "schema": "autonomy.scenario.intersection_driving.v1",
+        "coordinates": "project_right_handed_m_rad_left_positive_steer",
+        "kind": "request",
+        "payload": {
+          "binding": {
+            "run_id": "offline-r85-c02",
+            "session_id": "offline-r85-c02",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "request_id": "request-1",
+          "clock": {
+            "timestamp_s": 266.9669209420681,
+            "frame": 114669
+          },
+          "estimate": {
+            "status": "READY",
+            "ego": {
+              "position": {
+                "x_m": 119.98121641994769,
+                "y_m": -236.91641234883463,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": 3.1409823021030845,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "origins": [
+              {
+                "sensor_id": "gnss",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9169209420681,
+                  "frame": 114668,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "imu",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9169209420681,
+                  "frame": 114668,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "gnss",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "imu",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              }
+            ]
+          },
+          "selection": null,
+          "driving": {
+            "path": {
+              "origin": {
+                "sensor_id": "121",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              "route_sha256": "e65c069b00dd799a7dd57cb106ae9cb80a1d2d8e16328be9982ac599de190470",
+              "depth_sha256": "a71b2182f6e7e956cc0129817cf3735a59e91eae5d2ab306783958816f30f584",
+              "sensor_progress_m": 3.000008190058268,
+              "clear_distance_m": 4.5,
+              "requested_distance_m": 4.5,
+              "calibration_verified": true,
+              "scope": "SAMPLED_SWEPT_ROUTE_NOT_GLOBAL_CLEARANCE"
+            },
+            "signal": {
+              "relevant": true,
+              "state": "green",
+              "stop_line_distance_m": 53.89771980507553,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "signal_origin": {
+              "sensor_id": "119",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "crossing": {
+              "zone_id": "town02-j76-left-crossing",
+              "coordinates": "project_world_xy_m",
+              "sensor_ids": [
+                "119",
+                "120"
+              ],
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 266.91692094132304,
+                "frame": 114668,
+                "valid": true
+              },
+              "tracks": [],
+              "coverage_complete": false,
+              "occluded": false,
+              "free_space_evidence": null,
+              "assessed_horizon_s": 0.0
+            },
+            "route_bounds": []
+          }
+        }
+      },
+      "reply_json": {
+        "schema": "autonomy.scenario.intersection_driving.v1",
+        "coordinates": "project_right_handed_m_rad_left_positive_steer",
+        "kind": "reply",
+        "payload": {
+          "binding": {
+            "run_id": "offline-r85-c02",
+            "session_id": "offline-r85-c02",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "request_id": "request-1",
+          "clock": {
+            "timestamp_s": 266.9669209420681,
+            "frame": 114669
+          },
+          "valid": true,
+          "command": {
+            "steer": 2.002127716980399e-06,
+            "throttle": 1.0,
+            "brake": 0.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 266.9669209420681,
+              "frame": 114669,
+              "valid": true
+            }
+          },
+          "detail": {
+            "behavior": "CRUISE",
+            "target": {
+              "target": {
+                "x_m": 115.98121716129904,
+                "y_m": -236.91397778404354,
+                "z_m": 0.0
+              },
+              "speed_mps": 5.555555555555555,
+              "stop_required": false,
+              "behavior": "CRUISE",
+              "reasons": [
+                "cruise_limit"
+              ],
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "observation_status": "VALID_DRIVING",
+            "observation": null,
+            "observation_age_s": 0.05000000074505806,
+            "abort_reason": null,
+            "controller_input_origin": "SENSOR_ONLY",
+            "signal_mode": "RGB_DRIVING_CONSTRAINT",
+            "freshness_bound_s": 0.25,
+            "observation_validation_started_monotonic_s": 59577.312,
+            "intersection_driving": {
+              "state": "APPROACH",
+              "fault": null,
+              "reasons": [],
+              "collision_windows": [],
+              "unresolved_risk_tracks": [],
+              "cap_mps": 5.555555555555555,
+              "actual_calibration_claim": false,
+              "global_clearance": false,
+              "base_target": {
+                "target": {
+                  "x_m": 115.98121716129904,
+                  "y_m": -236.91397778404354,
+                  "z_m": 0.0
+                },
+                "speed_mps": 5.555555555555555,
+                "stop_required": false,
+                "behavior": "CRUISE",
+                "reasons": [
+                  "cruise_limit"
+                ],
+                "stamp": {
+                  "source": "derived",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              "constrained_target": {
+                "target": {
+                  "x_m": 115.98121716129904,
+                  "y_m": -236.91397778404354,
+                  "z_m": 0.0
+                },
+                "speed_mps": 5.555555555555555,
+                "stop_required": false,
+                "behavior": "CRUISE",
+                "reasons": [
+                  "cruise_limit"
+                ],
+                "stamp": {
+                  "source": "derived",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              }
+            },
+            "state": "RUNNING",
+            "applied": false,
+            "actuation_enabled": false,
+            "command_is_proposal": true
+          }
+        }
+      },
+      "step": 1,
+      "consume": {
+        "request-1": 1
+      },
+      "provenance": "Saved actual RED signal/path/crossing, SYNTHETIC stationary Ego pose/origins; no CARLA/DDS I/O"
+    },
+    {
+      "case": "SYNTHETIC_UNKNOWN",
+      "status": "PASS",
+      "request_json": {
+        "schema": "autonomy.scenario.intersection_driving.v1",
+        "coordinates": "project_right_handed_m_rad_left_positive_steer",
+        "kind": "request",
+        "payload": {
+          "binding": {
+            "run_id": "offline-r85-c02",
+            "session_id": "offline-r85-c02",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "request_id": "request-1",
+          "clock": {
+            "timestamp_s": 266.9669209420681,
+            "frame": 114669
+          },
+          "estimate": {
+            "status": "READY",
+            "ego": {
+              "position": {
+                "x_m": 119.98121641994769,
+                "y_m": -236.91641234883463,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": 3.1409823021030845,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "origins": [
+              {
+                "sensor_id": "gnss",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9169209420681,
+                  "frame": 114668,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "imu",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9169209420681,
+                  "frame": 114668,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "gnss",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              {
+                "sensor_id": "imu",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              }
+            ]
+          },
+          "selection": null,
+          "driving": {
+            "path": {
+              "origin": {
+                "sensor_id": "121",
+                "stamp": {
+                  "source": "sensor",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              "route_sha256": "e65c069b00dd799a7dd57cb106ae9cb80a1d2d8e16328be9982ac599de190470",
+              "depth_sha256": "a71b2182f6e7e956cc0129817cf3735a59e91eae5d2ab306783958816f30f584",
+              "sensor_progress_m": 3.000008190058268,
+              "clear_distance_m": 4.5,
+              "requested_distance_m": 4.5,
+              "calibration_verified": true,
+              "scope": "SAMPLED_SWEPT_ROUTE_NOT_GLOBAL_CLEARANCE"
+            },
+            "signal": {
+              "relevant": true,
+              "state": "unknown",
+              "stop_line_distance_m": 53.89771980507553,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "signal_origin": {
+              "sensor_id": "119",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "crossing": {
+              "zone_id": "town02-j76-left-crossing",
+              "coordinates": "project_world_xy_m",
+              "sensor_ids": [
+                "119",
+                "120"
+              ],
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 266.91692094132304,
+                "frame": 114668,
+                "valid": true
+              },
+              "tracks": [],
+              "coverage_complete": false,
+              "occluded": false,
+              "free_space_evidence": null,
+              "assessed_horizon_s": 0.0
+            },
+            "route_bounds": []
+          }
+        }
+      },
+      "reply_json": {
+        "schema": "autonomy.scenario.intersection_driving.v1",
+        "coordinates": "project_right_handed_m_rad_left_positive_steer",
+        "kind": "reply",
+        "payload": {
+          "binding": {
+            "run_id": "offline-r85-c02",
+            "session_id": "offline-r85-c02",
+            "world_id": 1,
+            "ego_id": 2,
+            "core_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "request_id": "request-1",
+          "clock": {
+            "timestamp_s": 266.9669209420681,
+            "frame": 114669
+          },
+          "valid": true,
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 266.9669209420681,
+              "frame": 114669,
+              "valid": true
+            }
+          },
+          "detail": {
+            "behavior": "CRUISE",
+            "target": {
+              "target": {
+                "x_m": 115.98121716129904,
+                "y_m": -236.91397778404354,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "stop_required": true,
+              "behavior": "CRUISE",
+              "reasons": [
+                "cruise_limit",
+                "RGB_SIGNAL_NOT_GREEN"
+              ],
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 266.9669209420681,
+                "frame": 114669,
+                "valid": true
+              }
+            },
+            "observation_status": "VALID_DRIVING",
+            "observation": null,
+            "observation_age_s": 0.05000000074505806,
+            "abort_reason": null,
+            "controller_input_origin": "SENSOR_ONLY",
+            "signal_mode": "RGB_DRIVING_CONSTRAINT",
+            "freshness_bound_s": 0.25,
+            "observation_validation_started_monotonic_s": 59577.328,
+            "intersection_driving": {
+              "state": "APPROACH",
+              "fault": null,
+              "reasons": [
+                "RGB_SIGNAL_NOT_GREEN"
+              ],
+              "collision_windows": [],
+              "unresolved_risk_tracks": [],
+              "cap_mps": 0.0,
+              "actual_calibration_claim": false,
+              "global_clearance": false,
+              "base_target": {
+                "target": {
+                  "x_m": 115.98121716129904,
+                  "y_m": -236.91397778404354,
+                  "z_m": 0.0
+                },
+                "speed_mps": 5.555555555555555,
+                "stop_required": false,
+                "behavior": "CRUISE",
+                "reasons": [
+                  "cruise_limit"
+                ],
+                "stamp": {
+                  "source": "derived",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              },
+              "constrained_target": {
+                "target": {
+                  "x_m": 115.98121716129904,
+                  "y_m": -236.91397778404354,
+                  "z_m": 0.0
+                },
+                "speed_mps": 0.0,
+                "stop_required": true,
+                "behavior": "CRUISE",
+                "reasons": [
+                  "cruise_limit",
+                  "RGB_SIGNAL_NOT_GREEN"
+                ],
+                "stamp": {
+                  "source": "derived",
+                  "timestamp_s": 266.9669209420681,
+                  "frame": 114669,
+                  "valid": true
+                }
+              }
+            },
+            "state": "RUNNING",
+            "applied": false,
+            "actuation_enabled": false,
+            "command_is_proposal": true
+          }
+        }
+      },
+      "step": 1,
+      "consume": {
+        "request-1": 1
+      },
+      "provenance": "Saved actual RED signal/path/crossing, SYNTHETIC stationary Ego pose/origins; no CARLA/DDS I/O"
+    },
+    {
+      "case": "STALE",
+      "status": "BLOCKED_SAFE",
+      "reason": "INPUT_LINEAGE",
+      "step": 0
+    },
+    {
+      "case": "FOREIGN_ORIGIN",
+      "status": "BLOCKED_SAFE",
+      "reason": "DRIVING_SIGNAL_ESTIMATE_ORIGIN"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+test_saved_sr_npc_routing_constructor (test_f01_live_entry.EntryTests.test_saved_sr_npc_routing_constructor) ... ERROR
+
+======================================================================
+ERROR: test_saved_sr_npc_routing_constructor (test_f01_live_entry.EntryTests.test_saved_sr_npc_routing_constructor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_live_entry.py", line 71, in test_saved_sr_npc_routing_constructor
+    atomic=ns['OpenScenarioParser'].convert_maneuver_to_atomic(action,NS(id=114),[],{},None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\dependencies\scenario_runner-v0.9.16\srunner\tools\openscenario_parser.py", line 1508, in convert_maneuver_to_atomic
+    atomic = ChangeActorWaypoints(actor, waypoints=waypoints, name=maneuver_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\dependencies\scenario_runner-v0.9.16\srunner\scenariomanager\scenarioatomics\atomic_behaviors.py", line 773, in __init__
+    if len(self._waypoints) != len(self._times):
+                               ^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+FAILED (errors=1)

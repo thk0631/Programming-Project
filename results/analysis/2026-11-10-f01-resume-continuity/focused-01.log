@@ -1,0 +1,65 @@
+test_current_depth_freshness_time_and_weak_risk_still_block (test_f01_resume_continuity.PolicyTests.test_current_depth_freshness_time_and_weak_risk_still_block) ... ok
+test_new_independent_unknown_or_intruding_candidate_still_blocks (test_f01_resume_continuity.PolicyTests.test_new_independent_unknown_or_intruding_candidate_still_blocks) ... ok
+test_released_loss_reacquisition_and_reentry (test_f01_resume_continuity.PolicyTests.test_released_loss_reacquisition_and_reentry) ... ok
+test_unreleased_visible_and_four_second_branches_unchanged (test_f01_resume_continuity.PolicyTests.test_unreleased_visible_and_four_second_branches_unchanged) ... ok
+test_cycle_exceeds_200ms_with_readback_and_ack_continues (test_f01_resume_continuity.TimingTests.test_cycle_exceeds_200ms_with_readback_and_ack_continues) ... ok
+test_diagnostic_scope_is_explicit (test_f01_resume_continuity.TimingTests.test_diagnostic_scope_is_explicit) ... ok
+test_missing_ack_has_own_finite_bound (test_f01_resume_continuity.TimingTests.test_missing_ack_has_own_finite_bound) ... ok
+test_no_reply_still_times_out (test_f01_resume_continuity.TimingTests.test_no_reply_still_times_out) ... FAIL
+test_stale_command_before_apply_rejected (test_f01_resume_continuity.TimingTests.test_stale_command_before_apply_rejected) ... ok
+test_stalled_cycle_and_wrong_readback_still_abort (test_f01_resume_continuity.TimingTests.test_stalled_cycle_and_wrong_readback_still_abort) ... ERROR
+test_strict_mode_keeps_cycle_deadline (test_f01_resume_continuity.TimingTests.test_strict_mode_keeps_cycle_deadline) ... Exception ignored in: <finalize object at 0x1ac20b75a80; dead>
+Traceback (most recent call last):
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 939, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] ?ㅻⅨ ?꾨줈?몄뒪媛 ?뚯씪???ъ슜 以묒씠湲??뚮Ц???꾨줈?몄뒪媛 ?≪꽭???????놁뒿?덈떎: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4215caf5-168b-4195-9bf7-32982608ef68}\\Temp\\tmptxvwlx7o\\boundary\\actuation-evaluation.jsonl'
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4215caf5-168b-4195-9bf7-32982608ef68}\\Temp\\tmptxvwlx7o\\ticks.jsonl' mode='x' encoding='utf8'>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:354: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{4215caf5-168b-4195-9bf7-32982608ef68}\\Temp\\tmptxvwlx7o\\boundary\\actuation-evaluation.jsonl' mode='x' encoding='utf8'>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+======================================================================
+ERROR: test_stalled_cycle_and_wrong_readback_still_abort (test_f01_resume_continuity.TimingTests.test_stalled_cycle_and_wrong_readback_still_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume_continuity.py", line 95, in test_stalled_cycle_and_wrong_readback_still_abort
+    h=self.harness();h.first_request();h.world.tick()
+      ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume_continuity.py", line 56, in harness
+    with patch.object(oldphase,'PhaseGuard',factory):h=oldphase.Harness()
+                                                       ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_scenario_phase.py", line 133, in __init__
+    self.session=ScenarioSession(self.binding.session_id,self.world,lambda:self.world,ROOT,self.out/'session',
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_session.py", line 113, in __init__
+    raise ValueError('Unique explicit scenario session required')
+ValueError: Unique explicit scenario session required
+
+======================================================================
+FAIL: test_no_reply_still_times_out (test_f01_resume_continuity.TimingTests.test_no_reply_still_times_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume_continuity.py", line 80, in test_no_reply_still_times_out
+    with self.assertRaises(Exception):h.first_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Exception not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.916s
+
+FAILED (failures=1, errors=1)

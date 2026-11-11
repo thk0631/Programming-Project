@@ -1,0 +1,239 @@
+{
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "branch": "main",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "git_history_index_branch_unchanged": true,
+  "current_status": " M AGENTS.md\n M CHATGPT_HANDOFF_V2.md\n M NEXT_ACTIONS.md\n M PROJECT.md\n M STATUS.md\n M docs/DECISIONS.md\n M docs/DEVELOPMENT_LOG.md\n M docs/M4_SYSTEM_INTEGRATION_2026-10-12.md\n M experiments/m3_crossing_yield/offline-demo.json\n M scripts/invoke_m4_live3_preparation.ps1\n M scripts/invoke_m4_scenario_session.ps1\n M scripts/m4_live3_delivery.py\n M scripts/m4_rpc_preparation.ps1\n M scripts/m4_scenario_dds_bootstrap.bash\n M scripts/prepare_m4_diagnostics.ps1\n M scripts/run_m4_scenario.py\n M scripts/run_m4_scenario_dds_environment.py\n M src/autonomy/adapters/scenario_actuation.py\n M src/autonomy/adapters/scenario_backend.py\n M src/autonomy/adapters/scenario_bridge.py\n M src/autonomy/adapters/scenario_crossing_scene.py\n M src/autonomy/adapters/scenario_dds.py\n M src/autonomy/adapters/scenario_detector_process.py\n M src/autonomy/adapters/scenario_diagnostic.py\n M src/autonomy/adapters/scenario_live3_authority.py\n M src/autonomy/adapters/scenario_live3_process.py\n M src/autonomy/adapters/scenario_live3_runtime.py\n M src/autonomy/adapters/scenario_phase.py\n M src/autonomy/adapters/scenario_ros2_node.py\n M src/autonomy/adapters/scenario_runtime.py\n M src/autonomy/adapters/scenario_sensors.py\n M src/autonomy/adapters/scenario_session.py\n M src/autonomy/adapters/scenario_termination.py\n M src/autonomy/m3_follow.py\n M src/autonomy/ros2_contract.py\n M src/autonomy/scenario_conflict.py\n M tests/check_m4_live3_entry.ps1\n M tests/check_m4_r74_pipeline.py\n M tests/test_scenario_crossing_recovery.py\n M tests/test_scenario_dds_environment.py\n M tests/test_scenario_functional_live3.py\n M tests/test_scenario_phase_dds.py\n?? config/scenarios/m4_approach_ego_route.json\n?? config/scenarios/m4_driving_ego_route.json\n?? config/scenarios/m4_intersection_approach.json\n?? config/scenarios/m4_intersection_conflict.json\n?? config/scenarios/m4_intersection_crossing.json\n?? config/scenarios/m4_intersection_driving.json\n?? config/scenarios/m4_intersection_ego_route.json\n?? config/scenarios/m4_local_depth_restart.json\n?? config/scenarios/m4_restart_observation.json\n?? config/scenarios/p1d_right_town02_candidate.json\n?? config/scenarios/remote_prepared_endpoint_20kmh_v1.json\n?? config/scenarios/remote_prepared_endpoint_low_speed_v1.json\n?? config/scenarios/remote_prepared_endpoint_v1.json\n?? config/scenarios/remote_prepared_turns_v1.json\n?? config/scenarios/remote_route_signal_v1.json\n?? docs/DEVELOPMENT_WORKFLOW_NOV2026.md\n?? docs/NOV2026_DELIVERY_PLAN.md\n?? docs/PROJECT_HANDOFF_2026-11-06.md\n?? docs/PROJECT_RESUME_2026-11-06.md\n?? docs/R85_PAUSE_VERIFICATION_2026-11-06.md\n?? src/autonomy/adapters/intersection_object_tracks.py\n?? src/autonomy/adapters/intersection_path_observations.py\n?? src/autonomy/adapters/intersection_surface_motion.py\n?? src/autonomy/adapters/restart_depth.py\n?? src/autonomy/adapters/restart_observations.py\n?? src/autonomy/adapters/scenario_approach_scene.py\n?? src/autonomy/adapters/scenario_driving_scene.py\n?? src/autonomy/adapters/scenario_endpoint_runtime.py\n?? src/autonomy/adapters/scenario_intersection_scene.py\n?? src/autonomy/adapters/scenario_restart_scene.py\n?? src/autonomy/adapters/scenario_turn_geometry.py\n?? src/autonomy/intersection_driving.py\n?? src/autonomy/scenario_approach.py\n?? src/autonomy/scenario_driving.py\n?? src/autonomy/scenario_endpoint.py\n?? src/autonomy/scenario_intersection.py\n?? src/autonomy/scenario_local_restart.py\n?? src/autonomy/scenario_restart.py\n?? src/autonomy/scenario_signal.py\n?? src/autonomy/scenario_turns.py\n?? tests/check_p1a_20kmh_entry.ps1\n?? tests/check_p1a_diagnostics_path.ps1\n?? tests/check_p1a_live_entry.ps1\n?? tests/fixtures/r85_first_signal_estimate.json\n?? tests/test_intersection_driving.py\n?? tests/test_intersection_driving_connection.py\n?? tests/test_intersection_driving_integration.py\n?? tests/test_intersection_signal_connection.py\n?? tests/test_phase_return_pre_rpc_deadline.py\n?? tests/test_r85_c03_boundaries.py\n?? tests/test_r85_c04_depth_diagnostics.py\n?? tests/test_r85_c06_depth_candidate.py\n?? tests/test_restart_lamp_interior.py\n?? tests/test_restart_observations.py\n?? tests/test_scenario_approach.py\n?? tests/test_scenario_approach_boundary.py\n?? tests/test_scenario_crossing_motion.py\n?? tests/test_scenario_endpoint_20kmh.py\n?? tests/test_scenario_endpoint_live_entry.py\n?? tests/test_scenario_intersection.py\n?? tests/test_scenario_local_restart.py\n?? tests/test_scenario_prepared_endpoint.py\n?? tests/test_scenario_restart.py\n?? tests/test_scenario_signal.py\n?? tests/test_scenario_turns.py\n",
+  "changed_existing_files": [
+    "src/autonomy/m3_follow.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_backend.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "src/autonomy/adapters/scenario_endpoint_runtime.py",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "CHATGPT_HANDOFF_V2.md",
+    "STATUS.md",
+    "NEXT_ACTIONS.md",
+    "docs/DEVELOPMENT_LOG.md",
+    "docs/DECISIONS.md"
+  ],
+  "new_files": [
+    "src/autonomy/scenario_turns.py",
+    "src/autonomy/adapters/scenario_turn_geometry.py",
+    "config/scenarios/remote_prepared_turns_v1.json",
+    "config/scenarios/p1d_right_town02_candidate.json",
+    "tests/test_scenario_turns.py"
+  ],
+  "selected_files": [
+    {
+      "path": "src/autonomy/m3_follow.py",
+      "before_sha256": "0bb66e734f7e84fcff7be74a6df6797d23101f6cac3d0a4eed69927579394ac5",
+      "after_sha256": "d9589c858007ee959f0ee85baecca603ffbcd9f8ba9a3f996ecceccc4938a442",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/ros2_contract.py",
+      "before_sha256": "fbeece198720907f0fa4248687a5a3cf1d92b3a70535fc2856c11477fe6adfc7",
+      "after_sha256": "1635aac548c93b2f5beed3727ad7155b943e56482355134c9b6edd66eba24e29",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/scenario_endpoint.py",
+      "before_sha256": "a15688881c1e6dccb1021a5648e7f27e55b22bc4f77d0a0a294dcdeae1d6d371",
+      "after_sha256": "a15688881c1e6dccb1021a5648e7f27e55b22bc4f77d0a0a294dcdeae1d6d371",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/scenario_signal.py",
+      "before_sha256": "e0dd7ce419c2c888123300150c5ea825fbfa0d92daf03411c1cdef931d137899",
+      "after_sha256": "e0dd7ce419c2c888123300150c5ea825fbfa0d92daf03411c1cdef931d137899",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/controller.py",
+      "before_sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+      "after_sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/m3_urban.py",
+      "before_sha256": "94a41dd9a0f896322ea70b673dc070719cdba2ba8c4e9763e0279d829b586966",
+      "after_sha256": "94a41dd9a0f896322ea70b673dc070719cdba2ba8c4e9763e0279d829b586966",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_bridge.py",
+      "before_sha256": "b749eb448a7e28c88ff2ad41725a79dd8763a6e95dd4b721b43b4e381fc8e168",
+      "after_sha256": "66f76ec6a88f4f2f687922ce54559b772bc1ecf3f75801a3d6d40ea839d98a1e",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_backend.py",
+      "before_sha256": "d0c653bfca89340f812c5c8f27ffcb2dc232779231d00fa3f7c25c253a3e9d44",
+      "after_sha256": "db7ba01f2c6e296f7b2970880fdc10d89716deaa5d205f07be495f2197889315",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_dds.py",
+      "before_sha256": "bee8371f0a3a9568a8e1a2162b9ea2ad8a94f59ccd8abb23bbf4105edf3580b2",
+      "after_sha256": "06a629a86deba495021f9f18ebc6d6e9f4edfefb3e69a5a24e724fbca39f759f",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_session.py",
+      "before_sha256": "e6a969a493813c5d421a76a52546a5c6926f1836d2f5567bdaf0a32a4edbba58",
+      "after_sha256": "94ad2c2e34be8716e4b50db252a0ed020a178f28ff09a6ed6b99a9ba746492be",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_sensors.py",
+      "before_sha256": "59e3165679d6e7d5163235a81009f65c56edc058f3b4710a045df01b682a5344",
+      "after_sha256": "59e3165679d6e7d5163235a81009f65c56edc058f3b4710a045df01b682a5344",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_endpoint_runtime.py",
+      "before_sha256": "112378f7a709596df569f7b462567fbfe9e38672a061cfbb92ec78b676b0eac3",
+      "after_sha256": "0966977d5d7abb5cc1650a99e0c470e95ce875f853c713e349860ba4275fc198",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_actuation.py",
+      "before_sha256": "b96c82d26cbab085a07c6ef0d5b1c8bb8fc19b8f0e3aeb1f1bb5b0db3119305c",
+      "after_sha256": "15e1f4d5bb3b1e7ab62a0a1b740e81d46f8637e8c8354802dcd134d1134c03ee",
+      "unchanged": false,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_phase.py",
+      "before_sha256": "e56cfe71e84eca7db056d95a96dbae40a224f16e5532d063b31548abb5ac2dcd",
+      "after_sha256": "e56cfe71e84eca7db056d95a96dbae40a224f16e5532d063b31548abb5ac2dcd",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_runtime.py",
+      "before_sha256": "fa472c25e9e0d3810c1dc4b8f365248f20e81ec87128f1c74205c22d3e3b27e2",
+      "after_sha256": "fa472c25e9e0d3810c1dc4b8f365248f20e81ec87128f1c74205c22d3e3b27e2",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_live3_authority.py",
+      "before_sha256": "3af985319f50f1427cb2539149084c0bb3dad9cede108c0f46950a2d91d77b79",
+      "after_sha256": "3af985319f50f1427cb2539149084c0bb3dad9cede108c0f46950a2d91d77b79",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "before_sha256": "384248a6a1e4b4bacee86f9f4494c235c29abf153634e307fb1c4d7e506cf058",
+      "after_sha256": "531ff9a29576887a93724ae214d8e241f42eff797888ec9f1bdc79f57530f931",
+      "unchanged": false,
+      "prior_body_preserved": true
+    },
+    {
+      "path": "STATUS.md",
+      "before_sha256": "12fdbf01d4cc54102126bae005a4e36177d8b642ba38dc5808077ec361a51919",
+      "after_sha256": "78b2cd400f610abbcd16150699db21a79aeab68f42f7c31c6bfee0cf2ccbf9be",
+      "unchanged": false,
+      "prior_body_preserved": true
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "before_sha256": "bdcf87023265146aa23a91ffbd1ac918b4997a09391677a027d86f38d82211f9",
+      "after_sha256": "2c2f83ba188fbcdb1e6d73d688a326025b625687bb125559b701224e376e9401",
+      "unchanged": false,
+      "prior_body_preserved": true
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "before_sha256": "ba9aab94c501da647f5d5ecc11d52ce9776dd18521b9e80cd7d9eb1bcde6c66c",
+      "after_sha256": "1ed331f12670186e06f24d2b89bd8602a6987ad91bb4fe99f2d8537157f0210b",
+      "unchanged": false,
+      "prior_body_preserved": true
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "before_sha256": "79a5bdf30fcb6ba004bb6cf5eff85dc49336d1a90cd0554fe8346e33e0a629bb",
+      "after_sha256": "2007c7c66157070b04dfe66ad396d8aff1711d47cb41d1da34014b0614a615b9",
+      "unchanged": false,
+      "prior_body_preserved": true
+    },
+    {
+      "path": "config/m3_urban_town02_candidate.json",
+      "before_sha256": "7beb92d3d49cf670db1dd79256948fea7b29efb68f130e09af1647dc9e7e2a91",
+      "after_sha256": "7beb92d3d49cf670db1dd79256948fea7b29efb68f130e09af1647dc9e7e2a91",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "config/scenarios/remote_prepared_endpoint_v1.json",
+      "before_sha256": "598e6cda43d06d039b121b4c94c6abe97fbf641b03acba5d1f9b1ec5639131d0",
+      "after_sha256": "598e6cda43d06d039b121b4c94c6abe97fbf641b03acba5d1f9b1ec5639131d0",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "config/scenarios/remote_route_signal_v1.json",
+      "before_sha256": "a873dca12b1844c65ee7276178b33124964df82b52576a4cb97f99f716c986ec",
+      "after_sha256": "a873dca12b1844c65ee7276178b33124964df82b52576a4cb97f99f716c986ec",
+      "unchanged": true,
+      "prior_body_preserved": null
+    },
+    {
+      "path": "src/autonomy/scenario_turns.py",
+      "new": true,
+      "sha256": "477be4bbbf4d150537e3ef1baafee28a41dc3d1b03a7fed99687b8809e2fa7b9"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_turn_geometry.py",
+      "new": true,
+      "sha256": "dce0d47dfa05b89f0d9f158e171fc55ccb9b591883695cc644e246d936fa03a6"
+    },
+    {
+      "path": "config/scenarios/remote_prepared_turns_v1.json",
+      "new": true,
+      "sha256": "7877387c8009db88b31216204e68709b38f6b5adcc7d011a6eba97d86376393c"
+    },
+    {
+      "path": "config/scenarios/p1d_right_town02_candidate.json",
+      "new": true,
+      "sha256": "f67784a20f74518c092b6281aa49f70e87f0e24a1bfd737a3b3e325ed04fc98d"
+    },
+    {
+      "path": "tests/test_scenario_turns.py",
+      "new": true,
+      "sha256": "9f3e66cfe357aca53c3684a33e6e6046358309159461b3dac5b0471d9a032f73"
+    }
+  ],
+  "protected_unchanged": [
+    "src/autonomy/controller.py",
+    "src/autonomy/m3_urban.py",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/scenario_endpoint.py",
+    "src/autonomy/scenario_signal.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "config/m3_urban_town02_candidate.json",
+    "config/scenarios/remote_prepared_endpoint_v1.json",
+    "config/scenarios/remote_route_signal_v1.json"
+  ],
+  "actual_resources_started": 0,
+  "actual_approval_created": false
+}

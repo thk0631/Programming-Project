@@ -1,0 +1,19 @@
+test_01_official_factories_reach_first_remote_request (test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request) ... 
+  test_01_official_factories_reach_first_remote_request (test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request) (moving=True) ... FAIL
+
+======================================================================
+FAIL: test_01_official_factories_reach_first_remote_request (test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request) (moving=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1ae_sensor_flow.py", line 212, in test_01_official_factories_reach_first_remote_request
+    self.assert_running(r);self.assertEqual(1,r.boundary.normal_requests)
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1ae_sensor_flow.py", line 190, in assert_running
+    def assert_running(self,r):self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:CROSSING_RELEASE_CONDITION_NOT_MET', 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 0.0} is not None : {'reason': 'SAFETY_ABORT:RuntimeError:CROSSING_RELEASE_CONDITION_NOT_MET', 'clock': {'timestamp_s': 2.15, 'frame': 43}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 0.0}
+
+----------------------------------------------------------------------
+Ran 1 test in 3.975s
+
+FAILED (failures=1)

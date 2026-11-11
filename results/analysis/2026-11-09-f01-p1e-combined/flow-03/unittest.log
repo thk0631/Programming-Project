@@ -1,0 +1,14 @@
+test_follow_restart_then_person_hold_and_termination (test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination) ... FAIL
+
+======================================================================
+FAIL: test_follow_restart_then_person_hold_and_termination (test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_p1e_combined.py", line 66, in test_follow_restart_then_person_hold_and_termination
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:ValueError:invalid observation timing detail', 'clock': {'timestamp_s': 1.1, 'frame': 22}, 'follow_active_start': None, 'elapsed_follow_s': None} is not None : {'reason': 'SAFETY_ABORT:ValueError:invalid observation timing detail', 'clock': {'timestamp_s': 1.1, 'frame': 22}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.255s
+
+FAILED (failures=1)

@@ -1,0 +1,108 @@
+{
+  "status": "P1C_NATURAL_PHASE_GATE_OFFLINE_CONNECTED",
+  "actual": "NOT_RUN",
+  "python_unique": 9,
+  "python_method_executions": 13,
+  "python_repeats": 4,
+  "first_attempt": {
+    "pass_methods": 6,
+    "error_methods": 3,
+    "error_subcases": 7,
+    "reason": "temporary log lifetime",
+    "log": "test-01.log"
+  },
+  "powershell_unique": 3,
+  "final_entry": "final-entry-verification.json",
+  "changed": [
+    "src/autonomy/scenario_signal_trial.py",
+    "src/autonomy/adapters/scenario_signal_trial.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_phase_runtime.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "config/scenarios/remote_route_signal_live10_v1.json",
+    "scripts/invoke_m4_scenario_session.ps1",
+    "tests/test_scenario_signal_live_entry.py"
+  ],
+  "before_hashes": {
+    "src/autonomy/scenario_signal_trial.py": "7a8732ad879790d17fd1a1a769ab6a213d397d18b5f2530165032f255cc400e8",
+    "src/autonomy/adapters/scenario_signal_trial.py": "69378e49824130d5a062d78705f351f68d1bb31c71fc3d5c40898993cb6ff49c",
+    "src/autonomy/adapters/scenario_runtime.py": "5b0fd0ef07f3ca94af9baeabfc198ecccf49f6e64b880487f64ee85a37975782",
+    "src/autonomy/adapters/scenario_phase_runtime.py": "cb365f045d81eebee669a91af8de91950ce00924a1ada13bba58b830fe7aad44",
+    "src/autonomy/adapters/scenario_live3_authority.py": "808d5cfd220ba9a60cf96897dd041028eb76e7b7c76ccb6e69d0df722567ce8e",
+    "config/scenarios/remote_route_signal_live10_v1.json": "16f85377bf29fda7c85c6e0737a649c95c0cd6940a2788210c6894b2833bafee",
+    "scripts/invoke_m4_scenario_session.ps1": "ea9c834fd4c36885e16a0e0494fe724229d1dc9e7a6213d546b1e8c8f4b0b32d",
+    "tests/test_scenario_signal_live_entry.py": "08476e1cbe05dcd13e109a22d37003d7ecccc9d50b748e6739dcabda425bf3c1"
+  },
+  "after_hashes": {
+    "src/autonomy/scenario_signal_trial.py": "3098bf0ddbd55ac40ad389cfe4bd00b94d3adf14057937009343072ade687029",
+    "src/autonomy/adapters/scenario_signal_trial.py": "1a5ee01970250c84503b8d81f9c2293b4d9290d9f89317dc5ac13956aea764ea",
+    "src/autonomy/adapters/scenario_runtime.py": "a38e355410d5e3a0cdfad11f1475057f8bbbb744b368c7eb9bf0e67375416c0f",
+    "src/autonomy/adapters/scenario_phase_runtime.py": "a357e1047916d9dca9745f5d7ccc697c1ee41b2b0f85018b039491cf7850dedb",
+    "src/autonomy/adapters/scenario_live3_authority.py": "4709795d710f0524773db64553b31a2960df40c25a268294f8f26d8782011011",
+    "config/scenarios/remote_route_signal_live10_v1.json": "44b27cc5fab88d7f15998891d9574d7ed4413ffc11c17cc76742e21003b5b384",
+    "scripts/invoke_m4_scenario_session.ps1": "cdcd61104eae287b0381762615345312ffc10f8d6b0d98e84da0c6909ffb8556",
+    "tests/test_scenario_signal_live_entry.py": "8ddae22c662e80d2f965c0ff64a1a31e961c1d31e6bca1a90d25b747340b171b"
+  },
+  "protected_hashes": {
+    "src/autonomy/adapters/scenario_phase.py": "3b82ebe0bfb611c60f5b689cda7acccf8d096c9344879548a994f63e58d7d0e0",
+    "src/autonomy/controller.py": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+    "src/autonomy/adapters/scenario_sensors.py": "6d1c4d8fb237d186f8275e667059633b4744504aca908c36ccef2452bb45631e",
+    "src/autonomy/adapters/scenario_session.py": "4f62cb5d7fe1f0251f1926d2bec0d54111b42c903549c15eb29b78304bb88b20",
+    "src/autonomy/adapters/scenario_dds.py": "789fe3624bda013592da689a8505df29377a8789316fb13789d564f59992438a",
+    "src/autonomy/adapters/scenario_ros2_node.py": "856d94edd2731bab71ada62c621ec7fca39103b7c194aa11b8a9f1263151dc6d",
+    "config/scenarios/remote_prepared_endpoint_low_speed_v1.json": "6e4ba0a96b3b2f50401dd5d08a52aa2bbb336e7a0f46277a14de7ec8855f5e7b",
+    "config/scenarios/remote_straight_moving_lead_live10_v1.json": "be5bfd024408a21e1d4f5710f05e34d0912c465222c22e28070323eb6d1adfaa"
+  },
+  "source_manifest_sha256": "7e3fe22885c8f7f1eba552ce41ec2963839230bfbb07a31b9d6201f7be17eee9",
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "branch": "main",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "git_status_expected_addition": [
+    " M src/autonomy/adapters/scenario_phase_runtime.py"
+  ],
+  "existing_status_preserved": true,
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "f739f1f6c729a4fde77a072ccec32497a8e67b32bad87bb744c18e26f78cd516",
+      "after_sha256": "087c94d7c0d5042884b369eefea098b465c7064d1d3ae810ef60889cfcb103d1",
+      "historical_body_preserved": true
+    },
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "before_sha256": "15f4558893fbb74590003be208ce1cb278e4c03b7b7648b361cb27d732407cb0",
+      "after_sha256": "385d3cbfc64b9ed10dc5370b093315450d19e8be2d8ee31756f1de846598b6a3",
+      "historical_body_preserved": true
+    },
+    {
+      "path": "STATUS.md",
+      "before_sha256": "09e0f849fbbb7120281d7f05a9efd23d3d38ffad58efeab1a9abb705ae9b176c",
+      "after_sha256": "2e363b9b662798bf5518e07c59ac98e18dd2a3836deb25bc90ed8b1922776c85",
+      "historical_body_preserved": true
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "before_sha256": "697916fc3d313464a39a1cf9713cd9a11735f287e006a7b406dd0c6aa02a4a6a",
+      "after_sha256": "10ca2f60501e410f739019350f4fb51f04e00322d13ec69a3b294654ebcfc29d",
+      "historical_body_preserved": true
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "before_sha256": "84d53f5a1657631a6f672b2d20a361a6230563691b1a45b9ac3f81d8ec3bcc28",
+      "after_sha256": "d68cefb94d5cfee00c1042bc7044798ed49a122e38ea1a97884e2919398e3afb",
+      "historical_body_preserved": true
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "before_sha256": "fb1a9a728218d86a543cf49f60b29661e90ae3757134ce1567561217ca1befd1",
+      "after_sha256": "81f6230d6fc14b0789edd4dcc590d75ee76a37abdd6a3e3856a2ef09bb187bb1",
+      "historical_body_preserved": true
+    }
+  ],
+  "run_id": "m4sr-live3-0cf2c84881aa4f2b8dd9595c5392970a",
+  "claims": 0,
+  "new_execution_approval": false,
+  "actual_resources": 0,
+  "git_mutations": 0,
+  "zip": 0
+}

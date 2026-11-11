@@ -1,0 +1,231 @@
+{
+  "status": "FAIL",
+  "actual": "NOT_RUN",
+  "carla": "NOT_RUN",
+  "ros2_dds": "NOT_RUN",
+  "invocations": 1,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+  "argv": [
+    "results/analysis/2026-11-07-p0-tick-return-patch/run_focused.py",
+    "before-patch"
+  ],
+  "modules": [
+    "test_phase_return_pre_rpc_deadline"
+  ],
+  "tests_run": 6,
+  "unique_tests": 6,
+  "duplicate_tests": 0,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 3,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "elapsed_s": 0.3280000000004293,
+  "blocked_external_attempts": [],
+  "results": [
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_199ms_normal_return_allows_snapshot",
+      "status": "PASS",
+      "elapsed_s": 0.015000000000327418,
+      "reason": null
+    },
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_201ms_without_prior_guard_fault_must_not_read_world",
+      "status": "FAIL",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_401ms_prior_abort_timeout_must_not_read_world",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_exact_200ms_remains_allowed",
+      "status": "PASS",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_unissued_native_return_cannot_be_receipted",
+      "status": "FAIL",
+      "elapsed_s": 0.0,
+      "reason": null
+    },
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_wrong_port_is_not_return_proof",
+      "status": "FAIL",
+      "elapsed_s": 0.0,
+      "reason": null
+    }
+  ],
+  "errors": [],
+  "failures": [
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_201ms_without_prior_guard_fault_must_not_read_world",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-07-p0-tick-return-patch\\intake\\tests\\test_phase_return_pre_rpc_deadline.py\", line 67, in test_201ms_without_prior_guard_fault_must_not_read_world\n    self.assertEqual((0,0),(world.queries,boundary.queries))\nAssertionError: Tuples differ: (0, 0) != (1, 1)\n\nFirst differing element 0:\n0\n1\n\n- (0, 0)\n+ (1, 1)\n"
+    },
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_unissued_native_return_cannot_be_receipted",
+      "traceback": "RuntimeError: TICK_RETURN_MISMATCH\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-07-p0-tick-return-patch\\intake\\tests\\test_phase_return_pre_rpc_deadline.py\", line 89, in test_unissued_native_return_cannot_be_receipted\n    with self.assertRaisesRegex(RuntimeError,'CYCLE_DEADLINE'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"CYCLE_DEADLINE\" does not match \"TICK_RETURN_MISMATCH\"\n"
+    },
+    {
+      "id": "test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_wrong_port_is_not_return_proof",
+      "traceback": "RuntimeError: TICK_RETURN_MISMATCH\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-07-p0-tick-return-patch\\intake\\tests\\test_phase_return_pre_rpc_deadline.py\", line 97, in test_wrong_port_is_not_return_proof\n    with self.assertRaisesRegex(RuntimeError,'CYCLE_DEADLINE'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"CYCLE_DEADLINE\" does not match \"TICK_RETURN_MISMATCH\"\n"
+    }
+  ],
+  "source_and_input_reads": [
+    {
+      "path": "results/analysis/2026-11-07-p0-tick-return-patch/intake/tests/test_phase_return_pre_rpc_deadline.py",
+      "sha256": "f9820f94e64096dd9d23a42714e17e10173a37d881013df024d5b2252c4a0921"
+    },
+    {
+      "path": "src/autonomy/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "aa73187fd0275d38d08bcb4903ca187d8f00536d3b1870a781fec79744ded036"
+    },
+    {
+      "path": "src/autonomy/__pycache__/behavior.cpython-312.pyc",
+      "sha256": "52078c373ddfb913826f91d1b7340e80a722797a363d27d3877b305e2fd365a6"
+    },
+    {
+      "path": "src/autonomy/__pycache__/controller.cpython-312.pyc",
+      "sha256": "f4ca7dd8bf09d7c722c308d7f46f2d6a261551fcf81c970a97f734c36aafacea"
+    },
+    {
+      "path": "src/autonomy/__pycache__/crossing_yield.cpython-312.pyc",
+      "sha256": "9938e6a7dfd0a5dc305b322b20f9981421c4c86b1433f1bc25e4c24d82c86c41"
+    },
+    {
+      "path": "src/autonomy/__pycache__/intersection_driving.cpython-312.pyc",
+      "sha256": "d8b40c9acb7ad1d2639b850cedf3e35d1d1a72964da228d9c8e4b90d3afd9ccf"
+    },
+    {
+      "path": "src/autonomy/__pycache__/localization.cpython-312.pyc",
+      "sha256": "95b336da5f0b2dde008ab40e76a468c3be8ed28f54b832c708182e3ad21da2b1"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m2_entry.cpython-312.pyc",
+      "sha256": "90ea84c50becdaec88d5cfaafe8a13f6a666af96110e2ca636bf673dd6f915b0"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m2_readiness.cpython-312.pyc",
+      "sha256": "1c6806544798ec125a9214a72640d6bea4aa74a03100e55e0f3db20ddc2d1c75"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_follow.cpython-312.pyc",
+      "sha256": "cbd7ab37cf5c18a716f6bfd9807a4181940387bde47292f7a7991f8f64bb1925"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_gap.cpython-312.pyc",
+      "sha256": "c0dbe6eade68827be8ba659007dd5669b219809654a6292f109ff406f756a5a3"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_radar_camera.cpython-312.pyc",
+      "sha256": "9e37db555d074023eecfaa94735e0d3d986beaef3cac89653319d6170da2393a"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_radar_startup.cpython-312.pyc",
+      "sha256": "3e0dba9be477472c4e81a1dd27848a2afe4de5be5eacc0645e6b5af6119fb718"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_raw.cpython-312.pyc",
+      "sha256": "0805af9dcbf8a78096f3b21e1e2bfbb46261b1a16ad6b0cfea73437c3556ee22"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_sensor_lead.cpython-312.pyc",
+      "sha256": "a6a6eeb259cd7f2bd84ce68f4299b9dab780fefea9ad2ab37dee1d41bab45e84"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_shadow_collector.cpython-312.pyc",
+      "sha256": "f884e6db87ff83456ad6416fc3253b52c0c862c96b89c8c6a39f7643ecf50aad"
+    },
+    {
+      "path": "src/autonomy/__pycache__/m3_world.cpython-312.pyc",
+      "sha256": "2695c8346863cdc7c21c5cab9504f49310fe71d2ba7be43361c75d5dc9a78144"
+    },
+    {
+      "path": "src/autonomy/__pycache__/ros2_contract.cpython-312.pyc",
+      "sha256": "641909e7786a6c72fafe770a07e8c15976acff641abb6849150ca2f6173fb6ec"
+    },
+    {
+      "path": "src/autonomy/__pycache__/route.cpython-312.pyc",
+      "sha256": "624e0168df839d9786925da49a144334c727d756de8523280b8903fa93366d8b"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_approach.cpython-312.pyc",
+      "sha256": "e2889592ab967dc7ed507e235fde9e19d16fc7ec93acd0fe468d60d12c81510b"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_conflict.cpython-312.pyc",
+      "sha256": "86f284c7aafbd32574aee3b6756b71590240eb3fff467ceb750762dcc82ad7a7"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_continuity.cpython-312.pyc",
+      "sha256": "b618f05d9325a698971b34adc9410c9b199ad56591e4541a1fe1ebc0c9117237"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_driving.cpython-312.pyc",
+      "sha256": "ceda48bda4543fc2c1a7cd8659d3e31692cadb60206c986f7ef08b232fd3d215"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_intersection.cpython-312.pyc",
+      "sha256": "4c1e56bb9420182435992091efca5eb53cfb346a9a53da66f5032d8c9567e2f5"
+    },
+    {
+      "path": "src/autonomy/__pycache__/scenario_local_restart.cpython-312.pyc",
+      "sha256": "2d87429c4e1e4681d5ccba4a797b289f4cf0a8263c5f3f881449196bd1654e89"
+    },
+    {
+      "path": "src/autonomy/__pycache__/sensor_contract.cpython-312.pyc",
+      "sha256": "8e3083c4c98d63522947d8d815f07bac26743cb270ff7446254c63dc51f129aa"
+    },
+    {
+      "path": "src/autonomy/__pycache__/sensor_coordinates.cpython-312.pyc",
+      "sha256": "e479de50ee66e6da0ef1f2c645f618269a1903779d0600095f955e4e012d5840"
+    },
+    {
+      "path": "src/autonomy/__pycache__/shadow_metrics.cpython-312.pyc",
+      "sha256": "31a29a4ab040e8285b1ac6cb5724a6d8110a6180fbf4243dd09c890d18f5b862"
+    },
+    {
+      "path": "src/autonomy/__pycache__/shadow_robustness.cpython-312.pyc",
+      "sha256": "fb7b57c5682935711f536592999a35abc88bac46a24200aa6a4c683e7b1ee094"
+    },
+    {
+      "path": "src/autonomy/__pycache__/throttle_damping.cpython-312.pyc",
+      "sha256": "5cc91fe34a86978dadb8494652aad7b3685f3a714e101f443c5d386e2259d13d"
+    },
+    {
+      "path": "src/autonomy/__pycache__/types.cpython-312.pyc",
+      "sha256": "eb0742ff5f3e4b76716de9685c24cb17ef42e0af3c752c1ca9c549a762aa3382"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "53392ead4032eb6475ac6ead71d3b3593c9d8c1f8dba5eb8eb4bc9ef1e445827"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_backend.cpython-312.pyc",
+      "sha256": "81a212653ca5bc7b1136a8e251edc273f954394a266f45c4b0b55fb950bddc26"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_bridge.cpython-312.pyc",
+      "sha256": "bb7b0744721125bb5df91ac7c1771a2c726701ca6eebe3e9b9eb692eefa91f09"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_dds.cpython-312.pyc",
+      "sha256": "06bf07528bf3a7e626c53f857d99c6e7324389ebfef1ef6f708c08ba3d34ed56"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_live3_authority.cpython-312.pyc",
+      "sha256": "a14faf4019a09489736aebd45276f97c05a3624cfabbabec429cebdbd6e43867"
+    },
+    {
+      "path": "src/autonomy/adapters/__pycache__/scenario_phase.cpython-312.pyc",
+      "sha256": "caaa6b47b3943f2aa2974e29140e10fd91fab2d04f9c0ccf03a0347e73df575a"
+    }
+  ]
+}

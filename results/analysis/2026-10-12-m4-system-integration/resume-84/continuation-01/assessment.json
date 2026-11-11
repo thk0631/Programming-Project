@@ -1,0 +1,20 @@
+{
+  "status": "SENSOR_PRODUCER_IMPLEMENTED_ACTUAL_RESTART_BLOCKED",
+  "new_actual": "NOT_RUN",
+  "stored_rgb_frames": 242,
+  "red": 241,
+  "unknown": 1,
+  "green": 0,
+  "clear": 0,
+  "unique_tests": 8,
+  "final_pass": 8,
+  "actual_runs": 0,
+  "source_changes": [
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/restart_observations.py",
+    "config/scenarios/m4_restart_observation.json",
+    "tests/test_restart_observations.py"
+  ],
+  "existing_r84_candidate_unchanged": true,
+  "code_changed_during_actual": "NOT_APPLICABLE_NO_ACTUAL"
+}

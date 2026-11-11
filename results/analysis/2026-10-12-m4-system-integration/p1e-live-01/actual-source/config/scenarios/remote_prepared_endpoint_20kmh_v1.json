@@ -1,0 +1,38 @@
+{
+  "profile": "remote_prepared_endpoint_20kmh_v1",
+  "default_enabled": false,
+  "actual_enabled": true,
+  "map": "Town02",
+  "coordinate_system": "project right-handed; CARLA y/yaw negated",
+  "dt_s": 0.05,
+  "route_id": "town02_road12_endpoint_60m_20kmh_v1",
+  "route_file": "config/m1_route.json",
+  "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+  "first_point": 0,
+  "last_point": 30,
+  "stationary_actor_point": 40,
+  "road_id": 12,
+  "lane_id": -1,
+  "requested_speed_mps": 5.555555555555555,
+  "wheelbase_m": 2.86046875,
+  "max_steer_rad": 1.2217303432379762,
+  "position_tolerance_m": 0.5,
+  "stop_speed_mps": 0.2,
+  "stop_hold_s": 1.0,
+  "window_s": 60.0,
+  "lead_sensor_scope": "DISABLED_CLOSED_PREPARED_SCENE_NOT_FREE_SPACE",
+  "actor_policy": "SR_OWNED_STATIONARY_MONITOR_BEYOND_ENDPOINT",
+  "minimum_actor_gap_m": 2.0,
+  "owners": {
+    "world": "scenario_runner",
+    "vehicles": "scenario_runner",
+    "tick": "scenario_runner",
+    "sensors": "project_sensor_adapter"
+  },
+  "speed_caution_kmh": 25.0,
+  "cruise_band_kmh": [
+    19.0,
+    21.0
+  ],
+  "cruise_hold_s": 3.0
+}

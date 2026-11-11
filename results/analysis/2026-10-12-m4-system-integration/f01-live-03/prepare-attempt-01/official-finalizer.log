@@ -1,0 +1,33 @@
+{
+  "run_id": "m4sr-live3-5cf38f461dac4398b312085fe799a319",
+  "status": "NOT_PASSED",
+  "checks": {
+    "runtime_complete": false,
+    "terminal": false,
+    "cycles": false,
+    "step_consume_ack": false,
+    "core_closed": false,
+    "detector_closed": true,
+    "world_restored": true,
+    "actors_removed": true,
+    "weather": true,
+    "runner_closed": false,
+    "server_closed": true,
+    "supervisor": false,
+    "resources": true,
+    "approved_motion_scope": false,
+    "pre_drive_brake": false,
+    "collision_cleanup": true,
+    "actor_preparation": false,
+    "project_sensors_clean": true,
+    "f01_risk_stop_hold_loss": false
+  },
+  "scope": "F01_LOW_SPEED_PEDESTRIAN_STOP_HOLD; no restart or M4 completion",
+  "ros2_in_control_path": true,
+  "windows_restore": "SEPARATE_READBACK_REQUIRED",
+  "wsl_restore": "SEPARATE_FINAL_STATE_REQUIRED",
+  "evidence_sha256": {
+    "results\\m4\\m4sr-live3-5cf38f461dac4398b312085fe799a319\\result.json": "5b5d8c29e97b91e1210f01acd4739ec5e03704b32f373d75c49b020abb390216",
+    "results\\m4\\m4sr-live3-5cf38f461dac4398b312085fe799a319-checks\\supervisor-result.json": "2d4dc41b65ea589fe21031c791bfc18a1e9f9c70a93ae66de0d087f3784af271"
+  }
+}

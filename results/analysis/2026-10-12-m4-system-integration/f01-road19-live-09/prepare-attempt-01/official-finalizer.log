@@ -1,0 +1,2593 @@
+{
+  "run_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+  "status": "DEBUG_OBSERVATION_COMPLETED",
+  "formal_pass": false,
+  "m4_complete": false,
+  "observation": {
+    "policy": {
+      "version": "diagnostic_observe_v1",
+      "window_s": 60.0,
+      "preparation_s": 5.0,
+      "violations": "RECORD_CONTINUE",
+      "user_stop": "debug-stop.json"
+    },
+    "run_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+    "state": "ENDING",
+    "clock": {
+      "timestamp_s": 291.0328106917441,
+      "frame": 118278
+    },
+    "remaining_sim_s": 33.39999960362911,
+    "normal_requests": 506,
+    "normal_readbacks": 506,
+    "observation_ticks": 0,
+    "control_fault": null,
+    "remote_cleanup": null,
+    "diagnostics": {
+      "F01_NPC_ROAD_RELATIVE_GEOMETRY": {
+        "count": 534,
+        "first": {
+          "clock": {
+            "timestamp_s": 264.4328102953732,
+            "frame": 117746
+          },
+          "values": {
+            "state": "ROAD_REFERENCE_VALID",
+            "bbox_bottom_height_m": 0.34694045782089233,
+            "ground_contact": "NOT_MEASURED",
+            "road": {
+              "road_id": 19,
+              "lane_id": -3,
+              "is_junction": false,
+              "position_m": [
+                99.65806579589844,
+                310.8472900390625,
+                0.0
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "bbox_bottom_height_m": 0.34694045782089233
+            }
+          }
+        },
+        "last": {
+          "clock": {
+            "timestamp_s": 291.1328106932342,
+            "frame": 118280
+          },
+          "values": {
+            "state": "ROAD_REFERENCE_VALID",
+            "bbox_bottom_height_m": 0.3457875847816467,
+            "ground_contact": "NOT_MEASURED",
+            "road": {
+              "road_id": 19,
+              "lane_id": 3,
+              "is_junction": false,
+              "position_m": [
+                99.67274475097656,
+                298.247314453125,
+                0.0
+              ],
+              "normal": [
+                2.449293457540128e-16,
+                8.303604960797783e-20,
+                1.0
+              ],
+              "bbox_bottom_height_m": 0.3457875847816467
+            }
+          }
+        },
+        "transitions": 0
+      }
+    },
+    "npc": {
+      "started": true,
+      "stopped": true,
+      "distance_m": 11.47259593909881
+    },
+    "confirmed_control": {
+      "clock": {
+        "timestamp_s": 291.0328106917441,
+        "frame": 118278
+      },
+      "readback_clock": {
+        "timestamp_s": 291.08281069248915,
+        "frame": 118279
+      },
+      "base_target_mps": 5.555555555555555,
+      "final_target_mps": 0.0,
+      "reason": "pedestrian_yield_hold",
+      "held": true,
+      "proposal": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 291.0328106917441,
+          "frame": 118278,
+          "valid": true
+        }
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "features": {
+        "crossing": {
+          "status": "UNKNOWN",
+          "reason": "CLEARANCE_NOT_PROVEN",
+          "objects": 0
+        },
+        "pedestrian": {
+          "status": "UNKNOWN",
+          "reason": "CLEARANCE_NOT_PROVEN",
+          "objects": 0
+        }
+      },
+      "state": "HOLD",
+      "released": false,
+      "waiting_reason": "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN",
+      "measurement_reason": "ALL_PERSON_PATH_ENVELOPES_OBSERVED",
+      "path_departure": {
+        "reason": "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN",
+        "tracks": [
+          {
+            "id": 1,
+            "first_frame": 117847,
+            "last_frame": 118278,
+            "bbox": [
+              377.7779541015625,
+              363.58428955078125,
+              393.70025634765625,
+              420.08233642578125
+            ],
+            "last": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "samples": 253,
+            "anchor": 6.366989028328184,
+            "nonclosing": true,
+            "safe_since": 287.73281064257026,
+            "unknown": false,
+            "trend_mps": 0.016859376501804666,
+            "last_safe_frame": 118278,
+            "last_safe_evidence": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "association_count": 1,
+            "last_seen_s": 291.0328106917441,
+            "current_measurement_valid": true,
+            "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "present": true,
+            "reachability": {
+              "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+              "age_s": 0.0,
+              "radius_m": null,
+              "envelope": null,
+              "bound_mps": null
+            },
+            "lateral_reachable_region_observed": false,
+            "reachable_path_separated": false,
+            "path_region_s_m": [
+              40.8542747806354,
+              46.95593437759883
+            ],
+            "current_space_frame": 118278,
+            "current_space_observed": true,
+            "last_safety_proven": true,
+            "state": "CURRENT_OBSERVED",
+            "blocking": false,
+            "position_semantics": "LAST_VALID_MEASUREMENT",
+            "static_position_assumption_eligible": true,
+            "reachable_policy_blocking": false,
+            "last_safe_time_s": 291.0328106917441,
+            "last_measured_s": 291.0328106917441,
+            "last_valid_frame": 118278,
+            "last_valid_sensor_hashes": {
+              "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+              "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+            },
+            "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+            "last_valid_gap_m": 5.458903029006385,
+            "last_valid_confidence": 0.7469301819801331,
+            "last_valid_depth_m": 21.355124496940718
+          },
+          {
+            "id": 2,
+            "first_frame": 117855,
+            "last_frame": 118278,
+            "bbox": [
+              377.7779541015625,
+              363.58428955078125,
+              393.70025634765625,
+              420.08233642578125
+            ],
+            "last": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "samples": 245,
+            "anchor": 6.838005783097058,
+            "nonclosing": true,
+            "safe_since": 287.73281064257026,
+            "unknown": false,
+            "trend_mps": 0.016859376501804666,
+            "last_safe_frame": 118278,
+            "last_safe_evidence": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "association_count": 1,
+            "last_seen_s": 291.0328106917441,
+            "current_measurement_valid": true,
+            "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "present": true,
+            "reachability": {
+              "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+              "age_s": 0.0,
+              "radius_m": null,
+              "envelope": null,
+              "bound_mps": null
+            },
+            "lateral_reachable_region_observed": false,
+            "reachable_path_separated": false,
+            "path_region_s_m": [
+              40.8542747806354,
+              46.95593437759883
+            ],
+            "current_space_frame": 118278,
+            "current_space_observed": true,
+            "last_safety_proven": true,
+            "state": "CURRENT_OBSERVED",
+            "blocking": false,
+            "position_semantics": "LAST_VALID_MEASUREMENT",
+            "static_position_assumption_eligible": true,
+            "reachable_policy_blocking": false,
+            "last_safe_time_s": 291.0328106917441,
+            "last_measured_s": 291.0328106917441,
+            "last_valid_frame": 118278,
+            "last_valid_sensor_hashes": {
+              "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+              "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+            },
+            "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+            "last_valid_gap_m": 5.458903029006385,
+            "last_valid_confidence": 0.7469301819801331,
+            "last_valid_depth_m": 21.355124496940718
+          },
+          {
+            "id": 3,
+            "first_frame": 117864,
+            "last_frame": 118278,
+            "bbox": [
+              377.7779541015625,
+              363.58428955078125,
+              393.70025634765625,
+              420.08233642578125
+            ],
+            "last": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "samples": 234,
+            "anchor": 7.510138630041853,
+            "nonclosing": true,
+            "safe_since": 287.73281064257026,
+            "unknown": false,
+            "trend_mps": 0.016859376501804666,
+            "last_safe_frame": 118278,
+            "last_safe_evidence": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "association_count": 1,
+            "last_seen_s": 291.0328106917441,
+            "current_measurement_valid": true,
+            "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "present": true,
+            "reachability": {
+              "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+              "age_s": 0.0,
+              "radius_m": null,
+              "envelope": null,
+              "bound_mps": null
+            },
+            "lateral_reachable_region_observed": false,
+            "reachable_path_separated": false,
+            "path_region_s_m": [
+              40.8542747806354,
+              46.95593437759883
+            ],
+            "current_space_frame": 118278,
+            "current_space_observed": true,
+            "last_safety_proven": true,
+            "state": "CURRENT_OBSERVED",
+            "blocking": false,
+            "position_semantics": "LAST_VALID_MEASUREMENT",
+            "static_position_assumption_eligible": true,
+            "reachable_policy_blocking": false,
+            "last_safe_time_s": 291.0328106917441,
+            "last_measured_s": 291.0328106917441,
+            "last_valid_frame": 118278,
+            "last_valid_sensor_hashes": {
+              "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+              "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+            },
+            "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+            "last_valid_gap_m": 5.458903029006385,
+            "last_valid_confidence": 0.7469301819801331,
+            "last_valid_depth_m": 21.355124496940718
+          },
+          {
+            "id": 4,
+            "first_frame": 117871,
+            "last_frame": 118278,
+            "bbox": [
+              377.7779541015625,
+              363.58428955078125,
+              393.70025634765625,
+              420.08233642578125
+            ],
+            "last": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "samples": 275,
+            "anchor": 4.483419650682563,
+            "nonclosing": true,
+            "safe_since": 287.73281064257026,
+            "unknown": false,
+            "trend_mps": 0.016859376501804666,
+            "last_safe_frame": 118278,
+            "last_safe_evidence": {
+              "index": 0,
+              "s_min_m": 42.8542747806354,
+              "s_max_m": 44.95593437759883,
+              "lateral_min_m": 6.958903029006385,
+              "lateral_max_m": 8.767199295746565,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ]
+            },
+            "association_count": 1,
+            "last_seen_s": 291.0328106917441,
+            "current_measurement_valid": true,
+            "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "last_measured_s": 291.0328106917441,
+            "last_valid_frame": 118278,
+            "last_valid_sensor_hashes": {
+              "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+              "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+            },
+            "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+            "last_valid_gap_m": 5.458903029006385,
+            "present": true,
+            "reachability": {
+              "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+              "age_s": 0.0,
+              "radius_m": null,
+              "envelope": null,
+              "bound_mps": null
+            },
+            "lateral_reachable_region_observed": false,
+            "reachable_path_separated": false,
+            "path_region_s_m": [
+              40.8542747806354,
+              46.95593437759883
+            ],
+            "current_space_frame": 118278,
+            "current_space_observed": true,
+            "last_safety_proven": true,
+            "state": "CURRENT_OBSERVED",
+            "blocking": false,
+            "last_valid_confidence": 0.7469301819801331,
+            "last_valid_depth_m": 21.355124496940718,
+            "position_semantics": "LAST_VALID_MEASUREMENT",
+            "static_position_assumption_eligible": true,
+            "reachable_policy_blocking": false,
+            "last_safe_time_s": 291.0328106917441
+          },
+          {
+            "id": 5,
+            "first_frame": 117878,
+            "last_frame": 118151,
+            "bbox": [
+              345.9533386230469,
+              392.92626953125,
+              361.2511901855469,
+              419.91094970703125
+            ],
+            "last": {
+              "index": 1,
+              "s_min_m": 44.31684620328203,
+              "s_max_m": 46.41722675332184,
+              "lateral_min_m": 8.617941932926755,
+              "lateral_max_m": 10.510017775943746,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                345.9533386230469,
+                392.92626953125,
+                361.2511901855469,
+                419.91094970703125
+              ]
+            },
+            "samples": 0,
+            "anchor": null,
+            "nonclosing": false,
+            "safe_since": null,
+            "unknown": false,
+            "trend_mps": -0.8998562525016116,
+            "last_safe_frame": 118147,
+            "last_safe_evidence": {
+              "index": 1,
+              "s_min_m": 44.67425308906737,
+              "s_max_m": 46.77460945385285,
+              "lateral_min_m": 8.846750021795149,
+              "lateral_max_m": 10.641152193439558,
+              "observed": true,
+              "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "bbox_xyxy_px": [
+                349.91351318359375,
+                393.71905517578125,
+                362.0956726074219,
+                418.6048889160156
+              ]
+            },
+            "association_count": 1,
+            "last_seen_s": 284.6828105971217,
+            "current_measurement_valid": true,
+            "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+            "present": false,
+            "reachability": {
+              "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+              "age_s": 6.350000094622374,
+              "radius_m": null,
+              "envelope": null,
+              "bound_mps": null
+            },
+            "lateral_reachable_region_observed": false,
+            "reachable_path_separated": false,
+            "path_region_s_m": [
+              42.31684620328203,
+              48.41722675332184
+            ],
+            "current_space_frame": 118278,
+            "current_space_observed": true,
+            "last_safety_proven": false,
+            "state": "LOST_WITH_LAST_VALID_POSITION",
+            "blocking": true,
+            "position_semantics": "LAST_VALID_MEASUREMENT",
+            "static_position_assumption_eligible": false,
+            "reachable_policy_blocking": true,
+            "last_safe_time_s": 284.4828105941415,
+            "last_measured_s": 284.6828105971217,
+            "last_valid_frame": 118151,
+            "last_valid_sensor_hashes": {
+              "rgb_sha256": "963970a6a3558e262cab478bd73e32303ba1dce0aea17ee3923faf9a1ad7cc42",
+              "depth_sha256": "2a2c7c4f13cbb48f6d9a4c82ebb913a58190d8b4300be30476196e90f2766f2a"
+            },
+            "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+            "last_valid_gap_m": 7.117941932926755,
+            "last_valid_confidence": 0.5161157846450806,
+            "last_valid_depth_m": 22.86910447737019
+          }
+        ],
+        "missing_blockers": [
+          5
+        ],
+        "unlocalized_rgb_regions": [],
+        "overflow": false,
+        "identity_claim": "NONE",
+        "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+        "motion_bound_basis": "UNBOUND",
+        "shared_observation_groups": [
+          {
+            "bbox": [
+              377.7779541015625,
+              363.58428955078125,
+              393.70025634765625,
+              420.08233642578125
+            ],
+            "hypotheses": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "policy": "pedestrian_last_valid_4s_v1",
+        "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+        "loss_start_sim_s": null,
+        "absence_elapsed_sim_s": 0.0,
+        "required_absence_sim_s": 4.0,
+        "last_observation": {
+          "frame": 118278,
+          "timestamp_s": 291.0328106917441,
+          "confident_person_count": 1,
+          "detector_fresh": true,
+          "depth_valid": true
+        },
+        "static_assumption_hypotheses": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "weak_unresolved_end_s_m": null,
+        "current_weak_blockers": [],
+        "filtered_new_person_count": 72,
+        "filtered_new_person_reason": "BELOW_0_5_UNLINKED_NEW_PERSON_NOT_ADOPTED",
+        "filtered_new_person_candidates": [
+          {
+            "raw_index": 3,
+            "confidence": 0.2596368193626404
+          },
+          {
+            "raw_index": 4,
+            "confidence": 0.22344037890434265
+          },
+          {
+            "raw_index": 5,
+            "confidence": 0.19672136008739471
+          },
+          {
+            "raw_index": 8,
+            "confidence": 0.1660246104001999
+          },
+          {
+            "raw_index": 10,
+            "confidence": 0.1496513932943344
+          },
+          {
+            "raw_index": 11,
+            "confidence": 0.1442323476076126
+          },
+          {
+            "raw_index": 13,
+            "confidence": 0.1290186643600464
+          },
+          {
+            "raw_index": 14,
+            "confidence": 0.12436039745807648
+          },
+          {
+            "raw_index": 15,
+            "confidence": 0.1235833615064621
+          },
+          {
+            "raw_index": 16,
+            "confidence": 0.12357143312692642
+          },
+          {
+            "raw_index": 17,
+            "confidence": 0.12191193550825119
+          },
+          {
+            "raw_index": 18,
+            "confidence": 0.1196344792842865
+          },
+          {
+            "raw_index": 19,
+            "confidence": 0.11865367740392685
+          },
+          {
+            "raw_index": 20,
+            "confidence": 0.1099008247256279
+          },
+          {
+            "raw_index": 21,
+            "confidence": 0.1056523472070694
+          },
+          {
+            "raw_index": 23,
+            "confidence": 0.10282564163208008
+          },
+          {
+            "raw_index": 24,
+            "confidence": 0.10275937616825104
+          },
+          {
+            "raw_index": 25,
+            "confidence": 0.10272247344255447
+          },
+          {
+            "raw_index": 26,
+            "confidence": 0.10192246735095978
+          },
+          {
+            "raw_index": 28,
+            "confidence": 0.09632237255573273
+          },
+          {
+            "raw_index": 30,
+            "confidence": 0.094151571393013
+          },
+          {
+            "raw_index": 31,
+            "confidence": 0.09394264966249466
+          },
+          {
+            "raw_index": 32,
+            "confidence": 0.09322058409452438
+          },
+          {
+            "raw_index": 33,
+            "confidence": 0.09251274913549423
+          },
+          {
+            "raw_index": 36,
+            "confidence": 0.09032328426837921
+          },
+          {
+            "raw_index": 37,
+            "confidence": 0.08857810497283936
+          },
+          {
+            "raw_index": 39,
+            "confidence": 0.08735460042953491
+          },
+          {
+            "raw_index": 40,
+            "confidence": 0.08727510273456573
+          },
+          {
+            "raw_index": 43,
+            "confidence": 0.08538258820772171
+          },
+          {
+            "raw_index": 44,
+            "confidence": 0.08455446362495422
+          },
+          {
+            "raw_index": 45,
+            "confidence": 0.08102639019489288
+          },
+          {
+            "raw_index": 47,
+            "confidence": 0.07938428968191147
+          },
+          {
+            "raw_index": 48,
+            "confidence": 0.07838869094848633
+          },
+          {
+            "raw_index": 49,
+            "confidence": 0.07826825231313705
+          },
+          {
+            "raw_index": 50,
+            "confidence": 0.07771439105272293
+          },
+          {
+            "raw_index": 51,
+            "confidence": 0.07755134999752045
+          },
+          {
+            "raw_index": 52,
+            "confidence": 0.0757184848189354
+          },
+          {
+            "raw_index": 54,
+            "confidence": 0.07413382828235626
+          },
+          {
+            "raw_index": 55,
+            "confidence": 0.07389276474714279
+          },
+          {
+            "raw_index": 57,
+            "confidence": 0.07289271056652069
+          },
+          {
+            "raw_index": 58,
+            "confidence": 0.07288561016321182
+          },
+          {
+            "raw_index": 60,
+            "confidence": 0.0713115856051445
+          },
+          {
+            "raw_index": 61,
+            "confidence": 0.0711427554488182
+          },
+          {
+            "raw_index": 63,
+            "confidence": 0.07061966508626938
+          },
+          {
+            "raw_index": 64,
+            "confidence": 0.06918252259492874
+          },
+          {
+            "raw_index": 65,
+            "confidence": 0.06790347397327423
+          },
+          {
+            "raw_index": 67,
+            "confidence": 0.06662960350513458
+          },
+          {
+            "raw_index": 68,
+            "confidence": 0.0666230171918869
+          },
+          {
+            "raw_index": 69,
+            "confidence": 0.0659664049744606
+          },
+          {
+            "raw_index": 72,
+            "confidence": 0.06543081998825073
+          },
+          {
+            "raw_index": 73,
+            "confidence": 0.0652676522731781
+          },
+          {
+            "raw_index": 75,
+            "confidence": 0.06493664532899857
+          },
+          {
+            "raw_index": 79,
+            "confidence": 0.06238877400755882
+          },
+          {
+            "raw_index": 82,
+            "confidence": 0.06181907281279564
+          },
+          {
+            "raw_index": 87,
+            "confidence": 0.05939118191599846
+          },
+          {
+            "raw_index": 88,
+            "confidence": 0.05870158597826958
+          },
+          {
+            "raw_index": 89,
+            "confidence": 0.058672595769166946
+          },
+          {
+            "raw_index": 90,
+            "confidence": 0.05864029750227928
+          },
+          {
+            "raw_index": 92,
+            "confidence": 0.057612184435129166
+          },
+          {
+            "raw_index": 94,
+            "confidence": 0.05742345005273819
+          },
+          {
+            "raw_index": 95,
+            "confidence": 0.05659065768122673
+          },
+          {
+            "raw_index": 97,
+            "confidence": 0.056235168129205704
+          },
+          {
+            "raw_index": 99,
+            "confidence": 0.05473318323493004
+          },
+          {
+            "raw_index": 100,
+            "confidence": 0.05422554165124893
+          },
+          {
+            "raw_index": 101,
+            "confidence": 0.05421215295791626
+          },
+          {
+            "raw_index": 102,
+            "confidence": 0.054078083485364914
+          },
+          {
+            "raw_index": 104,
+            "confidence": 0.05383424460887909
+          },
+          {
+            "raw_index": 106,
+            "confidence": 0.053290534764528275
+          },
+          {
+            "raw_index": 111,
+            "confidence": 0.05164971575140953
+          },
+          {
+            "raw_index": 112,
+            "confidence": 0.051400359719991684
+          },
+          {
+            "raw_index": 114,
+            "confidence": 0.05123007670044899
+          },
+          {
+            "raw_index": 116,
+            "confidence": 0.0503314770758152
+          }
+        ],
+        "candidate_identity": "UNKNOWN_NOT_CLASSIFICATION_TRUTH",
+        "linked_low_confidence_candidates": [
+          {
+            "raw_index": 2,
+            "confidence": 0.27210405468940735,
+            "possible_hypotheses": [
+              5
+            ]
+          },
+          {
+            "raw_index": 27,
+            "confidence": 0.09649816900491714,
+            "possible_hypotheses": [
+              5
+            ]
+          },
+          {
+            "raw_index": 53,
+            "confidence": 0.07553832978010178,
+            "possible_hypotheses": [
+              5
+            ]
+          },
+          {
+            "raw_index": 59,
+            "confidence": 0.07253336161375046,
+            "possible_hypotheses": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "raw_index": 86,
+            "confidence": 0.05947288125753403,
+            "possible_hypotheses": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "raw_index": 108,
+            "confidence": 0.05274626985192299,
+            "possible_hypotheses": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "linked_pending_regions": {},
+        "lost_track_absence_wait": [],
+        "released_track_ids": []
+      },
+      "visible_distance_m": 27.8,
+      "body_lateral_min_m": 6.958903029006385,
+      "crossing_distance_m": 21.462973973800423,
+      "destination_remaining_m": 57.46297098146132
+    },
+    "last_application": {
+      "event": "APPLICATION",
+      "clock": {
+        "timestamp_s": 291.08281069248915,
+        "frame": 118279
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 291.08281069248915,
+          "frame": 118279,
+          "valid": true
+        }
+      },
+      "reason": "FINALIZATION:DEBUG_USER_STOP",
+      "attempted": true,
+      "api_returned": true,
+      "physical_response": "NEXT_SNAPSHOT_REQUIRED",
+      "api_requested": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      }
+    },
+    "violations": {},
+    "first_violations": {},
+    "last_violation": null,
+    "geometry": {
+      "event": "F01_GEOMETRY",
+      "clock": {
+        "timestamp_s": 291.1328106932342,
+        "frame": 118280
+      },
+      "world_id": 13668107875542815982,
+      "session_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+      "ego_id": 112,
+      "actor_id": 113,
+      "actor_role": "f01_pedestrian",
+      "actor_type": "walker.pedestrian.0001",
+      "phase": "DRIVING",
+      "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+      "ego_progress_m": 22.537026026597424,
+      "bodies": {
+        "ego": {
+          "position_m": [
+            78.19633483886719,
+            306.53802490234375,
+            0.21541808545589447
+          ],
+          "rotation_deg": [
+            -0.032019924372434616,
+            0.11361944675445557,
+            -0.00033569333027116954
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices_m": [
+            [
+              75.74568176269531,
+              305.61480712890625,
+              0.22048968076705933
+            ],
+            [
+              75.74651336669922,
+              305.61480712890625,
+              1.7107670307159424
+            ],
+            [
+              75.74203491210938,
+              307.4515075683594,
+              0.22050043940544128
+            ],
+            [
+              75.74286651611328,
+              307.4515075683594,
+              1.710777759552002
+            ],
+            [
+              80.63804626464844,
+              305.62451171875,
+              0.21775555610656738
+            ],
+            [
+              80.63888549804688,
+              305.62451171875,
+              1.7080329656600952
+            ],
+            [
+              80.63440704345703,
+              307.4612121582031,
+              0.21776631474494934
+            ],
+            [
+              80.63523864746094,
+              307.4612121582031,
+              1.7080436944961548
+            ]
+          ],
+          "speed_3d_mps": [
+            0.0
+          ],
+          "speed_horizontal_mps": [
+            0.0
+          ]
+        },
+        "walker": {
+          "position_m": [
+            99.66205596923828,
+            298.57470703125,
+            1.275787591934204
+          ],
+          "rotation_deg": [
+            0.0,
+            -89.98274993896484,
+            0.0
+          ],
+          "velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "vertices_m": [
+            [
+              99.47431945800781,
+              298.7623291015625,
+              0.34578758478164673
+            ],
+            [
+              99.47431945800781,
+              298.7623291015625,
+              2.2057876586914062
+            ],
+            [
+              99.84967803955078,
+              298.762451171875,
+              0.34578758478164673
+            ],
+            [
+              99.84967803955078,
+              298.762451171875,
+              2.2057876586914062
+            ],
+            [
+              99.47443389892578,
+              298.386962890625,
+              0.34578758478164673
+            ],
+            [
+              99.47443389892578,
+              298.386962890625,
+              2.2057876586914062
+            ],
+            [
+              99.84979248046875,
+              298.3870849609375,
+              0.34578758478164673
+            ],
+            [
+              99.84979248046875,
+              298.3870849609375,
+              2.2057876586914062
+            ]
+          ],
+          "speed_3d_mps": [
+            0.0
+          ],
+          "speed_horizontal_mps": [
+            0.0
+          ]
+        }
+      },
+      "along_m": 4.727867666233466e-05,
+      "lateral_m": 7.972595687751297,
+      "speed_3d_mps": 0.0,
+      "speed_horizontal_mps": 0.0,
+      "finite": true,
+      "gap_m": 20.04652395632919,
+      "road": {
+        "road_id": 19,
+        "lane_id": 3,
+        "is_junction": false,
+        "position_m": [
+          99.67274475097656,
+          298.247314453125,
+          0.0
+        ],
+        "normal": [
+          2.449293457540128e-16,
+          8.303604960797783e-20,
+          1.0
+        ],
+        "bbox_bottom_height_m": 0.3457875847816467
+      },
+      "predicates": {
+        "road": true,
+        "height": false,
+        "gap": true,
+        "corridor": true,
+        "speed": true
+      },
+      "bounds": {
+        "bottom_height_m": [
+          -0.2,
+          0.2
+        ],
+        "ready_bottom_max_m": null,
+        "height_is_ground_contact_measurement": false,
+        "height_is_readiness_gate": false,
+        "minimum_gap_m": 2.0,
+        "along_abs_max_m": 0.5,
+        "lateral_m": [
+          -4.0,
+          8.5
+        ],
+        "initial_lateral_m": [
+          -4.0,
+          -3.0
+        ],
+        "initial_horizontal_speed_max_mps": 0.2,
+        "normal_speed_max_mps": 1.4
+      },
+      "status": "READY",
+      "additional_ready": true
+    },
+    "preparation": {
+      "state": "PRE_DRIVE_READY",
+      "ready": true,
+      "reason": null,
+      "start_frame": 117746,
+      "stable_since_frame": 117750,
+      "speed_limit_mps": 0.2,
+      "hold_s": 1.0,
+      "timeout_s": 5.0,
+      "diagnostics": [],
+      "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+    },
+    "publish_error": null,
+    "f01": {
+      "status": "F01_RESUME_NOT_VERIFIED",
+      "complete": false,
+      "pre_risk_motion": true,
+      "new_risk": {
+        "clock": {
+          "timestamp_s": 270.93281039223075,
+          "frame": 117876
+        },
+        "sensor_speed_mps": 4.774933182906921,
+        "gt_speed_mps": 4.283827334077632,
+        "pre_motion": true
+      },
+      "physical_speed_decrease": true,
+      "one_second_stop": true,
+      "physical_restart": true,
+      "walker_far_side": true,
+      "destination_hold": false,
+      "errors": [],
+      "formal_pass": false,
+      "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+    },
+    "formal_pass": false
+  },
+  "cleanup_checks": {
+    "detector_closed": true,
+    "core_closed": true,
+    "world_restored": true,
+    "actors_removed": true,
+    "runner_closed": true,
+    "server_closed": true,
+    "supervisor": true,
+    "resources": true,
+    "collision_cleanup": true,
+    "project_sensors_clean": true
+  },
+  "f01_functional_evidence": {
+    "status": "F01_RESUME_NOT_VERIFIED",
+    "complete": false,
+    "pre_risk_motion": true,
+    "new_risk": {
+      "clock": {
+        "timestamp_s": 270.93281039223075,
+        "frame": 117876
+      },
+      "sensor_speed_mps": 4.774933182906921,
+      "gt_speed_mps": 4.283827334077632,
+      "pre_motion": true
+    },
+    "physical_speed_decrease": true,
+    "one_second_stop": true,
+    "physical_restart": true,
+    "walker_far_side": true,
+    "destination_hold": false,
+    "errors": [],
+    "formal_pass": false,
+    "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+  },
+  "normal_request_checks": {
+    "cycles": true,
+    "step_consume_ack": true
+  },
+  "terminal": {
+    "reason": "DEBUG_USER_STOP",
+    "clock": {
+      "timestamp_s": 291.08281069248915,
+      "frame": 118279
+    },
+    "follow_active_start": {
+      "timestamp_s": 265.78281031548977,
+      "frame": 117773
+    },
+    "elapsed_follow_s": 25.300000376999378,
+    "status": "DEBUG_OBSERVATION_COMPLETED",
+    "brake_confirmed": true,
+    "error": null,
+    "observation": {
+      "policy": {
+        "version": "diagnostic_observe_v1",
+        "window_s": 60.0,
+        "preparation_s": 5.0,
+        "violations": "RECORD_CONTINUE",
+        "user_stop": "debug-stop.json"
+      },
+      "run_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+      "state": "ENDING",
+      "clock": {
+        "timestamp_s": 291.08281069248915,
+        "frame": 118279
+      },
+      "remaining_sim_s": 33.349999602884054,
+      "normal_requests": 506,
+      "normal_readbacks": 506,
+      "observation_ticks": 0,
+      "control_fault": null,
+      "remote_cleanup": null,
+      "diagnostics": {
+        "F01_NPC_ROAD_RELATIVE_GEOMETRY": {
+          "count": 534,
+          "first": {
+            "clock": {
+              "timestamp_s": 264.4328102953732,
+              "frame": 117746
+            },
+            "values": {
+              "state": "ROAD_REFERENCE_VALID",
+              "bbox_bottom_height_m": 0.34694045782089233,
+              "ground_contact": "NOT_MEASURED",
+              "road": {
+                "road_id": 19,
+                "lane_id": -3,
+                "is_junction": false,
+                "position_m": [
+                  99.65806579589844,
+                  310.8472900390625,
+                  0.0
+                ],
+                "normal": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "bbox_bottom_height_m": 0.34694045782089233
+              }
+            }
+          },
+          "last": {
+            "clock": {
+              "timestamp_s": 291.1328106932342,
+              "frame": 118280
+            },
+            "values": {
+              "state": "ROAD_REFERENCE_VALID",
+              "bbox_bottom_height_m": 0.3457875847816467,
+              "ground_contact": "NOT_MEASURED",
+              "road": {
+                "road_id": 19,
+                "lane_id": 3,
+                "is_junction": false,
+                "position_m": [
+                  99.67274475097656,
+                  298.247314453125,
+                  0.0
+                ],
+                "normal": [
+                  2.449293457540128e-16,
+                  8.303604960797783e-20,
+                  1.0
+                ],
+                "bbox_bottom_height_m": 0.3457875847816467
+              }
+            }
+          },
+          "transitions": 0
+        }
+      },
+      "npc": {
+        "started": true,
+        "stopped": true,
+        "distance_m": 11.47259593909881
+      },
+      "confirmed_control": {
+        "clock": {
+          "timestamp_s": 291.0328106917441,
+          "frame": 118278
+        },
+        "readback_clock": {
+          "timestamp_s": 291.08281069248915,
+          "frame": 118279
+        },
+        "base_target_mps": 5.555555555555555,
+        "final_target_mps": 0.0,
+        "reason": "pedestrian_yield_hold",
+        "held": true,
+        "proposal": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 291.0328106917441,
+            "frame": 118278,
+            "valid": true
+          }
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "features": {
+          "crossing": {
+            "status": "UNKNOWN",
+            "reason": "CLEARANCE_NOT_PROVEN",
+            "objects": 0
+          },
+          "pedestrian": {
+            "status": "UNKNOWN",
+            "reason": "CLEARANCE_NOT_PROVEN",
+            "objects": 0
+          }
+        },
+        "state": "HOLD",
+        "released": false,
+        "waiting_reason": "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN",
+        "measurement_reason": "ALL_PERSON_PATH_ENVELOPES_OBSERVED",
+        "path_departure": {
+          "reason": "LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN",
+          "tracks": [
+            {
+              "id": 1,
+              "first_frame": 117847,
+              "last_frame": 118278,
+              "bbox": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ],
+              "last": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "samples": 253,
+              "anchor": 6.366989028328184,
+              "nonclosing": true,
+              "safe_since": 287.73281064257026,
+              "unknown": false,
+              "trend_mps": 0.016859376501804666,
+              "last_safe_frame": 118278,
+              "last_safe_evidence": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "association_count": 1,
+              "last_seen_s": 291.0328106917441,
+              "current_measurement_valid": true,
+              "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "present": true,
+              "reachability": {
+                "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+                "age_s": 0.0,
+                "radius_m": null,
+                "envelope": null,
+                "bound_mps": null
+              },
+              "lateral_reachable_region_observed": false,
+              "reachable_path_separated": false,
+              "path_region_s_m": [
+                40.8542747806354,
+                46.95593437759883
+              ],
+              "current_space_frame": 118278,
+              "current_space_observed": true,
+              "last_safety_proven": true,
+              "state": "CURRENT_OBSERVED",
+              "blocking": false,
+              "position_semantics": "LAST_VALID_MEASUREMENT",
+              "static_position_assumption_eligible": true,
+              "reachable_policy_blocking": false,
+              "last_safe_time_s": 291.0328106917441,
+              "last_measured_s": 291.0328106917441,
+              "last_valid_frame": 118278,
+              "last_valid_sensor_hashes": {
+                "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+                "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+              },
+              "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+              "last_valid_gap_m": 5.458903029006385,
+              "last_valid_confidence": 0.7469301819801331,
+              "last_valid_depth_m": 21.355124496940718
+            },
+            {
+              "id": 2,
+              "first_frame": 117855,
+              "last_frame": 118278,
+              "bbox": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ],
+              "last": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "samples": 245,
+              "anchor": 6.838005783097058,
+              "nonclosing": true,
+              "safe_since": 287.73281064257026,
+              "unknown": false,
+              "trend_mps": 0.016859376501804666,
+              "last_safe_frame": 118278,
+              "last_safe_evidence": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "association_count": 1,
+              "last_seen_s": 291.0328106917441,
+              "current_measurement_valid": true,
+              "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "present": true,
+              "reachability": {
+                "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+                "age_s": 0.0,
+                "radius_m": null,
+                "envelope": null,
+                "bound_mps": null
+              },
+              "lateral_reachable_region_observed": false,
+              "reachable_path_separated": false,
+              "path_region_s_m": [
+                40.8542747806354,
+                46.95593437759883
+              ],
+              "current_space_frame": 118278,
+              "current_space_observed": true,
+              "last_safety_proven": true,
+              "state": "CURRENT_OBSERVED",
+              "blocking": false,
+              "position_semantics": "LAST_VALID_MEASUREMENT",
+              "static_position_assumption_eligible": true,
+              "reachable_policy_blocking": false,
+              "last_safe_time_s": 291.0328106917441,
+              "last_measured_s": 291.0328106917441,
+              "last_valid_frame": 118278,
+              "last_valid_sensor_hashes": {
+                "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+                "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+              },
+              "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+              "last_valid_gap_m": 5.458903029006385,
+              "last_valid_confidence": 0.7469301819801331,
+              "last_valid_depth_m": 21.355124496940718
+            },
+            {
+              "id": 3,
+              "first_frame": 117864,
+              "last_frame": 118278,
+              "bbox": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ],
+              "last": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "samples": 234,
+              "anchor": 7.510138630041853,
+              "nonclosing": true,
+              "safe_since": 287.73281064257026,
+              "unknown": false,
+              "trend_mps": 0.016859376501804666,
+              "last_safe_frame": 118278,
+              "last_safe_evidence": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "association_count": 1,
+              "last_seen_s": 291.0328106917441,
+              "current_measurement_valid": true,
+              "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "present": true,
+              "reachability": {
+                "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+                "age_s": 0.0,
+                "radius_m": null,
+                "envelope": null,
+                "bound_mps": null
+              },
+              "lateral_reachable_region_observed": false,
+              "reachable_path_separated": false,
+              "path_region_s_m": [
+                40.8542747806354,
+                46.95593437759883
+              ],
+              "current_space_frame": 118278,
+              "current_space_observed": true,
+              "last_safety_proven": true,
+              "state": "CURRENT_OBSERVED",
+              "blocking": false,
+              "position_semantics": "LAST_VALID_MEASUREMENT",
+              "static_position_assumption_eligible": true,
+              "reachable_policy_blocking": false,
+              "last_safe_time_s": 291.0328106917441,
+              "last_measured_s": 291.0328106917441,
+              "last_valid_frame": 118278,
+              "last_valid_sensor_hashes": {
+                "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+                "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+              },
+              "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+              "last_valid_gap_m": 5.458903029006385,
+              "last_valid_confidence": 0.7469301819801331,
+              "last_valid_depth_m": 21.355124496940718
+            },
+            {
+              "id": 4,
+              "first_frame": 117871,
+              "last_frame": 118278,
+              "bbox": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ],
+              "last": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "samples": 275,
+              "anchor": 4.483419650682563,
+              "nonclosing": true,
+              "safe_since": 287.73281064257026,
+              "unknown": false,
+              "trend_mps": 0.016859376501804666,
+              "last_safe_frame": 118278,
+              "last_safe_evidence": {
+                "index": 0,
+                "s_min_m": 42.8542747806354,
+                "s_max_m": 44.95593437759883,
+                "lateral_min_m": 6.958903029006385,
+                "lateral_max_m": 8.767199295746565,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  377.7779541015625,
+                  363.58428955078125,
+                  393.70025634765625,
+                  420.08233642578125
+                ]
+              },
+              "association_count": 1,
+              "last_seen_s": 291.0328106917441,
+              "current_measurement_valid": true,
+              "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "last_measured_s": 291.0328106917441,
+              "last_valid_frame": 118278,
+              "last_valid_sensor_hashes": {
+                "rgb_sha256": "d22bd391054ed33f811008ddbc386049c064fbbf56054ce542e287ab43832559",
+                "depth_sha256": "b9a9b44c562cefc7ebecd9e585a645eee74d65a4078df01818eee4650d5e6e58"
+              },
+              "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+              "last_valid_gap_m": 5.458903029006385,
+              "present": true,
+              "reachability": {
+                "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+                "age_s": 0.0,
+                "radius_m": null,
+                "envelope": null,
+                "bound_mps": null
+              },
+              "lateral_reachable_region_observed": false,
+              "reachable_path_separated": false,
+              "path_region_s_m": [
+                40.8542747806354,
+                46.95593437759883
+              ],
+              "current_space_frame": 118278,
+              "current_space_observed": true,
+              "last_safety_proven": true,
+              "state": "CURRENT_OBSERVED",
+              "blocking": false,
+              "last_valid_confidence": 0.7469301819801331,
+              "last_valid_depth_m": 21.355124496940718,
+              "position_semantics": "LAST_VALID_MEASUREMENT",
+              "static_position_assumption_eligible": true,
+              "reachable_policy_blocking": false,
+              "last_safe_time_s": 291.0328106917441
+            },
+            {
+              "id": 5,
+              "first_frame": 117878,
+              "last_frame": 118151,
+              "bbox": [
+                345.9533386230469,
+                392.92626953125,
+                361.2511901855469,
+                419.91094970703125
+              ],
+              "last": {
+                "index": 1,
+                "s_min_m": 44.31684620328203,
+                "s_max_m": 46.41722675332184,
+                "lateral_min_m": 8.617941932926755,
+                "lateral_max_m": 10.510017775943746,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  345.9533386230469,
+                  392.92626953125,
+                  361.2511901855469,
+                  419.91094970703125
+                ]
+              },
+              "samples": 0,
+              "anchor": null,
+              "nonclosing": false,
+              "safe_since": null,
+              "unknown": false,
+              "trend_mps": -0.8998562525016116,
+              "last_safe_frame": 118147,
+              "last_safe_evidence": {
+                "index": 1,
+                "s_min_m": 44.67425308906737,
+                "s_max_m": 46.77460945385285,
+                "lateral_min_m": 8.846750021795149,
+                "lateral_max_m": 10.641152193439558,
+                "observed": true,
+                "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+                "bbox_xyxy_px": [
+                  349.91351318359375,
+                  393.71905517578125,
+                  362.0956726074219,
+                  418.6048889160156
+                ]
+              },
+              "association_count": 1,
+              "last_seen_s": 284.6828105971217,
+              "current_measurement_valid": true,
+              "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+              "present": false,
+              "reachability": {
+                "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+                "age_s": 6.350000094622374,
+                "radius_m": null,
+                "envelope": null,
+                "bound_mps": null
+              },
+              "lateral_reachable_region_observed": false,
+              "reachable_path_separated": false,
+              "path_region_s_m": [
+                42.31684620328203,
+                48.41722675332184
+              ],
+              "current_space_frame": 118278,
+              "current_space_observed": true,
+              "last_safety_proven": false,
+              "state": "LOST_WITH_LAST_VALID_POSITION",
+              "blocking": true,
+              "position_semantics": "LAST_VALID_MEASUREMENT",
+              "static_position_assumption_eligible": false,
+              "reachable_policy_blocking": true,
+              "last_safe_time_s": 284.4828105941415,
+              "last_measured_s": 284.6828105971217,
+              "last_valid_frame": 118151,
+              "last_valid_sensor_hashes": {
+                "rgb_sha256": "963970a6a3558e262cab478bd73e32303ba1dce0aea17ee3923faf9a1ad7cc42",
+                "depth_sha256": "2a2c7c4f13cbb48f6d9a4c82ebb913a58190d8b4300be30476196e90f2766f2a"
+              },
+              "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+              "last_valid_gap_m": 7.117941932926755,
+              "last_valid_confidence": 0.5161157846450806,
+              "last_valid_depth_m": 22.86910447737019
+            }
+          ],
+          "missing_blockers": [
+            5
+          ],
+          "unlocalized_rgb_regions": [],
+          "overflow": false,
+          "identity_claim": "NONE",
+          "scope": "EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE",
+          "motion_bound_basis": "UNBOUND",
+          "shared_observation_groups": [
+            {
+              "bbox": [
+                377.7779541015625,
+                363.58428955078125,
+                393.70025634765625,
+                420.08233642578125
+              ],
+              "hypotheses": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "policy": "pedestrian_last_valid_4s_v1",
+          "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+          "loss_start_sim_s": null,
+          "absence_elapsed_sim_s": 0.0,
+          "required_absence_sim_s": 4.0,
+          "last_observation": {
+            "frame": 118278,
+            "timestamp_s": 291.0328106917441,
+            "confident_person_count": 1,
+            "detector_fresh": true,
+            "depth_valid": true
+          },
+          "static_assumption_hypotheses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weak_unresolved_end_s_m": null,
+          "current_weak_blockers": [],
+          "filtered_new_person_count": 72,
+          "filtered_new_person_reason": "BELOW_0_5_UNLINKED_NEW_PERSON_NOT_ADOPTED",
+          "filtered_new_person_candidates": [
+            {
+              "raw_index": 3,
+              "confidence": 0.2596368193626404
+            },
+            {
+              "raw_index": 4,
+              "confidence": 0.22344037890434265
+            },
+            {
+              "raw_index": 5,
+              "confidence": 0.19672136008739471
+            },
+            {
+              "raw_index": 8,
+              "confidence": 0.1660246104001999
+            },
+            {
+              "raw_index": 10,
+              "confidence": 0.1496513932943344
+            },
+            {
+              "raw_index": 11,
+              "confidence": 0.1442323476076126
+            },
+            {
+              "raw_index": 13,
+              "confidence": 0.1290186643600464
+            },
+            {
+              "raw_index": 14,
+              "confidence": 0.12436039745807648
+            },
+            {
+              "raw_index": 15,
+              "confidence": 0.1235833615064621
+            },
+            {
+              "raw_index": 16,
+              "confidence": 0.12357143312692642
+            },
+            {
+              "raw_index": 17,
+              "confidence": 0.12191193550825119
+            },
+            {
+              "raw_index": 18,
+              "confidence": 0.1196344792842865
+            },
+            {
+              "raw_index": 19,
+              "confidence": 0.11865367740392685
+            },
+            {
+              "raw_index": 20,
+              "confidence": 0.1099008247256279
+            },
+            {
+              "raw_index": 21,
+              "confidence": 0.1056523472070694
+            },
+            {
+              "raw_index": 23,
+              "confidence": 0.10282564163208008
+            },
+            {
+              "raw_index": 24,
+              "confidence": 0.10275937616825104
+            },
+            {
+              "raw_index": 25,
+              "confidence": 0.10272247344255447
+            },
+            {
+              "raw_index": 26,
+              "confidence": 0.10192246735095978
+            },
+            {
+              "raw_index": 28,
+              "confidence": 0.09632237255573273
+            },
+            {
+              "raw_index": 30,
+              "confidence": 0.094151571393013
+            },
+            {
+              "raw_index": 31,
+              "confidence": 0.09394264966249466
+            },
+            {
+              "raw_index": 32,
+              "confidence": 0.09322058409452438
+            },
+            {
+              "raw_index": 33,
+              "confidence": 0.09251274913549423
+            },
+            {
+              "raw_index": 36,
+              "confidence": 0.09032328426837921
+            },
+            {
+              "raw_index": 37,
+              "confidence": 0.08857810497283936
+            },
+            {
+              "raw_index": 39,
+              "confidence": 0.08735460042953491
+            },
+            {
+              "raw_index": 40,
+              "confidence": 0.08727510273456573
+            },
+            {
+              "raw_index": 43,
+              "confidence": 0.08538258820772171
+            },
+            {
+              "raw_index": 44,
+              "confidence": 0.08455446362495422
+            },
+            {
+              "raw_index": 45,
+              "confidence": 0.08102639019489288
+            },
+            {
+              "raw_index": 47,
+              "confidence": 0.07938428968191147
+            },
+            {
+              "raw_index": 48,
+              "confidence": 0.07838869094848633
+            },
+            {
+              "raw_index": 49,
+              "confidence": 0.07826825231313705
+            },
+            {
+              "raw_index": 50,
+              "confidence": 0.07771439105272293
+            },
+            {
+              "raw_index": 51,
+              "confidence": 0.07755134999752045
+            },
+            {
+              "raw_index": 52,
+              "confidence": 0.0757184848189354
+            },
+            {
+              "raw_index": 54,
+              "confidence": 0.07413382828235626
+            },
+            {
+              "raw_index": 55,
+              "confidence": 0.07389276474714279
+            },
+            {
+              "raw_index": 57,
+              "confidence": 0.07289271056652069
+            },
+            {
+              "raw_index": 58,
+              "confidence": 0.07288561016321182
+            },
+            {
+              "raw_index": 60,
+              "confidence": 0.0713115856051445
+            },
+            {
+              "raw_index": 61,
+              "confidence": 0.0711427554488182
+            },
+            {
+              "raw_index": 63,
+              "confidence": 0.07061966508626938
+            },
+            {
+              "raw_index": 64,
+              "confidence": 0.06918252259492874
+            },
+            {
+              "raw_index": 65,
+              "confidence": 0.06790347397327423
+            },
+            {
+              "raw_index": 67,
+              "confidence": 0.06662960350513458
+            },
+            {
+              "raw_index": 68,
+              "confidence": 0.0666230171918869
+            },
+            {
+              "raw_index": 69,
+              "confidence": 0.0659664049744606
+            },
+            {
+              "raw_index": 72,
+              "confidence": 0.06543081998825073
+            },
+            {
+              "raw_index": 73,
+              "confidence": 0.0652676522731781
+            },
+            {
+              "raw_index": 75,
+              "confidence": 0.06493664532899857
+            },
+            {
+              "raw_index": 79,
+              "confidence": 0.06238877400755882
+            },
+            {
+              "raw_index": 82,
+              "confidence": 0.06181907281279564
+            },
+            {
+              "raw_index": 87,
+              "confidence": 0.05939118191599846
+            },
+            {
+              "raw_index": 88,
+              "confidence": 0.05870158597826958
+            },
+            {
+              "raw_index": 89,
+              "confidence": 0.058672595769166946
+            },
+            {
+              "raw_index": 90,
+              "confidence": 0.05864029750227928
+            },
+            {
+              "raw_index": 92,
+              "confidence": 0.057612184435129166
+            },
+            {
+              "raw_index": 94,
+              "confidence": 0.05742345005273819
+            },
+            {
+              "raw_index": 95,
+              "confidence": 0.05659065768122673
+            },
+            {
+              "raw_index": 97,
+              "confidence": 0.056235168129205704
+            },
+            {
+              "raw_index": 99,
+              "confidence": 0.05473318323493004
+            },
+            {
+              "raw_index": 100,
+              "confidence": 0.05422554165124893
+            },
+            {
+              "raw_index": 101,
+              "confidence": 0.05421215295791626
+            },
+            {
+              "raw_index": 102,
+              "confidence": 0.054078083485364914
+            },
+            {
+              "raw_index": 104,
+              "confidence": 0.05383424460887909
+            },
+            {
+              "raw_index": 106,
+              "confidence": 0.053290534764528275
+            },
+            {
+              "raw_index": 111,
+              "confidence": 0.05164971575140953
+            },
+            {
+              "raw_index": 112,
+              "confidence": 0.051400359719991684
+            },
+            {
+              "raw_index": 114,
+              "confidence": 0.05123007670044899
+            },
+            {
+              "raw_index": 116,
+              "confidence": 0.0503314770758152
+            }
+          ],
+          "candidate_identity": "UNKNOWN_NOT_CLASSIFICATION_TRUTH",
+          "linked_low_confidence_candidates": [
+            {
+              "raw_index": 2,
+              "confidence": 0.27210405468940735,
+              "possible_hypotheses": [
+                5
+              ]
+            },
+            {
+              "raw_index": 27,
+              "confidence": 0.09649816900491714,
+              "possible_hypotheses": [
+                5
+              ]
+            },
+            {
+              "raw_index": 53,
+              "confidence": 0.07553832978010178,
+              "possible_hypotheses": [
+                5
+              ]
+            },
+            {
+              "raw_index": 59,
+              "confidence": 0.07253336161375046,
+              "possible_hypotheses": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "raw_index": 86,
+              "confidence": 0.05947288125753403,
+              "possible_hypotheses": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "raw_index": 108,
+              "confidence": 0.05274626985192299,
+              "possible_hypotheses": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "linked_pending_regions": {},
+          "lost_track_absence_wait": [],
+          "released_track_ids": []
+        },
+        "visible_distance_m": 27.8,
+        "body_lateral_min_m": 6.958903029006385,
+        "crossing_distance_m": 21.462973973800423,
+        "destination_remaining_m": 57.46297098146132
+      },
+      "last_application": {
+        "event": "APPLICATION",
+        "clock": {
+          "timestamp_s": 291.08281069248915,
+          "frame": 118279
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 291.08281069248915,
+            "frame": 118279,
+            "valid": true
+          }
+        },
+        "reason": "FINALIZATION:DEBUG_USER_STOP",
+        "attempted": true,
+        "api_returned": true,
+        "physical_response": "NEXT_SNAPSHOT_REQUIRED",
+        "api_requested": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0,
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false,
+          "gear": 0
+        }
+      },
+      "violations": {},
+      "first_violations": {},
+      "last_violation": null,
+      "geometry": {
+        "event": "F01_GEOMETRY",
+        "clock": {
+          "timestamp_s": 291.1328106932342,
+          "frame": 118280
+        },
+        "world_id": 13668107875542815982,
+        "session_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+        "ego_id": 112,
+        "actor_id": 113,
+        "actor_role": "f01_pedestrian",
+        "actor_type": "walker.pedestrian.0001",
+        "phase": "DRIVING",
+        "scope": "GT_SAFETY_ONLY_NOT_PERCEPTION",
+        "ego_progress_m": 22.537026026597424,
+        "bodies": {
+          "ego": {
+            "position_m": [
+              78.19633483886719,
+              306.53802490234375,
+              0.21541808545589447
+            ],
+            "rotation_deg": [
+              -0.032019924372434616,
+              0.11361944675445557,
+              -0.00033569333027116954
+            ],
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "vertices_m": [
+              [
+                75.74568176269531,
+                305.61480712890625,
+                0.22048968076705933
+              ],
+              [
+                75.74651336669922,
+                305.61480712890625,
+                1.7107670307159424
+              ],
+              [
+                75.74203491210938,
+                307.4515075683594,
+                0.22050043940544128
+              ],
+              [
+                75.74286651611328,
+                307.4515075683594,
+                1.710777759552002
+              ],
+              [
+                80.63804626464844,
+                305.62451171875,
+                0.21775555610656738
+              ],
+              [
+                80.63888549804688,
+                305.62451171875,
+                1.7080329656600952
+              ],
+              [
+                80.63440704345703,
+                307.4612121582031,
+                0.21776631474494934
+              ],
+              [
+                80.63523864746094,
+                307.4612121582031,
+                1.7080436944961548
+              ]
+            ],
+            "speed_3d_mps": [
+              0.0
+            ],
+            "speed_horizontal_mps": [
+              0.0
+            ]
+          },
+          "walker": {
+            "position_m": [
+              99.66205596923828,
+              298.57470703125,
+              1.275787591934204
+            ],
+            "rotation_deg": [
+              0.0,
+              -89.98274993896484,
+              0.0
+            ],
+            "velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "vertices_m": [
+              [
+                99.47431945800781,
+                298.7623291015625,
+                0.34578758478164673
+              ],
+              [
+                99.47431945800781,
+                298.7623291015625,
+                2.2057876586914062
+              ],
+              [
+                99.84967803955078,
+                298.762451171875,
+                0.34578758478164673
+              ],
+              [
+                99.84967803955078,
+                298.762451171875,
+                2.2057876586914062
+              ],
+              [
+                99.47443389892578,
+                298.386962890625,
+                0.34578758478164673
+              ],
+              [
+                99.47443389892578,
+                298.386962890625,
+                2.2057876586914062
+              ],
+              [
+                99.84979248046875,
+                298.3870849609375,
+                0.34578758478164673
+              ],
+              [
+                99.84979248046875,
+                298.3870849609375,
+                2.2057876586914062
+              ]
+            ],
+            "speed_3d_mps": [
+              0.0
+            ],
+            "speed_horizontal_mps": [
+              0.0
+            ]
+          }
+        },
+        "along_m": 4.727867666233466e-05,
+        "lateral_m": 7.972595687751297,
+        "speed_3d_mps": 0.0,
+        "speed_horizontal_mps": 0.0,
+        "finite": true,
+        "gap_m": 20.04652395632919,
+        "road": {
+          "road_id": 19,
+          "lane_id": 3,
+          "is_junction": false,
+          "position_m": [
+            99.67274475097656,
+            298.247314453125,
+            0.0
+          ],
+          "normal": [
+            2.449293457540128e-16,
+            8.303604960797783e-20,
+            1.0
+          ],
+          "bbox_bottom_height_m": 0.3457875847816467
+        },
+        "predicates": {
+          "road": true,
+          "height": false,
+          "gap": true,
+          "corridor": true,
+          "speed": true
+        },
+        "bounds": {
+          "bottom_height_m": [
+            -0.2,
+            0.2
+          ],
+          "ready_bottom_max_m": null,
+          "height_is_ground_contact_measurement": false,
+          "height_is_readiness_gate": false,
+          "minimum_gap_m": 2.0,
+          "along_abs_max_m": 0.5,
+          "lateral_m": [
+            -4.0,
+            8.5
+          ],
+          "initial_lateral_m": [
+            -4.0,
+            -3.0
+          ],
+          "initial_horizontal_speed_max_mps": 0.2,
+          "normal_speed_max_mps": 1.4
+        },
+        "status": "READY",
+        "additional_ready": true
+      },
+      "preparation": {
+        "state": "PRE_DRIVE_READY",
+        "ready": true,
+        "reason": null,
+        "start_frame": 117746,
+        "stable_since_frame": 117750,
+        "speed_limit_mps": 0.2,
+        "hold_s": 1.0,
+        "timeout_s": 5.0,
+        "diagnostics": [],
+        "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+      },
+      "publish_error": null,
+      "f01": {
+        "status": "F01_RESUME_NOT_VERIFIED",
+        "complete": false,
+        "pre_risk_motion": true,
+        "new_risk": {
+          "clock": {
+            "timestamp_s": 270.93281039223075,
+            "frame": 117876
+          },
+          "sensor_speed_mps": 4.774933182906921,
+          "gt_speed_mps": 4.283827334077632,
+          "pre_motion": true
+        },
+        "physical_speed_decrease": true,
+        "one_second_stop": true,
+        "physical_restart": true,
+        "walker_far_side": true,
+        "destination_hold": false,
+        "errors": [],
+        "formal_pass": false,
+        "source": "CONFIRMED_SENSOR_CONTROL_READBACK_PLUS_INDEPENDENT_GT"
+      },
+      "formal_pass": false
+    },
+    "formal_pass": false,
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+        "session_id": "m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e",
+        "world_id": 13668107875542815982,
+        "ego_id": 112,
+        "core_config_sha256": "ce1a6190d7fce21b045e06efdffba14ba46208562ee26aaf5790034e6fbac4ac"
+      },
+      "epoch": 506,
+      "frame": 118278,
+      "request_id": "request-506",
+      "abort_s": null,
+      "deadline": 567.8110595310001,
+      "reason": "DEBUG_USER_STOP",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 291.08281069248915,
+        "frame": 118279
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 291.08281069248915,
+          "frame": 118279,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 291.08281069248915,
+          "frame": 118279
+        },
+        "readback_clock": {
+          "timestamp_s": 291.1328106932342,
+          "frame": 118280
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 1,
+        "reason": "FINALIZATION:DEBUG_USER_STOP",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 567.611059531,
+      "confirmed_s": 567.641885864
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "scope": "F01_CARLA_DIAGNOSTIC_OBSERVATION_ONLY_NOT_FORMAL_TEST",
+  "ros2_in_control_path": true,
+  "windows_restore": "SEPARATE_READBACK_REQUIRED",
+  "wsl_restore": "SEPARATE_FINAL_STATE_REQUIRED",
+  "evidence_sha256": {
+    "results\\m4\\m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e\\result.json": "7346ece9f7f8c269a5df13f788d08640872b81eb39c6b663bd9a0815fe12386d",
+    "results\\m4\\m4sr-live3-19b8a7e68c9a4ab1ac54a1dbfd69ca1e-checks\\supervisor-result.json": "9ccd0daee13336debbacf7222d94d2859b031dccf63d00bbec4dce260017bb46"
+  }
+}

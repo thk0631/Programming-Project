@@ -1,0 +1,54 @@
+--- trial01/src/autonomy/adapters/restart_observations.py
++++ trial02/src/autonomy/adapters/restart_observations.py
+@@ -14,6 +14,32 @@
+ from ..scenario_restart import CorridorEvidence
+ 
+ ZERO = SensorMount((0.,0.,0.),(0.,0.,0.))
++
++
++def lamp_interior_roi(vertices, ego, camera):
++    """Road8/466 vertical housing: common projection of its two broad faces.
++
++    The enclosing 3-D box's silhouette rectangle also contains background at
++    its lower side corners. Only pixels wholly inside BOTH projected faces
++    are eligible lamp samples. No temporal reuse or color-dependent cropping.
++    CARLA BoundingBox vertex ordering is preserved by the producer calibration.
++    Empty/clipped geometry remains UNKNOWN via the existing signal reader.
++    """
++    from math import ceil, floor
++    points=camera_points(vertices,ego,camera.mounting.translation_m)
++    uv=[project_camera(p,camera.spec) for p in points]
++    if any(p is None for p in uv):return None
++    faces=[]
++    for indices in ((0,1,4,5),(2,3,6,7)):
++        # The common vertical strip excludes perspective side/background pixels.
++        left=[uv[i][0] for i in indices[:2]];right=[uv[i][0] for i in indices[2:]]
++        if max(left)>=min(right):return None
++        faces.append((max(left),max(uv[i][1] for i in (indices[1],indices[3])),
++                      min(right),min(uv[i][1] for i in (indices[0],indices[2]))))
++    box=(ceil(max(v[0] for v in faces)),ceil(max(v[1] for v in faces)),
++         floor(min(v[2] for v in faces)),floor(min(v[3] for v in faces)))
++    x0,y0,x1,y1=box
++    return box if 0<=x0<x1<=camera.spec.width and 0<=y0<y1<=camera.spec.height else None
+ 
+ 
+ class RestartObservationProducer:
+@@ -90,7 +116,8 @@
+                     'POSSIBLE_OCCLUSION' if overlaps else 'NO_POSITIVE_DEPTH_OR_ROAD_SURFACE_PROOF'))
+         obstacles=tuple(i for i,p in enumerate(returns) if self.front<=p[0]<=self.front+self.length
+                         and abs(p[1])<=self.half and floor_z+.1<=p[2]<=floor_z+2.)
+-        roi=projected_roi(camera_points(self.vertices,ego,self.camera.mounting.translation_m),self.camera.spec)
++        envelope=projected_roi(camera_points(self.vertices,ego,self.camera.mounting.translation_m),self.camera.spec)
++        roi=lamp_interior_roi(self.vertices,ego,self.camera)
+         from math import cos,sin
+         # Project static CARLA stop point into sensor-derived forward direction.
+         gap=(self.stop_xy[0]-ego.position.x_m)*cos(ego.yaw_rad)+(-self.stop_xy[1]-ego.position.y_m)*sin(ego.yaw_rad)-self.front
+@@ -106,6 +133,7 @@
+             cells=cells,obstacle_return_indices=obstacles,radar_return_count=len(returns),
+             status='RISK' if obstacles else 'UNKNOWN',free_space=False,
+             occlusion_status='POSSIBLE_OCCLUSION' if corridor.occluded else 'UNKNOWN',
+-            risk_resolved=False,lamp_roi=roi,lamp_reference=self.lamp_reference,
++            risk_resolved=False,lamp_roi=roi,lamp_envelope_roi=envelope,
++            lamp_roi_policy='COMMON_BROAD_FACE_INTERIOR_ROAD8_466',lamp_reference=self.lamp_reference,
+             signal=asdict(signal),detection_same_frame=fresh_detection,
+             limitation='POSITIVE_OBSTACLES_AND_FRUSTUM_ONLY; UNMEASURED_VOLUME_NOT_CLEAR'))

@@ -1,0 +1,14 @@
+test_red_unknown_green2_and_endpoint_remain_stricter_than_departure (test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure) ... FAIL
+
+======================================================================
+FAIL: test_red_unknown_green2_and_endpoint_remain_stricter_than_departure (test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 222, in test_red_unknown_green2_and_endpoint_remain_stricter_than_departure
+    self.assertIsNone(r.loop.termination.request,repr(rig.last))
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:READINESS_LOST_AFTER_START', 'clock': {'timestamp_s': 1.35, 'frame': 27}, 'follow_active_start': {'timestamp_s': 1.1, 'frame': 22}, 'elapsed_follow_s': 0.25} is not None : (EgoEstimate(status='READY', ego=EgoState(position=Point(x_m=46.69282333033018, y_m=-105.39876772275468, z_m=0.0), speed_mps=0.0, yaw_rad=3.1409136375808684, stamp=Stamp(source=<Source.DERIVED: 'derived'>, timestamp_s=1.35, frame=27, valid=True)), origins=(MeasurementOrigin(sensor_id='gnss', stamp=Stamp(source=<Source.SENSOR: 'sensor'>, timestamp_s=1.3, frame=26, valid=True)), MeasurementOrigin(sensor_id='imu', stamp=Stamp(source=<Source.SENSOR: 'sensor'>, timestamp_s=1.3, frame=26, valid=True)), MeasurementOrigin(sensor_id='gnss', stamp=Stamp(source=<Source.SENSOR: 'sensor'>, timestamp_s=1.35, frame=27, valid=True)), MeasurementOrigin(sensor_id='imu', stamp=Stamp(source=<Source.SENSOR: 'sensor'>, timestamp_s=1.35, frame=27, valid=True)))), LeadSelection(observation=LeadVehicleObservation(exists=False, on_route=False, gap_m=None, relative_speed_mps=None, stamp=Stamp(source=<Source.DERIVED: 'derived'>, timestamp_s=1.35, frame=27, valid=True)), evidence=ObservationEvidence(origins=(MeasurementOrigin(sensor_id='rgb', stamp=Stamp(source=<Source.SENSOR: 'sensor'>, timestamp_s=1.35, frame=27, valid=True)), MeasurementOrigin(sensor_id='radar', stamp=Stamp(source=<Source.SENSOR: 'sensor'>, timestamp_s=1.35, frame=27, valid=True))), coverage_valid=True, invalid_reason=None), candidate_index=None, bbox=None, diagnostics={'reason': None, 'confidence': None, 'route_rejected_indices': [0], 'support_rejected': [], 'minimum_support': 6, 'supporting_point_count': 0, 'ambiguity_present': False}), SimulationClock(timestamp_s=1.35, frame=27))
+
+----------------------------------------------------------------------
+Ran 1 test in 0.225s
+
+FAILED (failures=1)

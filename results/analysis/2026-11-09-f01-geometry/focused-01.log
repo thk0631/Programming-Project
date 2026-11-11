@@ -1,0 +1,118 @@
+.EEEEEE..E
+======================================================================
+ERROR: test_nonfinite_bad_road_height_gap_and_binding_fail_closed (test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed) (case='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 86, in test_nonfinite_bad_road_height_gap_and_binding_fail_closed
+    saved=json.loads((b.output/'f01-geometry.json').read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7ca4fda2-7c27-48e5-a1ed-f9d77d17602d}\\Temp\\tmp79elb1ys\\sensors\\f01-geometry.json'
+
+======================================================================
+ERROR: test_nonfinite_bad_road_height_gap_and_binding_fail_closed (test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed) (case='road')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 86, in test_nonfinite_bad_road_height_gap_and_binding_fail_closed
+    saved=json.loads((b.output/'f01-geometry.json').read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7ca4fda2-7c27-48e5-a1ed-f9d77d17602d}\\Temp\\tmpncfm75ep\\sensors\\f01-geometry.json'
+
+======================================================================
+ERROR: test_nonfinite_bad_road_height_gap_and_binding_fail_closed (test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed) (case='height')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 86, in test_nonfinite_bad_road_height_gap_and_binding_fail_closed
+    saved=json.loads((b.output/'f01-geometry.json').read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7ca4fda2-7c27-48e5-a1ed-f9d77d17602d}\\Temp\\tmp2e5wljdg\\sensors\\f01-geometry.json'
+
+======================================================================
+ERROR: test_nonfinite_bad_road_height_gap_and_binding_fail_closed (test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed) (case='gap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 86, in test_nonfinite_bad_road_height_gap_and_binding_fail_closed
+    saved=json.loads((b.output/'f01-geometry.json').read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7ca4fda2-7c27-48e5-a1ed-f9d77d17602d}\\Temp\\tmp0sxbbfxc\\sensors\\f01-geometry.json'
+
+======================================================================
+ERROR: test_nonfinite_bad_road_height_gap_and_binding_fail_closed (test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed) (case='identity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 86, in test_nonfinite_bad_road_height_gap_and_binding_fail_closed
+    saved=json.loads((b.output/'f01-geometry.json').read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7ca4fda2-7c27-48e5-a1ed-f9d77d17602d}\\Temp\\tmp2j4trwv7\\sensors\\f01-geometry.json'
+
+======================================================================
+ERROR: test_nonfinite_bad_road_height_gap_and_binding_fail_closed (test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed) (case='frame')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 79, in test_nonfinite_bad_road_height_gap_and_binding_fail_closed
+    _,gt=b._collect(clock)
+         ^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_pedestrian_trial.py", line 82, in _collect
+    return self._collect_geometry(clock,row)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_pedestrian_trial.py", line 91, in _collect_geometry
+    truth,gt=super()._collect(clock);self._walker_identity()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 55, in _collect
+    truth,gt=super()._collect(clock)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 197, in _collect
+    ego,lead=self._same_frame_actors(clock)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 297, in _same_frame_actors
+    raise RuntimeError('GT_CONTROL_FRAME_TIME_MISMATCH')
+RuntimeError: GT_CONTROL_FRAME_TIME_MISMATCH
+
+======================================================================
+ERROR: test_settling_to_official_sensor_core_controller_readback_end (test_f01_geometry_preparation.GeometryTests.test_settling_to_official_sensor_core_controller_readback_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 37, in test_settling_to_official_sensor_core_controller_readback_end
+    record=json.loads((r.boundary.output/'f01-geometry.json').read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7ca4fda2-7c27-48e5-a1ed-f9d77d17602d}\\Temp\\tmpzr12vz6r\\sensors\\f01-geometry.json'
+
+----------------------------------------------------------------------
+Ran 5 tests in 31.359s
+
+FAILED (errors=7)

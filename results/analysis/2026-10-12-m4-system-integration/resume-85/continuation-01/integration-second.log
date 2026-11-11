@@ -1,0 +1,14 @@
+test_real_session_codec_core_apply_readback_ack (test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack) ... FAIL
+
+======================================================================
+FAIL: test_real_session_codec_core_apply_readback_ack (test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_integration.py", line 110, in test_real_session_codec_core_apply_readback_ack
+    self.assertFalse(r.child.guard.fault.is_set(),(r.child.guard.reason,r.loop.termination.request))
+AssertionError: True is not false : ('MALFORMED_SENSOR_INPUT', {'reason': 'SAFETY_ABORT:RuntimeError:MALFORMED_SENSOR_INPUT', 'clock': {'timestamp_s': 10.05, 'frame': 201}, 'follow_active_start': None, 'elapsed_follow_s': None})
+
+----------------------------------------------------------------------
+Ran 1 test in 1.153s
+
+FAILED (failures=1)

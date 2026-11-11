@@ -1,0 +1,96 @@
+Preparing scenario: R85_J76_SENSOR_REMOTE_DRIVING
+The scenario cannot be loaded
+INTERSECTION_INITIAL_PLACEMENT_INVALID
+No more scenarios .... Exiting
+{
+  "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+  "status": "FAILED_OR_INCOMPLETE",
+  "runtime_parser": "PASS",
+  "actual_driving": "NOT_EXERCISED",
+  "ros2_in_control_path": true,
+  "errors": [
+    "WEATHER_NOT_VERIFIED",
+    "EVALUATION_FINALIZATION:'NoneType' object has no attribute 'cruise_release'"
+  ],
+  "pacing_scope": "SR manager ticks after world preparation; official initialization/batch ticks are not claimed paced",
+  "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "ports": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "official_runner_return": false,
+  "remaining_actors": {
+    "vehicle.*": [],
+    "walker.*": [],
+    "sensor.*": []
+  },
+  "all_new_actor_cleanup": {
+    "status": "PASS",
+    "remaining_new_actors": [],
+    "world_id": 2780782632185908796,
+    "automatic_destroy": false
+  },
+  "weather_precheck": {
+    "status": "NOT_VERIFIED",
+    "classification": "ENVIRONMENT_PRECHECK",
+    "reason": null,
+    "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+  },
+  "normal_frames": 0,
+  "worker_cleanup": {
+    "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+    "pid": 537,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "live3_cleanup": {
+    "core": {
+      "reason": "INITIALIZATION_EXCEPTION",
+      "guard": {
+        "status": "CLOSED",
+        "reason": "ARM_FAILURE:INTERSECTION_INITIAL_PLACEMENT_INVALID",
+        "fault_wall": 323.667560182
+      },
+      "io": {
+        "status": "PASS",
+        "errors": [],
+        "phase_discarded": {
+          "tx": 0,
+          "rx": 0
+        }
+      },
+      "worker": {
+        "status": "NOT_CREATED_OR_NOT_OWNED",
+        "exit_code": null,
+        "errors": []
+      },
+      "errors": []
+    },
+    "context": {
+      "status": "PASS"
+    },
+    "remote_core": null,
+    "errors": [],
+    "source_checkpoints": [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 321.913728487,
+        "status": "PASS",
+        "end_s": 323.427235706
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 323.740606857,
+        "status": "PASS",
+        "end_s": 325.151749158
+      }
+    ],
+    "consumed": {},
+    "ack_count": 0
+  },
+  "world_restored": true,
+  "failure_classification": "ENVIRONMENT_PRECHECK_FAILURE",
+  "performance_evaluation": "NOT_EVALUATED_ENVIRONMENT_NOT_VERIFIED"
+}

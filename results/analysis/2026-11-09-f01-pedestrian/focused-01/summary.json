@@ -1,0 +1,55 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-f01-pedestrian/run_offline_checks.py",
+    "focused-01",
+    "test_pedestrian_stop_hold",
+    "test_m3_conflict_core.ConflictTests.test_disabled_exact_existing_controller_target_state",
+    "test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step",
+    "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions",
+    "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request"
+  ],
+  "tests_run": 8,
+  "success": false,
+  "elapsed_wall_s": 4.96900000000096,
+  "outcomes": [
+    {
+      "test": "test_pedestrian_stop_hold.StopTests.test_approach_risk_controller_stop_and_disappearance_hold",
+      "status": "PASS"
+    },
+    {
+      "test": "test_pedestrian_stop_hold.StopTests.test_existing_constraints_not_relaxed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_pedestrian_stop_hold.StopTests.test_invalid_missing_duplicate_and_stale_latch",
+      "status": "ERROR"
+    },
+    {
+      "test": "test_pedestrian_stop_hold.StopTests.test_wrong_label_unknown_boundary_never_grants_entry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_m3_conflict_core.ConflictTests.test_disabled_exact_existing_controller_target_state",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_conflict_stop.ConflictCodecTests.test_vehicle_and_person_roundtrip_remote_constraint_single_step",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "turn_flow_summary": [],
+  "test_p1ae_sensor_flow": []
+}

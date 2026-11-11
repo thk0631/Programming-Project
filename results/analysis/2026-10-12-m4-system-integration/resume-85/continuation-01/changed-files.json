@@ -1,0 +1,164 @@
+[
+  {
+    "path": "config/scenarios/m4_driving_ego_route.json",
+    "before": null,
+    "after": "e65c069b00dd799a7dd57cb106ae9cb80a1d2d8e16328be9982ac599de190470",
+    "kind": "NEW"
+  },
+  {
+    "path": "config/scenarios/m4_intersection_driving.json",
+    "before": null,
+    "after": "c7a53e48499f923b2ed94dce39aa798784c19951ef84efb23da511213a642388",
+    "kind": "NEW"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "before": "5fa93254836c5d338ca80a1373003860326ee229c29cdf3d807bb3097e856aa8",
+    "after": "bc1118fd15d9e8066682a494a3841ae66864ecd2891637fc7a01a6d024c4b94a",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "scripts/m4_live3_delivery.py",
+    "before": "e72415d6c143f4b115ddfe86741a682a1850e89e6287451dfa2ef84edcf47904",
+    "after": "445bdc80d10b41b7f1e16190d4c8e5fdb5ce1435a1122aef0eebda1881bc32c1",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "scripts/run_m4_scenario.py",
+    "before": "34b7bccc5773d1242625adf49590eb9d96bf7f112064b0f8ed53ac1dc570108c",
+    "after": "75576a2869ed9a54b64c323b5104a9f85b40eaed47fee3152f60d1f05d494c46",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/intersection_object_tracks.py",
+    "before": null,
+    "after": "c187a893796c1186d83e8699312356fd1e68c950c93391d7876ba7829c3faf46",
+    "kind": "NEW"
+  },
+  {
+    "path": "src/autonomy/adapters/restart_observations.py",
+    "before": "9ab6996f7ea3f1913941a8c99d68173dd8f56c2484f8d91d266f15b1b325b90d",
+    "after": "064cd5a9529e60e777d6593c34ddedd5c5331da8da17a19574342f726910e48e",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_actuation.py",
+    "before": "ba7427985881917948ec96afb09e3064be663e2bc6a8d6091d002f25f9a04eb0",
+    "after": "ab9ff11af6ee4fc17a3da08bd63030ab5af8ccdf7be77a244d35de73c575b330",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_backend.py",
+    "before": "6b67851590bf675a072fa4781d687a97b6ca454eda8a6667f8d14157278104c0",
+    "after": "da02c20e333900f06a9583302d74dc4d5e02e29a3437abf4179185cbba33219f",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_bridge.py",
+    "before": "dfb2adaca6391743a32a95c0cfbef41876b025e84afed28037959897c38e64e2",
+    "after": "2e33074894fdd0fe2b6da630b1b52994dc4f8ace0d42168f1eb7c07bf5d8e6e9",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_dds.py",
+    "before": "ba302323afb92b7e57569af56a364640a3e172126d7101590ebb10ad41136c4b",
+    "after": "871700abdcafc7ac1ae6d9a7a132d1dc073a61ce9dd79cfa5951879330f86967",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_diagnostic.py",
+    "before": "978c8075cc96af53d00ef7a834bea2655d20cf7251244e136effc4e9bc29e56f",
+    "after": "0833bad26c2e18c852a13697feeb40fe7ad87a07ba1821f87b45a9f5c895136f",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_driving_scene.py",
+    "before": null,
+    "after": "249478ad3409182f34dace42bc8f74fe0e0078db2a4b3f693e12ae9a617bfca7",
+    "kind": "NEW"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_live3_authority.py",
+    "before": "60d1a7cab6cbb6f10d7c28231c46b1354e13aef7f2901ed076ac0f303e697bb0",
+    "after": "74b83d42cae9f9c9499f583edaba07f9f11274c76dc6b509f1ca505f29b30d6c",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_phase.py",
+    "before": "789b2aa04278a9aeffcdb771c38f13b8b142b145b15020030e3234a49b6ffd92",
+    "after": "e77ada1bfe41a61caed09f888e10a5736b556e3de9086825560834f07095daa7",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "before": "3abb406c619986072e900caa06d3e3d895b7c6e2d54c283be957714eab646d8e",
+    "after": "41d9aeb12af5812f0416135b9b01f1d35646e480e7304fd3016c40e2ba161175",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_sensors.py",
+    "before": "c112509916343e465bc98271eaf26e3994e32f37604544650ccaf7b61f366dda",
+    "after": "d3e0bce77582326357127b74c46d46d9c289957614cca77caaf5636cd31ef0b1",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_session.py",
+    "before": "e43835cf89917ea88025754a59756ff53ca39d20a257f914f0be2cbf7e0a7475",
+    "after": "42c72be342d1e1a41d79c91b82777818dce6c4427d693f07ad3065f053890344",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/intersection_driving.py",
+    "before": "a0d0726549551a9443be245921eef032281227a434a0a8e090f40f068da056e2",
+    "after": "f8f52f0c5d511c14e5e0c478808caf5e99b1b9321f83d0a495186028e57964ad",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/m3_follow.py",
+    "before": "b8f960ba829064bde24541d27ba23e619b2aabed468adbb3f0ca95bfc14a4f51",
+    "after": "0b2989913342e5c0d00587295b33aa421c9243bdb0362c7704672b193a8794c8",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/ros2_contract.py",
+    "before": "b372b629c090f1188e5551f2c91e5971e078a8cab0622a82c2ab0052d8580640",
+    "after": "2d68f123c774387791649a9ff3827fbfcc1e84faf1886b81ab661ba560beca22",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/scenario_conflict.py",
+    "before": "a1191e5f3ce4721cdd2548527887676cbd21cc1651ef5024339c6be105fbd7f6",
+    "after": "ea8660a3e2bc5b81e0a5c730d199e54b70388e6ed67cf1603cac1c3467bf242b",
+    "kind": "MODIFIED"
+  },
+  {
+    "path": "src/autonomy/scenario_driving.py",
+    "before": null,
+    "after": "16cb5d6aeab0abe022b26e94a07fbcaeaeb564c2ef3dba0258d2db5d9a540cf4",
+    "kind": "NEW"
+  },
+  {
+    "path": "tests/fixtures/r85_first_signal_estimate.json",
+    "before": null,
+    "after": "a611118f703b54a4f65dc373f52ebe9729825555f2f7e50b15091baba1b419a3",
+    "kind": "NEW"
+  },
+  {
+    "path": "tests/test_intersection_driving_connection.py",
+    "before": null,
+    "after": "9a06c4823c454ba7c291288dfd9603cb84e9ae61c03235d3927241df923513fd",
+    "kind": "NEW"
+  },
+  {
+    "path": "tests/test_intersection_driving_integration.py",
+    "before": null,
+    "after": "70956782eef8e816b5448039869e0e936a118debc33dd57d8778d3a551de95cb",
+    "kind": "NEW"
+  },
+  {
+    "path": "tests/test_intersection_signal_connection.py",
+    "before": null,
+    "after": "d512a5ced607a3a41d937e8f82752b36ba565b8794ffca1835525b6529784b4c",
+    "kind": "NEW"
+  }
+]

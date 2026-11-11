@@ -1,0 +1,126 @@
+{
+  "ExitCode": 0,
+  "Status": "RPC_PREPARATION_GATE_PASS",
+  "Last": {
+    "Status": "OWNERSHIP_VERIFIED_RPC_NOT_YET_VERIFIED",
+    "PortStatus": "NOT_CONFIRMED",
+    "ReadyForRpcProbe": true,
+    "RpcStatus": "NOT_VERIFIED",
+    "Scope": "LIVE_RPC_OWNERSHIP",
+    "OsCommandSucceeded": true,
+    "TargetPort": 2000,
+    "ApprovedServerPid": 37224,
+    "ExpectedExecutable": "D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe",
+    "ExpectedCreatedUTC": "2026-11-07T17:55:11.0094245Z",
+    "ObservedUTC": "2026-11-07T17:59:12.2485048+00:00",
+    "AgeSeconds": 241.2390803,
+    "Ports": [
+      {
+        "LocalPort": 2002,
+        "OwningProcess": 37224,
+        "RawState": 6,
+        "RawType": "Microsoft.PowerShell.Cmdletization.GeneratedTypes.NetTCPConnection.State",
+        "NormalizedState": "FinWait1",
+        "Recognized": true,
+        "Incomplete": false
+      },
+      {
+        "LocalPort": 2001,
+        "OwningProcess": 37224,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      },
+      {
+        "LocalPort": 2000,
+        "OwningProcess": 37224,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      }
+    ],
+    "Reasons": [],
+    "ObservationIssues": [
+      "INCOMPLETE_PORT_OBSERVATION"
+    ]
+  },
+  "Scope": "READ_ONLY_RPC_AND_OWNED_OS",
+  "AllowRpcProbe": true,
+  "RpcStatus": "PASS",
+  "Rpc": {
+    "status": "PASS",
+    "run_id": "m4sr-live3-d8166738b3094779908ad7b9252b8999",
+    "host": "172.29.80.1",
+    "port": 2000,
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "world_id": 12457799215659757253,
+    "map_raw": "Carla/Maps/Town02",
+    "mutation_calls": [],
+    "python": "/home/USER/.venvs/m4-scenario-runner-0916/bin/python",
+    "pid": 472,
+    "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
+    "argv": [
+      "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/scripts/m4_readonly_rpc_probe.py",
+      "--run-id",
+      "m4sr-live3-d8166738b3094779908ad7b9252b8999",
+      "--host",
+      "172.29.80.1",
+      "--port",
+      "2000"
+    ],
+    "elapsed_s": 0.05391020399997615
+  },
+  "RunId": "m4sr-live3-d8166738b3094779908ad7b9252b8999",
+  "OsObservation": {
+    "Status": "WAITING_FOR_COMPLETE_OBSERVATION",
+    "PortStatus": "NOT_CONFIRMED",
+    "ReadyForRpcProbe": false,
+    "RpcStatus": "NOT_VERIFIED",
+    "Scope": "LIVE_OS_OBSERVATION_ONLY",
+    "OsCommandSucceeded": true,
+    "TargetPort": 2000,
+    "ApprovedServerPid": 37224,
+    "ExpectedExecutable": "D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe",
+    "ExpectedCreatedUTC": "2026-11-07T17:55:11.0094245Z",
+    "ObservedUTC": "2026-11-07T17:59:11.6426951+00:00",
+    "AgeSeconds": 240.6332706,
+    "Ports": [
+      {
+        "LocalPort": 2002,
+        "OwningProcess": 37224,
+        "RawState": 6,
+        "RawType": "Microsoft.PowerShell.Cmdletization.GeneratedTypes.NetTCPConnection.State",
+        "NormalizedState": "FinWait1",
+        "Recognized": true,
+        "Incomplete": false
+      },
+      {
+        "LocalPort": 2001,
+        "OwningProcess": 37224,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      },
+      {
+        "LocalPort": 2000,
+        "OwningProcess": 37224,
+        "RawState": null,
+        "RawType": "null",
+        "NormalizedState": null,
+        "Recognized": false,
+        "Incomplete": true
+      }
+    ],
+    "Reasons": [],
+    "ObservationIssues": [
+      "INCOMPLETE_PORT_OBSERVATION"
+    ]
+  }
+}

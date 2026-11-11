@@ -1,0 +1,5 @@
+File-only preparation stopped before creating prepare-attempt-01 or a Run ID.
+TypeError: 'PreparedEndpoint' object is not subscriptable
+Cause: per-run file writer read load(ROOT) as a dictionary instead of load(ROOT).config.
+Correction is limited to the new file writer. Production sources unchanged.
+Official Launcher invocations: 0. WSL/UAC/CARLA/DDS: 0. Actual retries: 0.

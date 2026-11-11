@@ -1,0 +1,92 @@
+{
+  "reason": "SAFETY_ABORT:RuntimeError:FRONT_FRAME_TIME_INVALID",
+  "clock": {
+    "timestamp_s": 1.1500000000000001,
+    "frame": 23
+  },
+  "follow_active_start": {
+    "timestamp_s": 1.1,
+    "frame": 22
+  },
+  "elapsed_follow_s": 0.050000000000000044,
+  "status": "NOT_PASSED",
+  "brake_confirmed": false,
+  "error": "BRAKE_READBACK_NOT_READY",
+  "endpoint": {
+    "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+    "sensor_remaining_m": 29.999991661992205,
+    "gt_remaining_m": 29.9999916632107,
+    "sensor_endpoint_distance_m": 29.999991661119846,
+    "gt_endpoint_distance_m": 29.999991662338342,
+    "position_tolerance_m": 0.5,
+    "position_ok": false,
+    "signals_passed": false,
+    "normal_endpoint_stop": false,
+    "command_applied": true,
+    "sensor_speed_mps": 0.0,
+    "gt_speed_mps": 0.0,
+    "stop_speed_mps": 0.2,
+    "both_speeds_ok": true,
+    "whole_body_margin_m": 1.0799821811600787,
+    "hold": {
+      "criterion": "elapsed_time_v1",
+      "required_s": 1.0,
+      "samples": 0,
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "duration_s": 0.0,
+      "sample_count_20_pass": false,
+      "elapsed_time_pass": false,
+      "status": "FAIL",
+      "consecutive_stop_samples": 0,
+      "stop_start_timestamp_s": null,
+      "stop_end_timestamp_s": null,
+      "stop_hold_duration_s": 0.0,
+      "time_tolerance_s": 0.0
+    },
+    "complete": false
+  },
+  "termination_mode": "pedestrian_stop_hold",
+  "pedestrian_stop": {
+    "complete": false,
+    "stop_start_s": null
+  },
+  "actual": "NOT_RUN",
+  "follow": "NOT_RUN",
+  "brake_confirmation": {
+    "binding": {
+      "run_id": "combined-offline-invalid-duplicate",
+      "session_id": "combined-offline-invalid-duplicate",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "5aee7101fd98b5425ff7b39e848ec78a71230d3ed17b511c1fdde23034d63439"
+    },
+    "epoch": 2,
+    "frame": 23,
+    "request_id": "",
+    "abort_s": 1e-05,
+    "deadline": 0.20001000000000002,
+    "reason": "SAFETY_ABORT:RuntimeError:FRONT_FRAME_TIME_INVALID",
+    "status": "NOT_VERIFIED",
+    "error": "BRAKE_READBACK_NOT_READY",
+    "clock": {
+      "timestamp_s": 1.1500000000000001,
+      "frame": 23
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 1.1500000000000001,
+        "frame": 23,
+        "valid": true
+      }
+    },
+    "api_returned": true,
+    "tick_used": false,
+    "readback": null
+  },
+  "meaning": "Command readback only; not physical stop or cleanup success"
+}

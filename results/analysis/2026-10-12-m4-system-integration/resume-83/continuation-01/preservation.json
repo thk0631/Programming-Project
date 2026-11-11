@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "branch": "main",
+  "source_changed_during_execution": false,
+  "source_files": 304,
+  "test_files": 22,
+  "helper_files": 6,
+  "modified_operating_files": [
+    "config/scenarios/m4_approach_ego_route.json",
+    "config/scenarios/m4_intersection_approach.json",
+    "src/autonomy/adapters/scenario_approach_scene.py",
+    "src/autonomy/scenario_approach.py"
+  ],
+  "modified_tests": [
+    "tests/test_scenario_approach.py",
+    "tests/test_scenario_approach_boundary.py"
+  ],
+  "unrelated_baseline_files_unchanged": 301,
+  "v1_unchanged": true,
+  "old_doc_bodies_preserved": true,
+  "prior_r83_raw_unchanged": true,
+  "prior_r83_package": {
+    "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-83\\package\\CARLA_M4_R83_INTEGRATED_EVIDENCE_m4sr-live3-20637a813efa4889b254b36de4bdf238.zip",
+    "sha256": "0559a1ea32bd2f4c9299a49e3b85a43b0eb6ca7139ce2ede6fa2bcd368407e3c",
+    "crc": "PASS",
+    "actual": "PRIOR_R83_NOT_PASSED_PRESERVED"
+  },
+  "postactual_source_changes": 0,
+  "git_commit_push": 0,
+  "notion": 0,
+  "installations": 0,
+  "actual_retries": 0
+}

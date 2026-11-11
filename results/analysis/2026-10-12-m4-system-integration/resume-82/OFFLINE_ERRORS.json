@@ -1,0 +1,38 @@
+{
+  "actual_error": "FIRST_ERROR.json; retained NOT_PASSED",
+  "preparation_errors": [
+    {
+      "stage": "initial static geometry builder",
+      "error": "KeyError zone_id; mismatched ConflictZone field names corrected before actual",
+      "raw_file": "No standalone traceback file, tool output only; not reconstructed"
+    },
+    {
+      "stage": "initial geometry receipt builder",
+      "error": "duplicate map keyword in dict; corrected before actual",
+      "raw_file": "No standalone traceback file, tool output only"
+    },
+    {
+      "stage": "source connection edit",
+      "error": "ambiguous two signature matches; edit assertion stopped",
+      "raw_file": "connect-01.log",
+      "resolution": "Exact function signature; continuation CONNECTED"
+    },
+    {
+      "stage": "offline geometry",
+      "error": "CARLA next endpoint s lookup returns None",
+      "raw_file": "focused-01.log",
+      "resolution": "0.1mm inward lookup at same road endpoint; full pose/type/connectivity checks retained; focused-02 PASS"
+    },
+    {
+      "stage": "analysis-only XOSC preparation",
+      "error": "PYTHONPATH omitted; ModuleNotFoundError autonomy before any actual resource",
+      "raw_file": "tool output only",
+      "resolution": "existing src PYTHONPATH set; XSD PASS"
+    }
+  ],
+  "first_failures_preserved": true,
+  "postactual_repair_tests": [
+    "postactual-reproduction-FAIL.log",
+    "postactual-repair-PASS.log"
+  ]
+}

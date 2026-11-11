@@ -1,0 +1,1299 @@
+--- /dev/null
++++ config/scenarios/remote_prepared_endpoint_v1.json
+@@ -0,0 +1,27 @@
++{
++  "profile": "remote_prepared_endpoint_v1",
++  "default_enabled": false,
++  "actual_enabled": false,
++  "map": "Town02",
++  "coordinate_system": "project right-handed; CARLA y/yaw negated",
++  "dt_s": 0.05,
++  "route_id": "town02_road12_endpoint_40m_v1",
++  "route_file": "config/m1_route.json",
++  "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
++  "first_point": 0,
++  "last_point": 20,
++  "stationary_actor_point": 40,
++  "road_id": 12,
++  "lane_id": -1,
++  "requested_speed_mps": 5.555555555555555,
++  "wheelbase_m": 2.86046875,
++  "max_steer_rad": 1.2217303432379762,
++  "position_tolerance_m": 0.5,
++  "stop_speed_mps": 0.2,
++  "stop_hold_s": 1.0,
++  "window_s": 120.0,
++  "lead_sensor_scope": "DISABLED_CLOSED_PREPARED_SCENE_NOT_FREE_SPACE",
++  "actor_policy": "SR_OWNED_STATIONARY_MONITOR_BEYOND_ENDPOINT",
++  "minimum_actor_gap_m": 2.0,
++  "owners": {"world": "scenario_runner", "vehicles": "scenario_runner", "tick": "scenario_runner", "sensors": "project_sensor_adapter"}
++}
+--- before/src/autonomy/adapters/scenario_actuation.py
++++ src/autonomy/adapters/scenario_actuation.py
+@@ -64,6 +64,9 @@
+         self.brake_only=brake_only
+         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
++        from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE
++        self.endpoint=phase_brake_profile==ENDPOINT_PROFILE
++        if self.endpoint and not hasattr(self,'prepared_route'):raise ValueError('ENDPOINT_BOUNDARY_REQUIRED')
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+         self.driving=phase_brake_profile=='intersection_driving_v1'
+         self.local_restart=phase_brake_profile=='intersection_local_depth_restart_v1'
+@@ -72,7 +75,7 @@
+         self.moving_crossing=self.driving or phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+         self.phase_enabled=phase_brake_profile is not None
+-        self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
++        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop
+         if self.phase_enabled:
+             from .scenario_diagnostic import require_offline_profile
+             require_offline_profile(phase_brake_profile,world,phase_contract)
+@@ -549,9 +552,9 @@
+                 reasons+=self.preparation.observe(clock,gt['gap'],gt['preparation_geometry'])
+                 self._record({'event':'ACTOR_PREPARATION','clock':asdict(clock),**self.preparation.summary(),
+                               'gap':gt['gap'],'geometry':gt['preparation_geometry']})
+-            valid_lead=self._sensor_lead_valid(estimate,selection,clock,detail) if ready else False
++            valid_lead=self._sensor_lead_valid(estimate,selection,clock,detail) if ready and not self.endpoint else False
+             valid_follow=valid_lead and detail.get('behavior')=='FOLLOW'
+-            valid_control=(self._moving_stop_valid(estimate,selection,clock,detail,conflicts) if ready and self.moving_crossing else valid_lead)
++            valid_control=(self._endpoint_valid(proposal,estimate,selection,clock,detail) if ready and self.endpoint else self._moving_stop_valid(estimate,selection,clock,detail,conflicts) if ready and self.moving_crossing else valid_lead)
+             if ready and not valid_control:raise RuntimeError('NORMAL_SENSOR_FOLLOW_NOT_VALID')
+             if not ready and self.started:raise RuntimeError('READINESS_LOST_AFTER_START')
+             if (ready and (type(proposal) is not ControlCommand or proposal.stamp.source is not Source.DERIVED
+@@ -560,7 +563,7 @@
+             if reasons:
+                 self.supervisor_interventions.append({'clock':asdict(clock),'reasons':reasons})
+                 self.abort_reason=self.abort_reason or 'GT_SUPERVISOR:'+','.join(reasons)
+-            if (self.remote_follow or self.conflict_stop) and self.abort_reason:raise RuntimeError(self.abort_reason)
++            if (self.endpoint or self.remote_follow or self.conflict_stop) and self.abort_reason:raise RuntimeError(self.abort_reason)
+             if self.approach_yield and ready:
+                 if self.local_restart:from .scenario_restart_scene import check_proposal
+                 else:from .scenario_approach_scene import check_proposal
+@@ -594,7 +597,7 @@
+                     restart=c.get('restart'),
+                     fresh_risk=c['status']=='RISK' and c['new_measurement'] and not c['reused']))
+             evaluation_sample=None
+-            if self.started and not self.phase_brake_only and not self.conflict_stop:
++            if self.started and not self.endpoint and not self.phase_brake_only and not self.conflict_stop:
+                 ego=estimate.ego if type(estimate) is EgoEstimate else None
+                 if ego is None:self.evaluation.errors.add('SENSOR_ESTIMATE_LOST')
+                 else:
+@@ -644,7 +647,8 @@
+         if not self.armed or self.closed:return {'attempted':False,'api_returned':False,'reason':self.abort_reason}
+         if self.phase_contract:
+             terminal=(self.phase_contract.terminal and
+-                      (self.phase_brake_only and reason=='FINALIZATION:DIAGNOSTIC_COMPLETE' or
++                      (self.endpoint and reason=='FINALIZATION:ENDPOINT_STOP_CANDIDATE' or
++                       self.phase_brake_only and reason=='FINALIZATION:DIAGNOSTIC_COMPLETE' or
+                        self.remote_follow and reason=='FINALIZATION:NORMAL_STOP_CANDIDATE' or
+                        self.conflict_stop and reason=='FINALIZATION:CONFLICT_STOP_COMPLETE'))
+             if not terminal:self.phase_contract.guard.abort(reason)
+--- before/src/autonomy/adapters/scenario_backend.py
++++ src/autonomy/adapters/scenario_backend.py
+@@ -175,6 +175,10 @@
+         if (type(core) is not ScenarioCoreBridge or core.state != 'CREATED'
+                 or core in _owned_cores):
+             raise ValueError('SINGLE_FRESH_SCENARIO_CORE_REQUIRED')
++        prepared=getattr(core,'prepared_route',None)
++        if prepared is not None:
++            from ..scenario_endpoint import validate_binding
++            validate_binding(prepared.binding,binding)
+         _owned_cores.add(core)
+         self.binding, self.core = binding, core
+         self.guard = guard
+@@ -220,7 +224,10 @@
+             if self.state != 'RUNNING':
+                 raise RuntimeError('ENDPOINT_NOT_RUNNING_OR_REENTRANT')
+             request = decode_scenario_request(wire, self.binding)
+-            from ..ros2_contract import ScenarioDrivingRequest
++            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest
++            prepared=getattr(self.core,'prepared_route',None)
++            if (type(request) is ScenarioEndpointRequest)!=(prepared is not None):raise ValueError('ENDPOINT_CORE_SCOPE_MISMATCH')
++            if prepared is not None and request.endpoint!=prepared.binding:raise ValueError('ENDPOINT_CORE_ROUTE_MISMATCH')
+             if (type(request) is ScenarioDrivingRequest)!=(getattr(self.core,'driving_constraint',None) is not None):
+                 raise ValueError('DRIVING_CORE_SCOPE_MISMATCH')
+             if self.guard is not None:admission = self.guard.admission(request, self.step_counts)
+@@ -235,6 +242,7 @@
+             options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest) else {}
+             if type(request) is ScenarioLocalRestartRequest:options['local']=request.local
+             if type(request) is ScenarioDrivingRequest:options['driving']=request.driving
++            if type(request) is ScenarioEndpointRequest:options['endpoint']=request.endpoint
+             if admission is None:
+                 self.step_counts[request.request_id] = 1
+                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ src/autonomy/adapters/scenario_bridge.py
+@@ -80,6 +80,13 @@
+             raise ValueError('Unsupported ownership, timing or live actuation')
+ 
+ 
++def load_prepared_endpoint_bridge(project_root, *, profile):
++    from ..scenario_endpoint import load_prepared_endpoint
++    prepared=load_prepared_endpoint(project_root,profile=profile)
++    return ScenarioCoreBridge(prepared.route,wheelbase_m=prepared.config['wheelbase_m'],
++        max_steer_rad=prepared.config['max_steer_rad'],requested_speed_mps=20/3.6,prepared_route=prepared)
++
++
+ class ScenarioCoreBridge:
+     """One session, latched failure, explicit sensor cleanup, command proposals only.
+ 
+@@ -89,7 +96,7 @@
+     """
+     def __init__(self, route, *, wheelbase_m, max_steer_rad,
+                  ownership=ScenarioOwnership(), requested_speed_mps=None, conflict_config=None,
+-                 driving_constraint=None):
++                 driving_constraint=None, prepared_route=None):
+         ownership.validate()
+         self.ownership = ownership
+         self._geometry = (wheelbase_m, max_steer_rad)
+@@ -101,6 +108,11 @@
+                 raise ValueError('DRIVING_FEATURE_SCOPE')
+             from dataclasses import replace
+             behavior = replace(behavior, cruise_speed_mps=driving_constraint.cruise)
++        from ..scenario_endpoint import PreparedEndpoint
++        if prepared_route is not None and (type(prepared_route) is not PreparedEndpoint
++                or prepared_route.route is not route or conflict_config is not None or driving_constraint is not None
++                or requested_speed_mps!=20/3.6):raise ValueError('ENDPOINT_CORE_SCOPE')
++        self.prepared_route=prepared_route
+         self.driving_constraint = driving_constraint
+         if requested_speed_mps is not None:
+             if (not finite(requested_speed_mps) or requested_speed_mps <= 0
+@@ -147,7 +159,7 @@
+                 {'state': self.state, 'reason': self.reason, 'applied': False,
+                  'actuation_enabled': False, 'command_is_proposal': True})
+ 
+-    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None, driving=None):
++    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None, driving=None, endpoint=None):
+         # Optional transport gate precedes last_clock, FOLLOW and Controller mutation.
+         if admission is not None:admission.enter_core()
+         if self.state == 'CLOSED':
+@@ -164,6 +176,9 @@
+         if type(estimate) is not EgoEstimate or estimate.status != 'READY':
+             return self._stop('EGO_NOT_READY', clock)
+         try:
++            if (self.prepared_route is None)!=(endpoint is None):raise ValueError('ENDPOINT_FEATURE_SCOPE')
++            if self.prepared_route is not None and (endpoint!=self.prepared_route.binding or selection is not None):
++                raise ValueError('ENDPOINT_ROUTE_OR_LEAD_SCOPE')
+             if (self.conflict_constraint is None)!=(conflicts is None):
+                 raise ValueError('CONFLICT_FEATURE_SELECTION')
+             from ..scenario_approach import ApproachConstraint
+@@ -212,7 +227,9 @@
+                                     .05,rel_tol=0,abs_tol=1e-7)):
+             return self._stop('INVALID_EGO_LINEAGE', clock)
+         try:
+-            if target_constraint is not None:
++            if self.prepared_route is not None:
++                command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route)
++            elif target_constraint is not None:
+                 command, detail = self.follow.step(ego,selection,clock,admission=admission,target_constraint=target_constraint,
+                     **({'driving_observation':driving} if driving is not None else {}),
+                     **({'stop_only_packet':stop_only_packet} if stop_only_packet is not None else {}))
+--- before/src/autonomy/adapters/scenario_dds.py
++++ src/autonomy/adapters/scenario_dds.py
+@@ -376,7 +376,7 @@
+         try:self.guard.check();self.worker.check();return self.tracker.poll()
+         except Exception as exc:self.abort(str(exc));raise
+ 
+-    def observe(self, estimate, selection, clock, *, conflicts=None, local=None, driving=None):
++    def observe(self, estimate, selection, clock, *, conflicts=None, local=None, driving=None, endpoint=None):
+         if not self.busy.acquire(blocking=False):
+             self.guard.abort('PEER_REENTRANT');raise RuntimeError('PEER_REENTRANT')
+         self.ready=False
+@@ -386,6 +386,10 @@
+             self.serial+=1
+             if self.phase_contract:self.phase_contract.begin_request('request-'+str(self.serial),clock)
+             request=ScenarioRequest(self.binding,'request-'+str(self.serial),clock,estimate,selection)
++            if endpoint is not None:
++                from ..ros2_contract import ScenarioEndpointRequest
++                if conflicts is not None or local is not None or driving is not None:raise ValueError('ENDPOINT_REQUEST_SCOPE')
++                request=ScenarioEndpointRequest(self.binding,request.request_id,clock,estimate,selection,endpoint)
+             if driving is not None:
+                 from ..ros2_contract import ScenarioDrivingRequest
+                 if conflicts is not None or local is not None:raise ValueError('DRIVING_REQUEST_SCOPE')
+--- before/src/autonomy/adapters/scenario_diagnostic.py
++++ src/autonomy/adapters/scenario_diagnostic.py
+@@ -8,6 +8,9 @@
+ 
+ 
+ def require_offline_profile(profile,world,phase):
++    from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE,require_offline
++    if profile==ENDPOINT_PROFILE:
++        require_offline(world,phase);return
+     from .scenario_live3_runtime import LIVE_PROFILES,require_live3_double
+     if profile in LIVE_PROFILES:
+         authority=getattr(getattr(phase,'guard',None),'phase_live_authority',None)
+--- /dev/null
++++ src/autonomy/adapters/scenario_endpoint_runtime.py
+@@ -0,0 +1,199 @@
++"""Opt-in endpoint adapter: borrowed SR actors, existing sole actuator/tick owner.
++
++Current activation is offline only. A stationary SR actor beyond the endpoint
++remains a collision/identity/minimum-gap veto, never an endpoint success input.
++"""
++from dataclasses import asdict
++import math
++
++from ..scenario_endpoint import PROFILE,load_prepared_endpoint,require_offline,check_reply
++from ..m3_urban_completion import EndpointCompletion
++from ..m3_urban_ego import project_static
++from .scenario_actuation import ScenarioActuation,ActuationCriteria
++from .scenario_termination import FollowTermination
++
++
++class EndpointActuation(ScenarioActuation):
++    def __init__(self,world,ego,stationary_actor,prepared,output,**kwargs):
++        phase=kwargs.get('phase_contract')
++        require_offline(world,phase);prepared.verify(world,phase.binding)
++        self.prepared_route=prepared
++        self.endpoint_completion=EndpointCompletion(prepared.route,.5,0)
++        self.endpoint_pending=None;self.endpoint_rows=[];self.endpoint_terminal=None
++        super().__init__(world,ego,stationary_actor,prepared.route,output,
++            phase_brake_profile=PROFILE,**kwargs)
++
++    def _check_initial_gap(self,clock,gap,stage):
++        e,n=self._same_frame_actors(clock)
++        for actor,expected in ((e,self.prepared_route.start),(n,self.prepared_route.stationary_actor)):
++            t=actor.get_transform();p=t.location
++            angle=math.atan2(math.sin(math.radians(t.rotation.yaw)+expected['yaw_rad']),
++                             math.cos(math.radians(t.rotation.yaw)+expected['yaw_rad']))
++            if math.hypot(p.x-expected['x_m'],-p.y-expected['y_m'])>.5 or abs(angle)>.05:
++                raise RuntimeError('ENDPOINT_INITIAL_ACTOR_PLACEMENT')
++        if gap['longitudinal_gt_gap_m']<self.criteria.minimum_safe_gap_m:
++            raise RuntimeError('ENDPOINT_INITIAL_ACTOR_GAP')
++        row=dict(event='ENDPOINT_INITIAL_ACTOR_PLACEMENT',phase=stage,clock=asdict(clock),
++                 passed=True,gt_gap_m=gap['longitudinal_gt_gap_m'],endpoint_success_input=False)
++        self.initial_gap_records.append(row);self._record(row)
++
++    def _collect(self,clock):
++        truth,gt=super()._collect(clock)
++        self.endpoint_truth,self.endpoint_gt=truth,gt
++        return truth,gt
++
++    def _endpoint_valid(self,proposal,estimate,selection,clock,detail):
++        from ..ros2_contract import ScenarioEndpointRequest,scenario_reply_from_core
++        request=ScenarioEndpointRequest(self.phase_contract.binding,self.phase_contract.request_id,
++            clock,estimate,selection,self.prepared_route.binding)
++        core_detail={k:v for k,v in detail.items() if k not in ('sensors','ego_estimate')}
++        scenario_reply_from_core(request,proposal,core_detail)
++        check_reply(core_detail['prepared_route'],self.phase_contract.binding,self.prepared_route,estimate.ego)
++        return True
++
++    def step(self,proposal,estimate,selection,clock,detail,*,ready=False,conflicts=None):
++        if conflicts is not None:raise ValueError('ENDPOINT_CONFLICT_SCOPE')
++        result=super().step(proposal,estimate,selection,clock,detail,ready=ready)
++        if result['normal_sensor_control']:
++            proof=detail['prepared_route']
++            self.endpoint_pending=dict(ego=estimate.ego,truth=self.endpoint_truth,clock=clock,
++                margin=self.endpoint_gt['sample']['lane_margin_m'],
++                row=dict(remaining_m=proof['remaining_m'],retired_signals=0,abort=self.abort_reason,
++                    mode='ENDPOINT' if 'endpoint_limit' in detail['target']['reasons'] else 'APPROACH',
++                    binding=['endpoint'] if 'endpoint_limit' in detail['target']['reasons'] else [],
++                    target=detail['target'],command=asdict(proposal),attempted=True,
++                    returned=result['application']['api_returned'],cycle_completed=False),
++                request_id=self.phase_contract.request_id,route_binding=proof['binding'])
++        return result
++
++    def confirm_previous(self,clock):
++        pending=self.endpoint_pending
++        confirmed=super().confirm_previous(clock)  # includes unchanged END/ACK before credit
++        if confirmed and pending is not None:
++            self.endpoint_pending=None
++            if (confirmed['request_clock']!=asdict(pending['clock']) or
++                    not confirmed['reason'].startswith('NORMAL_SENSOR_') or
++                    self.phase_contract.stage!='COMPLETE' or self.phase_contract.guard.fault.is_set()):
++                raise RuntimeError('ENDPOINT_READBACK_NOT_NORMAL_COMPLETE')
++            pending['row']['cycle_completed']=True
++            result=self.endpoint_completion.observe(pending['ego'],pending['truth'],pending['clock'],
++                pending['row'],pending['margin'],startup=False)
++            record=dict(event='ENDPOINT_OBSERVED_AFTER_READBACK',clock=asdict(pending['clock']),
++                readback_clock=asdict(clock),request_id=pending['request_id'],route_binding=pending['route_binding'],
++                **result)
++            self.endpoint_rows.append(record);self._record(record)
++        return confirmed
++
++    def normal_stop_candidate(self):
++        last=self.endpoint_completion.last
++        return bool(last and last['complete'] and not self.abort_reason and not self.readback_errors
++            and not self.supervisor_interventions and not self.collisions and not self.application_errors
++            and self.pending_control is None and self.endpoint_pending is None
++            and self.normal_requests==self.normal_confirmations and self.normal_requests>0
++            and self.phase_contract.stage=='COMPLETE' and not self.phase_contract.guard.fault.is_set())
++
++    def emergency_stop(self,reason,clock=None):
++        # A brake replacement cannot confirm the discarded normal proposal.
++        self.endpoint_pending=None
++        return super().emergency_stop(reason,clock)
++
++    def check_terminal_safety(self,clock,*,normal_stop):
++        reason=super().check_terminal_safety(clock,normal_stop=False)  # keep all actor/traffic/collision vetoes
++        if reason:return reason
++        if normal_stop:
++            truth=self.endpoint_truth;p=project_static(self.route,truth.position);end=self.route.points[-1]
++            if (not self.endpoint_completion.last or not self.endpoint_completion.last['complete'] or
++                    truth.speed_mps>.2 or abs(self.route.length-p.s)>.5 or
++                    math.hypot(truth.position.x_m-end.x_m,truth.position.y_m-end.y_m)>.5):
++                return 'ENDPOINT_TERMINAL_STOP_NOT_HELD'
++        return None
++
++    def finish(self,**external_cleanup):
++        required=('owned_sensors_clean','worker_clean','scenario_actors_clean','world_restored','runner_exit_ok','server_exit_ok','ports_released')
++        checks={k:external_cleanup.get(k) is True for k in required}
++        checks.update(endpoint_terminal_confirmed=bool(self.endpoint_terminal and self.endpoint_terminal['status']=='ENDPOINT_STOP_CANDIDATE'),
++            normal_readbacks=self.normal_requests>0 and self.normal_requests==self.normal_confirmations,
++            no_errors=not any((self.abort_reason,self.readback_errors,self.supervisor_interventions,self.collisions,self.application_errors,self.cleanup_errors)),
++            collision_sensors_clean=self.closed and not self.cleanup_errors)
++        return dict(status='ENDPOINT_OFFLINE_PASS' if all(checks.values()) else 'NOT_PASSED',checks=checks,
++                    endpoint=self.endpoint_completion.last,actual='NOT_RUN',follow='NOT_RUN')
++
++
++class EndpointTermination(FollowTermination):
++    def __init__(self,stop_scenario,record,phase,boundary,window_s):
++        super().__init__(stop_scenario,record)
++        self.phase,self.boundary,self.window_s=phase,boundary,window_s
++
++    def decision(self,clock,*,normal_stop=False):
++        # Shared clock/window validation; no final-gap predicate is used.
++        reason=super().decision(clock,normal_stop=normal_stop)
++        return 'ENDPOINT_STOP_CANDIDATE' if reason=='NORMAL_STOP_CANDIDATE' else reason
++
++    def complete(self,*,brake_confirmed,error=None):
++        if self.result is not None:
++            if error:self.result.update(status='NOT_PASSED',error=error)
++            return self.result
++        if self.request is None:raise RuntimeError('NO_ENDPOINT_STOP_REQUEST')
++        b=self.boundary()
++        ok=(self.request['reason']=='ENDPOINT_STOP_CANDIDATE' and brake_confirmed and not error
++            and self.phase.terminal and not self.phase.guard.fault.is_set()
++            and b.endpoint_completion.last and b.endpoint_completion.last['complete'])
++        self.result={**self.request,'status':'ENDPOINT_STOP_CANDIDATE' if ok else 'NOT_PASSED',
++            'brake_confirmed':brake_confirmed,'error':error,'endpoint':b.endpoint_completion.last,
++            'termination_mode':'prepared_route_endpoint','actual':'NOT_RUN','follow':'NOT_RUN'}
++        b.endpoint_terminal=self.result
++        try:self.record(dict(event='ENDPOINT_TERMINATED',**self.result))
++        finally:self.stop_scenario()
++        return self.result
++
++
++def configure_xosc(tree,root):
++    """Only the explicit run copy changes: SR still spawns both real actors."""
++    p=load_prepared_endpoint(root,profile=PROFILE)
++    for name,point in (('hero',p.start),('lead',p.stationary_actor)):
++        nodes=tree.findall(f".//Private[@entityRef='{name}']/PrivateAction/TeleportAction/Position/WorldPosition")
++        if len(nodes)!=1:raise ValueError('ENDPOINT_XOSC_ACTOR_PLACEMENT')
++        for k,v in dict(x=point['x_m'],y=-point['y_m'],z=.5,h=-point['yaw_rad']).items():nodes[0].set(k,str(v))
++    if any(float(n.get('value'))!=0. for n in tree.findall('.//AbsoluteTargetSpeed')):
++        raise ValueError('ENDPOINT_STATIONARY_ACTOR_REQUIRED')
++
++
++def prepared_endpoint_sensors(*,profile,root,session_id,carla_api,backend):
++    """Bind the existing sensor adapter; creation remains with ScenarioSession."""
++    from .scenario_sensors import BorrowedSensorLease
++    p=load_prepared_endpoint(root,profile=profile)
++    def sensors(world,ego,folder):
++        return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,
++            project_root=root,session_id=session_id,backend=backend,prepared_route=p)
++    sensors.endpoint_binding=p.binding
++    return sensors
++
++
++def create_prepared_endpoint_session(*,profile,root,session_id,world,current_world,ego,stationary_actor,
++        output,sensor_factory,peer,phase,carla_api,exclusive_writer_check,stop_scenario):
++    """Single opt-in SR registration seam; no spawn, Client, worker, or tick here."""
++    from .scenario_session import ScenarioSession
++    from .scenario_dds import ScenarioDdsPeer
++    p=load_prepared_endpoint(root,profile=profile)
++    require_offline(world,phase);p.verify(world,phase.binding)
++    if (type(peer) is not ScenarioDdsPeer or peer.binding!=phase.binding or peer.phase_contract is not phase
++            or session_id!=phase.binding.session_id or ego.id!=phase.binding.ego_id
++            or getattr(sensor_factory,'endpoint_binding',None)!=p.binding):
++        raise ValueError('ENDPOINT_RUNTIME_BINDING')
++    # Gap criteria exist only for the retained stationary-actor supervisor.
++    # They are never consumed by endpoint completion/terminal success.
++    criteria=ActuationCriteria(1.,2.5,4.5,2.,True,2.,1000.)
++    def boundary(w,a,folder,validate):
++        result=EndpointActuation(w,a,stationary_actor,p,folder/'endpoint',carla_api=carla_api,
++            session_id=session_id,validate_session=lambda actor:validate(),exclusive_writer_check=exclusive_writer_check,
++            criteria=criteria,enabled=True,phase_contract=phase)
++        try:result.arm(session_id)
++        except BaseException:
++            result.close()
++            raise
++        return result
++    return ScenarioSession(session_id,world,current_world,root,output,sensor_factory,
++        expected_ego_id=ego.id,live_boundary_factory=boundary,actuation_approved=True,
++        requested_speed_mps=20/3.6,follow_complete=stop_scenario,backend='offline_remote',
++        offline_backend_factory=lambda *a:peer,time_contract='sr_step_bound_v1',phase_contract=phase,
++        phase_brake_profile=PROFILE,prepared_route=p)
+--- before/src/autonomy/adapters/scenario_phase.py
++++ src/autonomy/adapters/scenario_phase.py
+@@ -405,7 +405,8 @@
+         with self.guard.lock:
+             if reason!='DIAGNOSTIC_COMPLETE' and not (reason=='NORMAL_STOP_CANDIDATE' and
+                     getattr(self.boundary,'remote_follow',False)) and not (
+-                    reason=='CONFLICT_STOP_COMPLETE' and getattr(self.boundary,'conflict_stop',False)):
++                    reason=='CONFLICT_STOP_COMPLETE' and getattr(self.boundary,'conflict_stop',False)) and not (
++                    reason=='ENDPOINT_STOP_CANDIDATE' and getattr(self.boundary,'endpoint',False)):
+                 raise RuntimeError('TERMINAL_SCOPE_MISMATCH')
+             if self.terminal:return
+             now=self.guard._check()
+--- before/src/autonomy/adapters/scenario_runtime.py
++++ src/autonomy/adapters/scenario_runtime.py
+@@ -192,7 +192,7 @@
+     return proof
+ 
+ 
+-def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False,intersection=False,approach_yield=False,local_restart=False,driving=False):
++def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False,intersection=False,approach_yield=False,local_restart=False,driving=False,prepared_endpoint=False):
+     """Run-local copy of the same scenario, no tracked success config overwrite."""
+     tree=ET.parse(Path(root)/'config/scenarios/m4_town02_stationary_lead.xosc')
+     add_runtime_environment(tree, load_weather_contract(root))
+@@ -223,7 +223,12 @@
+             if timer is not None and timer in timers:
+                 parent.remove(timer)
+                 ET.SubElement(parent,'ParameterCondition',parameterRef=parameter,value='1',rule='equalTo')
+-    if driving:
++    if prepared_endpoint:
++        if not follow_window or any((moving_crossing,intersection,approach_yield,local_restart,driving)):
++            raise ValueError('ENDPOINT_TERMINATION_OWNER_REQUIRED')
++        from .scenario_endpoint_runtime import configure_xosc
++        configure_xosc(tree,root)
++    elif driving:
+         if not follow_window or any((moving_crossing,intersection,approach_yield,local_restart)):
+             raise ValueError('DRIVING_TERMINATION_OWNER_REQUIRED')
+         from .scenario_driving_scene import configure_xosc
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ src/autonomy/adapters/scenario_sensors.py
+@@ -117,7 +117,12 @@
+     Construction is a future live operation. Offline tests inject CARLA-shaped
+     doubles; this module never constructs a Client or calls world.tick().
+     """
+-    def __init__(self, world, ego, folder, *, carla_api, project_root, session_id, backend):
++    def __init__(self, world, ego, folder, *, carla_api, project_root, session_id, backend, prepared_route=None):
++        from ..scenario_endpoint import require_offline
++        self.endpoint_binding=prepared_route.binding if prepared_route is not None else None
++        if prepared_route is not None:
++            phase=getattr(world,'phase_contract',None)
++            require_offline(world,phase);prepared_route.verify(world,phase.binding)
+         self.world,self.ego,self.api=world,ego,carla_api
+         self.folder=Path(folder);self.owned=[];self.errors=[];self.closed=False
+         self.tap=None;self.stream=None;self.backend=backend
+@@ -159,7 +164,8 @@
+                         SensorMount(xyz,(0.,0.,0.)),0.,RgbSpec(1280,720,90.) if kind=='rgb' else RadarSpec(90. if self.driving else 30.,10.,60.,1500))
+                     configs.append(cfg)
+                     sensor.listen(lambda data,k=kind,c=cfg:self._front_callback(k,c,data))
+-            route=(load_stationary_lead_layout(project_root,getattr(getattr(world,'phase_contract',None),'guard',None).profile)[1] if getattr(world,'phase_brake_mode',False)
++            route=(prepared_route.route if prepared_route is not None else
++                   load_stationary_lead_layout(project_root,getattr(getattr(world,'phase_contract',None),'guard',None).profile)[1] if getattr(world,'phase_brake_mode',False)
+                    else load_stationary_lead_bridge(project_root).follow.route)
+             self.front=FrontPipeline(session_id,configs,backend,route,corners)
+             from ..scenario_conflict import PROFILE as CONFLICT_PROFILE,load_config
+@@ -414,6 +420,9 @@
+                 self.stream.write(json.dumps(row,allow_nan=False)+'\n');self.stream.flush()
+         detection=detail.get('detection',{})
+         if phase_wait:phase_wait.check()
++        # Explicit closed-scene endpoint scope, not an assertion of CLEAR or
++        # a replacement for stale/failed front callbacks. Full producer logs stay.
++        if getattr(self,'endpoint_binding',None) is not None:selection=None
+         return estimate,selection,{'localization':raw,'front_status':detail.get('status','PRODUCED'),
+             'callbacks':self.callbacks,
+             'live_inference':{'status':detection.get('status','NOT_PRODUCED_THIS_FRAME'),
+--- before/src/autonomy/adapters/scenario_session.py
++++ src/autonomy/adapters/scenario_session.py
+@@ -26,11 +26,19 @@
+                  requested_speed_mps=None, lead_ready_timeout_s=2., brake_only=False,
+                  diagnostic_complete=None, follow_complete=None, weather_gate=None,
+                  backend='direct', offline_backend_factory=None, time_contract='legacy', phase_contract=None,
+-                 phase_brake_profile=None, moving_start=None):
++                 phase_brake_profile=None, moving_start=None, prepared_route=None):
+         # This separate diagnostic is selectable only with explicit external API doubles.
+         # The production launcher has no activation capability in resume52.
+         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
++        from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE,PreparedEndpoint
++        self.endpoint=phase_brake_profile==ENDPOINT_PROFILE
++        if self.endpoint!=(prepared_route is not None) or (self.endpoint and type(prepared_route) is not PreparedEndpoint):
++            raise ValueError('ENDPOINT_SESSION_SCOPE')
++        self.prepared_route=prepared_route
++        if self.endpoint:
++            prepared_route.verify(world,phase_contract.binding)
++            if requested_speed_mps!=20/3.6:raise ValueError('ENDPOINT_REQUESTED_SPEED')
+         self.phase_enabled=phase_brake_profile is not None
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+         self.driving=phase_brake_profile=='intersection_driving_v1'
+@@ -39,7 +47,7 @@
+         self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield or self.driving
+         self.moving_crossing=self.driving or phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+-        self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
++        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop
+         if self.phase_enabled:
+             from .scenario_diagnostic import require_offline_profile
+             require_offline_profile(phase_brake_profile,world,phase_contract)
+@@ -185,6 +193,10 @@
+             self.cruise_release=CruiseRelease(load(session.root))
+             self.termination=DrivingTermination(session.follow_complete,self._termination_record,session.phase_contract,
+                 lambda:self.boundary,lambda:self.cruise_release)
++        if session.endpoint:
++            from .scenario_endpoint_runtime import EndpointTermination
++            self.termination=EndpointTermination(session.follow_complete,self._termination_record,session.phase_contract,
++                lambda:self.boundary,session.prepared_route.config['window_s'])
+         self.sensor_diagnostic=None
+         self.phase_ready_clock=None
+         try:
+@@ -200,6 +212,8 @@
+                 raise ValueError('REMOTE_FOLLOW_BOUNDARY_REQUIRED')
+             if session.conflict_stop and not getattr(self.boundary,'conflict_stop',False):
+                 raise ValueError('CONFLICT_STOP_BOUNDARY_REQUIRED')
++            if session.endpoint and getattr(self.boundary,'prepared_route',None)!=session.prepared_route:
++                raise ValueError('ENDPOINT_BOUNDARY_ROUTE_REQUIRED')
+             if session.phase_contract:
+                 session.phase_contract.owner_abort_callback=self._phase_tick_failed
+                 session.phase_contract.failure_owner=self
+@@ -235,6 +249,8 @@
+         if phase:phase._event('SENSOR_CREATION_START',observed_s=phase.guard.monotonic())
+         self.lease=self.session.factory(self.session.world,self.actor,self.session.output)
+         if phase:phase._event('SENSOR_CREATION_RETURN',observed_s=phase.guard.monotonic())
++        if self.session.endpoint and getattr(self.lease,'endpoint_binding',None)!=self.session.prepared_route.binding:
++            raise ValueError('ENDPOINT_SENSOR_ROUTE_BINDING')
+         self.gate=ReadinessGate(self.session.root/'config/m2_entry_gates_v1.json',self.lease.start_clock)
+         if self.session.phase_enabled:self.session.phase_contract.check_live()
+ 
+@@ -248,7 +264,8 @@
+ 
+     def _begin_stop(self,reason,clock):
+         if self.session.phase_contract:self.session.phase_contract._event('SR_OWNER_STOP_ENTRY',observed_s=self.session.phase_contract.guard.monotonic())
+-        terminal=(self.session.phase_brake_only and reason=='DIAGNOSTIC_COMPLETE' or
++        terminal=(self.session.endpoint and reason=='ENDPOINT_STOP_CANDIDATE' or
++                  self.session.phase_brake_only and reason=='DIAGNOSTIC_COMPLETE' or
+                   self.session.remote_follow and reason=='NORMAL_STOP_CANDIDATE' or
+                   self.session.conflict_stop and reason=='CONFLICT_STOP_COMPLETE')
+         if terminal:self.session.phase_contract.terminal_stop(reason)
+@@ -264,7 +281,7 @@
+                     and pending['command']['throttle']==0. and pending['command']['brake']==1.
+                     and self.boundary.abort_reason and (not phase or
+                         (phase_brake and phase_brake['api_returned'] and phase_brake['clock']==asdict(clock)))):
+-                prefix='FINALIZATION:' if reason in ('NORMAL_STOP_CANDIDATE','DIAGNOSTIC_COMPLETE','CONFLICT_STOP_COMPLETE') else ''
++                prefix='FINALIZATION:' if reason in ('ENDPOINT_STOP_CANDIDATE','NORMAL_STOP_CANDIDATE','DIAGNOSTIC_COMPLETE','CONFLICT_STOP_COMPLETE') else ''
+                 self.boundary.emergency_stop(prefix+reason,clock)
+         phase=self.session.phase_contract
+         if phase:
+@@ -311,7 +328,7 @@
+                 and confirmed['actual']['throttle']==0. and confirmed['actual']['brake']==1.)
+             error=None if ok else 'TERMINAL_BRAKE_NOT_CONFIRMED'
+             if ok:error=self.boundary.check_terminal_safety(clock,
+-                normal_stop=self.termination.request['reason']=='NORMAL_STOP_CANDIDATE')
++                normal_stop=self.termination.request['reason'] in ('NORMAL_STOP_CANDIDATE','ENDPOINT_STOP_CANDIDATE'))
+             if phase:ok=ok and phase.confirmation()['status']=='CONFIRMED'
+             result=(self._phase_complete if phase else self.termination.complete)(brake_confirmed=ok,
+                 error=error)
+@@ -399,7 +416,7 @@
+                 # the first remote request. SR ticks once and confirms brake
+                 # before PREPARE reads the next, fresh sensor frame.
+                 live=sensor_detail.get('live_inference',{})
+-                lead_not_ready=(not self.session.moving_crossing and (lead_input_error(selection,clock)
++                lead_not_ready=(not self.session.endpoint and not self.session.moving_crossing and (lead_input_error(selection,clock)
+                     or selection is None or not selection.observation.exists))
+                 if (lead_not_ready or live.get('status')!='SUCCESS' or
+                         live.get('frame')!=clock.frame or live.get('timestamp_s')!=clock.timestamp_s):
+@@ -430,20 +447,23 @@
+                 elif clock.timestamp_s-self.lease.start_clock.timestamp_s>self.session.lead_ready_timeout_s:
+                     raise RuntimeError('BRAKE_ONLY_LIVE_INFERENCE_TIMEOUT')
+                 return command
+-            if self.boundary and not self.session.moving_crossing and self.bridge.state=='CREATED' and selection is not None:
++            if self.boundary and not self.session.endpoint and not self.session.moving_crossing and self.bridge.state=='CREATED' and selection is not None:
+                 input_error=lead_input_error(selection,clock)
+                 if input_error:raise RuntimeError(input_error)
+             # A stopped-lead trial may not accelerate on valid absence. Wait only
+             # before the first core step, with full brake and the original ego
+             # readiness gate intact. Once started, existing loss handling applies.
+-            if self.boundary and not self.session.moving_crossing and self.bridge.state=='CREATED' and (
++            if self.boundary and not self.session.endpoint and not self.session.moving_crossing and self.bridge.state=='CREATED' and (
+                     selection is None or not selection.observation.exists):
+                 if clock.timestamp_s-self.lease.start_clock.timestamp_s > self.session.lead_ready_timeout_s:
+                     raise RuntimeError('LEAD_PREPARATION_TIMEOUT')
+                 return self.record(clock,brake_candidate(clock),
+                     {'state':'WAITING_FOR_FIRST_LEAD','sensors':sensor_detail},estimate=estimate)
+             if self.bridge.state=='CREATED':self.bridge.start()
+-            if self.session.driving:
++            if self.session.endpoint:
++                if selection is not None:raise ValueError('ENDPOINT_SENSOR_SCOPE_MISMATCH')
++                command,detail=self.bridge.observe(estimate,None,clock,endpoint=self.session.prepared_route.binding)
++            elif self.session.driving:
+                 observation=self.lease.driving_observation
+                 if observation is None:raise RuntimeError('DRIVING_OBSERVATION_MISSING')
+                 # The existing lead codec accepts only a positively selected
+@@ -459,7 +479,7 @@
+                     **({'local':self.lease.local_permission} if self.session.local_restart else {}))
+             else:command,detail=self.bridge.observe(estimate,selection,clock)
+             detail.update(sensors=sensor_detail,ego_estimate=asdict(estimate))
+-            expected_observation='VALID_DRIVING' if self.session.driving else 'VALID_CONFLICT_STOP' if self.session.moving_crossing else 'VALID_LEAD'
++            expected_observation='VALID_ENDPOINT' if self.session.endpoint else 'VALID_DRIVING' if self.session.driving else 'VALID_CONFLICT_STOP' if self.session.moving_crossing else 'VALID_LEAD'
+             if self.session.backend == 'direct':
+                 ready=(detail.get('observation_status')=='VALID_LEAD'
+                        and self.bridge.follow.world is not None and not self.bridge.follow.abort_reason)
+@@ -540,6 +560,12 @@
+             try:(self.session.output/'phase-events.json').write_text(json.dumps(dict(events=phase.events,startup=phase.startup_metrics,first_response=phase.first_response),indent=2),encoding='utf8')
+             except Exception as exc:self.cleanup['phase_errors'].append('PHASE_EVIDENCE:'+str(exc))
+             self.cleanup['native_progress']=('NOT_VERIFIED' if phase.inflight or phase.apply_inflight else 'NO_CALL_IN_FLIGHT')
++        if self.session.endpoint and self.termination.result is not None:
++            failed=(cleanup.get('errors') or (remote_cleanup or {}).get('errors') or
++                    (boundary_cleanup or {}).get('errors') or self.cleanup.get('phase_errors') or
++                    any(item.get('errors') for item in self.cleanup.get('deferred_detector_cleanup',[])) or
++                    self.cleanup.get('native_progress')!='NO_CALL_IN_FLIGHT')
++            if failed:self.termination.complete(brake_confirmed=False,error='ENDPOINT_OWNED_CLEANUP_FAILED')
+         try:
+             (self.session.output/'cleanup.json').write_text(json.dumps(self.cleanup,indent=2),encoding='utf8')
+         finally:
+--- before/src/autonomy/m3_follow.py
++++ src/autonomy/m3_follow.py
+@@ -71,7 +71,7 @@
+         self.abort_reason = None
+         self.world = None
+ 
+-    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None, driving_observation=None):
++    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None, driving_observation=None, prepared_route=None):
+         if type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED):
+             raise TypeError('Only sensor-derived EgoState is accepted')
+         if type(selection) not in (LeadSelection, type(None)):
+@@ -81,7 +81,14 @@
+         validation_started=monotonic()  # Diagnostic only; simulation age remains authoritative.
+         stop_only=stop_only_packet is not None
+         driving=driving_observation is not None
+-        if driving:
++        endpoint=prepared_route is not None
++        if endpoint:
++            from .scenario_endpoint import PreparedEndpoint
++            if type(prepared_route) is not PreparedEndpoint or prepared_route.route is not self.route or selection is not None or stop_only or driving or target_constraint is not None:
++                raise ValueError('ENDPOINT_FOLLOW_SCOPE')
++            proof=prepared_route.proof(ego,self.hint)
++            age=0.
++        elif driving:
+             from .intersection_driving import validate_observation, IntersectionDrivingConstraint
+             validate_observation(driving_observation,clock)
+             if stop_only or type(getattr(target_constraint,'driving_owner',None)) is not IntersectionDrivingConstraint:
+@@ -98,7 +105,7 @@
+         else:
+             reason=lead_input_error(selection,clock)
+             if selection is not None:age=clock.timestamp_s-selection.observation.stamp.timestamp_s
+-        waiting=not driving and not stop_only and selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
++        waiting=not endpoint and not driving and not stop_only and selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
+         if self.abort_reason or reason:
+             if not waiting and not self.abort_reason:self.abort_reason=reason
+             target=MotionTarget(None,0.,True,Behavior.EMERGENCY_STOP,
+@@ -117,7 +124,7 @@
+             # fabricated clear/absent-lead sensor observation. Constraint must stop.
+             lead=selection.observation if selection is not None else None
+             self.world=WorldState(ego,None if stop_only else lead,signal,route,ego.stamp)
+-            behavior=replace(self.behavior_config,lead_enabled=False) if stop_only or (driving and lead is None) else self.behavior_config
++            behavior=replace(self.behavior_config,lead_enabled=False) if endpoint or stop_only or (driving and lead is None) else self.behavior_config
+             target=endpoint_target(decide(self.world,behavior),self.route.length-projection.s)
+             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+             if target_constraint is not None:target=target_constraint(target)
+@@ -131,7 +138,8 @@
+             if admission is not None:admission.enter_step()
+             command=self.controller.step(ego,target,.05)
+         return command,dict(behavior=target.behavior.value,target=asdict(target),
+-            observation_status='VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if stop_only else 'WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
++            observation_status='VALID_ENDPOINT' if endpoint else 'VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if stop_only else 'WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
++            **({'prepared_route':proof} if endpoint else {}),
+             observation=asdict(selection.observation) if selection else None,
+             observation_age_s=age,abort_reason=self.abort_reason,
+             controller_input_origin='SENSOR_ONLY',signal_mode='RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO',
+--- before/src/autonomy/ros2_contract.py
++++ src/autonomy/ros2_contract.py
+@@ -319,8 +319,15 @@
+     driving: DrivingObservation
+ 
+ 
++from .scenario_endpoint import EndpointRouteBinding, SCHEMA as ENDPOINT_SCHEMA, validate_binding as validate_endpoint_binding
++@dataclass(frozen=True)
++class ScenarioEndpointRequest(ScenarioRequest):
++    selection: type(None)
++    endpoint: EndpointRouteBinding
++
++
+ def _scenario_request(request):
+-    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest) else ScenarioRequest
++    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest,ScenarioEndpointRequest) else ScenarioRequest
+     value = _scenario_value(request, cls, wire=False)
+     _scenario_binding(value.binding)
+     _scenario_text(value.request_id)
+@@ -345,7 +352,9 @@
+             or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
+             or not isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,.05,rel_tol=0,abs_tol=1e-7)):
+         raise ValueError('invalid ego lineage time')
+-    if cls is ScenarioDrivingRequest:
++    if cls is ScenarioEndpointRequest:
++        validate_endpoint_binding(value.endpoint,value.binding)
++    elif cls is ScenarioDrivingRequest:
+         validate_observation(value.driving,clock)
+         if value.selection is not None:_scenario_selection(value.selection,clock)
+     elif cls in (ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):
+@@ -387,11 +396,21 @@
+             'abort_reason','controller_input_origin','signal_mode','freshness_bound_s',
+             'observation_validation_started_monotonic_s'}
+         if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):expected.add('conflict_constraint')
++        endpoint=type(request) is ScenarioEndpointRequest
++        if endpoint:expected.add('prepared_route')
+         driving=type(request) is ScenarioDrivingRequest
+         if driving:expected.add('intersection_driving')
+         if set(d) != expected or not value.valid or value.command is None:
+             raise ValueError('incomplete running reply')
+         target = _scenario_value(d['target'], core.MotionTarget, wire=True)
++        if endpoint:
++            p=d['prepared_route']
++            if (set(p)!={'binding','progress_m','remaining_m','route_length_m','segment'} or
++                    p['binding']!=_scenario_plain(request.endpoint) or type(p['segment']) is not int or p['segment']<0 or
++                    not all(core.finite(p[k]) for k in ('progress_m','remaining_m','route_length_m')) or
++                    p['route_length_m']<=0 or not isclose(p['progress_m']+p['remaining_m'],p['route_length_m'],abs_tol=1e-7) or
++                    target.speed_mps>20/3.6 or (target.stop_required and 'endpoint_limit' not in target.reasons)):
++                raise ValueError('ENDPOINT_REPLY_PROOF')
+         if driving:
+             proof=d['intersection_driving']
+             required={'state','fault','reasons','collision_windows','unresolved_risk_tracks','cap_mps',
+@@ -442,9 +461,9 @@
+                 else:from .scenario_approach import check_reply
+                 check_reply(c,target,base,request)
+         moving=type(request) in (ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest)
+-        observation = _scenario_value(d['observation'], core.LeadVehicleObservation | None if moving or driving else core.LeadVehicleObservation, wire=True)
++        observation = _scenario_value(d['observation'], core.LeadVehicleObservation | None if endpoint or moving or driving else core.LeadVehicleObservation, wire=True)
+         if (observation != (request.selection.observation if request.selection is not None else None)
+-                or d['observation_status'] != ('VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if moving else 'VALID_LEAD')
++                or d['observation_status'] != ('VALID_ENDPOINT' if endpoint else 'VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if moving else 'VALID_LEAD')
+                 or d['abort_reason'] is not None or d['controller_input_origin'] != 'SENSOR_ONLY'
+                 or d['signal_mode'] != ('RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO') or type(d['freshness_bound_s']) not in (int,float)
+                 or d['freshness_bound_s'] != .25 or d['behavior'] != target.behavior.value
+@@ -462,7 +481,7 @@
+         for reason in target.reasons:
+             _scenario_text(reason)
+         if (not core.finite(d['observation_age_s'])
+-                or d['observation_age_s'] != value.clock.timestamp_s-(request.driving.crossing.stamp.timestamp_s if driving else request.conflicts.evidence[0].stamp.timestamp_s if moving else observation.stamp.timestamp_s)
++                or d['observation_age_s'] != value.clock.timestamp_s-(request.clock.timestamp_s if endpoint else request.driving.crossing.stamp.timestamp_s if driving else request.conflicts.evidence[0].stamp.timestamp_s if moving else observation.stamp.timestamp_s)
+                 or not core.finite(d['observation_validation_started_monotonic_s'])
+                 or d['observation_validation_started_monotonic_s'] < 0):
+             raise ValueError('invalid observation timing detail')
+@@ -499,6 +518,7 @@
+ 
+ 
+ def scenario_schema(request):
++    if type(request) is ScenarioEndpointRequest:return ENDPOINT_SCHEMA
+     if type(request) is ScenarioDrivingRequest:return DRIVING_SCHEMA
+     return LOCAL_RESTART_SCHEMA if type(request) is ScenarioLocalRestartRequest else APPROACH_SCHEMA if type(request) is ScenarioApproachRequest else MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
+ 
+@@ -523,7 +543,7 @@
+     envelope=json.loads(text,object_pairs_hook=_unique)
+     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+     schema=envelope.get('schema')
+-    cls={DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
++    cls={ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
+     if value.binding != expected_binding:
+--- /dev/null
++++ src/autonomy/scenario_endpoint.py
+@@ -0,0 +1,111 @@
++"""Explicit prepared-route endpoint scope; map geometry is not sensor evidence."""
++from dataclasses import dataclass, asdict
++import hashlib
++import json
++import math
++from pathlib import Path
++
++from .route import Route
++from .types import Point, finite
++from .m3_urban_ego import project_static
++
++PROFILE='remote_prepared_endpoint_v1'
++SCHEMA='autonomy.scenario.prepared_endpoint.v1'
++COORDINATES='project right-handed; CARLA y/yaw negated'
++CONFIG='config/scenarios/remote_prepared_endpoint_v1.json'
++
++
++@dataclass(frozen=True)
++class EndpointRouteBinding:
++    profile: str
++    config_sha256: str
++    route_sha256: str
++    route_id: str
++    map_name: str
++    coordinates: str
++    dt_s: float
++
++
++def validate_binding(value, binding):
++    if (type(value) is not EndpointRouteBinding or value.profile!=PROFILE
++            or value.map_name!='Town02' or value.coordinates!=COORDINATES or value.dt_s!=.05
++            or not value.route_id or len(value.route_id)>128
++            or value.config_sha256!=binding.core_config_sha256):
++        raise ValueError('ENDPOINT_ROUTE_BINDING')
++    for h in (value.config_sha256,value.route_sha256):
++        if len(h)!=64 or any(c not in '0123456789abcdef' for c in h):
++            raise ValueError('ENDPOINT_SOURCE_HASH')
++
++
++@dataclass(frozen=True)
++class PreparedEndpoint:
++    binding: EndpointRouteBinding
++    route: Route
++    config: dict
++    start: dict
++    end: dict
++    stationary_actor: dict
++
++    def verify(self, world, binding):
++        validate_binding(self.binding,binding)
++        if world.id!=binding.world_id or world.get_map().name.split('/')[-1]!=self.binding.map_name:
++            raise ValueError('ENDPOINT_WORLD_MAP_BINDING')
++        settings=world.get_settings()
++        if not settings.synchronous_mode or settings.fixed_delta_seconds!=.05:
++            raise ValueError('ENDPOINT_TICK_BINDING')
++
++    def proof(self, ego, hint=0):
++        p=self.route.project(ego.position,hint)
++        if p.distance>1. or abs(p.lateral)>1. or not -.5<=p.s<=self.route.length+.5:
++            raise ValueError('ENDPOINT_SENSOR_ROUTE_CORRIDOR')
++        return dict(binding=asdict(self.binding),progress_m=p.s,remaining_m=self.route.length-p.s,
++                    route_length_m=self.route.length,segment=p.segment)
++
++
++def load_prepared_endpoint(root, *, profile):
++    if profile!=PROFILE:raise ValueError('EXPLICIT_ENDPOINT_PROFILE_REQUIRED')
++    root=Path(root);raw=(root/CONFIG).read_bytes();c=json.loads(raw)
++    expected=dict(profile=PROFILE,default_enabled=False,actual_enabled=False,map='Town02',
++        coordinate_system=COORDINATES,dt_s=.05,road_id=12,lane_id=-1,
++        requested_speed_mps=20/3.6,position_tolerance_m=.5,stop_speed_mps=.2,stop_hold_s=1.,
++        window_s=120.,lead_sensor_scope='DISABLED_CLOSED_PREPARED_SCENE_NOT_FREE_SPACE',
++        actor_policy='SR_OWNED_STATIONARY_MONITOR_BEYOND_ENDPOINT',minimum_actor_gap_m=2.)
++    if any(c.get(k)!=v or type(c.get(k)) is not type(v) for k,v in expected.items()):
++        raise ValueError('ENDPOINT_CONFIG_CONTRACT')
++    if c['owners']!={'world':'scenario_runner','vehicles':'scenario_runner','tick':'scenario_runner','sensors':'project_sensor_adapter'}:
++        raise ValueError('ENDPOINT_OWNER_CONTRACT')
++    routepath=(root/c['route_file']).resolve()
++    if not routepath.is_relative_to((root/'config').resolve()):raise ValueError('ENDPOINT_ROUTE_PATH')
++    rawroute=routepath.read_bytes()
++    if hashlib.sha256(rawroute).hexdigest()!=c['route_sha256']:raise ValueError('ENDPOINT_ROUTE_SOURCE_CHANGED')
++    doc=json.loads(rawroute)
++    if doc['map']!=c['map'] or doc['dt']!=.05 or doc['source']!='ground_truth_map':
++        raise ValueError('ENDPOINT_MAP_ROUTE_CONTRACT')
++    lo,hi,park=(c[k] for k in ('first_point','last_point','stationary_actor_point'))
++    if any(type(n) is not int for n in (lo,hi,park)) or not 0<=lo<hi<park<len(doc['route']):
++        raise ValueError('ENDPOINT_ROUTE_BOUNDS')
++    points=doc['route'][lo:hi+1]
++    if any((p['road_id'],p['lane_id'])!=(c['road_id'],c['lane_id']) for p in doc['route'][lo:park+1]):
++        raise ValueError('ENDPOINT_LANE_BINDING')
++    route=Route([Point(p['x_m'],p['y_m'],p['z_m']) for p in points])
++    if any(not finite(c[k]) or c[k]<=0 for k in ('wheelbase_m','max_steer_rad')):raise ValueError('ENDPOINT_GEOMETRY')
++    b=EndpointRouteBinding(PROFILE,hashlib.sha256(raw).hexdigest(),c['route_sha256'],c['route_id'],c['map'],COORDINATES,.05)
++    return PreparedEndpoint(b,route,c,points[0],points[-1],doc['route'][park])
++
++
++def check_reply(proof, binding, prepared, ego):
++    if proof.get('binding')!=asdict(prepared.binding):raise ValueError('ENDPOINT_REPLY_ROUTE')
++    validate_binding(prepared.binding,binding)
++    p=project_static(prepared.route,ego.position)
++    expected=prepared.proof(ego,p.segment)
++    if proof!=expected:raise ValueError('ENDPOINT_REPLY_PROGRESS')
++
++
++def require_offline(world, phase):
++    """No actual activation capability: neither historical nor C7 authority works."""
++    from threading import get_ident
++    if (getattr(world,'evidence_source',None)!='TEST_DOUBLE_NOT_CARLA' or phase is None
++            or phase.guard.offline_only is not True or phase.owner_thread!=get_ident()
++            or any(getattr(phase.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))
++            or phase.binding.world_id!=world.id):
++        raise ValueError('ENDPOINT_ACTUAL_DISABLED_OR_INVALID_OWNER')
+--- /dev/null
++++ tests/test_scenario_prepared_endpoint.py
+@@ -0,0 +1,390 @@
++"""P1A production codec/core/session/actuator; explicit external doubles only.
++
++Positions and times are synthetic, not CARLA dynamics or fresh sensor evidence.
++No approval receipt, native process, network participant or model is created.
++"""
++from dataclasses import asdict,replace
++import json
++import math
++from pathlib import Path
++import tempfile
++from types import SimpleNamespace as NS
++import unittest
++from unittest.mock import patch
++
++from autonomy.scenario_endpoint import PROFILE,CONFIG,load_prepared_endpoint,require_offline
++from autonomy.adapters.scenario_bridge import load_prepared_endpoint_bridge,load_stationary_lead_bridge
++from autonomy.adapters.scenario_endpoint_runtime import create_prepared_endpoint_session,prepared_endpoint_sensors
++from autonomy.adapters.scenario_runtime import PacedWorld,prepare_xosc,validate_approval
++from autonomy.adapters.scenario_phase import PhaseGuard,PhaseContract,RemotePhase,OfflinePhaseLink
++from autonomy.adapters.scenario_dds import ScenarioDdsCore,ScenarioDdsPeer
++from autonomy.adapters.scenario_ros2_node import create_scenario_io
++from autonomy.adapters.scenario_worker import OwnedScenarioWorker,WorkerHandle
++from autonomy.ros2_contract import (ScenarioBinding,ScenarioEndpointRequest,encode_scenario_request,
++    decode_scenario_request,scenario_reply_from_core,encode_scenario_reply)
++from autonomy.sensor_contract import EgoEstimate,SimulationClock
++from autonomy.types import Source,Point
++import test_scenario_bridge as bridge_fixture
++from test_scenario_backend import SteadyDouble
++from test_scenario_dds import Bus,manual_start
++from test_scenario_actuation import World,API,transform
++
++ROOT=Path(__file__).resolve().parents[1]
++EVIDENCE=[]
++
++
++class Rig:
++    def __init__(self):
++        self.tmp=tempfile.TemporaryDirectory();self.out=Path(self.tmp.name)
++        self.plan=load_prepared_endpoint(ROOT,profile=PROFILE)
++        self.binding=ScenarioBinding('offline-p1a','offline-p1a',17,3,self.plan.binding.config_sha256)
++        self.clock=SteadyDouble();self.clock.value=0.
++        self.pg=PhaseGuard(self.clock,offline_only=True);self.cg=PhaseGuard(self.clock,offline_only=True)
++        self.cg.bind_session_deadline(40.)
++        self.remote=RemotePhase(self.binding,self.cg)
++        self.phase=PhaseContract(self.binding,self.pg,OfflinePhaseLink(self.remote),offline_only=True)
++        self.raw=World();self.raw.evidence_source='TEST_DOUBLE_NOT_CARLA';self.raw.frame=19
++        self.ticks=0;self.progress=0.;self.sensor_speed=0.;self.sensor_offset=0.
++        self.closed=False;self.stops=[];self.worker_stops=0
++        for actor,point in ((self.raw.ego,self.plan.start),(self.raw.lead,self.plan.stationary_actor)):
++            actor.x=point['x_m'];actor.y=-point['y_m']
++            def pose(a=actor,p=point):
++                t=transform(a.x,a.y);t.rotation.yaw=-math.degrees(p['yaw_rad'])
++                t.get_forward_vector=lambda:NS(x=math.cos(p['yaw_rad']),y=-math.sin(p['yaw_rad']),z=0.)
++                return t
++            actor.get_transform=pose
++        self.raw.get_actor=lambda i:{3:self.raw.ego,4:self.raw.lead}.get(i)
++        oldmap=self.raw.get_map
++        def roadmap():
++            m=oldmap();m.name='Town02'
++            m.get_waypoint=lambda vertex,**kw:NS(is_junction=False,road_id=12,lane_id=-1,lane_width=4.,
++                transform=transform(vertex.x,-self.plan.start['y_m']))
++            return m
++        self.raw.get_map=roadmap
++        spawn=self.raw.spawn_actor
++        def typed(*a,**kw):
++            s=spawn(*a,**kw);s.type_id='sensor.other.collision';return s
++        self.raw.spawn_actor=typed
++        def tick(*,seconds=None):
++            self.ticks+=1;self.clock.advance(.001);self.raw.frame+=1;return self.raw.frame
++        self.raw.tick=tick
++        pacer=NS(request=lambda fn:(fn(),{'test_double':True}))
++        self.world=PacedWorld(self.raw,self.out,pacer,phase_contract=self.phase)
++        self.bus=Bus();api=self.bus.api()
++        self.pio=create_scenario_io(self.binding,'peer',self.pg,_test_api=api)
++        self.cio=create_scenario_io(self.binding,'core',self.cg,_test_api=api)
++        self.core=ScenarioDdsCore(self.binding,load_prepared_endpoint_bridge(ROOT,profile=PROFILE),self.cio,time_contract='sr_step_bound_v1')
++        for obj in (self.pg,self.cg,self.pio,self.cio):manual_start(obj)
++        self.process=NS(exit=None)
++        def stop():self.worker_stops+=1;self.core.close()
++        def wait(t):self.process.exit=0;return 0
++        def spawn_worker(session,worker,token):
++            self.core.start();return WorkerHandle(session,worker,token,lambda:True,lambda:self.process.exit,stop,wait)
++        worker=OwnedScenarioWorker(self.binding.session_id,'offline-core',spawn_worker,close_timeout_s=.2)
++        self.peer=ScenarioDdsPeer(self.binding,self.pio,worker,time_contract='sr_step_bound_v1')
++        def pump(seconds):
++            self.pio.pump_once();self.cio.pump_once()
++            self.core.process_once();self.clock.advance(.001)
++            self.cio.pump_once();self.pio.pump_once()
++        self.pio.wait=pump
++        rig=self
++        class Lease:
++            start_clock=rig.now()
++            endpoint_binding=rig.plan.binding
++            closed=False
++            def read(_,clock,*,phase_wait=None):
++                if clock.frame==20:return EgoEstimate('INITIALIZING',None),None,{}
++                e,_,c=bridge_fixture.ScenarioBridgeTests().inputs(clock.frame,rig.sensor_speed,80.)
++                point=rig.plan.route.at(rig.progress)
++                e=replace(e,ego=replace(e.ego,position=Point(point.x_m,point.y_m+rig.sensor_offset),yaw_rad=rig.plan.start['yaw_rad']))
++                return e,None,dict(live_inference=dict(status='SUCCESS',frame=clock.frame,timestamp_s=clock.timestamp_s),
++                    evidence='SYNTHETIC_SENSOR_DOUBLE_NOT_ACTUAL')
++            def close(_):_.closed=True;return {'errors':[]}
++        self.lease=Lease()
++        def sensors(*args):return self.lease
++        sensors.endpoint_binding=self.plan.binding
++        self.session=create_prepared_endpoint_session(profile=PROFILE,root=ROOT,session_id=self.binding.session_id,
++            world=self.world,current_world=lambda:self.world,ego=self.raw.ego,stationary_actor=self.raw.lead,
++            output=self.out/'session',sensor_factory=sensors,peer=self.peer,phase=self.phase,carla_api=API,
++            exclusive_writer_check=lambda:True,stop_scenario=lambda:self.stops.append(True))
++        try:self.loop=self.session.claim(self.raw.ego)
++        except BaseException:
++            self.world.close();self.tmp.cleanup()
++            raise
++        self.boundary=self.loop.boundary
++        for _ in range(3):self.loop.step();self.world.tick()
++        if self.loop.termination.request:raise AssertionError(self.loop.termination.request)
++
++    def now(self):
++        s=self.raw.get_snapshot();return SimulationClock(s.timestamp.elapsed_seconds,s.frame)
++
++    def position(self,progress,speed=0.,gt_speed=None):
++        self.progress=progress;self.sensor_speed=speed
++        p=self.plan.route.at(progress);self.raw.ego.x=p.x_m;self.raw.ego.y=-p.y_m
++        self.raw.ego.speed=speed if gt_speed is None else gt_speed
++
++    def cycle(self):
++        command=self.loop.step()
++        self.world.tick()
++        self.boundary.confirm_previous(self.now())
++        return command
++
++    def approach_endpoint(self):
++        # Position injection is an explicit test fixture, not physical movement.
++        for progress in (0.,10.,20.,30.,self.plan.route.length-.2):
++            self.position(progress);self.cycle()
++
++    def close(self):
++        if self.closed:return
++        self.closed=True
++        self.cleanup=self.loop.close();self.world.close();self.tmp.cleanup()
++
++
++class BindingTests(unittest.TestCase):
++    def test_sensor_factory_binds_existing_lease_without_early_creation(self):
++        with patch('autonomy.adapters.scenario_sensors.BorrowedSensorLease') as lease:
++            factory=prepared_endpoint_sensors(profile=PROFILE,root=ROOT,session_id='offline-p1a',
++                carla_api=API,backend=object())
++            lease.assert_not_called()
++            self.assertEqual(load_prepared_endpoint(ROOT,profile=PROFILE).binding,factory.endpoint_binding)
++            world,ego,folder=object(),object(),object()
++            self.assertIs(lease.return_value,factory(world,ego,folder))
++            self.assertEqual((world,ego,folder),lease.call_args.args)
++            self.assertEqual(factory.endpoint_binding,lease.call_args.kwargs['prepared_route'].binding)
++
++    def test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer(self):
++        p=load_prepared_endpoint(ROOT,profile=PROFILE)
++        self.assertAlmostEqual(40.,p.route.length,delta=.1)
++        self.assertEqual((12,-1),(p.start['road_id'],p.end['lane_id']))
++        self.assertGreater(math.dist((p.end['x_m'],p.end['y_m']),(p.stationary_actor['x_m'],p.stationary_actor['y_m'])),30.)
++        self.assertFalse(p.config['default_enabled']);self.assertFalse(p.config['actual_enabled'])
++        with self.assertRaises(ValueError):load_prepared_endpoint(ROOT,profile='remote_follow_limited_v1')
++
++    def test_config_route_hash_map_coordinates_scope_tamper(self):
++        original=json.loads((ROOT/CONFIG).read_bytes())
++        for change in ({'route_sha256':'0'*64},{'map':'Town03'},{'coordinate_system':'carla'},
++                       {'dt_s':.1},{'last_point':40},{'profile':'legacy'},{'actual_enabled':True}):
++            with self.subTest(change=change),tempfile.TemporaryDirectory() as folder:
++                root=Path(folder);(root/'config/scenarios').mkdir(parents=True)
++                (root/'config/m1_route.json').write_bytes((ROOT/'config/m1_route.json').read_bytes())
++                (root/CONFIG).write_text(json.dumps(dict(original,**change)),encoding='utf-8')
++                with self.assertRaises(ValueError):load_prepared_endpoint(root,profile=PROFILE)
++
++    def test_offline_xosc_uses_prepared_poses_without_changing_original(self):
++        import hashlib,xml.etree.ElementTree as ET
++        source=ROOT/'config/scenarios/m4_town02_stationary_lead.xosc';h=hashlib.sha256(source.read_bytes()).hexdigest()
++        with tempfile.TemporaryDirectory() as f:
++            path=prepare_xosc(ROOT,f,'offline-p1a',follow_window=True,prepared_endpoint=True)
++            tree=ET.parse(path);p=load_prepared_endpoint(ROOT,profile=PROFILE)
++            node=tree.find(".//Private[@entityRef='lead']//WorldPosition")
++            self.assertEqual(p.stationary_actor['x_m'],float(node.get('x')))
++            self.assertEqual([],tree.findall('.//SimulationTimeCondition[@value="18"]'))
++        self.assertEqual(h,hashlib.sha256(source.read_bytes()).hexdigest())
++        with self.assertRaises(ValueError):validate_approval(dict(phase_brake_profile=PROFILE))
++
++
++class ConnectedEndpointTests(unittest.TestCase):
++    def setUp(self):self.r=Rig()
++    def tearDown(self):self.r.close()
++
++    def test_twenty_request_single_core_proposal_apply_readback_and_acks(self):
++        r=self.r
++        command=r.loop.step()
++        self.assertGreater(command.throttle,0.)
++        self.assertAlmostEqual(20/3.6,r.core.endpoint.core.follow.controller.previous_target)
++        self.assertEqual((1,0),(r.boundary.normal_requests,r.boundary.normal_confirmations))
++        self.assertFalse(r.boundary.normal_stop_candidate())
++        r.world.tick();r.boundary.confirm_previous(r.now())
++        self.assertEqual((1,1,3),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
++        self.assertEqual(r.peer.tracker.consumed,r.core.endpoint.step_counts)
++        self.assertEqual([1],list(r.core.endpoint.step_counts.values()))
++
++    def test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup(self):
++        r=self.r;r.approach_endpoint()
++        self.assertEqual(1,r.boundary.endpoint_completion.hold.samples)
++        for _ in range(19):
++            self.assertFalse(r.boundary.normal_stop_candidate());r.cycle()
++        self.assertFalse(r.boundary.normal_stop_candidate())
++        r.cycle();self.assertTrue(r.boundary.normal_stop_candidate())
++        self.assertEqual(21,r.boundary.endpoint_completion.hold.samples)
++        self.assertAlmostEqual(1.,r.boundary.endpoint_completion.last['hold']['duration_s'])
++        self.assertGreater(r.boundary.endpoint_gt['gap']['longitudinal_gt_gap_m'],4.5)
++        count=r.boundary.normal_requests;ticks=r.ticks
++        r.loop.step();self.assertEqual('ENDPOINT_STOP_CANDIDATE',r.loop.termination.request['reason'])
++        self.assertIsNone(r.loop.termination.result)
++        r.world.tick();r.loop.step()
++        self.assertEqual('ENDPOINT_STOP_CANDIDATE',r.loop.termination.result['status'])
++        self.assertTrue(r.loop.termination.result['brake_confirmed']);self.assertFalse(r.pg.fault.is_set())
++        self.assertEqual('TERMINAL',r.phase.brake['kind']);self.assertIsNone(r.phase.brake['abort_s'])
++        self.assertEqual(ticks+1,r.ticks);self.assertEqual(count,r.boundary.normal_requests)
++        self.assertEqual([1]*count,list(r.core.endpoint.step_counts.values()))
++        self.assertEqual(r.core.endpoint.step_counts,r.peer.tracker.consumed)
++        self.assertEqual(3*count,len(r.phase.link.records));self.assertEqual([True],r.stops)
++        evidence=dict(kind='SYNTHETIC_CONNECTED_ENDPOINT_NOT_ACTUAL',termination=r.loop.termination.result,
++            normal_requests=count,normal_confirmations=r.boundary.normal_confirmations,
++            steps=dict(r.core.endpoint.step_counts),consumes=dict(r.peer.tracker.consumed),
++            endpoint_rows=r.boundary.endpoint_rows,phase_events=list(r.phase.events))
++        r.close();self.assertTrue(r.lease.closed);self.assertEqual(1,r.worker_stops)
++        external=dict(owned_sensors_clean=True,worker_clean=True,scenario_actors_clean=True,world_restored=True,
++                      runner_exit_ok=True,server_exit_ok=True,ports_released=True)
++        # Explicit external cleanup attestations below are doubles, never actual restoration.
++        finish=r.boundary.finish(**external)
++        self.assertEqual('ENDPOINT_OFFLINE_PASS',finish['status'])
++        self.assertEqual('NOT_PASSED',r.boundary.finish(**dict(external,world_restored=False))['status'])
++        evidence.update(cleanup=r.cleanup,finish=finish);EVIDENCE.append(evidence)
++
++    def test_endpoint_cap_precedes_free_twenty_request(self):
++        r=self.r
++        e,_,_=r.lease.read(r.now())
++        with self.assertRaisesRegex(ValueError,'ENDPOINT_SENSOR_ROUTE_CORRIDOR'):
++            r.plan.proof(replace(e.ego,position=r.plan.route.at(30.)),0)
++        # Route.project deliberately searches near its prior segment. A 30m
++        # teleport is outside that contract; advance the synthetic hint locally.
++        for progress in (0.,10.,20.,30.):
++            r.position(progress,speed=4. if progress else 0.);r.cycle()
++        target=r.boundary.endpoint_pending
++        # Confirmation credited the sample, so pending is already consumed.
++        self.assertIsNone(target)
++        self.assertIsNone(r.loop.termination.request, str(r.loop.termination.request))
++        value=r.core.endpoint.core.follow.controller.previous_target
++        self.assertGreater(value,0.);self.assertLess(value,20/3.6)
++        r.position(r.plan.route.length-.2);command=r.cycle()
++        self.assertEqual((0.,1.),(command.throttle,command.brake))
++        self.assertTrue(r.boundary.endpoint_completion.last['normal_endpoint_stop'])
++
++    def test_legacy_sensor_read_with_constructor_default_driving_scope(self):
++        # The old R84 fixture uses __new__, omitting the R85 constructor's
++        # driving=False. Supply that exact default, not a relaxed read guard.
++        from autonomy.adapters.scenario_sensors import BorrowedSensorLease
++        import test_scenario_local_restart as legacy
++        case=legacy.MeasuredGroundTests('test_production_sensor_read_rejected_calibration_calls_existing_abort')
++        case.setUp()
++        with patch.object(BorrowedSensorLease,'driving',False,create=True):
++            case.test_production_sensor_read_rejected_calibration_calls_existing_abort()
++
++    def test_deferred_cleanup_failure_vetoes_endpoint(self):
++        r=self.r;r.approach_endpoint()
++        for _ in range(20):r.cycle()
++        r.loop.step();r.world.tick();r.loop.step()
++        with patch.object(r.phase,'close_deferred',return_value=[{'errors':['DEFERRED_NOT_CLOSED']}]):
++            result=r.loop.close()
++        self.assertEqual('NOT_PASSED',result['follow_termination']['status'])
++
++    def test_either_speed_and_sensor_gt_position_mismatch_never_complete(self):
++        r=self.r;r.approach_endpoint()
++        for _ in range(22):r.position(r.plan.route.length-.2,0.,gt_speed=.21);r.cycle()
++        self.assertFalse(r.boundary.normal_stop_candidate())
++        r.sensor_offset=.4
++        for _ in range(22):r.position(r.plan.route.length-.4);r.cycle()
++        self.assertFalse(r.boundary.endpoint_completion.last['position_ok'])
++
++    def test_forced_final_brake_is_not_endpoint_success(self):
++        r=self.r;r.cycle();r.loop._begin_stop('TIME_WINDOW_EXPIRED',r.now());r.world.tick();r.loop.step()
++        self.assertTrue(r.loop.termination.result['brake_confirmed'])
++        self.assertEqual('NOT_PASSED',r.loop.termination.result['status'])
++
++    def test_endpoint_command_api_return_does_not_credit_hold(self):
++        r=self.r;r.approach_endpoint();n=r.boundary.endpoint_completion.hold.samples
++        r.loop.step()
++        self.assertEqual(n,r.boundary.endpoint_completion.hold.samples)
++        self.assertFalse(r.boundary.normal_stop_candidate())
++
++    def test_readback_mismatch_no_success_and_owner_brake(self):
++        r=self.r;r.loop.step();r.world.tick()
++        with patch.object(r.raw.ego,'get_control',return_value=API.VehicleControl(throttle=.7,brake=0.,steer=0.)):
++            r.loop.step()
++        self.assertFalse(r.boundary.normal_stop_candidate());self.assertTrue(r.pg.fault.is_set())
++        self.assertEqual(0,r.boundary.normal_confirmations)
++
++    def test_late_reply_no_consume_or_normal_apply(self):
++        r=self.r;step=r.core.endpoint.core.follow.controller.step
++        def late(*a,**k):r.clock.advance(.201);return step(*a,**k)
++        with patch.object(r.core.endpoint.core.follow.controller,'step',side_effect=late):r.loop.step()
++        self.assertEqual({},r.peer.tracker.consumed);self.assertEqual(0,r.boundary.normal_requests)
++        self.assertTrue(r.pg.fault.is_set());self.assertAlmostEqual(.2,r.phase.brake['deadline']-r.phase.brake['abort_s'])
++
++    def test_stale_or_missing_sensor_clock_blocks_without_step(self):
++        r=self.r;read=r.lease.read
++        def bad(clock,**kw):
++            e,s,d=read(clock,**kw);return replace(e,ego=replace(e.ego,stamp=replace(e.ego.stamp,frame=clock.frame-1))),s,d
++        with patch.object(r.lease,'read',side_effect=bad):r.loop.step()
++        self.assertEqual({},r.core.endpoint.step_counts);self.assertEqual(0,r.boundary.normal_requests)
++
++    def test_duplicate_and_gap_frame_never_credit_endpoint(self):
++        r=self.r;r.cycle();count=r.boundary.normal_requests
++        r.raw.frame+=1;r.loop.step()
++        self.assertEqual(count,r.boundary.normal_requests);self.assertTrue(r.pg.fault.is_set())
++        self.assertFalse(r.boundary.normal_stop_candidate())
++
++    def test_duplicate_same_frame_stops_without_second_core_step(self):
++        r=self.r;r.loop.step();r.loop.step()
++        self.assertEqual(1,sum(r.core.endpoint.step_counts.values()))
++        self.assertEqual(1,r.boundary.normal_requests)
++        self.assertTrue(r.pg.fault.is_set());self.assertFalse(r.boundary.normal_stop_candidate())
++
++    def test_missing_clock_or_illegal_lead_is_rejected_by_endpoint_codec(self):
++        r=self.r;e,_,_=r.lease.read(r.now());c=r.now()
++        for clock in (None,SimulationClock(float('nan'),c.frame)):
++            with self.assertRaises((ValueError,TypeError)):
++                encode_scenario_request(ScenarioEndpointRequest(r.binding,'bad',clock,e,None,r.plan.binding))
++        _,lead,_=bridge_fixture.ScenarioBridgeTests().inputs(c.frame)
++        with self.assertRaises(ValueError):
++            encode_scenario_request(ScenarioEndpointRequest(r.binding,'bad',c,e,lead,r.plan.binding))
++
++    def test_post_codec_progress_forgery_is_rejected_before_actuation(self):
++        r=self.r
++        def corrupt(topic,wire):
++            env=json.loads(wire)
++            if env.get('kind')=='reply' and env['payload']['detail']['state']=='RUNNING':
++                p=env['payload']['detail']['prepared_route'];p['progress_m']+=1.;p['remaining_m']-=1.
++                wire=json.dumps(env)
++            return [wire]
++        r.bus.filter=corrupt;r.loop.step()
++        self.assertEqual(1,sum(r.core.endpoint.step_counts.values()))
++        self.assertEqual(0,r.boundary.normal_requests);self.assertTrue(r.pg.fault.is_set())
++
++    def test_late_native_return_preserves_p0_then_one_owner_brake(self):
++        r=self.r;r.loop.step();n=r.ticks;native=r.raw.tick
++        def late(**kw):r.clock.value=r.pg.deadline+.001;return native(**kw)
++        with patch.object(r.raw,'tick',side_effect=late):r.world.tick()
++        self.assertEqual('CYCLE_DEADLINE',r.pg.reason)
++        self.assertEqual('ABORT_RETURNED',r.phase.stage);self.assertEqual(0,r.boundary.normal_confirmations)
++        r.loop.step();r.world.tick();r.loop.step()
++        self.assertEqual(n+2,r.ticks);self.assertEqual('NOT_PASSED',r.loop.termination.result['status'])
++        self.assertTrue(r.loop.termination.result['brake_confirmed'])
++        self.assertEqual(1,sum(r.peer.tracker.consumed.values()))
++        r.loop.step();self.assertEqual(n+2,r.ticks)
++
++    def test_unexpected_traffic_signal_veto_even_in_endpoint_scope(self):
++        r=self.r;r.raw.ego.is_at_traffic_light=lambda:True;r.loop.step()
++        self.assertEqual(0,r.boundary.normal_requests);self.assertTrue(r.pg.fault.is_set())
++        self.assertIn('UNEXPECTED_TRAFFIC_OR_SIGNAL',r.boundary.abort_reason)
++
++    def test_cleanup_error_vetoes_terminal_candidate_without_repeated_stop(self):
++        r=self.r;r.approach_endpoint()
++        for _ in range(20):r.cycle()
++        r.loop.step();r.world.tick();r.loop.step()
++        with patch.object(r.lease,'close',return_value={'errors':['SENSOR_CLOSE_FAILED']}):
++            result=r.loop.close()
++        self.assertEqual('NOT_PASSED',result['follow_termination']['status'])
++        self.assertEqual([True],r.stops)
++
++    def test_wrong_route_binding_rejected_before_controller(self):
++        r=self.r;request=r.peer.observe
++        def wrong(e,s,c,**kw):return request(e,s,c,endpoint=replace(r.plan.binding,route_id='wrong'))
++        with patch.object(r.peer,'observe',side_effect=wrong):r.loop.step()
++        self.assertEqual({},r.core.endpoint.step_counts);self.assertEqual({},r.peer.tracker.consumed)
++
++    def test_stationary_actor_loss_or_unexpected_signal_remains_veto(self):
++        r=self.r;r.raw.lead.is_alive=False;r.loop.step()
++        self.assertEqual(0,r.boundary.normal_requests);self.assertFalse(r.boundary.normal_stop_candidate())
++
++    def test_foreign_actual_world_and_legacy_approval_cannot_enable_profile(self):
++        r=self.r
++        with patch.object(r.raw,'evidence_source','CARLA_ACTUAL'):
++            with self.assertRaises(ValueError):require_offline(r.world,r.phase)
++        with patch.object(r.raw,'get_map',return_value=NS(name='Town03')):
++            with self.assertRaises(ValueError):r.plan.verify(r.world,r.binding)
++
++
++if __name__=='__main__':unittest.main()

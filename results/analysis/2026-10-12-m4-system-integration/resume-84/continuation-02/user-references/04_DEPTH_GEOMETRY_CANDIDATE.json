@@ -1,0 +1,68 @@
+{
+  "status": "PROPOSED_NOT_LIVE_VALIDATED",
+  "blueprint": "sensor.camera.depth",
+  "mount_ego_translation_m": [
+    2.35,
+    0,
+    1.6
+  ],
+  "carla_rotation_deg": {
+    "pitch": -55,
+    "yaw": 0,
+    "roll": 0
+  },
+  "image_size": [
+    640,
+    480
+  ],
+  "horizontal_fov_deg": 110.0,
+  "lens_model": "undistorted pinhole for this calculation; configure/verify actual distortion",
+  "ground_ego_z_m": -0.2153775691986084,
+  "analytic_floor_checks": [
+    {
+      "floor_x_range": [
+        2.45,
+        4.45
+      ],
+      "floor_y_range": [
+        -1.5,
+        1.5
+      ],
+      "samples": 4941,
+      "all_in_frustum": true,
+      "u_range": [
+        102.37920955314144,
+        537.6207904468586
+      ],
+      "v_range": [
+        183.47839434143395,
+        379.1819288367776
+      ]
+    },
+    {
+      "floor_x_range": [
+        2.45,
+        9.25
+      ],
+      "floor_y_range": [
+        -1.5,
+        1.5
+      ],
+      "samples": 4941,
+      "all_in_frustum": true,
+      "u_range": [
+        102.37920955314144,
+        537.6207904468586
+      ],
+      "v_range": [
+        50.24908082579955,
+        379.1819288367776
+      ]
+    }
+  ],
+  "limitations": [
+    "No actual sensor has been created.",
+    "Depth volume/obstacle visibility, finite resolution, ego mesh self-occlusion and real sensor intrinsics/extrinsics remain to be checked.",
+    "Not a completed production configuration; adapt to actual Ego and measured bounds."
+  ]
+}

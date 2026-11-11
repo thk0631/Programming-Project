@@ -1,0 +1,17 @@
+test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step) ... ERROR
+
+======================================================================
+ERROR: test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal_live_entry.py", line 64, in test_actual_core_factory_rgb_red_green2_and_one_step
+    reply=decode_scenario_reply(ep.handle(encode_scenario_request(req)),req);outputs.append(reply)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_backend.py", line 230, in handle
+    raise RuntimeError('ENDPOINT_NOT_RUNNING_OR_REENTRANT')
+RuntimeError: ENDPOINT_NOT_RUNNING_OR_REENTRANT
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+FAILED (errors=1)

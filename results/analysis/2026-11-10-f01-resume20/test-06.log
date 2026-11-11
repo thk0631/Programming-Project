@@ -1,0 +1,16 @@
+test_official_first_request (test_f01_resume20.ResumeTests.test_official_first_request) ... ok
+cycle 0 s 0.0 v 0.0 npc -3.5 space 35.0 body None reason pedestrian_observed_approach
+test_command_driven_cross_stop_clear_resume_destination (test_f01_resume20.ResumeTests.test_command_driven_cross_stop_clear_resume_destination) ... FAIL
+
+======================================================================
+FAIL: test_command_driven_cross_stop_clear_resume_destination (test_f01_resume20.ResumeTests.test_command_driven_cross_stop_clear_resume_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 141, in test_command_driven_cross_stop_clear_resume_destination
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:ValueError:F01_NPC_INVALID_GEOMETRY', 'clock': {'timestamp_s': 5.1000000000000005, 'frame': 102}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 2.9500000000000006} is not None : {'reason': 'SAFETY_ABORT:ValueError:F01_NPC_INVALID_GEOMETRY', 'clock': {'timestamp_s': 5.1000000000000005, 'frame': 102}, 'follow_active_start': {'timestamp_s': 2.15, 'frame': 43}, 'elapsed_follow_s': 2.9500000000000006}
+
+----------------------------------------------------------------------
+Ran 2 tests in 20.277s
+
+FAILED (failures=1)

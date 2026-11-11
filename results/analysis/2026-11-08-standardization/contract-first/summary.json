@@ -1,0 +1,153 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "D:\\CARLA\\client-check\\Scripts\\python.exe",
+  "command": [
+    "results/analysis/2026-11-08-standardization/run_offline_checks.py",
+    "contract-first",
+    "test_sensor_binding",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_parent_world_change_rejected_before_localization",
+    "test_scenario_hook.HookTests",
+    "test_scenario_signal.ContractTests"
+  ],
+  "tests_run": 33,
+  "success": true,
+  "elapsed_wall_s": 0.7810000000026776,
+  "outcomes": [
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_all_contract_values_are_frozen",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_check_detects_entire_run_world_config_and_phase_presence",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_identity_rejects_invalid_exact_types",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_invalid_envelope_and_registration_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_localization_and_depth_origin_use_registered_numeric_id",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_packet_accepts_only_exact_registered_binding_even_if_values_equal",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_packet_id_and_reference_rejected_without_changing_source_policy",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_planning_rejects_static_and_wrong_logical_parent",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_planning_requires_typed_configs_and_logical_reference",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_planning_to_runtime_preserves_ids_and_static_values",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_reused_numeric_ids_in_other_session_or_world_cannot_supply_packet",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_runtime_rejects_kind_type_id_parent_and_front_config_mismatch",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_runtime_uses_logical_front_id_and_numeric_localization_id",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_scope_retains_original_scenario_and_accepts_equal_values",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding.SensorBindingTests.test_supplied_scenario_binding_must_match_scope_and_codec_contract",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type",
+      "status": "PASS"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_parent_world_change_rejected_before_localization",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_duplicate_tick_and_controller_blocked",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_interrupt_or_record_failure_still_closes_owned_resources",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_invalid_detector_result_never_reaches_acceleration",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_partial_sensor_spawn_failure_cleans_only_owned",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_sensor_callback_doubles_provider_core_and_owned_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_sensor_time_error_aborts_and_cleans",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_source_chain_four_origins_retained",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_stop_failure_still_destroys_all_owned_sensors",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_hook.HookTests.test_world_reload_or_actor_loss",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_duplicate_green_unknown_missing_and_new_green2",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_production_sensor_read_invokes_rgb_producer",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_retirement_endpoint_cap_and_red_crossing_rejection",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_stale_gt_wrong_identity_roi_plan_and_lane_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_version_strict_opt_in_endpoint_and_lead_minimum",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_signal.ContractTests.test_yellow_invalid_coverage_no_acceleration_and_no_active_road",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": []
+}

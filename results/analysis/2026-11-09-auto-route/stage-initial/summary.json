@@ -1,0 +1,43 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-auto-route/run_offline_checks.py",
+    "stage-initial",
+    "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+    "test_generated_route.CanonicalStageTests.test_negative_inputs_map_direction_junction_lane_change_and_disconnection",
+    "test_generated_route.CanonicalStageTests.test_content_changes_unbound_signal_and_finite_window_rejected",
+    "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+    "test_generated_route.PlannerAcceptanceTests"
+  ],
+  "tests_run": 5,
+  "success": false,
+  "elapsed_wall_s": 0.8909999999959837,
+  "outcomes": [
+    {
+      "test": "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route.CanonicalStageTests.test_negative_inputs_map_direction_junction_lane_change_and_disconnection",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route.CanonicalStageTests.test_content_changes_unbound_signal_and_finite_window_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+      "status": "FAIL"
+    },
+    {
+      "test": "test_generated_route.PlannerAcceptanceTests.test_real_global_planner_straight_left_right_reproducible",
+      "status": "ERROR"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": []
+}

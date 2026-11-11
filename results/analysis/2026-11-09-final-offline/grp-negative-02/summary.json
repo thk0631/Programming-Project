@@ -1,0 +1,42 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+    "grp-negative-02",
+    "test_generated_route_final.RealGeneratedTests.test_disconnected_graph_fault_uses_real_search_and_fails_closed",
+    "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change"
+  ],
+  "tests_run": 2,
+  "success": true,
+  "elapsed_wall_s": 1.25,
+  "outcomes": [
+    {
+      "test": "test_generated_route_final.RealGeneratedTests.test_disconnected_graph_fault_uses_real_search_and_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": [],
+  "test_generated_route_final": [
+    {
+      "case": "disconnected-graph-fault",
+      "injection": "REMOVE_GRAPH_EDGES_AFTER_REAL_BUILD",
+      "map_modified": false,
+      "natural_town02_unreachable": false,
+      "actual_search": true,
+      "exception": "NetworkXNoPath -> AUTO_ROUTE_NO_PATH",
+      "graph": {
+        "edges_before": 88,
+        "edges_after": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+SOURCE: src/autonomy/adapters/scenario_session.py
+SOURCE_SHA256: d938fdfe6f022e6fe99d9fa98ae37893f655a250ba7f290c4d324646c499ff93
+SOURCE_LINES: 671
+SELECTED_LINES: 368-393
+PURPOSE: 최종 제동 이후 종료 확정
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0368:     def _finish_stop(self,clock):
+0369:         phase=self.session.phase_contract
+0370:         if phase:
+0371:             if self.termination.result is not None:return brake_candidate(clock)
+0372:             state=phase.confirmation()
+0373:             if not state or state['status'] not in ('READBACK','CONFIRMED'):
+0374:                 self._phase_complete(False,(state or {}).get('error') or 'BRAKE_READBACK_NOT_READY')
+0375:                 observe=getattr(self.boundary,'debug_observe',None)
+0376:                 if observe and observe.hold and not observe.ending:self._observe_hold(clock)
+0377:                 return brake_candidate(clock)
+0378:         try:
+0379:             confirmed=self.boundary.confirm_previous(clock)
+0380:             ok=bool(confirmed and confirmed['request_clock']==self.termination.request['clock']
+0381:                 and confirmed['actual']['throttle']==0. and confirmed['actual']['brake']==1.)
+0382:             error=None if ok else 'TERMINAL_BRAKE_NOT_CONFIRMED'
+0383:             if ok:error=self.boundary.check_terminal_safety(clock,
+0384:                 normal_stop=self.termination.request['reason'] in ('NORMAL_STOP_CANDIDATE','ENDPOINT_STOP_CANDIDATE','PEDESTRIAN_STOP_HELD'))
+0385:             if phase:ok=ok and phase.confirmation()['status']=='CONFIRMED'
+0386:             result=(self._phase_complete if phase else self.termination.complete)(brake_confirmed=ok,
+0387:                 error=error)
+0388:         except Exception as exc:
+0389:             result=(self._phase_complete if phase else self.termination.complete)(brake_confirmed=False,error=str(exc))
+0390:         (self.session.output/'follow-termination.json').write_text(json.dumps(result,indent=2),encoding='utf8')
+0391:         observe=getattr(self.boundary,'debug_observe',None)
+0392:         if observe and observe.hold and not observe.ending:self._observe_hold(clock)
+0393:         return brake_candidate(clock)

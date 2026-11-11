@@ -1,0 +1,45 @@
+{
+  "core": {
+    "reason": "OSC_CONTROLLER_RESET",
+    "guard": {
+      "status": "CLOSED",
+      "reason": "ValueError:TURN_BODY_LANE_NOT_APPROVED",
+      "fault_wall": 323.34754752
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "worker": {
+      "status": "NOT_CREATED_OR_NOT_OWNED",
+      "exit_code": null,
+      "errors": []
+    },
+    "errors": []
+  },
+  "context": {
+    "status": "PASS"
+  },
+  "remote_core": null,
+  "errors": [],
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 321.479401499,
+      "status": "PASS",
+      "end_s": 322.984744521
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 323.531464522,
+      "status": "PASS",
+      "end_s": 325.003428449
+    }
+  ],
+  "consumed": {},
+  "ack_count": 0
+}

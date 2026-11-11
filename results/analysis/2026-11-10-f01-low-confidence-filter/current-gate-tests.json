@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "EXTRACTED_PRODUCTION_GATE_WITH_SYNTHETIC_SNAPSHOTS",
+  "external_mutation": false,
+  "windows_queries": 0,
+  "cases": [
+    {
+      "case": "normal",
+      "allowed": true,
+      "status": "PASS"
+    },
+    {
+      "case": "query",
+      "allowed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "process",
+      "allowed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "port",
+      "allowed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "disk",
+      "allowed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "wsl",
+      "allowed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "imports",
+      "allowed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "wer",
+      "allowed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "firewall",
+      "allowed": false,
+      "status": "PASS"
+    }
+  ],
+  "uac": 0
+}

@@ -1,0 +1,113 @@
+{
+  "status": "P1A_20KMH_ACTUAL_PARTIAL_CRUISE_HOLD_NOT_PASSED",
+  "motion": {
+    "route_length_m": 59.99999861985458,
+    "progress_m": 59.75255435800223,
+    "displacement_from_confirmed_rows_m": 59.75255435800223,
+    "requested_target_kmh": 20.0,
+    "gt_peak_kmh": 22.150946838220055,
+    "sensor_peak_kmh": 22.127018749813416,
+    "first_gt_20": {
+      "request_id": "request-99",
+      "frame": 69081,
+      "simulation_elapsed_s": 4.90000007301569,
+      "remaining_m": 39.67144327382972,
+      "gt_kmh": 20.334870503197266,
+      "sensor_kmh": 19.699584992470378,
+      "target_kmh": 20.0,
+      "throttle": 0.3887455861395172,
+      "brake": 0.0,
+      "caution": false
+    },
+    "positive_throttle_applications": 294,
+    "control_elapsed_sim_s": 16.300000242888927
+  },
+  "counts": {
+    "dds_requests": 326,
+    "valid_consumed_replies": 326,
+    "remote_controller_steps": 326,
+    "normal_apply": 326,
+    "next_frame_readback": 326,
+    "phase_acks": 978,
+    "first_frame": 68983,
+    "last_normal_frame": 69308
+  },
+  "speed_evidence": {
+    "target_kmh": 20.0,
+    "band_kmh": [
+      19.0,
+      21.0
+    ],
+    "required_hold_s": 3.0,
+    "max_band_hold_s": 0.20000000298023224,
+    "peak_gt_kmh": 22.150946838220055,
+    "peak_sensor_kmh": 22.127018749813416,
+    "target_band_reached": true,
+    "exact_20_reached_gt": true,
+    "exact_20_reached_sensor": true,
+    "cruise_hold_pass": false,
+    "speed_caution_count": 0,
+    "speed_cautions": [],
+    "caution_is_automatic_failure": false,
+    "source": "CONFIRMED_NORMAL_READBACKS; GT and sensor separately recorded"
+  },
+  "cruise_observation": {
+    "target_20_request_count": 206,
+    "target_20_sim_duration_s": 10.250000152736902,
+    "after_2s_gt_min_kmh": 17.28762138775616,
+    "after_2s_gt_max_kmh": 22.146851061952916,
+    "after_2s_gt_mean_kmh": 19.097665222299,
+    "confirmed": "Constant20km/h target with repeated measured speed variation; not a late DDS response or target cap at10km/h.",
+    "root_cause": "Controller/vehicle dynamics contribution not isolated in this trial; no PI adjustment or speculative causal claim.",
+    "policy": "22.x alone is not speed-caution/failure/Abort. Separate declared three-second target-band measurement missed; raw NOT_PASSED preserved."
+  },
+  "timing": {
+    "cycle": {
+      "n": 326,
+      "mean_s": 0.06816004107362073,
+      "p50_s": 0.06830708000001096,
+      "p95_s": 0.07647716875000299,
+      "max_s": 0.09394304400001374
+    },
+    "requester_rtt_to_consume": {
+      "n": 326,
+      "mean_s": 0.012768786687117142,
+      "p50_s": 0.012680641000002879,
+      "p95_s": 0.013461293749998049,
+      "max_s": 0.02346343900001102
+    },
+    "deadline_violations": 0,
+    "clock_policy": "Single requester monotonic clock only"
+  },
+  "cleanup": {
+    "actors": "PASS_NEW_ACTORS_ZERO",
+    "world": "RESTORE_VERIFIED",
+    "world_id": 1342112954858040261,
+    "map_load_calls": 0,
+    "settings": true,
+    "weather": true,
+    "observer_position_error_m": 0.0,
+    "observer_angle_error_deg": 0.0,
+    "peer_exit": 1,
+    "peer_exit_reason": "Performance evaluation NOT_PASSED, not process crash",
+    "core_exit": 0,
+    "detector_exit": 0,
+    "server_exit": 0,
+    "supervisor_exit": 0,
+    "forced_termination": false,
+    "remaining_carla_processes": 0,
+    "remaining_carla_ports": 0,
+    "holder_exit": 0,
+    "holder_stop_bytes": [
+      83,
+      84,
+      79,
+      80,
+      10
+    ],
+    "wsl_initial": "Stopped",
+    "wsl_immediate": "Running",
+    "wsl_final": "Stopped",
+    "windows": "RESTORED_READBACK_PASS"
+  }
+}

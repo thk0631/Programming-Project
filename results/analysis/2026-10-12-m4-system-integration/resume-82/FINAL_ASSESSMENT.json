@@ -1,0 +1,290 @@
+{
+  "run_id": "m4sr-live3-914627acdbaf4fa69bcbd0190ef37497",
+  "actual_verdict": "ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION",
+  "topology": {
+    "status": "PASS",
+    "world_id": 5841354781114192194,
+    "map": "Carla/Maps/Town02",
+    "junction_id": 188,
+    "routes": [
+      {
+        "route": "ego_route",
+        "samples": 65,
+        "connected": true
+      },
+      {
+        "route": "npc_route",
+        "samples": 73,
+        "connected": true
+      }
+    ],
+    "endpoint_adjustments": [
+      {
+        "road_id": 199,
+        "lane_id": -1,
+        "original_s": 17.999999999999925,
+        "lookup_s": 17.999899999999926
+      },
+      {
+        "road_id": 199,
+        "lane_id": -1,
+        "original_s": 17.999999999999925,
+        "lookup_s": 17.999899999999926
+      }
+    ],
+    "signal": {
+      "actor_id": 8,
+      "opendrive_id": "465",
+      "state": "Red",
+      "elapsed_s": 0.0,
+      "green_s": 10.0
+    },
+    "signal_changes": 0
+  },
+  "runtime_parser": "PASS",
+  "npc_traversal": "NOT_RUN",
+  "npc_horizontal_displacement_m": 0.0,
+  "npc_max_horizontal_speed_mps": 2.5832291213086297e-07,
+  "npc_start_xyz_m": [
+    31.199079513549805,
+    191.56654357910156,
+    0.5823999643325806
+  ],
+  "npc_last_xyz_m": [
+    31.199079513549805,
+    191.56654357910156,
+    0.21481436491012573
+  ],
+  "initial_footprint_gap_m": 15.274832485325136,
+  "junction_entry_frame": null,
+  "junction_exit_frame": null,
+  "sensor_callbacks": {
+    "gnss": {
+      "count": 3,
+      "last": {
+        "sensor_id": "117",
+        "frame": 115044,
+        "timestamp_s": 267.90211241692305,
+        "source": "SENSOR",
+        "monotonic_ns": 334594559296
+      }
+    },
+    "imu": {
+      "count": 3,
+      "last": {
+        "sensor_id": "118",
+        "frame": 115044,
+        "timestamp_s": 267.90211241692305,
+        "source": "SENSOR",
+        "monotonic_ns": 334594702644
+      }
+    },
+    "rgb": {
+      "count": 3,
+      "last": {
+        "sensor_id": "119",
+        "frame": 115044,
+        "timestamp_s": 267.90211241692305,
+        "source": "SENSOR",
+        "monotonic_ns": 334628324342
+      }
+    },
+    "radar": {
+      "count": 3,
+      "last": {
+        "sensor_id": "120",
+        "frame": 115044,
+        "timestamp_s": 267.90211241692305,
+        "source": "SENSOR",
+        "monotonic_ns": 334594859581
+      }
+    }
+  },
+  "stored_rgb_frames": 2,
+  "new_risk_count": 0,
+  "tentative_links": 0,
+  "actual_inference": {
+    "anchor_s": 333.018881228,
+    "legacy_deadline_s": 335.018881228,
+    "deadline_s": 875.3255246690001,
+    "status": "SUCCESS",
+    "elapsed_s": 1.5433006079999814,
+    "legacy_first_request_2s_met": true
+  },
+  "dds_ready": true,
+  "normal_requests": 0,
+  "normal_steps": 0,
+  "normal_consumes": 0,
+  "normal_applies": 0,
+  "normal_readbacks": 0,
+  "normal_ack": 0,
+  "cycle_02s": "NOT_RUN",
+  "cycle_deadline_observed": false,
+  "final_positive_throttle": 0,
+  "brake_confirmation": {
+    "binding": {
+      "run_id": "m4sr-live3-914627acdbaf4fa69bcbd0190ef37497",
+      "session_id": "m4sr-live3-914627acdbaf4fa69bcbd0190ef37497",
+      "world_id": 5841354781114192194,
+      "ego_id": 112,
+      "core_config_sha256": "d8e7e765c8b462bf47be5be4bfc05a9475a44450ba6ee8821c4e55b6a5ec5414"
+    },
+    "epoch": 0,
+    "frame": null,
+    "request_id": "",
+    "abort_s": 334.587248631,
+    "deadline": 334.787248631,
+    "reason": "SAFETY_ABORT:TypeError:LifecycleJournal.record() got multiple values for argument 'state'",
+    "status": "CONFIRMED",
+    "error": null,
+    "clock": {
+      "timestamp_s": 267.852112416178,
+      "frame": 115043
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 267.852112416178,
+        "frame": 115043,
+        "valid": true
+      }
+    },
+    "api_returned": true,
+    "tick_used": true,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 267.852112416178,
+        "frame": 115043
+      },
+      "readback_clock": {
+        "timestamp_s": 267.90211241692305,
+        "frame": 115044
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": 0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:TypeError:LifecycleJournal.record() got multiple values for argument 'state'",
+      "matched": true
+    },
+    "confirmed_s": 334.601234849
+  },
+  "abort_confirmation_elapsed_s": 0.013986217999956807,
+  "preparation_and_brake_applications": 30,
+  "preparation_and_brake_readbacks": 29,
+  "collisions": 0,
+  "actor_preparation": {
+    "state": "PRE_DRIVE_READY",
+    "ready": true,
+    "reason": null,
+    "start_frame": 115015,
+    "stable_since_frame": 115021,
+    "speed_limit_mps": 0.2,
+    "hold_s": 1.0,
+    "timeout_s": 2.0,
+    "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+  },
+  "world_restored": true,
+  "world_restoration_status": "RESTORE_VERIFIED",
+  "new_actor_remaining": [],
+  "map_calls": {
+    "scope": "SUPPLIED_SR_AND_PROJECT_CLIENT",
+    "attempts": [],
+    "forwarded_map_calls": 0
+  },
+  "weather": {
+    "status": "PASS",
+    "classification": "ENVIRONMENT_PRECHECK",
+    "reason": null,
+    "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+  },
+  "runtime_exit": 1,
+  "core_exit": 0,
+  "inference_exit": 0,
+  "server_exit": 0,
+  "supervisor_exit": 0,
+  "context_cleanup": {
+    "status": "PASS"
+  },
+  "core_io": {
+    "status": "PASS",
+    "errors": [],
+    "phase_discarded": {
+      "tx": 0,
+      "rx": 0
+    }
+  },
+  "remote_cleanup": "PASS",
+  "worker_cleanup": {
+    "session_id": "m4sr-live3-914627acdbaf4fa69bcbd0190ef37497",
+    "pid": 543,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "apply_exit": 0,
+  "restore_exit": 0,
+  "windows_restore": "RESTORED_READBACK_PASS",
+  "firewall_readback_matches": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "wer_present": false,
+  "holder": {
+    "UTC": "2026-11-03T04:30:09.7980580+00:00",
+    "ExitCode": 0,
+    "WindowsPid": 15384,
+    "HasExited": true
+  },
+  "wsl_immediate": null,
+  "final_independent": {
+    "UTC": "2026-11-03T04:30:57.6788169+00:00",
+    "Command": "wsl.exe --list --verbose",
+    "ExitCode": 0,
+    "WslText": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n",
+    "Processes": [],
+    "Ports": [],
+    "NewStarts": 0
+  },
+  "forced_termination": false,
+  "first_error": "SAFETY_ABORT:TypeError:LifecycleJournal.record() got multiple values for argument 'state'",
+  "actual_counts": {
+    "wsl": 1,
+    "server": 1,
+    "scenario_runner": 1,
+    "peer": 1,
+    "core": 1,
+    "inference_worker": 1,
+    "uac_apply": 1,
+    "uac_restore": 1,
+    "retries": 0
+  },
+  "all_cleanup_pass": true,
+  "limitations": [
+    "No moving-junction sensor RISK or remote normal control exercised.",
+    "Startup inference/ROS readiness and Abort readback are separate from normal control.",
+    "Post-actual repaired callback has offline verification only; approval exhausted."
+  ]
+}

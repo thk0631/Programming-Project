@@ -1,0 +1,3482 @@
+--- task-before/src/autonomy/m3_follow.py
++++ current/src/autonomy/m3_follow.py
+@@ -71,7 +71,7 @@
+         self.abort_reason = None
+         self.world = None
+ 
+-    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None, driving_observation=None, prepared_route=None, signal_owner=None, signals=None):
++    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None, driving_observation=None, prepared_route=None, signal_owner=None, signals=None, turn_plan=None):
+         if type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED):
+             raise TypeError('Only sensor-derived EgoState is accepted')
+         if type(selection) not in (LeadSelection, type(None)):
+@@ -82,6 +82,11 @@
+         stop_only=stop_only_packet is not None
+         driving=driving_observation is not None
+         endpoint=prepared_route is not None
++        if turn_plan is not None:
++            from .scenario_turns import PreparedTurnPlan
++            if type(turn_plan) is not PreparedTurnPlan or turn_plan.prepared is not prepared_route:
++                raise ValueError('TURN_FOLLOW_SCOPE')
++            self.hint=turn_plan.proof(ego,clock)['segment']
+         if signal_owner is not None:
+             from .scenario_signal import RemoteRouteSignals, validate_input
+             if type(signal_owner) is not RemoteRouteSignals or signal_owner.plan.route is not self.route or stop_only or driving:
+@@ -136,6 +141,7 @@
+                 self.world,target=signal_owner.target(self.world,behavior,signals.measurement,clock)
+             else:target=decide(self.world,behavior)
+             target=endpoint_target(target,self.route.length-projection.s)
++            if turn_plan is not None:target,turn_proof=turn_plan.constrain(self.world,target,clock)
+             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+             if target_constraint is not None:target=target_constraint(target)
+             if driving:
+@@ -150,6 +156,7 @@
+         return command,dict(behavior=target.behavior.value,target=asdict(target),
+             observation_status='VALID_ENDPOINT' if endpoint else 'VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if stop_only else 'WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
+             **({'prepared_route':proof} if endpoint else {}),
++            **({'prepared_turn':turn_proof} if turn_plan is not None else {}),
+             observation=asdict(selection.observation) if selection else None,
+             observation_age_s=age,abort_reason=self.abort_reason,
+             controller_input_origin='SENSOR_ONLY',signal_mode='RGB_ROUTE_SIGNAL_V1' if signal_owner is not None else 'RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO',
+--- task-before/src/autonomy/ros2_contract.py
++++ current/src/autonomy/ros2_contract.py
+@@ -334,12 +334,25 @@
+     signals: SignalInput
+ 
+ 
++from .scenario_turns import TurnBinding, SCHEMA as TURN_SCHEMA, validate_binding as validate_turn_binding
++@dataclass(frozen=True)
++class ScenarioTurnRequest(ScenarioRequest):
++    selection: type(None)
++    endpoint: EndpointRouteBinding
++    signals: SignalInput | None
++    turns: TurnBinding
++
++
++def is_signal_request(request):
++    return type(request) is ScenarioSignalRequest or (type(request) is ScenarioTurnRequest and request.signals is not None)
++
++
+ def is_endpoint_request(request):
+-    return type(request) is ScenarioEndpointRequest or (type(request) is ScenarioSignalRequest and request.endpoint is not None)
++    return type(request) in (ScenarioEndpointRequest,ScenarioTurnRequest) or (type(request) is ScenarioSignalRequest and request.endpoint is not None)
+ 
+ 
+ def _scenario_request(request):
+-    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest) else ScenarioRequest
++    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,ScenarioTurnRequest) else ScenarioRequest
+     value = _scenario_value(request, cls, wire=False)
+     _scenario_binding(value.binding)
+     _scenario_text(value.request_id)
+@@ -364,7 +377,11 @@
+             or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
+             or not isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,.05,rel_tol=0,abs_tol=1e-7)):
+         raise ValueError('invalid ego lineage time')
+-    if cls is ScenarioSignalRequest:
++    if cls is ScenarioTurnRequest:
++        validate_endpoint_binding(value.endpoint,value.binding)
++        validate_turn_binding(value.turns,value.endpoint,value.signals)
++        if value.signals is not None:validate_signal_input(value.signals,clock)
++    elif cls is ScenarioSignalRequest:
+         validate_signal_input(value.signals,clock)
+         if value.endpoint is not None:
+             validate_endpoint_binding(value.endpoint,value.binding)
+@@ -414,8 +431,10 @@
+             'abort_reason','controller_input_origin','signal_mode','freshness_bound_s',
+             'observation_validation_started_monotonic_s'}
+         if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):expected.add('conflict_constraint')
+-        signal=type(request) is ScenarioSignalRequest
++        signal=is_signal_request(request)
+         if signal:expected.add('route_signal')
++        turn=type(request) is ScenarioTurnRequest
++        if turn:expected.add('prepared_turn')
+         endpoint=is_endpoint_request(request)
+         if endpoint:expected.add('prepared_route')
+         driving=type(request) is ScenarioDrivingRequest
+@@ -423,6 +442,14 @@
+         if set(d) != expected or not value.valid or value.command is None:
+             raise ValueError('incomplete running reply')
+         target = _scenario_value(d['target'], core.MotionTarget, wire=True)
++        if turn:
++            p=d['prepared_turn']
++            if (set(p)!={'binding','segment','progress_m','road_id','lane_id','junction_id','curve_cap_mps','lookahead'}
++                    or p['binding']!=_scenario_plain(request.turns)
++                    or any(type(p[k]) is not int for k in ('segment','road_id','lane_id','junction_id'))
++                    or p['segment']<0 or p['lane_id']==0 or not core.finite(p['progress_m'])
++                    or not core.finite(p['curve_cap_mps']) or not 0<=target.speed_mps<=p['curve_cap_mps']<=20/3.6
++                    or p['lookahead']!=d['target']['target']):raise ValueError('TURN_REPLY_PROOF')
+         if endpoint:
+             p=d['prepared_route']
+             if (set(p)!={'binding','progress_m','remaining_m','route_length_m','segment'} or
+@@ -541,6 +568,7 @@
+ 
+ 
+ def scenario_schema(request):
++    if type(request) is ScenarioTurnRequest:return TURN_SCHEMA
+     if type(request) is ScenarioSignalRequest:return SIGNAL_SCHEMA
+     if type(request) is ScenarioEndpointRequest:return ENDPOINT_SCHEMA
+     if type(request) is ScenarioDrivingRequest:return DRIVING_SCHEMA
+@@ -567,7 +595,7 @@
+     envelope=json.loads(text,object_pairs_hook=_unique)
+     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+     schema=envelope.get('schema')
+-    cls={SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
++    cls={TURN_SCHEMA:ScenarioTurnRequest,SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
+     if value.binding != expected_binding:
+--- task-before/src/autonomy/adapters/scenario_bridge.py
++++ current/src/autonomy/adapters/scenario_bridge.py
+@@ -91,6 +91,13 @@
+         max_steer_rad=prepared.config['max_steer_rad'],requested_speed_mps=prepared.config['requested_speed_mps'],prepared_route=prepared,signal_plan=signal_plan)
+ 
+ 
++def create_prepared_turn_bridge(plan):
++    """Explicit offline plan, reusing the one core and its one Controller."""
++    p=plan.prepared
++    return ScenarioCoreBridge(p.route,wheelbase_m=p.config['wheelbase_m'],max_steer_rad=p.config['max_steer_rad'],
++        requested_speed_mps=p.config['requested_speed_mps'],prepared_route=p,signal_plan=plan.signal_plan,turn_plan=plan)
++
++
+ class ScenarioCoreBridge:
+     """One session, latched failure, explicit sensor cleanup, command proposals only.
+ 
+@@ -100,7 +107,7 @@
+     """
+     def __init__(self, route, *, wheelbase_m, max_steer_rad,
+                  ownership=ScenarioOwnership(), requested_speed_mps=None, conflict_config=None,
+-                 driving_constraint=None, prepared_route=None, signal_plan=None):
++                 driving_constraint=None, prepared_route=None, signal_plan=None, turn_plan=None):
+         ownership.validate()
+         self.ownership = ownership
+         self._geometry = (wheelbase_m, max_steer_rad)
+@@ -117,6 +124,13 @@
+                 or prepared_route.route is not route or conflict_config is not None or driving_constraint is not None
+                 or requested_speed_mps!=prepared_route.config['requested_speed_mps']):raise ValueError('ENDPOINT_CORE_SCOPE')
+         self.prepared_route=prepared_route
++        self.turn_plan=turn_plan
++        if bool(prepared_route is not None and prepared_route.config.get('turn_profile'))!=(turn_plan is not None):
++            raise ValueError('TURN_CORE_OPT_IN_REQUIRED')
++        if turn_plan is not None:
++            from ..scenario_turns import PreparedTurnPlan
++            if (type(turn_plan) is not PreparedTurnPlan or turn_plan.prepared is not prepared_route
++                    or turn_plan.signal_plan is not signal_plan):raise ValueError('TURN_CORE_SCOPE')
+         self.signal_owner=None
+         if signal_plan is not None:
+             from ..scenario_signal import RemoteRouteSignals
+@@ -172,7 +186,7 @@
+                 {'state': self.state, 'reason': self.reason, 'applied': False,
+                  'actuation_enabled': False, 'command_is_proposal': True})
+ 
+-    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None, driving=None, endpoint=None, signals=None):
++    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None, driving=None, endpoint=None, signals=None, turns=None):
+         # Optional transport gate precedes last_clock, FOLLOW and Controller mutation.
+         if admission is not None:admission.enter_core()
+         if self.state == 'CLOSED':
+@@ -190,6 +204,8 @@
+             return self._stop('EGO_NOT_READY', clock)
+         try:
+             if (self.signal_owner is None)!=(signals is None):raise ValueError('SIGNAL_CORE_OPT_IN')
++            if (self.turn_plan is None)!=(turns is None) or (turns is not None and turns!=self.turn_plan.binding):
++                raise ValueError('TURN_CORE_BINDING')
+             if (self.prepared_route is None)!=(endpoint is None):raise ValueError('ENDPOINT_FEATURE_SCOPE')
+             if self.prepared_route is not None and (endpoint!=self.prepared_route.binding or selection is not None):
+                 raise ValueError('ENDPOINT_ROUTE_OR_LEAD_SCOPE')
+@@ -243,9 +259,9 @@
+         try:
+             if self.signal_owner is not None:
+                 command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route,
+-                    signal_owner=self.signal_owner,signals=signals)
++                    signal_owner=self.signal_owner,signals=signals,turn_plan=self.turn_plan)
+             elif self.prepared_route is not None:
+-                command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route)
++                command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route,turn_plan=self.turn_plan)
+             elif target_constraint is not None:
+                 command, detail = self.follow.step(ego,selection,clock,admission=admission,target_constraint=target_constraint,
+                     **({'driving_observation':driving} if driving is not None else {}),
+--- task-before/src/autonomy/adapters/scenario_backend.py
++++ current/src/autonomy/adapters/scenario_backend.py
+@@ -224,15 +224,19 @@
+             if self.state != 'RUNNING':
+                 raise RuntimeError('ENDPOINT_NOT_RUNNING_OR_REENTRANT')
+             request = decode_scenario_request(wire, self.binding)
+-            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,is_endpoint_request
++            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,ScenarioTurnRequest,is_endpoint_request,is_signal_request
+             prepared=getattr(self.core,'prepared_route',None)
+             if is_endpoint_request(request)!=(prepared is not None):raise ValueError('ENDPOINT_CORE_SCOPE_MISMATCH')
+             if prepared is not None and request.endpoint!=prepared.binding:raise ValueError('ENDPOINT_CORE_ROUTE_MISMATCH')
+             if (type(request) is ScenarioDrivingRequest)!=(getattr(self.core,'driving_constraint',None) is not None):
+                 raise ValueError('DRIVING_CORE_SCOPE_MISMATCH')
+-            if (type(request) is ScenarioSignalRequest)!=(getattr(self.core,'signal_owner',None) is not None):
++            if (type(request) is ScenarioTurnRequest)!=(getattr(self.core,'turn_plan',None) is not None):
++                raise ValueError('TURN_CORE_SCOPE_MISMATCH')
++            if type(request) is ScenarioTurnRequest and request.turns!=self.core.turn_plan.binding:
++                raise ValueError('TURN_CORE_PLAN_MISMATCH')
++            if is_signal_request(request)!=(getattr(self.core,'signal_owner',None) is not None):
+                 raise ValueError('SIGNAL_CORE_SCOPE_MISMATCH')
+-            if type(request) is ScenarioSignalRequest and request.signals.plan_sha256!=self.core.signal_owner.plan.sha256:
++            if is_signal_request(request) and request.signals.plan_sha256!=self.core.signal_owner.plan.sha256:
+                 raise ValueError('SIGNAL_CORE_PLAN_MISMATCH')
+             if self.guard is not None:admission = self.guard.admission(request, self.step_counts)
+             self.sequence.claim(request)  # Before ANY controller state mutation.
+@@ -247,7 +251,8 @@
+             if type(request) is ScenarioLocalRestartRequest:options['local']=request.local
+             if type(request) is ScenarioDrivingRequest:options['driving']=request.driving
+             if is_endpoint_request(request):options['endpoint']=request.endpoint
+-            if type(request) is ScenarioSignalRequest:options['signals']=request.signals
++            if is_signal_request(request):options['signals']=request.signals
++            if type(request) is ScenarioTurnRequest:options['turns']=request.turns
+             if admission is None:
+                 self.step_counts[request.request_id] = 1
+                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
+--- task-before/src/autonomy/adapters/scenario_dds.py
++++ current/src/autonomy/adapters/scenario_dds.py
+@@ -327,7 +327,7 @@
+ Actual peer is deliberately rejected by ScenarioSession in this phase. Owned
+ process hooks are supplied by the future approved test supervisor.
+ """
+-    def __init__(self, binding, io, worker, *, time_contract='legacy', signal_plan=None):
++    def __init__(self, binding, io, worker, *, time_contract='legacy', signal_plan=None, turn_plan=None):
+         if io.role!='peer' or io.binding!=binding or worker.session_id!=binding.session_id:
+             raise ValueError('DDS_PEER_BINDING_MISMATCH')
+         self.binding,self.io,self.worker=binding,io,worker
+@@ -348,6 +348,14 @@
+         self.ready=False;self.closed=False;self.serial=0;self.busy=Lock()
+         self.roundtrips=[]
+         self.signal_plan=signal_plan
++        self.turn_plan=turn_plan
++        if turn_plan is not None:
++            from ..scenario_turns import PreparedTurnPlan
++            if (type(turn_plan) is not PreparedTurnPlan or not self.offline_only
++                    or turn_plan.signal_plan is not signal_plan
++                    or turn_plan.prepared.binding.config_sha256!=binding.core_config_sha256
++                    or any(getattr(self.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))):
++                raise ValueError('TURN_OFFLINE_PEER_SCOPE')
+         self.signal_verifier=None
+         if signal_plan is not None:
+             from ..scenario_signal import RemoteRouteSignals
+@@ -383,7 +391,7 @@
+         try:self.guard.check();self.worker.check();return self.tracker.poll()
+         except Exception as exc:self.abort(str(exc));raise
+ 
+-    def observe(self, estimate, selection, clock, *, conflicts=None, local=None, driving=None, endpoint=None, signals=None):
++    def observe(self, estimate, selection, clock, *, conflicts=None, local=None, driving=None, endpoint=None, signals=None, turns=None):
+         if not self.busy.acquire(blocking=False):
+             self.guard.abort('PEER_REENTRANT');raise RuntimeError('PEER_REENTRANT')
+         self.ready=False
+@@ -414,6 +422,13 @@
+                 if signals.plan_sha256!=self.signal_plan.sha256:raise ValueError('SIGNAL_PEER_PLAN_MISMATCH')
+                 request=ScenarioSignalRequest(self.binding,request.request_id,clock,estimate,selection,endpoint,signals)
+                 self.signal_verifier.observe(estimate.ego,signals.measurement,clock)
++            if (self.turn_plan is None)!=(turns is None):raise ValueError('TURN_PEER_OPT_IN')
++            if turns is not None:
++                from ..ros2_contract import ScenarioTurnRequest
++                if turns!=self.turn_plan.binding or endpoint!=self.turn_plan.prepared.binding or selection is not None:
++                    raise ValueError('TURN_PEER_PLAN_MISMATCH')
++                self.turn_plan.proof(estimate.ego,clock)
++                request=ScenarioTurnRequest(self.binding,request.request_id,clock,estimate,None,endpoint,signals,turns)
+             self.io.record('request_created',request_id=request.request_id,frame=clock.frame)
+             wire=self.tracker.submit(request)
+             # Include codec/queue time, not only time after publication begins.
+@@ -431,6 +446,8 @@
+                     wire,received=incoming
+                     self.io.record('validation_start',request_id=request.request_id)
+                     self.tracker.receive(wire)
++                    if self.turn_plan is not None:
++                        self.turn_plan.check_reply(self.tracker.reply.detail,self.tracker.reply.command,estimate.ego,clock)
+                     if self.signal_verifier is not None:
+                         from ..ros2_contract import _scenario_plain
+                         if self.tracker.reply.detail['route_signal']!=_scenario_plain(self.signal_verifier.detail):
+@@ -469,6 +486,9 @@
+ class ScenarioDdsCore:
+     """One endpoint and one core owner; computation is outside ROS callbacks."""
+     def __init__(self, binding, core, io, *, time_contract='legacy'):
++        if getattr(core,'turn_plan',None) is not None and (not io.offline_only or
++                any(getattr(io.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))):
++            raise ValueError('TURN_ACTUAL_NOT_ENABLED')
+         if io.role!='core' or io.binding!=binding:raise ValueError('DDS_CORE_BINDING_MISMATCH')
+         if time_contract not in ('legacy','sr_step_bound_v1') or time_contract!=getattr(io.guard,'time_contract','legacy'):
+             raise ValueError('EXPLICIT_TIME_CONTRACT_MISMATCH')
+--- task-before/src/autonomy/adapters/scenario_session.py
++++ current/src/autonomy/adapters/scenario_session.py
+@@ -26,7 +26,7 @@
+                  requested_speed_mps=None, lead_ready_timeout_s=2., brake_only=False,
+                  diagnostic_complete=None, follow_complete=None, weather_gate=None,
+                  backend='direct', offline_backend_factory=None, time_contract='legacy', phase_contract=None,
+-                 phase_brake_profile=None, moving_start=None, prepared_route=None, signal_plan=None):
++                 phase_brake_profile=None, moving_start=None, prepared_route=None, signal_plan=None, turn_plan=None):
+         # This separate diagnostic is selectable only with explicit external API doubles.
+         # The production launcher has no activation capability in resume52.
+         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+@@ -37,6 +37,14 @@
+             raise ValueError('ENDPOINT_SESSION_SCOPE')
+         self.prepared_route=prepared_route
+         self.signal_plan=signal_plan
++        self.turn_plan=turn_plan
++        if bool(prepared_route is not None and prepared_route.config.get('turn_profile'))!=(turn_plan is not None):
++            raise ValueError('TURN_SESSION_OPT_IN_REQUIRED')
++        if turn_plan is not None:
++            from ..scenario_endpoint import require_offline
++            require_offline(world,phase_contract)
++            if turn_plan.prepared is not prepared_route or turn_plan.signal_plan is not signal_plan:
++                raise ValueError('TURN_SESSION_BINDING')
+         if signal_plan is not None:
+             from ..scenario_signal import PreparedSignalPlan
+             from ..scenario_endpoint import require_offline
+@@ -473,6 +481,7 @@
+             if self.session.endpoint:
+                 if selection is not None:raise ValueError('ENDPOINT_SENSOR_SCOPE_MISMATCH')
+                 command,detail=self.bridge.observe(estimate,None,clock,endpoint=self.session.prepared_route.binding,
++                    **({'turns':self.session.turn_plan.binding} if self.session.turn_plan is not None else {}),
+                     **({'signals':self.lease.signal_input} if self.session.signal_plan is not None else {}))
+             elif self.session.driving:
+                 observation=self.lease.driving_observation
+--- task-before/src/autonomy/adapters/scenario_endpoint_runtime.py
++++ current/src/autonomy/adapters/scenario_endpoint_runtime.py
+@@ -14,10 +14,16 @@
+ 
+ 
+ class EndpointActuation(ScenarioActuation):
+-    def __init__(self,world,ego,stationary_actor,prepared,output,signal_plan=None,**kwargs):
++    def __init__(self,world,ego,stationary_actor,prepared,output,signal_plan=None,turn_plan=None,**kwargs):
+         phase=kwargs.get('phase_contract')
+         require_scope(world,phase,prepared);prepared.verify(world,phase.binding)
+         self.prepared_route=prepared
++        self.turn_plan=turn_plan
++        if bool(prepared.config.get('turn_profile'))!=(turn_plan is not None):raise ValueError('TURN_APPLY_OPT_IN_REQUIRED')
++        if turn_plan is not None:
++            require_offline(world,phase)
++            if turn_plan.prepared is not prepared or turn_plan.signal_plan is not signal_plan:
++                raise ValueError('TURN_ACTUATION_BINDING')
+         self.signal_plan=signal_plan;self.signal_input=None
+         if signal_plan is not None:require_offline(world,phase)
+         self.endpoint_completion=EndpointCompletion(prepared.route,.5,len(signal_plan.geometry) if signal_plan is not None else 0)
+@@ -54,9 +60,14 @@
+             if self.signal_input is None or self.signal_input.plan_sha256!=self.signal_plan.sha256:
+                 raise ValueError('SIGNAL_APPLY_BINDING')
+             request=ScenarioSignalRequest(request.binding,request.request_id,clock,estimate,selection,request.endpoint,self.signal_input)
++        if self.turn_plan is not None:
++            from ..ros2_contract import ScenarioTurnRequest
++            request=ScenarioTurnRequest(request.binding,request.request_id,clock,estimate,selection,
++                request.endpoint,self.signal_input,self.turn_plan.binding)
+         core_detail={k:v for k,v in detail.items() if k not in ('sensors','ego_estimate')}
+         scenario_reply_from_core(request,proposal,core_detail)
+         check_reply(core_detail['prepared_route'],self.phase_contract.binding,self.prepared_route,estimate.ego)
++        if self.turn_plan is not None:self.turn_plan.check_reply(core_detail,proposal,estimate.ego,clock)
+         if self.prepared_route.config['actual_enabled']:
+             if not self.pre_drive_brake_confirmed:raise ValueError('ENDPOINT_PRE_DRIVE_BRAKE_NOT_CONFIRMED')
+             if self.prepared_route.binding.profile==PROFILE and (estimate.ego.speed_mps>10/3.6 or detail['target']['speed_mps']>10/3.6):
+@@ -191,10 +202,12 @@
+         raise ValueError('ENDPOINT_STATIONARY_ACTOR_REQUIRED')
+ 
+ 
+-def prepared_endpoint_sensors(*,profile,root,session_id,carla_api,backend,signal_plan=None):
++def prepared_endpoint_sensors(*,profile,root,session_id,carla_api,backend,signal_plan=None,turn_plan=None):
+     """Bind the existing sensor adapter; creation remains with ScenarioSession."""
+     from .scenario_sensors import BorrowedSensorLease
+-    p=load_prepared_endpoint(root,profile=profile)
++    p=turn_plan.prepared if turn_plan is not None else load_prepared_endpoint(root,profile=profile)
++    if turn_plan is not None and (profile!=turn_plan.profile or signal_plan is not turn_plan.signal_plan):
++        raise ValueError('TURN_SENSOR_FACTORY_BINDING')
+     def sensors(world,ego,folder):
+         return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,
+             project_root=root,session_id=session_id,backend=backend,prepared_route=p,
+@@ -205,12 +218,14 @@
+ 
+ 
+ def create_prepared_endpoint_session(*,profile,root,session_id,world,current_world,ego,stationary_actor,
+-        output,sensor_factory,peer,phase,carla_api,exclusive_writer_check,stop_scenario,signal_plan=None):
++        output,sensor_factory,peer,phase,carla_api,exclusive_writer_check,stop_scenario,signal_plan=None,turn_plan=None):
+     """Single opt-in SR registration seam; no spawn, Client, worker, or tick here."""
+     from .scenario_session import ScenarioSession
+     from .scenario_dds import ScenarioDdsPeer
+-    p=load_prepared_endpoint(root,profile=profile)
++    p=turn_plan.prepared if turn_plan is not None else load_prepared_endpoint(root,profile=profile)
+     require_offline(world,phase);p.verify(world,phase.binding)
++    if turn_plan is not None and (profile!=turn_plan.profile or peer.turn_plan is not turn_plan
++            or signal_plan is not turn_plan.signal_plan):raise ValueError('TURN_RUNTIME_BINDING')
+     if signal_plan is not None and (signal_plan.route.points!=p.route.points or
+             getattr(sensor_factory,'signal_plan',None) is not signal_plan or peer.signal_plan is not signal_plan):
+         raise ValueError('SIGNAL_RUNTIME_BINDING')
+@@ -223,7 +238,7 @@
+     criteria=ActuationCriteria(1.,2.5,4.5,2.,True,2.,1000.)
+     def boundary(w,a,folder,validate):
+         result=EndpointActuation(w,a,stationary_actor,p,folder/'endpoint',carla_api=carla_api,
+-            session_id=session_id,validate_session=lambda actor:validate(),exclusive_writer_check=exclusive_writer_check,signal_plan=signal_plan,
++            session_id=session_id,validate_session=lambda actor:validate(),exclusive_writer_check=exclusive_writer_check,signal_plan=signal_plan,turn_plan=turn_plan,
+             criteria=criteria,enabled=True,phase_contract=phase)
+         try:result.arm(session_id)
+         except BaseException:
+@@ -234,4 +249,4 @@
+         expected_ego_id=ego.id,live_boundary_factory=boundary,actuation_approved=True,
+         requested_speed_mps=20/3.6,follow_complete=stop_scenario,backend='offline_remote',
+         offline_backend_factory=lambda *a:peer,time_contract='sr_step_bound_v1',phase_contract=phase,
+-        phase_brake_profile=PROFILE,prepared_route=p,signal_plan=signal_plan)
++        phase_brake_profile=PROFILE,prepared_route=p,signal_plan=signal_plan,turn_plan=turn_plan)
+--- task-before/src/autonomy/adapters/scenario_actuation.py
++++ current/src/autonomy/adapters/scenario_actuation.py
+@@ -201,11 +201,16 @@
+         # Reuse the existing same-snapshot bumper support-plane implementation.
+         gap=M3DetectorAdapter.gap_gt_record(SimpleNamespace(_vehicle=self.ego,lead=self.lead),ego,lead)
+         road_map=self.world.get_map();margins=[];body_lanes=[]
++        turn_plan=getattr(self,'turn_plan',None)
++        if turn_plan is not None:
++            from .scenario_turn_geometry import body_geometry
++            margin,body_lanes=body_geometry(turn_plan,self.ego,ego,road_map,self.api)
++            margins=[margin]
+         if self.intersection:
+             from .scenario_intersection_scene import body
+             eb=body(self.ego,ego,self.crossing_config['ego_route'])
+             margins=[eb['margin_m']];body_lanes=[eb['route_lane']]
+-        for vertex in (() if self.intersection else self.ego.bounding_box.get_world_vertices(transform)):
++        for vertex in (() if self.intersection or turn_plan is not None else self.ego.bounding_box.get_world_vertices(transform)):
+             wp=road_map.get_waypoint(vertex,project_to_road=True,lane_type=self.api.LaneType.Driving)
+             if wp is None or wp.is_junction or (wp.road_id,wp.lane_id)!=(12,-1):
+                 margins.append(-999.);body_lanes.append(None);continue
+@@ -220,6 +225,9 @@
+         traffic={'other_vehicles':[a.id for a in actors.filter('vehicle.*') if a.id not in (self.ego_id,self.lead_id)],
+                  'walkers':[a.id for a in actors.filter('walker.*')],
+                  'relevant_signal':bool(self.ego.is_at_traffic_light())}
++        if turn_plan is not None and traffic['relevant_signal']:
++            from .scenario_turn_geometry import expected_signal
++            traffic['expected_prepared_turn_signal']=expected_signal(turn_plan,self.ego,truth)
+         if self.intersection and traffic['relevant_signal']:
+             light=self.ego.get_traffic_light()
+             known=self.world.get_traffic_light_from_opendrive_id(self.crossing_config['ego_signal_opendrive_id'])
+@@ -250,6 +258,10 @@
+             if not self.preparation or self.preparation.ready:self.crossing_rows.append(crossing_motion)
+         if self.preparation and not self.preparation.ready:
+             for prefix,actor,state in (('ego',self.ego,ego),('lead',self.lead,lead)):
++                if turn_plan is not None:
++                    from .scenario_turn_geometry import body_geometry
++                    preparation_geometry[prefix]=body_geometry(turn_plan,actor,state,road_map,self.api)[0]>=0
++                    continue
+                 if self.intersection:
+                     preparation_geometry[prefix]=crossing_motion['ego' if prefix=='ego' else 'npc']['valid'];continue
+                 if prefix=='lead' and self.moving_crossing:
+@@ -309,7 +321,8 @@
+         if (sample['lane_margin_m']<0 or abs(sample['cross_track_m'])>1
+                 or not -.5<=sample['progress_m']<=self.route.length+1):reasons.append('BODY_OR_ROUTE_VIOLATION')
+         if traffic['other_vehicles'] or traffic['walkers'] or (traffic['relevant_signal'] and
+-                not (self.intersection and traffic.get('expected_stationary_ego_signal') is True)):
++                not (self.intersection and traffic.get('expected_stationary_ego_signal') is True)
++                and not (getattr(self,'turn_plan',None) is not None and traffic.get('expected_prepared_turn_signal') is True)):
+             reasons.append('UNEXPECTED_TRAFFIC_OR_SIGNAL')
+         if not self.intersection and gap['longitudinal_gt_gap_m']<self.criteria.minimum_safe_gap_m:
+             reasons.append('APPROVED_GT_MINIMUM_GAP_GUARD')
+--- /dev/null
++++ current/src/autonomy/scenario_turns.py
+@@ -0,0 +1,144 @@
++"""P1D explicit prepared turns. Static map geometry is never sensor evidence.
++
++No new Controller, planner, participant, or actual activation capability. The
++endpoint binding retains its termination role; the separate turn schema binds
++the selected geometry and optional P1C signal plan to that endpoint.
++"""
++from dataclasses import dataclass, asdict, replace
++import copy
++import hashlib
++import json
++import math
++from pathlib import Path
++
++from .types import Point, Source, Signal, TrafficSignalObservation, finite
++from .route import Route
++from .m3_urban_ego import project_static
++from .scenario_endpoint import PreparedEndpoint, EndpointRouteBinding, PROFILE as ENDPOINT, COORDINATES
++
++SCHEMA = 'autonomy.scenario.prepared_turn.v1'
++PROFILES = {'remote_prepared_left_v1': 'LEFT', 'remote_prepared_right_v1': 'RIGHT'}
++
++
++def digest(value):
++    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
++
++
++@dataclass(frozen=True)
++class TurnBinding:
++    profile: str
++    plan_sha256: str
++    route_sha256: str
++    coordinates: str
++    signal_plan_sha256: str | None
++
++
++def validate_binding(value, endpoint, signals):
++    if (type(value) is not TurnBinding or value.profile not in PROFILES or value.coordinates != COORDINATES
++            or value.route_sha256 != endpoint.route_sha256
++            or value.signal_plan_sha256 != (signals.plan_sha256 if signals is not None else None)):
++        raise ValueError('TURN_REQUEST_BINDING')
++    for h in (value.plan_sha256, value.route_sha256):
++        if len(h) != 64 or any(c not in '0123456789abcdef' for c in h):raise ValueError('TURN_HASH')
++
++
++class PreparedTurnPlan:
++    def __init__(self, *, profile, document, stationary_actor, vehicle_config, signal_plan=None,
++                 evidence='SYNTHETIC_FIXTURE_NOT_MAP'):
++        from .m3_urban import curvature_profile
++        if profile not in PROFILES or document.get('turn') != PROFILES[profile] or document.get('map') != 'Town02':
++            raise ValueError('TURN_EXPLICIT_ROUTE_SELECTION')
++        self.document = copy.deepcopy(document)
++        points = self.document['route']
++        corridor = self.document['approved_corridor']
++        observed = []
++        for i, p in enumerate(points):
++            if (any(type(p[k]) is not int for k in ('road_id','lane_id','junction_id','section_id'))
++                    or p['lane_id'] == 0 or type(p['is_junction']) is not bool
++                    or p['is_junction'] != (p['junction_id'] != -1)
++                    or not all(finite(p[k]) for k in ('x_m','y_m','z_m','yaw_rad','s','lane_width_m','advance_m'))
++                    or p['lane_width_m'] <= 0):raise ValueError('TURN_ROUTE_GEOMETRY')
++            key=[p[k] for k in ('road_id','lane_id','junction_id')]
++            if not observed or observed[-1]!=key:observed.append(key)
++            if i:
++                a=points[i-1];dx=p['x_m']-a['x_m'];dy=p['y_m']-a['y_m'];d=math.hypot(dx,dy)
++                if (not 0 < d <= 1.05 or not 0 < p['advance_m'] <= 1.
++                        or abs(math.remainder(math.atan2(dy,dx)-a['yaw_rad'],2*math.pi))>.2
++                        or abs(math.remainder(p['yaw_rad']-a['yaw_rad'],2*math.pi))>.2):
++                    raise ValueError('TURN_ROUTE_DISCONTINUITY')
++        if len(points)<3 or observed!=corridor or len({tuple(x) for x in corridor})!=len(corridor):
++            raise ValueError('TURN_CORRIDOR_ORDER')
++        angle=sum(math.remainder(b['yaw_rad']-a['yaw_rad'],2*math.pi) for a,b in zip(points,points[1:]))
++        if not .2 < angle*(1 if document['turn']=='LEFT' else -1) < math.pi:
++            raise ValueError('TURN_DIRECTION_MISMATCH')
++        self.route=signal_plan.route if signal_plan is not None else Route([Point(p['x_m'],p['y_m'],p['z_m']) for p in points])
++        if self.route.points!=tuple(Point(p['x_m'],p['y_m'],p['z_m']) for p in points):raise ValueError('TURN_SIGNAL_ROUTE')
++        self.signal_plan=signal_plan;self.profile=profile;self.evidence=evidence
++        self.caps=tuple(curvature_profile(self.route,[p['yaw_rad'] for p in points]))
++        self.yaw_change=angle
++        raw_hash=digest(self.document)
++        c=copy.deepcopy(vehicle_config)
++        c.update(actual_enabled=False,default_enabled=False,turn_profile=profile,route_sha256=raw_hash,
++                 requested_speed_mps=20/3.6,route_id='p1d-'+profile,coordinate_system=COORDINATES)
++        for k in ('road_id','lane_id','first_point','last_point','stationary_actor_point','route_file'):c.pop(k,None)
++        self.binding=TurnBinding(profile,digest(dict(document=self.document,config=c,monitor=stationary_actor,
++            signal_plan=signal_plan.sha256 if signal_plan is not None else None,evidence=evidence)),raw_hash,COORDINATES,
++            signal_plan.sha256 if signal_plan is not None else None)
++        # Endpoint is a termination contract, NOT an assertion of road12 geometry.
++        b=EndpointRouteBinding(ENDPOINT,digest(dict(config=c,turn=asdict(self.binding))),raw_hash,c['route_id'],'Town02',COORDINATES,.05)
++        self.prepared=PreparedEndpoint(b,self.route,c,points[0],points[-1],copy.deepcopy(stationary_actor))
++
++    def proof(self, ego, clock):
++        if (ego.stamp.source not in (Source.SENSOR,Source.DERIVED) or not ego.stamp.valid
++                or ego.stamp.frame!=clock.frame or ego.stamp.timestamp_s!=clock.timestamp_s
++                or not all(finite(v) for v in (ego.speed_mps,ego.yaw_rad)) or ego.speed_mps<0):
++            raise ValueError('TURN_CURRENT_SENSOR_POSE_REQUIRED')
++        p=project_static(self.route,ego.position);row=self.document['route'][p.segment]
++        self.prepared.proof(ego,p.segment)
++        error=math.remainder(ego.yaw_rad-row['yaw_rad'],2*math.pi)
++        if abs(error)>.35:raise ValueError('TURN_HEADING_CORRIDOR')
++        return dict(binding=asdict(self.binding),segment=p.segment,progress_m=p.s,
++            road_id=row['road_id'],lane_id=row['lane_id'],junction_id=row['junction_id'],
++            curve_cap_mps=min(self.caps[p.segment:p.segment+2]),
++            lookahead=asdict(self.route.at(p.s+4.+.3*ego.speed_mps)))
++
++    def constrain(self, world, target, clock):
++        from .m3_urban import constrained_target, straight_lead_guard
++        proof=self.proof(world.ego,clock)
++        if world.lead is not None:
++            reason=straight_lead_guard(world.lead,self.yaw_change,expected_lead=False)
++            if reason:raise ValueError(reason)
++        # P1C owns UNKNOWN hold. Do not turn UNKNOWN into GREEN or bypass it.
++        geometry_world=world
++        if world.signal.relevant and (not world.signal.stamp.valid or world.signal.state is Signal.UNKNOWN):
++            geometry_world=replace(world,signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,world.ego.stamp))
++        cap,_,_=constrained_target(geometry_world,proof['curve_cap_mps'],self.route.length-proof['progress_m'],
++                                  lead_enabled=world.lead is not None)
++        if cap.speed_mps<target.speed_mps:
++            target=replace(target,speed_mps=cap.speed_mps,stop_required=cap.stop_required,
++                reasons=tuple(dict.fromkeys((*target.reasons,*cap.reasons))))
++        return target,proof
++
++    def check_reply(self, detail, command, ego, clock):
++        proof=self.proof(ego,clock);t=detail['target']
++        if (detail.get('prepared_turn')!=proof or t['speed_mps']>proof['curve_cap_mps']+1e-9
++                or t['target']!=proof['lookahead']):raise ValueError('TURN_REPLY_GEOMETRY_OR_CAP')
++        if not t['stop_required']:
++            p=t['target'];dx=p['x_m']-ego.position.x_m;dy=p['y_m']-ego.position.y_m
++            local_y=-math.sin(ego.yaw_rad)*dx+math.cos(ego.yaw_rad)*dy
++            if abs(local_y)>1e-7 and command.steer*local_y<=0:raise ValueError('TURN_WRONG_STEERING_DIRECTION')
++
++
++def load_turn_plan(root, *, profile, stationary_actor, signal_plan=None):
++    root=Path(root);c=json.loads((root/'config/scenarios/remote_prepared_turns_v1.json').read_bytes())
++    if c['default_enabled'] is not False or c['actual_enabled'] is not False or profile not in PROFILES:
++        raise ValueError('TURN_OFFLINE_PROFILE_REQUIRED')
++    source=c['routes'][PROFILES[profile]]
++    if source is None:raise ValueError('TURN_CANONICAL_MAP_ROUTE_NOT_AVAILABLE')
++    path=(root/source['file']).resolve()
++    if not path.is_relative_to((root/'config').resolve()):raise ValueError('TURN_ROUTE_PATH')
++    raw=path.read_bytes()
++    if hashlib.sha256(raw).hexdigest()!=source['sha256']:raise ValueError('TURN_ROUTE_SOURCE_CHANGED')
++    base=json.loads((root/'config/scenarios/remote_prepared_endpoint_v1.json').read_bytes())
++    return PreparedTurnPlan(profile=profile,document=json.loads(raw),stationary_actor=stationary_actor,
++        vehicle_config=base,signal_plan=signal_plan,evidence='SAVED_MAP_GEOMETRY_NOT_CURRENT_WORLD')
+--- /dev/null
++++ current/src/autonomy/adapters/scenario_turn_geometry.py
+@@ -0,0 +1,32 @@
++"""P1D whole-body map supervision, reusing M3 route-strip margin.
++
++GT is recorded only at the SR safety boundary; never supplied to the core.
++"""
++from .m3_urban_ego import corner_margin
++
++
++def body_geometry(plan, actor, state, road_map, api):
++    vertices=actor.bounding_box.get_world_vertices(state.get_transform())
++    approved={tuple(x) for x in plan.document['approved_corridor']}
++    junctions={x[2] for x in approved if x[2]!=-1}
++    lanes=[]
++    for v in vertices:
++        w=road_map.get_waypoint(v,project_to_road=True,lane_type=api.LaneType.Driving)
++        if w is None:raise ValueError('TURN_BODY_LANE_UNKNOWN')
++        key=(w.road_id,w.lane_id,w.junction_id)
++        # Existing M3 treatment of overlapping junction connectors. The body
++        # must still fit OUR route strip; other connectors' widths are unused.
++        if key not in approved and not (w.is_junction and w.junction_id in junctions):
++            raise ValueError('TURN_BODY_LANE_NOT_APPROVED')
++        lanes.append(list(key))
++    margin=corner_margin(plan.document,plan.route,[[v.x,-v.y,v.z] for v in vertices])
++    return margin,lanes
++
++
++def expected_signal(plan, ego, truth):
++    if plan.signal_plan is None:return False
++    light=ego.get_traffic_light()
++    if light is None:return False
++    identity=str(light.get_opendrive_id())
++    front=plan.signal_plan.front(truth).s
++    return any(g.identity==identity and g.activate_s<=front<=g.stop_s+.5 for g in plan.signal_plan.geometry)
+--- /dev/null
++++ current/config/scenarios/remote_prepared_turns_v1.json
+@@ -0,0 +1,14 @@
++{
++  "default_enabled": false,
++  "actual_enabled": false,
++  "routes": {
++    "LEFT": {
++      "file": "config/m3_urban_town02_candidate.json",
++      "sha256": "7beb92d3d49cf670db1dd79256948fea7b29efb68f130e09af1647dc9e7e2a91"
++    },
++    "RIGHT": {
++      "file": "config/scenarios/p1d_right_town02_candidate.json",
++      "sha256": "f67784a20f74518c092b6281aa49f70e87f0e24a1bfd737a3b3e325ed04fc98d"
++    }
++  }
++}--- /dev/null
++++ current/config/scenarios/p1d_right_town02_candidate.json
+@@ -0,0 +1,2514 @@
++{
++  "route": [
++    {
++      "x_m": 14.700080871582031,
++      "y_m": -191.55897521972656,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 11.300999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.0
++    },
++    {
++      "x_m": 15.200080871582031,
++      "y_m": -191.5592041015625,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 11.800999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 15.700080871582031,
++      "y_m": -191.5594482421875,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 12.300999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 16.20008087158203,
++      "y_m": -191.55967712402344,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 12.800999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 16.70008087158203,
++      "y_m": -191.55990600585938,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 13.300999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 17.2000789642334,
++      "y_m": -191.5601348876953,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 13.800999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 17.7000789642334,
++      "y_m": -191.56036376953125,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 14.300999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 18.2000789642334,
++      "y_m": -191.5605926513672,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 14.800999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 18.7000789642334,
++      "y_m": -191.56082153320312,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 15.300999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 19.2000789642334,
++      "y_m": -191.56105041503906,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 15.800999641418457,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 19.70008087158203,
++      "y_m": -191.561279296875,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 16.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 20.20008087158203,
++      "y_m": -191.56150817871094,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 16.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 20.70008087158203,
++      "y_m": -191.56173706054688,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 17.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 21.20008087158203,
++      "y_m": -191.5619659423828,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 17.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 21.70008087158203,
++      "y_m": -191.56219482421875,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 18.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 22.20008087158203,
++      "y_m": -191.5624237060547,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 18.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 22.70008087158203,
++      "y_m": -191.56265258789062,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 19.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 23.20008087158203,
++      "y_m": -191.56288146972656,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 19.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 23.70008087158203,
++      "y_m": -191.5631103515625,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 20.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 24.20008087158203,
++      "y_m": -191.56333923339844,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 20.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 24.70008087158203,
++      "y_m": -191.56356811523438,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 21.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 25.20008087158203,
++      "y_m": -191.5637969970703,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 21.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 25.70008087158203,
++      "y_m": -191.56402587890625,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 22.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 26.20008087158203,
++      "y_m": -191.5642547607422,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 22.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 26.70008087158203,
++      "y_m": -191.56448364257812,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 23.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 27.20008087158203,
++      "y_m": -191.56471252441406,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 23.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 27.70008087158203,
++      "y_m": -191.56494140625,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 24.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 28.20008087158203,
++      "y_m": -191.56517028808594,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 24.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 28.70008087158203,
++      "y_m": -191.56539916992188,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 25.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 29.20008087158203,
++      "y_m": -191.5656280517578,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 25.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 29.70008087158203,
++      "y_m": -191.56585693359375,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 26.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 30.20008087158203,
++      "y_m": -191.5660858154297,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 26.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 30.7000789642334,
++      "y_m": -191.56631469726562,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 27.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 31.2000789642334,
++      "y_m": -191.56654357910156,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 27.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 31.7000789642334,
++      "y_m": -191.5667724609375,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 28.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 32.20008087158203,
++      "y_m": -191.56700134277344,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 28.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 32.70008087158203,
++      "y_m": -191.56723022460938,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 29.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 33.20008087158203,
++      "y_m": -191.5674591064453,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 29.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 33.70008087158203,
++      "y_m": -191.56768798828125,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 30.301000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 34.20008087158203,
++      "y_m": -191.5679168701172,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 4,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 30.801000595092773,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 34.70008087158203,
++      "y_m": -191.56814575195312,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 0.0010000000474974513,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 35.20008087158203,
++      "y_m": -191.56837463378906,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 0.5009999871253967,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 35.70008087158203,
++      "y_m": -191.568603515625,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 1.0010000467300415,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 36.20008087158203,
++      "y_m": -191.56883239746094,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 1.5010000467300415,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 36.70008087158203,
++      "y_m": -191.56906127929688,
++      "z_m": 0.0,
++      "yaw_rad": -0.00045836981497439296,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 2.000999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 37.08068084716797,
++      "y_m": -191.5777587890625,
++      "z_m": 0.0,
++      "yaw_rad": -0.0600711645258844,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 2.500999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 37.43171310424805,
++      "y_m": -191.6118621826172,
++      "z_m": 0.0,
++      "yaw_rad": -0.1336894383652168,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 3.000999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 37.77928161621094,
++      "y_m": -191.67172241210938,
++      "z_m": 0.0,
++      "yaw_rad": -0.20730773301049518,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 3.500999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 38.12150955200195,
++      "y_m": -191.7569580078125,
++      "z_m": 0.0,
++      "yaw_rad": -0.2809260110110168,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 4.000999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 38.45654296875,
++      "y_m": -191.8671417236328,
++      "z_m": 0.0,
++      "yaw_rad": -0.3545443056562952,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 4.500999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 38.78255844116211,
++      "y_m": -192.0016632080078,
++      "z_m": 0.0,
++      "yaw_rad": -0.42816256701205996,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 5.000999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 39.097801208496094,
++      "y_m": -192.15980529785156,
++      "z_m": 0.0,
++      "yaw_rad": -0.5017808283678247,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 5.500999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 39.40055465698242,
++      "y_m": -192.3406982421875,
++      "z_m": 0.0,
++      "yaw_rad": -0.5753991230131031,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 6.000999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 39.68918228149414,
++      "y_m": -192.5433807373047,
++      "z_m": 0.0,
++      "yaw_rad": -0.6490174176583815,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 6.500999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 39.96212387084961,
++      "y_m": -192.76675415039062,
++      "z_m": 0.0,
++      "yaw_rad": -0.7226357123036599,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 7.000999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 40.217899322509766,
++      "y_m": -193.0095672607422,
++      "z_m": 0.0,
++      "yaw_rad": -0.7962540069489383,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 7.500999927520752,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 40.46138381958008,
++      "y_m": -193.27713012695312,
++      "z_m": 0.0,
++      "yaw_rad": -0.8653340087806126,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 8.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 40.69345474243164,
++      "y_m": -193.56796264648438,
++      "z_m": 0.0,
++      "yaw_rad": -0.9292689165443084,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 8.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 40.906463623046875,
++      "y_m": -193.87301635742188,
++      "z_m": 0.0,
++      "yaw_rad": -0.993203757728977,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 9.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.09954833984375,
++      "y_m": -194.19105529785156,
++      "z_m": 0.0,
++      "yaw_rad": -1.0571385989136455,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 9.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.27191925048828,
++      "y_m": -194.5207977294922,
++      "z_m": 0.0,
++      "yaw_rad": -1.1210735066773414,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 10.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.42287063598633,
++      "y_m": -194.86087036132812,
++      "z_m": 0.0,
++      "yaw_rad": -1.185008414441037,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 10.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.551788330078125,
++      "y_m": -195.2098846435547,
++      "z_m": 0.0,
++      "yaw_rad": -1.2489433222047328,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 11.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.658138275146484,
++      "y_m": -195.56642150878906,
++      "z_m": 0.0,
++      "yaw_rad": -1.3128782299684287,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 11.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.74148941040039,
++      "y_m": -195.92904663085938,
++      "z_m": 0.0,
++      "yaw_rad": -1.3768131377321244,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 12.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.801509857177734,
++      "y_m": -196.29623413085938,
++      "z_m": 0.0,
++      "yaw_rad": -1.4407480454958201,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 12.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.83794403076172,
++      "y_m": -196.66650390625,
++      "z_m": 0.0,
++      "yaw_rad": -1.504682953259516,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 13.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85064697265625,
++      "y_m": -197.0383758544922,
++      "z_m": 0.0,
++      "yaw_rad": -1.5686178610232118,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 13.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85070037841797,
++      "y_m": -197.53416442871094,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707093745853056,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 14.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85074234008789,
++      "y_m": -198.03416442871094,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707093745853056,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 14.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85078811645508,
++      "y_m": -198.53416442871094,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707093745853056,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 15.00100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.850830078125,
++      "y_m": -199.03443908691406,
++      "z_m": 0.0,
++      "yaw_rad": 4.712475266804009,
++      "road_id": 232,
++      "lane_id": -1,
++      "section_id": 0,
++      "s": 15.50100040435791,
++      "lane_width_m": 4.0,
++      "is_junction": true,
++      "junction_id": 188,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85087585449219,
++      "y_m": -199.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 28.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.850921630859375,
++      "y_m": -200.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 27.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.8509635925293,
++      "y_m": -200.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 27.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85100555419922,
++      "y_m": -201.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 26.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.851051330566406,
++      "y_m": -201.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 26.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85109329223633,
++      "y_m": -202.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 25.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.851139068603516,
++      "y_m": -202.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 25.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85118103027344,
++      "y_m": -203.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 24.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85122299194336,
++      "y_m": -203.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 24.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85126876831055,
++      "y_m": -204.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 23.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85131072998047,
++      "y_m": -204.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 23.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85135269165039,
++      "y_m": -205.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 22.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85139846801758,
++      "y_m": -205.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 22.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.8514404296875,
++      "y_m": -206.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 21.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85148620605469,
++      "y_m": -206.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 21.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85152816772461,
++      "y_m": -207.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 20.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85157012939453,
++      "y_m": -207.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 20.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85161590576172,
++      "y_m": -208.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 19.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85165786743164,
++      "y_m": -208.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 19.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85170364379883,
++      "y_m": -209.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 18.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85174560546875,
++      "y_m": -209.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 18.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85178756713867,
++      "y_m": -210.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 17.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85183334350586,
++      "y_m": -210.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 17.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85187530517578,
++      "y_m": -211.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 16.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.8519172668457,
++      "y_m": -211.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 16.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85196304321289,
++      "y_m": -212.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 15.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85200500488281,
++      "y_m": -212.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 15.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85205078125,
++      "y_m": -213.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 14.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85209274291992,
++      "y_m": -213.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 14.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852134704589844,
++      "y_m": -214.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 13.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85218048095703,
++      "y_m": -214.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 13.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85222244262695,
++      "y_m": -215.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 12.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85226821899414,
++      "y_m": -215.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 12.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85231018066406,
++      "y_m": -216.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 11.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852352142333984,
++      "y_m": -216.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 11.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85239791870117,
++      "y_m": -217.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 10.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852439880371094,
++      "y_m": -217.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 10.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852481842041016,
++      "y_m": -218.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 9.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.8525276184082,
++      "y_m": -218.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 9.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852569580078125,
++      "y_m": -219.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 8.55572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85261535644531,
++      "y_m": -219.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 8.05572509765625,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852657318115234,
++      "y_m": -220.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 7.555724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852699279785156,
++      "y_m": -220.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 7.055724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852745056152344,
++      "y_m": -221.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 6.555724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852787017822266,
++      "y_m": -221.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 6.055724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85283279418945,
++      "y_m": -222.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 5.555724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852874755859375,
++      "y_m": -222.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 5.055724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.8529167175293,
++      "y_m": -223.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 4.555724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.852962493896484,
++      "y_m": -223.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 4.055724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.853004455566406,
++      "y_m": -224.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 3.555724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.85304641723633,
++      "y_m": -224.53445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 3.055724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    },
++    {
++      "x_m": 41.853092193603516,
++      "y_m": -225.03445434570312,
++      "z_m": 0.0,
++      "yaw_rad": -1.5707096409014145,
++      "road_id": 8,
++      "lane_id": 1,
++      "section_id": 0,
++      "s": 2.555724620819092,
++      "lane_width_m": 4.0,
++      "is_junction": false,
++      "junction_id": -1,
++      "advance_m": 0.5
++    }
++  ],
++  "route_generation": [
++    {
++      "index": 0,
++      "requested_s": 11.301000000047475,
++      "canonical_s": 11.300999641418457,
++      "delta_s": -3.586290180379592e-07
++    },
++    {
++      "index": 1,
++      "requested_s": 11.801000000047473,
++      "canonical_s": 11.800999641418457,
++      "delta_s": -3.586290162616024e-07
++    },
++    {
++      "index": 2,
++      "requested_s": 12.301000000047472,
++      "canonical_s": 12.300999641418457,
++      "delta_s": -3.5862901448524553e-07
++    },
++    {
++      "index": 3,
++      "requested_s": 12.80100000004747,
++      "canonical_s": 12.800999641418457,
++      "delta_s": -3.586290127088887e-07
++    },
++    {
++      "index": 4,
++      "requested_s": 13.301000000047468,
++      "canonical_s": 13.300999641418457,
++      "delta_s": -3.5862901093253186e-07
++    },
++    {
++      "index": 5,
++      "requested_s": 13.801000000047466,
++      "canonical_s": 13.800999641418457,
++      "delta_s": -3.58629009156175e-07
++    },
++    {
++      "index": 6,
++      "requested_s": 14.301000000047464,
++      "canonical_s": 14.300999641418457,
++      "delta_s": -3.586290073798182e-07
++    },
++    {
++      "index": 7,
++      "requested_s": 14.801000000047463,
++      "canonical_s": 14.800999641418457,
++      "delta_s": -3.5862900560346134e-07
++    },
++    {
++      "index": 8,
++      "requested_s": 15.30100000004746,
++      "canonical_s": 15.300999641418457,
++      "delta_s": -3.586290038271045e-07
++    },
++    {
++      "index": 9,
++      "requested_s": 15.801000000047459,
++      "canonical_s": 15.800999641418457,
++      "delta_s": -3.5862900205074766e-07
++    },
++    {
++      "index": 10,
++      "requested_s": 16.301000000047456,
++      "canonical_s": 16.301000595092773,
++      "delta_s": 5.95045317908216e-07
++    },
++    {
++      "index": 11,
++      "requested_s": 16.801000000047452,
++      "canonical_s": 16.801000595092773,
++      "delta_s": 5.950453214609297e-07
++    },
++    {
++      "index": 12,
++      "requested_s": 17.30100000004745,
++      "canonical_s": 17.301000595092773,
++      "delta_s": 5.950453250136434e-07
++    },
++    {
++      "index": 13,
++      "requested_s": 17.801000000047445,
++      "canonical_s": 17.801000595092773,
++      "delta_s": 5.950453285663571e-07
++    },
++    {
++      "index": 14,
++      "requested_s": 18.30100000004744,
++      "canonical_s": 18.301000595092773,
++      "delta_s": 5.950453321190707e-07
++    },
++    {
++      "index": 15,
++      "requested_s": 18.801000000047438,
++      "canonical_s": 18.801000595092773,
++      "delta_s": 5.950453356717844e-07
++    },
++    {
++      "index": 16,
++      "requested_s": 19.301000000047434,
++      "canonical_s": 19.301000595092773,
++      "delta_s": 5.950453392244981e-07
++    },
++    {
++      "index": 17,
++      "requested_s": 19.80100000004743,
++      "canonical_s": 19.801000595092773,
++      "delta_s": 5.950453427772118e-07
++    },
++    {
++      "index": 18,
++      "requested_s": 20.301000000047427,
++      "canonical_s": 20.301000595092773,
++      "delta_s": 5.950453463299255e-07
++    },
++    {
++      "index": 19,
++      "requested_s": 20.801000000047424,
++      "canonical_s": 20.801000595092773,
++      "delta_s": 5.950453498826391e-07
++    },
++    {
++      "index": 20,
++      "requested_s": 21.30100000004742,
++      "canonical_s": 21.301000595092773,
++      "delta_s": 5.950453534353528e-07
++    },
++    {
++      "index": 21,
++      "requested_s": 21.801000000047416,
++      "canonical_s": 21.801000595092773,
++      "delta_s": 5.950453569880665e-07
++    },
++    {
++      "index": 22,
++      "requested_s": 22.301000000047413,
++      "canonical_s": 22.301000595092773,
++      "delta_s": 5.950453605407802e-07
++    },
++    {
++      "index": 23,
++      "requested_s": 22.80100000004741,
++      "canonical_s": 22.801000595092773,
++      "delta_s": 5.950453640934938e-07
++    },
++    {
++      "index": 24,
++      "requested_s": 23.301000000047406,
++      "canonical_s": 23.301000595092773,
++      "delta_s": 5.950453676462075e-07
++    },
++    {
++      "index": 25,
++      "requested_s": 23.801000000047402,
++      "canonical_s": 23.801000595092773,
++      "delta_s": 5.950453711989212e-07
++    },
++    {
++      "index": 26,
++      "requested_s": 24.3010000000474,
++      "canonical_s": 24.301000595092773,
++      "delta_s": 5.950453747516349e-07
++    },
++    {
++      "index": 27,
++      "requested_s": 24.801000000047395,
++      "canonical_s": 24.801000595092773,
++      "delta_s": 5.950453783043486e-07
++    },
++    {
++      "index": 28,
++      "requested_s": 25.30100000004739,
++      "canonical_s": 25.301000595092773,
++      "delta_s": 5.950453818570622e-07
++    },
++    {
++      "index": 29,
++      "requested_s": 25.801000000047388,
++      "canonical_s": 25.801000595092773,
++      "delta_s": 5.950453854097759e-07
++    },
++    {
++      "index": 30,
++      "requested_s": 26.301000000047384,
++      "canonical_s": 26.301000595092773,
++      "delta_s": 5.950453889624896e-07
++    },
++    {
++      "index": 31,
++      "requested_s": 26.80100000004738,
++      "canonical_s": 26.801000595092773,
++      "delta_s": 5.950453925152033e-07
++    },
++    {
++      "index": 32,
++      "requested_s": 27.301000000047377,
++      "canonical_s": 27.301000595092773,
++      "delta_s": 5.95045396067917e-07
++    },
++    {
++      "index": 33,
++      "requested_s": 27.801000000047374,
++      "canonical_s": 27.801000595092773,
++      "delta_s": 5.950453996206306e-07
++    },
++    {
++      "index": 34,
++      "requested_s": 28.30100000004737,
++      "canonical_s": 28.301000595092773,
++      "delta_s": 5.950454031733443e-07
++    },
++    {
++      "index": 35,
++      "requested_s": 28.801000000047367,
++      "canonical_s": 28.801000595092773,
++      "delta_s": 5.95045406726058e-07
++    },
++    {
++      "index": 36,
++      "requested_s": 29.301000000047363,
++      "canonical_s": 29.301000595092773,
++      "delta_s": 5.950454102787717e-07
++    },
++    {
++      "index": 37,
++      "requested_s": 29.80100000004736,
++      "canonical_s": 29.801000595092773,
++      "delta_s": 5.950454138314853e-07
++    },
++    {
++      "index": 38,
++      "requested_s": 30.301000000047356,
++      "canonical_s": 30.301000595092773,
++      "delta_s": 5.95045417384199e-07
++    },
++    {
++      "index": 39,
++      "requested_s": 30.801000000047353,
++      "canonical_s": 30.801000595092773,
++      "delta_s": 5.950454209369127e-07
++    },
++    {
++      "index": 40,
++      "requested_s": 0.0010000000473753268,
++      "canonical_s": 0.0010000000474974513,
++      "delta_s": 1.2212453270876722e-13
++    },
++    {
++      "index": 41,
++      "requested_s": 0.5010000000473731,
++      "canonical_s": 0.5009999871253967,
++      "delta_s": -1.2921976377811006e-08
++    },
++    {
++      "index": 42,
++      "requested_s": 1.0010000000473709,
++      "canonical_s": 1.0010000467300415,
++      "delta_s": 4.668267061802567e-08
++    },
++    {
++      "index": 43,
++      "requested_s": 1.5010000000473687,
++      "canonical_s": 1.5010000467300415,
++      "delta_s": 4.668267283847172e-08
++    },
++    {
++      "index": 44,
++      "requested_s": 2.0010000000473664,
++      "canonical_s": 2.000999927520752,
++      "delta_s": -7.252661449186348e-08
++    },
++    {
++      "index": 45,
++      "requested_s": 2.5010000000473642,
++      "canonical_s": 2.500999927520752,
++      "delta_s": -7.252661227141743e-08
++    },
++    {
++      "index": 46,
++      "requested_s": 3.001000000047362,
++      "canonical_s": 3.000999927520752,
++      "delta_s": -7.252661005097139e-08
++    },
++    {
++      "index": 47,
++      "requested_s": 3.50100000004736,
++      "canonical_s": 3.500999927520752,
++      "delta_s": -7.252660783052534e-08
++    },
++    {
++      "index": 48,
++      "requested_s": 4.001000000047357,
++      "canonical_s": 4.000999927520752,
++      "delta_s": -7.252660516599008e-08
++    },
++    {
++      "index": 49,
++      "requested_s": 4.501000000047355,
++      "canonical_s": 4.500999927520752,
++      "delta_s": -7.252660338963324e-08
++    },
++    {
++      "index": 50,
++      "requested_s": 5.001000000047354,
++      "canonical_s": 5.000999927520752,
++      "delta_s": -7.25266016132764e-08
++    },
++    {
++      "index": 51,
++      "requested_s": 5.501000000047352,
++      "canonical_s": 5.500999927520752,
++      "delta_s": -7.252659983691956e-08
++    },
++    {
++      "index": 52,
++      "requested_s": 6.00100000004735,
++      "canonical_s": 6.000999927520752,
++      "delta_s": -7.252659806056272e-08
++    },
++    {
++      "index": 53,
++      "requested_s": 6.501000000047348,
++      "canonical_s": 6.500999927520752,
++      "delta_s": -7.252659628420588e-08
++    },
++    {
++      "index": 54,
++      "requested_s": 7.0010000000473465,
++      "canonical_s": 7.000999927520752,
++      "delta_s": -7.252659450784904e-08
++    },
++    {
++      "index": 55,
++      "requested_s": 7.501000000047345,
++      "canonical_s": 7.500999927520752,
++      "delta_s": -7.25265927314922e-08
++    },
++    {
++      "index": 56,
++      "requested_s": 8.001000000047343,
++      "canonical_s": 8.00100040435791,
++      "delta_s": 4.0431056724798964e-07
++    },
++    {
++      "index": 57,
++      "requested_s": 8.501000000047341,
++      "canonical_s": 8.50100040435791,
++      "delta_s": 4.043105690243465e-07
++    },
++    {
++      "index": 58,
++      "requested_s": 9.00100000004734,
++      "canonical_s": 9.00100040435791,
++      "delta_s": 4.043105708007033e-07
++    },
++    {
++      "index": 59,
++      "requested_s": 9.501000000047338,
++      "canonical_s": 9.50100040435791,
++      "delta_s": 4.0431057257706016e-07
++    },
++    {
++      "index": 60,
++      "requested_s": 10.001000000047336,
++      "canonical_s": 10.00100040435791,
++      "delta_s": 4.04310574353417e-07
++    },
++    {
++      "index": 61,
++      "requested_s": 10.501000000047334,
++      "canonical_s": 10.50100040435791,
++      "delta_s": 4.0431057612977384e-07
++    },
++    {
++      "index": 62,
++      "requested_s": 11.001000000047332,
++      "canonical_s": 11.00100040435791,
++      "delta_s": 4.043105779061307e-07
++    },
++    {
++      "index": 63,
++      "requested_s": 11.50100000004733,
++      "canonical_s": 11.50100040435791,
++      "delta_s": 4.043105796824875e-07
++    },
++    {
++      "index": 64,
++      "requested_s": 12.001000000047329,
++      "canonical_s": 12.00100040435791,
++      "delta_s": 4.0431058145884435e-07
++    },
++    {
++      "index": 65,
++      "requested_s": 12.501000000047327,
++      "canonical_s": 12.50100040435791,
++      "delta_s": 4.043105832352012e-07
++    },
++    {
++      "index": 66,
++      "requested_s": 13.001000000047325,
++      "canonical_s": 13.00100040435791,
++      "delta_s": 4.0431058501155803e-07
++    },
++    {
++      "index": 67,
++      "requested_s": 13.501000000047323,
++      "canonical_s": 13.50100040435791,
++      "delta_s": 4.0431058678791487e-07
++    },
++    {
++      "index": 68,
++      "requested_s": 14.001000000047322,
++      "canonical_s": 14.00100040435791,
++      "delta_s": 4.043105885642717e-07
++    },
++    {
++      "index": 69,
++      "requested_s": 14.50100000004732,
++      "canonical_s": 14.50100040435791,
++      "delta_s": 4.0431059034062855e-07
++    },
++    {
++      "index": 70,
++      "requested_s": 15.001000000047318,
++      "canonical_s": 15.00100040435791,
++      "delta_s": 4.043105921169854e-07
++    },
++    {
++      "index": 71,
++      "requested_s": 15.501000000047316,
++      "canonical_s": 15.50100040435791,
++      "delta_s": 4.0431059389334223e-07
++    },
++    {
++      "index": 72,
++      "requested_s": 28.05572468947246,
++      "canonical_s": 28.05572509765625,
++      "delta_s": 4.0818379076767997e-07
++    },
++    {
++      "index": 73,
++      "requested_s": 27.555724689472463,
++      "canonical_s": 27.55572509765625,
++      "delta_s": 4.081837872149663e-07
++    },
++    {
++      "index": 74,
++      "requested_s": 27.055724689472466,
++      "canonical_s": 27.05572509765625,
++      "delta_s": 4.081837836622526e-07
++    },
++    {
++      "index": 75,
++      "requested_s": 26.55572468947247,
++      "canonical_s": 26.55572509765625,
++      "delta_s": 4.0818378010953893e-07
++    },
++    {
++      "index": 76,
++      "requested_s": 26.055724689472473,
++      "canonical_s": 26.05572509765625,
++      "delta_s": 4.0818377655682525e-07
++    },
++    {
++      "index": 77,
++      "requested_s": 25.555724689472477,
++      "canonical_s": 25.55572509765625,
++      "delta_s": 4.0818377300411157e-07
++    },
++    {
++      "index": 78,
++      "requested_s": 25.05572468947248,
++      "canonical_s": 25.05572509765625,
++      "delta_s": 4.081837694513979e-07
++    },
++    {
++      "index": 79,
++      "requested_s": 24.555724689472484,
++      "canonical_s": 24.55572509765625,
++      "delta_s": 4.081837658986842e-07
++    },
++    {
++      "index": 80,
++      "requested_s": 24.055724689472488,
++      "canonical_s": 24.05572509765625,
++      "delta_s": 4.0818376234597054e-07
++    },
++    {
++      "index": 81,
++      "requested_s": 23.55572468947249,
++      "canonical_s": 23.55572509765625,
++      "delta_s": 4.0818375879325686e-07
++    },
++    {
++      "index": 82,
++      "requested_s": 23.055724689472495,
++      "canonical_s": 23.05572509765625,
++      "delta_s": 4.081837552405432e-07
++    },
++    {
++      "index": 83,
++      "requested_s": 22.5557246894725,
++      "canonical_s": 22.55572509765625,
++      "delta_s": 4.081837516878295e-07
++    },
++    {
++      "index": 84,
++      "requested_s": 22.055724689472502,
++      "canonical_s": 22.05572509765625,
++      "delta_s": 4.081837481351158e-07
++    },
++    {
++      "index": 85,
++      "requested_s": 21.555724689472505,
++      "canonical_s": 21.55572509765625,
++      "delta_s": 4.0818374458240214e-07
++    },
++    {
++      "index": 86,
++      "requested_s": 21.05572468947251,
++      "canonical_s": 21.05572509765625,
++      "delta_s": 4.0818374102968846e-07
++    },
++    {
++      "index": 87,
++      "requested_s": 20.555724689472513,
++      "canonical_s": 20.55572509765625,
++      "delta_s": 4.081837374769748e-07
++    },
++    {
++      "index": 88,
++      "requested_s": 20.055724689472516,
++      "canonical_s": 20.05572509765625,
++      "delta_s": 4.081837339242611e-07
++    },
++    {
++      "index": 89,
++      "requested_s": 19.55572468947252,
++      "canonical_s": 19.55572509765625,
++      "delta_s": 4.081837303715474e-07
++    },
++    {
++      "index": 90,
++      "requested_s": 19.055724689472523,
++      "canonical_s": 19.05572509765625,
++      "delta_s": 4.0818372681883375e-07
++    },
++    {
++      "index": 91,
++      "requested_s": 18.555724689472527,
++      "canonical_s": 18.55572509765625,
++      "delta_s": 4.0818372326612007e-07
++    },
++    {
++      "index": 92,
++      "requested_s": 18.05572468947253,
++      "canonical_s": 18.05572509765625,
++      "delta_s": 4.081837197134064e-07
++    },
++    {
++      "index": 93,
++      "requested_s": 17.555724689472534,
++      "canonical_s": 17.55572509765625,
++      "delta_s": 4.081837161606927e-07
++    },
++    {
++      "index": 94,
++      "requested_s": 17.055724689472537,
++      "canonical_s": 17.05572509765625,
++      "delta_s": 4.0818371260797903e-07
++    },
++    {
++      "index": 95,
++      "requested_s": 16.55572468947254,
++      "canonical_s": 16.55572509765625,
++      "delta_s": 4.0818370905526535e-07
++    },
++    {
++      "index": 96,
++      "requested_s": 16.055724689472544,
++      "canonical_s": 16.05572509765625,
++      "delta_s": 4.081837055025517e-07
++    },
++    {
++      "index": 97,
++      "requested_s": 15.555724689472546,
++      "canonical_s": 15.55572509765625,
++      "delta_s": 4.0818370372619484e-07
++    },
++    {
++      "index": 98,
++      "requested_s": 15.055724689472548,
++      "canonical_s": 15.05572509765625,
++      "delta_s": 4.08183701949838e-07
++    },
++    {
++      "index": 99,
++      "requested_s": 14.55572468947255,
++      "canonical_s": 14.55572509765625,
++      "delta_s": 4.0818370017348116e-07
++    },
++    {
++      "index": 100,
++      "requested_s": 14.055724689472552,
++      "canonical_s": 14.05572509765625,
++      "delta_s": 4.081836983971243e-07
++    },
++    {
++      "index": 101,
++      "requested_s": 13.555724689472553,
++      "canonical_s": 13.55572509765625,
++      "delta_s": 4.081836966207675e-07
++    },
++    {
++      "index": 102,
++      "requested_s": 13.055724689472555,
++      "canonical_s": 13.05572509765625,
++      "delta_s": 4.0818369484441064e-07
++    },
++    {
++      "index": 103,
++      "requested_s": 12.555724689472557,
++      "canonical_s": 12.55572509765625,
++      "delta_s": 4.081836930680538e-07
++    },
++    {
++      "index": 104,
++      "requested_s": 12.055724689472559,
++      "canonical_s": 12.05572509765625,
++      "delta_s": 4.0818369129169696e-07
++    },
++    {
++      "index": 105,
++      "requested_s": 11.55572468947256,
++      "canonical_s": 11.55572509765625,
++      "delta_s": 4.081836895153401e-07
++    },
++    {
++      "index": 106,
++      "requested_s": 11.055724689472562,
++      "canonical_s": 11.05572509765625,
++      "delta_s": 4.081836877389833e-07
++    },
++    {
++      "index": 107,
++      "requested_s": 10.555724689472564,
++      "canonical_s": 10.55572509765625,
++      "delta_s": 4.0818368596262644e-07
++    },
++    {
++      "index": 108,
++      "requested_s": 10.055724689472566,
++      "canonical_s": 10.05572509765625,
++      "delta_s": 4.081836841862696e-07
++    },
++    {
++      "index": 109,
++      "requested_s": 9.555724689472568,
++      "canonical_s": 9.55572509765625,
++      "delta_s": 4.0818368240991276e-07
++    },
++    {
++      "index": 110,
++      "requested_s": 9.05572468947257,
++      "canonical_s": 9.05572509765625,
++      "delta_s": 4.081836806335559e-07
++    },
++    {
++      "index": 111,
++      "requested_s": 8.555724689472571,
++      "canonical_s": 8.55572509765625,
++      "delta_s": 4.081836788571991e-07
++    },
++    {
++      "index": 112,
++      "requested_s": 8.055724689472573,
++      "canonical_s": 8.05572509765625,
++      "delta_s": 4.0818367708084224e-07
++    },
++    {
++      "index": 113,
++      "requested_s": 7.555724689472575,
++      "canonical_s": 7.555724620819092,
++      "delta_s": -6.86534828986396e-08
++    },
++    {
++      "index": 114,
++      "requested_s": 7.0557246894725765,
++      "canonical_s": 7.055724620819092,
++      "delta_s": -6.865348467499643e-08
++    },
++    {
++      "index": 115,
++      "requested_s": 6.555724689472578,
++      "canonical_s": 6.555724620819092,
++      "delta_s": -6.865348645135327e-08
++    },
++    {
++      "index": 116,
++      "requested_s": 6.05572468947258,
++      "canonical_s": 6.055724620819092,
++      "delta_s": -6.865348822771011e-08
++    },
++    {
++      "index": 117,
++      "requested_s": 5.555724689472582,
++      "canonical_s": 5.555724620819092,
++      "delta_s": -6.865349000406695e-08
++    },
++    {
++      "index": 118,
++      "requested_s": 5.055724689472584,
++      "canonical_s": 5.055724620819092,
++      "delta_s": -6.865349178042379e-08
++    },
++    {
++      "index": 119,
++      "requested_s": 4.555724689472585,
++      "canonical_s": 4.555724620819092,
++      "delta_s": -6.865349355678063e-08
++    },
++    {
++      "index": 120,
++      "requested_s": 4.055724689472587,
++      "canonical_s": 4.055724620819092,
++      "delta_s": -6.865349533313747e-08
++    },
++    {
++      "index": 121,
++      "requested_s": 3.5557246894725894,
++      "canonical_s": 3.555724620819092,
++      "delta_s": -6.865349755358352e-08
++    },
++    {
++      "index": 122,
++      "requested_s": 3.0557246894725916,
++      "canonical_s": 3.055724620819092,
++      "delta_s": -6.865349977402957e-08
++    },
++    {
++      "index": 123,
++      "requested_s": 2.555724689472594,
++      "canonical_s": 2.555724620819092,
++      "delta_s": -6.865350199447562e-08
++    }
++  ],
++  "map": "Town02",
++  "turn": "RIGHT",
++  "approved_corridor": [
++    [
++      4,
++      -1,
++      -1
++    ],
++    [
++      232,
++      -1,
++      188
++    ],
++    [
++      8,
++      1,
++      -1
++    ]
++  ],
++  "endpoint_address": [
++    8,
++    1,
++    2.555724620819092
++  ],
++  "xodr_sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
++  "status": "LOCAL_MAP_GEOMETRY_ONLY_ACTUAL_NOT_RUN",
++  "source": "results/analysis/2026-10-12-m4-system-integration/resume-82/package/_references/Town02.xodr",
++  "signal_binding": "REQUIRES_STATIC_LAMP_AND_STOP_GEOMETRY_BEFORE_ACTUAL"
++}--- /dev/null
++++ current/tests/test_scenario_turns.py
+@@ -0,0 +1,300 @@
++"""P1D: saved map geometry + synthetic sensor/Bus/World, never actual driving."""
++from dataclasses import asdict, replace
++import copy
++import json
++import math
++from pathlib import Path
++from types import SimpleNamespace as NS
++import unittest
++from unittest.mock import patch
++
++from autonomy.scenario_turns import PreparedTurnPlan, load_turn_plan, SCHEMA
++from autonomy.scenario_endpoint import PROFILE as ENDPOINT
++from autonomy.scenario_signal import PreparedSignalPlan, PROFILE as SIGNAL, SignalInput, RouteSignalProducer
++from autonomy.adapters.scenario_bridge import create_prepared_turn_bridge
++from autonomy.adapters.scenario_endpoint_runtime import create_prepared_endpoint_session, prepared_endpoint_sensors
++from autonomy.m3_urban_ego import project_static
++from autonomy.types import Point, Signal, Source
++from autonomy.m3_raw import FrontRgbPacket
++from autonomy.ros2_contract import ScenarioTurnRequest, encode_scenario_request, decode_scenario_request
++import test_scenario_prepared_endpoint as old
++import test_scenario_signal as sig
++
++ROOT=Path(__file__).resolve().parents[1]
++
++
++def make_plan(direction='LEFT', signals=False):
++    profile='remote_prepared_'+direction.lower()+'_v1'
++    file='config/m3_urban_town02_candidate.json' if direction=='LEFT' else 'config/scenarios/p1d_right_town02_candidate.json'
++    d=json.loads((ROOT/file).read_bytes());last=d['route'][-1]
++    # Fixture monitor only, NOT a claimed current map spawn or a live proposal.
++    monitor={**last,'x_m':last['x_m']+30*math.cos(last['yaw_rad']),'y_m':last['y_m']+30*math.sin(last['yaw_rad'])}
++    p=load_turn_plan(ROOT,profile=profile,stationary_actor=monitor)
++    if not signals:return p
++    oldsignal=sig.make_plan();bindings=[]
++    for ident,stop_s,activate in [('fixture-A',4.4,0.),('fixture-B',p.route.length-8.,p.route.length-18.)]:
++        stop=p.route.at(stop_s);q=project_static(p.route,stop);row=d['route'][q.segment];lamp=p.route.at(stop_s+6.)
++        bindings.append(dict(identity=ident,activate_s=activate,stop_s=stop_s,target=dict(
++            road=row['road_id'],lane=row['lane_id'],stop_world=[stop.x_m,-stop.y_m,stop.z_m],
++            lamp_world_points=[[lamp.x_m+dx,-lamp.y_m+dy,z] for dx in (-.3,.3) for dy in (-.3,.3) for z in (2.8,4.)])))
++    signal=PreparedSignalPlan(profile=SIGNAL,route=p.route,route_points=d['route'],bindings=bindings,
++        camera=oldsignal.camera,policy=oldsignal.policy,front_m=2.45)
++    return load_turn_plan(ROOT,profile=profile,stationary_actor=monitor,signal_plan=signal)
++
++
++def sample(plan,e,c,color):
++    camera=plan.camera;data=bytearray(camera.spec.width*camera.spec.height*4)
++    front=plan.front(e.ego).s
++    active=next((g for g in plan.geometry if g.activate_s<=front<=g.stop_s+.5),None)
++    roi=plan.roi(active,e.ego) if active else None
++    pixel={Signal.RED:bytes((0,0,255,255)),Signal.GREEN:bytes((0,255,0,255)),Signal.UNKNOWN:bytes(4)}[color]
++    if roi:
++        for y in range(roi[1],roi[3]):
++            for x in range(roi[0],roi[2]):data[4*(y*camera.spec.width+x):4*(y*camera.spec.width+x)+4]=pixel
++    rgb=FrontRgbPacket(camera.sensor_id,camera.reference,replace(e.ego.stamp,source=Source.SENSOR),0.,
++        camera.spec.width,camera.spec.height,camera.spec.horizontal_fov_deg,'BGRA8',bytes(data))
++    return RouteSignalProducer(plan).observe(rgb,e,c)
++
++
++class TurnRig:
++    def __init__(self,direction='LEFT',signals=False):
++        self.plan=make_plan(direction,signals);self.color=Signal.RED;self.bad_pose=False;self.bad_lane=False
++        self.current_progress=0.
++        real_peer=old.ScenarioDdsPeer
++        def session(**kw):
++            raw=kw['world']._world
++            def yaw(actor):
++                if actor is raw.lead:return self.plan.prepared.stationary_actor['yaw_rad']
++                p=project_static(self.plan.route,Point(actor.x,-actor.y))
++                return self.plan.document['route'][p.segment]['yaw_rad']
++            for actor in (raw.ego,raw.lead):
++                def pose(a=actor):
++                    t=old.transform(a.x,a.y);angle=yaw(a);t.rotation.yaw=-math.degrees(angle)
++                    t.get_forward_vector=lambda:NS(x=math.cos(angle),y=-math.sin(angle),z=0.)
++                    return t
++                actor.get_transform=pose
++                def vertices(t):
++                    a=math.radians(t.rotation.yaw);c,s=math.cos(a),math.sin(a)
++                    return [NS(x=t.location.x+c*x-s*y,y=t.location.y+s*x+c*y,z=z)
++                        for x in (-2.,2.) for y in (-.8,.8) for z in (0.,1.)]
++                actor.bounding_box.get_world_vertices=vertices
++            def waypoint(v,**opts):
++                p=project_static(self.plan.route,Point(v.x,-v.y));row=self.plan.document['route'][p.segment]
++                return NS(road_id=999 if self.bad_lane else row['road_id'],lane_id=row['lane_id'],junction_id=row['junction_id'],
++                    is_junction=row['is_junction'],lane_width=row['lane_width_m'])
++            raw.get_map=lambda:NS(name='Town02',get_waypoint=waypoint)
++            factory=kw['sensor_factory'];lease=factory(None,None,None);read=lease.read
++            if self.plan.signal_plan is not None:
++                factory.signal_plan=lease.signal_plan=self.plan.signal_plan;lease.signal_input=None
++            def measured(clock,**opts):
++                e,l,d=read(clock,**opts)
++                if e.status=='READY':
++                    p=project_static(self.plan.route,e.ego.position)
++                    e=replace(e,ego=replace(e.ego,yaw_rad=math.remainder(self.plan.document['route'][p.segment]['yaw_rad'],2*math.pi)))
++                    if self.bad_pose:e=replace(e,ego=replace(e.ego,stamp=replace(e.ego.stamp,frame=clock.frame-1)))
++                    if self.plan.signal_plan is not None:
++                        lease.signal_input=SignalInput(SIGNAL,self.plan.signal_plan.sha256,sample(self.plan.signal_plan,e,clock,self.color))
++                return e,l,d
++            lease.read=measured
++            kw['profile']=self.plan.profile
++            return create_prepared_endpoint_session(**kw,turn_plan=self.plan,signal_plan=self.plan.signal_plan)
++        with patch.object(old,'load_prepared_endpoint',lambda *a,**k:self.plan.prepared),\
++             patch.object(old,'load_prepared_endpoint_bridge',lambda *a,**k:create_prepared_turn_bridge(self.plan)),\
++             patch.object(old,'ScenarioDdsPeer',lambda *a,**k:real_peer(*a,**k,turn_plan=self.plan,signal_plan=self.plan.signal_plan)),\
++             patch.object(old,'create_prepared_endpoint_session',session):
++            self.r=old.Rig.__new__(old.Rig)
++            try:old.Rig.__init__(self.r)
++            except BaseException:
++                if hasattr(self.r,'loop'):self.r.close()
++                elif hasattr(self.r,'world'):
++                    self.r.world.close();self.r.tmp.cleanup()
++                raise
++        self.targets=[]
++        controller=self.r.core.endpoint.core.follow.controller;step=controller.step
++        def traced(ego,target,dt):
++            self.targets.append(target)
++            return step(ego,target,dt)
++        controller.step=traced
++
++    def position(self,s,speed=0.,gt_speed=None):
++        self.r.position(s,speed,gt_speed)
++        # Injection may jump many simulated metres. Seed only the GT test hint;
++        # normal pose/projection/steering are still production functions.
++        self.r.boundary._gt_hint=project_static(self.plan.route,self.plan.route.at(s)).segment
++
++    def close(self):self.r.close()
++
++
++class TurnsTests(unittest.TestCase):
++    def test_both_saved_routes_through_remote_curve_steer_endpoint_readback(self):
++        for direction in ('LEFT','RIGHT'):
++            with self.subTest(direction=direction):
++                rig=TurnRig(direction);r=rig.r
++                try:
++                    rig.position(0.);self.assertGreater(r.cycle().throttle,0.)
++                    junction=[i for i,p in enumerate(rig.plan.document['route']) if p['is_junction']]
++                    s=rig.plan.route.cumulative[junction[len(junction)//2]]
++                    rig.position(s,2.);command=r.cycle()
++                    self.assertGreater(command.steer*(1 if direction=='LEFT' else -1),0.)
++                    detail=r.core.endpoint.core.follow.world
++                    self.assertEqual(Source.DERIVED,detail.ego.stamp.source)
++                    self.assertIn('curvature_limit',rig.targets[-1].reasons)
++                    self.assertLess(rig.plan.proof(detail.ego,r.now().__class__(detail.ego.stamp.timestamp_s,detail.ego.stamp.frame))['curve_cap_mps'],20/3.6)
++                    self.assertEqual(2,r.boundary.normal_confirmations)
++                    rig.position(rig.plan.route.length-.2)
++                    for _ in range(21):r.cycle()
++                    self.assertTrue(r.boundary.normal_stop_candidate(),r.boundary.endpoint_completion.last)
++                    n=r.boundary.normal_requests
++                    self.assertEqual(n,r.boundary.normal_confirmations)
++                    self.assertEqual(n*3,len(r.phase.link.records))
++                    self.assertEqual(r.core.endpoint.step_counts,r.peer.tracker.consumed)
++                    self.assertTrue(all(x==1 for x in r.core.endpoint.step_counts.values()))
++                    self.assertEqual(n,len(rig.targets))
++                    self.assertFalse(r.pg.fault.is_set(),r.pg.reason)
++                    r.loop.step();self.assertIsNone(r.loop.termination.result)
++                    r.world.tick();r.loop.step()
++                    self.assertEqual('ENDPOINT_STOP_CANDIDATE',r.loop.termination.result['status'])
++                    self.assertTrue(r.loop.termination.result['brake_confirmed'])
++                    self.assertEqual(n,r.boundary.normal_requests)
++                    print(json.dumps(dict(scope='OFFLINE_DOUBLE_NOT_ACTUAL',direction=direction,
++                        requests=n,steps=sum(r.core.endpoint.step_counts.values()),consumes=sum(r.peer.tracker.consumed.values()),
++                        readbacks=r.boundary.normal_confirmations,acks=len(r.phase.link.records),
++                        endpoint=r.boundary.endpoint_completion.last,termination=r.loop.termination.result['status'])))
++                finally:rig.close()
++                self.assertTrue(r.lease.closed);self.assertEqual(1,r.worker_stops)
++
++    def test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit(self):
++        for direction in ('LEFT','RIGHT'):
++            with self.subTest(direction=direction):
++                rig=TurnRig(direction,signals=True);r=rig.r;sp=rig.plan.signal_plan
++                try:
++                    rig.position(0.);red=r.cycle();self.assertEqual((0.,1.),(red.throttle,red.brake))
++                    self.assertFalse(r.boundary.normal_stop_candidate())
++                    rig.color=Signal.GREEN
++                    self.assertEqual(1.,r.cycle().brake)
++                    self.assertGreater(r.cycle().throttle,0.)
++                    for g in sp.geometry:
++                        if g is sp.geometry[1]:
++                            j=[i for i,p in enumerate(rig.plan.document['route']) if p['is_junction']]
++                            rig.position(rig.plan.route.cumulative[j[len(j)//2]],2.)
++                            r.cycle();self.assertIn('curvature_limit',rig.targets[-1].reasons)
++                        rig.position(g.stop_s-sp.front_m-.1)
++                        if g is sp.geometry[1]:
++                            rig.color=Signal.RED;r.cycle()
++                            self.assertEqual(0.,rig.targets[-1].speed_mps)
++                            self.assertFalse(r.boundary.normal_stop_candidate())
++                            rig.color=Signal.GREEN
++                        r.cycle();r.cycle()
++                        rig.position(g.stop_s-sp.front_m+.1);r.cycle()
++                    self.assertEqual(2,r.core.endpoint.core.signal_owner.manager.index)
++                    rig.position(rig.plan.route.length-.2)
++                    for _ in range(21):r.cycle()
++                    self.assertTrue(r.boundary.normal_stop_candidate(),r.boundary.endpoint_completion.last)
++                finally:rig.close()
++
++    def test_route_direction_discontinuity_lane_and_pose_rejected(self):
++        p=make_plan();d=p.document
++        for mutate in (lambda x:x.update(turn='RIGHT'),lambda x:x['route'][5].update(x_m=999.),
++                       lambda x:x['route'][5].update(lane_id=0),lambda x:x['route'][5].update(junction_id=99)):
++            bad=copy.deepcopy(d);mutate(bad)
++            with self.assertRaises(ValueError):PreparedTurnPlan(profile=p.profile,document=bad,
++                stationary_actor=p.prepared.stationary_actor,vehicle_config=p.prepared.config)
++        rig=TurnRig()
++        try:
++            rig.bad_pose=True;rig.r.loop.step()
++            self.assertTrue(rig.r.pg.fault.is_set());self.assertEqual({},rig.r.core.endpoint.step_counts)
++            self.assertEqual(0,rig.r.boundary.normal_requests)
++        finally:rig.close()
++
++    def test_wrong_binding_schema_and_reply_steer_cannot_be_consumed(self):
++        rig=TurnRig();r=rig.r
++        try:
++            rig.position(0.)
++            e,l,d=r.lease.read(r.now())
++            req=ScenarioTurnRequest(r.binding,'test-request',r.now(),e,None,rig.plan.prepared.binding,None,rig.plan.binding)
++            wire=encode_scenario_request(req);self.assertEqual(SCHEMA,json.loads(wire)['schema'])
++            self.assertEqual(req,decode_scenario_request(wire,r.binding))
++            for changed in (replace(req.turns,coordinates='CARLA'),replace(req.turns,route_sha256='0'*64)):
++                with self.assertRaises(ValueError):encode_scenario_request(replace(req,turns=changed))
++            bad=json.loads(wire);bad['schema']='autonomy.scenario.prepared_endpoint.v1'
++            with self.assertRaises(ValueError):decode_scenario_request(json.dumps(bad),r.binding)
++            r.cycle()
++            j=next(i for i,p in enumerate(rig.plan.document['route']) if p['is_junction'])
++            rig.position(rig.plan.route.cumulative[j+8],2.)
++            controller=r.core.endpoint.core.follow.controller;step=controller.step
++            controller.step=lambda *a,**k:replace(step(*a,**k),steer=-1.)
++            before=len(r.peer.tracker.consumed);r.loop.step()
++            self.assertTrue(r.pg.fault.is_set());self.assertEqual(before,len(r.peer.tracker.consumed))
++            self.assertEqual(1,r.boundary.normal_requests)
++        finally:rig.close()
++
++    def test_body_lane_unknown_and_corridor_veto(self):
++        for kind in ('lane','margin','heading'):
++            with self.subTest(kind=kind):
++                rig=TurnRig();r=rig.r
++                try:
++                    rig.position(0.);r.cycle()
++                    if kind=='lane':rig.bad_lane=True
++                    elif kind=='margin':r.raw.ego.y+=3.
++                    else:
++                        read=r.lease.read
++                        def wrong(c,**kw):
++                            e,l,d=read(c,**kw);return replace(e,ego=replace(e.ego,yaw_rad=e.ego.yaw_rad+1.)),l,d
++                        r.lease.read=wrong
++                    r.loop.step();self.assertTrue(r.pg.fault.is_set())
++                    self.assertEqual(1,r.boundary.normal_requests)
++                finally:rig.close()
++
++    def test_signal_unknown_and_missing_readback_never_endpoint_success(self):
++        rig=TurnRig(signals=True);r=rig.r
++        try:
++            rig.position(0.);rig.color=Signal.UNKNOWN
++            self.assertEqual(1.,r.cycle().brake);self.assertFalse(r.boundary.normal_stop_candidate())
++            rig.color=Signal.GREEN;r.cycle();r.loop.step()
++            self.assertIsNotNone(r.boundary.endpoint_pending)
++            self.assertFalse(r.boundary.normal_stop_candidate())
++            self.assertEqual(2,r.boundary.normal_confirmations)
++        finally:rig.close()
++
++    def test_sensor_factory_uses_exact_turn_route_and_no_actual_enable(self):
++        p=make_plan()
++        with patch('autonomy.adapters.scenario_sensors.BorrowedSensorLease') as lease:
++            factory=prepared_endpoint_sensors(profile=p.profile,root=ROOT,session_id='offline-only',carla_api=old.API,
++                backend=object(),turn_plan=p)
++            lease.assert_not_called();factory(object(),object(),Path('.'))
++            self.assertIs(p.prepared,lease.call_args.kwargs['prepared_route'])
++        self.assertFalse(p.prepared.config['actual_enabled'])
++        from autonomy.adapters.scenario_live3_authority import LIVE_PROFILES
++        self.assertNotIn(p.profile,LIVE_PROFILES)
++        from autonomy.adapters.scenario_bridge import ScenarioCoreBridge
++        with self.assertRaisesRegex(ValueError,'TURN_CORE_OPT_IN'):
++            ScenarioCoreBridge(p.route,wheelbase_m=2.8,max_steer_rad=1.2,
++                requested_speed_mps=20/3.6,prepared_route=p.prepared)
++
++    def test_foreign_turn_identity_before_core_step_and_curved_lead_rejected(self):
++        rig=TurnRig();r=rig.r
++        try:
++            e,_,_=r.lease.read(r.now())
++            bad=replace(rig.plan.binding,profile='remote_prepared_right_v1')
++            req=ScenarioTurnRequest(r.binding,'foreign-turn',r.now(),e,None,rig.plan.prepared.binding,None,bad)
++            with self.assertRaisesRegex(ValueError,'TURN_CORE_PLAN_MISMATCH'):
++                r.core.endpoint.handle(encode_scenario_request(req))
++            self.assertEqual({},r.core.endpoint.step_counts)
++            selection=old.bridge_fixture.ScenarioBridgeTests().inputs(r.now().frame,1.,8.)[1]
++            with self.assertRaises(ValueError):encode_scenario_request(replace(req,selection=selection,turns=rig.plan.binding))
++            from autonomy.m3_urban import straight_lead_guard
++            self.assertEqual('CURVED_LEAD_METRICS_NOT_VALIDATED',straight_lead_guard(selection.observation,rig.plan.yaw_change))
++        finally:rig.close()
++
++    def test_expected_rgb_signal_identity_supervised_independently_of_gt_color(self):
++        rig=TurnRig(signals=True);r=rig.r
++        try:
++            r.raw.ego.is_at_traffic_light=lambda:True
++            r.raw.ego.get_traffic_light=lambda:NS(get_opendrive_id=lambda:'fixture-A')
++            rig.position(0.);r.cycle();self.assertEqual(1,r.boundary.normal_confirmations)
++            r.raw.ego.get_traffic_light=lambda:NS(get_opendrive_id=lambda:'unbound-light')
++            r.loop.step();self.assertTrue(r.pg.fault.is_set());self.assertEqual(1,r.boundary.normal_requests)
++        finally:rig.close()
++
++
++if __name__=='__main__':unittest.main()

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "results\analysis\2026-11-10-f01-low-confidence-filter\replay-historical.py", line 64, in run
+    producer=ClearanceProducer(plan,req.binding,camera,DepthCorridor(plan.config,cal))
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\restart_depth.py", line 36, in __init__
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

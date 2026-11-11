@@ -1,0 +1,3309 @@
+[
+  {
+    "case": "test_scenario_conflict_stop.ConflictLivePathTests.test_five_requests_three_new_risks_remote_stop_apply_readback_no_override",
+    "actual": "NOT_RUN",
+    "terminal": {
+      "reason": "CONFLICT_STOP_COMPLETE",
+      "clock": {
+        "timestamp_s": 10.3,
+        "frame": 206
+      },
+      "follow_active_start": {
+        "timestamp_s": 10.05,
+        "frame": 201
+      },
+      "elapsed_follow_s": 0.25,
+      "brake_confirmed": true,
+      "error": null,
+      "status": "CONFLICT_STOP_COMPLETE",
+      "confirmed_constraints": {
+        "1": {
+          "base_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 2.7777777777777777,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.05,
+              "frame": 201,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "CONFLICT_RISK_STOP"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.05,
+              "frame": 201,
+              "valid": true
+            }
+          },
+          "reason": "CONFLICT_RISK_STOP",
+          "config_sha256": "06630a3afefc351bfe42dfe9f9ac01ed2b77f044f7a8c901b3705796e4d52248",
+          "measurement_frame": 201,
+          "measurement_timestamp_s": 10.05,
+          "new_measurement": true,
+          "reused": false,
+          "status": "RISK",
+          "source": "SENSOR",
+          "actual_ready": false
+        },
+        "2": {
+          "base_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 2.7777777777777777,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.1,
+              "frame": 202,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "CONFLICT_RISK_STOP"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.1,
+              "frame": 202,
+              "valid": true
+            }
+          },
+          "reason": "CONFLICT_RISK_STOP",
+          "config_sha256": "06630a3afefc351bfe42dfe9f9ac01ed2b77f044f7a8c901b3705796e4d52248",
+          "measurement_frame": 201,
+          "measurement_timestamp_s": 10.05,
+          "new_measurement": false,
+          "reused": true,
+          "status": "RISK",
+          "source": "SENSOR",
+          "actual_ready": false
+        },
+        "3": {
+          "base_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 2.7777777777777777,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.15,
+              "frame": 203,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "CONFLICT_RISK_STOP"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.15,
+              "frame": 203,
+              "valid": true
+            }
+          },
+          "reason": "CONFLICT_RISK_STOP",
+          "config_sha256": "06630a3afefc351bfe42dfe9f9ac01ed2b77f044f7a8c901b3705796e4d52248",
+          "measurement_frame": 203,
+          "measurement_timestamp_s": 10.15,
+          "new_measurement": true,
+          "reused": false,
+          "status": "RISK",
+          "source": "SENSOR",
+          "actual_ready": false
+        },
+        "4": {
+          "base_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 2.7777777777777777,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.200000000000001,
+              "frame": 204,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "CONFLICT_RISK_STOP"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.200000000000001,
+              "frame": 204,
+              "valid": true
+            }
+          },
+          "reason": "CONFLICT_RISK_STOP",
+          "config_sha256": "06630a3afefc351bfe42dfe9f9ac01ed2b77f044f7a8c901b3705796e4d52248",
+          "measurement_frame": 203,
+          "measurement_timestamp_s": 10.15,
+          "new_measurement": false,
+          "reused": true,
+          "status": "RISK",
+          "source": "SENSOR",
+          "actual_ready": false
+        },
+        "5": {
+          "base_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 2.7777777777777777,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.25,
+              "frame": 205,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 132.50137421314108,
+              "y_m": -105.4467163092199,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "CONFLICT_RISK_STOP"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.25,
+              "frame": 205,
+              "valid": true
+            }
+          },
+          "reason": "CONFLICT_RISK_STOP",
+          "config_sha256": "06630a3afefc351bfe42dfe9f9ac01ed2b77f044f7a8c901b3705796e4d52248",
+          "measurement_frame": 205,
+          "measurement_timestamp_s": 10.25,
+          "new_measurement": true,
+          "reused": false,
+          "status": "RISK",
+          "source": "SENSOR",
+          "actual_ready": false
+        }
+      },
+      "follow": "NOT_RUN",
+      "meaning": "Command readback only; not physical stop or cleanup success",
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "abort_s": null,
+        "deadline": 0.261,
+        "reason": "CONFLICT_STOP_COMPLETE",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 10.3,
+          "frame": 206
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 10.3,
+            "frame": 206,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 10.3,
+            "frame": 206
+          },
+          "readback_clock": {
+            "timestamp_s": 10.35,
+            "frame": 207
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "FINALIZATION:CONFLICT_STOP_COMPLETE",
+          "matched": true
+        },
+        "kind": "TERMINAL",
+        "stop_s": 0.06100000000000001,
+        "confirmed_s": 0.06600000000000002
+      }
+    },
+    "phase": [
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0,
+        "deadline": null,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "STARTUP_PREPARE_BUDGET_STARTED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "SENSOR_CREATION_START",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.001
+      },
+      {
+        "event": "SENSOR_CREATION_RETURN",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.001
+      },
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "DIAGNOSTIC_BOOTSTRAP_TICK",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "category": "SENSOR_PREPARATION",
+        "count": 1
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "kind": "BOOTSTRAP"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.001
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.006,
+        "returned_frame": 199
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.001,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "returned_frame": 199
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.006
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "readback_frame": 199
+      },
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "DIAGNOSTIC_BOOTSTRAP_TICK",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "category": "SENSOR_PREPARATION",
+        "count": 2
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "kind": "BOOTSTRAP"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.006
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.011,
+        "returned_frame": 200
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.006,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "returned_frame": 200
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.011
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 580.0,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "readback_frame": 200
+      },
+      {
+        "event": "FUNCTIONAL_STARTUP_READY",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.011
+      },
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "DIAGNOSTIC_BOOTSTRAP_TICK",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "category": "SENSOR_PREPARATION",
+        "count": 3
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "kind": "BOOTSTRAP"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.011
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.016,
+        "returned_frame": 201
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.011,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "returned_frame": 201
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.016,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.016
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.016,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "readback_frame": 201
+      },
+      {
+        "event": "PREPARE_BUDGET_STARTED",
+        "stage": "PREPARE_VERIFY",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.016,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "PREPARE_STARTED",
+        "stage": "PREPARE",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "",
+        "local_s": 0.016,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "ACK_PARK",
+        "stage": "PREPARE",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "",
+        "local_s": 0.017,
+        "deadline": 2.011,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "REQUEST_STARTED",
+        "stage": "REQUEST",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.017,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "ACK_BEGIN",
+        "stage": "REQUEST",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.018000000000000002,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "CONSUMED_PROPOSAL",
+        "stage": "PROPOSAL",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "APPLY_AUTHORIZED",
+        "stage": "APPLY_IN_FLIGHT",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "APPLY_RETURNED_TICK_AVAILABLE",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202,
+        "kind": "NORMAL"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202,
+        "observed_s": 0.019000000000000003
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202,
+        "observed_s": 0.024000000000000004,
+        "returned_frame": 202
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.019000000000000003,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202,
+        "returned_frame": 202
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "READBACK",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.024000000000000004,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202,
+        "observed_s": 0.024000000000000004
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "READBACK",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.024000000000000004,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202,
+        "readback_frame": 202
+      },
+      {
+        "event": "ACK_END",
+        "stage": "READBACK",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.025000000000000005,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "CYCLE_COMPLETE",
+        "stage": "COMPLETE",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.025000000000000005,
+        "deadline": 0.21700000000000003,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "PREPARE_BUDGET_STARTED",
+        "stage": "PREPARE_VERIFY",
+        "epoch": 1,
+        "frame": 201,
+        "request_id": "request-1",
+        "local_s": 0.025000000000000005,
+        "deadline": 2.025,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 202
+      },
+      {
+        "event": "PREPARE_STARTED",
+        "stage": "PREPARE",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "",
+        "local_s": 0.025000000000000005,
+        "deadline": 2.025,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "ACK_PARK",
+        "stage": "PREPARE",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "",
+        "local_s": 0.026000000000000006,
+        "deadline": 2.025,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "REQUEST_STARTED",
+        "stage": "REQUEST",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.026000000000000006,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "ACK_BEGIN",
+        "stage": "REQUEST",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.027000000000000007,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "CONSUMED_PROPOSAL",
+        "stage": "PROPOSAL",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "APPLY_AUTHORIZED",
+        "stage": "APPLY_IN_FLIGHT",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "APPLY_RETURNED_TICK_AVAILABLE",
+        "stage": "APPLIED",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203,
+        "kind": "NORMAL"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203,
+        "observed_s": 0.028000000000000008
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203,
+        "observed_s": 0.03300000000000001,
+        "returned_frame": 203
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.028000000000000008,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203,
+        "returned_frame": 203
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "READBACK",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.03300000000000001,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203,
+        "observed_s": 0.03300000000000001
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "READBACK",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.03300000000000001,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203,
+        "readback_frame": 203
+      },
+      {
+        "event": "ACK_END",
+        "stage": "READBACK",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.03400000000000001,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "CYCLE_COMPLETE",
+        "stage": "COMPLETE",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.03400000000000001,
+        "deadline": 0.226,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "PREPARE_BUDGET_STARTED",
+        "stage": "PREPARE_VERIFY",
+        "epoch": 2,
+        "frame": 202,
+        "request_id": "request-2",
+        "local_s": 0.03400000000000001,
+        "deadline": 2.034,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 203
+      },
+      {
+        "event": "PREPARE_STARTED",
+        "stage": "PREPARE",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "",
+        "local_s": 0.03400000000000001,
+        "deadline": 2.034,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "ACK_PARK",
+        "stage": "PREPARE",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "",
+        "local_s": 0.03500000000000001,
+        "deadline": 2.034,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "REQUEST_STARTED",
+        "stage": "REQUEST",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03500000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "ACK_BEGIN",
+        "stage": "REQUEST",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03600000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "CONSUMED_PROPOSAL",
+        "stage": "PROPOSAL",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "APPLY_AUTHORIZED",
+        "stage": "APPLY_IN_FLIGHT",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "APPLY_RETURNED_TICK_AVAILABLE",
+        "stage": "APPLIED",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204,
+        "kind": "NORMAL"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204,
+        "observed_s": 0.03700000000000001
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204,
+        "observed_s": 0.04200000000000001,
+        "returned_frame": 204
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.03700000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204,
+        "returned_frame": 204
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "READBACK",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.04200000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204,
+        "observed_s": 0.04200000000000001
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "READBACK",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.04200000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204,
+        "readback_frame": 204
+      },
+      {
+        "event": "ACK_END",
+        "stage": "READBACK",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.04300000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "CYCLE_COMPLETE",
+        "stage": "COMPLETE",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.04300000000000001,
+        "deadline": 0.23500000000000001,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "PREPARE_BUDGET_STARTED",
+        "stage": "PREPARE_VERIFY",
+        "epoch": 3,
+        "frame": 203,
+        "request_id": "request-3",
+        "local_s": 0.04300000000000001,
+        "deadline": 2.043,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 204
+      },
+      {
+        "event": "PREPARE_STARTED",
+        "stage": "PREPARE",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "",
+        "local_s": 0.04300000000000001,
+        "deadline": 2.043,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "ACK_PARK",
+        "stage": "PREPARE",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "",
+        "local_s": 0.04400000000000001,
+        "deadline": 2.043,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "REQUEST_STARTED",
+        "stage": "REQUEST",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04400000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "ACK_BEGIN",
+        "stage": "REQUEST",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04500000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "CONSUMED_PROPOSAL",
+        "stage": "PROPOSAL",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "APPLY_AUTHORIZED",
+        "stage": "APPLY_IN_FLIGHT",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "APPLY_RETURNED_TICK_AVAILABLE",
+        "stage": "APPLIED",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205,
+        "kind": "NORMAL"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205,
+        "observed_s": 0.04600000000000001
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205,
+        "observed_s": 0.05100000000000001,
+        "returned_frame": 205
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.04600000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205,
+        "returned_frame": 205
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "READBACK",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.05100000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205,
+        "observed_s": 0.05100000000000001
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "READBACK",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.05100000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205,
+        "readback_frame": 205
+      },
+      {
+        "event": "ACK_END",
+        "stage": "READBACK",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.05200000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "CYCLE_COMPLETE",
+        "stage": "COMPLETE",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.05200000000000001,
+        "deadline": 0.24400000000000002,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "PREPARE_BUDGET_STARTED",
+        "stage": "PREPARE_VERIFY",
+        "epoch": 4,
+        "frame": 204,
+        "request_id": "request-4",
+        "local_s": 0.05200000000000001,
+        "deadline": 2.052,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 205
+      },
+      {
+        "event": "PREPARE_STARTED",
+        "stage": "PREPARE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "",
+        "local_s": 0.05200000000000001,
+        "deadline": 2.052,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "ACK_PARK",
+        "stage": "PREPARE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "",
+        "local_s": 0.05300000000000001,
+        "deadline": 2.052,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "REQUEST_STARTED",
+        "stage": "REQUEST",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.05300000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "ACK_BEGIN",
+        "stage": "REQUEST",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.05400000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "CONSUMED_PROPOSAL",
+        "stage": "PROPOSAL",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "APPLY_AUTHORIZED",
+        "stage": "APPLY_IN_FLIGHT",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "APPLY_RETURNED_TICK_AVAILABLE",
+        "stage": "APPLIED",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "kind": "NORMAL"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.055000000000000014
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06000000000000001,
+        "returned_frame": 206
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "TICK_IN_FLIGHT",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.055000000000000014,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "returned_frame": 206
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "READBACK",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06000000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06000000000000001
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "READBACK",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06000000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "readback_frame": 206
+      },
+      {
+        "event": "ACK_END",
+        "stage": "READBACK",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "CYCLE_COMPLETE",
+        "stage": "COMPLETE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "SR_OWNER_STOP_ENTRY",
+        "stage": "COMPLETE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06100000000000001
+      },
+      {
+        "event": "NORMAL_TERMINAL_AUTHORITY_REVOKED",
+        "stage": "COMPLETE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "abort": {
+          "binding": {
+            "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+            "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+            "world_id": 910001,
+            "ego_id": 501,
+            "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+          },
+          "epoch": 5,
+          "frame": 205,
+          "request_id": "request-5",
+          "abort_s": 0.06100000000000001,
+          "deadline": 0.261,
+          "reason": "CONFLICT_STOP_COMPLETE",
+          "status": "WAIT_BRAKE",
+          "error": null,
+          "clock": null,
+          "command": null,
+          "api_returned": false,
+          "tick_used": false,
+          "readback": null
+        }
+      },
+      {
+        "event": "NORMAL_TERMINAL_BRAKE_REQUESTED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "BRAKE_API_RETURNED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06100000000000001
+      },
+      {
+        "event": "BRAKE_TICK_AUTHORIZED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "BRAKE_TICK_FRAME_WAIT_BOUND",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "remaining_s": 0.2
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06100000000000001
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06600000000000002,
+        "returned_frame": 207
+      },
+      {
+        "event": "BRAKE_TICK_RETURN_OBSERVED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06100000000000001,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06600000000000002,
+        "returned_frame": 207
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06600000000000002,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "returned_frame": 207
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06600000000000002,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "observed_s": 0.06600000000000002
+      },
+      {
+        "event": "ABORT_READBACK_OBSERVED",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06600000000000002,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206,
+        "readback_frame": 207,
+        "observed_s": 0.06600000000000002
+      },
+      {
+        "event": "BRAKE_COMMAND_CONFIRMED_NOT_PHYSICAL_STOP",
+        "stage": "TERMINAL_BRAKE",
+        "epoch": 5,
+        "frame": 205,
+        "request_id": "request-5",
+        "local_s": 0.06600000000000002,
+        "deadline": 0.253,
+        "pid": 29876,
+        "thread_id": 21956,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 206
+      }
+    ],
+    "cleanup": {
+      "core": {
+        "reason": "SCENARIO_ENDED",
+        "guard": {
+          "status": "CLOSED",
+          "reason": "PHASE_CLOSED",
+          "fault_wall": 0.06600000000000002
+        },
+        "io": {
+          "status": "PASS",
+          "errors": [],
+          "phase_discarded": {
+            "tx": 0,
+            "rx": 0
+          }
+        },
+        "worker": {
+          "status": "PASS",
+          "exit_code": 0,
+          "errors": []
+        },
+        "errors": []
+      },
+      "context": {
+        "status": "PASS"
+      },
+      "remote_core": {
+        "pid": 999,
+        "binding": {
+          "run_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "session_id": "m4sr-live3-1adf90ee17d74161b752bb8b41a07adf",
+          "world_id": 910001,
+          "ego_id": 501,
+          "core_config_sha256": "aba891cc11050502c5f1de7e360896f8612be27453230823e7253282c159b31c"
+        },
+        "status": "PASS",
+        "step_counts": {
+          "request-1": 1,
+          "request-2": 1,
+          "request-3": 1,
+          "request-4": 1,
+          "request-5": 1
+        },
+        "stop_lf": true,
+        "errors": [],
+        "scope": "EXTERNAL_PROCESS_DOUBLE"
+      },
+      "errors": [],
+      "source_checkpoints": [
+        {
+          "stage": "BEFORE_READY",
+          "start_s": 0,
+          "status": "PASS",
+          "end_s": 0
+        },
+        {
+          "stage": "AFTER_RESOURCE_CLOSE",
+          "start_s": 0.06600000000000002,
+          "status": "PASS",
+          "end_s": 0.06600000000000002
+        }
+      ],
+      "consumed": {
+        "request-1": 1,
+        "request-2": 1,
+        "request-3": 1,
+        "request-4": 1,
+        "request-5": 1
+      },
+      "ack_count": 15
+    },
+    "step": {
+      "request-1": 1,
+      "request-2": 1,
+      "request-3": 1,
+      "request-4": 1,
+      "request-5": 1
+    },
+    "consume": {
+      "request-1": 1,
+      "request-2": 1,
+      "request-3": 1,
+      "request-4": 1,
+      "request-5": 1
+    }
+  }
+]

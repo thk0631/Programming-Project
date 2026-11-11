@@ -1,0 +1,88 @@
+SOURCE: src/autonomy/m3_gap.py
+SOURCE_SHA256: c29171e61d4fe29229701673e82ad494b564229c5ddb472ebe61ad79f2471ae5
+SOURCE_LINES: 80
+SELECTED_LINES: 1-80
+PURPOSE: 앞범퍼 기준 종방향 clearance P10
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """Shadow gap candidates only. No GT, lead selection, velocity or Behavior.
+0002: 
+0003: Longitudinal axis is ego-local +X (CARLA forward), NOT radial range or route s.
+0004: Rigid sensor extrinsics and the ego's actual local bbox vertices are inputs.
+0005: """
+0006: from dataclasses import dataclass
+0007: from math import isfinite
+0008: 
+0009: from .m3_raw import SensorMount
+0010: from .m3_radar_camera import radar_to_camera
+0011: 
+0012: 
+0013: IDENTITY_MOUNT = SensorMount((0., 0., 0.), (0., 0., 0.))
+0014: QUANTILES = {'minimum': 0., 'P10': .10, 'P25': .25, 'median': .50}
+0015: 
+0016: 
+0017: def _xyz(point):
+0018:     if len(point) != 3 or any(type(v) not in (int, float) or not isfinite(v) for v in point):
+0019:         raise ValueError('FINITE_XYZ_REQUIRED')
+0020: 
+0021: 
+0022: def longitudinal_clearances(radar_local_points, radar_mount, ego_bbox_corners):
+0023:     if type(radar_mount) is not SensorMount or len(ego_bbox_corners) != 8:
+0024:         raise ValueError('RIGID_MOUNT_AND_EIGHT_EGO_CORNERS_REQUIRED')
+0025:     for corner in ego_bbox_corners:
+0026:         _xyz(corner)
+0027:     front = max(corner[0] for corner in ego_bbox_corners)
+0028:     values = []
+0029:     for point in radar_local_points:
+0030:         _xyz(point)
+0031:         ego_point = radar_to_camera(point, radar_mount, IDENTITY_MOUNT)
+0032:         values.append(ego_point[0]-front)
+0033:     return tuple(values)
+0034: 
+0035: 
+0036: def percentile(values, q):
+0037:     if not values or type(q) not in (int, float) or not isfinite(q) or not 0 <= q <= 1:
+0038:         raise ValueError('NONEMPTY_VALUES_AND_VALID_QUANTILE_REQUIRED')
+0039:     if any(type(v) not in (int, float) or not isfinite(v) for v in values):
+0040:         raise ValueError('FINITE_VALUES_REQUIRED')
+0041:     ordered = sorted(values)
+0042:     rank = (len(ordered)-1)*q
+0043:     low = int(rank)
+0044:     return ordered[low]+(ordered[min(low+1, len(ordered)-1)]-ordered[low])*(rank-low)
+0045: 
+0046: 
+0047: @dataclass(frozen=True)
+0048: class ShadowGap:
+0049:     gap_m: float | None
+0050:     gap_valid: bool
+0051:     supporting_radar_point_count: int
+0052:     ambiguity_present: bool
+0053:     source_camera_frame: int
+0054:     source_radar_frame: int
+0055:     reason: str | None = None
+0056: 
+0057: 
+0058: def estimate_gap(points, radar_mount, ego_bbox_corners, *, estimator,
+0059:                  camera_frame, radar_frame, ambiguity_present):
+0060:     """Caller selects a bbox; do not discard a point solely for bbox overlap.
+0061: 
+0062:     Estimator must be explicit: B4C does not pick a production/default quantile.
+0063:     Supporting count means input bbox points, not interpolated quantile endpoints.
+0064:     """
+0065:     if estimator not in QUANTILES or type(ambiguity_present) is not bool:
+0066:         raise ValueError('EXPLICIT_ESTIMATOR_AND_AMBIGUITY_REQUIRED')
+0067:     if any(type(f) is not int or f < 0 for f in (camera_frame, radar_frame)):
+0068:         raise ValueError('VALID_SOURCE_FRAMES_REQUIRED')
+0069:     def result(value, reason=None):
+0070:         return ShadowGap(value, reason is None, len(points), ambiguity_present,
+0071:                          camera_frame, radar_frame, reason)
+0072:     if camera_frame != radar_frame:
+0073:         return result(None, 'FRAME_MISMATCH')
+0074:     clearance = longitudinal_clearances(points, radar_mount, ego_bbox_corners)
+0075:     if not clearance:
+0076:         return result(None, 'NO_RADAR_EVIDENCE')
+0077:     value = percentile(clearance, QUANTILES[estimator])
+0078:     if value < 0:
+0079:         return result(None, 'NEGATIVE_LONGITUDINAL_CLEARANCE')
+0080:     return result(value)

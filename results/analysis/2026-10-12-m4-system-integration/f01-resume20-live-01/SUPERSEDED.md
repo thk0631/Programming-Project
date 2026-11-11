@@ -1,0 +1,1 @@
+SUPERSEDED_UNRELEASED: no operator confirmation, no claim, no actual execution. Final display validation found route projection limited to the first 18m. Preserve these draft files. Do not execute. Replacement preparation is f01-resume20-live-02 after corrected focused verification.

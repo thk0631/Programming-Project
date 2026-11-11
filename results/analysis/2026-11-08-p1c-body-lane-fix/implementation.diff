@@ -1,0 +1,328 @@
+--- before/src/autonomy/adapters/scenario_actuation.py
++++ after/src/autonomy/adapters/scenario_actuation.py
+@@ -189,6 +189,10 @@
+         except Exception as exc:item={'callback_error':type(exc).__name__}
+         self.events.put(item)
+ 
++    def _body_geometry(self,plan,actor,state,road_map,clock,role):
++        from .scenario_turn_geometry import body_geometry
++        return body_geometry(plan,actor,state,road_map,self.api)
++
+     def _collect(self,clock):
+         ego,lead=self._same_frame_actors(clock)
+         while True:
+@@ -206,8 +210,7 @@
+         road_map=self.world.get_map();margins=[];body_lanes=[]
+         turn_plan=getattr(self,'turn_plan',None) or getattr(self,'signal_supervision_plan',None)
+         if turn_plan is not None:
+-            from .scenario_turn_geometry import body_geometry
+-            margin,body_lanes=body_geometry(turn_plan,self.ego,ego,road_map,self.api)
++            margin,body_lanes=self._body_geometry(turn_plan,self.ego,ego,road_map,clock,'ego')
+             margins=[margin]
+         if self.intersection:
+             from .scenario_intersection_scene import body
+@@ -265,8 +268,7 @@
+         if self.preparation and not self.preparation.ready:
+             for prefix,actor,state in (('ego',self.ego,ego),('lead',self.lead,lead)):
+                 if turn_plan is not None:
+-                    from .scenario_turn_geometry import body_geometry
+-                    preparation_geometry[prefix]=body_geometry(turn_plan,actor,state,road_map,self.api)[0]>=0
++                    preparation_geometry[prefix]=self._body_geometry(turn_plan,actor,state,road_map,clock,prefix)[0]>=0
+                     continue
+                 if self.intersection:
+                     preparation_geometry[prefix]=crossing_motion['ego' if prefix=='ego' else 'npc']['valid'];continue
+--- before/src/autonomy/adapters/scenario_turn_geometry.py
++++ after/src/autonomy/adapters/scenario_turn_geometry.py
+@@ -2,24 +2,47 @@
+ 
+ GT is recorded only at the SR safety boundary; never supplied to the core.
+ """
++import math
+ from .m3_urban_ego import corner_margin
+ 
+ 
+-def body_geometry(plan, actor, state, road_map, api):
+-    vertices=actor.bounding_box.get_world_vertices(state.get_transform())
++def body_geometry(plan, actor, state, road_map, api, *, context=None, record=None):
++    transform=state.get_transform()
++    vertices=actor.bounding_box.get_world_vertices(transform)
+     approved={tuple(x) for x in plan.document['approved_corridor']}
+     junctions={x[2] for x in approved if x[2]!=-1}
+-    lanes=[]
+-    for v in vertices:
++    lanes=[];observed=[]
++    def report(status,code=None,index=None,margin=None):
++        if record is not None:
++            record(dict(event='BODY_GEOMETRY',status=status,code=code,first_failed_vertex=index,
++                **(context or {}),expected_corridor=sorted(approved),vertices=observed,
++                center_carla=[transform.location.x,transform.location.y,transform.location.z],
++                yaw_deg=transform.rotation.yaw,lane_margin_m=margin,
++                role_of_evidence='GT_SAFETY_ONLY_NOT_CORE_INPUT'))
++    def reject(code,index):
++        report('FAIL',code,index)
++        raise ValueError(code)
++    if len(vertices)!=8:reject('EXPECTED_EIGHT_BODY_CORNERS',None)
++    for i,v in enumerate(vertices):
++        xyz=[v.x,v.y,v.z]
++        if not all(math.isfinite(x) for x in xyz):reject('INVALID_BODY_CORNER',i)
+         w=road_map.get_waypoint(v,project_to_road=True,lane_type=api.LaneType.Driving)
+-        if w is None:raise ValueError('TURN_BODY_LANE_UNKNOWN')
++        if w is None:
++            observed.append(dict(index=i,xyz_carla=xyz,waypoint=None))
++            reject('TURN_BODY_LANE_UNKNOWN',i)
+         key=(w.road_id,w.lane_id,w.junction_id)
++        if record is not None:
++            observed.append(dict(index=i,xyz_carla=xyz,waypoint=dict(
++                road_id=w.road_id,lane_id=w.lane_id,junction_id=w.junction_id,
++                s=w.s,lane_type=str(w.lane_type),is_junction=w.is_junction,
++                lane_width_m=w.lane_width)))
+         # Existing M3 treatment of overlapping junction connectors. The body
+         # must still fit OUR route strip; other connectors' widths are unused.
+         if key not in approved and not (w.is_junction and w.junction_id in junctions):
+-            raise ValueError('TURN_BODY_LANE_NOT_APPROVED')
++            reject('TURN_BODY_LANE_NOT_APPROVED',i)
+         lanes.append(list(key))
+     margin=corner_margin(plan.document,plan.route,[[v.x,-v.y,v.z] for v in vertices])
++    report('PASS' if margin>=0 else 'FAIL','BODY_OUTSIDE_ROUTE_STRIP' if margin<0 else None,margin=margin)
+     return margin,lanes
+ 
+ 
+--- before/src/autonomy/adapters/scenario_signal_trial.py
++++ after/src/autonomy/adapters/scenario_signal_trial.py
+@@ -203,6 +203,16 @@
+         super().__init__(*args,**kwargs)
+         from ..scenario_signal_trial import supervision
+         self.signal_supervision_plan=supervision(self.phase_contract.guard.phase_live_authority.root,self.prepared_route,self.signal_plan)
++
++    def _body_geometry(self,plan,actor,state,road_map,clock,role):
++        from .scenario_turn_geometry import body_geometry
++        seen=getattr(self,'_body_geometry_recorded',set())
++        def record(row):
++            if row['status']!='PASS' or actor.id not in seen:
++                self._record(row);seen.add(actor.id)
++        self._body_geometry_recorded=seen
++        return body_geometry(plan,actor,state,road_map,self.api,
++            context=dict(actor_id=actor.id,actor_role=role,clock=asdict(clock)),record=record)
+ 
+     def step(self,proposal,estimate,selection,clock,detail,**kwargs):
+         self.signal_environment.require_red_ready()
+--- before/src/autonomy/scenario_signal_trial.py
++++ after/src/autonomy/scenario_signal_trial.py
+@@ -89,7 +89,7 @@
+     root=Path(root);raw=(root/CONFIG).read_bytes();c=json.loads(raw)
+     fixed=dict(profile=PROFILE,default_enabled=False,actual_enabled=True,map='Town02',dt_s=.05,
+         coordinate_system=COORDINATES,requested_speed_mps=10/3.6,window_s=60.,
+-        first_point=50,last_point=110,stationary_actor_point=128,road_id=5,lane_id=1,
++        first_point=50,last_point=108,stationary_actor_point=124,road_id=5,lane_id=1,
+         route_file='config/m3_urban_town02_candidate.json',signal_profile=SIGNAL,signal_identity='467',
+         front_m=2.439901828765869,red_stop_hold_s=1.,
+         signal_environment=NATURAL_ENVIRONMENT,pre_ego_signal_gate=PRE_EGO_GATE,
+@@ -98,16 +98,18 @@
+     for n,k in ((c['route_file'],'route_sha256'),('config/m3_urban_signal_reference.json','signal_reference_sha256'),
+                 ('config/m3_signal_hsv_temporary.json','color_policy_sha256')):
+         if hashlib.sha256((root/n).read_bytes()).hexdigest()!=c[k]:raise ValueError('P1C_STATIC_SOURCE_CHANGED')
+-    doc=json.loads((root/c['route_file']).read_bytes());points=doc['route'][50:111]
+-    if any((p['road_id'],p['lane_id'],p['is_junction'])!=(5,1,False) for p in doc['route'][50:129]):
++    doc=json.loads((root/c['route_file']).read_bytes());points=doc['route'][50:109]
++    if any((p['road_id'],p['lane_id'],p['is_junction'])!=(5,1,False) for p in doc['route'][50:125]):
+         raise ValueError('P1C_STRAIGHT_APPROACH_ONLY')
+     route=Route([Point(p['x_m'],p['y_m'],p['z_m']) for p in points])
+     binding=EndpointRouteBinding(PROFILE,hashlib.sha256(raw).hexdigest(),c['route_sha256'],c['route_id'],'Town02',COORDINATES,.05)
+-    return PreparedEndpoint(binding,route,c,points[0],points[-1],doc['route'][128])
++    # Monitor at s=3 keeps its front upstream of junction188. Endpoint s=11
++    # preserves >2m bumper gap even with .5m endpoint and .5m placement errors.
++    return PreparedEndpoint(binding,route,c,points[0],points[-1],doc['route'][124])
+ 
+ def geometry(root,prepared):
+     doc=json.loads((Path(root)/prepared.config['route_file']).read_bytes())
+-    points=doc['route'][50:111];points[0]=dict(points[0],advance_m=0.)
++    points=doc['route'][50:109];points[0]=dict(points[0],advance_m=0.)
+     return dict(route=points,map='Town02',approved_corridor=[[5,1,-1]],
+         endpoint_address=[points[-1][k] for k in ('road_id','lane_id','s')],xodr_sha256=doc['xodr_sha256'])
+ 
+--- before/config/scenarios/remote_route_signal_live10_v1.json
++++ after/config/scenarios/remote_route_signal_live10_v1.json
+@@ -9,8 +9,8 @@
+   "route_file": "config/m3_urban_town02_candidate.json",
+   "route_sha256": "7beb92d3d49cf670db1dd79256948fea7b29efb68f130e09af1647dc9e7e2a91",
+   "first_point": 50,
+-  "last_point": 110,
+-  "stationary_actor_point": 128,
++  "last_point": 108,
++  "stationary_actor_point": 124,
+   "road_id": 5,
+   "lane_id": 1,
+   "requested_speed_mps": 2.7777777777777777,
+--- before/tests/test_scenario_signal_live_entry.py
++++ after/tests/test_scenario_signal_live_entry.py
+@@ -26,7 +26,7 @@
+             with self.assertRaises(ValueError):auth.validate({**a,**changes})
+         with self.assertRaises(ValueError):load_prepared_endpoint(ROOT,profile=PROFILE)
+         p=load_prepared_endpoint(ROOT,profile=PROFILE,live=True);q=load(ROOT)
+-        self.assertEqual(p.binding,q.binding);self.assertAlmostEqual(30,p.route.length,places=3)
++        self.assertEqual(p.binding,q.binding);self.assertAlmostEqual(29,p.route.length,places=3)
+         self.assertGreater(signal_plan(ROOT,'s').geometry[0].stop_s,26.)
+         self.assertLess(signal_plan(ROOT,'s').geometry[0].stop_s,28.)
+         self.assertNotEqual(signal_plan(ROOT,'s').sha256,signal_plan(ROOT,'other-session').sha256)
+--- /dev/null
++++ after/tests/test_scenario_signal_body_geometry.py
+@@ -0,0 +1,159 @@
++"""P1C saved XOSC + local carla.Map only. No Client, World, ROS or WSL."""
++from pathlib import Path
++from types import SimpleNamespace as NS
++import hashlib
++import itertools
++import json
++import math
++import unittest
++from unittest.mock import patch
++import xml.etree.ElementTree as ET
++
++try:
++    import carla
++except ImportError:
++    carla=None
++from autonomy.scenario_signal_trial import load,geometry,supervision
++from autonomy.adapters.scenario_turn_geometry import body_geometry
++from autonomy.adapters.scenario_signal_trial import SignalTrialActuation
++from autonomy.adapters.scenario_actuation import ScenarioActuation
++from autonomy.adapters.m3_urban_route import validate_urban_route
++from autonomy.m3_urban_ego import project_static
++from autonomy.types import Point
++from autonomy.sensor_contract import SimulationClock
++
++ROOT=Path(__file__).resolve().parents[1]
++RAW=ROOT/'results/m4/m4sr-live3-0cf2c84881aa4f2b8dd9595c5392970a/scenario.xosc'
++MAP=ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-82/package/_references/Town02.xodr'
++
++def raw_actor(role):
++    tree=ET.parse(RAW)
++    # Official SR openscenario_configuration: CARLA: sets native y/yaw mode.
++    assert tree.find('FileHeader').get('description').startswith('CARLA:')
++    b=tree.find(f"Entities/ScenarioObject[@name='{role}']/Vehicle/BoundingBox")
++    c=b.find('Center');d=b.find('Dimensions')
++    box=carla.BoundingBox(carla.Location(**{k:float(c.get(k)) for k in ('x','y','z')}),
++        carla.Vector3D(float(d.get('length'))/2,float(d.get('width'))/2,float(d.get('height'))/2))
++    p=tree.find(f"Storyboard/Init/Actions/Private[@entityRef='{role}']//WorldPosition")
++    t=carla.Transform(carla.Location(**{k:float(p.get(k)) for k in ('x','y','z')}),
++        carla.Rotation(yaw=math.degrees(float(p.get('h')))))
++    return NS(id=112 if role=='hero' else 113,bounding_box=box),NS(get_transform=lambda:t)
++
++def positioned(role,p,dx=0.,dy=0.,yaw_delta=0.):
++    actor,_=raw_actor(role)
++    t=carla.Transform(carla.Location(p['x_m']+dx,-p['y_m']+dy,.5),
++        carla.Rotation(yaw=-math.degrees(p['yaw_rad'])+math.degrees(yaw_delta)))
++    return actor,NS(get_transform=lambda:t)
++
++@unittest.skipIf(carla is None,'Requires already-installed local CARLA Map library; no server')
++class GeometryTests(unittest.TestCase):
++    report={'scope':'RECONSTRUCTION_NOT_HISTORICAL_ACTOR_SNAPSHOT','client_rpc':0,'world_tick':0}
++
++    @classmethod
++    def setUpClass(cls):
++        cls.map=carla.Map('Town02-local',MAP.read_text(encoding='utf8'))
++        cls.prepared=load(ROOT);cls.plan=supervision(ROOT,cls.prepared,None)
++        cls.report['inputs']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (RAW,MAP)}
++        assert hashlib.sha256(MAP.read_bytes()).hexdigest()==cls.plan.document['xodr_sha256']
++
++    def details(self,actor,state):
++        t=state.get_transform();rows=[]
++        for i,v in enumerate(actor.bounding_box.get_world_vertices(t)):
++            w=self.map.get_waypoint(v,project_to_road=True,lane_type=carla.LaneType.Driving)
++            center=w.transform;angle=math.radians(center.rotation.yaw)
++            lateral=-math.sin(angle)*(v.x-center.location.x)+math.cos(angle)*(v.y-center.location.y)
++            p=project_static(self.plan.route,Point(v.x,-v.y,v.z))
++            rows.append(dict(index=i,xyz_carla=[v.x,v.y,v.z],tuple=[w.road_id,w.lane_id,w.junction_id],
++                s=w.s,lane_type=str(w.lane_type),lane_width_m=w.lane_width,lateral_m=lateral,
++                route_progress_m=p.s,route_lateral_m=p.lateral,is_junction=w.is_junction))
++        return dict(center=[t.location.x,t.location.y,t.location.z],heading_deg=t.rotation.yaw,
++            length_m=actor.bounding_box.extent.x*2,width_m=actor.bounding_box.extent.y*2,vertices=rows)
++
++    def test_original_monitor_failure_reproduced_with_actual_map(self):
++        rows={role:self.details(*raw_actor(role)) for role in ('hero','lead')}
++        self.assertTrue(all(v['tuple']==[5,1,-1] for v in rows['hero']['vertices']))
++        bad=next(v for v in rows['lead']['vertices'] if v['tuple']!=[5,1,-1])
++        self.assertEqual((4,[224,1,188]),(bad['index'],bad['tuple']))
++        with self.assertRaisesRegex(ValueError,'TURN_BODY_LANE_NOT_APPROVED'):
++            body_geometry(self.plan,*raw_actor('lead'),self.map,carla)
++        self.report['original']=rows
++        self.report['first_reconstructed_failure']=dict(role='monitor',actor_id=113,vertex=bad,
++            expected=[5,1,-1],historical_frame=114310,frame_role='first recorded callback; vertex is reconstruction')
++
++    def test_repaired_bodies_and_canonical_route(self):
++        self.assertAlmostEqual(29.,self.prepared.route.length,places=3)
++        proof=validate_urban_route(self.map,geometry(ROOT,self.prepared))
++        records={}
++        for role,p in (('hero',self.prepared.start),('lead',self.prepared.stationary_actor)):
++            actor,state=positioned(role,p); margin,lanes=body_geometry(self.plan,actor,state,self.map,carla)
++            self.assertGreater(margin,1.);self.assertEqual([[5,1,-1]]*8,lanes)
++            records[role]=self.details(actor,state)
++        self.report['repaired']=records;self.report['canonical_route']=proof
++
++    def test_full_body_spawn_tolerance_and_endpoint_gap(self):
++        # Same .5m placement/.05rad heading and .5m endpoint tolerance; no relaxation.
++        p=self.prepared.stationary_actor; margins=[];gaps=[]
++        for dx,dy,yaw in itertools.product((-.5,0.,.5),(-.5,0.,.5),(-.05,0.,.05)):
++            if math.hypot(dx,dy)>.5:continue
++            actor,state=positioned('lead',p,dx,dy,yaw)
++            margin,lanes=body_geometry(self.plan,actor,state,self.map,carla)
++            self.assertGreater(margin,0.);self.assertEqual([[5,1,-1]]*8,lanes)
++            margins.append(min(v['s'] for v in self.details(actor,state)['vertices']))
++        # Worst longitudinal uncertainty: endpoint .5m downstream, monitor .5m upstream.
++        heading=self.prepared.end['yaw_rad'];fx,fy=math.cos(heading),-math.sin(heading)
++        for ey,ny in itertools.product((-.05,0.,.05),repeat=2):
++            ea,es=positioned('hero',self.prepared.end,.5*fx,.5*fy,ey)
++            na,ns=positioned('lead',p,-.5*fx,-.5*fy,ny)
++            front=max(v.x*fx+v.y*fy for v in ea.bounding_box.get_world_vertices(es.get_transform()))
++            rear=min(v.x*fx+v.y*fy for v in na.bounding_box.get_world_vertices(ns.get_transform()))
++            gaps.append(rear-front)
++        self.assertGreater(min(gaps),self.prepared.config['minimum_actor_gap_m'])
++        self.report['tolerance_proof']=dict(min_monitor_vertex_road_s=min(margins),worst_bumper_gap_m=min(gaps),
++            required_gap_m=2.,placement_m=.5,heading_rad=.05,endpoint_tolerance_m=.5,
++            scope='STATIC_BOUNDED_GEOMETRY; settling/motion still require actual readback')
++
++    def test_adjacent_lane_junction_and_true_lateral_exit_still_block(self):
++        for role,p,dx,dy in [('lead',self.prepared.stationary_actor,-4.,0.),
++                ('hero',self.prepared.start,0.,-4.),('hero',self.prepared.start,0.,2.)]:
++            with self.subTest(role=role,dx=dx,dy=dy):
++                try:margin,_=body_geometry(self.plan,*positioned(role,p,dx,dy),self.map,carla)
++                except ValueError:continue
++                self.assertLess(margin,0.)  # existing supervisor rejects a projected-but-outside body
++
++    def test_invalid_vertex_and_missing_waypoint_fail_closed(self):
++        actor,state=positioned('hero',self.prepared.start)
++        bad=NS(id=actor.id,bounding_box=NS(get_world_vertices=lambda _: [NS(x=float('nan'),y=0.,z=0.)]*8))
++        with self.assertRaisesRegex(ValueError,'INVALID_BODY_CORNER'):body_geometry(self.plan,bad,state,self.map,carla)
++        with self.assertRaisesRegex(ValueError,'TURN_BODY_LANE_UNKNOWN'):
++            body_geometry(self.plan,actor,state,NS(get_waypoint=lambda *a,**k:None),carla)
++
++    def test_official_collector_blocks_before_return_and_records_role_frame_tuple(self):
++        b=SignalTrialActuation.__new__(SignalTrialActuation); b.api=carla;b.signal_supervision_plan=self.plan;b.route=self.plan.route;b.world=NS(get_map=lambda:self.map)
++        b.ego,e=raw_actor('hero');b.lead,n=raw_actor('lead');b.ego_id=b.ego.id;b.lead_id=b.lead.id
++        # Same-snapshot actor handles, with no live world and no extra tick.
++        for s in (e,n):s.get_velocity=lambda:NS(x=0.,y=0.,z=0.)
++        b._same_frame_actors=lambda _: (e,n);b.events=__import__('queue').Queue();b.collisions=[]
++        b.collision_sensors=[NS(is_alive=True,is_listening=True)]*2;b.intersection=False
++        b.preparation=NS(ready=False);b._start_clock=SimulationClock(1.,1);b.last_clock=None;b._gt_hint=0
++        b.last_application=None;b.last_truth=None;b.moving_crossing=False
++        b.world.get_actors=lambda:NS(filter=lambda _:[]);b.ego.is_at_traffic_light=lambda:False
++        records=[];b._record=records.append
++        with patch('autonomy.adapters.scenario_actuation.M3DetectorAdapter.gap_gt_record',return_value={}):
++            with self.assertRaisesRegex(ValueError,'TURN_BODY_LANE_NOT_APPROVED'):b._collect(SimulationClock(268.477164093405,114310))
++        failure=next(x for x in records if x['status']=='FAIL')
++        self.assertEqual(('lead',113,4),(failure['actor_role'],failure['actor_id'],failure['first_failed_vertex']))
++        self.assertEqual(114310,failure['clock']['frame']);self.assertEqual(224,failure['vertices'][-1]['waypoint']['road_id'])
++        self.report['collector_diagnostic']=failure
++
++    def test_p1d_body_checks_unchanged_on_saved_left_right_geometry(self):
++        for path in ('config/m3_urban_town02_candidate.json','config/scenarios/p1d_right_town02_candidate.json'):
++            d=json.loads((ROOT/path).read_bytes());p=d['route'][20]
++            from autonomy.route import Route
++            plan=NS(document=d,route=Route([Point(v['x_m'],v['y_m'],v['z_m']) for v in d['route']]))
++            actor,state=positioned('hero',p)
++            b=ScenarioActuation.__new__(ScenarioActuation);b.api=carla
++            direct=body_geometry(plan,actor,state,self.map,carla)
++            self.assertGreater(direct[0],0.)
++            self.assertEqual(direct,b._body_geometry(plan,actor,state,self.map,SimulationClock(1.,1),'ego'))
++
++if __name__=='__main__':unittest.main()

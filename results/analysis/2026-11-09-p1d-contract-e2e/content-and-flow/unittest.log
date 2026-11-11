@@ -1,0 +1,35 @@
+test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) ... ok
+test_left_complete (test_p1d_sensor_flow.FlowTests.test_left_complete) ... FAIL
+test_right_complete (test_p1d_sensor_flow.FlowTests.test_right_complete) ... FAIL
+
+======================================================================
+FAIL: test_left_complete (test_p1d_sensor_flow.FlowTests.test_left_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 273, in test_left_complete
+    def test_left_complete(self):self.complete('LEFT')
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 232, in complete
+    cycle(min(r.plan.route.length-.2,r.raw.progress+.25),Signal.GREEN)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 207, in cycle
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:GT_SUPERVISOR:UNEXPECTED_TRAFFIC_OR_SIGNAL', 'clock': {'timestamp_s': 23.35, 'frame': 467}, 'follow_active_start': {'timestamp_s': 1.1, 'frame': 22}, 'elapsed_follow_s': 22.25} is not None : {'reason': 'SAFETY_ABORT:RuntimeError:GT_SUPERVISOR:UNEXPECTED_TRAFFIC_OR_SIGNAL', 'clock': {'timestamp_s': 23.35, 'frame': 467}, 'follow_active_start': {'timestamp_s': 1.1, 'frame': 22}, 'elapsed_follow_s': 22.25}
+
+======================================================================
+FAIL: test_right_complete (test_p1d_sensor_flow.FlowTests.test_right_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 275, in test_right_complete
+    def test_right_complete(self):self.complete('RIGHT')
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 229, in complete
+    while r.raw.progress<stop_b:cycle(min(stop_b,r.raw.progress+.25),Signal.GREEN)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 207, in cycle
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:GT_SUPERVISOR:APPROVED_GT_MINIMUM_GAP_GUARD', 'clock': {'timestamp_s': 6.7, 'frame': 134}, 'follow_active_start': {'timestamp_s': 1.1, 'frame': 22}, 'elapsed_follow_s': 5.6} is not None : {'reason': 'SAFETY_ABORT:RuntimeError:GT_SUPERVISOR:APPROVED_GT_MINIMUM_GAP_GUARD', 'clock': {'timestamp_s': 6.7, 'frame': 134}, 'follow_active_start': {'timestamp_s': 1.1, 'frame': 22}, 'elapsed_follow_s': 5.6}
+
+----------------------------------------------------------------------
+Ran 3 tests in 34.841s
+
+FAILED (failures=2)

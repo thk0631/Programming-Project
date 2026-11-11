@@ -1,0 +1,142 @@
+[
+  {
+    "path": "src/autonomy/m3_pi_metrics.py",
+    "line": 11,
+    "text": "        peak_limit_kmh=21.,overspeed_limit_s=1.,reach_limit_s=5.,unnecessary_brake_below_kmh=19.5,"
+  },
+  {
+    "path": "src/autonomy/m3_pi_metrics.py",
+    "line": 153,
+    "text": "            checks[name+'_peak']=max(m['peak_kmh'].values())<=criteria['peak_limit_kmh']"
+  },
+  {
+    "path": "src/autonomy/m3_pi_metrics.py",
+    "line": 154,
+    "text": "            checks[name+'_gt_overspeed']=m['overspeed_zoh_s']['gt']<=criteria['overspeed_limit_s']+1e-6"
+  },
+  {
+    "path": "config/m3_pi_straight_criteria.json",
+    "line": 11,
+    "text": "  \"peak_limit_kmh\": 21.0,"
+  },
+  {
+    "path": "config/m3_pi_straight_criteria.json",
+    "line": 12,
+    "text": "  \"overspeed_limit_s\": 1.0,"
+  },
+  {
+    "path": "config/m3_pi_straight_criteria.json",
+    "line": 34,
+    "text": "    \"common_safety\": \"existing collision/corridor/traffic/sensor/apply/timeout/cleanup guards; 21km/h is NOT a limiter or abort\""
+  },
+  {
+    "path": "docs/DECISIONS.md",
+    "line": 601,
+    "text": "15초 GT 최고속도 22.165569→21.827316km/h, GT >20 지속시간 3.500000→1.450000초로 줄었고 최초 목표 도달은 모두4.5초다. 목표 도달 이후 공간·시간×센서·GT×MAE·RMSE 8개 비교는 모두 악화됐다. 15초 GT 추종 MAE1.454916→1.895795 / RMSE1.554276→2.096513km/h, 의미 있는 가속·제동 전환0→5, 센서 목표 경계 통과13→6이다. 후보는 최고21km/h·시간창초과1초·경계2회 기준 일부와 추종8개 기준에 실패했다. 기본 Controller Baseline/후보 미채택 유지, 한 쌍으로 통계적 강건성 주장 없음."
+  },
+  {
+    "path": "docs/DECISIONS.md",
+    "line": 1536,
+    "text": "**다음 행동 하나:** 동일Town02/20km/h/ego-only/자연신호/기존Endpoint에 후보1만 켠 actual1회 승인 여부 검토. 과거10/10을보존Baseline으로비교하며 별도Baseline재실행/자동재시도는 제안하지 않는다. GT/센서peak≤21.0,GT>20 ZOH≤1s,도달≤5s,기존tracking악화없음,불필요제동0/진동기준,신호·차체·Endpoint·cleanup기준을 실행 전에 고정하는 상세계획을 작성했다. 이것은 최종성능요구 변경이나 actual 승인 획득이 아니다."
+  },
+  {
+    "path": "docs/DECISIONS.md",
+    "line": 1593,
+    "text": "측정 원점은 첫 정상 양의 throttle 적용 cycle의 센서 진행량/시뮬레이션 timestamp다. 상대0~40.1m 공간창, 고정0~15초 보조창/10~15초 후기창을 분리했다. ZOH 시간 가중 오차·초과시간·도달·명령 전환, 새 Baseline 대비8개 추종 비교를 구현했다. 21km/h는 후보 성능 기준이며 Baseline 중단/clamp가 아니다. 미도달은 성능 FAIL, 교란/누락은 조건 미성립으로 구분한다. 종점 정상정지와 finally 안전제동·cleanup을 분리하고 partial/pending을 보존한다."
+  },
+  {
+    "path": "docs/DEVELOPMENT_LOG.md",
+    "line": 639,
+    "text": "15초 GT 최고속도 22.165569→21.827316km/h, GT >20 지속시간 3.500000→1.450000초로 줄었고 최초 목표 도달은 모두4.5초다. 목표 도달 이후 공간·시간×센서·GT×MAE·RMSE 8개 비교는 모두 악화됐다. 15초 GT 추종 MAE1.454916→1.895795 / RMSE1.554276→2.096513km/h, 의미 있는 가속·제동 전환0→5, 센서 목표 경계 통과13→6이다. 후보는 최고21km/h·시간창초과1초·경계2회 기준 일부와 추종8개 기준에 실패했다. 기본 Controller Baseline/후보 미채택 유지, 한 쌍으로 통계적 강건성 주장 없음."
+  },
+  {
+    "path": "docs/DEVELOPMENT_LOG.md",
+    "line": 2198,
+    "text": "**다음 행동 하나:** 동일Town02/20km/h/ego-only/자연신호/기존Endpoint에 후보1만 켠 actual1회 승인 여부 검토. 과거10/10을보존Baseline으로비교하며 별도Baseline재실행/자동재시도는 제안하지 않는다. GT/센서peak≤21.0,GT>20 ZOH≤1s,도달≤5s,기존tracking악화없음,불필요제동0/진동기준,신호·차체·Endpoint·cleanup기준을 실행 전에 고정하는 상세계획을 작성했다. 이것은 최종성능요구 변경이나 actual 승인 획득이 아니다."
+  },
+  {
+    "path": "docs/DEVELOPMENT_LOG.md",
+    "line": 2255,
+    "text": "측정 원점은 첫 정상 양의 throttle 적용 cycle의 센서 진행량/시뮬레이션 timestamp다. 상대0~40.1m 공간창, 고정0~15초 보조창/10~15초 후기창을 분리했다. ZOH 시간 가중 오차·초과시간·도달·명령 전환, 새 Baseline 대비8개 추종 비교를 구현했다. 21km/h는 후보 성능 기준이며 Baseline 중단/clamp가 아니다. 미도달은 성능 FAIL, 교란/누락은 조건 미성립으로 구분한다. 종점 정상정지와 finally 안전제동·cleanup을 분리하고 partial/pending을 보존한다."
+  },
+  {
+    "path": "docs/M3_PI_CANDIDATE2_ACTUAL_2026-10-11.md",
+    "line": 33,
+    "text": "Candidate 2의 두 창 모두 GT·센서 최고속도≤21km/h 및 도달시간≤5초를 충족하지 못했다. 시간창 GT 초과시간 원값은 **1.0000000149011612초**이며 기존 평가기의 **1e-6초 허용오차** 안이므로 이 항목은 PASS다. 시간 허용오차를 새로 추가·완화하지 않았다."
+  },
+  {
+    "path": "docs/M3_PI_CANDIDATE2_ACTUAL_2026-10-11.md",
+    "line": 108,
+    "text": "**20km/h 개선을 계속하고25km/h로 확대하지 않는다.** 다음 최소 검토는 목표보다낮은14~19km/h에서의 초기·회복 억제와 목표통과 직전 적분 잔량을 분리 분석하고, 접근 활성화 범위를 제한하는 수정안을 제시하는 것이다. 최고속도 억제 손실 가능성도 함께 검토해야 하며 단순계수강화·자동탐색·새정책 구현은 이번에 하지 않았다. 기존21km/h/1초/5초/8추종/진동/안전기준을 유지한다."
+  },
+  {
+    "path": "docs/M3_PI_CANDIDATE4_OFFLINE_2026-10-12.md",
+    "line": 96,
+    "text": "최고≤21km/h(센서/GT), GT초과≤1초, 도달≤5초, 추종8개 Baseline 대비 악화없음, 불필요제동·진동·안전·종점/정리 기준 그대로다. 실패해도 자동 계수 조정·추가 실행하지 않는다. 20km/h는 중간검증이며25→30→35는 속도별 기준·승인 이후다. 현재35km/h 성능 미검증."
+  },
+  {
+    "path": "docs/M3_PI_INTEGRATED_RESPONSE_DIAGNOSIS_2026-10-12.md",
+    "line": 76,
+    "text": "4.50→4.55초 GT는1.068640km/h 상승했다. 즉 첫 목표 도달 당시의 .442325 가속 요청 이후 다음 관측에서는 이미21km/h 상한을 넘는다. 반대로5.05초 throttle .287348에도 다음 구간 감속이−5.234718이며5.25초16.716990까지 내려간다. 8.65초부터 throttle이 양수지만8.85초19.7533,9.10초16.7922를 거쳐 다음20 재도달은10.35초다. 양의 적분은 그 사이 재축적된다. **throttle 양수=차량 가속, brake 양수=즉시 감속이라는 등식은 성립하지 않는다.**"
+  },
+  {
+    "path": "docs/M3_PI_STRAIGHT_ACTUAL_PILOT_2026-10-11.md",
+    "line": 74,
+    "text": "후보 절대 기준은 공간창과 시간창 각각의 센서/GT peak≤21km/h, GT 초과 ZOH≤1초, GT 도달≤5초, 불필요 제동0 및 기존 진동 조건이다. 8개 비교는 각 창×센서/GT×도달 후 MAE/RMSE이며 소수6자리 반올림 후 후보≤새 Baseline이다. Baseline peak가 21km/h를 넘는 것 자체는 무효화 사유가 아니다. 이번에는 관측값이 없으므로 이 기준을 실제 평가한 것은 아니다."
+  },
+  {
+    "path": "docs/M3_PI_STRAIGHT_CONNECTION_OFFLINE_2026-10-11.md",
+    "line": 96,
+    "text": "Baseline 연결/자료/안전/cleanup/restoration/server-exit 게이트 실패 시 Candidate는 NOT_RUN이다. 두 유효 결과가 생길 때만 기존 고정 평가기로 비교한다. 평가창·Candidate 최고속도 ≤21km/h·GT 초과시간 ≤1초·목표 도달시간 ≤5초와 추종/진동/제동 기준은 기존 기준파일을 그대로 적용한다. 연결 옵션 추가는 RPC 장애 재발 방지나 Candidate 성능 개선을 보장하지 않는다."
+  },
+  {
+    "path": "docs/M3_PI_STRAIGHT_OFFLINE_2026-10-10.md",
+    "line": 116,
+    "text": "|초과시간/구간|센서/GT 각각 `v*3.6>20`인 ZOH 길이와 연속 에피소드. 두 창을 합산해 이중 집계하지 않음|"
+  },
+  {
+    "path": "docs/M3_PI_STRAIGHT_OFFLINE_2026-10-10.md",
+    "line": 130,
+    "text": "후보의 절대 기준은 **공간창과 15초 창 각각** 센서/GT peak≤21km/h, GT 초과 ZOH≤1초, 최초 GT 도달≤5초, 불필요 제동0, 위 진동 기준이다. 표현 오차 때문에 dt/시간 경계 검사에만 최대 1μs를 사용하며 속도 기준을 완화하지 않는다. 센서 도달시간도 별도로 보고한다."
+  },
+  {
+    "path": "docs/M3_PI_STRAIGHT_OFFLINE_2026-10-10.md",
+    "line": 140,
+    "text": "Baseline이 22km/h를 관측해도 비교자료를 자동 무효화하지 않는다. 21km/h를 새 clamp나 Baseline 조기 중단 기준으로 넣지 않았다. 안전·센서·도로·시간 제한은 별개다. 후보 비교가 통과해도 실제 scope에서는 서버 종료 미확인 상태를 표시하며, 합성 검사에는 `OFFLINE_SYNTHETIC_PASS`를 사용한다. 자동 채택은 없다."
+  },
+  {
+    "path": "docs/M3_PI_STRAIGHT_SESSION_REPAIR_ACTUAL_2026-10-11.md",
+    "line": 140,
+    "text": "| 센서·GT 최고속도 모두 ≤21km/h | FAIL | FAIL |"
+  },
+  {
+    "path": "docs/M3_PI_TRACKING_CAUSE_AND_NEXT_POLICY_2026-10-11.md",
+    "line": 36,
+    "text": "4.45→4.50에 GT는 1.454763km/h 상승했다. 4.50초 명령은 이미 관측된 4.50초 속도를 되돌릴 수 없다. 따라서 최초 목표 초과까지 출력을 그대로 유지하는 정책으로 이번 궤적의 최고21km/h를 만족할 수 없다는 것이 가장 강한 설계 근거다."
+  },
+  {
+    "path": "docs/M3_URBAN_PI_INITIAL_A_SIGNAL_SAFETY_STOP_ANALYSIS_2026-10-10.md",
+    "line": 255,
+    "text": "5. **평가지표:** 이번 후보의 기존 검토 기준인 GT/센서 peak≤21km/h, GT>20 ZOH≤1초, 최초 GT≥20km/h 도달시각−t0≤5초, 불필요한 제동 0, 직접 전환 1초 창<4/센서 초과 episode 경계≤2를 새 실험계획에 명시한다. MAE/RMSE는 새 쌍의 Baseline 대비 각각 소수 6자리에서 악화되지 않을 것을 제안하며, 이 비교 정의는 두 run 전에 고정한다. 이전 Baseline 1회의 1.396892/1.514676은 참고값으로 병기하고 과거 판정은 수정하지 않는다."
+  },
+  {
+    "path": "docs/M3_URBAN_PI_INTEGRAL_RELEASE_ACTUAL_2026-10-10.md",
+    "line": 9,
+    "text": "- 전체 실제 최고속도도 GT **21.668653260**, 센서 **21.666138482km/h**로 21.0km/h 상한을 넘었다. 속도 개선 성공이나 후보 채택을 선언하지 않는다."
+  },
+  {
+    "path": "docs/M3_URBAN_PI_INTEGRAL_RELEASE_ACTUAL_2026-10-10.md",
+    "line": 48,
+    "text": "|최고속도|위 구간 GT/센서 각각≤21.0km/h. 전체 최고도 별도 보고. 21은 평가 상한이며 새 제어 clamp를 추가하지 않음|"
+  },
+  {
+    "path": "docs/M3_URBAN_PI_INTEGRAL_RELEASE_OFFLINE_2026-10-10.md",
+    "line": 138,
+    "text": "|GT 최대 초과|위 구간 최고≤21.0km/h, 최대20초과≤1.0km/h. 전체 주행의 최고값과 낮은 최종target별 초과도 별도 보고|"
+  },
+  {
+    "path": "docs/M3_URBAN_PI_INTEGRAL_RELEASE_OFFLINE_2026-10-10.md",
+    "line": 139,
+    "text": "|센서 최고|같은 구간≤21.0km/h를 추가 제안. 기존 Baseline22.019349353과 구분|"
+  }
+]

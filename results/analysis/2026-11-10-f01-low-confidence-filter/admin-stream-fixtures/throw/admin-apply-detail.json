@@ -1,0 +1,33 @@
+{
+  "MutationStarted": false,
+  "Stderr": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\throw\\admin-apply-stderr.log",
+  "StartedUTC": "2026-11-10T12:27:23.6782021+00:00",
+  "ProcessId": 2872,
+  "RunId": "offline-stream-only",
+  "Stdout": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\throw\\admin-apply-stdout.log",
+  "ExitCode": 1,
+  "Events": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\throw\\admin-apply-events.jsonl",
+  "Action": "Apply",
+  "FirstError": {
+    "Message": "TARGET_FIRST_ERROR",
+    "ExceptionType": "System.InvalidOperationException",
+    "FullyQualifiedErrorId": "TARGET_FIRST_ERROR",
+    "Category": "OperationStopped: (:) [], InvalidOperationException",
+    "Stage": "TARGET",
+    "ScriptName": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\target.ps1",
+    "Line": 10,
+    "Position": "At C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\target.ps1:10 char:24\r\n+ … eq 'throw'){throw [InvalidOperationException]::new('TARGET_FIRST_ERRO …\r\n+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "ScriptStackTrace": "at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\target.ps1: line 10\r\nat Invoke-M4DiagnosticTarget, <No file>: line 5\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 41\r\nat Invoke-M4AdminLogged, <No file>: line 11\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 37",
+    "ErrorRecord": "\r\nPSMessageDetails      : \r\nException             : System.InvalidOperationException: TARGET_FIRST_ERROR\r\n                         ---> System.ArgumentException: TARGET_INNER\r\n                           --- End of inner exception stack trace ---\r\nTargetObject          : \r\nCategoryInfo          : OperationStopped: (:) [], InvalidOperationException\r\nFullyQualifiedErrorId : TARGET_FIRST_ERROR\r\nErrorDetails          : \r\nInvocationInfo        : System.Management.Automation.InvocationInfo\r\nScriptStackTrace      : at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\target.ps1: line 10\r\n                        at Invoke-M4DiagnosticTarget, <No file>: line 5\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 41\r\n                        at Invoke-M4AdminLogged, <No file>: line 11\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 37\r\nPipelineIterationInfo : {}\r\n\r\n",
+    "InnerExceptions": [
+      {
+        "Type": "System.ArgumentException",
+        "Message": "TARGET_INNER",
+        "StackTrace": null
+      }
+    ],
+    "MutationStarted": false
+  },
+  "LastStage": "TARGET",
+  "EndedUTC": "2026-11-10T12:27:23.7631250+00:00"
+}

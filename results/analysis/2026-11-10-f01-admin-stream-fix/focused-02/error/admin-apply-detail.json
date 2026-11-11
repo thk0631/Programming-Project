@@ -1,0 +1,27 @@
+{
+  "LastStage": "TARGET",
+  "Stdout": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-stream-fix\\focused-02\\error\\admin-apply-stdout.log",
+  "Events": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-stream-fix\\focused-02\\error\\admin-apply-events.jsonl",
+  "FirstError": {
+    "Message": "NONTERMINATING_STREAM",
+    "ExceptionType": "Microsoft.PowerShell.Commands.WriteErrorException",
+    "FullyQualifiedErrorId": "Microsoft.PowerShell.Commands.WriteErrorException,target.ps1",
+    "Category": "NotSpecified: (:) [Write-Error], WriteErrorException",
+    "Stage": "TARGET",
+    "ScriptName": "",
+    "Line": 5,
+    "Position": "At line:5 char:2\r\n+  & $Target @Arguments *>&1 | ForEach-Object {\r\n+  ~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "ScriptStackTrace": "at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-stream-fix\\focused-02\\target.ps1: line 11\r\nat Invoke-M4DiagnosticTarget, <No file>: line 5\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 41\r\nat Invoke-M4AdminLogged, <No file>: line 11\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 37",
+    "ErrorRecord": "\r\nPSMessageDetails      : \r\nException             : Microsoft.PowerShell.Commands.WriteErrorException: NONTERMINATING_STREAM\r\nTargetObject          : \r\nCategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException\r\nFullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,target.ps1\r\nErrorDetails          : \r\nInvocationInfo        : System.Management.Automation.InvocationInfo\r\nScriptStackTrace      : at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-stream-fix\\focused-02\\target.ps1: line 11\r\n                        at Invoke-M4DiagnosticTarget, <No file>: line 5\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 41\r\n                        at Invoke-M4AdminLogged, <No file>: line 11\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 37\r\nPipelineIterationInfo : {0, 0, 5}\r\n\r\n",
+    "InnerExceptions": [],
+    "MutationStarted": false
+  },
+  "RunId": "offline-stream-only",
+  "Stderr": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-stream-fix\\focused-02\\error\\admin-apply-stderr.log",
+  "ProcessId": 13284,
+  "StartedUTC": "2026-11-09T23:45:50.1402185+00:00",
+  "EndedUTC": "2026-11-09T23:45:51.2324410+00:00",
+  "MutationStarted": false,
+  "Action": "Apply",
+  "ExitCode": 0
+}

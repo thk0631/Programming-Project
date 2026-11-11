@@ -1,0 +1,29 @@
+{
+  "run_id": "m4sr-live3-3872de9e2f694931a9c1821e842e9f4a",
+  "status": "PASS",
+  "checks": {
+    "runtime_complete": true,
+    "terminal": true,
+    "cycles": true,
+    "step_consume_ack": true,
+    "core_closed": true,
+    "detector_closed": true,
+    "world_restored": true,
+    "actors_removed": true,
+    "weather": true,
+    "runner_closed": true,
+    "server_closed": true,
+    "supervisor": true,
+    "resources": true,
+    "approved_motion_scope": true,
+    "endpoint_complete": true,
+    "pre_drive_brake": true,
+    "collision_cleanup": true,
+    "actor_preparation": true,
+    "project_sensors_clean": true
+  },
+  "scope": "P1A_LOW_SPEED_ENDPOINT; NOT 20kmh, other features or general Abort validation",
+  "ros2_in_control_path": true,
+  "windows_restore": "SEPARATE_READBACK_REQUIRED",
+  "wsl_restore": "SEPARATE_FINAL_STATE_REQUIRED"
+}

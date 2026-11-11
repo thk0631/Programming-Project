@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "branch": "main",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "changed_existing_operating_files": [
+    "scripts/invoke_m4_scenario_session.ps1",
+    "scripts/m4_live3_delivery.py",
+    "scripts/run_m4_scenario.py",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_diagnostic.py",
+    "src/autonomy/adapters/scenario_endpoint_runtime.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/adapters/scenario_live3_runtime.py",
+    "src/autonomy/adapters/scenario_ros2_node.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "src/autonomy/scenario_endpoint.py"
+  ],
+  "new_operating_files": [
+    "config/scenarios/remote_route_signal_live10_v1.json",
+    "src/autonomy/adapters/scenario_signal_trial.py",
+    "src/autonomy/scenario_signal_trial.py"
+  ],
+  "existing_source_before_copies_match": true,
+  "unchanged_operating_files": 319,
+  "p0_phase_unchanged": true,
+  "previous_evidence": "No old report/raw overwritten; no blanket raw rehash performed",
+  "git_mutations": 0,
+  "actual_resources": 0,
+  "new_tests": [
+    "tests/test_scenario_signal_live_entry.py",
+    "tests/check_p1c_live_entry.ps1"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "role": "peer",
+  "utc": "2026-11-07T12:04:46.759075+00:00",
+  "pid": 413,
+  "argv": [
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-11-07-p1a-live-entry/execution/prepare-attempt-01/import-only.py",
+    "peer"
+  ],
+  "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
+  "contexts_created": 0,
+  "dds_participants": 0,
+  "carla_clients": 0,
+  "imports": {
+    "autonomy.adapters.scenario_live3_runtime": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_live3_runtime.py",
+      "version": null
+    },
+    "autonomy.adapters.scenario_phase_dds": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_phase_dds.py",
+      "version": null
+    },
+    "carla": {
+      "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/carla/__init__.py",
+      "version": null
+    },
+    "py_trees": {
+      "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/py_trees/__init__.py",
+      "version": null
+    },
+    "scenario_runner": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py",
+      "version": null
+    },
+    "autonomy.adapters.scenario_runtime": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_runtime.py",
+      "version": null
+    }
+  },
+  "environment": {
+    "ROS_DISTRO": "humble",
+    "ROS_DOMAIN_ID": null,
+    "RMW_IMPLEMENTATION": null,
+    "ROS_LOCALHOST_ONLY": "0",
+    "WSL_DISTRO_NAME": "Ubuntu-22.04",
+    "BASH_ENV": null
+  },
+  "delivery_readback": {
+    "status": "PASS",
+    "run_id": "m4sr-live3-c13423a0ab36413ebf73b3bc2e729468",
+    "files": 6,
+    "manifest_sha256": "45bba8fa4a26b412a5482edc138a1d520df513fffe433bcedc02b647fa10fe24",
+    "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-11-07-p1a-live-entry/execution/prepare-attempt-01",
+    "contexts": 0,
+    "participant_creation": 0
+  },
+  "live_environment": {
+    "python": "/home/USER/.venvs/m4-scenario-runner-0916/bin/python",
+    "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
+    "rclpy": "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py",
+    "rmw": "rmw_fastrtps_cpp",
+    "clock_import": "Clock",
+    "string_import": "String"
+  },
+  "existing_related_processes": [],
+  "status": "PASS"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "item": "RGB/Radar/GNSS/IMU frame originals and actual RGB GREEN2",
+    "status": "NOT_CREATED",
+    "reason": "actor preparation failed before perception sensor creation"
+  },
+  {
+    "item": "DDS normal request/reply/Controller.step/consume/normal apply/readback/ACK",
+    "status": "NOT_CREATED",
+    "reason": "remote core not started; only startup/Abort control receipts exist"
+  },
+  {
+    "item": "Rejected body vertex / waypoint tuple / ego-versus-monitor location",
+    "status": "NOT_RECORDED",
+    "reason": "body_geometry raises generic error before sample is emitted"
+  },
+  {
+    "item": "Actual driving speed, travel, red-stop duration, endpoint error",
+    "status": "NOT_RUN",
+    "reason": "normal driving never entered; not fabricated as measured zeros"
+  }
+]

@@ -1,0 +1,2228 @@
+{
+  "requests": 70,
+  "controller_steps": 70,
+  "normal_applies": 70,
+  "readbacks": 70,
+  "acks": 210,
+  "controller_instances": 1,
+  "events": [
+    {
+      "name": "A_LEAD_SLOW",
+      "progress_m": 0.15,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 1.5,
+        "frame": 30
+      },
+      "readback_clock": {
+        "timestamp_s": 1.55,
+        "frame": 31
+      },
+      "request_id": "request-9",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.849991664152345,
+      "gt_remaining_m": 29.84999166321071,
+      "sensor_endpoint_distance_m": 29.84999166328409,
+      "gt_endpoint_distance_m": 29.84999166234245,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.4999999927991513,
+      "gt_speed_mps": 0.5000000000000719,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": false,
+      "whole_body_margin_m": 1.0799821811600845,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              617,
+              208,
+              663,
+              304
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.5,
+                "frame": 30,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.34864200407623,
+                "y_m": -105.42689132688004,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.4999999927991513,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 1.5,
+                "frame": 30,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "green",
+              "stop_line_distance_m": 1.8100000008622827,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 1.5,
+                "frame": 30,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "green",
+            "stop_line_distance_m": 1.8100000008622827,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.5,
+              "frame": 30,
+              "valid": true
+            }
+          },
+          "green_count": 8,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 4.000699999999999,
+            "relative_speed_mps": -0.4,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.4500000000000002,
+              "frame": 29,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.4500000000000002,
+                "frame": 29,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.4500000000000002,
+                "frame": 29,
+                "valid": true
+              }
+            }
+          ],
+          "hold": false
+        },
+        "pedestrian": {
+          "reason": "pedestrian_unverified_boundary_approach",
+          "held": false,
+          "zone_gap_m": 14.409998848131982,
+          "measurement_frame": 29,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.1986429638395,
+              "y_m": -105.42971038749965,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.6671333333333328,
+            "stop_required": false,
+            "behavior": "FOLLOW",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.5,
+              "frame": 30,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.1986429638395,
+            "y_m": -105.42971038749965,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.6671333333333328,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "pedestrian_unverified_boundary_approach"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.5,
+            "frame": 30,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "A_GREEN_LEAD_STOP",
+      "progress_m": 0.15,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 1.7000000000000002,
+        "frame": 34
+      },
+      "readback_clock": {
+        "timestamp_s": 1.75,
+        "frame": 35
+      },
+      "request_id": "request-13",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.849991664152345,
+      "gt_remaining_m": 29.84999166321071,
+      "sensor_endpoint_distance_m": 29.84999166328409,
+      "gt_endpoint_distance_m": 29.84999166234245,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600845,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              617,
+              208,
+              663,
+              304
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.7000000000000002,
+                "frame": 34,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.34864200407623,
+                "y_m": -105.42689132688004,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 1.7000000000000002,
+                "frame": 34,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "green",
+              "stop_line_distance_m": 1.8100000008622827,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 1.7000000000000002,
+                "frame": 34,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "green",
+            "stop_line_distance_m": 1.8100000008622827,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.7000000000000002,
+              "frame": 34,
+              "valid": true
+            }
+          },
+          "green_count": 12,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 2.9507000000000003,
+            "relative_speed_mps": 0.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.6500000000000001,
+              "frame": 33,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.6500000000000001,
+                "frame": 33,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.6500000000000001,
+                "frame": 33,
+                "valid": true
+              }
+            }
+          ],
+          "hold": true
+        },
+        "pedestrian": {
+          "reason": "pedestrian_unverified_boundary_approach",
+          "held": false,
+          "zone_gap_m": 14.409998848131982,
+          "measurement_frame": 33,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.3486429263181,
+              "y_m": -105.42960739069925,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "FOLLOW",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "moving_lead_wait_fresh_departure"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.7000000000000002,
+              "frame": 34,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "moving_lead_wait_fresh_departure",
+            "pedestrian_unverified_boundary_approach"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.7000000000000002,
+            "frame": 34,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "A_FRESH_LEAD_RESTART",
+      "progress_m": 0.15,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 1.8,
+        "frame": 36
+      },
+      "readback_clock": {
+        "timestamp_s": 1.85,
+        "frame": 37
+      },
+      "request_id": "request-15",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.849991664152345,
+      "gt_remaining_m": 29.84999166321071,
+      "sensor_endpoint_distance_m": 29.84999166328409,
+      "gt_endpoint_distance_m": 29.84999166234245,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600845,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              617,
+              208,
+              663,
+              304
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.8,
+                "frame": 36,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.34864200407623,
+                "y_m": -105.42689132688004,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 1.8,
+                "frame": 36,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "green",
+              "stop_line_distance_m": 1.8100000008622827,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 1.8,
+                "frame": 36,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "green",
+            "stop_line_distance_m": 1.8100000008622827,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.8,
+              "frame": 36,
+              "valid": true
+            }
+          },
+          "green_count": 14,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 8.000700000000002,
+            "relative_speed_mps": 2.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.75,
+              "frame": 35,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.75,
+                "frame": 35,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 1.75,
+                "frame": 35,
+                "valid": true
+              }
+            }
+          ],
+          "hold": false
+        },
+        "pedestrian": {
+          "reason": "pedestrian_unverified_boundary_approach",
+          "held": false,
+          "zone_gap_m": 14.409998848131982,
+          "measurement_frame": 35,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.3486429263181,
+              "y_m": -105.42960739069925,
+              "z_m": 0.0
+            },
+            "speed_mps": 3.3338000000000014,
+            "stop_required": false,
+            "behavior": "FOLLOW",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 1.8,
+              "frame": 36,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.3486429263181,
+            "y_m": -105.42960739069925,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "pedestrian_unverified_boundary_approach"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.8,
+            "frame": 36,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "B_RED_MOVING_LEAD_STOP_ONE_SECOND",
+      "progress_m": 0.19999999999999998,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 2.95,
+        "frame": 59
+      },
+      "readback_clock": {
+        "timestamp_s": 3.0,
+        "frame": 60
+      },
+      "request_id": "request-38",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.799991662041062,
+      "gt_remaining_m": 29.7999916632107,
+      "sensor_endpoint_distance_m": 29.79999166117418,
+      "gt_endpoint_distance_m": 29.799991662343817,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600772,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              617,
+              207,
+              663,
+              304
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 2.95,
+                "frame": 59,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.298642013752,
+                "y_m": -105.42692565914732,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 2.95,
+                "frame": 59,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "red",
+              "stop_line_distance_m": 1.7599999987568187,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 2.95,
+                "frame": 59,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "red",
+            "stop_line_distance_m": 1.7599999987568187,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 2.95,
+              "frame": 59,
+              "valid": true
+            }
+          },
+          "green_count": 0,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 8.000700000000002,
+            "relative_speed_mps": 2.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 2.95,
+              "frame": 59,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 2.95,
+                "frame": 59,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 2.95,
+                "frame": 59,
+                "valid": true
+              }
+            }
+          ],
+          "hold": false
+        },
+        "pedestrian": {
+          "reason": "pedestrian_unverified_boundary_approach",
+          "held": false,
+          "zone_gap_m": 14.3599988460207,
+          "measurement_frame": 59,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.29864293599385,
+              "y_m": -105.42964172296799,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "STOP_SIGNAL",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "signal_stop_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 2.95,
+              "frame": 59,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "pedestrian_unverified_boundary_approach"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.95,
+            "frame": 59,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "B_GREEN2_STILL_LEAD_HELD",
+      "progress_m": 0.19999999999999998,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 3.25,
+        "frame": 65
+      },
+      "readback_clock": {
+        "timestamp_s": 3.3000000000000003,
+        "frame": 66
+      },
+      "request_id": "request-44",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.799991662041062,
+      "gt_remaining_m": 29.7999916632107,
+      "sensor_endpoint_distance_m": 29.79999166117418,
+      "gt_endpoint_distance_m": 29.799991662343817,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600772,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              617,
+              207,
+              663,
+              304
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.25,
+                "frame": 65,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.298642013752,
+                "y_m": -105.42692565914732,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.25,
+                "frame": 65,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "green",
+              "stop_line_distance_m": 1.7599999987568187,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.25,
+                "frame": 65,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "green",
+            "stop_line_distance_m": 1.7599999987568187,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.25,
+              "frame": 65,
+              "valid": true
+            }
+          },
+          "green_count": 3,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 2.9507000000000003,
+            "relative_speed_mps": 0.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.25,
+              "frame": 65,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.25,
+                "frame": 65,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.25,
+                "frame": 65,
+                "valid": true
+              }
+            }
+          ],
+          "hold": true
+        },
+        "pedestrian": {
+          "reason": "pedestrian_unverified_boundary_approach",
+          "held": false,
+          "zone_gap_m": 14.3599988460207,
+          "measurement_frame": 65,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.29864293599385,
+              "y_m": -105.42964172296799,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "FOLLOW",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "moving_lead_wait_fresh_departure"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.25,
+              "frame": 65,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "moving_lead_wait_fresh_departure",
+            "pedestrian_unverified_boundary_approach"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 3.25,
+            "frame": 65,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "B_GREEN2_AND_FRESH_LEAD_RESTART",
+      "progress_m": 0.19999999999999998,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 3.35,
+        "frame": 67
+      },
+      "readback_clock": {
+        "timestamp_s": 3.4000000000000004,
+        "frame": 68
+      },
+      "request_id": "request-46",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.799991662041062,
+      "gt_remaining_m": 29.7999916632107,
+      "sensor_endpoint_distance_m": 29.79999166117418,
+      "gt_endpoint_distance_m": 29.799991662343817,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600772,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              617,
+              207,
+              663,
+              304
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.35,
+                "frame": 67,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.298642013752,
+                "y_m": -105.42692565914732,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.35,
+                "frame": 67,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "green",
+              "stop_line_distance_m": 1.7599999987568187,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.35,
+                "frame": 67,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "green",
+            "stop_line_distance_m": 1.7599999987568187,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.35,
+              "frame": 67,
+              "valid": true
+            }
+          },
+          "green_count": 5,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 8.000700000000002,
+            "relative_speed_mps": 2.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.35,
+              "frame": 67,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.35,
+                "frame": 67,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.35,
+                "frame": 67,
+                "valid": true
+              }
+            }
+          ],
+          "hold": false
+        },
+        "pedestrian": {
+          "reason": "pedestrian_unverified_boundary_approach",
+          "held": false,
+          "zone_gap_m": 14.3599988460207,
+          "measurement_frame": 67,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.29864293599385,
+              "y_m": -105.42964172296799,
+              "z_m": 0.0
+            },
+            "speed_mps": 3.3338000000000014,
+            "stop_required": false,
+            "behavior": "FOLLOW",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.35,
+              "frame": 67,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.29864293599385,
+            "y_m": -105.42964172296799,
+            "z_m": 0.0
+          },
+          "speed_mps": 3.3338000000000014,
+          "stop_required": false,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "pedestrian_unverified_boundary_approach"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 3.35,
+            "frame": 67,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "D_SIGNAL_ONLY_BEFORE_PERSON",
+      "progress_m": 0.24999999999999997,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 3.5,
+        "frame": 70
+      },
+      "readback_clock": {
+        "timestamp_s": 3.5500000000000003,
+        "frame": 71
+      },
+      "request_id": "request-49",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.74999166276109,
+      "gt_remaining_m": 29.749991663210693,
+      "sensor_endpoint_distance_m": 29.74999166189559,
+      "gt_endpoint_distance_m": 29.74999166234519,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600838,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              616,
+              206,
+              663,
+              303
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.5,
+                "frame": 70,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.24864202625906,
+                "y_m": -105.42695999141462,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.5,
+                "frame": 70,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "red",
+              "stop_line_distance_m": 1.7099999994826676,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.5,
+                "frame": 70,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "red",
+            "stop_line_distance_m": 1.7099999994826676,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.5,
+              "frame": 70,
+              "valid": true
+            }
+          },
+          "green_count": 0,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 8.000700000000002,
+            "relative_speed_mps": 2.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.45,
+              "frame": 69,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.45,
+                "frame": 69,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.45,
+                "frame": 69,
+                "valid": true
+              }
+            }
+          ],
+          "hold": false
+        },
+        "pedestrian": {
+          "reason": "pedestrian_unverified_boundary_approach",
+          "held": false,
+          "zone_gap_m": 14.309998846740728,
+          "measurement_frame": 69,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.24864294850093,
+              "y_m": -105.4296760552348,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "STOP_SIGNAL",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "signal_stop_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.5,
+              "frame": 70,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.24864294850093,
+            "y_m": -105.4296760552348,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "pedestrian_unverified_boundary_approach"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 3.5,
+            "frame": 70,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "C_PERSON_RISK_ON_RED",
+      "progress_m": 0.24999999999999997,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 3.6,
+        "frame": 72
+      },
+      "readback_clock": {
+        "timestamp_s": 3.6500000000000004,
+        "frame": 73
+      },
+      "request_id": "request-51",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.74999166276109,
+      "gt_remaining_m": 29.749991663210693,
+      "sensor_endpoint_distance_m": 29.74999166189559,
+      "gt_endpoint_distance_m": 29.74999166234519,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600838,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              616,
+              206,
+              663,
+              303
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.6,
+                "frame": 72,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.24864202625906,
+                "y_m": -105.42695999141462,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.6,
+                "frame": 72,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "red",
+              "stop_line_distance_m": 1.7099999994826676,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.6,
+                "frame": 72,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "red",
+            "stop_line_distance_m": 1.7099999994826676,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.6,
+              "frame": 72,
+              "valid": true
+            }
+          },
+          "green_count": 0,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 8.000700000000002,
+            "relative_speed_mps": 2.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.5500000000000003,
+              "frame": 71,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.5500000000000003,
+                "frame": 71,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.5500000000000003,
+                "frame": 71,
+                "valid": true
+              }
+            }
+          ],
+          "hold": false
+        },
+        "pedestrian": {
+          "reason": "pedestrian_risk_latched",
+          "held": true,
+          "zone_gap_m": 14.309998846740728,
+          "measurement_frame": 71,
+          "observation_status": "RISK",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.24864294850093,
+              "y_m": -105.4296760552348,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "STOP_SIGNAL",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "signal_stop_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.6,
+              "frame": 72,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.24864294850093,
+            "y_m": -105.4296760552348,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "pedestrian_risk_latched"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 3.6,
+            "frame": 72,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "D_RED_LEAD_AND_PERSON_HELD",
+      "progress_m": 0.24999999999999997,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 3.8000000000000003,
+        "frame": 76
+      },
+      "readback_clock": {
+        "timestamp_s": 3.85,
+        "frame": 77
+      },
+      "request_id": "request-55",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.74999166276109,
+      "gt_remaining_m": 29.749991663210693,
+      "sensor_endpoint_distance_m": 29.74999166189559,
+      "gt_endpoint_distance_m": 29.74999166234519,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600838,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              616,
+              206,
+              663,
+              303
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.8000000000000003,
+                "frame": 76,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.24864202625906,
+                "y_m": -105.42695999141462,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.8000000000000003,
+                "frame": 76,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "red",
+              "stop_line_distance_m": 1.7099999994826676,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 3.8000000000000003,
+                "frame": 76,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "red",
+            "stop_line_distance_m": 1.7099999994826676,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.8000000000000003,
+              "frame": 76,
+              "valid": true
+            }
+          },
+          "green_count": 0,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 2.9507000000000003,
+            "relative_speed_mps": 0.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.75,
+              "frame": 75,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.75,
+                "frame": 75,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 3.75,
+                "frame": 75,
+                "valid": true
+              }
+            }
+          ],
+          "hold": true
+        },
+        "pedestrian": {
+          "reason": "pedestrian_stop_latched",
+          "held": true,
+          "zone_gap_m": 14.309998846740728,
+          "measurement_frame": 75,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.24864294850093,
+              "y_m": -105.4296760552348,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "FOLLOW",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit",
+              "signal_stop_limit",
+              "moving_lead_wait_fresh_departure"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 3.8000000000000003,
+              "frame": 76,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.24864294850093,
+            "y_m": -105.4296760552348,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "signal_stop_limit",
+            "moving_lead_wait_fresh_departure",
+            "pedestrian_stop_latched"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 3.8000000000000003,
+            "frame": 76,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "name": "D_GREEN_LEAD_DEPARTURE_PERSON_LOST_STILL_HELD",
+      "progress_m": 0.24999999999999997,
+      "event": "ENDPOINT_OBSERVED_AFTER_READBACK",
+      "clock": {
+        "timestamp_s": 4.55,
+        "frame": 91
+      },
+      "readback_clock": {
+        "timestamp_s": 4.6000000000000005,
+        "frame": 92
+      },
+      "request_id": "request-70",
+      "route_binding": {
+        "profile": "remote_prepared_endpoint_v1",
+        "config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4",
+        "route_sha256": "da800caa20d5931ffebd7828f350e3d2d2f7efca97dc578cd9b8b3a3dfefc51c",
+        "route_id": "map-route-remote_prepared_map_route_v1",
+        "map_name": "Town02",
+        "coordinates": "project right-handed; CARLA y/yaw negated",
+        "dt_s": 0.05
+      },
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.74999166276109,
+      "gt_remaining_m": 29.749991663210693,
+      "sensor_endpoint_distance_m": 29.74999166189559,
+      "gt_endpoint_distance_m": 29.74999166234519,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600838,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false,
+      "constraint_evidence": {
+        "signal": {
+          "measurement": {
+            "plan_sha256": "3a7c135c5ee03c485da513daf8a1359cd629dd34004a876bc37d4eae6c8b32e0",
+            "identity": "fixture-A",
+            "road_id": 12,
+            "lane_id": -1,
+            "roi": [
+              616,
+              206,
+              663,
+              303
+            ],
+            "camera_sha256": "167b98b42ad278eca96ffe149d429b7aab5c1b21a2f140965340421e09f941f0",
+            "origin": {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 4.55,
+                "frame": 91,
+                "valid": true
+              }
+            },
+            "pose": {
+              "position": {
+                "x_m": 171.24864202625906,
+                "y_m": -105.42695999141462,
+                "z_m": 0.0
+              },
+              "speed_mps": 0.0,
+              "yaw_rad": -3.140913281195714,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 4.55,
+                "frame": 91,
+                "valid": true
+              }
+            },
+            "observation": {
+              "relevant": true,
+              "state": "green",
+              "stop_line_distance_m": 1.7099999994826676,
+              "stamp": {
+                "source": "derived",
+                "timestamp_s": 4.55,
+                "frame": 91,
+                "valid": true
+              }
+            },
+            "coverage_valid": true,
+            "reason": "IMAGE_COLOR"
+          },
+          "effective": {
+            "relevant": true,
+            "state": "green",
+            "stop_line_distance_m": 1.7099999994826676,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 4.55,
+              "frame": 91,
+              "valid": true
+            }
+          },
+          "green_count": 15,
+          "hold": false,
+          "active_identity": "fixture-A"
+        },
+        "lead": {
+          "observation": {
+            "exists": true,
+            "on_route": true,
+            "gap_m": 8.000700000000002,
+            "relative_speed_mps": 2.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 4.55,
+              "frame": 91,
+              "valid": true
+            }
+          },
+          "origins": [
+            {
+              "sensor_id": "offline-triple-signal-first-rgb",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 4.55,
+                "frame": 91,
+                "valid": true
+              }
+            },
+            {
+              "sensor_id": "122",
+              "stamp": {
+                "source": "sensor",
+                "timestamp_s": 4.55,
+                "frame": 91,
+                "valid": true
+              }
+            }
+          ],
+          "hold": false
+        },
+        "pedestrian": {
+          "reason": "pedestrian_stop_latched",
+          "held": true,
+          "zone_gap_m": 14.309998846740728,
+          "measurement_frame": 91,
+          "observation_status": "UNKNOWN",
+          "clearance": "NOT_PROVEN",
+          "actual": "NOT_RUN",
+          "base_target": {
+            "target": {
+              "x_m": 167.24864294850093,
+              "y_m": -105.4296760552348,
+              "z_m": 0.0
+            },
+            "speed_mps": 3.3338000000000014,
+            "stop_required": false,
+            "behavior": "FOLLOW",
+            "reasons": [
+              "cruise_limit",
+              "lead_gap_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 4.55,
+              "frame": 91,
+              "valid": true
+            }
+          }
+        },
+        "final_target": {
+          "target": {
+            "x_m": 167.24864294850093,
+            "y_m": -105.4296760552348,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "FOLLOW",
+          "reasons": [
+            "cruise_limit",
+            "lead_gap_limit",
+            "pedestrian_stop_latched"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 4.55,
+            "frame": 91,
+            "valid": true
+          }
+        }
+      }
+    }
+  ],
+  "terminal": {
+    "reason": "PEDESTRIAN_STOP_HELD",
+    "clock": {
+      "timestamp_s": 4.6000000000000005,
+      "frame": 92
+    },
+    "follow_active_start": {
+      "timestamp_s": 1.1,
+      "frame": 22
+    },
+    "elapsed_follow_s": 3.5000000000000004,
+    "status": "PEDESTRIAN_STOP_HELD",
+    "brake_confirmed": true,
+    "error": null,
+    "endpoint": {
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.74999166276109,
+      "gt_remaining_m": 29.749991663210693,
+      "sensor_endpoint_distance_m": 29.74999166189559,
+      "gt_endpoint_distance_m": 29.74999166234519,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600838,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false
+    },
+    "termination_mode": "pedestrian_stop_hold",
+    "pedestrian_stop": {
+      "complete": true,
+      "stop_start_s": 3.5500000000000003
+    },
+    "actual": "NOT_RUN",
+    "follow": "NOT_RUN",
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-triple-signal-first",
+        "session_id": "offline-triple-signal-first",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "8318eb0de4b1cfd6805a261effff31696e5285f7cc04a5a0355016d4ffb680b4"
+      },
+      "epoch": 70,
+      "frame": 91,
+      "request_id": "request-70",
+      "abort_s": null,
+      "deadline": 0.20070000000000002,
+      "reason": "PEDESTRIAN_STOP_HELD",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 4.6000000000000005,
+        "frame": 92
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 4.6000000000000005,
+          "frame": 92,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 4.6000000000000005,
+          "frame": 92
+        },
+        "readback_clock": {
+          "timestamp_s": 4.65,
+          "frame": 93
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:PEDESTRIAN_STOP_HELD",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 0.0007000000000000012,
+      "confirmed_s": 0.0007000000000000012
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "actual": "NOT_RUN"
+}

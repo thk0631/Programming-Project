@@ -1,0 +1,43 @@
+{
+  "UTC": "2026-11-09T23:49:26.1330679+00:00",
+  "Processes": [
+    {
+      "Pid": 6060,
+      "CommandLineStatus": "RECORDED",
+      "CreatedUTC": "2026-11-09T23:48:58.5192000Z",
+      "Executable": "D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe",
+      "ExecutableStatus": "RECORDED",
+      "CommandLine": "\"D:\\CARLA\\0.9.16\\CarlaUE4\\Binaries\\Win64\\CarlaUE4-Win64-Shipping.exe\" /Game/Carla/Maps/Town02 -windowed -ResX=1280 -ResY=720 -quality-level=Low -nosound -carla-rpc-port=2000 -NoSplash -EngineIni=\"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\m4\\m4sr-live3-b72c88deedc7499380155eba410cb7c2-server\\M4-Engine.ini\" -log -stdout -FullStdOutLogOutput -FORCELOGFLUSH -abslog=\"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\m4\\m4sr-live3-b72c88deedc7499380155eba410cb7c2-server\\Unreal.log\"",
+      "Name": "CarlaUE4-Win64-Shipping.exe",
+      "ParentPid": 24356
+    }
+  ],
+  "Ports": [
+    {
+      "LocalAddress": "0.0.0.0",
+      "LocalPort": 2002,
+      "RemoteAddress": "0.0.0.0",
+      "RemotePort": 0,
+      "State": null,
+      "OwningProcess": 6060
+    },
+    {
+      "LocalAddress": "0.0.0.0",
+      "LocalPort": 2001,
+      "RemoteAddress": "0.0.0.0",
+      "RemotePort": 0,
+      "State": 1,
+      "OwningProcess": 6060
+    },
+    {
+      "LocalAddress": "0.0.0.0",
+      "LocalPort": 2000,
+      "RemoteAddress": "0.0.0.0",
+      "RemotePort": 0,
+      "State": 2,
+      "OwningProcess": 6060
+    }
+  ],
+  "Crashes": [],
+  "FatalLogMatches": []
+}

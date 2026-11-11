@@ -24,13 +24,13 @@ test_xosc_geometry_and_contract (test_scenario_bridge.ScenarioBridgeTests.test_x
 ERROR: test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate (test_scenario_resume07.PreparationTests.test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 110, in test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 110, in test_session_defers_sensors_and_returns_each_tick_then_uses_existing_gate
     self.world.frame=41;loop.step();self.assertEqual('INITIALIZING',loop.gate.state)
                         ^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 149, in step
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 149, in step
     estimate,selection,sensor_detail=self.lease.read(clock)
                                      ^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 95, in read
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 95, in read
     if lease.reads==1:return EgoEstimate('INITIALIZING',None,(),None),None,{}
                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: EgoEstimate.__init__() takes from 3 to 4 positional arguments but 5 were given
@@ -39,13 +39,13 @@ TypeError: EgoEstimate.__init__() takes from 3 to 4 positional arguments but 5 w
 ERROR: test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed (test_scenario_resume07.PreparationTests.test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 75, in test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume07.py", line 75, in test_timeout_horizontal_drift_invalid_height_and_nonfinite_fail_closed
     gap=M3DetectorAdapter.gap_gt_record(NS(_vehicle=self.world.ego,lead=self.world.lead),self.world.ego,self.world.lead)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\m3_detector_adapter.py", line 228, in gap_gt_record
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\m3_detector_adapter.py", line 228, in gap_gt_record
     **velocity_reference(xyz(ego.get_velocity()),xyz(lead.get_velocity()),forward))
       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\m3_gap_velocity_shadow.py", line 12, in velocity_reference
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\m3_gap_velocity_shadow.py", line 12, in velocity_reference
     raise ValueError('Finite 3D velocity/axis required')
 ValueError: Finite 3D velocity/axis required
 

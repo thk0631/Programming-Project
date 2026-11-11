@@ -1,0 +1,91 @@
+test_bad_lane_aborts_before_step_and_blocks_automatic_resume (test_scenario_signal.ConnectedTests.test_bad_lane_aborts_before_step_and_blocks_automatic_resume) ... ok
+test_no_readback_is_not_apply_completion (test_scenario_signal.ConnectedTests.test_no_readback_is_not_apply_completion) ... FAIL
+test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint (test_scenario_signal.ConnectedTests.test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint) ... ERROR
+test_duplicate_green_unknown_missing_and_new_green2 (test_scenario_signal.ContractTests.test_duplicate_green_unknown_missing_and_new_green2) ... ok
+test_stale_gt_wrong_identity_roi_plan_and_lane_rejected (test_scenario_signal.ContractTests.test_stale_gt_wrong_identity_roi_plan_and_lane_rejected) ... ok
+test_version_strict_opt_in_endpoint_and_lead_minimum (test_scenario_signal.ContractTests.test_version_strict_opt_in_endpoint_and_lead_minimum) ... ERROR
+test_yellow_invalid_coverage_no_acceleration_and_no_active_road (test_scenario_signal.ContractTests.test_yellow_invalid_coverage_no_acceleration_and_no_active_road) ... FAIL
+test_core_exception_safe_and_cleanup_idempotent (test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent) ... ok
+test_duplicate_skipped_and_wrong_time_ticks (test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks) ... ok
+test_existing_core_commands_and_world_unchanged (test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged) ... ok
+test_invalid_and_gt_inputs_stop (test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop) ... ok
+test_invalid_initial_clock_has_no_fabricated_stamp (test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp) ... ok
+test_missing_startup_wait_then_abort (test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort) ... ok
+test_ownership_and_actuation_fail_closed (test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed) ... ok
+test_real_config_to_core_without_actor_or_simulator (test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator) ... ok
+test_stale_lead_latches_no_resume (test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume) ... ok
+test_timeout_not_success_and_closed_rejects_input (test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input) ... ok
+test_xosc_geometry_and_contract (test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract) ... ok
+
+======================================================================
+ERROR: test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint (test_scenario_signal.ConnectedTests.test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 98, in test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint
+    first=r.cycle();self.assertEqual((0.,1.),(first.throttle,first.brake))
+          ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 128, in cycle
+    self.world.tick()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 438, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 71, in <lambda>
+    pacer=NS(request=lambda fn:(fn(),{'test_double':True}))
+                                ^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 416, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 723, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+======================================================================
+ERROR: test_version_strict_opt_in_endpoint_and_lead_minimum (test_scenario_signal.ContractTests.test_version_strict_opt_in_endpoint_and_lead_minimum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 184, in test_version_strict_opt_in_endpoint_and_lead_minimum
+    wire=encode_scenario_request(req);self.assertEqual(SCHEMA,json.loads(wire)['schema'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 558, in encode_scenario_request
+    value=_scenario_request(request)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 372, in _scenario_request
+    else:_scenario_selection(value.selection,clock)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 284, in _scenario_selection
+    raise ValueError('incomplete/extra selected-lead diagnostics')
+ValueError: incomplete/extra selected-lead diagnostics
+
+======================================================================
+FAIL: test_no_readback_is_not_apply_completion (test_scenario_signal.ConnectedTests.test_no_readback_is_not_apply_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 126, in test_no_readback_is_not_apply_completion
+    self.assertEqual((1,0),(r.boundary.normal_requests,r.boundary.normal_confirmations))
+AssertionError: Tuples differ: (1, 0) != (0, 0)
+
+First differing element 0:
+1
+0
+
+- (1, 0)
+?  ^
+
++ (0, 0)
+?  ^
+
+
+======================================================================
+FAIL: test_yellow_invalid_coverage_no_acceleration_and_no_active_road (test_scenario_signal.ContractTests.test_yellow_invalid_coverage_no_acceleration_and_no_active_road)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_signal.py", line 163, in test_yellow_invalid_coverage_no_acceleration_and_no_active_road
+    self.assertEqual(0.,target.speed_mps)
+AssertionError: 0.0 != 4.642279739051045e-06
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.227s
+
+FAILED (failures=2, errors=2)

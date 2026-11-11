@@ -1,0 +1,29 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/analysis/2026-10-12-m4-system-integration/f01-road19-live-10/prepare-attempt-01/restored-readback.json",
+  "source_sha256": "c77a12de71adfc95501e7dd7dfd1736d9f7b9616f70ac0a7e1044e6fced86d48",
+  "selection": "원복 독립 확인. 방화벽 규칙의 사용자 GUID와 설치경로는 제외하고 일치 여부 보존.",
+  "data": {
+    "UTC": "2026-11-10T15:07:55.5047854+00:00",
+    "Status": "RESTORED_READBACK_PASS",
+    "WERPresent": false,
+    "Rules": [
+      {
+        "Store": "PersistentStore",
+        "Matches": true
+      },
+      {
+        "Store": "ActiveStore",
+        "Matches": true
+      },
+      {
+        "Store": "PersistentStore",
+        "Matches": true
+      },
+      {
+        "Store": "ActiveStore",
+        "Matches": true
+      }
+    ]
+  }
+}

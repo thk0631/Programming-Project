@@ -1,0 +1,725 @@
+{
+  "status": "P1C_NATURAL_RED_BODY_PASS_SENSOR_BINDING_BLOCKED",
+  "overall": "NOT_PASSED",
+  "run_id": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a",
+  "date": "2026-11-08",
+  "raw_status": "FAILED_OR_INCOMPLETE",
+  "first_failure": {
+    "status": "CONFIRMED_SOURCE_AND_ACTUAL_PATH",
+    "message": "Two distinct front sensors on the same ego required",
+    "path": [
+      "BorrowedSensorLease.__init__",
+      "FrontPipeline.__init__",
+      "RadarStartupCollector.__init__",
+      "FrontShadowCollector.__init__"
+    ],
+    "rgb_parent": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a-hero",
+    "radar_parent": "112",
+    "actual_ego_id": 112,
+    "producer": "scenario_signal_trial.py:signal_plan uses session_id + -hero for the immutable planned camera",
+    "substitution": "scenario_sensors.py:BorrowedSensorLease replaces actual RGB config with signal_plan.camera; Radar retains str(ego.id)",
+    "rejection": "m3_shadow_collector.py:FrontShadowCollector rejects unequal parent_ego_reference",
+    "evidence": [
+      "actual-source/src/autonomy/scenario_signal_trial.py",
+      "actual-source/src/autonomy/adapters/scenario_sensors.py",
+      "results\\m4\\m4sr-live3-818f0a8904964965a2dee17af95b6c7a\\sensors\\callback-summary.json"
+    ],
+    "limitation": "The full pair of config objects was not serialized before the constructor failure; values follow deterministically from frozen source, Run and actual Ego ID. No test/replay was run after this failure."
+  },
+  "downstream_errors": [
+    "P1C_SIGNAL_SEQUENCE_NOT_COMPLETE",
+    "ENDPOINT_NORMAL_STOP_NOT_CONFIRMED"
+  ],
+  "natural_phase": {
+    "status": "PASS_RPC_PREPARATION_NOT_RGB",
+    "ticks": 55,
+    "budget": {
+      "nominal_cycle_s": 45.0,
+      "max_ticks": 911,
+      "max_simulation_s": 45.55,
+      "quantization_frames": 9,
+      "readback_margin_frames": 2
+    },
+    "elapsed_simulation_s": 2.7500000409781933,
+    "first": {
+      "snapshot_frame": 116014,
+      "simulation_timestamp": 265.44150300323963,
+      "end_frame": 116014,
+      "values": [
+        {
+          "id": 8,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 9,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 10,
+          "state": "Yellow",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.3718995153903961
+        }
+      ]
+    },
+    "confirmed": {
+      "snapshot_frame": 116069,
+      "simulation_timestamp": 268.1915030442178,
+      "end_frame": 116069,
+      "values": [
+        {
+          "id": 8,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 9,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.0
+        },
+        {
+          "id": 10,
+          "state": "Red",
+          "frozen": false,
+          "red": 2.0,
+          "yellow": 3.0,
+          "green": 10.0,
+          "elapsed": 0.10000000149011612
+        }
+      ]
+    },
+    "signal_mutations": 0,
+    "signal_restore": "NOT_NEEDED"
+  },
+  "body_geometry": {
+    "status": "PASS_ACTUAL_EGO_AND_MONITOR",
+    "records": [
+      {
+        "session_id": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a",
+        "utc": "2026-11-08T12:20:47.968500+00:00",
+        "monotonic_ns": 336564872750,
+        "pid": 507,
+        "thread_id": 507,
+        "event": "BODY_GEOMETRY",
+        "status": "PASS",
+        "code": null,
+        "first_failed_vertex": null,
+        "actor_id": 112,
+        "actor_role": "ego",
+        "clock": {
+          "timestamp_s": 268.4415030479431,
+          "frame": 116074
+        },
+        "expected_corridor": [
+          [
+            5,
+            1,
+            -1
+          ]
+        ],
+        "vertices": [
+          {
+            "index": 0,
+            "xyz_carla": [
+              95.15296173095703,
+              188.51422119140625,
+              0.3852064907550812
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 42.45247123718259,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 1,
+            "xyz_carla": [
+              95.15296173095703,
+              188.51422119140625,
+              1.8754841089248657
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 42.45247123718259,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 2,
+            "xyz_carla": [
+              95.15380859375,
+              186.67750549316406,
+              0.3852064907550812
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 42.45247505187986,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 3,
+            "xyz_carla": [
+              95.15380859375,
+              186.67750549316406,
+              1.8754841089248657
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 42.45247505187986,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 4,
+            "xyz_carla": [
+              90.26058197021484,
+              188.51197814941406,
+              0.3852064907550812
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 37.56009338378904,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 5,
+            "xyz_carla": [
+              90.26058197021484,
+              188.51197814941406,
+              1.8754841089248657
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 37.56009338378904,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 6,
+            "xyz_carla": [
+              90.26142120361328,
+              186.67526245117188,
+              0.3852064907550812
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 37.56008575439451,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 7,
+            "xyz_carla": [
+              90.26142120361328,
+              186.67526245117188,
+              1.8754841089248657
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 37.56008575439451,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          }
+        ],
+        "center_carla": [
+          92.7009048461914,
+          187.59474182128906,
+          0.38150009512901306
+        ],
+        "yaw_deg": -179.97372436523438,
+        "lane_margin_m": 1.0816332526048056,
+        "role_of_evidence": "GT_SAFETY_ONLY_NOT_CORE_INPUT"
+      },
+      {
+        "session_id": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a",
+        "utc": "2026-11-08T12:20:47.972327+00:00",
+        "monotonic_ns": 336568694563,
+        "pid": 507,
+        "thread_id": 507,
+        "event": "BODY_GEOMETRY",
+        "status": "PASS",
+        "code": null,
+        "first_failed_vertex": null,
+        "actor_id": 113,
+        "actor_role": "lead",
+        "clock": {
+          "timestamp_s": 268.4415030479431,
+          "frame": 116074
+        },
+        "expected_corridor": [
+          [
+            5,
+            1,
+            -1
+          ]
+        ],
+        "vertices": [
+          {
+            "index": 0,
+            "xyz_carla": [
+              58.15297317504883,
+              188.49725341796875,
+              0.5861063599586487
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 5.452473144531227,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 1,
+            "xyz_carla": [
+              58.15297317504883,
+              188.49725341796875,
+              2.0763840675354004
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 5.452473144531227,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 2,
+            "xyz_carla": [
+              58.15381622314453,
+              186.66053771972656,
+              0.5861063599586487
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 5.452473144531227,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 3,
+            "xyz_carla": [
+              58.15381622314453,
+              186.66053771972656,
+              2.0763840675354004
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 5.452473144531227,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 4,
+            "xyz_carla": [
+              53.260589599609375,
+              188.49501037597656,
+              0.5861063599586487
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 0.5600933837890403,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 5,
+            "xyz_carla": [
+              53.260589599609375,
+              188.49501037597656,
+              2.0763840675354004
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 0.5600933837890403,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 6,
+            "xyz_carla": [
+              53.26143264770508,
+              186.65829467773438,
+              0.5861063599586487
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 0.560085754394509,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          },
+          {
+            "index": 7,
+            "xyz_carla": [
+              53.26143264770508,
+              186.65829467773438,
+              2.0763840675354004
+            ],
+            "waypoint": {
+              "road_id": 5,
+              "lane_id": 1,
+              "junction_id": -1,
+              "s": 0.560085754394509,
+              "lane_type": "Driving",
+              "is_junction": false,
+              "lane_width_m": 4.0
+            }
+          }
+        ],
+        "center_carla": [
+          55.70090866088867,
+          187.57777404785156,
+          0.5823999643325806
+        ],
+        "yaw_deg": -179.97372436523438,
+        "lane_margin_m": 1.0816374660615715,
+        "role_of_evidence": "GT_SAFETY_ONLY_NOT_CORE_INPUT"
+      }
+    ],
+    "actor_preparation": {
+      "state": "PRE_DRIVE_READY",
+      "ready": true,
+      "reason": null,
+      "start_frame": 116074,
+      "stable_since_frame": 116080,
+      "speed_limit_mps": 0.2,
+      "hold_s": 1.0,
+      "timeout_s": 2.0,
+      "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+    }
+  },
+  "actual": {
+    "trial_attempts": 1,
+    "automatic_retries": 0,
+    "wsl_starts": 1,
+    "carla_starts": 1,
+    "scenario_runner_processes": 1,
+    "peer_sr_host_processes": 1,
+    "remote_core_processes": 1,
+    "inference_workers": 1,
+    "inferences": 0,
+    "vehicles_created": 2,
+    "front_localization_sensors_created": [
+      117,
+      118,
+      119,
+      120
+    ],
+    "callback_summary": {
+      "gnss": {
+        "count": 1,
+        "last": {
+          "sensor_id": "117",
+          "frame": 116101,
+          "timestamp_s": 269.7915030680597,
+          "source": "SENSOR",
+          "monotonic_ns": 345111598061
+        }
+      },
+      "imu": {
+        "count": 1,
+        "last": {
+          "sensor_id": "118",
+          "frame": 116101,
+          "timestamp_s": 269.7915030680597,
+          "source": "SENSOR",
+          "monotonic_ns": 345111710259
+        }
+      },
+      "rgb": {
+        "count": 1,
+        "last": {
+          "sensor_id": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a-signal-rgb",
+          "frame": 116101,
+          "timestamp_s": 269.7915030680597,
+          "source": "SENSOR",
+          "monotonic_ns": 345141260483
+        }
+      },
+      "radar": {
+        "count": 1,
+        "last": {
+          "sensor_id": "120",
+          "frame": 116101,
+          "timestamp_s": 269.7915030680597,
+          "source": "SENSOR",
+          "monotonic_ns": 345111923427
+        }
+      }
+    },
+    "normal_requests": 0,
+    "controller_steps": 0,
+    "consumes": 0,
+    "normal_applies": 0,
+    "normal_next_frame_readbacks": 0,
+    "phase_acks": 0,
+    "positive_final_throttle": 0,
+    "uac_apply": 1,
+    "uac_restore": 1,
+    "raw_normal_frames": 27,
+    "raw_normal_frames_note": "27 SR preparation callbacks, not completed normal control cycles"
+  },
+  "function": {
+    "actual_driving": "NOT_EXERCISED",
+    "rgb_signal": "NOT_RUN",
+    "red_stop": "NOT_RUN",
+    "green2": "NOT_RUN",
+    "restart": "NOT_RUN",
+    "destination_stop": "NOT_RUN",
+    "travel_m": null,
+    "max_speed_kmh": null,
+    "endpoint_error_m": null,
+    "dds_startup": "GRAPH_HELLO_READY_PASS",
+    "dds_normal_request_reply": "NOT_RUN",
+    "normal_cycle_latency": "NOT_RUN"
+  },
+  "abort": {
+    "status": "COMMAND_READBACK_PASS_NOT_PHYSICAL_STOP",
+    "elapsed_ms": 8.703093000008266,
+    "evidence": {
+      "binding": {
+        "run_id": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a",
+        "session_id": "m4sr-live3-818f0a8904964965a2dee17af95b6c7a",
+        "world_id": 2015313259574031130,
+        "ego_id": 112,
+        "core_config_sha256": "9c06a65cf77fa015e0b25f37f78bf6cb32c39cd56f44d819bdb601840f7b5124"
+      },
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "abort_s": 345.108550651,
+      "deadline": 345.30855065099996,
+      "reason": "Two distinct front sensors on the same ego required",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 269.7415030673146,
+        "frame": 116100
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 269.7415030673146,
+          "frame": 116100,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 269.7415030673146,
+          "frame": 116100
+        },
+        "readback_clock": {
+          "timestamp_s": 269.7915030680597,
+          "frame": 116101
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": 0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:ValueError:Two distinct front sensors on the same ego required",
+        "matched": true
+      },
+      "confirmed_s": 345.117253744
+    },
+    "recovery_ticks": 1,
+    "cycle_deadline_recurred": false,
+    "meaning": "No moving emergency-braking performance claim; normal CYCLE was not entered"
+  },
+  "binding": {
+    "map": "Town02",
+    "world_id": 2015313259574031130,
+    "world_boundaries": [
+      {
+        "stage": "WORLD_A_INITIAL_RPC",
+        "world_id": 2015313259574031130,
+        "frame": 111044,
+        "simulation_time_s": 252.44118329882622
+      },
+      {
+        "stage": "WORLD_B_SR_INITIALIZED",
+        "world_id": 2015313259574031130,
+        "frame": 116069,
+        "simulation_time_s": 268.1915030442178
+      },
+      {
+        "stage": "WORLD_C_EGO_LEAD_CREATED",
+        "world_id": 2015313259574031130,
+        "frame": 116073,
+        "simulation_time_s": 268.39150304719806
+      },
+      {
+        "stage": "WORLD_D_AFTER_CLEANUP",
+        "world_id": 2015313259574031130,
+        "frame": 116126,
+        "simulation_time_s": 269.94778177142143
+      },
+      {
+        "stage": "WORLD_E_AFTER_RESTORE",
+        "world_id": 2015313259574031130,
+        "frame": 116192,
+        "simulation_time_s": 270.10673397034407
+      }
+    ],
+    "map_loads": 0,
+    "weather": {
+      "status": "PASS",
+      "classification": "ENVIRONMENT_PRECHECK",
+      "reason": null,
+      "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+    }
+  },
+  "cleanup": {
+    "new_actors": "PASS_ZERO",
+    "remaining_new_actors": [],
+    "initial_actor_count": 111,
+    "initial_actor_ids_preserved": true,
+    "world_settings_weather_view": "RESTORE_VERIFIED",
+    "signal_restore": "NOT_NEEDED",
+    "peer_sr_exit_code": 1,
+    "peer_context": {
+      "status": "PASS"
+    },
+    "core_exit": {
+      "pid": 594,
+      "exit_code": 0,
+      "alive": false,
+      "forced": false
+    },
+    "core_resource_cleanup": "PASS",
+    "inference_worker_exit_code": 0,
+    "server_exit_code": 0,
+    "forced_termination": false,
+    "windows": "RESTORED_READBACK_PASS",
+    "apply_exit_code": 0,
+    "restore_exit_code": 0,
+    "holder_exit_code": 0,
+    "holder_stop": "STOP_LF",
+    "wsl_immediate": "Running",
+    "wsl_final": "Stopped",
+    "remaining_owned_processes": 0,
+    "remaining_ports": 0,
+    "resource_recovery_pass": true,
+    "normal_session_success": false,
+    "stale_intermediate_status": {
+      "errors": [],
+      "status": "NOT_CREATED_BEFORE_PHYSICS_READY"
+    },
+    "deferred_sensors": [
+      {
+        "errors": [],
+        "owned_sensor_ids": [
+          117,
+          118,
+          119,
+          120
+        ]
+      }
+    ],
+    "distinction": "Generic NOT_CREATED_BEFORE_PHYSICS_READY marker is not a zero-spawn claim: sensor constructor spawned117-120 then failed; deferred cleanup removed them. Final world readback is authoritative."
+  },
+  "authorization": {
+    "consumed": true,
+    "reuse": "FORBIDDEN",
+    "additional_recovery_approval_required": false
+  },
+  "next_action": "Unify the P1C planned/actual camera and Radar parent identity at the existing adapter boundary without removing same-Ego checks; focused constructor-to-collector validation; next actual needs fresh approval."
+}

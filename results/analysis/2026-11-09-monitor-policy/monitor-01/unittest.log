@@ -1,0 +1,19 @@
+test_original_goal_unchanged_rejected_and_right_independent (test_monitor_policy.MonitorTests.test_original_goal_unchanged_rejected_and_right_independent) ... ERROR
+test_original_max_nominal_room_is_insufficient (test_monitor_policy.MonitorTests.test_original_max_nominal_room_is_insufficient) ... ok
+test_supported_selection_repeat_restore_and_tampering (test_monitor_policy.MonitorTests.test_supported_selection_repeat_restore_and_tampering) ... ok
+test_monitor_real_map_corners_and_two_metre_veto (test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto) ... ok
+test_bound_generated_left_official_flow (test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow) ... ok
+
+======================================================================
+ERROR: test_original_goal_unchanged_rejected_and_right_independent (test_monitor_policy.MonitorTests.test_original_goal_unchanged_rejected_and_right_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_monitor_policy.py", line 24, in test_original_goal_unchanged_rejected_and_right_independent
+    else:self.assertAlmostEqual(d['inputs']['goal']['address']['s'],5.)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+TypeError: list indices must be integers or slices, not str
+
+----------------------------------------------------------------------
+Ran 5 tests in 51.744s
+
+FAILED (errors=1)

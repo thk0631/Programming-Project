@@ -1,0 +1,2082 @@
+{
+  "normalization": {
+    "raw_count": 33,
+    "supported_unique_count": 3,
+    "output_count": 3,
+    "overflow": false,
+    "excluded": [
+      {
+        "raw_detection_index": 0,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 3,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 4,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 5,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 6,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 9,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 10,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 11,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 13,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 14,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 15,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 16,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 17,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 18,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 19,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 20,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 22,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 23,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 24,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 25,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 28,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 30,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 31,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 35,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 36,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 38,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 40,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 46,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 47,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      },
+      {
+        "raw_detection_index": 48,
+        "reason": "NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR"
+      }
+    ],
+    "identity_claim": "NONE_FRAME_LOCAL_SURFACES_ONLY",
+    "clearance": "NOT_PROVEN"
+  },
+  "retained_indices": [
+    1,
+    2,
+    8
+  ],
+  "input_backend": {
+    "backend_name": "rfdetr",
+    "model_config_id": "RFDETRNano-384-fp32-eager",
+    "device": "cuda:0",
+    "version": "1.10.1",
+    "weights_identifier": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+  },
+  "commands": [
+    {
+      "frame": 120186,
+      "simulation_time": 265.5321005284786,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.5321005284786,
+          "frame": 120186,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.5321005284786,
+          "frame": 120186,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6211111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.5321005284786,
+          "frame": 120186,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6211110949516296,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:09:58.477880+00:00",
+        "monotonic_ns": 342177081956,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.5321005284786,
+          "frame": 120186
+        },
+        "readback_clock": {
+          "timestamp_s": 265.5821005292237,
+          "frame": 120187
+        },
+        "expected": {
+          "throttle": 0.6211111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6211110949516296,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120187,
+      "sensor_speed": 0.0,
+      "gt_speed": 0.0,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120185,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.5321005284786,
+            "frame": 120186,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120187,
+      "simulation_time": 265.5821005292237,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.5821005292237,
+          "frame": 120187,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.5821005292237,
+          "frame": 120187,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6311111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.5821005292237,
+          "frame": 120187,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6311110854148865,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:09:58.839093+00:00",
+        "monotonic_ns": 342538293376,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.5821005292237,
+          "frame": 120187
+        },
+        "readback_clock": {
+          "timestamp_s": 265.63210052996874,
+          "frame": 120188
+        },
+        "expected": {
+          "throttle": 0.6311111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6311110854148865,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120188,
+      "sensor_speed": 0.0,
+      "gt_speed": 4.014396741121938e-09,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120187,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.5821005292237,
+            "frame": 120187,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120188,
+      "simulation_time": 265.63210052996874,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.63210052996874,
+          "frame": 120188,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.63210052996874,
+          "frame": 120188,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6411111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.63210052996874,
+          "frame": 120188,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6411111354827881,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:09:59.027451+00:00",
+        "monotonic_ns": 342726652122,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.63210052996874,
+          "frame": 120188
+        },
+        "readback_clock": {
+          "timestamp_s": 265.6821005307138,
+          "frame": 120189
+        },
+        "expected": {
+          "throttle": 0.6411111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6411111354827881,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120189,
+      "sensor_speed": 0.0,
+      "gt_speed": 7.1150339003290115e-09,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120187,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.63210052996874,
+            "frame": 120188,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120189,
+      "simulation_time": 265.6821005307138,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.6821005307138,
+          "frame": 120189,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.6821005307138,
+          "frame": 120189,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6511111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.6821005307138,
+          "frame": 120189,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6511111259460449,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:09:59.385695+00:00",
+        "monotonic_ns": 343084894288,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.6821005307138,
+          "frame": 120189
+        },
+        "readback_clock": {
+          "timestamp_s": 265.73210053145885,
+          "frame": 120190
+        },
+        "expected": {
+          "throttle": 0.6511111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6511111259460449,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120190,
+      "sensor_speed": 0.0,
+      "gt_speed": 3.3945895486746757e-08,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120189,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.6821005307138,
+            "frame": 120189,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120190,
+      "simulation_time": 265.73210053145885,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.73210053145885,
+          "frame": 120190,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.73210053145885,
+          "frame": 120190,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6611111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.73210053145885,
+          "frame": 120190,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6611111164093018,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:09:59.570281+00:00",
+        "monotonic_ns": 343269480730,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.73210053145885,
+          "frame": 120190
+        },
+        "readback_clock": {
+          "timestamp_s": 265.7821005322039,
+          "frame": 120191
+        },
+        "expected": {
+          "throttle": 0.6611111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6611111164093018,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120191,
+      "sensor_speed": 0.0,
+      "gt_speed": 1.02048971129667e-08,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120189,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.73210053145885,
+            "frame": 120190,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120191,
+      "simulation_time": 265.7821005322039,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.7821005322039,
+          "frame": 120191,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.7821005322039,
+          "frame": 120191,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6711111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.7821005322039,
+          "frame": 120191,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6711111068725586,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:09:59.926026+00:00",
+        "monotonic_ns": 343625226585,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.7821005322039,
+          "frame": 120191
+        },
+        "readback_clock": {
+          "timestamp_s": 265.83210053294897,
+          "frame": 120192
+        },
+        "expected": {
+          "throttle": 0.6711111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6711111068725586,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120192,
+      "sensor_speed": 0.0,
+      "gt_speed": 1.5504754189400193e-08,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120191,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.7821005322039,
+            "frame": 120191,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120192,
+      "simulation_time": 265.83210053294897,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.83210053294897,
+          "frame": 120192,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.83210053294897,
+          "frame": 120192,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6811111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.83210053294897,
+          "frame": 120192,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6811110973358154,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:00.107497+00:00",
+        "monotonic_ns": 343806699403,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.83210053294897,
+          "frame": 120192
+        },
+        "readback_clock": {
+          "timestamp_s": 265.88210053369403,
+          "frame": 120193
+        },
+        "expected": {
+          "throttle": 0.6811111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6811110973358154,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120193,
+      "sensor_speed": 0.0,
+      "gt_speed": 1.0990048308875049e-07,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120191,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.83210053294897,
+            "frame": 120192,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120193,
+      "simulation_time": 265.88210053369403,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.88210053369403,
+          "frame": 120193,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.88210053369403,
+          "frame": 120193,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.6911111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.88210053369403,
+          "frame": 120193,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.6911110877990723,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:00.443587+00:00",
+        "monotonic_ns": 344142789563,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.88210053369403,
+          "frame": 120193
+        },
+        "readback_clock": {
+          "timestamp_s": 265.9321005344391,
+          "frame": 120194
+        },
+        "expected": {
+          "throttle": 0.6911111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.6911110877990723,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120194,
+      "sensor_speed": 0.0,
+      "gt_speed": 1.4827145809270962e-08,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120193,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.88210053369403,
+            "frame": 120193,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120194,
+      "simulation_time": 265.9321005344391,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.9321005344391,
+          "frame": 120194,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.9321005344391,
+          "frame": 120194,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.7011111111111111,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.9321005344391,
+          "frame": 120194,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.7011111378669739,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:00.631763+00:00",
+        "monotonic_ns": 344330965644,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.9321005344391,
+          "frame": 120194
+        },
+        "readback_clock": {
+          "timestamp_s": 265.98210053518414,
+          "frame": 120195
+        },
+        "expected": {
+          "throttle": 0.7011111111111111,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.7011111378669739,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120195,
+      "sensor_speed": 0.0,
+      "gt_speed": 2.5778884468658673e-08,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120193,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.9321005344391,
+            "frame": 120194,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120195,
+      "simulation_time": 265.98210053518414,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.98210053518414,
+          "frame": 120195,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.98210053518414,
+          "frame": 120195,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.7111111111111111,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 265.98210053518414,
+          "frame": 120195,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.7111111283302307,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:00.974758+00:00",
+        "monotonic_ns": 344673958794,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 265.98210053518414,
+          "frame": 120195
+        },
+        "readback_clock": {
+          "timestamp_s": 266.0321005359292,
+          "frame": 120196
+        },
+        "expected": {
+          "throttle": 0.7111111111111111,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.7111111283302307,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120196,
+      "sensor_speed": 0.0,
+      "gt_speed": 2.4790285747804534e-08,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120195,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.98210053518414,
+            "frame": 120195,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120196,
+      "simulation_time": 266.0321005359292,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.0321005359292,
+          "frame": 120196,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.0321005359292,
+          "frame": 120196,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.7211111111111111,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.0321005359292,
+          "frame": 120196,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.7211111187934875,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:01.151135+00:00",
+        "monotonic_ns": 344850337906,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 266.0321005359292,
+          "frame": 120196
+        },
+        "readback_clock": {
+          "timestamp_s": 266.08210053667426,
+          "frame": 120197
+        },
+        "expected": {
+          "throttle": 0.7211111111111111,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.7211111187934875,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120197,
+      "sensor_speed": 0.0,
+      "gt_speed": 9.250231579294128e-10,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120195,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 266.0321005359292,
+            "frame": 120196,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120197,
+      "simulation_time": 266.08210053667426,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.08210053667426,
+          "frame": 120197,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.08210053667426,
+          "frame": 120197,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.7311111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.08210053667426,
+          "frame": 120197,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.7311111092567444,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:01.512615+00:00",
+        "monotonic_ns": 345211814153,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 266.08210053667426,
+          "frame": 120197
+        },
+        "readback_clock": {
+          "timestamp_s": 266.1321005374193,
+          "frame": 120198
+        },
+        "expected": {
+          "throttle": 0.7311111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.7311111092567444,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120198,
+      "sensor_speed": 0.0,
+      "gt_speed": 1.7764855308278962e-09,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120197,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 266.08210053667426,
+            "frame": 120197,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120198,
+      "simulation_time": 266.1321005374193,
+      "base": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1321005374193,
+          "frame": 120198,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.50137421220913,
+          "y_m": -105.44671630921925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1321005374193,
+          "frame": 120198,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 1.1305131280261318e-06,
+        "throttle": 0.7411111111111112,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1321005374193,
+          "frame": 120198,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.7411110997200012,
+        "brake": 0.0,
+        "steer": -1.1305131693006842e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:01.699744+00:00",
+        "monotonic_ns": 345398946324,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 266.1321005374193,
+          "frame": 120198
+        },
+        "readback_clock": {
+          "timestamp_s": 266.1821005381644,
+          "frame": 120199
+        },
+        "expected": {
+          "throttle": 0.7411111111111112,
+          "brake": 0.0,
+          "steer": -1.1305131280261318e-06
+        },
+        "actual": {
+          "throttle": 0.7411110997200012,
+          "brake": 0.0,
+          "steer": -1.1305131693006842e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120199,
+      "sensor_speed": 0.0,
+      "gt_speed": 6.093985482344188e-09,
+      "progress_m": 9.319476373797405e-10,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.559077681570777,
+        "measurement_frame": 120197,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.50137421220913,
+            "y_m": -105.44671630921925,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 266.1321005374193,
+            "frame": 120198,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120199,
+      "simulation_time": 266.1821005381644,
+      "base": {
+        "target": {
+          "x_m": 132.48001192420526,
+          "y_m": -105.44670172239434,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1821005381644,
+          "frame": 120199,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.48001192420526,
+          "y_m": -105.44670172239434,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1821005381644,
+          "frame": 120199,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": -3.3889182599028208e-06,
+        "throttle": 0.7169924764084671,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.1821005381644,
+          "frame": 120199,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.7169924974441528,
+        "brake": 0.0,
+        "steer": 3.3889182304847054e-06,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:02.056567+00:00",
+        "monotonic_ns": 345755766320,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 266.1821005381644,
+          "frame": 120199
+        },
+        "readback_clock": {
+          "timestamp_s": 266.23210053890944,
+          "frame": 120200
+        },
+        "expected": {
+          "throttle": 0.7169924764084671,
+          "brake": 0.0,
+          "steer": 3.3889182599028208e-06
+        },
+        "actual": {
+          "throttle": 0.7169924974441528,
+          "brake": 0.0,
+          "steer": 3.3889182304847054e-06
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 1,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120200,
+      "sensor_speed": 0.06103512469167119,
+      "gt_speed": 0.18472522692188006,
+      "progress_m": 0.003051756508480379,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.556025925994245,
+        "measurement_frame": 120199,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.48001192420526,
+            "y_m": -105.44670172239434,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 266.1821005381644,
+            "frame": 120199,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 120200,
+      "simulation_time": 266.23210053890944,
+      "base": {
+        "target": {
+          "x_m": 132.33628941093204,
+          "y_m": -105.44660358423411,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.23210053890944,
+          "frame": 120200,
+          "valid": true
+        }
+      },
+      "final": {
+        "target": {
+          "x_m": 132.33628941093204,
+          "y_m": -105.44660358423411,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.1111111111111112,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.23210053890944,
+          "frame": 120200,
+          "valid": true
+        }
+      },
+      "proposal": {
+        "steer": 6.23416462120211e-05,
+        "throttle": 0.5017718102534612,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 266.23210053890944,
+          "frame": 120200,
+          "valid": true
+        }
+      },
+      "api": {
+        "throttle": 0.5017718076705933,
+        "brake": 0.0,
+        "steer": -6.234164902707562e-05,
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false,
+        "gear": 0
+      },
+      "readback": {
+        "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+        "utc": "2026-11-09T15:10:02.252408+00:00",
+        "monotonic_ns": 345951613175,
+        "pid": 499,
+        "thread_id": 499,
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 266.23210053890944,
+          "frame": 120200
+        },
+        "readback_clock": {
+          "timestamp_s": 266.2821005396545,
+          "frame": 120201
+        },
+        "expected": {
+          "throttle": 0.5017718102534612,
+          "brake": 0.0,
+          "steer": -6.23416462120211e-05
+        },
+        "actual": {
+          "throttle": 0.5017718076705933,
+          "brake": 0.0,
+          "steer": -6.234164902707562e-05
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 1,
+        "reason": "NORMAL_SENSOR_CRUISE",
+        "matched": true
+      },
+      "readback_frame": 120201,
+      "sensor_speed": 0.46295167215639527,
+      "gt_speed": 0.5535350318759006,
+      "progress_m": 0.02619933904814673,
+      "f01": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 8.532878343454579,
+        "measurement_frame": 120199,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 132.33628941093204,
+            "y_m": -105.44660358423411,
+            "z_m": 0.0
+          },
+          "speed_mps": 1.1111111111111112,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 266.23210053890944,
+            "frame": 120200,
+            "valid": true
+          }
+        }
+      }
+    }
+  ],
+  "physical_launch_delay": "Cause not measured; positive throttle and later movement verified; no target gate blocked acceleration"
+}

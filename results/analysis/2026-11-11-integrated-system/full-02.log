@@ -1,0 +1,31 @@
+test_continuous_route (test_integrated_demo_flow.IntegrationTests.test_continuous_route) ... ERROR
+
+======================================================================
+ERROR: test_continuous_route (test_integrated_demo_flow.IntegrationTests.test_continuous_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 158, in test_continuous_route
+    command=r.cycle(raw.progress+v*.05)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1d_sensor_flow.py", line 176, in cycle
+    command=self.loop.step();self.world.tick();self.boundary.confirm_previous(self.now())
+                             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 452, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1d_sensor_flow.py", line 141, in <lambda>
+    self.world=endpoint.PacedWorld(self.raw,self.out,NS(request=lambda fn:(fn(),{'test_double':True})),phase_contract=self.phase)
+                                                                           ^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 430, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 813, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+----------------------------------------------------------------------
+Ran 1 test in 0.588s
+
+FAILED (errors=1)

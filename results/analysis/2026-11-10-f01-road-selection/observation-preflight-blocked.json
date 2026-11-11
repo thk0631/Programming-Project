@@ -1,0 +1,31 @@
+{
+  "status": "ENVIRONMENT_OBSERVATION_PREFLIGHT_BLOCKED",
+  "date_kst": "2026-11-10",
+  "user_authorization": "Road19 first, road0 conditional; CARLA server maximum once; no driving/vehicles/walkers/SR/DDS/WSL; stop before execution if extra authority is needed",
+  "attempted_operation": "System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners()",
+  "attempts": 1,
+  "result": "ACCESS_DENIED",
+  "powershell_error_type": "ParentContainsErrorRecordException",
+  "exit_code": 1,
+  "tool_chunk_id": "971bd8",
+  "first_statement_failed": true,
+  "later_process_and_file_queries_executed": false,
+  "current_tool_policy": {
+    "approval_policy": "granular",
+    "sandbox_approval": false
+  },
+  "elevation_requests": 0,
+  "alternative_query_or_execution_bypasses": 0,
+  "carla_server_starts": 0,
+  "carla_api_calls": 0,
+  "temporary_sensor_actors": 0,
+  "rgb_or_depth_captures": 0,
+  "driving_attempts": 0,
+  "wsl_sr_dds_uac_starts": 0,
+  "settings_mutations": 0,
+  "cleanup": "NOT_NEEDED_NO_RESOURCES_CREATED; not an independent verification of external current state",
+  "operating_source_edits": 0,
+  "automatic_retry": false,
+  "road_recommendation": "UNCONFIRMED; prior saved-map candidates only",
+  "next_requirement": "A permitted execution environment must pass the unchanged mandatory preflight before observation; do not reuse a failed or consumed driving Run"
+}

@@ -1,0 +1,31 @@
+{
+  "run_id": "m4sr-live3-168e5806ed0641079afca30ee6a69456",
+  "status": "PASS",
+  "checks": {
+    "runtime_complete": true,
+    "terminal": true,
+    "cycles": true,
+    "step_consume_ack": true,
+    "core_closed": true,
+    "detector_closed": true,
+    "world_restored": true,
+    "actors_removed": true,
+    "weather": true,
+    "runner_closed": true,
+    "server_closed": true,
+    "supervisor": true,
+    "resources": true,
+    "approved_motion_scope": true,
+    "three_new_risk_frames": true,
+    "risk_reduced_positive_base": true,
+    "ego_moving_risk_stop": true,
+    "all_risk_targets_stop": true,
+    "tentative_links": true,
+    "actual_target_motion": true,
+    "project_sensors_clean": true
+  },
+  "scope": "BOUNDED_EGO_APPROACH_RISK_STOP; no restart, clearance or M4 completion",
+  "ros2_in_control_path": true,
+  "windows_restore": "SEPARATE_READBACK_REQUIRED",
+  "wsl_restore": "SEPARATE_FINAL_STATE_REQUIRED"
+}

@@ -1,0 +1,117 @@
+{
+  "reason": "SAFETY_ABORT:RuntimeError:GT_SUPERVISOR:UNEXPECTED_TRAFFIC_OR_SIGNAL",
+  "clock": {
+    "timestamp_s": 23.35,
+    "frame": 467
+  },
+  "follow_active_start": {
+    "timestamp_s": 1.1,
+    "frame": 22
+  },
+  "elapsed_follow_s": 22.25,
+  "status": "NOT_PASSED",
+  "brake_confirmed": true,
+  "error": "CLEANUP_BEFORE_CONFIRMATION",
+  "endpoint": {
+    "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+    "sensor_remaining_m": 10.190000000000069,
+    "gt_remaining_m": 10.189999999999984,
+    "sensor_endpoint_distance_m": 10.189999999928265,
+    "gt_endpoint_distance_m": 10.189999999928185,
+    "position_tolerance_m": 0.5,
+    "position_ok": false,
+    "signals_passed": true,
+    "normal_endpoint_stop": false,
+    "command_applied": true,
+    "sensor_speed_mps": 4.999999999995154,
+    "gt_speed_mps": 5.0,
+    "stop_speed_mps": 0.2,
+    "both_speeds_ok": false,
+    "whole_body_margin_m": 1.0799994115564586,
+    "hold": {
+      "criterion": "elapsed_time_v1",
+      "required_s": 1.0,
+      "samples": 0,
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "duration_s": 0.0,
+      "sample_count_20_pass": false,
+      "elapsed_time_pass": false,
+      "status": "FAIL",
+      "consecutive_stop_samples": 0,
+      "stop_start_timestamp_s": null,
+      "stop_end_timestamp_s": null,
+      "stop_hold_duration_s": 0.0,
+      "time_tolerance_s": 0.0
+    },
+    "complete": false
+  },
+  "termination_mode": "prepared_route_endpoint",
+  "actual": "NOT_RUN",
+  "follow": "NOT_RUN",
+  "brake_confirmation": {
+    "binding": {
+      "run_id": "offline-complete-left",
+      "session_id": "offline-complete-left",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "efb88e074a0f565d8129dd038f19bc96402679010e0bd4625b8e2e47a796e004"
+    },
+    "epoch": 446,
+    "frame": 467,
+    "request_id": "request-446",
+    "abort_s": 0.0044599999999999865,
+    "deadline": 0.20446,
+    "reason": "RuntimeError:GT_SUPERVISOR:UNEXPECTED_TRAFFIC_OR_SIGNAL",
+    "status": "CONFIRMED",
+    "error": null,
+    "clock": {
+      "timestamp_s": 23.35,
+      "frame": 467
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 23.35,
+        "frame": 467,
+        "valid": true
+      }
+    },
+    "api_returned": true,
+    "tick_used": true,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 23.35,
+        "frame": 467
+      },
+      "readback_clock": {
+        "timestamp_s": 23.400000000000002,
+        "frame": 468
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:GT_SUPERVISOR:UNEXPECTED_TRAFFIC_OR_SIGNAL",
+      "matched": true
+    },
+    "confirmed_s": 0.0044599999999999865
+  },
+  "meaning": "Command readback only; not physical stop or cleanup success"
+}

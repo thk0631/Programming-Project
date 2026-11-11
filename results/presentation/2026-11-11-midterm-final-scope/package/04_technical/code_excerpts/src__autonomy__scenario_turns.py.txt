@@ -1,0 +1,62 @@
+SOURCE: src/autonomy/scenario_turns.py
+SOURCE_SHA256: cd012f0e20d3300559a8ee598d8a9cc055c8421ce65461770f4fe33116262793
+SOURCE_LINES: 219
+SELECTED_LINES: 122-175
+PURPOSE: 곡률·heading 및 회전 제어 결속
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0122:     def proof(self, ego, clock):
+0123:         self.verify_integrity()
+0124:         if (ego.stamp.source not in (Source.SENSOR,Source.DERIVED) or not ego.stamp.valid
+0125:                 or ego.stamp.frame!=clock.frame or ego.stamp.timestamp_s!=clock.timestamp_s
+0126:                 or not all(finite(v) for v in (ego.speed_mps,ego.yaw_rad)) or ego.speed_mps<0):
+0127:             raise ValueError('TURN_CURRENT_SENSOR_POSE_REQUIRED')
+0128:         p=project_static(self.route,ego.position);row=self.document['route'][p.segment]
+0129:         self.prepared.proof(ego,p.segment)
+0130:         error=math.remainder(ego.yaw_rad-row['yaw_rad'],2*math.pi)
+0131:         if abs(error)>.35:raise ValueError('TURN_HEADING_CORRIDOR')
+0132:         return dict(binding=asdict(self.binding),segment=p.segment,progress_m=p.s,
+0133:             road_id=row['road_id'],lane_id=row['lane_id'],junction_id=row['junction_id'],
+0134:             curve_cap_mps=min(self.caps[p.segment:p.segment+2]),
+0135:             lookahead=asdict(self.route.at(p.s+4.+.3*ego.speed_mps)))
+0136: 
+0137:     def constrain(self, world, target, clock):
+0138:         from .m3_urban import constrained_target, straight_lead_guard
+0139:         proof=self.proof(world.ego,clock)
+0140:         if world.lead is not None:
+0141:             from .scenario_pedestrian import with_lead
+0142:             from .scenario_integrated import selected,validate_lead_scope
+0143:             if selected(self.prepared):
+0144:                 validate_lead_scope(self.prepared,world.ego,world.lead)
+0145:             reason=straight_lead_guard(world.lead,0. if selected(self.prepared) else self.yaw_change,expected_lead=with_lead(self.prepared))
+0146:             if reason:raise ValueError(reason)
+0147:         # P1C owns UNKNOWN hold. Do not turn UNKNOWN into GREEN or bypass it.
+0148:         geometry_world=world
+0149:         if world.signal.relevant and (not world.signal.stamp.valid or world.signal.state is Signal.UNKNOWN):
+0150:             geometry_world=replace(world,signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,world.ego.stamp))
+0151:         cap,_,_=constrained_target(geometry_world,proof['curve_cap_mps'],self.route.length-proof['progress_m'],
+0152:                                   lead_enabled=world.lead is not None)
+0153:         if cap.speed_mps<target.speed_mps:
+0154:             target=replace(target,speed_mps=cap.speed_mps,stop_required=cap.stop_required,
+0155:                 reasons=tuple(dict.fromkeys((*target.reasons,*cap.reasons))))
+0156:         return target,proof
+0157: 
+0158:     def check_reply(self, detail, command, ego, clock):
+0159:         proof=self.proof(ego,clock);t=detail['target']
+0160:         if (detail.get('prepared_turn')!=proof or t['speed_mps']>proof['curve_cap_mps']+1e-9
+0161:                 or t['target']!=proof['lookahead']):raise ValueError('TURN_REPLY_GEOMETRY_OR_CAP')
+0162:         if not t['stop_required']:
+0163:             p=t['target'];dx=p['x_m']-ego.position.x_m;dy=p['y_m']-ego.position.y_m
+0164:             local_y=-math.sin(ego.yaw_rad)*dx+math.cos(ego.yaw_rad)*dy
+0165:             if abs(local_y)>1e-7 and command.steer*local_y<=0:raise ValueError('TURN_WRONG_STEERING_DIRECTION')
+0166: 
+0167: 
+0168: class PreparedMapRoute(PreparedTurnPlan):
+0169:     """Explicit offline common route contract; map validation stays in adapter.
+0170: 
+0171:     Supports multiple lane-follow/connector segments without claiming that
+0172:     missing signal geometry means signal-free. This is not actual authority.
+0173:     """
+0174:     def __init__(self, *, document, stationary_actor, vehicle_config, signal_plan,
+0175:                  signal_coverage):

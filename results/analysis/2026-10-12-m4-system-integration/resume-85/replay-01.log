@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-85\replay_saved.py", line 58, in <module>
+    surfaces.extend(motion.observe(packet))
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\adapters\intersection_surface_motion.py", line 46, in observe
+    if dt<=0 or s.frame<=then.frame:raise ValueError('MOTION_ORDER')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: MOTION_ORDER

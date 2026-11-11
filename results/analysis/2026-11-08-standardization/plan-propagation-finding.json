@@ -1,0 +1,17 @@
+{
+  "cause": "Selected moving-lead signal plan was validated, then admission reloaded the no-signal default plan and rejected its different hash.",
+  "first_error": "boundary-and-regression/unittest.log",
+  "first_test": "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+  "before_sensor_constructor": true,
+  "baseline_equivalence": "All four pre-edit source/test byte hashes matched this task baseline; no pre-edit source behavior was overwritten.",
+  "baseline_reexecution": "NOT_RUN",
+  "preserved": {
+    "src/autonomy/adapters/scenario_session.py": "71d55e39a6c1f41b2b8ee2388f7312d625d1653bddee8d4ba0c9ce01d9e77f15",
+    "src/autonomy/adapters/scenario_diagnostic.py": "09fb1cc3054d76252956d7ff09ea6734c652b1c826a7ef6994a93995d54e5344",
+    "src/autonomy/adapters/scenario_actuation.py": "bd1aabc4e33dc6def9e926cb4c287da8a905bd01401af5c8b6e4bfed10e97122",
+    "tests/test_scenario_moving_lead.py": "cf6069e4d359871cdfce254f7e11d3a40a261471c4ac777a46ed2e3e78bf1753"
+  },
+  "changes": "Session and actuator pass their selected plan. Admission verifies canonical config/layout/route/hash and then uses existing require_scope. Calls without selected plan still load the previous default.",
+  "actual": "NOT_RUN",
+  "verification": "PASS: selected-plan-final (signal/lead and negative scope); dependency-focused XSD PASS"
+}

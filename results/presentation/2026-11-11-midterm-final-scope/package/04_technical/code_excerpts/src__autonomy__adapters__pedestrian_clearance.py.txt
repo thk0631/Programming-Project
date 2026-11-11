@@ -1,0 +1,146 @@
+SOURCE: src/autonomy/adapters/pedestrian_clearance.py
+SOURCE_SHA256: b0826d133901c2819226523c2dbaa6f9a8b4c87911e9fd19555e5c5f7f95b5be
+SOURCE_LINES: 298
+SELECTED_LINES: 1-34,73-173
+PURPOSE: 후보 정규화 및 측정된 차체 전방 공간
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """RGB full-box envelope + finite-resolution current depth swept volume.
+0002: 
+0003: Consumes raw sensor measurements only. No CARLA actor, NPC state or map height
+0004: input. Reuses packed depth projection and measured ground fitting. A detector
+0005: box is a measured silhouette hypothesis, not an Actor identity; clipped,
+0006: ambiguous or insufficiently supported boxes cannot authorize restart.
+0007: """
+0008: import hashlib,math
+0009: from dataclasses import replace
+0010: from .restart_depth import DepthCorridor,decode
+0011: from ..pedestrian_resume import PedestrianClearance,PersonPathEnvelope
+0012: from ..sensor_contract import MeasurementOrigin
+0013: 
+0014: 
+0015: def normalize_persons(detection):
+0016:     """Selected resume profile only. Collection proposals are not body claims.
+0017: 
+0018:     Use the existing .5 body-confidence requirement also for person risk.
+0019:     Low-confidence proposals remain UNKNOWN, never a free-space measurement;
+0020:     current Depth still bounds every commanded metre independent of labels.
+0021:     Only exact duplicate boxes merge. Overlapping independent silhouettes remain
+0022:     distinct; every accepted candidate needs its own path envelope. The 32 wire bound is unchanged.
+0023:     """
+0024:     persons=[];excluded=[];seen=set();selected=[];indices=[];raw=0
+0025:     for i,d in enumerate(detection.raw_detections):
+0026:         if d.raw_label!='person':selected.append(d);indices.append(i);continue
+0027:         raw+=1
+0028:         key=tuple(d.bbox_xyxy_px)
+0029:         if d.confidence<.5:excluded.append(dict(index=i,reason='BELOW_BODY_CONFIDENCE_UNKNOWN'))
+0030:         elif key in seen:excluded.append(dict(index=i,reason='EXACT_DUPLICATE_SILHOUETTE'))
+0031:         else:seen.add(key);persons.append(d);selected.append(d);indices.append(i)
+0032:     return replace(detection,raw_detections=tuple(selected)),dict(raw_person_count=raw,
+0033:         eligible_unique_count=len(persons),overflow=len(persons)>32,excluded=excluded,
+0034:         wire_to_raw_detection_index=indices,confidence_min=.5,identity_claim='NONE',absence='UNKNOWN_NOT_CLEAR')
+
+[... selected range ...]
+
+0073: class ClearanceProducer:
+0074:     def __init__(self, prepared, binding, camera, geometry):
+0075:         self.prepared,self.binding,self.camera,self.geometry=prepared,binding,camera,geometry
+0076:         self.last=None;self.stable=0;self.plane=None;self.detail={}
+0077:         import numpy as np
+0078:         c=prepared.config
+0079:         # A conservative sampled envelope with 2cm depth margin. No floor
+0080:         # pixel-to-point equality: finite pixel footprint is accounted for.
+0081:         self.x=2.45+np.arange(1,176)*.2
+0082:         self.lateral=np.arange(-1.5,1.501,.15)
+0083:         # Own bounding box is calibration, not obstacle GT. Do not require an
+0084:         # arbitrary pedestrian-height box above a smaller vehicle to be empty.
+0085:         self.corners=np.asarray(geometry.calibration['ego_corners'],dtype=float)
+0086:         if self.corners.shape!=(8,3) or not np.isfinite(self.corners).all():
+0087:             raise ValueError('F01_CLEARANCE_BODY_CALIBRATION')
+0088:         if self.corners[:,2].max()-self.corners[:,2].min()<=0:
+0089:             raise ValueError('F01_CLEARANCE_BODY_HEIGHT')
+0090: 
+0091:     def path_xy(self, xy, ego):
+0092:         # Only the integrated curved route changes the query geometry. The
+0093:         # map supplies WHERE to query; every free/ground claim still requires
+0094:         # the current measured depth pixels, with unchanged uncertainty.
+0095:         from ..scenario_integrated import selected
+0096:         if not selected(self.prepared):return xy
+0097:         import numpy as np
+0098:         from ..m3_urban_ego import project_static
+0099:         route=self.prepared.route;s=project_static(route,ego.position).s
+0100:         stations=s+xy[:,0]
+0101:         axis=np.asarray(route.cumulative)
+0102:         pts=np.array([(p.x_m,p.y_m) for p in route.points])
+0103:         idx=np.clip(np.searchsorted(axis,stations,side='right')-1,0,len(axis)-2)
+0104:         tangent=(pts[idx+1]-pts[idx])/np.asarray(route.lengths)[idx,None]
+0105:         # End extrapolation is a query only, never proof of road/free space.
+0106:         center=pts[idx]+(stations-axis[idx])[:,None]*tangent
+0107:         world=center+xy[:,1,None]*np.column_stack((tangent[:,1],-tangent[:,0]))
+0108:         delta=world-[ego.position.x_m,ego.position.y_m]
+0109:         co,si=math.cos(ego.yaw_rad),math.sin(ego.yaw_rad)
+0110:         return np.column_stack((delta[:,0]*co+delta[:,1]*si,delta[:,0]*si-delta[:,1]*co))
+0111: 
+0112:     def observe(self, frame, rgb, detection, estimate, clock, packet):
+0113:         import numpy as np
+0114:         g=self.geometry;c=self.prepared.config;ego=estimate.ego
+0115:         if (not g.calibration.get('readback_verified') or frame.origin.sensor_id!=str(g.calibration['depth_id']) or
+0116:                 frame.origin.stamp.frame!=clock.frame or frame.origin.stamp.timestamp_s!=clock.timestamp_s or
+0117:                 rgb.stamp.frame!=clock.frame or rgb.stamp.timestamp_s!=clock.timestamp_s or
+0118:                 ego.stamp.frame!=clock.frame or not ego.stamp.valid or estimate.status!='READY'):
+0119:             raise ValueError('F01_CLEARANCE_SENSOR_BINDING')
+0120:         if (frame.width,frame.height,frame.fov)!=(c['depth_width'],c['depth_height'],c['depth_fov']):raise ValueError('F01_CLEARANCE_INTRINSICS')
+0121:         d=decode(frame.payload,frame.width,frame.height)
+0122:         valid=np.isfinite(d)&(d>.01)&(d<999.)
+0123:         points=(g.rays*np.where(valid,d,0)[:,:,None])@g.R.T+g.t
+0124:         coef,model=g.ground(points,valid)
+0125:         continuous=self.last is None or (clock.frame==self.last.frame+1 and abs(clock.timestamp_s-self.last.timestamp_s-.05)<1e-7)
+0126:         self.last=clock
+0127:         stable=coef is not None and (self.plane is None or np.all(abs(coef-self.plane)<[.01,.01,.03]))
+0128:         self.stable=self.stable+1 if stable and continuous else 0
+0129:         self.plane=coef
+0130:         calibrated=self.stable>=3
+0131:         prefix=0.;visibility=dict(reason='GROUND_MODEL_NOT_STABLE',first_blocked_x_m=None)
+0132:         if calibrated:
+0133:             # Re-evaluate roof height above this frame's measured support plane.
+0134:             # .20m headroom is explicit selection metadata; depth margin and
+0135:             # all-points volume/floor checks remain independent and unchanged.
+0136:             top=float(np.max(self.corners[:,2]-self.corners[:,:2]@coef[:2]-coef[2])+c['depth_body_headroom_m'])
+0137:             z=np.append(np.arange(.15,top,.15),top)
+0138:             volume=np.stack(np.meshgrid(self.x,self.lateral,z,indexing='ij'),axis=-1).reshape(-1,3)
+0139:             volume[:,:2]=self.path_xy(volume[:,:2],ego)
+0140:             volume[:,2]+=volume[:,:2]@coef[:2]+coef[2]
+0141:             vc,vd,vg=g.sample(d,volume)
+0142:             # Adjacent depth pixel footprint plus conservative range margin.
+0143:             free=vg&(np.min(vd,axis=0)>vc[:,0]+c['depth_error_margin_m'])
+0144:             volume_ok=free.reshape(len(self.x),-1).all(axis=1)
+0145:             ok=volume_ok.copy()
+0146:             # Ground support per longitudinal row; pixel footprint distance
+0147:             # expands with range, bounded at 0.50m, never extrapolated from map.
+0148:             lateral=np.arange(-1.5,1.501,.15)
+0149:             xy=np.stack(np.meshgrid(self.x,lateral,indexing='ij'),axis=-1).reshape(-1,2)
+0150:             xy=self.path_xy(xy,ego)
+0151:             floor=np.column_stack((xy,xy@coef[:2]+coef[2]))
+0152:             cam,u,v,fov=g.project(floor);ui=np.clip(np.rint(u).astype(int),0,frame.width-1);vi=np.clip(np.rint(v).astype(int),0,frame.height-1)
+0153:             m=points[vi,ui];residual=abs(m[:,2]-m[:,:2]@coef[:2]-coef[2])
+0154:             # Ground projection has a longitudinal x²/(height*f) footprint,
+0155:             # unlike a fronto-parallel plane. Use that finite pixel footprint;
+0156:             # keep a hard 0.5m support bound and the independent volume test.
+0157:             height=max(.5,float(g.t[2]-coef[2]))
+0158:             footprint=np.minimum(.5,np.maximum(.04,1.5*np.hypot(cam[:,0]/g.f,cam[:,0]**2/(height*g.f))))
+0159:             supported=(fov&valid[vi,ui]&(residual<=.06)&(np.linalg.norm(m[:,:2]-xy,axis=1)<=footprint)).reshape(len(self.x),len(lateral)).all(axis=1)
+0160:             ok &= supported
+0161:             bad=np.flatnonzero(~ok);prefix=float((bad[0] if len(bad) else len(ok))*.2)
+0162:             own_min=np.asarray(g.calibration['ego_corners']).min(axis=0)
+0163:             own_max=np.asarray(g.calibration['ego_corners']).max(axis=0)
+0164:             own=((m>=own_min-.02)&(m<=own_max+.02)).all(axis=1)
+0165:             visibility=dict(reason='OBSERVED_PREFIX' if prefix else 'PREFIX_OCCLUDED_OR_UNSUPPORTED',
+0166:                 first_blocked_x_m=float(self.x[bad[0]]) if len(bad) else None,
+0167:                 own_body_floor_returns=int(own.sum()),ground_supported_rows=int(supported.sum()),
+0168:                 visible_rows=int(ok.sum()),prefix_rows=int(prefix/.2),
+0169:                 body_top_above_support_m=top,headroom_m=c['depth_body_headroom_m'],
+0170:                 body_calibration_source='OWN_BOUNDING_BOX_NOT_OBSTACLE_GT',
+0171:                 rows=[dict(x_m=float(x),volume_clear=bool(v),floor_supported=bool(s))
+0172:                       for x,v,s in zip(self.x,volume_ok,supported)],
+0173:                 valid_depth_samples=int(valid.sum()),sample_count=int(len(volume)),

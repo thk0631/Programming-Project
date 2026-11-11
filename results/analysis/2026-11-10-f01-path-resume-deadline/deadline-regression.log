@@ -1,0 +1,18 @@
+test_163_existing_session_actuation_tick_readback (test_scenario_phase.PhaseTests.test_163_existing_session_actuation_tick_readback) ... ok
+test_begin_ack_time_is_inside_original_cycle_deadline (test_scenario_phase.PhaseTests.test_begin_ack_time_is_inside_original_cycle_deadline) ... ok
+test_callback_delay_C11_does_not_consume (test_scenario_phase.PhaseTests.test_callback_delay_C11_does_not_consume) ... ok
+test_native_publish_return_after_deadline_not_complete (test_scenario_phase_end.EndOwnershipTests.test_native_publish_return_after_deadline_not_complete) ... ok
+test_end_ack_exact_deadline (test_scenario_phase_end.EndOwnershipTests.test_end_ack_exact_deadline) ... ok
+test_enqueue_keeps_cycle_responsibility (test_scenario_phase_end.EndOwnershipTests.test_enqueue_keeps_cycle_responsibility) ... ok
+test_unlatched_expiry_returns_to_owner_for_one_distinct_brake_tick (test_phase_return_pre_rpc_deadline.PhaseReturnOwnerRecoveryTests.test_unlatched_expiry_returns_to_owner_for_one_distinct_brake_tick) ... ok
+test_199ms_normal_return_allows_snapshot (test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_199ms_normal_return_allows_snapshot) ... ok
+test_201ms_without_prior_guard_fault_must_not_read_world (test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_201ms_without_prior_guard_fault_must_not_read_world) ... ok
+test_401ms_prior_abort_timeout_must_not_read_world (test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_401ms_prior_abort_timeout_must_not_read_world) ... ok
+test_exact_200ms_remains_allowed (test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_exact_200ms_remains_allowed) ... ok
+test_unissued_native_return_cannot_be_receipted (test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_unissued_native_return_cannot_be_receipted) ... ok
+test_wrong_port_is_not_return_proof (test_phase_return_pre_rpc_deadline.PhaseReturnPreRpcDeadlineTests.test_wrong_port_is_not_return_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 6.806s
+
+OK

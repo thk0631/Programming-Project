@@ -1,0 +1,73 @@
+{
+  "files": [
+    {
+      "path": "src/autonomy/ros2_contract.py",
+      "size": 31247,
+      "sha256": "fc78528cc488b187d478ece5341dcb86df97be1edc0f843809458307459dc367"
+    },
+    {
+      "path": "src/autonomy/m3_follow.py",
+      "size": 9333,
+      "sha256": "8ed5644343cfe407203739057e43b967f38876bd925f1e409a186706f1c27a9c"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_bridge.py",
+      "size": 16395,
+      "sha256": "a3b73b145e0c8da1d8bfd539a5bd2de603663afdaf5513e795a1391050ae5bf1"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_backend.py",
+      "size": 16142,
+      "sha256": "09bcae10ab5ea8c9f7af97df4d93ce2368c4772e92f3aace0ecd67914b6577ac"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_dds.py",
+      "size": 26346,
+      "sha256": "f2cd0bd800e94cb484e70fb6d4591d6c32c3e29ebf74f186e777ff49a8149694"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_session.py",
+      "size": 38769,
+      "sha256": "2c36c2e6dc191e60785ba7634a38c15e7f81275fc33167b17e3a76c3ca6175cc"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_sensors.py",
+      "size": 33286,
+      "sha256": "a9eccc07a9c9603e76034b0df2c642240920accd59ff95785f8a48313b8d0c14"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_endpoint_runtime.py",
+      "size": 14130,
+      "sha256": "a68c9ace4fdfbe0376e9aa96b17c4a91902c514ce5d55f0a251d7f0f423a9516"
+    },
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "size": 373758,
+      "sha256": "d5694854a60b2318600f751009452eab5922a52343fa6f79869847db4028f596"
+    },
+    {
+      "path": "STATUS.md",
+      "size": 510643,
+      "sha256": "674c76930cfd47291721d61cd11d10a86a4877d1a262e30f3bd009083716b19f"
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "size": 466311,
+      "sha256": "fc0f26c1d46e80e043c4678b915347082edf5a3a08455a2ff7748b7b8ef41043"
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "size": 558784,
+      "sha256": "17d365810c13ad6cedfa5a2e6d4731ef61639892b8bb46d8673f0b7aca1607ed"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "size": 372983,
+      "sha256": "a1a7d00cd4c29692a9eb2c34b3cbede3b8279a749470c17f0ae68d81cf64d13d"
+    }
+  ],
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "branch": "main",
+  "git_status": " M AGENTS.md\n M CHATGPT_HANDOFF_V2.md\n M NEXT_ACTIONS.md\n M PROJECT.md\n M STATUS.md\n M docs/DECISIONS.md\n M docs/DEVELOPMENT_LOG.md\n M docs/M4_SYSTEM_INTEGRATION_2026-10-12.md\n M experiments/m3_crossing_yield/offline-demo.json\n M scripts/invoke_m4_live3_preparation.ps1\n M scripts/invoke_m4_scenario_session.ps1\n M scripts/m4_live3_delivery.py\n M scripts/m4_rpc_preparation.ps1\n M scripts/m4_scenario_dds_bootstrap.bash\n M scripts/prepare_m4_diagnostics.ps1\n M scripts/run_m4_scenario.py\n M scripts/run_m4_scenario_dds_environment.py\n M src/autonomy/adapters/scenario_actuation.py\n M src/autonomy/adapters/scenario_backend.py\n M src/autonomy/adapters/scenario_bridge.py\n M src/autonomy/adapters/scenario_crossing_scene.py\n M src/autonomy/adapters/scenario_dds.py\n M src/autonomy/adapters/scenario_detector_process.py\n M src/autonomy/adapters/scenario_diagnostic.py\n M src/autonomy/adapters/scenario_live3_authority.py\n M src/autonomy/adapters/scenario_live3_process.py\n M src/autonomy/adapters/scenario_live3_runtime.py\n M src/autonomy/adapters/scenario_phase.py\n M src/autonomy/adapters/scenario_ros2_node.py\n M src/autonomy/adapters/scenario_runtime.py\n M src/autonomy/adapters/scenario_sensors.py\n M src/autonomy/adapters/scenario_session.py\n M src/autonomy/adapters/scenario_termination.py\n M src/autonomy/m3_follow.py\n M src/autonomy/ros2_contract.py\n M src/autonomy/scenario_conflict.py\n M tests/check_m4_live3_entry.ps1\n M tests/check_m4_r74_pipeline.py\n M tests/test_scenario_crossing_recovery.py\n M tests/test_scenario_dds_environment.py\n M tests/test_scenario_functional_live3.py\n M tests/test_scenario_phase_dds.py\n?? config/scenarios/m4_approach_ego_route.json\n?? config/scenarios/m4_driving_ego_route.json\n?? config/scenarios/m4_intersection_approach.json\n?? config/scenarios/m4_intersection_conflict.json\n?? config/scenarios/m4_intersection_crossing.json\n?? config/scenarios/m4_intersection_driving.json\n?? config/scenarios/m4_intersection_ego_route.json\n?? config/scenarios/m4_local_depth_restart.json\n?? config/scenarios/m4_restart_observation.json\n?? config/scenarios/remote_prepared_endpoint_20kmh_v1.json\n?? config/scenarios/remote_prepared_endpoint_low_speed_v1.json\n?? config/scenarios/remote_prepared_endpoint_v1.json\n?? docs/DEVELOPMENT_WORKFLOW_NOV2026.md\n?? docs/NOV2026_DELIVERY_PLAN.md\n?? docs/PROJECT_HANDOFF_2026-11-06.md\n?? docs/PROJECT_RESUME_2026-11-06.md\n?? docs/R85_PAUSE_VERIFICATION_2026-11-06.md\n?? src/autonomy/adapters/intersection_object_tracks.py\n?? src/autonomy/adapters/intersection_path_observations.py\n?? src/autonomy/adapters/intersection_surface_motion.py\n?? src/autonomy/adapters/restart_depth.py\n?? src/autonomy/adapters/restart_observations.py\n?? src/autonomy/adapters/scenario_approach_scene.py\n?? src/autonomy/adapters/scenario_driving_scene.py\n?? src/autonomy/adapters/scenario_endpoint_runtime.py\n?? src/autonomy/adapters/scenario_intersection_scene.py\n?? src/autonomy/adapters/scenario_restart_scene.py\n?? src/autonomy/intersection_driving.py\n?? src/autonomy/scenario_approach.py\n?? src/autonomy/scenario_driving.py\n?? src/autonomy/scenario_endpoint.py\n?? src/autonomy/scenario_intersection.py\n?? src/autonomy/scenario_local_restart.py\n?? src/autonomy/scenario_restart.py\n?? tests/check_p1a_20kmh_entry.ps1\n?? tests/check_p1a_diagnostics_path.ps1\n?? tests/check_p1a_live_entry.ps1\n?? tests/fixtures/r85_first_signal_estimate.json\n?? tests/test_intersection_driving.py\n?? tests/test_intersection_driving_connection.py\n?? tests/test_intersection_driving_integration.py\n?? tests/test_intersection_signal_connection.py\n?? tests/test_phase_return_pre_rpc_deadline.py\n?? tests/test_r85_c03_boundaries.py\n?? tests/test_r85_c04_depth_diagnostics.py\n?? tests/test_r85_c06_depth_candidate.py\n?? tests/test_restart_lamp_interior.py\n?? tests/test_restart_observations.py\n?? tests/test_scenario_approach.py\n?? tests/test_scenario_approach_boundary.py\n?? tests/test_scenario_crossing_motion.py\n?? tests/test_scenario_endpoint_20kmh.py\n?? tests/test_scenario_endpoint_live_entry.py\n?? tests/test_scenario_intersection.py\n?? tests/test_scenario_local_restart.py\n?? tests/test_scenario_prepared_endpoint.py\n?? tests/test_scenario_restart.py\n",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9"
+}

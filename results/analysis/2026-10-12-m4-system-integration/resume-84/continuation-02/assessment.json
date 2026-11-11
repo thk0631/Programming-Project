@@ -1,0 +1,227 @@
+{
+  "status": "R84_ACTUAL_NOT_PASSED_POST_ACTUAL_POSE_REPAIR_OFFLINE_PASS",
+  "run_id": "m4sr-live3-854a05b0ef924b2b8a15ecf8d426c21c",
+  "actual_attempts": 1,
+  "retries": 0,
+  "wsl_starts": 1,
+  "server_starts": 1,
+  "sr_sessions": 1,
+  "ros_peer": 1,
+  "ros_core": 1,
+  "inference_workers": 1,
+  "uac_apply_exit": 0,
+  "uac_restore_exit": 0,
+  "first_failure": "SAFETY_ABORT:RuntimeError:DEPTH_EXTRINSIC_READBACK",
+  "failure_frame": 115793,
+  "failure_sim_time_s": 266.63328282535076,
+  "step": 0,
+  "consume": 0,
+  "normal_apply": 0,
+  "normal_readback": 0,
+  "ack": 0,
+  "positive_final_throttle": 0,
+  "application_api_count": 29,
+  "actual_restart": "NOT_RUN",
+  "actual_restart_distance_m": null,
+  "actual_depth_image": "NOT_RUN",
+  "actual_depth_calibration": "NOT_VERIFIED",
+  "actual_RGB_green": "NOT_RUN",
+  "actual_local_permission": "NOT_RUN",
+  "actual_v5_request_reply": "NOT_RUN",
+  "actual_model_inferences": 0,
+  "actual_dds_readiness": "PASS_HELLO_READY_ONLY",
+  "callbacks": {
+    "gnss": {
+      "count": 1,
+      "last": {
+        "sensor_id": "117",
+        "frame": 115794,
+        "timestamp_s": 266.6832828260958,
+        "source": "SENSOR",
+        "monotonic_ns": 330559237435
+      }
+    },
+    "imu": {
+      "count": 1,
+      "last": {
+        "sensor_id": "118",
+        "frame": 115794,
+        "timestamp_s": 266.6832828260958,
+        "source": "SENSOR",
+        "monotonic_ns": 330559147895
+      }
+    },
+    "rgb": {
+      "count": 1,
+      "last": {
+        "sensor_id": "119",
+        "frame": 115794,
+        "timestamp_s": 266.6832828260958,
+        "source": "SENSOR",
+        "monotonic_ns": 330594138045
+      }
+    },
+    "radar": {
+      "count": 1,
+      "last": {
+        "sensor_id": "120",
+        "frame": 115794,
+        "timestamp_s": 266.6832828260958,
+        "source": "SENSOR",
+        "monotonic_ns": 330559549638
+      }
+    }
+  },
+  "depth_sensor_actor_id": 121,
+  "actor_preparation": {
+    "state": "PRE_DRIVE_READY",
+    "ready": true,
+    "reason": null,
+    "start_frame": 115767,
+    "stable_since_frame": 115773,
+    "speed_limit_mps": 0.2,
+    "hold_s": 1.0,
+    "timeout_s": 2.0,
+    "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+  },
+  "phase_event_counts": {
+    "BRAKE_AUTHORIZED": 29,
+    "DIAGNOSTIC_BOOTSTRAP_TICK": 26,
+    "TICK_AUTHORIZED": 26,
+    "TICK_NATIVE_CALL_ENTERED": 27,
+    "TICK_RETURNED": 27,
+    "READBACK_VERIFIED": 26,
+    "STARTUP_PREPARE_BUDGET_STARTED": 1,
+    "SENSOR_CREATION_START": 1,
+    "LOCAL_ABORT_AUTHORITY_REVOKED": 1,
+    "FAILURE_TO_SR_OWNER": 1,
+    "SR_OWNER_STOP_ENTRY": 1,
+    "BRAKE_API_RETURNED": 1,
+    "BRAKE_TICK_AUTHORIZED": 1,
+    "BRAKE_TICK_FRAME_WAIT_BOUND": 1,
+    "BRAKE_TICK_RETURN_OBSERVED": 1,
+    "ABORT_READBACK_OBSERVED": 1,
+    "BRAKE_COMMAND_CONFIRMED_NOT_PHYSICAL_STOP": 1
+  },
+  "abort_brake": {
+    "status": "CONFIRMED",
+    "elapsed_ms": 12.290014999962295,
+    "deadline_s": 0.2,
+    "api_returned": true,
+    "tick_used": true,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 266.63328282535076,
+        "frame": 115793
+      },
+      "readback_clock": {
+        "timestamp_s": 266.6832828260958,
+        "frame": 115794
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": 0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:DEPTH_EXTRINSIC_READBACK",
+      "matched": true
+    }
+  },
+  "cycle_deadline": "NOT_RUN_NO_NORMAL_CYCLE",
+  "cleanup": {
+    "peer_exit": 1,
+    "peer_meaning": "nonzero trial failure, not normal success",
+    "core_exit": 0,
+    "core_context": {
+      "status": "PASS"
+    },
+    "peer_context": {
+      "status": "PASS"
+    },
+    "inference": {
+      "session_id": "m4sr-live3-854a05b0ef924b2b8a15ecf8d426c21c",
+      "pid": 535,
+      "exit_code": 0,
+      "forced_kill": false,
+      "failure": null,
+      "errors": [],
+      "cooperative_eof_requested": true,
+      "kill_reason": null,
+      "alive": false
+    },
+    "server_exit": 0,
+    "forced_termination": false,
+    "remaining_actors": {
+      "status": "PASS",
+      "remaining_new_actors": [],
+      "world_id": 6372238421780699204,
+      "automatic_destroy": false
+    },
+    "world_restored": true,
+    "settings": true,
+    "weather": true,
+    "view_position_error": 0.0,
+    "view_angle_error": 0.0,
+    "map": true,
+    "map_load_calls": 0,
+    "remaining_os": {
+      "processes": [],
+      "ports": []
+    },
+    "windows": "RESTORED_READBACK_PASS",
+    "holder_exit": 0,
+    "wsl_immediate": "Running",
+    "wsl_followup": {
+      "utc": "2026-11-03T08:44:14.5940368+00:00",
+      "command": "wsl.exe --list --verbose",
+      "exit_code": 0,
+      "text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n"
+    },
+    "sensor_cleanup_note": "Lease constructor failed; cleanup.json NOT_CREATED label is not actor-creation evidence. Lifecycle proves sensor121 destroy RETURNED; final all-new actors zero."
+  },
+  "source_freeze": [
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 320.871320817,
+        "status": "PASS",
+        "end_s": 322.246308977
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 333.811953329,
+        "status": "PASS",
+        "end_s": 335.217929729
+      }
+    ],
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 328.917102348,
+        "status": "PASS",
+        "end_s": 330.315968434
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 332.204128136,
+        "status": "PASS",
+        "end_s": 333.582335534
+      }
+    ]
+  ],
+  "m4": "INCOMPLETE",
+  "r83": "PRESERVED_PASS",
+  "post_actual_source": "OFFLINE_ONLY_NO_SECOND_ACTUAL"
+}

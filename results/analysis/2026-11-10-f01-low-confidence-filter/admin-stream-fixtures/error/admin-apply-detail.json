@@ -1,0 +1,27 @@
+{
+  "MutationStarted": false,
+  "Stderr": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\error\\admin-apply-stderr.log",
+  "StartedUTC": "2026-11-10T12:27:23.7742217+00:00",
+  "ProcessId": 2872,
+  "RunId": "offline-stream-only",
+  "Stdout": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\error\\admin-apply-stdout.log",
+  "ExitCode": 0,
+  "Events": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\error\\admin-apply-events.jsonl",
+  "Action": "Apply",
+  "FirstError": {
+    "Message": "NONTERMINATING_STREAM",
+    "ExceptionType": "Microsoft.PowerShell.Commands.WriteErrorException",
+    "FullyQualifiedErrorId": "Microsoft.PowerShell.Commands.WriteErrorException,target.ps1",
+    "Category": "NotSpecified: (:) [Write-Error], WriteErrorException",
+    "Stage": "TARGET",
+    "ScriptName": "",
+    "Line": 5,
+    "Position": "At line:5 char:2\r\n+  & $Target @Arguments *>&1 | ForEach-Object {\r\n+  ~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "ScriptStackTrace": "at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\target.ps1: line 11\r\nat Invoke-M4DiagnosticTarget, <No file>: line 5\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 41\r\nat Invoke-M4AdminLogged, <No file>: line 11\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 37",
+    "ErrorRecord": "\r\nPSMessageDetails      : \r\nException             : Microsoft.PowerShell.Commands.WriteErrorException: NONTERMINATING_STREAM\r\nTargetObject          : \r\nCategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException\r\nFullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,target.ps1\r\nErrorDetails          : \r\nInvocationInfo        : System.Management.Automation.InvocationInfo\r\nScriptStackTrace      : at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-low-confidence-filter\\admin-stream-fixtures\\target.ps1: line 11\r\n                        at Invoke-M4DiagnosticTarget, <No file>: line 5\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 41\r\n                        at Invoke-M4AdminLogged, <No file>: line 11\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_streams.ps1: line 37\r\nPipelineIterationInfo : {0, 0, 5}\r\n\r\n",
+    "InnerExceptions": [],
+    "MutationStarted": false
+  },
+  "LastStage": "TARGET",
+  "EndedUTC": "2026-11-10T12:27:25.2359854+00:00"
+}

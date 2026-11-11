@@ -1,0 +1,43 @@
+{
+  "normal_cycles": [],
+  "normal_rtt": "NOT_RUN",
+  "abort": {
+    "status": "CONFIRMED",
+    "elapsed_ms": 12.290014999962295,
+    "deadline_s": 0.2,
+    "api_returned": true,
+    "tick_used": true,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 266.63328282535076,
+        "frame": 115793
+      },
+      "readback_clock": {
+        "timestamp_s": 266.6832828260958,
+        "frame": 115794
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": 0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:DEPTH_EXTRINSIC_READBACK",
+      "matched": true
+    }
+  },
+  "no_new_upper_limit_or_threshold_change": true,
+  "preparation_ticks": 26,
+  "normal_cycle_count": 0
+}

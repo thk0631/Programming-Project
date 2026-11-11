@@ -1,0 +1,45 @@
+{
+  "core": {
+    "reason": "INITIALIZATION_EXCEPTION",
+    "guard": {
+      "status": "CLOSED",
+      "reason": "ARM_FAILURE:INTERSECTION_INITIAL_PLACEMENT_INVALID",
+      "fault_wall": 323.667560182
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "worker": {
+      "status": "NOT_CREATED_OR_NOT_OWNED",
+      "exit_code": null,
+      "errors": []
+    },
+    "errors": []
+  },
+  "context": {
+    "status": "PASS"
+  },
+  "remote_core": null,
+  "errors": [],
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 321.913728487,
+      "status": "PASS",
+      "end_s": 323.427235706
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 323.740606857,
+      "status": "PASS",
+      "end_s": 325.151749158
+    }
+  ],
+  "consumed": {},
+  "ack_count": 0
+}

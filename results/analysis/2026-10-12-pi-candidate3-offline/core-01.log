@@ -85,10 +85,10 @@ test_saved_baseline_first_171_rows_keep_167_commands (test_m3_pi_boundaries.Boun
 FAIL: test_session_config_gate_python_and_powershell_with_process_fixtures (test_controller_near_target_integral.NearTargetTests.test_session_config_gate_python_and_powershell_with_process_fixtures)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_controller_near_target_integral.py", line 114, in test_session_config_gate_python_and_powershell_with_process_fixtures
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_controller_near_target_integral.py", line 114, in test_session_config_gate_python_and_powershell_with_process_fixtures
     result=f.ps('Run');self.assertEqual(result.returncode,0,result.stdout+result.stderr)
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 2 != 0 : b"ONE authorized candidate3 run; m3pi-test-baseline-04\r\nC:\\Users\\thk0631\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe: can't open file 'C:\\\\Users\\\\thk0631\\\\OneDrive\\\\Desktop\\\\2026-2-2\\\\\xed\x94\x84\xeb\xa1\x9c\xea\xb7\xb8\xeb\x9e\x98\xeb\xb0\x8d\xed\x94\x84\xeb\xa1\x9c\xec\xa0\x9d\xed\x8a\xb8-Codex\\\\Codex\\\\results\\\\analysis\\\\2026-10-12-pi-candidate3-offline\\\\tmp\\\\core-01\\\\session-fixtures\\\\\xed\x95\x9c\xea\xb8\x80 space nm8e0ygy\\\\scripts\\\\m3_pi_session.py': [Errno 2] No such file or directory\r\n"
+AssertionError: 2 != 0 : b"ONE authorized candidate3 run; m3pi-test-baseline-04\r\nC:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe: can't open file 'C:\\\\Users\\\\USER\\\\OneDrive\\\\Desktop\\\\2026-2-2\\\\\xed\x94\x84\xeb\xa1\x9c\xea\xb7\xb8\xeb\x9e\x98\xeb\xb0\x8d\xed\x94\x84\xeb\xa1\x9c\xec\xa0\x9d\xed\x8a\xb8-Codex\\\\Codex\\\\results\\\\analysis\\\\2026-10-12-pi-candidate3-offline\\\\tmp\\\\core-01\\\\session-fixtures\\\\\xed\x95\x9c\xea\xb8\x80 space nm8e0ygy\\\\scripts\\\\m3_pi_session.py': [Errno 2] No such file or directory\r\n"
 
 ----------------------------------------------------------------------
 Ran 82 tests in 17.094s

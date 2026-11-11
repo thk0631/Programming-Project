@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-82\connect_implementation.py", line 26, in <module>
+    edit(f,'requested_speed_mps=None, conflict_config=None):','requested_speed_mps=None, conflict_config=None, profile=None):')
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-82\connect_implementation.py", line 5, in edit
+    p=R/name;s=p.read_text(encoding='utf8');assert s.count(old)==count,(name,old,s.count(old));p.write_text(s.replace(old,new),encoding='utf8',newline='')
+                                                   ^^^^^^^^^^^^^^^^^^^
+AssertionError: ('src/autonomy/adapters/scenario_bridge.py', 'requested_speed_mps=None, conflict_config=None):', 2)

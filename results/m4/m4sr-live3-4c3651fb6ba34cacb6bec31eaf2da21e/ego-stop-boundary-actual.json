@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "source": "ACTUAL_TRAFFIC_LIGHT_STOP_WAYPOINT_API",
+  "signal_opendrive_id": "466",
+  "design_no_go_s_m": 15.41598516919958,
+  "returned_waypoints": [
+    {
+      "road_id": 8,
+      "lane_id": -1,
+      "s": 16.795991897583026,
+      "x_m": 45.85185623168945,
+      "y_m": 210.79385375976562,
+      "z_m": 0.0,
+      "projected_progress_m": 16.41598516919958,
+      "projection_distance_m": 5.785841474423452e-07
+    }
+  ],
+  "selected_road_lane": [
+    8,
+    -1
+  ],
+  "stop_waypoint_progress_m": [
+    16.41598516919958
+  ],
+  "signal_id": 9,
+  "comparisons": [
+    {
+      "lhs_design_no_go_m": 15.41598516919958,
+      "rhs_stop_progress_m": 16.41598516919958,
+      "operator": "<",
+      "passes": true,
+      "upstream_margin_m": 1.0
+    }
+  ],
+  "opendrive_id": "466",
+  "signal_location_xyz": [
+    48.51997756958008,
+    203.2799530029297,
+    0.2199999988079071
+  ],
+  "saved_stop_reference": {
+    "kind": "ONE_METRE_UPSTREAM_OF_SAVED_ACTUAL_STOP_WAYPOINT_AND_JUNCTION",
+    "reference_file": "results/m3/m3-signal-shadow-20260928-prep/signals-static.json",
+    "reference_sha256": "998a70f18f8cf165f12eff3091139c659458984ccc7dc984323e26a02818854f",
+    "historical_actor_id_not_reused": 32,
+    "stop_road_id": 8,
+    "stop_lane_id": -1,
+    "stop_s": 16.795991897583008,
+    "stop_x_m": 45.85185623168945,
+    "stop_y_m": 210.79385375976562,
+    "stop_progress_m": 16.41598516919958,
+    "margin_m": 1.0,
+    "actual_stop_waypoint_readback_required": true
+  },
+  "stop_reference_agreement": [
+    {
+      "delta_s_m": 1.7763568394002505e-14,
+      "xy_error_m": 0.0
+    }
+  ],
+  "junction_comparison": {
+    "lhs_design_no_go_m": 15.41598516919958,
+    "rhs_junction_entry_m": 28.000000107727846,
+    "margin_m": 12.584014938528266
+  }
+}

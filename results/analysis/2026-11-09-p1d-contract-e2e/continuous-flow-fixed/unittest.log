@@ -1,0 +1,71 @@
+test_left_complete (test_p1d_sensor_flow.FlowTests.test_left_complete) ... ERROR
+test_right_complete (test_p1d_sensor_flow.FlowTests.test_right_complete) ... ERROR
+
+======================================================================
+ERROR: test_left_complete (test_p1d_sensor_flow.FlowTests.test_left_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 274, in test_left_complete
+    def test_left_complete(self):self.complete('LEFT')
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 191, in complete
+    r=Rig(direction,'offline-complete-'+direction.lower())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 160, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 157, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 236, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 264, in boundary
+    try:result.arm(session_id)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 168, in arm
+    self._check_initial_gap(self._start_clock,gap,'ARM')
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 46, in _check_initial_gap
+    if self._minimum_gap(gap)<self.criteria.minimum_safe_gap_m:
+       ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 70, in _minimum_gap
+    if self.turn_plan is not None:return gap['monitor_footprint_gap_m']
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'monitor_footprint_gap_m'
+
+======================================================================
+ERROR: test_right_complete (test_p1d_sensor_flow.FlowTests.test_right_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 276, in test_right_complete
+    def test_right_complete(self):self.complete('RIGHT')
+                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 191, in complete
+    r=Rig(direction,'offline-complete-'+direction.lower())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 160, in __init__
+    self.loop=self.session.claim(self.raw.ego);self.boundary=self.loop.boundary
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 157, in claim
+    self.loop=ProposalLoop(self,actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 236, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 264, in boundary
+    try:result.arm(session_id)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_actuation.py", line 168, in arm
+    self._check_initial_gap(self._start_clock,gap,'ARM')
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 46, in _check_initial_gap
+    if self._minimum_gap(gap)<self.criteria.minimum_safe_gap_m:
+       ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 70, in _minimum_gap
+    if self.turn_plan is not None:return gap['monitor_footprint_gap_m']
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'monitor_footprint_gap_m'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.148s
+
+FAILED (errors=2)

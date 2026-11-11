@@ -1,0 +1,210 @@
+{
+  "StartUTC": "2026-11-03T10:44:00.0663644+00:00",
+  "UTC": "2026-11-03T10:44:03.2947674+00:00",
+  "PowerShell": "7.6.5",
+  "PID": 26548,
+  "BaselinePath": "results/analysis/2026-10-12-m4-system-integration/resume-84/continuation-03/execution/prepare-attempt-01/diagnostics-settings/before.json",
+  "BaselineSHA256": "ff0552cf3a45ec4d14d6eda68e207651acef807f5be6bf03fb0ac7c0d5fef672",
+  "ProductionReaderPath": "scripts/prepare_m4_diagnostics.ps1",
+  "ProductionReaderSHA256": "bcccc9a9a3b74029efe92976492ea529a1777d386ecb0694634bc5c02972ec66",
+  "Rules": [
+    {
+      "Store": "PersistentStore",
+      "MatchesInitial": true,
+      "Expected": {
+        "Name": "TCP Query User{168C81A7-7FE9-41E5-8C01-78F831656C62}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "TCP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      },
+      "Actual": {
+        "Name": "TCP Query User{168C81A7-7FE9-41E5-8C01-78F831656C62}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "TCP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      }
+    },
+    {
+      "Store": "PersistentStore",
+      "MatchesInitial": true,
+      "Expected": {
+        "Name": "UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "UDP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      },
+      "Actual": {
+        "Name": "UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "UDP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      }
+    },
+    {
+      "Store": "ActiveStore",
+      "MatchesInitial": true,
+      "Expected": {
+        "Name": "TCP Query User{168C81A7-7FE9-41E5-8C01-78F831656C62}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "TCP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      },
+      "Actual": {
+        "Name": "TCP Query User{168C81A7-7FE9-41E5-8C01-78F831656C62}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "TCP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      }
+    },
+    {
+      "Store": "ActiveStore",
+      "MatchesInitial": true,
+      "Expected": {
+        "Name": "UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "UDP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      },
+      "Actual": {
+        "Name": "UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "Enabled": "True",
+        "Direction": "Inbound",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+        "EdgeTraversalPolicy": "DeferToUser",
+        "Protocol": "UDP",
+        "LocalAddress": [
+          "Any"
+        ],
+        "RemoteAddress": [
+          "Any"
+        ],
+        "LocalPort": [
+          "Any"
+        ],
+        "RemotePort": [
+          "Any"
+        ]
+      }
+    }
+  ],
+  "WERPresent": false,
+  "ExpectedWERPresent": false,
+  "WER": null,
+  "QueryOnly": true,
+  "MutationCount": 0,
+  "Status": "RESTORED_READBACK_PASS"
+}

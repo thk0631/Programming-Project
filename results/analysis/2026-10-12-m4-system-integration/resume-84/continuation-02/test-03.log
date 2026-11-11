@@ -1,0 +1,23 @@
+test_mismatched_frame_and_calibration_never_fabricated (test_scenario_local_restart.DepthTests.test_mismatched_frame_and_calibration_never_fabricated) ... ok
+test_obstacle_occlusion_invalid_maxrange_never_clear (test_scenario_local_restart.DepthTests.test_obstacle_occlusion_invalid_maxrange_never_clear) ... ok
+test_packed_bytes_units_edges_and_rotation (test_scenario_local_restart.DepthTests.test_packed_bytes_units_edges_and_rotation) ... ERROR
+test_codec_endpoint_real_controller_one_step_release_once_stop (test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop) ... ok
+test_fault_boundary_and_malformed_proof_do_not_resume (test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume) ... ok
+test_production_xosc_writer_retains_original_and_adds_park (test_scenario_local_restart.LocalCoreTests.test_production_xosc_writer_retains_original_and_adds_park) ... ok
+test_red_unknown_missing_cells_current_risk_block_release (test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release) ... ok
+
+======================================================================
+ERROR: test_packed_bytes_units_edges_and_rotation (test_scenario_local_restart.DepthTests.test_packed_bytes_units_edges_and_rotation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 50, in test_packed_bytes_units_edges_and_rotation
+    np.testing.assert_allclose(decode(pack(a),4,1),a,atol=.00006)
+                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 88, in decode
+    raise ValueError('explicit session required')
+ValueError: explicit session required
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.605s
+
+FAILED (errors=1)

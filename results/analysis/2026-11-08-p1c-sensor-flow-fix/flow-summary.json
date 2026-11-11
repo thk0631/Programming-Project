@@ -1,0 +1,274 @@
+{
+  "evidence_kind": "SYNTHETIC_INTEGRATED_P1C_PRODUCTION_PATH_NOT_CARLA_OR_ACTUAL_DDS",
+  "normal": 759,
+  "step": 759,
+  "consume": 759,
+  "apply": 759,
+  "readback": 759,
+  "ACK": 2277,
+  "counts_evidence": "test-07.log PASS; test_02 assertions check core per-request step_counts=1, identical tracker.consumed, ACK count and readbacks",
+  "first_request": {
+    "clock": {
+      "timestamp_s": 2.2,
+      "frame": 44
+    },
+    "request_id": "request-1",
+    "effective": {
+      "relevant": true,
+      "state": "unknown",
+      "stop_line_distance_m": 24.878208649627258,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 2.2,
+        "frame": 44,
+        "valid": false
+      }
+    },
+    "green_count": 0,
+    "retired": 0,
+    "measurement_frame": 44,
+    "measurement": {
+      "plan_sha256": "0c2f78a391db8e2dbb06d76b6ae92305f14d3db8a2d2f84540e26db64313c55e",
+      "identity": "467",
+      "road_id": 5,
+      "lane_id": 1,
+      "roi": [
+        681,
+        333,
+        691,
+        358
+      ],
+      "camera_sha256": "e22de797a117ad208225035986b96c2d4af4c390be74fc1fab4045ef84621e75",
+      "origin": {
+        "sensor_id": "offline-p1c-flow-signal-rgb",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 2.2,
+          "frame": 44,
+          "valid": true
+        }
+      },
+      "pose": {
+        "position": {
+          "x_m": 92.70090484674668,
+          "y_m": -187.59474182128912,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "yaw_rad": 3.14113432356619,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.2,
+          "frame": 44,
+          "valid": true
+        }
+      },
+      "observation": {
+        "relevant": true,
+        "state": "red",
+        "stop_line_distance_m": 24.878208649627258,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.2,
+          "frame": 44,
+          "valid": true
+        }
+      },
+      "coverage_valid": true,
+      "reason": "IMAGE_COLOR"
+    },
+    "target": {
+      "target": {
+        "x_m": 88.70090527305952,
+        "y_m": -187.5928955080079,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "STOP_SIGNAL",
+      "reasons": [
+        "cruise_limit",
+        "signal_unverified_hold"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 2.2,
+        "frame": 44,
+        "valid": true
+      }
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 2.2,
+        "frame": 44,
+        "valid": true
+      }
+    },
+    "gt_speed": 0.0,
+    "sensor_speed": 0.0,
+    "front_s": 2.439901828602801,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 2.2,
+        "frame": 44
+      },
+      "readback_clock": {
+        "timestamp_s": 2.25,
+        "frame": 45
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "NORMAL_SENSOR_STOP_SIGNAL",
+      "matched": true
+    },
+    "phase_complete": true
+  },
+  "last_request": {
+    "clock": {
+      "timestamp_s": 40.1,
+      "frame": 802
+    },
+    "request_id": "request-759",
+    "effective": {
+      "relevant": false,
+      "state": "unknown",
+      "stop_line_distance_m": null,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 40.1,
+        "frame": 802,
+        "valid": true
+      }
+    },
+    "green_count": 0,
+    "retired": 1,
+    "measurement_frame": null,
+    "measurement": null,
+    "target": {
+      "target": {
+        "x_m": 63.70090866088867,
+        "y_m": -187.58143615722656,
+        "z_m": 0.0
+      },
+      "speed_mps": 0.0,
+      "stop_required": true,
+      "behavior": "CRUISE",
+      "reasons": [
+        "cruise_limit",
+        "endpoint_limit"
+      ],
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 40.1,
+        "frame": 802,
+        "valid": true
+      }
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 40.1,
+        "frame": 802,
+        "valid": true
+      }
+    },
+    "gt_speed": 0.0,
+    "sensor_speed": 0.0,
+    "front_s": 31.23990106694383,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 40.1,
+        "frame": 802
+      },
+      "readback_clock": {
+        "timestamp_s": 40.150000000000006,
+        "frame": 803
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "NORMAL_SENSOR_CRUISE",
+      "matched": true
+    },
+    "phase_complete": true
+  },
+  "normal_elapsed_s": 37.9,
+  "endpoint": {
+    "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+    "sensor_remaining_m": 0.1999999989099983,
+    "gt_remaining_m": 0.1999999999999993,
+    "sensor_endpoint_distance_m": 0.1999999989099987,
+    "gt_endpoint_distance_m": 0.19999999999999957,
+    "position_tolerance_m": 0.5,
+    "position_ok": true,
+    "signals_passed": true,
+    "normal_endpoint_stop": true,
+    "command_applied": true,
+    "sensor_speed_mps": 0.0,
+    "gt_speed_mps": 0.0,
+    "stop_speed_mps": 0.2,
+    "both_speeds_ok": true,
+    "whole_body_margin_m": 1.0816261292096758,
+    "hold": {
+      "criterion": "elapsed_time_v1",
+      "required_s": 1.0,
+      "samples": 21,
+      "first_timestamp": 39.1,
+      "last_timestamp": 40.1,
+      "duration_s": 1.0,
+      "sample_count_20_pass": true,
+      "elapsed_time_pass": true,
+      "status": "PASS",
+      "consecutive_stop_samples": 21,
+      "stop_start_timestamp_s": 39.1,
+      "stop_end_timestamp_s": 40.1,
+      "stop_hold_duration_s": 1.0,
+      "time_tolerance_s": 1.4654943925052066e-14
+    },
+    "complete": true
+  },
+  "result": "ENDPOINT_STOP_CANDIDATE",
+  "cleanup_errors": [],
+  "actual_model_inference": 0,
+  "physical_dynamics": "NOT_VERIFIED",
+  "latency": "SYNTHETIC_CLOCK_NOT_PERFORMANCE",
+  "source_manifest_sha256": "d1aa2837c4e0fa0f4ed1d0df07e67b79a03ab185d7aa1c619d7dfdb3d93528cf",
+  "first_capacity_failure": "flow-06/offline-p1c-flow/harness-result.json",
+  "past_actual": "PRESERVED_NOT_REPLAYED"
+}

@@ -1,0 +1,497 @@
+{
+  "status": "UNBOUND_NOT_SIGNAL_FREE",
+  "issues": [
+    "MONITOR_NO_SAME_LANE_ROOM",
+    "UNBOUND_SIGNAL:465"
+  ],
+  "map_sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
+  "generation_sha256": "46aaa4172b4466903be453101730a6d5b21ecf38cf77dc43db21cdf2cd0f4e3d",
+  "session_id": "offline-unbound-RIGHT",
+  "catalog_sha256": "597d187c618feeab2863b22063116851840c3852efe96ed44c69b7deff65b6ec",
+  "sources": {
+    "registration": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/registered-targets.json",
+      "sha256": "da88c0a49abcfaf141bab3272aec2bcf3f44d7b10d0244d7ef4863d1c7a922a4"
+    },
+    "front": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/front/config.json",
+      "sha256": "e205821e1b8126fa037828d78865d0156d6c528486b68666c16e3044050af817"
+    },
+    "result": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/result.json",
+      "sha256": "b7c173ea6a8272c530506c1da3da0879f58215005ba77c9291b3100d21f10539"
+    },
+    "pre": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/pre.json",
+      "sha256": "bbafd69b5821c646e7418700910c1a0b695ca0f5686576e9b257cc62da18f9be"
+    },
+    "policy": {
+      "path": "config/m3_signal_hsv_temporary.json",
+      "sha256": "fed01b85c31e422a8307cff7401fc759a86e79a0afb781ba1a66fff3deb9111d"
+    }
+  },
+  "historical_run_id": "m3urban-20261010-endpoint-pi-release-01",
+  "historical_started": "2026-10-10T15:06:07.920044+09:00",
+  "historical_map_name": "Town02",
+  "historical_full_xodr_hash": "NOT_RECORDED_IN_SELECTED_RUN",
+  "map_cross_check": "SAVED_MAP_HASH_AND_CANONICAL_STOP_ROAD_LANE_POSE",
+  "signals": [
+    {
+      "identity": "465",
+      "road": 4,
+      "lane": -1,
+      "section": 0,
+      "xodr_signal_s": 27.239253899039156,
+      "orientation": "-",
+      "lane_association": "PINNED_TOWN02_ORIENTATION_AND_OBSERVED_STOP_WAYPOINT",
+      "xodr_controller_ids": [
+        "491"
+      ],
+      "xodr_junction_ids": [
+        "188"
+      ],
+      "status": "UNBOUND_NO_HISTORICAL_STOP_OR_LAMP"
+    },
+    {
+      "identity": "461",
+      "road": 8,
+      "lane": 1,
+      "section": 0,
+      "xodr_signal_s": 0.7823191476728415,
+      "orientation": "+",
+      "lane_association": "PINNED_TOWN02_ORIENTATION_AND_OBSERVED_STOP_WAYPOINT",
+      "xodr_controller_ids": [
+        "484"
+      ],
+      "xodr_junction_ids": [
+        "76"
+      ],
+      "stop_waypoint": {
+        "road": 8,
+        "lane": 1,
+        "s": 7.662140731811499,
+        "xyz": [
+          41.8526496887207,
+          -219.92803955078125,
+          0.0
+        ]
+      },
+      "stop_evidence": "HISTORICAL_CARLA_GET_STOP_WAYPOINTS",
+      "painted_stopline": "NOT_VERIFIED",
+      "historical_actor_id": 44,
+      "runtime_actor_status": "RUNTIME_REBIND_REQUIRED",
+      "status": "BOUND_STATIC_OFFLINE",
+      "activate_s": 32.85813959257095,
+      "stop_s": 53.251724874930694,
+      "last_approach_sample_after_stop_m": 5.1064148141340056,
+      "next_route_junction_id": null
+    }
+  ],
+  "roi": [
+    {
+      "identity": "461",
+      "progress_m": 30.85784966786728,
+      "roi": [
+        691,
+        329,
+        699,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 31.357849669628063,
+      "roi": [
+        691,
+        328,
+        700,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 31.85784967172354,
+      "roi": [
+        692,
+        327,
+        701,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 32.358124331686476,
+      "roi": [
+        693,
+        327,
+        702,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 32.85813959257095,
+      "roi": [
+        694,
+        326,
+        703,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 33.358139594666426,
+      "roi": [
+        696,
+        325,
+        705,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 33.85813959642721,
+      "roi": [
+        697,
+        325,
+        706,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 34.35813959818799,
+      "roi": [
+        698,
+        324,
+        707,
+        358
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 34.858139600283465,
+      "roi": [
+        699,
+        323,
+        709,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 35.35813960204425,
+      "roi": [
+        700,
+        323,
+        710,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 35.85813960413972,
+      "roi": [
+        702,
+        322,
+        712,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 36.358139605900504,
+      "roi": [
+        703,
+        321,
+        713,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 36.858139607661286,
+      "roi": [
+        704,
+        320,
+        715,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 37.35813960975676,
+      "roi": [
+        706,
+        319,
+        717,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 37.858139611517544,
+      "roi": [
+        708,
+        318,
+        719,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 38.358139613278325,
+      "roi": [
+        709,
+        317,
+        721,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 38.8581396153738,
+      "roi": [
+        711,
+        316,
+        723,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 39.35813961713458,
+      "roi": [
+        713,
+        315,
+        725,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 39.85813961923006,
+      "roi": [
+        715,
+        314,
+        727,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 40.35813962099084,
+      "roi": [
+        717,
+        312,
+        729,
+        357
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 40.85813962275162,
+      "roi": [
+        719,
+        311,
+        732,
+        356
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 41.3581396248471,
+      "roi": [
+        721,
+        310,
+        735,
+        356
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 41.85813962660788,
+      "roi": [
+        723,
+        308,
+        737,
+        356
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 42.358139628703356,
+      "roi": [
+        726,
+        306,
+        740,
+        356
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 42.85813963046414,
+      "roi": [
+        729,
+        305,
+        744,
+        356
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 43.35813963222492,
+      "roi": [
+        732,
+        303,
+        747,
+        356
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 43.858139634320395,
+      "roi": [
+        735,
+        301,
+        751,
+        356
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 44.35813963608118,
+      "roi": [
+        738,
+        299,
+        755,
+        355
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 44.85813963784196,
+      "roi": [
+        741,
+        297,
+        759,
+        355
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 45.358139639937434,
+      "roi": [
+        745,
+        294,
+        763,
+        355
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 45.858139641698216,
+      "roi": [
+        749,
+        292,
+        768,
+        355
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 46.35813964379369,
+      "roi": [
+        754,
+        289,
+        773,
+        355
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 46.85813964555447,
+      "roi": [
+        758,
+        286,
+        779,
+        354
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 47.358139647315255,
+      "roi": [
+        763,
+        283,
+        785,
+        354
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 47.85813964941073,
+      "roi": [
+        769,
+        279,
+        792,
+        354
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    },
+    {
+      "identity": "461",
+      "progress_m": 48.35813965117151,
+      "roi": [
+        775,
+        275,
+        800,
+        354
+      ],
+      "grade": "GEOMETRIC_PROJECTION_NOT_VISIBILITY_OR_RGB_IDENTIFICATION"
+    }
+  ],
+  "body": {
+    "grade": "HISTORICAL_DIMENSIONS_REPOSITIONED_ON_SAVED_MAP_NOT_CURRENT_ACTORS",
+    "status": "UNBOUND",
+    "reason": "MONITOR_NO_SAME_LANE_ROOM"
+  },
+  "actual": "NOT_RUN",
+  "runtime_binding": "RUNTIME_REBIND_REQUIRED",
+  "rgb_scope": "GEOMETRY_ONLY_UNTIL_MEASURED_SAME_FRAME_RGB",
+  "occlusion": "UNKNOWN"
+}

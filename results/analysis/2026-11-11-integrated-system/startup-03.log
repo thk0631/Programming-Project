@@ -1,0 +1,28 @@
+test_startup (test_integrated_demo_flow.IntegrationTests.test_startup) ... ERROR
+
+======================================================================
+ERROR: test_startup (test_integrated_demo_flow.IntegrationTests.test_startup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 142, in test_startup
+    r=Rig('startup')
+      ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 138, in __init__
+    super().__init__(session='offline-integrated-'+label,plan_wire='{}',plan_loader=lambda _:load_plan(ROOT,'offline-integrated-'+label))
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1d_sensor_flow.py", line 159, in __init__
+    self.session=create_prepared_endpoint_session(profile=self.plan.profile,root=ROOT,session_id=session,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 133, in factory
+    return create_session(root=kw['root'],session_id=kw['session_id'],world=kw['world'],current_world=kw['current_world'],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_integrated_runtime.py", line 157, in create_session
+    require_offline(world,phase);plan.verify_integrity();p=plan.prepared
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\scenario_endpoint.py", line 165, in require_offline
+    raise ValueError('ENDPOINT_ACTUAL_DISABLED_OR_INVALID_OWNER')
+ValueError: ENDPOINT_ACTUAL_DISABLED_OR_INVALID_OWNER
+
+----------------------------------------------------------------------
+Ran 1 test in 0.205s
+
+FAILED (errors=1)

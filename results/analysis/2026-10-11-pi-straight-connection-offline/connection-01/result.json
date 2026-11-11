@@ -5,7 +5,7 @@
   "errors": [
     [
       "test_m3_pi_connection.ConnectionTests.test_same_policy_control_commands_unchanged_by_connection",
-      "Traceback (most recent call last):\n  File \"C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex\\Codex\\tests\\test_m3_pi_connection.py\", line 215, in test_same_policy_control_commands_unchanged_by_connection\n    self.assertEqual(commands(default),commands(explicit))\n                     ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex\\Codex\\tests\\test_m3_pi_connection.py\", line 214, in commands\n    return [(r['command'],r['motion_target']) for r in map(json.loads,(out/'control.jsonl').read_text('utf-8').splitlines())]\n                          ~^^^^^^^^^^^^^^^^^\nKeyError: 'motion_target'\n"
+      "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex\\Codex\\tests\\test_m3_pi_connection.py\", line 215, in test_same_policy_control_commands_unchanged_by_connection\n    self.assertEqual(commands(default),commands(explicit))\n                     ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex\\Codex\\tests\\test_m3_pi_connection.py\", line 214, in commands\n    return [(r['command'],r['motion_target']) for r in map(json.loads,(out/'control.jsonl').read_text('utf-8').splitlines())]\n                          ~^^^^^^^^^^^^^^^^^\nKeyError: 'motion_target'\n"
     ]
   ],
   "skipped": [],

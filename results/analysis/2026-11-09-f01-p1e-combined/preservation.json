@@ -1,0 +1,86 @@
+{
+  "baseline_count": 574,
+  "changed": [
+    "src/autonomy/m3_follow.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/scenario_pedestrian.py",
+    "src/autonomy/scenario_turns.py",
+    "src/autonomy/adapters/scenario_backend.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_endpoint_runtime.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py"
+  ],
+  "unchanged_count": 564,
+  "new_files": [
+    "tests/test_f01_p1e_combined.py"
+  ],
+  "protected": {
+    "src/autonomy/pedestrian_stop.py": true,
+    "src/autonomy/scenario_moving_lead.py": true,
+    "src/autonomy/behavior.py": true,
+    "src/autonomy/controller.py": true,
+    "src/autonomy/adapters/scenario_phase.py": true,
+    "src/autonomy/adapters/scenario_actuation.py": true,
+    "tests/test_f01_official_flow.py": true,
+    "tests/test_p1ae_sensor_flow.py": true
+  },
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "index_unchanged": true,
+  "staged_paths": [],
+  "index_lock_present": false,
+  "docs": [
+    {
+      "path": "README.md",
+      "before_sha256": "fe3ef30ceb134680a17c7f6ab12a91b3b312e3f86b4f7e449ea9e75f157f04f9",
+      "after_sha256": "476440da28282fac6a10e5856f977cc58ef464b02998b42c3720b0bfeb0bd992",
+      "original_body_preserved": true
+    },
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "before_sha256": "37f77b8c59a8a30b1a9b801dc0487951df2c48ed43b4197cc9b0095dc5703a79",
+      "after_sha256": "1b75adb0663ee0cb1716dedac1f1684d770ac0329b502f94886d61885d8ceca0",
+      "original_body_preserved": true
+    },
+    {
+      "path": "STATUS.md",
+      "before_sha256": "ce6c5d4e25b84c2671cb996dd4d4c4ef740895802227fcca862c55a88557c992",
+      "after_sha256": "2d4d53e508565b97688cedac5ef128268395631c2eceabdfa9c62b08040e98b1",
+      "original_body_preserved": true
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "before_sha256": "8070366d127642fd323d7bc12f9287639e9f7cdd4738c795fcf67f0c04986795",
+      "after_sha256": "113cd01209d31d312db940648ff585e7a0a0e765aadf7237fed20e8c9d384843",
+      "original_body_preserved": true
+    },
+    {
+      "path": "PROJECT.md",
+      "before_sha256": "690c11131526605e7d9c90b67cd343071a3132c378f53c23c9777510c3f48735",
+      "after_sha256": "ab4aadbad403c71a2cef91880c8e271511a9839b1101e72622b2cd2a662c888b",
+      "original_body_preserved": true
+    },
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "26c4c69e9ed4791a265f71e3b088346136ff85764c0e45d2d242e52161d3b17f",
+      "after_sha256": "2adc443795ea35b03a50d1874143a419dec8569a203996aaf5104e27e6679a96",
+      "original_body_preserved": true
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "before_sha256": "4a86cb8e75d0c5b2a31533e06b20d8b6fa3158e1c97a04ffd8022be3d8fd257f",
+      "after_sha256": "2afb184afefdf8f5b891aef8c4ebd8b36aca6c94260311ea3d9c111f79900718",
+      "original_body_preserved": true
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "before_sha256": "51e51705e57f1eee24b4c5f36451d7cc6bf5eb3969bed1f35dc2d7abfc61b8fe",
+      "after_sha256": "7118c9b0a51718a151fb25bc1e5dbabbb96be6efb2403c8dbe3659082bce5b9f",
+      "original_body_preserved": true
+    }
+  ],
+  "current_matches_final_manifest": 575,
+  "actual": "NOT_RUN"
+}

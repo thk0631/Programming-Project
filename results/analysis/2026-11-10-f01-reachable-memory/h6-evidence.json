@@ -1,0 +1,2210 @@
+{
+  "rows": [
+    {
+      "frame": 116650,
+      "clock": {
+        "timestamp_s": 283.55644515529275,
+        "frame": 116650
+      },
+      "depth_frame": 116650,
+      "depth_timestamp_s": 283.55644515529275,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 283.55644515529275,
+          "frame": 116650,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            333.888916015625,
+            388.173583984375,
+            349.1041564941406,
+            421.787109375
+          ],
+          "raw_label": "person",
+          "confidence": 0.5511764287948608,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            326.7806701660156,
+            383.6259765625,
+            343.74530029296875,
+            420.93280029296875
+          ],
+          "raw_label": "person",
+          "confidence": 0.13764965534210205,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            321.9003601074219,
+            396.71331787109375,
+            334.5423583984375,
+            416.9649658203125
+          ],
+          "raw_label": "person",
+          "confidence": 0.07151036709547043,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            352.980712890625,
+            390.66168212890625,
+            361.9602966308594,
+            412.1692199707031
+          ],
+          "raw_label": "person",
+          "confidence": 0.07149158418178558,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            319.1676330566406,
+            388.08782958984375,
+            327.9466247558594,
+            410.4524841308594
+          ],
+          "raw_label": "person",
+          "confidence": 0.06838630884885788,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            333.888916015625,
+            388.173583984375,
+            349.1041564941406,
+            421.787109375
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.06205800548195839,
+          "raw_class_id": 11
+        },
+        {
+          "bbox_xyxy_px": [
+            339.8604736328125,
+            387.7327575683594,
+            350.16912841796875,
+            410.5688781738281
+          ],
+          "raw_label": "person",
+          "confidence": 0.05977923050522804,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            334.5709228515625,
+            382.81402587890625,
+            345.4049072265625,
+            400.8816223144531
+          ],
+          "raw_label": "person",
+          "confidence": 0.052865222096443176,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            329.40850830078125,
+            382.0469055175781,
+            340.09246826171875,
+            402.1709289550781
+          ],
+          "raw_label": "person",
+          "confidence": 0.05192266404628754,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [
+        {
+          "index": 0,
+          "bbox_xyxy_px": [
+            366.8846130371094,
+            381.5634460449219,
+            381.9401550292969,
+            425.967529296875
+          ],
+          "confidence": 0.7157742977142334,
+          "depth_samples": 150,
+          "foreground_samples": 74,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 20.54157127743402,
+          "foreground_vertical_m": 1.247390105455254,
+          "bbox_support_fraction_uv": [
+            0.8668816680229695,
+            0.9828341245466017
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        },
+        {
+          "index": 1,
+          "bbox_xyxy_px": [
+            333.888916015625,
+            388.173583984375,
+            349.1041564941406,
+            421.787109375
+          ],
+          "confidence": 0.5511764287948608,
+          "depth_samples": 119,
+          "foreground_samples": 49,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 22.341094316087897,
+          "foreground_vertical_m": 0.7338647496624151,
+          "bbox_support_fraction_uv": [
+            0.8359237860564029,
+            0.6875584745859531
+          ],
+          "failed_checks": [
+            "RGB_VERTICAL_SUPPORT_GE70PCT"
+          ],
+          "reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT"
+        }
+      ],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116650,
+        "bbox": [
+          333.888916015625,
+          388.173583984375,
+          349.1041564941406,
+          421.787109375
+        ],
+        "last": null,
+        "samples": 0,
+        "anchor": null,
+        "nonclosing": false,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": null,
+        "last_safe_frame": null,
+        "last_safe_evidence": null,
+        "association_count": 0,
+        "last_seen_s": 283.55644515529275,
+        "present": true,
+        "path_region_s_m": [
+          null,
+          null
+        ],
+        "current_space_frame": null,
+        "current_space_observed": false,
+        "last_safety_proven": false,
+        "state": "CURRENT_UNKNOWN",
+        "blocking": false
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116650,
+        "bbox": [
+          333.888916015625,
+          388.173583984375,
+          349.1041564941406,
+          421.787109375
+        ],
+        "last": null,
+        "samples": 0,
+        "anchor": null,
+        "nonclosing": false,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": null,
+        "last_safe_frame": null,
+        "last_safe_evidence": null,
+        "association_count": 0,
+        "last_seen_s": 283.55644515529275,
+        "current_measurement_valid": false,
+        "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+        "present": true,
+        "reachability": {
+          "status": "NO_VALID_POSITION",
+          "age_s": null,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          null,
+          null
+        ],
+        "current_space_frame": null,
+        "current_space_observed": false,
+        "last_safety_proven": false,
+        "state": "CURRENT_UNKNOWN",
+        "blocking": true
+      }
+    },
+    {
+      "frame": 116651,
+      "clock": {
+        "timestamp_s": 283.6064451560378,
+        "frame": 116651
+      },
+      "depth_frame": 116651,
+      "depth_timestamp_s": 283.6064451560378,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 283.6064451560378,
+          "frame": 116651,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            330.76544189453125,
+            387.5325927734375,
+            347.6192626953125,
+            420.688232421875
+          ],
+          "raw_label": "person",
+          "confidence": 0.518318772315979,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            335.3121337890625,
+            386.3467102050781,
+            348.9117431640625,
+            418.91766357421875
+          ],
+          "raw_label": "person",
+          "confidence": 0.12236607074737549,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            325.52838134765625,
+            393.4686584472656,
+            339.6090393066406,
+            415.80523681640625
+          ],
+          "raw_label": "person",
+          "confidence": 0.10044541209936142,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            321.9596862792969,
+            385.7236633300781,
+            331.35009765625,
+            403.98663330078125
+          ],
+          "raw_label": "person",
+          "confidence": 0.05717616528272629,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [
+        {
+          "index": 0,
+          "bbox_xyxy_px": [
+            362.9585266113281,
+            369.3790588378906,
+            380.9127197265625,
+            426.31304931640625
+          ],
+          "confidence": 0.7032977342605591,
+          "depth_samples": 219,
+          "foreground_samples": 98,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 20.49989416001682,
+          "foreground_vertical_m": 1.5914143859714127,
+          "bbox_support_fraction_uv": [
+            0.914720561759106,
+            0.971120858462608
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        },
+        {
+          "index": 1,
+          "bbox_xyxy_px": [
+            330.76544189453125,
+            387.5325927734375,
+            347.6192626953125,
+            420.688232421875
+          ],
+          "confidence": 0.518318772315979,
+          "depth_samples": 128,
+          "foreground_samples": 57,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 22.243675257976268,
+          "foreground_vertical_m": 0.7439666725945904,
+          "bbox_support_fraction_uv": [
+            0.9502003172314524,
+            0.7510479810228825
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        }
+      ],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116651,
+        "bbox": [
+          330.76544189453125,
+          387.5325927734375,
+          347.6192626953125,
+          420.688232421875
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.5627284413482,
+          "s_max_m": 46.663120380382466,
+          "lateral_min_m": 8.773338549145762,
+          "lateral_max_m": 10.73017957445237,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            330.76544189453125,
+            387.5325927734375,
+            347.6192626953125,
+            420.688232421875
+          ]
+        },
+        "samples": 1,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": null,
+        "unknown": false,
+        "trend_mps": null,
+        "last_safe_frame": 116651,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.5627284413482,
+          "s_max_m": 46.663120380382466,
+          "lateral_min_m": 8.773338549145762,
+          "lateral_max_m": 10.73017957445237,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            330.76544189453125,
+            387.5325927734375,
+            347.6192626953125,
+            420.688232421875
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 283.6064451560378,
+        "present": true,
+        "path_region_s_m": [
+          42.5627284413482,
+          48.663120380382466
+        ],
+        "current_space_frame": 116651,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "CURRENT_OBSERVED",
+        "blocking": false,
+        "last_measured_s": 283.6064451560378
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116651,
+        "bbox": [
+          330.76544189453125,
+          387.5325927734375,
+          347.6192626953125,
+          420.688232421875
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.5627284413482,
+          "s_max_m": 46.663120380382466,
+          "lateral_min_m": 8.773338549145762,
+          "lateral_max_m": 10.73017957445237,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            330.76544189453125,
+            387.5325927734375,
+            347.6192626953125,
+            420.688232421875
+          ]
+        },
+        "samples": 1,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": null,
+        "unknown": false,
+        "trend_mps": null,
+        "last_safe_frame": 116651,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.5627284413482,
+          "s_max_m": 46.663120380382466,
+          "lateral_min_m": 8.773338549145762,
+          "lateral_max_m": 10.73017957445237,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            330.76544189453125,
+            387.5325927734375,
+            347.6192626953125,
+            420.688232421875
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 283.6064451560378,
+        "current_measurement_valid": true,
+        "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+        "present": true,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 0.0,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.5627284413482,
+          48.663120380382466
+        ],
+        "current_space_frame": 116651,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "CURRENT_OBSERVED",
+        "blocking": false,
+        "last_safe_time_s": 283.6064451560378,
+        "last_measured_s": 283.6064451560378,
+        "last_valid_frame": 116651,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "ef21a3994f7c62b093079efe0a455aa7d61f059b98b6a1bf666d3af62d751534",
+          "depth_sha256": "2bfcf6dffeaff5fa6de46e7a49d5b1c76568924cdba43a0bec1af54c40e468c2"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.2733385491457625
+      }
+    },
+    {
+      "frame": 116663,
+      "clock": {
+        "timestamp_s": 284.2064451649785,
+        "frame": 116663
+      },
+      "depth_frame": 116663,
+      "depth_timestamp_s": 284.2064451649785,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 284.2064451649785,
+          "frame": 116663,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ],
+          "raw_label": "person",
+          "confidence": 0.5069852471351624,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.12460368126630783,
+          "raw_class_id": 11
+        },
+        {
+          "bbox_xyxy_px": [
+            319.5567626953125,
+            382.2821960449219,
+            329.10028076171875,
+            406.9513244628906
+          ],
+          "raw_label": "person",
+          "confidence": 0.09330443292856216,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            315.0093688964844,
+            386.3858947753906,
+            324.327880859375,
+            413.2799072265625
+          ],
+          "raw_label": "person",
+          "confidence": 0.09067761152982712,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            326.20574951171875,
+            381.05267333984375,
+            336.15289306640625,
+            406.2967834472656
+          ],
+          "raw_label": "person",
+          "confidence": 0.07502581924200058,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            334.1223449707031,
+            386.4320373535156,
+            343.62750244140625,
+            410.4441223144531
+          ],
+          "raw_label": "person",
+          "confidence": 0.07100611925125122,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            326.7165832519531,
+            392.8948974609375,
+            336.0242919921875,
+            409.76666259765625
+          ],
+          "raw_label": "person",
+          "confidence": 0.05227096751332283,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [
+        {
+          "index": 0,
+          "bbox_xyxy_px": [
+            363.62109375,
+            377.8147888183594,
+            377.1163635253906,
+            424.3456726074219
+          ],
+          "confidence": 0.6127574443817139,
+          "depth_samples": 150,
+          "foreground_samples": 80,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 20.31535594003625,
+          "foreground_vertical_m": 1.2893136388107442,
+          "bbox_support_fraction_uv": [
+            0.8283602160746889,
+            0.9756862442045348
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        },
+        {
+          "index": 1,
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ],
+          "confidence": 0.5069852471351624,
+          "depth_samples": 96,
+          "foreground_samples": 50,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 22.039709723769498,
+          "foreground_vertical_m": 0.7253200252602441,
+          "bbox_support_fraction_uv": [
+            0.9023119424623447,
+            0.7966047435419695
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        }
+      ],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116663,
+        "bbox": [
+          331.300048828125,
+          387.8950500488281,
+          343.73968505859375,
+          418.9132385253906
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "samples": 3,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": 284.05644516274333,
+        "unknown": false,
+        "trend_mps": -0.40839715528095455,
+        "last_safe_frame": 116663,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 284.2064451649785,
+        "present": true,
+        "path_region_s_m": [
+          42.52518425271026,
+          48.626316819966114
+        ],
+        "current_space_frame": 116663,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "CURRENT_OBSERVED",
+        "blocking": false,
+        "last_measured_s": 284.2064451649785
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116663,
+        "bbox": [
+          331.300048828125,
+          387.8950500488281,
+          343.73968505859375,
+          418.9132385253906
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "samples": 3,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": 284.2064451649785,
+        "unknown": false,
+        "trend_mps": -0.40839715528095455,
+        "last_safe_frame": 116663,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 284.2064451649785,
+        "current_measurement_valid": true,
+        "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+        "present": true,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 0.0,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.52518425271026,
+          48.626316819966114
+        ],
+        "current_space_frame": 116663,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "CURRENT_OBSERVED",
+        "blocking": false,
+        "last_safe_time_s": 284.2064451649785,
+        "last_measured_s": 284.2064451649785,
+        "last_valid_frame": 116663,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "7e43c2333893b4a97abe8230c7520dcacef60726ee03a5f3dd16d96f571b4018",
+          "depth_sha256": "f654dca29a2276ccce9d4358144193e3463568275112b609ec5b3349362584ba"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.2843256634485645
+      }
+    },
+    {
+      "frame": 116674,
+      "clock": {
+        "timestamp_s": 284.75644517317414,
+        "frame": 116674
+      },
+      "depth_frame": 116674,
+      "depth_timestamp_s": 284.75644517317414,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 284.75644517317414,
+          "frame": 116674,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            331.1938171386719,
+            391.9847717285156,
+            344.6768493652344,
+            417.76220703125
+          ],
+          "raw_label": "person",
+          "confidence": 0.37342116236686707,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            331.1938171386719,
+            391.9847717285156,
+            344.6768493652344,
+            417.76220703125
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.15793925523757935,
+          "raw_class_id": 11
+        },
+        {
+          "bbox_xyxy_px": [
+            323.16241455078125,
+            387.0848693847656,
+            334.9635009765625,
+            408.8118591308594
+          ],
+          "raw_label": "person",
+          "confidence": 0.06004713103175163,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            323.9402770996094,
+            393.9866638183594,
+            336.1045837402344,
+            416.66839599609375
+          ],
+          "raw_label": "person",
+          "confidence": 0.05312204360961914,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [
+        {
+          "index": 0,
+          "bbox_xyxy_px": [
+            362.7008361816406,
+            376.7672119140625,
+            377.57275390625,
+            425.2908020019531
+          ],
+          "confidence": 0.7149971127510071,
+          "depth_samples": 162,
+          "foreground_samples": 81,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 20.319000560163545,
+          "foreground_vertical_m": 1.3246248548373591,
+          "bbox_support_fraction_uv": [
+            0.9011460173701276,
+            0.9411033247872548
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        }
+      ],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116663,
+        "bbox": [
+          331.300048828125,
+          387.8950500488281,
+          343.73968505859375,
+          418.9132385253906
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "samples": 3,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": 284.05644516274333,
+        "unknown": false,
+        "trend_mps": -0.40839715528095455,
+        "last_safe_frame": 116663,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 284.2064451649785,
+        "present": false,
+        "path_region_s_m": [
+          42.52518425271026,
+          48.626316819966114
+        ],
+        "current_space_frame": 116674,
+        "current_space_observed": true,
+        "last_safety_proven": true,
+        "state": "LOST_OUTSIDE_PATH_SPACE_CONFIRMED",
+        "blocking": false,
+        "last_measured_s": 284.2064451649785
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116663,
+        "bbox": [
+          331.300048828125,
+          387.8950500488281,
+          343.73968505859375,
+          418.9132385253906
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "samples": 3,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": null,
+        "unknown": false,
+        "trend_mps": -0.40839715528095455,
+        "last_safe_frame": 116663,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 284.2064451649785,
+        "current_measurement_valid": true,
+        "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+        "present": false,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 0.5500000081956387,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.52518425271026,
+          48.626316819966114
+        ],
+        "current_space_frame": 116674,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "LOST_WITH_LAST_VALID_POSITION",
+        "blocking": true,
+        "last_safe_time_s": 284.2064451649785,
+        "last_measured_s": 284.2064451649785,
+        "last_valid_frame": 116663,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "7e43c2333893b4a97abe8230c7520dcacef60726ee03a5f3dd16d96f571b4018",
+          "depth_sha256": "f654dca29a2276ccce9d4358144193e3463568275112b609ec5b3349362584ba"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.2843256634485645
+      }
+    },
+    {
+      "frame": 116684,
+      "clock": {
+        "timestamp_s": 285.2564451806247,
+        "frame": 116684
+      },
+      "depth_frame": 116684,
+      "depth_timestamp_s": 285.2564451806247,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 285.2564451806247,
+          "frame": 116684,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            331.2925720214844,
+            392.7323913574219,
+            344.6315002441406,
+            417.1532897949219
+          ],
+          "raw_label": "person",
+          "confidence": 0.3050757348537445,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            331.2925720214844,
+            392.7323913574219,
+            344.6315002441406,
+            417.1532897949219
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.15661917626857758,
+          "raw_class_id": 11
+        },
+        {
+          "bbox_xyxy_px": [
+            323.82769775390625,
+            390.66033935546875,
+            335.7989196777344,
+            416.0056457519531
+          ],
+          "raw_label": "person",
+          "confidence": 0.05755437910556793,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            323.1552734375,
+            386.95538330078125,
+            334.37255859375,
+            407.4091796875
+          ],
+          "raw_label": "person",
+          "confidence": 0.050425268709659576,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [
+        {
+          "index": 0,
+          "bbox_xyxy_px": [
+            362.23870849609375,
+            373.3812255859375,
+            377.90496826171875,
+            425.2724914550781
+          ],
+          "confidence": 0.6900437474250793,
+          "depth_samples": 185,
+          "foreground_samples": 88,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 20.304581103108898,
+          "foreground_vertical_m": 1.438989384583821,
+          "bbox_support_fraction_uv": [
+            0.8554543093683528,
+            0.9552339915049801
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        }
+      ],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116663,
+        "bbox": [
+          331.300048828125,
+          387.8950500488281,
+          343.73968505859375,
+          418.9132385253906
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "samples": 3,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": 284.05644516274333,
+        "unknown": false,
+        "trend_mps": -0.40839715528095455,
+        "last_safe_frame": 116663,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 284.2064451649785,
+        "present": false,
+        "path_region_s_m": [
+          42.52518425271026,
+          48.626316819966114
+        ],
+        "current_space_frame": 116684,
+        "current_space_observed": true,
+        "last_safety_proven": true,
+        "state": "LOST_OUTSIDE_PATH_SPACE_CONFIRMED",
+        "blocking": false,
+        "last_measured_s": 284.2064451649785
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116663,
+        "bbox": [
+          331.300048828125,
+          387.8950500488281,
+          343.73968505859375,
+          418.9132385253906
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "samples": 3,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": null,
+        "unknown": false,
+        "trend_mps": -0.40839715528095455,
+        "last_safe_frame": 116663,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.52518425271026,
+          "s_max_m": 46.626316819966114,
+          "lateral_min_m": 8.784325663448564,
+          "lateral_max_m": 10.59651316852202,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.300048828125,
+            387.8950500488281,
+            343.73968505859375,
+            418.9132385253906
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 284.2064451649785,
+        "current_measurement_valid": true,
+        "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+        "present": false,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 1.0500000156462193,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.52518425271026,
+          48.626316819966114
+        ],
+        "current_space_frame": 116684,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "LOST_WITH_LAST_VALID_POSITION",
+        "blocking": true,
+        "last_safe_time_s": 284.2064451649785,
+        "last_measured_s": 284.2064451649785,
+        "last_valid_frame": 116663,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "7e43c2333893b4a97abe8230c7520dcacef60726ee03a5f3dd16d96f571b4018",
+          "depth_sha256": "f654dca29a2276ccce9d4358144193e3463568275112b609ec5b3349362584ba"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.2843256634485645
+      }
+    },
+    {
+      "frame": 116704,
+      "clock": {
+        "timestamp_s": 286.2564451955259,
+        "frame": 116704
+      },
+      "depth_frame": 116704,
+      "depth_timestamp_s": 286.2564451955259,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 286.2564451955259,
+          "frame": 116704,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ],
+          "raw_label": "person",
+          "confidence": 0.5010912418365479,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.13241687417030334,
+          "raw_class_id": 11
+        },
+        {
+          "bbox_xyxy_px": [
+            317.2574462890625,
+            384.985107421875,
+            328.4549560546875,
+            414.5109558105469
+          ],
+          "raw_label": "person",
+          "confidence": 0.08261988312005997,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            334.1146240234375,
+            380.12261962890625,
+            345.1802978515625,
+            403.0651550292969
+          ],
+          "raw_label": "person",
+          "confidence": 0.07325278222560883,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            330.583984375,
+            392.03399658203125,
+            341.00872802734375,
+            412.66845703125
+          ],
+          "raw_label": "person",
+          "confidence": 0.056980740278959274,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            348.6025695800781,
+            386.77740478515625,
+            359.3359069824219,
+            408.8435363769531
+          ],
+          "raw_label": "person",
+          "confidence": 0.05471440777182579,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [
+        {
+          "index": 0,
+          "bbox_xyxy_px": [
+            359.333740234375,
+            379.0577697753906,
+            377.8958740234375,
+            427.54840087890625
+          ],
+          "confidence": 0.5182037949562073,
+          "depth_samples": 195,
+          "foreground_samples": 85,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 20.198235031272485,
+          "foreground_vertical_m": 1.31273778679743,
+          "bbox_support_fraction_uv": [
+            0.8643149509240796,
+            0.9444486175342224
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        },
+        {
+          "index": 1,
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ],
+          "confidence": 0.5010912418365479,
+          "depth_samples": 130,
+          "foreground_samples": 55,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 22.03689245572731,
+          "foreground_vertical_m": 0.746033992747988,
+          "bbox_support_fraction_uv": [
+            0.829986904211865,
+            0.7477408900946256
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        }
+      ],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116704,
+        "bbox": [
+          328.7886047363281,
+          389.82769775390625,
+          345.76226806640625,
+          423.23052978515625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 4,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": 284.05644516274333,
+        "unknown": false,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.2564451955259,
+        "present": true,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116704,
+        "current_space_observed": true,
+        "last_safety_proven": true,
+        "state": "CURRENT_OBSERVED",
+        "blocking": false,
+        "last_measured_s": 286.2564451955259
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116704,
+        "bbox": [
+          328.7886047363281,
+          389.82769775390625,
+          345.76226806640625,
+          423.23052978515625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 4,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": 286.2564451955259,
+        "unknown": false,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.2564451955259,
+        "current_measurement_valid": true,
+        "current_measurement_reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+        "present": true,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 0.0,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116704,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "CURRENT_OBSERVED",
+        "blocking": false,
+        "last_safe_time_s": 286.2564451955259,
+        "last_measured_s": 286.2564451955259,
+        "last_valid_frame": 116704,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+          "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.22626303627508
+      }
+    },
+    {
+      "frame": 116710,
+      "clock": {
+        "timestamp_s": 286.55644519999623,
+        "frame": 116710
+      },
+      "depth_frame": 116710,
+      "depth_timestamp_s": 286.55644519999623,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 286.55644519999623,
+          "frame": 116710,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "raw_label": "person",
+          "confidence": 0.5700740814208984,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            337.89324951171875,
+            386.9485168457031,
+            350.7007141113281,
+            423.5130920410156
+          ],
+          "raw_label": "person",
+          "confidence": 0.08266834169626236,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            320.1397705078125,
+            384.3066101074219,
+            330.7939147949219,
+            404.27203369140625
+          ],
+          "raw_label": "person",
+          "confidence": 0.06459244340658188,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.057412225753068924,
+          "raw_class_id": 11
+        }
+      ],
+      "depth_support": [
+        {
+          "index": 0,
+          "bbox_xyxy_px": [
+            356.1872863769531,
+            379.7760009765625,
+            375.7383728027344,
+            427.705810546875
+          ],
+          "confidence": 0.6277490258216858,
+          "depth_samples": 198,
+          "foreground_samples": 92,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 20.06711959144216,
+          "foreground_vertical_m": 1.3364593924580315,
+          "bbox_support_fraction_uv": [
+            0.8421604541233796,
+            0.9970247065420244
+          ],
+          "failed_checks": [],
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE"
+        },
+        {
+          "index": 1,
+          "bbox_xyxy_px": [
+            325.89776611328125,
+            389.087890625,
+            342.5773620605469,
+            423.19244384765625
+          ],
+          "confidence": 0.5700740814208984,
+          "depth_samples": 129,
+          "foreground_samples": 54,
+          "range_uncertainty_m": 0.65,
+          "projection_margin_m": 0.4,
+          "near_quantile_m": 21.858988655158797,
+          "foreground_vertical_m": 0.7150005517664939,
+          "bbox_support_fraction_uv": [
+            0.9346875003334318,
+            0.6790975373917262
+          ],
+          "failed_checks": [
+            "RGB_VERTICAL_SUPPORT_GE70PCT"
+          ],
+          "reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT"
+        }
+      ],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116710,
+        "bbox": [
+          325.89776611328125,
+          389.087890625,
+          342.5773620605469,
+          423.19244384765625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 0,
+        "anchor": 9.751759061799067,
+        "nonclosing": false,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.55644519999623,
+        "present": true,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116710,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "CURRENT_UNKNOWN",
+        "blocking": false,
+        "last_measured_s": 286.2564451955259
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116710,
+        "bbox": [
+          325.89776611328125,
+          389.087890625,
+          342.5773620605469,
+          423.19244384765625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 4,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.55644519999623,
+        "current_measurement_valid": false,
+        "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+        "present": true,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 0.30000000447034836,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116710,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "DEGRADED_WITH_LAST_VALID_POSITION",
+        "blocking": true,
+        "last_safe_time_s": 286.2564451955259,
+        "last_measured_s": 286.2564451955259,
+        "last_valid_frame": 116704,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+          "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.22626303627508
+      }
+    },
+    {
+      "frame": 116711,
+      "clock": {
+        "timestamp_s": 286.6064452007413,
+        "frame": 116711
+      },
+      "depth_frame": 116711,
+      "depth_timestamp_s": 286.6064452007413,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 286.6064452007413,
+          "frame": 116711,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            324.64190673828125,
+            390.4031677246094,
+            340.3686218261719,
+            421.3948059082031
+          ],
+          "raw_label": "person",
+          "confidence": 0.3485454022884369,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            324.64190673828125,
+            390.4031677246094,
+            340.3686218261719,
+            421.3948059082031
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.15681713819503784,
+          "raw_class_id": 11
+        },
+        {
+          "bbox_xyxy_px": [
+            317.44671630859375,
+            386.67596435546875,
+            328.711669921875,
+            418.27008056640625
+          ],
+          "raw_label": "person",
+          "confidence": 0.050990454852581024,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116710,
+        "bbox": [
+          325.89776611328125,
+          389.087890625,
+          342.5773620605469,
+          423.19244384765625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 0,
+        "anchor": 9.751759061799067,
+        "nonclosing": false,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.55644519999623,
+        "present": false,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116711,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "LOST_UNLOCALIZED",
+        "blocking": true,
+        "last_measured_s": 286.2564451955259
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116710,
+        "bbox": [
+          325.89776611328125,
+          389.087890625,
+          342.5773620605469,
+          423.19244384765625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 4,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.55644519999623,
+        "current_measurement_valid": false,
+        "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+        "present": false,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 0.3500000052154064,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116711,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "LOST_WITH_LAST_VALID_POSITION",
+        "blocking": true,
+        "last_safe_time_s": 286.2564451955259,
+        "last_measured_s": 286.2564451955259,
+        "last_valid_frame": 116704,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+          "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.22626303627508
+      }
+    },
+    {
+      "frame": 116804,
+      "clock": {
+        "timestamp_s": 291.2564452700317,
+        "frame": 116804
+      },
+      "depth_frame": 116804,
+      "depth_timestamp_s": 291.2564452700317,
+      "rgb_detector_origin": {
+        "sensor_id": "118",
+        "config_reference": "m4sr-live3-bd241b726c0c4ea7b9cfba59d4356809-rgb-118",
+        "stamp": {
+          "source": "sensor",
+          "timestamp_s": 291.2564452700317,
+          "frame": 116804,
+          "valid": true
+        },
+        "width": 1280,
+        "height": 720,
+        "horizontal_fov_deg": 90.0,
+        "encoding": "BGRA8",
+        "image_reference": null
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            325.2455139160156,
+            391.65228271484375,
+            340.80877685546875,
+            420.0118713378906
+          ],
+          "raw_label": "person",
+          "confidence": 0.23600009083747864,
+          "raw_class_id": 1
+        },
+        {
+          "bbox_xyxy_px": [
+            325.2455139160156,
+            391.65228271484375,
+            340.80877685546875,
+            420.0118713378906
+          ],
+          "raw_label": "fire hydrant",
+          "confidence": 0.2262764871120453,
+          "raw_class_id": 11
+        },
+        {
+          "bbox_xyxy_px": [
+            317.71502685546875,
+            382.049560546875,
+            329.3722839355469,
+            401.7630615234375
+          ],
+          "raw_label": "person",
+          "confidence": 0.05449090525507927,
+          "raw_class_id": 1
+        }
+      ],
+      "depth_support": [],
+      "old_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116710,
+        "bbox": [
+          325.89776611328125,
+          389.087890625,
+          342.5773620605469,
+          423.19244384765625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 0,
+        "anchor": 9.751759061799067,
+        "nonclosing": false,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.55644519999623,
+        "present": false,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116804,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "LOST_UNLOCALIZED",
+        "blocking": true,
+        "last_measured_s": 286.2564451955259
+      },
+      "new_track": {
+        "id": 6,
+        "first_frame": 116650,
+        "last_frame": 116710,
+        "bbox": [
+          325.89776611328125,
+          389.087890625,
+          342.5773620605469,
+          423.19244384765625
+        ],
+        "last": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "samples": 4,
+        "anchor": 9.751759061799067,
+        "nonclosing": true,
+        "safe_since": null,
+        "unknown": true,
+        "trend_mps": 0.007360357587577567,
+        "last_safe_frame": 116704,
+        "last_safe_evidence": {
+          "index": 1,
+          "s_min_m": 44.56752057838218,
+          "s_max_m": 46.668487685671835,
+          "lateral_min_m": 8.72626303627508,
+          "lateral_max_m": 10.684753262254254,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            328.7886047363281,
+            389.82769775390625,
+            345.76226806640625,
+            423.23052978515625
+          ]
+        },
+        "association_count": 1,
+        "last_seen_s": 286.55644519999623,
+        "current_measurement_valid": false,
+        "current_measurement_reason": "BODY_SUPPORT_FAILED:RGB_VERTICAL_SUPPORT_GE70PCT",
+        "present": false,
+        "reachability": {
+          "status": "UNBOUNDED_NO_VALIDATED_MOTION_BOUND",
+          "age_s": 5.000000074505806,
+          "radius_m": null,
+          "envelope": null,
+          "bound_mps": null
+        },
+        "lateral_reachable_region_observed": false,
+        "reachable_path_separated": false,
+        "path_region_s_m": [
+          42.56752057838218,
+          48.668487685671835
+        ],
+        "current_space_frame": 116804,
+        "current_space_observed": true,
+        "last_safety_proven": false,
+        "state": "LOST_WITH_LAST_VALID_POSITION",
+        "blocking": true,
+        "last_safe_time_s": 286.2564451955259,
+        "last_measured_s": 286.2564451955259,
+        "last_valid_frame": 116704,
+        "last_valid_sensor_hashes": {
+          "rgb_sha256": "74d7692c82848e7ce8d260e4ca7e89b96ef45fbcf3ac8fbc562b4aeb8654c493",
+          "depth_sha256": "c8310a90716a6ef8b01b99fe38f79d43c86f001d2a72cd7387a63b788edfd34e"
+        },
+        "last_valid_quality": "FULL_BOX_DEPTH_ENVELOPE_WITH_EXISTING_RANGE_AND_PROJECTION_MARGINS",
+        "last_valid_gap_m": 7.22626303627508
+      }
+    }
+  ],
+  "scope": "ORIGINAL_SAVED_DETECTOR_AND_RECOMPUTED_RGB_DEPTH; IDENTITY_UNPROVEN"
+}

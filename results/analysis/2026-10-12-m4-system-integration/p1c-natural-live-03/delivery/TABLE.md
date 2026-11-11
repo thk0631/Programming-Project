@@ -1,0 +1,9 @@
+| ZIP | bytes | files | SHA-256 |
+|---|---:|---:|---|
+| [00_SUMMARY.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/delivery/00_SUMMARY.zip) | 2180469 | 47 | `422e0c51f6178fff482c2a929eb1e4a1abb4f114a58eb7c5e3a47cf8813833eb` |
+| [01_SOURCE.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/delivery/01_SOURCE.zip) | 1141772 | 360 | `c443dd4f8bb5bdd0325f6b3415cc058ce20328f8ac087a7c4cc204cd5c06fe35` |
+| [02_RUNTIME_LOGS.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/delivery/02_RUNTIME_LOGS.zip) | 197021 | 100 | `421b3621d3752547f6cec4b01055487a8a12ac574f4014f4bb182cd48ccfdac3` |
+| [03_SENSOR_DATA.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/delivery/03_SENSOR_DATA.zip) | 1388 | 4 | `302d0efcab0dc192ed345e68999040e3fbe21321ad5c0ab48bacf12d3dcaa4a0` |
+| [04_DDS_CONTROL.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/delivery/04_DDS_CONTROL.zip) | 60836 | 27 | `ea8643c7e1612f128043b5d2e90ef8b7c6d512d619179c09ad3aa48bd1a1e937` |
+| [05_SCENARIO.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/delivery/05_SCENARIO.zip) | 24297 | 28 | `2424903bbc7851c929109bc688d6123a4285e1977d3cbd2b175d964dfbe0ab9b` |
+| [06_RECOVERY.zip](C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/delivery/06_RECOVERY.zip) | 234031 | 275 | `a81ed628c4800041c0eb0e888b62957fc816f5992dd11a83ae43ca18c76e2cde` |

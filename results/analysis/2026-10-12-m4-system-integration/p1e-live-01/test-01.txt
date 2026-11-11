@@ -1,0 +1,25 @@
+test_authority_profile_speed_budget_draft_blocked (test_scenario_moving_lead_live_entry.MovingEntryTests.test_authority_profile_speed_budget_draft_blocked) ... ok
+test_confirmed_sequence_not_time_or_stationary_success (test_scenario_moving_lead_live_entry.MovingEntryTests.test_confirmed_sequence_not_time_or_stationary_success) ... ok
+test_finalizer_requires_sequence_and_cleanup (test_scenario_moving_lead_live_entry.MovingEntryTests.test_finalizer_requires_sequence_and_cleanup) ... FAIL
+test_live_map_lane_heading_and_junction (test_scenario_moving_lead_live_entry.MovingEntryTests.test_live_map_lane_heading_and_junction) ... ok
+test_official_runner_sensor_boundary_and_sr_start_parameter (test_scenario_moving_lead_live_entry.MovingEntryTests.test_official_runner_sensor_boundary_and_sr_start_parameter) ... ok
+test_official_xosc_copy_schema_and_stages (test_scenario_moving_lead_live_entry.MovingEntryTests.test_official_xosc_copy_schema_and_stages) ... ok
+test_real_runtime_peer_and_core_factory_seams (test_scenario_moving_lead_live_entry.MovingEntryTests.test_real_runtime_peer_and_core_factory_seams) ... ok
+test_terminal_and_timeout_keep_abort_latched (test_scenario_moving_lead_live_entry.MovingEntryTests.test_terminal_and_timeout_keep_abort_latched) ... ok
+test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack) ... ok
+
+======================================================================
+FAIL: test_finalizer_requires_sequence_and_cleanup (test_scenario_moving_lead_live_entry.MovingEntryTests.test_finalizer_requires_sequence_and_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead_live_entry.py", line 145, in test_finalizer_requires_sequence_and_cleanup
+    self.assertEqual('PASS',finalize_result(runtime,supervisor)['status'])
+AssertionError: 'PASS' != 'NOT_PASSED'
+- PASS
++ NOT_PASSED
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.318s
+
+FAILED (failures=1)

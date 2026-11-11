@@ -13,7 +13,7 @@ test_stop_invalid_gt_target_change_and_noise (test_controller_throttle_damping.T
 FAIL: test_stop_invalid_gt_target_change_and_noise (test_controller_throttle_damping.ThrottleDampingTests.test_stop_invalid_gt_target_change_and_noise)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_controller_throttle_damping.py", line 127, in test_stop_invalid_gt_target_change_and_noise
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_controller_throttle_damping.py", line 127, in test_stop_invalid_gt_target_change_and_noise
     self.assertTrue(math.isfinite(cmd.throttle));self.assertLess(c.last_output_trace['attenuation_weight'],.02)
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 0.26074038973384195 not less than 0.02

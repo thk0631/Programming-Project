@@ -1,0 +1,28 @@
+test_actual_owner_classes_dds_double_core_apply_readback_no_restart (test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart) ... ERROR
+
+======================================================================
+ERROR: test_actual_owner_classes_dds_double_core_apply_readback_no_restart (test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_approach.py", line 141, in test_actual_owner_classes_dds_double_core_apply_readback_no_restart
+    p=r.loop.step();proposals.append(p);r.world.tick();r.boundary.confirm_previous(r.now())
+                                        ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 420, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_phase_brake.py", line 54, in <lambda>
+    self.world=PacedWorld(self.raw,self.out,NS(request=lambda f:(f(),{'external_double':True})))
+                                                                 ^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 402, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 719, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+----------------------------------------------------------------------
+Ran 1 test in 0.950s
+
+FAILED (errors=1)

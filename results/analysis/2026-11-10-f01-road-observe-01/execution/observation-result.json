@@ -1,0 +1,26 @@
+{
+  "run_id": "f01-env-77a31757f56a42098fc8c9ca10d12ff0",
+  "status": "CLEANUP_NOT_VERIFIED",
+  "actual_driving": false,
+  "stations": [],
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "STATION_SENSOR_CLEANUP:['DESTROY_FALSE:112', 'DESTROY_FALSE:113', 'DESTROY_FALSE:114', 'REMOVAL_FRAME:time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000', 'SENSOR_ACTORS_REMAIN:[112, 113, 114]']",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-01\\observe_environment.py\", line 213, in capture_station\n    try:im=q.get(timeout=min(.2,max(.001,until-time.monotonic())))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\queue.py\", line 179, in get\n    raise Empty\n_queue.Empty\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-01\\observe_environment.py\", line 215, in capture_station\n    if time.monotonic()>=until:raise TimeoutError('SENSOR_CALLBACK_MISSING:'+k)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: SENSOR_CALLBACK_MISSING:rgb\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-01\\observe_environment.py\", line 292, in run\n    detail=capture_station(world,candidate,progress,folder,owned,output,started+180.,run_id,data['ego_corners'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-01\\observe_environment.py\", line 256, in capture_station\n    if errors:raise RuntimeError('STATION_SENSOR_CLEANUP:'+str(errors))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: STATION_SENSOR_CLEANUP:['DESTROY_FALSE:112', 'DESTROY_FALSE:113', 'DESTROY_FALSE:114', 'REMOVAL_FRAME:time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000', 'SENSOR_ACTORS_REMAIN:[112, 113, 114]']\n"
+    }
+  ],
+  "cleanup": {
+    "errors": [
+      "DESTROY_FALSE:112",
+      "DESTROY_FALSE:113",
+      "DESTROY_FALSE:114",
+      "REMOVAL_FRAME:time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",
+      "SENSOR_ACTORS_REMAIN:[112, 113, 114]",
+      "spectator:time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",
+      "settings:time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",
+      "READBACK:time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000"
+    ]
+  },
+  "continuous_80m_visibility": "NOT_PROVEN_BY_MAXIMUM_SEVEN_STATIC_POSITIONS"
+}

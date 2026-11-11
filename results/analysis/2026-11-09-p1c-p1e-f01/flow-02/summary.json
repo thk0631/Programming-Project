@@ -1,0 +1,28 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-p1c-p1e-f01/run_offline_checks.py",
+    "flow-02",
+    "test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete",
+    "test_p1c_p1e_f01_flow.TripleTests.test_person_then_signal_complete"
+  ],
+  "tests_run": 2,
+  "success": true,
+  "elapsed_wall_s": 8.89100000000326,
+  "outcomes": [
+    {
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete",
+      "status": "PASS"
+    },
+    {
+      "test": "test_p1c_p1e_f01_flow.TripleTests.test_person_then_signal_complete",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": []
+}

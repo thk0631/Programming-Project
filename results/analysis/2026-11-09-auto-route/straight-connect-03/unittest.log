@@ -1,0 +1,18 @@
+test_distinct_straight_factory_core_and_schema_binding (test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding) ... FAIL
+
+======================================================================
+FAIL: test_distinct_straight_factory_core_and_schema_binding (test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_generated_route.py", line 143, in test_distinct_straight_factory_core_and_schema_binding
+    self.assertEqual('ABORTED',detail['state']);self.assertEqual('TURN_CORE_BINDING',detail['reason'])
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TURN_CORE_BINDING' != 'MALFORMED_SENSOR_INPUT'
+- TURN_CORE_BINDING
++ MALFORMED_SENSOR_INPUT
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.312s
+
+FAILED (failures=1)

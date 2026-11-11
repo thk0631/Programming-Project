@@ -1,0 +1,23 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+    "p1ae-initial",
+    "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request"
+  ],
+  "tests_run": 1,
+  "success": false,
+  "elapsed_wall_s": 4.25,
+  "outcomes": [
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+      "subtest": "test_01_official_factories_reach_first_remote_request (test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request) (moving=True)",
+      "status": "FAIL"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "test_p1ae_sensor_flow": []
+}

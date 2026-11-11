@@ -1,0 +1,15 @@
+one-shot-cycle 0 0.0 APPROACH False
+one-shot-cycle 100 18.86 HOLD False
+one-shot-cycle 200 18.86 RESUME True
+one-shot-cycle 300 30.05 RESUME True
+one-shot-cycle 400 58.29 ROUTE_CRUISE True
+one-shot-cycle 500 79.69 ROUTE_CRUISE True
+test_complete_to_80m_with_person_changes_after_confirmed_resume (test_f01_one_shot.OfficialTests.test_complete_to_80m_with_person_changes_after_confirmed_resume) ... ok
+test_no_completion_until_matching_readback_receipt (test_f01_one_shot.PolicyTests.test_no_completion_until_matching_readback_receipt) ... ok
+test_stop_and_confirmation_cannot_complete_early (test_f01_one_shot.PolicyTests.test_stop_and_confirmation_cannot_complete_early) ... ok
+test_completed_person_reentry_ignored_but_depth_and_contracts_remain (test_f01_one_shot.PolicyTests.test_completed_person_reentry_ignored_but_depth_and_contracts_remain) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 205.172s
+
+OK

@@ -1,0 +1,217 @@
+{
+  "status": "RECOVERED_COMPLETED_STATE_NO_DEVELOPMENT_RERUN",
+  "checked_at": "2026-11-10T21:49:04.736288+09:00",
+  "last_completed_at_kst": "2026-11-10T21:29:44+09:00",
+  "source_files_checked": 357,
+  "source_changed_since_completion": [],
+  "helpers_changed": [],
+  "entry_changed": [],
+  "index_matches": true,
+  "source_manifest_sha256": "3a4827179c894c929b5afb2bfdec5b90297a0a32ce6d43a65cb64d1359ddf33f",
+  "retained_run": "m4sr-live3-fcaec198ed694bc5b524e1975aacc2d6",
+  "runtime_exists": false,
+  "approval_markers": {
+    "operator-confirmation.json": false,
+    "approval-pending-diagnostics.json": false,
+    "delivery-claimed.json": false,
+    "execution-entered.json": false,
+    "current-environment.json": false
+  },
+  "completed_python_tests": {
+    "test_f01_low_confidence_filter.FilterTests.test_low_confidence_physical_human_depth_stop": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_new_weak_excluded_but_linked_weak_is_retained": {
+      "status": "ok",
+      "log": "final-selection-tests.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_depth_invalid_freshness_time_and_binding": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_explicit_selection_preserves_original_policy": {
+      "status": "ok",
+      "log": "final-selection-tests.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_four_seconds_and_new_detection_resets": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_inside_unknown_inward_and_weak_unobserved_hold": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_multiple_candidates_and_third_unknown": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_official_codec_stale_and_transport": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_official_four_seconds_to_destination": {
+      "status": "ok",
+      "log": "diagnostic-codec-recheck.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_official_reentry_and_second_four_second_window": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_low_confidence_filter.FilterTests.test_weak_cone_requires_observed_intersection": {
+      "status": "ok",
+      "log": "focused-tests-final.log"
+    },
+    "test_f01_official_flow.OfficialTests.test_bad_parent_world_session_source_stale_duplicate": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_official_flow.OfficialTests.test_complete": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_official_flow.OfficialTests.test_duplicate_request_and_forged_release_do_not_apply": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_official_flow.OfficialTests.test_missing_or_late_dds_response": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_official_flow.OfficialTests.test_old_session_and_world_packets": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_official_flow.OfficialTests.test_readback_failure": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_reachable_memory.ReachableMemoryTests.test_last_valid_evidence_survives_invalid_then_loss": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_reachable_memory.ReachableMemoryTests.test_conditional_growth_not_frozen_position_or_timeout_clear": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_reachable_memory.ReachableMemoryTests.test_third_unknown_inside_inward_and_short_depth": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_reachable_memory.ReachableMemoryTests.test_known_observation_association_and_source_json": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_geometry_preparation.GeometryTests.test_common_preparation_without_npc_gate_unchanged": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_geometry_preparation.GeometryTests.test_invalid_geometry_brakes_through_existing_owner_before_record_io": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_geometry_preparation.GeometryTests.test_nonfinite_bad_road_height_gap_and_binding_fail_closed": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_geometry_preparation.GeometryTests.test_npc_pending_uses_existing_timeout_and_hold": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_geometry_preparation.GeometryTests.test_road_relative_height_and_bbox_origin": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_geometry_preparation.GeometryTests.test_settling_to_official_sensor_core_controller_readback_end": {
+      "status": "ok",
+      "log": "historical-env-recheck.log"
+    },
+    "test_f01_recovery.RecoveryTests.test_saved_33_and_first_15_actual_commands": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_road19.Road19Tests.test_map_bbox_crossing_signals_and_schema": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_road19.Road19Tests.test_signal_intrusion_missing_and_old_road_rejected": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    },
+    "test_f01_road19.Road19Tests.test_active_server_loss_never_confirms_brake": {
+      "status": "ok",
+      "log": "historical-tests.log"
+    }
+  },
+  "prior_test_executions": [
+    {
+      "log": "weak-physical-human-test-01.log",
+      "count": 1,
+      "seconds": 63.789
+    },
+    {
+      "log": "weak-physical-human-test-02.log",
+      "count": 1,
+      "seconds": 67.57
+    },
+    {
+      "log": "weak-physical-human-test-03.log",
+      "count": 2,
+      "seconds": 19.425
+    },
+    {
+      "log": "focused-tests-01.log",
+      "count": 10,
+      "seconds": 402.802
+    },
+    {
+      "log": "historical-tests.log",
+      "count": 20,
+      "seconds": 44.168
+    },
+    {
+      "log": "historical-env-recheck.log",
+      "count": 1,
+      "seconds": 11.402
+    },
+    {
+      "log": "focused-tests-final.log",
+      "count": 11,
+      "seconds": 277.348
+    },
+    {
+      "log": "diagnostic-codec-recheck.log",
+      "count": 2,
+      "seconds": 195.249
+    },
+    {
+      "log": "final-selection-tests.log",
+      "count": 2,
+      "seconds": 0.009
+    }
+  ],
+  "prior_test_seconds_sum_not_elapsed": 1081.762,
+  "powershell_cases_reused": 15,
+  "normal_frames_reused": 5070,
+  "raw_integrity_reused": "preservation-final.json: 8983 raw files; no raw rehash/replay in recovery",
+  "archives_retained": [
+    {
+      "path": "results\\analysis\\2026-11-10-f01-low-confidence-filter\\F01_LAST_VALID_4S_WEAK_REGION_BLOCKED.zip",
+      "bytes": 37685776
+    },
+    {
+      "path": "results\\analysis\\2026-11-10-f01-last-valid-4s\\F01_REACHABLE_REGION_UNBOUNDED_BLOCKED.zip",
+      "bytes": 18742843
+    }
+  ],
+  "unfinished_required_development": [],
+  "tests_started_in_recovery": 0,
+  "carla_started_in_recovery": 0,
+  "source_edits_in_recovery": 0,
+  "current_worker_state": "UNKNOWN: read-only Win32_Process CIM query denied; no process termination or privilege escalation",
+  "interruption_cause": "NOT_DETERMINABLE_FROM_FILES; successful finalization exists; no unfinished test inferred from UI interruption",
+  "remaining": [
+    "User-side fresh Windows gates and separate actual single trial, not authorized in this recovery task",
+    "Actual low-confidence identity labels incomplete; road12 prior-success reproduction limitation unchanged"
+  ]
+}

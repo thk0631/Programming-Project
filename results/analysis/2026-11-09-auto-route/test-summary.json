@@ -1,0 +1,259 @@
+{
+  "status": "AUTO_ROUTE_PARTIAL_WITH_GAPS",
+  "actual": "NOT_RUN",
+  "attempts": [
+    {
+      "folder": "stage-initial",
+      "tests": 5,
+      "success": false,
+      "exit_code": 1,
+      "elapsed_wall_s": 0.8909999999959837,
+      "command": [
+        "results/analysis/2026-11-09-auto-route/run_offline_checks.py",
+        "stage-initial",
+        "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+        "test_generated_route.CanonicalStageTests.test_negative_inputs_map_direction_junction_lane_change_and_disconnection",
+        "test_generated_route.CanonicalStageTests.test_content_changes_unbound_signal_and_finite_window_rejected",
+        "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+        "test_generated_route.PlannerAcceptanceTests"
+      ],
+      "outcomes": [
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_negative_inputs_map_direction_junction_lane_change_and_disconnection",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_content_changes_unbound_signal_and_finite_window_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+          "status": "FAIL"
+        },
+        {
+          "test": "test_generated_route.PlannerAcceptanceTests.test_real_global_planner_straight_left_right_reproducible",
+          "status": "ERROR"
+        }
+      ]
+    },
+    {
+      "folder": "flow-connect-02",
+      "tests": 2,
+      "success": false,
+      "exit_code": 1,
+      "elapsed_wall_s": 31.843000000000757,
+      "command": [
+        "results/analysis/2026-11-09-auto-route/run_offline_checks.py",
+        "flow-connect-02",
+        "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+        "test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow"
+      ],
+      "outcomes": [
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+          "status": "ERROR"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "folder": "straight-connect-03",
+      "tests": 1,
+      "success": false,
+      "exit_code": 1,
+      "elapsed_wall_s": 0.5930000000007567,
+      "command": [
+        "results/analysis/2026-11-09-auto-route/run_offline_checks.py",
+        "straight-connect-03",
+        "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding"
+      ],
+      "outcomes": [
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "folder": "selected-final",
+      "tests": 23,
+      "success": false,
+      "exit_code": 1,
+      "elapsed_wall_s": 188.95300000000134,
+      "command": [
+        "results/analysis/2026-11-09-auto-route/run_offline_checks.py",
+        "selected-final",
+        "test_generated_route.CanonicalStageTests",
+        "test_scenario_turns.TurnsTests",
+        "test_p1d_sensor_flow.FlowTests.test_left_complete",
+        "test_p1d_sensor_flow.FlowTests.test_right_complete",
+        "test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow",
+        "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks",
+        "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+        "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller",
+        "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack",
+        "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+        "test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope"
+      ],
+      "outcomes": [
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_content_changes_unbound_signal_and_finite_window_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_negative_inputs_map_direction_junction_lane_change_and_disconnection",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_expected_rgb_signal_identity_supervised_independently_of_gt_color",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_foreign_turn_identity_before_core_step_and_curved_lead_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_route_direction_discontinuity_lane_and_pose_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_sensor_factory_uses_exact_turn_route_and_no_actual_enable",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1d_sensor_flow.FlowTests.test_left_complete",
+          "status": "ERROR"
+        },
+        {
+          "test": "test_p1d_sensor_flow.FlowTests.test_right_complete",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+          "status": "PASS"
+        },
+        {
+          "test": "test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "folder": "evidence-collision-fix",
+      "tests": 3,
+      "success": true,
+      "exit_code": 0,
+      "elapsed_wall_s": 64.40600000000268,
+      "command": [
+        "results/analysis/2026-11-09-auto-route/run_offline_checks.py",
+        "evidence-collision-fix",
+        "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+        "test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow",
+        "test_p1d_sensor_flow.FlowTests.test_left_complete"
+      ],
+      "outcomes": [
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1d_sensor_flow.FlowTests.test_left_complete",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "invocations": 34,
+  "latest_unique": {
+    "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change": "PASS",
+    "test_generated_route.CanonicalStageTests.test_negative_inputs_map_direction_junction_lane_change_and_disconnection": "PASS",
+    "test_generated_route.CanonicalStageTests.test_content_changes_unbound_signal_and_finite_window_rejected": "PASS",
+    "test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding": "PASS",
+    "test_generated_route.PlannerAcceptanceTests.test_real_global_planner_straight_left_right_reproducible": "ERROR",
+    "test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow": "PASS",
+    "test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto": "PASS",
+    "test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback": "PASS",
+    "test_scenario_turns.TurnsTests.test_expected_rgb_signal_identity_supervised_independently_of_gt_color": "PASS",
+    "test_scenario_turns.TurnsTests.test_foreign_turn_identity_before_core_step_and_curved_lead_rejected": "PASS",
+    "test_scenario_turns.TurnsTests.test_route_direction_discontinuity_lane_and_pose_rejected": "PASS",
+    "test_scenario_turns.TurnsTests.test_sensor_factory_uses_exact_turn_route_and_no_actual_enable": "PASS",
+    "test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success": "PASS",
+    "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit": "PASS",
+    "test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed": "PASS",
+    "test_p1d_sensor_flow.FlowTests.test_left_complete": "PASS",
+    "test_p1d_sensor_flow.FlowTests.test_right_complete": "PASS",
+    "test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow": "PASS",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks": "PASS",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup": "PASS",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller": "PASS",
+    "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack": "PASS",
+    "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure": "PASS",
+    "test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope": "PASS"
+  },
+  "pass_count": 23,
+  "blocked_count": 1,
+  "blocked_reason": "Required real GlobalRoutePlanner import lacks NetworkX; never replaced with a fake planner."
+}

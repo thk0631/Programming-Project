@@ -1,0 +1,23 @@
+test_multiple_outside_independent_and_count_not_veto (test_f01_path_risk.PathRiskTests.test_multiple_outside_independent_and_count_not_veto) ... ok
+test_one_intrudes_unknown_loss_depth_and_inward (test_f01_path_risk.PathRiskTests.test_one_intrudes_unknown_loss_depth_and_inward) ... ok
+test_operating_multiple_one_risk_then_clear_reentry (test_f01_path_risk.PathRiskTests.test_operating_multiple_one_risk_then_clear_reentry) ... FAIL
+test_operating_stale_codec_transport_faults (test_f01_path_risk.PathRiskTests.test_operating_stale_codec_transport_faults) ... ok
+cycle 0 s 0.0 v 0.0 npc -3.5 space 26.400000000000002 body -8.771180293334977 reason pedestrian_observed_approach
+cycle 100 s 18.86 v 0.01 npc -0.92 space 22.200000000000003 body -8.861230989963367 reason pedestrian_yield_hold
+cycle 200 s 19.96 v 1.42 npc 5.08 space 26.400000000000002 body -8.870765741730922 reason pedestrian_sensor_clear_resume
+cycle 300 s 39.96 v 5.79 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+cycle 400 s 68.42 v 5.61 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+test_road19_multiple_official_full_flow (test_f01_path_risk.PathRiskTests.test_road19_multiple_official_full_flow) ... ok
+
+======================================================================
+FAIL: test_operating_multiple_one_risk_then_clear_reentry (test_f01_path_risk.PathRiskTests.test_operating_multiple_one_risk_then_clear_reentry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_path_risk.py", line 93, in test_operating_multiple_one_risk_then_clear_reentry
+    self.assertTrue(owner.released,str(owner.detail))
+AssertionError: False is not true : {'state': 'HOLD', 'reason': 'pedestrian_yield_hold', 'fault': None, 'risk_seen': True, 'held': True, 'released': False, 'cap_mps': 0.0, 'clearance_since_s': None, 'stopped_since_s': 7.95, 'progress_m': 23.057989065499417, 'base_target': {'target': {'x_m': 82.71729688419619, 'y_m': -306.5415556594838, 'z_m': 0.0}, 'speed_mps': 5.555555555555555, 'stop_required': False, 'behavior': <Behavior.CRUISE: 'CRUISE'>, 'reasons': ('cruise_limit',), 'stamp': {'source': <Source.DERIVED: 'derived'>, 'timestamp_s': 13.850000000000001, 'frame': 277, 'valid': True}}, 'clearance': {'run_id': 'offline-p1ae-resume20-path-risk-reentry', 'session_id': 'offline-p1ae-resume20-path-risk-reentry', 'world_id': 17, 'ego_id': 112, 'route_sha256': '2526dd0eebfdb4f1b735fc5f3cec0f05966d8ece163e44a3b0901eddb6786151', 'depth': {'sensor_id': '122', 'stamp': {'source': <Source.SENSOR: 'sensor'>, 'timestamp_s': 13.850000000000001, 'frame': 277, 'valid': True}}, 'rgb': {'sensor_id': '120', 'stamp': {'source': <Source.SENSOR: 'sensor'>, 'timestamp_s': 13.850000000000001, 'frame': 277, 'valid': True}}, 'depth_sha256': '20001532552c96f6314bf356c39a4d6c196d448d5a22e5aaef13b6a8ed5287e2', 'rgb_sha256': '0c660f2bd3eff3150dd0040789abe2291613b9af319df870203d4f77a4913a5f', 'progress_m': 23.057989065499417, 'visible_distance_m': 26.400000000000002, 'person_count': 2, 'body_lateral_min_m': -8.903055852126633, 'body_lateral_max_m': 8.929383837616719, 'body_observed': True, 'calibrated': True, 'reason': 'ALL_PERSON_PATH_ENVELOPES_OBSERVED', 'candidates': ({'index': 0, 's_min_m': 42.6999690799372, 's_max_m': 44.799969079937206, 'lateral_min_m': 6.897377110772323, 'lateral_max_m': 8.929383837616719, 'observed': True, 'reason': 'RGB_FULL_BOX_DEPTH_ENVELOPE'}, {'index': 1, 's_min_m': 44.699990661961166, 's_max_m': 46.79999066196115, 'lateral_min_m': -8.903055852126633, 'lateral_max_m': -6.939147130245962, 'observed': True, 'reason': 'RGB_FULL_BOX_DEPTH_ENVELOPE'}), 'path_half_width_m': 1.5}}
+
+----------------------------------------------------------------------
+Ran 5 tests in 271.585s
+
+FAILED (failures=1)

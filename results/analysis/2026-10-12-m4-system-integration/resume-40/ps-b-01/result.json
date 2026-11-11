@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "name": "B_no_contract",
+      "expected": "ENTRY_B_CONTRACT",
+      "reason": "ENTRY_B_CONTRACT",
+      "status": "PASS"
+    },
+    {
+      "name": "B_explicit",
+      "expected": null,
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "name": "B_bad_contract",
+      "expected": "ENTRY_B_CONTRACT",
+      "reason": "ENTRY_B_CONTRACT",
+      "status": "PASS"
+    },
+    {
+      "name": "B_missing_interval_budget",
+      "expected": "ENTRY_SCOPE",
+      "reason": "ENTRY_SCOPE",
+      "status": "PASS"
+    },
+    {
+      "name": "B_used",
+      "expected": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "reason": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "status": "PASS"
+    },
+    {
+      "name": "B_without_explicit_profile",
+      "expected": "ENTRY_SCOPE",
+      "reason": "ENTRY_SCOPE",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown_B",
+      "expected": "ENTRY_TEST_PROFILE",
+      "reason": "ENTRY_TEST_PROFILE",
+      "status": "PASS"
+    },
+    {
+      "name": "A_unchanged",
+      "expected": null,
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "name": "default_unchanged",
+      "expected": null,
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "name": "A_used",
+      "expected": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "reason": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "status": "PASS"
+    },
+    {
+      "name": "A_changed_source_hash",
+      "expected": "ENTRY_SOURCE_CHANGED",
+      "reason": "ENTRY_SOURCE_CHANGED",
+      "status": "PASS"
+    }
+  ],
+  "failures": 0,
+  "ActualApprovalCreated": false,
+  "WSLCalls": 0,
+  "ProcessStarts": 0,
+  "tests": 11
+}

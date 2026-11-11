@@ -1,0 +1,638 @@
+NON_AUTHORITATIVE_ALTERNATE_VERSION
+보존용 다른 계획판 ex.pdf 23쪽의 텍스트. 실제 지난 발표는25장PPTX이므로 이 텍스트의 목표·페이지번호를 현재 본문/비교표/대본 근거로 사용하지 않는다. 아래 기존 추출 본문은 보존한다.
+
+===== PDF PAGE 1 / 23 =====
+일단주행
+충북대학교프로그래밍프로젝트/ 1차계획발표
+CARLA 기반
+모듈형자율주행시스템구현
+및시나리오기반성능평가
+제한된ODD에서의센서기반인지-판단-제어및반복검증
+조장및발표
+[학번 제외] 김태호
+조원
+[학번 제외] 유현상
+조원
+[학번 제외] 이윤호
+
+
+===== PDF PAGE 2 / 23 =====
+목차
+01
+프로젝트배경
+필요성/ 대상환경
+02
+개발목표
+정량목표/ 주행및평가시나리오
+03
+시스템설계
+개발환경/ 센서구성/ 판단과제어
+04
+선행검증
+실행결과/ 실패분석과한계
+05
+개발계획
+일정/ 역할과협업
+02
+
+
+===== PDF PAGE 3 / 23 =====
+01  프로젝트배경
+반복운행자동화의필요성
+모든도로를한번에자율화하기보다,
+통제가능한반복운행환경부터
+안정적으로자동화할수없을까?
+사회적필요성
+반복이동업무의
+부담완화가능성
+운전인력의존감소와
+운행일관성및효율향상기대
+기술적필요성
+제한된ODD에서
+센서기반인지-판단-제어의
+폐루프동작검증
+산업적필요성
+실차적용전반복검증
+조건변화와GT 기반정량평가
+실패보존과수정전후비교
+03
+
+
+===== PDF PAGE 4 / 23 =====
+01  프로젝트배경
+대상환경과운행범위
+저속의정형화된폐쇄또는준폐쇄도로
+적용후보: 군부대/ 산업/물류시설/ 대형캠퍼스
+목표환경
+A
+도시형
+교차로와신호
+B
+다차선
+차선변경과
+인접차량
+C
+비도시형
+곡률과경사
+동일한자율주행코어
+환경설정만변경
+지원목표
+clear 조건최대
+35
+km/h
+지도기반경로
+신호와차량상호작용
+Core 밖확장후보
+보행자대응, 악천후확대
+제외범위
+복잡한차량간협상
+실차시험, 모든공공도로대응
+04
+
+
+===== PDF PAGE 5 / 23 =====
+02  개발목표
+최종개발목표
+동일한센서기반자율주행코어를
+서로다른3개주행환경에서동작시키고,
+GT 대비정확도, 성공률, 안전성을평가한다.
+주행
+목적지경로생성
+경로추종과속도제어
+상호작용
+선행차와신호대응
+차선변경과교차차량양보
+안전과검증
+ODD와고장대응
+GT 기반평가와반복검증
+입력
+출발지/목적지, 센서
+기능
+인지/ 계획/ 제어
+출력
+차량명령, 평가로그
+05
+
+
+===== PDF PAGE 6 / 23 =====
+02  개발목표
+정량개발목표
+Core 잠정목표
+3개환경
+각정상IN_ODD 100회이상
+전체약300회이상
+99% 이상
+정상IN_ODD 성공률
+경로완료+ 안전/ODD 조건
+35 km/h
+clear 조건최대속도
+30/35 km/h 주행은미검증
+목표와조건
+판정항목
+충돌0 / RED 위반0
+중대센서고장후불안전주행0
+안전사건
+차선이탈0 우선목표
+차선유지
+정지여유약2 m / 선행차정지간격약3 m (초기명목값)
+정지와추종
+100회는성공률해상도1%. 99.x%는충분한표본확보후상향후보
+환경별/합산판정식과정지여유/차간거리허용폭,
+GT 오차/지연/승차감임계값은미확정
+06
+
+
+===== PDF PAGE 7 / 23 =====
+02  개발목표
+연속주행시나리오
+목표시나리오/ 전기능연속구현은미완료
+01
+출발지와목적지
+주행요청
+02
+GlobalRoutePlanner
+전역경로생성
+03
+clear 구간가속
+최대35 km/h
+속도목표
+04
+선행차대응
+추종, 감속과정지
+05
+신호대응
+RED 정지
+GREEN 재출발
+06
+좌회전과우회전
+경로의회전수행
+07
+경로기반차선변경
+측후방안전확인
+08
+교차차량양보
+감속, 필요시정지
+안전확인후재출발
+09
+목적지정지
+도착후주행종료
+동일/근접조건에서
+반복검증하고
+성공률제시
+07
+
+
+===== PDF PAGE 8 / 23 =====
+02  개발목표
+반복평가와비교실험
+환경설정만변경, 자율주행코어는동일
+3개목표환경
+도시형
+다차선
+비도시형
+반복변수
+차량속도, 감속시점과강도
+교차차량진입, 인접차량차선변경시점
+신호상태/전환시점, 교통량
+센서누락, stale과고장
+GT 기반평가
+정확도, 성공률과안전사건
+정지여유, 간격과승차감
+baseline / ablation
+정상IN_ODD: 성공률/ DEGRADED, fault, OUT_OF_ODD: 상태전이와fallback 별도집계
+측정항목
+고정조건
+비교제안(채택전)
+MotionTarget/ControlCommand 차이
+source age, stale/missing 비율
+지연p50/p95
+동일입력trace, source frame/time,
+core 설정
+후속: 동일경로와actor 설정
+B1  direct Python
+대동일코어의ROS2 wrapper
+Shadow 대조후폐루프
+overshoot, 가속도/jerk
+급제동/조향진동, 차로이탈/성공률
+경로, 센서, 차량, 목표속도, 시나리오
+코드차이외조건고정
+B2  현재제어대보완제어
+동일20 km/h 조건
+비교안/허용기준미확정, 측정결과없음/ 35 km/h 확장은동일20 km/h 비교와분리
+actor 미래GT 입력금지/ 실패와제외사유를원본기록및분모에보존
+08
+
+
+===== PDF PAGE 9 / 23 =====
+02  개발목표
+개발범위와확장후보
+제외범위
+확장후보
+Core 개발목표
+실차시험
+모든공공도로대응
+복잡한차량간협상
+공격적gap acceptance
+복잡한의도예측
+거대인공장애물코스
+SAE L3 달성주장
+동적경로재탐색
+보행자대응
+악천후와가시성확대
+roundabout
+Autoware 검토
+목적지경로/ clear 최대35 km/h
+선행차추종, 감속과정지
+신호대응, 경로기반차선변경
+측후방안전확인, 교차차량양보
+적당한교통량, 목적지정지
+ODD와센서고장대응
+ROS2 wrapper 연결
+OpenSCENARIO / ScenarioRunner
+최소실제실행
+3환경반복평가
+Core는현재완료목록이아닌개발목표/ LiDAR는Core 미포함
+09
+
+
+===== PDF PAGE 10 / 23 =====
+03  시스템설계
+개발환경과도구역할
+반복조건통제/ 다양한센서/ GT 기반정량평가
+재사용/연결계획: CARLA / GlobalRoutePlanner / 사전학습RF-DETR / ROS2 / ScenarioRunner
+직접구현: 관측계약, 센서기반상태/연결, 판단/제어, 안전대응과평가
+근거/ 다음확인
+통합
+기본실행
+설치
+역할
+도구/환경
+1A 설치/실행진단
+M1/M3 제한폐루프
+제한실행
+확인
+확인
+world, 센서, 차량
+Traffic Manager 배경교통
+Windows / CARLA 0.9.16
+1A Python 3.12.14
+1B 준비, 1C 연결/제어
+장시간다중센서는별도
+API/RGB
+확인
+확인
+Python client
+WSL2 Ubuntu 22.04.5
+Python 3.10.12
+기본node 통신
+Shadow 대조후폐루프
+계획
+미검증
+미확인
+모듈통신
+얇은wrapper
+ROS2 Humble
+지원요소대조후
+최소1개실제실행
+계획
+미실행
+미확인
+시나리오규격/실행
+OpenSCENARIO
+ScenarioRunner
+공식예제와자체실행을구분/ 팀원3인의공동재현은미확인
+10
+
+
+===== PDF PAGE 11 / 23 =====
+03  시스템설계
+센서기반폐루프구조
+기존센서폐루프/ ODD 상태기계와ROS2 wrapper 통합은계획
+센서
+RGB / Radar / GNSS / IMU
+측위/ 인지
+SensorEgoProvider.update
+상태조립
+EgoState / WorldState
+CARLA Vehicle
+CarlaAdapter.apply_control
+제어
+Controller.step
+MotionTarget
+목표지점/ 속도/ 정지
+판단/ ODD
+decide / ODD 통합계획
+ControlCommand
+차량/센서
+갱신
+GT 평가/ 로그/ 안전감독
+안전중단과종료판정/ 정상동적관측을GT로대체하지않음
+11
+
+
+===== PDF PAGE 12 / 23 =====
+03  시스템설계
+데이터와모듈인터페이스
+내부단위m / m/s / s / rad / CARLA 객체는adapter에서관리
+주요필드와단위
+생산/ 소비
+데이터/ 실제타입
+source, timestamp_s (simulation s), frame, valid
+관측/계산모듈/ 소비모듈검사
+Stamp
+position (m), speed_mps (m/s), yaw_rad (rad), stamp
+SensorEgoProvider.update /
+WorldState, Controller.step
+EgoState
+exists, on_route, gap_m (m),
+relative_speed_mps (m/s), stamp
+select_lead / WorldState, decide
+LeadVehicleObservation
+relevant, state, stop_line_distance_m (m), stamp
+signal_sample, RouteSignals /
+WorldState, decide
+TrafficSignalObservation
+ego, lead, signal, route, stamp
+관측조립/ decide
+WorldState
+target (m), speed_mps (m/s), stop_required,
+behavior, reasons, stamp
+decide, constrained_target /
+Controller.step
+MotionTarget
+steer [-1,1], throttle/brake [0,1], stamp
+Controller.step /
+CarlaAdapter.apply_control
+ControlCommand
+원source/frame/timestamp/valid 보존, 소비시freshness 검사
+valid absence / missing / stale 구분, lead=None은명시적비활성일때만허용
+12
+
+
+===== PDF PAGE 13 / 23 =====
+03  시스템설계
+센서별관측책임
+정상판단은센서관측/ GT는평가와안전감독
+Front RGB
+차량: 사전학습RF-DETR Nano
+신호색: RGB ROI의HSV
+Front Radar
+거리/ 상대속도단서
+직선앞차제한검증
+자차
+GNSS / IMU
+센서기반자기상태
+Left Radar
+측방확인계획
+Right Radar
+측방확인계획
+Rear Radar
+후방확인계획
+same-frame / source timestamp / freshness / stale와missing 구분
+Urban ego-only: Front Radar 수집연결, lead 판단미사용/ LiDAR는Core 미포함
+13
+
+
+===== PDF PAGE 14 / 23 =====
+03  시스템설계
+목적지기반경로와주행계획
+지도기반전역경로를만들고주행단계별maneuver로연결
+출발지/ 목적지
+주행요청
+전역경로생성
+map topology
+GlobalRoutePlanner
+주행단계
+회전/ 차선변경/ 도착
+LANEFOLLOW
+LEFT
+RIGHT
+CHANGELANE
+DESTINATION
+현재: Route.project / Route.at 기반지정경로추종
+목표: GlobalRoutePlanner 기반출발지/목적지자동경로
+경로기반차선변경은Core / 동적경로재탐색은확장후보
+14
+
+
+===== PDF PAGE 15 / 23 =====
+03  시스템설계
+상황별속도결정과제어
+각상황의제한중가장보수적인허용속도를선택
+35 km/h
+clear 최대속도목표
+BaseCruiseCap
+기존제한로직
+Curve / Lead / Signal / Endpoint
+통합계획
+Lane Change / Cross Traffic / ODD
+가장보수적인
+허용속도
+limiting reason 기록
+속도오차와함께가감속, hunting과조향진동을평가
+조향: geometric lookahead steering
+속도: bounded PI speed feedback
+현재요청20 km/h / GT 최대22.040094 km/h / overshoot 미해결
+15
+
+
+===== PDF PAGE 16 / 23 =====
+03  시스템설계
+ODD 이탈대응과운행화면
+설계예시/ 실제인수기능없음
+IN_ODD
+DEGRADED
+TAKEOVER_REQUESTED
+인수없음timeout
+MINIMAL_RISK_STOP
+TERMINATE
+운행화면설계
+값
+상태항목
+현재/목표속도(km/h)
+모드
+ODD 상태
+신호
+선행차간격(m)
+경로진행(%)
+속도제한이유
+Level 3-like 개념/ SAE Level 3 달성주장아님
+timeout, 상태임계값과fallback 정책은미확정
+16
+
+
+===== PDF PAGE 17 / 23 =====
+04  선행검증
+선행검증결과
+M1
+GT 경로/제어
+M2
+센서자기상태
+Lead
+직선앞차
+Signal
+RGB 신호
+Combined
+제한통합
+Urban
+ego-only
+Urban ego-only 제한적실제통과
+Town02 지정경로: A RED 정지/ GREEN 재출발/ 좌회전/ B RED 정지
+약90.37 deg
+GT yaw 변화
+0
+collision
+0
+control INVALID
+0
+ABORT
+m3urban-20261002-ego-only-02
+단일run / lead OFF / endpoint 미실행/ M3 전체미완료/ 3인공동재현미확인
+현재결과는최종완성이아니라계획의실현가능성을확인한선행결과
+17
+
+
+===== PDF PAGE 18 / 23 =====
+04  선행검증
+주행시연
+m3urban-20261003-ego-only-video-01
+DEMO / VIDEO_CAPTURE_REPRODUCTION / ego-only, lead OFF / 검증run 대체아님
+18
+
+
+===== PDF PAGE 19 / 23 =====
+04  선행검증
+실패원인과수정검증
+실패
+B 첫activation에서
+sample missing
+ABORT
+원인
+관측준비와활성화의
+one-tick 경계
+필요시점에입력부재
+수정
+A retire 후B 사전관측
+activation 전영향0
+이후identity/source/
+freshness 검사
+재검증
+제한적실제통과
+source 5191
+control 5192
+age 약0.05 s
+FAIL: m3urban-20261002-ego-only-01
+재검증: m3urban-20261002-ego-only-02
+요청20 / GT 최대22.040094 km/h
+overshoot 미해결, 튜닝미실시
+B UNKNOWN 8 cycle, SAFETY_STOP 존재
+endpoint 미실행/ curve lead 연구일시중지
+일반도심, 30/35 km/h, 다중seed/날씨/교통강건성은미검증
+19
+
+
+===== PDF PAGE 20 / 23 =====
+05  개발계획
+개발일정과검증계획
+10월초준비점검/ 12/10 내부완성목표
+확인할산출물
+개발계획
+시점
+역할과실행근거
+ROS2/SR 미실행
+기능역할, 공동환경/README, 입출력, baseline 선정
+ROS2 기본통신/ SR 최소실행조기제안
+10월초
+준비와조기점검
+기능별위험/입출력
+최소가능성점검
+Urban/endpoint, overshoot와최대35 km/h 정책, lead
+10월전반
+기능별시나리오
+성공/실패로그
+경로기반차선변경, 측후방, 교차차량, 목적지경로
+10월후반
+direct baseline 대조
+통합이슈기록
+적당한교통량, ODD, ROS2 wrapper, OpenSCENARIO 통합
+11월전반
+코드/설정/판정고정
+시간예산확인
+기능동결/ 3환경/ fault test / 시나리오자동화
+11월중후반
+전체분모/실패분류
+비교그래프
+환경별100회이상/ baseline, ablation, GT/실패분석
+11월말-12월초
+재현성과자료화
+내부12/10 목표
+Hero Demo 반복/촬영/ 보고서/ README, license / PPT
+12월초
+3환경300회이상의실행시간은준비/정리/실패처리를포함한파일럿후산정
+20
+
+
+===== PDF PAGE 21 / 23 =====
+05  개발계획
+역할분담과협업
+[학번 제외] 김태호
+조장/ 통합총괄/ 발표
+[학번 제외] 유현상
+조원
+[학번 제외] 이윤호
+조원
+인지-판단-제어통합총괄: 김태호
+검토자
+산출물계획
+담당
+기능영역
+센서입력, Stamp/관측계약, 오차/오류처리
+인지/측위
+route/maneuver, MotionTarget, 속도제약/전환
+판단/경로/ODD
+ControlCommand, 가감속/조향, overshoot/comfort
+제어
+버전/명령, actor/tick/복원, SR scenario/재현
+시뮬레이션/환경
+metric/성공판정, baseline, 분모/실패/그래프
+데이터분석/평가
+단일GitHub 저장소와PR 검토
+공통환경/ README / 실행근거와실패기록/ 3인공동재현과PR 협업완료는미확인
+21
+
+
+===== PDF PAGE 22 / 23 =====
+05  개발계획
+최종목표
+하나의센서기반자율주행시스템을
+다양한환경에서반복검증해,
+'주행할수있다'가아니라
+'어디까지신뢰할수있는가'를보여주는것이
+최종목표입니다.
+일단주행
+Q&A
+22
+
+
+===== PDF PAGE 23 / 23 =====
+참고자료
+참고자료
+CARLA 0.9.16 GlobalRoutePlanner
+공식경로계획소스/ map topology와RoadOption
+github.com/carla-simulator/carla
+Roboflow RF-DETR
+사전학습detector의공식프로젝트
+github.com/roboflow/rf-detr
+ROS2 Humble Turtlesim
+기본node 통신의공식예제/ 자체실행근거와구분
+ROS2 Humble Documentation
+ScenarioRunner v0.9.16
+OpenSCENARIO 지원요소목록/ 조사문서버전
+github.com/carla-simulator/scenario_runner
+수업자료와교수추가공지
+Orientation p.4-7 / 사용자가제공한추가공지전사
+수업제공자료
+일단주행프로젝트자료
+제공소스/실행보고서/assessment / 10/2 검증과10/3 재현
+github.com/thk0631/Programming-Project
+23

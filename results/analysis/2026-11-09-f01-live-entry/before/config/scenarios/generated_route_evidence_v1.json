@@ -1,0 +1,29 @@
+{
+  "schema": "saved-generated-route-evidence-v1",
+  "map": "Town02",
+  "xodr_sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
+  "sources": {
+    "registration": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/registered-targets.json",
+      "sha256": "da88c0a49abcfaf141bab3272aec2bcf3f44d7b10d0244d7ef4863d1c7a922a4"
+    },
+    "front": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/front/config.json",
+      "sha256": "e205821e1b8126fa037828d78865d0156d6c528486b68666c16e3044050af817"
+    },
+    "result": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/result.json",
+      "sha256": "b7c173ea6a8272c530506c1da3da0879f58215005ba77c9291b3100d21f10539"
+    },
+    "pre": {
+      "path": "results/m3/m3urban-20261010-endpoint-pi-release-01/pre.json",
+      "sha256": "bbafd69b5821c646e7418700910c1a0b695ca0f5686576e9b257cc62da18f9be"
+    },
+    "policy": {
+      "path": "config/m3_signal_hsv_temporary.json",
+      "sha256": "fed01b85c31e422a8307cff7401fc759a86e79a0afb781ba1a66fff3deb9111d"
+    }
+  },
+  "provenance": "Historical CARLA static API observations; not current World; stop waypoint is not a surveyed painted line",
+  "supported_vehicle": "vehicle.lincoln.mkz_2020"
+}

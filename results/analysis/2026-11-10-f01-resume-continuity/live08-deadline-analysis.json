@@ -1,0 +1,32 @@
+{
+  "run_id": "m4sr-live3-4df0c5bf05ef436787611c32f3439570",
+  "epoch": 382,
+  "request_frame": 116673,
+  "readback_frame": 116674,
+  "wall_elapsed_ms": {
+    "REQUEST_STARTED": 0.0,
+    "ACK_BEGIN": 18.59835900006601,
+    "CONSUMED_PROPOSAL": 165.4530790000308,
+    "APPLY_AUTHORIZED": 181.40666200008582,
+    "APPLY_RETURNED_TICK_AVAILABLE": 181.43869300001825,
+    "NATIVE_TICK_START": 185.15269900001385,
+    "NATIVE_TICK_RETURN": 188.51794200008953,
+    "READBACK_VERIFIED": 191.84711200000493,
+    "LOCAL_ABORT_AUTHORITY_REVOKED": 200.09146000006695
+  },
+  "request_created_to_deadline_record_ms": 110.40273900005104,
+  "identified_region": "request construction + RequestTracker.submit encode/decode/sequence claim + guard.begin; before I/O send, not an ACK wait",
+  "unknown": "No recorded substage durations within the 110.4ms region. Cannot attribute CPU cost vs scheduling pause.",
+  "prior_fix": "epoch381 completed and moved to NEXT_PREPARE_BUDGET_STARTED. epoch382 did not complete ACK_END before expiry.",
+  "simulation_elapsed_s": 19.10000028461218,
+  "normal_policy": "diagnostic_only is limited to fresh F01 debug approval; strict is default",
+  "retained_limits": {
+    "reply_age_s": 0.2,
+    "command_age_before_apply_s": 0.2,
+    "ack_exchange_s": 0.2,
+    "cycle_stall_watchdog_s": 2.0,
+    "prepare_s": 2.0,
+    "abort_s": 0.2,
+    "guard_s": 0.05
+  }
+}

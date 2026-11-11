@@ -50,7 +50,7 @@ test_window_utc_and_offset_strings_compare_same_instant (test_m3_pi_session.Wiri
 FAIL: test_settings_only_intended_difference_and_original_sources (test_m3_pi_session.WiringTests.test_settings_only_intended_difference_and_original_sources)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_session.py", line 220, in test_settings_only_intended_difference_and_original_sources
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_m3_pi_session.py", line 220, in test_settings_only_intended_difference_and_original_sources
     self.assertEqual([p for p,h in original.items() if session.sha(ROOT/p)!=h],[])
 AssertionError: Lists differ: ['src/autonomy/controller.py', 'src/autono[83 chars].py'] != []
 

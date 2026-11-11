@@ -1,0 +1,33 @@
+test_blocked_or_mixed_depth_does_not_claim_identified_obstacle (test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_blocked_or_mixed_depth_does_not_claim_identified_obstacle) ... ok
+test_default_still_stops_at_first_injected_invalid_slice (test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_default_still_stops_at_first_injected_invalid_slice) ... ok
+test_diagnostic_full_range_keeps_default_proof_and_first_unknown (test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_diagnostic_full_range_keeps_default_proof_and_first_unknown) ... FAIL
+test_far_free_islands_cannot_bridge_unknown (test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_far_free_islands_cannot_bridge_unknown) ... ok
+test_invalid_diagnostic_flag_is_rejected (test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_invalid_diagnostic_flag_is_rejected) ... ok
+test_projection_inverse_preserves_sensor_relative_coordinates (test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_projection_inverse_preserves_sensor_relative_coordinates) ... ok
+test_missing_pose_readback_cannot_certify (test_intersection_driving.DepthPathTests.test_missing_pose_readback_cannot_certify) ... ok
+test_unobserved_long_path_stays_unknown (test_intersection_driving.DepthPathTests.test_unobserved_long_path_stays_unknown) ... ok
+test_missing_local_space_holds (test_r85_c03_boundaries.ApproachTests.test_missing_local_space_holds) ... ok
+test_red_still_holds (test_r85_c03_boundaries.ApproachTests.test_red_still_holds) ... ok
+test_unknown_cannot_enter_conflict (test_r85_c03_boundaries.ApproachTests.test_unknown_cannot_enter_conflict) ... ok
+test_unknown_distant_crossing_allows_only_depth_bounded_initial_approach (test_r85_c03_boundaries.ApproachTests.test_unknown_distant_crossing_allows_only_depth_bounded_initial_approach) ... ok
+test_unknown_does_not_release_yield (test_r85_c03_boundaries.ApproachTests.test_unknown_does_not_release_yield) ... ok
+test_late_normal_native_return_does_not_issue_expired_settings_rpc (test_r85_c03_boundaries.TickTests.test_late_normal_native_return_does_not_issue_expired_settings_rpc) ... ok
+test_arrival_overlap_and_noncollision_timing (test_intersection_driving.EnvelopeTests.test_arrival_overlap_and_noncollision_timing) ... ok
+test_distance_increases_and_inverse (test_intersection_driving.EnvelopeTests.test_distance_increases_and_inverse) ... ok
+test_local_two_metres_does_not_allow20 (test_intersection_driving.EnvelopeTests.test_local_two_metres_does_not_allow20) ... ok
+test_no_nonfinite_or_unsupported_speed (test_intersection_driving.EnvelopeTests.test_no_nonfinite_or_unsupported_speed) ... ok
+test_synthetic_approach_yield_resume_passage_single_step (test_intersection_driving.DrivingBridgeTests.test_synthetic_approach_yield_resume_passage_single_step) ... ok
+test_production_codec_endpoint_one_step_each (test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each) ... ok
+
+======================================================================
+FAIL: test_diagnostic_full_range_keeps_default_proof_and_first_unknown (test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_diagnostic_full_range_keeps_default_proof_and_first_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_r85_c04_depth_diagnostics.py", line 37, in test_diagnostic_full_range_keeps_default_proof_and_first_unknown
+    self.assertLess(first['volume_geometric_visible'],first['volume_samples'])
+AssertionError: 5040 not less than 5040
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.105s
+
+FAILED (failures=1)

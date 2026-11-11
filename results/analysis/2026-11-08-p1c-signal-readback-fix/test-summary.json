@@ -1,0 +1,61 @@
+{
+  "unique_passed": 14,
+  "valid_test_executions": 23,
+  "repeated_due_to_changed_code": 9,
+  "loader_errors_preserved": [
+    {
+      "log": "test-run-01.log",
+      "test": "Tests (unittest.loader._FailedTest.Tests) ... ERROR"
+    }
+  ],
+  "logs": [
+    {
+      "file": "test-run-01.log",
+      "sha256": "e4cffb81ff51cbca13c39af89247ac512d68aa88930698fb92527242f9f288ab",
+      "passed": 10,
+      "exit_code": 1
+    },
+    {
+      "file": "test-run-02.log",
+      "sha256": "65c3155c5278c0c7b456863e0c9666b0cb0b39225d1182ceac6515a5def3b95e",
+      "passed": 1,
+      "exit_code": 0
+    },
+    {
+      "file": "test-run-03.log",
+      "sha256": "f30d2680a91a7555c4865c1ac1681279356e1d13a252e414f5c5263373985a0b",
+      "passed": 3,
+      "exit_code": 0
+    },
+    {
+      "file": "test-run-04.log",
+      "sha256": "35c2f4f810c46c77235defe4fa4354e1f984fae6fab39567e495f7b74df9eca6",
+      "passed": 8,
+      "exit_code": 0
+    },
+    {
+      "file": "test-run-05.log",
+      "sha256": "09382409da649a9eb3f0c41d96e1ae748a16cde32d972d882b6f5d57a62d8801",
+      "passed": 1,
+      "exit_code": 0
+    }
+  ],
+  "before_reproduction": "before-reproduction.json",
+  "actual": "NOT_RUN",
+  "unique_passed_test_ids": [
+    "test_actual_core_factory_rgb_red_green2_and_one_step (test_scenario_signal_live_entry.Tests.test_actual_core_factory_rgb_red_green2_and_one_step)",
+    "test_actual_finally_orders_request_world_restore_and_signal_readback (test_scenario_signal_live_entry.ReadbackTests.test_actual_finally_orders_request_world_restore_and_signal_readback)",
+    "test_environment_owned_snapshot_restore_and_no_ticks (test_scenario_signal_live_entry.Tests.test_environment_owned_snapshot_restore_and_no_ticks)",
+    "test_green_pending_keeps_existing_brake_cycle_not_extra_tick_or_positive_apply (test_scenario_signal_live_entry.ReadbackTests.test_green_pending_keeps_existing_brake_cycle_not_extra_tick_or_positive_apply)",
+    "test_group_only_authority_never_calls_global_freeze (test_scenario_signal_live_entry.ReadbackTests.test_group_only_authority_never_calls_global_freeze)",
+    "test_no_signal_validation_means_no_ego_or_control (test_scenario_signal_live_entry.ReadbackTests.test_no_signal_validation_means_no_ego_or_control)",
+    "test_official_runner_sensor_apply_and_session_plan (test_scenario_signal_live_entry.Tests.test_official_runner_sensor_apply_and_session_plan)",
+    "test_official_runner_sensor_boundary_and_sr_start_parameter (test_scenario_moving_lead_live_entry.MovingEntryTests.test_official_runner_sensor_boundary_and_sr_start_parameter)",
+    "test_official_sr_factory_selects_endpoint_actuator_sensor_and_session (test_scenario_endpoint_live_entry.EntryTests.test_official_sr_factory_selects_endpoint_actuator_sensor_and_session)",
+    "test_red_fresh_mismatch_and_identity_fail_closed (test_scenario_signal_live_entry.ReadbackTests.test_red_fresh_mismatch_and_identity_fail_closed)",
+    "test_red_hold_release_and_green_restart_credit_require_readback (test_scenario_signal_live_entry.Tests.test_red_hold_release_and_green_restart_credit_require_readback)",
+    "test_restore_stale_one_actor_mismatch_and_exception_not_pass (test_scenario_signal_live_entry.ReadbackTests.test_restore_stale_one_actor_mismatch_and_exception_not_pass)",
+    "test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn (test_scenario_signal_live_entry.ReadbackTests.test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn)",
+    "test_uncertain_native_setter_has_no_followup_signal_calls (test_scenario_signal_live_entry.ReadbackTests.test_uncertain_native_setter_has_no_followup_signal_calls)"
+  ]
+}

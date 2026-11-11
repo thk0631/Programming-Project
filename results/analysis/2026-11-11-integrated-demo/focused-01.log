@@ -1,0 +1,31 @@
+test_real_saved_map_continuity_turns_body_and_unbound_signals (test_integrated_demo_preparation.CandidateTests.test_real_saved_map_continuity_turns_body_and_unbound_signals) ... ok
+test_confirmed_endpoint_and_explicit_user_stop (test_integrated_demo_preparation.CompletionTests.test_confirmed_endpoint_and_explicit_user_stop) ... ok
+test_official_one_shot_endpoint_closes_without_another_normal_command (test_integrated_demo_preparation.CompletionTests.test_official_one_shot_endpoint_closes_without_another_normal_command) ... ERROR
+test_unconfirmed_endpoint_and_legacy_stop_do_not_finish (test_integrated_demo_preparation.CompletionTests.test_unconfirmed_endpoint_and_legacy_stop_do_not_finish) ... ok
+
+======================================================================
+ERROR: test_official_one_shot_endpoint_closes_without_another_normal_command (test_integrated_demo_preparation.CompletionTests.test_official_one_shot_endpoint_closes_without_another_normal_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_integrated_demo_preparation.py", line 91, in test_official_one_shot_endpoint_closes_without_another_normal_command
+    r.world.tick();r.loop.step()
+    ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 447, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\m3_tick_pacing.py", line 25, in request
+    frame = tick()
+            ^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 425, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 813, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+----------------------------------------------------------------------
+Ran 4 tests in 164.442s
+
+FAILED (errors=1)

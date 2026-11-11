@@ -1,0 +1,39 @@
+{
+  "QueryUTC": "2026-11-09T23:27:59.2913944+00:00",
+  "ReadOnly": true,
+  "Errors": [
+    {
+      "Type": "Microsoft.Management.Infrastructure.CimException",
+      "Error": "클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.",
+      "Query": "Boot"
+    },
+    {
+      "Type": "Microsoft.Management.Infrastructure.CimException",
+      "Error": "클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.",
+      "Query": "Pid22784"
+    },
+    {
+      "Type": "System.Management.Automation.MethodInvocationException",
+      "Error": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.\"",
+      "Query": "Tcp"
+    },
+    {
+      "Type": "System.Management.Automation.MethodInvocationException",
+      "Error": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.\"",
+      "Query": "Udp"
+    },
+    {
+      "Type": "System.Management.Automation.MethodInvocationException",
+      "Error": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.\"",
+      "Query": "IPv4"
+    },
+    {
+      "Type": "System.Management.Automation.MethodInvocationException",
+      "Error": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.\"",
+      "Query": "Firewall"
+    }
+  ],
+  "Wer": {
+    "Present": false
+  }
+}

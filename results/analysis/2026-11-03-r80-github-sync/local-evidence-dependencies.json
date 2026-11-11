@@ -1,0 +1,467 @@
+[
+  {
+    "path": "scripts/check_m4_scenario_dds.py",
+    "line": 38,
+    "reference": "RAW=ROOT/'results/m4/m4sr-20261014-town02-clearnoon-follow-28'"
+  },
+  {
+    "path": "scripts/check_m4_scenario_dds.py",
+    "line": 72,
+    "reference": "ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-26/hold_session.py',"
+  },
+  {
+    "path": "scripts/check_m4_scenario_dds.py",
+    "line": 73,
+    "reference": "ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-33/phase2_probe.py',"
+  },
+  {
+    "path": "scripts/check_m4_scenario_dds.py",
+    "line": 74,
+    "reference": "ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-37/original-timing-schedule.json',"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_dds.ps1",
+    "line": 55,
+    "reference": "$holdScript=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-26/hold_session.py'"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 154,
+    "reference": "(Join-Path $root ('results/m4/live3-authorities/'+$pending.approval_id+'.used.json')),"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 155,
+    "reference": "(Join-Path $root ('results/m4/live3-budgets/'+$pending.approval_id)),"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 156,
+    "reference": "(Join-Path $root ('results/m4/'+$pending.run_id)),"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 157,
+    "reference": "(Join-Path $root ('results/m4/'+$pending.run_id+'-checks')),"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 158,
+    "reference": "(Join-Path $root ('results/m4/'+$pending.run_id+'-server')))){"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 385,
+    "reference": "$checks=Join-Path $root ('results/m4/'+$a.run_id+'-checks')"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 386,
+    "reference": "$server=Join-Path $root ('results/m4/'+$a.run_id+'-server')"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 387,
+    "reference": "$raw=Join-Path $root ('results/m4/'+$a.run_id)"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 388,
+    "reference": "$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/execution-budget'"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 389,
+    "reference": "if($live3){$budget=Join-Path $root ('results/m4/live3-budgets/'+$a.approval_id)}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 390,
+    "reference": "elseif($readOnlyDiagnostic){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-05/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 391,
+    "reference": "elseif($resume28){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-28/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 392,
+    "reference": "elseif($resume26){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-26/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 393,
+    "reference": "elseif($resume23){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-23/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 394,
+    "reference": "elseif($resume19){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-19/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 395,
+    "reference": "elseif($resume16){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-16/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 396,
+    "reference": "elseif($resume14){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-14/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 397,
+    "reference": "elseif($resume12){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-12/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 398,
+    "reference": "elseif($resume11){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-11/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 399,
+    "reference": "elseif($resume10){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-10/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 400,
+    "reference": "elseif($brakeOnly){$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-08/execution-budget'}"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 403,
+    "reference": "$budget=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-06/execution-budget'"
+  },
+  {
+    "path": "scripts/invoke_m4_scenario_session.ps1",
+    "line": 425,
+    "reference": "$authorityFolder=Join-Path $root 'results/m4/live3-authorities'"
+  },
+  {
+    "path": "scripts/m4_dds_entry.ps1",
+    "line": 88,
+    "reference": "$timing=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-37/original-timing-schedule.json'"
+  },
+  {
+    "path": "scripts/m4_scenario_b.py",
+    "line": 21,
+    "reference": "path=d.ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-37/original-timing-schedule.json'"
+  },
+  {
+    "path": "scripts/m4_scenario_dds_bootstrap.bash",
+    "line": 16,
+    "reference": "$entry_output == \"$entry_root/results/m4/$entry_session\" ]] || exit 64"
+  },
+  {
+    "path": "scripts/m4_scenario_dds_bootstrap.bash",
+    "line": 23,
+    "reference": "readonly live3_checks=\"$entry_root/results/m4/$entry_session-checks\""
+  },
+  {
+    "path": "scripts/run_m4_scenario.py",
+    "line": 9,
+    "reference": "SR=ROOT/'results/dependencies/scenario_runner-v0.9.16'"
+  },
+  {
+    "path": "scripts/run_m4_scenario.py",
+    "line": 40,
+    "reference": "checks=ROOT/'results/m4'/(approval['run_id']+'-checks')"
+  },
+  {
+    "path": "scripts/run_m4_scenario.py",
+    "line": 42,
+    "reference": "args.output.resolve()!=ROOT/'results/m4'/approval['run_id']):"
+  },
+  {
+    "path": "scripts/run_m4_scenario_dds_environment.py",
+    "line": 23,
+    "reference": "not EXPECTED.is_file() or not OUT.is_relative_to(ROOT/'results') or"
+  },
+  {
+    "path": "scripts/run_m4_scenario_dds_environment.py",
+    "line": 77,
+    "reference": "command=[python,'-B',str(ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-33/phase2_probe.py')]"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_live3_authority.py",
+    "line": 210,
+    "reference": "used=read(Path(root)/'results/m4/live3-authorities'/(approval['approval_id']+'.used.json'))"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_live3_authority.py",
+    "line": 228,
+    "reference": "checks=Path(root)/'results/m4'/(approval['run_id']+'-checks')"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_live3_authority.py",
+    "line": 229,
+    "reference": "used=read(Path(root)/'results/m4/live3-authorities'/(approval['approval_id']+'.used.json'))"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_live3_process.py",
+    "line": 139,
+    "reference": "if not folder.is_relative_to(root/'results/m4'/m['binding']['run_id']):raise ValueError('LIVE3_CORE_FOLDER')"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_phase_test_authority.py",
+    "line": 91,
+    "reference": "not folder.is_relative_to(root/'results') or role not in ('peer','core')):"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "line": 162,
+    "reference": "checks=root/'results/m4'/(approval['run_id']+'-checks')"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "line": 177,
+    "reference": "server=read(root/'results/m4'/(approval['run_id']+'-server')/'server-started.json')"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "line": 514,
+    "reference": "self.root/'results/dependencies/scenario_runner-v0.9.16/srunner/scenariomanager/weather_sim.py',"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "line": 519,
+    "reference": "self.root/'results/dependencies/scenario_runner-v0.9.16/srunner/scenariomanager/scenarioatomics/atomic_behaviors.py',"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "line": 676,
+    "reference": "if Path(output).resolve()!=Path(root).resolve()/'results/m4'/approval['run_id']:"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "line": 705,
+    "reference": "source=root/'results/dependencies/scenario_runner-v0.9.16'"
+  },
+  {
+    "path": "src/autonomy/adapters/scenario_runtime.py",
+    "line": 721,
+    "reference": "front=root/'results/m3/m3d2-20260927-stopped-lead-04/front'"
+  },
+  {
+    "path": "tests/check_m4_c_batch_entry.ps1",
+    "line": 6,
+    "reference": "$output=Join-Path $fixture 'results/offline';$null=New-Item -ItemType Directory -Path $output"
+  },
+  {
+    "path": "tests/check_m4_c_entry.ps1",
+    "line": 8,
+    "reference": "$output=Join-Path $fixture 'results/offline';$null=New-Item -ItemType Directory -Path $output"
+  },
+  {
+    "path": "tests/check_m4_launcher_preflight.ps1",
+    "line": 22,
+    "reference": "$a=Get-Content (Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-59/approval-pending-diagnostics.json') -Raw|ConvertFrom-Json"
+  },
+  {
+    "path": "tests/check_m4_launcher_preflight.ps1",
+    "line": 117,
+    "reference": "$b=Get-Content (Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-28/approval-pending-diagnostics.json') -Raw|ConvertFrom-Json"
+  },
+  {
+    "path": "tests/check_m4_live3_entry.ps1",
+    "line": 26,
+    "reference": "$python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python';$raw=Join-Path $root ('results/m4/'+$a.run_id)"
+  },
+  {
+    "path": "tests/check_m4_r69_preparation.ps1",
+    "line": 8,
+    "reference": "$r69=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-69'"
+  },
+  {
+    "path": "tests/check_m4_r69_preparation.ps1",
+    "line": 9,
+    "reference": "$checks=Join-Path $root 'results/m4/m4sr-live3-83261e2b1c4049008a8518c152c37362-checks'"
+  },
+  {
+    "path": "tests/check_m4_r69_preparation.ps1",
+    "line": 10,
+    "reference": "$server=Join-Path $root 'results/m4/m4sr-live3-83261e2b1c4049008a8518c152c37362-server'"
+  },
+  {
+    "path": "tests/check_m4_r70_rpc.ps1",
+    "line": 8,
+    "reference": "$base=\"$root/results/m4/m4sr-live3-2fed114eee4741c3ac2338e038b15b4d\""
+  },
+  {
+    "path": "tests/check_m4_r71_window.ps1",
+    "line": 11,
+    "reference": "$base=\"$root/results/m4/m4sr-live3-12455ac5c84b4f479c706096dad93bb5\""
+  },
+  {
+    "path": "tests/check_m4_r73_notification.ps1",
+    "line": 53,
+    "reference": "'old_R72_original' {$m=Get-Content 'results/analysis/2026-10-12-m4-system-integration/resume-72/prepare-attempt-01/uac-notification-delivered.json' -Raw|ConvertFrom-Json}"
+  },
+  {
+    "path": "tests/check_m4_r73_world_id.ps1",
+    "line": 16,
+    "reference": "$baseline=\"$root/results/analysis/2026-10-12-m4-system-integration/resume-73/post-execution-before/scripts\""
+  },
+  {
+    "path": "tests/check_m4_r73_world_id.ps1",
+    "line": 20,
+    "reference": "$base=\"$root/results/m4/$run\""
+  },
+  {
+    "path": "tests/check_m4_r74_context.ps1",
+    "line": 28,
+    "reference": "$helper=Join-Path $root 'results/analysis/2026-10-12-m4-system-integration/resume-73/execution/prepare-attempt-01/run-once.ps1'"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.ps1",
+    "line": 7,
+    "reference": "if(-not $fixture.StartsWith((Join-Path $realRoot 'results/analysis/2026-10-12-m4-system-integration/resume-74/'),[StringComparison]::OrdinalIgnoreCase)){throw 'FIXTURE_ONLY'}"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.ps1",
+    "line": 13,
+    "reference": "$savedBase=Join-Path $realRoot ('results/m4/'+$SavedRun)"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.ps1",
+    "line": 53,
+    "reference": "$backup=Read \"$realRoot/results/analysis/2026-10-12-m4-system-integration/resume-73/execution/prepare-attempt-01/diagnostics-settings/before.json\""
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.py",
+    "line": 27,
+    "reference": "R73 = ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-73'"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.py",
+    "line": 47,
+    "reference": "# Deterministic fixture binding, never issued under the real results/m4 root."
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.py",
+    "line": 49,
+    "reference": "deliver_helpers(ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-65/actual',"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.py",
+    "line": 50,
+    "reference": "ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-66/prepare-attempt-01/import-only.bash',"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.py",
+    "line": 80,
+    "reference": "assert v[12]==wsl(root) and v[14]==wsl(root/'results/m4'/approval['run_id'])"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.py",
+    "line": 88,
+    "reference": "checks=root/'results/m4'/(approval['run_id']+'-checks')"
+  },
+  {
+    "path": "tests/check_m4_r74_pipeline.py",
+    "line": 89,
+    "reference": "output=root/'results/m4'/approval['run_id']"
+  },
+  {
+    "path": "tests/check_m4_remaining_entry.ps1",
+    "line": 6,
+    "reference": "$output=Join-Path $fixture 'results/offline';$null=New-Item -ItemType Directory -Path $output"
+  },
+  {
+    "path": "tests/test_m3_pi_preparation.ps1",
+    "line": 12,
+    "reference": "$old=Join-Path $root 'results/m3/m3pi-20261011-straight-pair-01-checks'"
+  },
+  {
+    "path": "tests/test_m3_pi_preparation.ps1",
+    "line": 13,
+    "reference": "$checks=Join-Path $root 'results/m3/m3pi-20261011-straight-baseline-01-checks'"
+  },
+  {
+    "path": "tests/test_m3_pi_preparation.ps1",
+    "line": 14,
+    "reference": "$server=Join-Path $root 'results/m3/m3pi-20261011-straight-baseline-01-server'"
+  },
+  {
+    "path": "tests/test_m3_pi_preparation.ps1",
+    "line": 204,
+    "reference": "$base=Join-Path $root 'results/m3/m3lane-20261012-radar-static-01'"
+  },
+  {
+    "path": "tests/test_m4_live3_delivery.py",
+    "line": 15,
+    "reference": "OLD = ROOT / 'results/analysis/2026-10-12-m4-system-integration/resume-65/actual'"
+  },
+  {
+    "path": "tests/test_m4_live3_delivery.py",
+    "line": 16,
+    "reference": "BASH = ROOT / 'results/analysis/2026-10-12-m4-system-integration/resume-62/import-only.bash'"
+  },
+  {
+    "path": "tests/test_m4_live3_delivery.py",
+    "line": 22,
+    "reference": "temp_root=ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-66/test-temp'"
+  },
+  {
+    "path": "tests/test_m4_r70_probe.py",
+    "line": 40,
+    "reference": "checks=root/'results/m4'/(run+'-checks');server=root/'results/m4'/(run+'-server')"
+  },
+  {
+    "path": "tests/test_m5_evaluation.py",
+    "line": 22,
+    "reference": "root=Path(__file__).resolve().parents[1];base='results/analysis/2026-10-12-m4-system-integration/'"
+  },
+  {
+    "path": "tests/test_m5_evaluation.py",
+    "line": 27,
+    "reference": "load_record(root,'results/m3/m3lane-20261012-radar-static-01-checks/final-assessment.json',environment='B')]"
+  },
+  {
+    "path": "tests/test_scenario_crossing_recovery.py",
+    "line": 19,
+    "reference": "RAW=ROOT/'results/m4/m4sr-live3-2d90fa5cc7434a65a74010e9ff8a3ef5'"
+  },
+  {
+    "path": "tests/test_scenario_dds_environment.py",
+    "line": 44,
+    "reference": "with tempfile.TemporaryDirectory(prefix='r56-env-',dir=ROOT/'results') as tmp:"
+  },
+  {
+    "path": "tests/test_scenario_functional_live3.py",
+    "line": 20,
+    "reference": "spec=importlib.util.spec_from_file_location('resume63_double',ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-63/reproduce_order.py')"
+  },
+  {
+    "path": "tests/test_scenario_live3_execution.py",
+    "line": 165,
+    "reference": "checks=root/'results/m4'/(a['run_id']+'-checks');checks.mkdir(parents=True)"
+  },
+  {
+    "path": "tests/test_scenario_live3_execution.py",
+    "line": 166,
+    "reference": "used=root/'results/m4/live3-authorities';used.mkdir()"
+  },
+  {
+    "path": "tests/test_scenario_phase_actual_test.py",
+    "line": 96,
+    "reference": "with tempfile.TemporaryDirectory(dir=ROOT/'results') as tmp:"
+  },
+  {
+    "path": "tests/test_scenario_runtime.py",
+    "line": 52,
+    "reference": "source=ROOT/'results/dependencies/scenario_runner-v0.9.16/srunner/scenariomanager/weather_sim.py'"
+  },
+  {
+    "path": "tests/test_scenario_runtime.py",
+    "line": 213,
+    "reference": "approval=approved();checks=self.folder/'results/m4'/(approval['run_id']+'-checks')"
+  },
+  {
+    "path": "tests/test_scenario_runtime.py",
+    "line": 214,
+    "reference": "server=self.folder/'results/m4'/(approval['run_id']+'-server')"
+  }
+]

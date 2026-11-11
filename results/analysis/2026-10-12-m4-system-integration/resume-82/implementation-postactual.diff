@@ -1,0 +1,41 @@
+--- before/src/autonomy/adapters/scenario_runtime.py
++++ after/src/autonomy/adapters/scenario_runtime.py
+@@ -619,7 +619,7 @@
+                     if clock.timestamp_s-self.intersection_signal_wait_start>40.:
+                         raise RuntimeError('INTERSECTION_GREEN_WAIT_TIMEOUT')
+                     proof=can_release(self.world,load(self.root))
+-                    self.lifecycle.record('INTERSECTION_SIGNAL_RELEASE','OBSERVED',frame=clock.frame,simulation_time_s=clock.timestamp_s,**proof)
++                    self.lifecycle.record('INTERSECTION_SIGNAL_RELEASE','OBSERVED',frame=clock.frame,simulation_time_s=clock.timestamp_s,signal=proof)
+                     if not proof['ready']:return False
+                 provider.update_osc_global_params({'projectCrossingMove':1})
+                 value=provider.get_osc_global_param_value('projectCrossingMove')
+--- before/tests/test_scenario_intersection.py
++++ after/tests/test_scenario_intersection.py
+@@ -67,6 +67,27 @@
+         p.events=[dict(event='CYCLE_COMPLETE',epoch=i) for i in range(1,601)]
+         self.assertEqual('CONFLICT_EVIDENCE_LIMIT_NOT_MET',t.decision(SimulationClock(30.,600)))
+ 
++    def test_runtime_release_uses_actual_journal_signature_green_wait_and_timeout(self):
++        # Execute the exact nested production callback with the REAL journal.
++        # Only SR provider/parser and World are external doubles; no dispatch.
++        import ast
++        from autonomy.adapters.scenario_lifecycle import LifecycleJournal
++        tree=ast.parse((ROOT/'src/autonomy/adapters/scenario_runtime.py').read_text())
++        fn=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='release_crossing')
++        fn.body=[n for n in fn.body if not isinstance(n,ast.ImportFrom) or n.module!='srunner.tools.openscenario_parser']
++        state={'phase':'Red','parameter':0}
++        light=NS(id=1,get_state=lambda:state['phase'],get_elapsed_time=lambda:1.,get_green_time=lambda:10.)
++        provider=NS(update_osc_global_params=lambda p:state.update(parameter=p['projectCrossingMove']),get_osc_global_param_value=lambda n:state['parameter'])
++        with tempfile.TemporaryDirectory() as d:
++            runner=NS(root=ROOT,approval={'phase_brake_profile':PROFILE},world=NS(get_traffic_light_from_opendrive_id=lambda i:light),lifecycle=LifecycleJournal(d))
++            env=dict(self=runner,provider=provider,ParameterRef=int,__package__='autonomy.adapters')
++            exec(compile(ast.Module(body=[fn],type_ignores=[]),'production release_crossing','exec'),env)
++            f=env['release_crossing'];self.assertFalse(f(SimulationClock(1.,20)));self.assertEqual(0,state['parameter'])
++            state['phase']='Green';self.assertTrue(f(SimulationClock(1.05,21)));self.assertEqual(1,state['parameter'])
++            with self.assertRaisesRegex(RuntimeError,'GREEN_WAIT_TIMEOUT'):f(SimulationClock(42.,840))
++            records=[json.loads(x) for x in (Path(d)/'lifecycle-stages.jsonl').read_text().splitlines()]
++            self.assertEqual('Green',records[1]['signal']['state'])
++
+ class InstalledMapTests(unittest.TestCase):
+     """Installed CARLA geometry API only; never creates Client or World."""
+     @classmethod

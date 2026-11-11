@@ -1,0 +1,14 @@
+test_optin_session_dds_core_fullbrake_readback_links (test_scenario_moving_crossing.MovingLivePathTest.test_optin_session_dds_core_fullbrake_readback_links) ... FAIL
+
+======================================================================
+FAIL: test_optin_session_dds_core_fullbrake_readback_links (test_scenario_moving_crossing.MovingLivePathTest.test_optin_session_dds_core_fullbrake_readback_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_crossing.py", line 185, in test_optin_session_dds_core_fullbrake_readback_links
+    self.assertIsNone(r.loop.termination.request,repr(r.loop.termination.request))
+AssertionError: {'reason': "SAFETY_ABORT:AttributeError:'Lease' object has no attribute 'front'", 'clock': {'timestamp_s': 10.0, 'frame': 200}, 'follow_active_start': None, 'elapsed_follow_s': None} is not None : {'reason': "SAFETY_ABORT:AttributeError:'Lease' object has no attribute 'front'", 'clock': {'timestamp_s': 10.0, 'frame': 200}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.854s
+
+FAILED (failures=1)

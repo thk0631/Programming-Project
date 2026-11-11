@@ -1,0 +1,181 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "unique": 13,
+  "executions": 17,
+  "repeated": 4,
+  "latest": {
+    "test_generated_route_binding.BindingTests.test_real_generated_evidence_selection_and_unsupported_route": "PASS",
+    "test_generated_route_binding.BindingTests.test_selection_changes_never_rebind_to_defaults": "PASS",
+    "test_generated_route_binding.BindingTests.test_recorded_rgb_replayed_by_operating_reader": "PASS",
+    "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow": "PASS",
+    "test_generated_route_binding.BindingTests.test_evidence_and_direct_constructor_require_matching_proof": "PASS",
+    "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility": "PASS",
+    "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto": "PASS",
+    "test_generated_route_binding.BindingTests.test_old_world_session_packets_rejected_in_bound_factory": "PASS",
+    "test_generated_route_binding.BindingTests.test_owner_source_stale_duplicate_rejected_in_bound_factory": "PASS",
+    "test_generated_route_binding.BindingTests.test_bound_readback_failures_withhold_ack_and_never_resume": "PASS",
+    "test_generated_route_final.RealGeneratedTests.test_generated_signal_binding_curvature_window_and_integrity": "PASS",
+    "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions": "PASS",
+    "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request": "PASS"
+  },
+  "counts": {
+    "test_generated_route_binding.BindingTests.test_real_generated_evidence_selection_and_unsupported_route": 2,
+    "test_generated_route_binding.BindingTests.test_selection_changes_never_rebind_to_defaults": 2,
+    "test_generated_route_binding.BindingTests.test_recorded_rgb_replayed_by_operating_reader": 1,
+    "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow": 2,
+    "test_generated_route_binding.BindingTests.test_evidence_and_direct_constructor_require_matching_proof": 1,
+    "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility": 2,
+    "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto": 1,
+    "test_generated_route_binding.BindingTests.test_old_world_session_packets_rejected_in_bound_factory": 1,
+    "test_generated_route_binding.BindingTests.test_owner_source_stale_duplicate_rejected_in_bound_factory": 1,
+    "test_generated_route_binding.BindingTests.test_bound_readback_failures_withhold_ack_and_never_resume": 1,
+    "test_generated_route_final.RealGeneratedTests.test_generated_signal_binding_curvature_window_and_integrity": 1,
+    "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions": 1,
+    "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request": 1
+  },
+  "attempts": [
+    {
+      "attempt": "binding-initial",
+      "reason": "초기 정적 결속·변조·원본 RGB 재처리",
+      "command": [
+        "results/analysis/2026-11-09-generated-route-binding/run_offline_checks.py",
+        "binding-initial",
+        "test_generated_route_binding.BindingTests.test_real_generated_evidence_selection_and_unsupported_route",
+        "test_generated_route_binding.BindingTests.test_selection_changes_never_rebind_to_defaults",
+        "test_generated_route_binding.BindingTests.test_recorded_rgb_replayed_by_operating_reader"
+      ],
+      "exit_code": 0,
+      "tests": 3,
+      "summary": "binding-initial/summary.json",
+      "log": "binding-initial/unittest.log",
+      "outcomes": [
+        {
+          "test": "test_generated_route_binding.BindingTests.test_real_generated_evidence_selection_and_unsupported_route",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_selection_changes_never_rebind_to_defaults",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_recorded_rgb_replayed_by_operating_reader",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "attempt": "bound-flow-01",
+      "reason": "첫 공식 LEFT 종단",
+      "command": [
+        "results/analysis/2026-11-09-generated-route-binding/run_offline_checks.py",
+        "bound-flow-01",
+        "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow"
+      ],
+      "exit_code": 0,
+      "tests": 1,
+      "summary": "bound-flow-01/summary.json",
+      "log": "bound-flow-01/unittest.log",
+      "outcomes": [
+        {
+          "test": "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "attempt": "binding-negative-01",
+      "reason": "교차로·근거 무결성 보완 후 신규 음성/차체·신호 검사",
+      "command": [
+        "results/analysis/2026-11-09-generated-route-binding/run_offline_checks.py",
+        "binding-negative-01",
+        "test_generated_route_binding.BindingTests.test_evidence_and_direct_constructor_require_matching_proof",
+        "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility",
+        "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto",
+        "test_generated_route_binding.BindingTests.test_old_world_session_packets_rejected_in_bound_factory",
+        "test_generated_route_binding.BindingTests.test_owner_source_stale_duplicate_rejected_in_bound_factory",
+        "test_generated_route_binding.BindingTests.test_bound_readback_failures_withhold_ack_and_never_resume"
+      ],
+      "exit_code": 0,
+      "tests": 6,
+      "summary": "binding-negative-01/summary.json",
+      "log": "binding-negative-01/unittest.log",
+      "outcomes": [
+        {
+          "test": "test_generated_route_binding.BindingTests.test_evidence_and_direct_constructor_require_matching_proof",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_old_world_session_packets_rejected_in_bound_factory",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_owner_source_stale_duplicate_rejected_in_bound_factory",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_bound_readback_failures_withhold_ack_and_never_resume",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "attempt": "binding-final-01",
+      "reason": "보완한 선택 계약·두 신호·최종 LEFT 종단 재확인 및 기존 영향 3검사",
+      "command": [
+        "results/analysis/2026-11-09-generated-route-binding/binding-negative-01/../run_offline_checks.py",
+        "binding-final-01",
+        "test_generated_route_binding.BindingTests.test_real_generated_evidence_selection_and_unsupported_route",
+        "test_generated_route_binding.BindingTests.test_selection_changes_never_rebind_to_defaults",
+        "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility",
+        "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow",
+        "test_generated_route_final.RealGeneratedTests.test_generated_signal_binding_curvature_window_and_integrity",
+        "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions",
+        "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request"
+      ],
+      "exit_code": 0,
+      "tests": 7,
+      "summary": "binding-final-01/summary.json",
+      "log": "binding-final-01/unittest.log",
+      "outcomes": [
+        {
+          "test": "test_generated_route_binding.BindingTests.test_real_generated_evidence_selection_and_unsupported_route",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_selection_changes_never_rebind_to_defaults",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_two_historical_signals_have_independent_fresh_green_and_visibility",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_generated_signal_binding_curvature_window_and_integrity",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "actual": "NOT_RUN",
+  "operating_bug_found_by_review": "EVIDENCE_COVERAGE_DOWNGRADE_NOW_REJECTED"
+}

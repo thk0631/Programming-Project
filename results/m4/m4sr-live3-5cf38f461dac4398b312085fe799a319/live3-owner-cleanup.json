@@ -1,0 +1,45 @@
+{
+  "core": {
+    "reason": "OSC_CONTROLLER_RESET",
+    "guard": {
+      "status": "CLOSED",
+      "reason": "RuntimeError:GT_SUPERVISOR:F01_GT_SPEED_CAP",
+      "fault_wall": 325.930396413
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "worker": {
+      "status": "NOT_CREATED_OR_NOT_OWNED",
+      "exit_code": null,
+      "errors": []
+    },
+    "errors": []
+  },
+  "context": {
+    "status": "PASS"
+  },
+  "remote_core": null,
+  "errors": [],
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 324.164186274,
+      "status": "PASS",
+      "end_s": 325.694029207
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 326.067986778,
+      "status": "PASS",
+      "end_s": 327.598579726
+    }
+  ],
+  "consumed": {},
+  "ack_count": 0
+}

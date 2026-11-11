@@ -1,0 +1,42 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/analysis/2026-11-11-integrated-system/user-environment-20261111T0351195031218Z.json",
+  "source_sha256": "7bfb5285cac15c5b8cccb8e7c443af7eae3b9750415b96309d5df1ff80b3865d",
+  "selection": "사용자가 이미 실행해 저장한 Windows 읽기 전용 조회. 준비 승인 또는 실제시험 성공이 아님.",
+  "data": {
+    "QueryUTC": "2026-11-11T03:51:15.4847736+00:00",
+    "ReadOnly": true,
+    "ActualStarted": false,
+    "Errors": [],
+    "Checks": {
+      "Source": {
+        "Status": "PASS",
+        "Count": 366
+      },
+      "Disk": {
+        "DFreeBytes": 307366948864,
+        "DRequiredBytes": 26843545600,
+        "CFreeBytes": 92250923008,
+        "CRequiredBytes": 23622320128,
+        "Pass": true
+      },
+      "ProcessOwnership": {
+        "Related": [],
+        "Pass": true
+      },
+      "Ports": {
+        "Listeners": [],
+        "Tcp": [],
+        "Udp": [],
+        "Pass": true
+      },
+      "WindowsRestore": {
+        "WerPresent": false,
+        "Differences": [],
+        "Pass": true
+      }
+    },
+    "Status": "CURRENT_ENVIRONMENT_CHECKS_PASS_NOT_RUN_APPROVAL",
+    "Remaining": "WSL dependencies, selected SR parser, new source/helper/approval binding and operator OBSERVE/UAC must precede an actual trial. This script starts none of them."
+  }
+}

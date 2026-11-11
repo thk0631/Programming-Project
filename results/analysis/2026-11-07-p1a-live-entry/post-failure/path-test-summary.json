@@ -1,0 +1,111 @@
+{
+  "old_actual_retry": 0,
+  "checks": [
+    {
+      "name": "original_actual_path_rejected_by_original_comparison",
+      "status": "PASS",
+      "details": {
+        "original_exception": "RECORD_PATH_OUTSIDE_THIS_TASK",
+        "reproduction": "exact original AST path statements only; administrator/environment not invoked"
+      }
+    },
+    {
+      "name": "valid_existing_allow_root_no_resources_or_directory_created",
+      "status": "PASS",
+      "details": {
+        "text": "{\r\n  \"Actual\": \"NOT_RUN\",\r\n  \"RecordDirectory\": \"C:\\\\Users\\\\USER\\\\OneDrive\\\\Desktop\\\\2026-2-2\\\\프로그래밍프로젝트-Codex\\\\Codex\\\\results\\\\analysis\\\\2026-10-12-m4-system-integration\\\\offline-path-fixture\\\\diagnostics-settings\",\r\n  \"Status\": \"RECORD_PATH_VALID\"\r\n}\r\n",
+        "exit": 0
+      }
+    },
+    {
+      "name": "actual_bad_path_rejected_before_environment",
+      "status": "PASS",
+      "details": {
+        "text": "Exception: C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\prepare_m4_diagnostics.ps1:26\r\nLine |\r\n  26 |  … mparison]::OrdinalIgnoreCase)){throw 'RECORD_PATH_OUTSIDE_THIS_TASK'}\r\n     |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | RECORD_PATH_OUTSIDE_THIS_TASK\r\n",
+        "exit": 1
+      }
+    },
+    {
+      "name": "normalized_escape_and_sibling_prefix_rejected",
+      "status": "PASS",
+      "details": "Both invalid normalized paths rejected; no directory created."
+    },
+    {
+      "name": "official_preparation_gate_bad_path_stops_after_record",
+      "status": "PASS",
+      "details": {
+        "error": "DIAGNOSTICS_RECORD_PATH_INVALID",
+        "result": null,
+        "records": [
+          {
+            "value": {
+              "Actual": "NOT_RUN",
+              "Result": {
+                "CanStart": true,
+                "RunId": "m4sr-offline-path-check",
+                "ApprovalId": "offline-not-authorized"
+              },
+              "UTC": "2026-11-07T12:12:06.9415690+00:00",
+              "ExitCode": 0
+            },
+            "name": "launcher-preflight.json"
+          },
+          {
+            "value": {
+              "Actual": "NOT_RUN",
+              "Text": "Exception: C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\prepare_m4_diagnostics.ps1:26\r\nLine |\r\n  26 |  … mparison]::OrdinalIgnoreCase)){throw 'RECORD_PATH_OUTSIDE_THIS_TASK'}\r\n     |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | RECORD_PATH_OUTSIDE_THIS_TASK\r\n\r\n",
+              "UTC": "2026-11-07T12:12:07.7581690+00:00",
+              "ExitCode": 1
+            },
+            "name": "diagnostics-path-preflight.json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "official_preparation_gate_valid_path_returns_bound_approval",
+      "status": "PASS",
+      "details": {
+        "error": null,
+        "result": {
+          "run_id": "m4sr-offline-path-check",
+          "approval_id": "offline-not-authorized"
+        },
+        "records": [
+          {
+            "value": {
+              "Actual": "NOT_RUN",
+              "Result": {
+                "CanStart": true,
+                "RunId": "m4sr-offline-path-check",
+                "ApprovalId": "offline-not-authorized"
+              },
+              "UTC": "2026-11-07T12:12:07.7643857+00:00",
+              "ExitCode": 0
+            },
+            "name": "launcher-preflight.json"
+          },
+          {
+            "value": {
+              "Actual": "NOT_RUN",
+              "Text": "{\r\n  \"Status\": \"RECORD_PATH_VALID\",\r\n  \"Actual\": \"NOT_RUN\",\r\n  \"RecordDirectory\": \"C:\\\\Users\\\\USER\\\\OneDrive\\\\Desktop\\\\2026-2-2\\\\프로그래밍프로젝트-Codex\\\\Codex\\\\results\\\\analysis\\\\2026-10-12-m4-system-integration\\\\offline-path-fixture\\\\diagnostics-settings\"\r\n}\r\n\r\n",
+              "UTC": "2026-11-07T12:12:08.4930621+00:00",
+              "ExitCode": 0
+            },
+            "name": "diagnostics-path-preflight.json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gate_before_delivery_claim_wsl_and_uac_original_policy_shared",
+      "status": "PASS",
+      "details": "Real script dry validation exits before Plan/Admin/environment; Apply/Restore use same unchanged root policy. Official gate runs before claim and State/holder."
+    }
+  ],
+  "unique_checks": 7,
+  "wslddsuac": 0,
+  "status": "PASS",
+  "resources_started": 0,
+  "scope": "path-only local PowerShell and official gate with launcher/approval IO doubles"
+}

@@ -1,0 +1,446 @@
+{
+  "final_unique_pass": 82,
+  "first_related_pass": 64,
+  "additional_focused_pass": 17,
+  "production_sensor_contract_pass": 1,
+  "reported_attempts": 85,
+  "first_errors": 3,
+  "loader_errors": 1,
+  "repeated_semantic_attempts": 2,
+  "final_fail": 0,
+  "skips": 0,
+  "errors_preserved": [
+    "bundled Python has numpy but no carla",
+    "existing client-check venv has carla but no numpy",
+    "new test used reversed positional SimulationClock; corrected to keywords"
+  ],
+  "resolution": "existing same-ABI packages combined only in test process PYTHONPATH; no installation; test fixture corrected; no runtime bypass",
+  "actual": "NOT_RUN",
+  "attempts": [
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_blocked_or_mixed_depth_does_not_claim_identified_obstacle.test_blocked_or_mixed_depth_does_not_claim_identified_obstacle",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_default_still_stops_at_first_injected_invalid_slice.test_default_still_stops_at_first_injected_invalid_slice",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_diagnostic_full_range_keeps_default_proof_and_first_unknown.test_diagnostic_full_range_keeps_default_proof_and_first_unknown",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_far_free_islands_cannot_bridge_unknown.test_far_free_islands_cannot_bridge_unknown",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_invalid_diagnostic_flag_is_rejected.test_invalid_diagnostic_flag_is_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_projection_inverse_preserves_sensor_relative_coordinates.test_projection_inverse_preserves_sensor_relative_coordinates",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c03_boundaries.ApproachTests.test_missing_local_space_holds.test_missing_local_space_holds",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c03_boundaries.ApproachTests.test_red_still_holds.test_red_still_holds",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c03_boundaries.ApproachTests.test_unknown_cannot_enter_conflict.test_unknown_cannot_enter_conflict",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c03_boundaries.ApproachTests.test_unknown_distant_crossing_allows_only_depth_bounded_initial_approach.test_unknown_distant_crossing_allows_only_depth_bounded_initial_approach",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c03_boundaries.ApproachTests.test_unknown_does_not_release_yield.test_unknown_does_not_release_yield",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_r85_c03_boundaries.TickTests.test_late_normal_native_return_does_not_issue_expired_settings_rpc.test_late_normal_native_return_does_not_issue_expired_settings_rpc",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DepthPathTests.test_missing_pose_readback_cannot_certify.test_missing_pose_readback_cannot_certify",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DepthPathTests.test_unobserved_long_path_stays_unknown.test_unobserved_long_path_stays_unknown",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_driving_evidence_cannot_enter_old_scope.test_driving_evidence_cannot_enter_old_scope",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_existing_default_cannot_raise_speed.test_existing_default_cannot_raise_speed",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_gt_or_surface_radial_velocity_rejected.test_gt_or_surface_radial_velocity_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_missing_actor_is_not_observed_exit.test_missing_actor_is_not_observed_exit",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_observed_room_shorter_than_stopping_distance.test_observed_room_shorter_than_stopping_distance",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_reported_progress_must_match_sensor_ego.test_reported_progress_must_match_sensor_ego",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_rgb_red_veto_even_with_clear_space.test_rgb_red_veto_even_with_clear_space",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_stale_then_fresh_stays_fault.test_stale_then_fresh_stays_fault",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_synthetic_approach_yield_resume_passage_single_step.test_synthetic_approach_yield_resume_passage_single_step",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.DrivingBridgeTests.test_unknown_space_never_releases.test_unknown_space_never_releases",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.EnvelopeTests.test_arrival_overlap_and_noncollision_timing.test_arrival_overlap_and_noncollision_timing",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.EnvelopeTests.test_distance_increases_and_inverse.test_distance_increases_and_inverse",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.EnvelopeTests.test_local_two_metres_does_not_allow20.test_local_two_metres_does_not_allow20",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.EnvelopeTests.test_no_nonfinite_or_unsupported_speed.test_no_nonfinite_or_unsupported_speed",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent.test_core_exception_safe_and_cleanup_idempotent",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks.test_duplicate_skipped_and_wrong_time_ticks",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged.test_existing_core_commands_and_world_unchanged",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop.test_invalid_and_gt_inputs_stop",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp.test_invalid_initial_clock_has_no_fabricated_stamp",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort.test_missing_startup_wait_then_abort",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed.test_ownership_and_actuation_fail_closed",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator.test_real_config_to_core_without_actor_or_simulator",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume.test_stale_lead_latches_no_resume",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input.test_timeout_not_success_and_closed_rejects_input",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract.test_xosc_geometry_and_contract",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.SurfaceTests.test_actual_units_surface_velocity_not_object_exit.test_actual_units_surface_velocity_not_object_exit",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.SurfaceTests.test_ambiguous_boxes_have_no_velocity.test_ambiguous_boxes_have_no_velocity",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving.SurfaceTests.test_gap_resets_and_duplicate_rejected.test_gap_resets_and_duplicate_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer.test_actual_runtime_xosc_writer",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green.test_cruise_release_requires_reached20_two_seconds_green",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core.test_production_profile_route_core",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles.test_scope_cap_does_not_change_old_profiles",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_signal_connection.SignalConnectionTests.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_signal_connection.SignalConnectionTests.test_sensor_origin_mismatch_still_rejected.test_sensor_origin_mismatch_still_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance.test_background_and_clipping_not_vehicle_clearance",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected.test_binding_and_replay_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit.test_complete_body_exit_not_surface_exit",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged.test_distinct_ambiguous_vehicle_not_merged",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support.test_duplicate_boxes_do_not_drop_positive_support",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity.test_missing_does_not_prove_exit_or_reuse_identity",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.GeometryTests.test_actual_spawn_footprints_have_real_road_coverage_behind.test_actual_spawn_footprints_have_real_road_coverage_behind",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only.test_rotated_lamp_projection_is_geometry_only",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.GeometryTests.test_route_prefix_does_not_relax_sideways_violation.test_route_prefix_does_not_relax_sideways_violation",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.GeometryTests.test_zero_actual_rows_cannot_pass.test_zero_actual_rows_cannot_pass",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume.test_lost_reply_stops_without_apply_or_resume",
+      "status": "ok"
+    },
+    {
+      "log": "focused-first.log",
+      "test_id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.CandidateTests.test_current_candidate_loads_and_optics_agree.test_current_candidate_loads_and_optics_agree",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.CandidateTests.test_invalid_candidate_rejected_before_spawn.test_invalid_candidate_rejected_before_spawn",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.CandidateTests.test_missing_candidate_field_is_rejected.test_missing_candidate_field_is_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.IndexedDepthTests.test_four_neighbour_sample_unchanged.test_four_neighbour_sample_unchanged",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.IndexedDepthTests.test_ground_points_and_sparse_points_keep_same_transform.test_ground_points_and_sparse_points_keep_same_transform",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.IndexedDepthTests.test_malformed_payload_rejected.test_malformed_payload_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.IndexedDepthTests.test_sparse_and_grid_decode_exactly_match.test_sparse_and_grid_decode_exactly_match",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_r85_c06_depth_candidate.IndexedDepthTests.test_validity_keeps_zero_and_saturated_invalid.test_validity_keeps_zero_and_saturated_invalid",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_duplicate_ack_latches_without_extension.test_duplicate_ack_latches_without_extension",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_expired_before_apply_no_normal_call.test_expired_before_apply_no_normal_call",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_tick_return_after_deadline_not_readback.test_tick_return_after_deadline_not_readback",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_rpc_exception_keeps_unknown_inflight_no_retry.test_rpc_exception_keeps_unknown_inflight_no_retry",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_readback_value_mismatch.test_readback_value_mismatch",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_response_loss_clock_frozen_late_rejected.test_response_loss_clock_frozen_late_rejected",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_abort_between_consume_check_and_commit.test_abort_between_consume_check_and_commit",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_final_readback_expiration_cannot_open_prepare.test_final_readback_expiration_cannot_open_prepare",
+      "status": "ok"
+    },
+    {
+      "log": "focused-final.log",
+      "test_id": "test_scenario_phase.PhaseTests.test_core_close_busy_keeps_not_closed.test_core_close_busy_keeps_not_closed",
+      "status": "ok"
+    },
+    {
+      "log": "blueprint-contract-first.log",
+      "test_id": "test_r85_c06_depth_candidate.ProductionSensorTests.test_production_blueprint_and_pose_consumer.test_production_blueprint_and_pose_consumer",
+      "status": "ERROR"
+    },
+    {
+      "log": "blueprint-contract-native.log",
+      "test_id": "unittest.loader._FailedTest.test_r85_c06_depth_candidate.test_r85_c06_depth_candidate",
+      "status": "ERROR"
+    },
+    {
+      "log": "blueprint-contract-combined.log",
+      "test_id": "test_r85_c06_depth_candidate.ProductionSensorTests.test_production_blueprint_and_pose_consumer.test_production_blueprint_and_pose_consumer",
+      "status": "ERROR"
+    },
+    {
+      "log": "blueprint-contract-final.log",
+      "test_id": "test_r85_c06_depth_candidate.ProductionSensorTests.test_production_blueprint_and_pose_consumer.test_production_blueprint_and_pose_consumer",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "role": "peer",
+  "utc": "2026-11-11T03:55:21.064422+00:00",
+  "actual": "NOT_RUN",
+  "scope": "IMPORT_ONLY_NOT_DDS_OR_PHYSICAL_VALIDATION",
+  "contexts_created": 0,
+  "dds_participants": 0,
+  "carla_clients": 0,
+  "imports": {
+    "autonomy.adapters.scenario_live3_runtime": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex/Codex/src/autonomy/adapters/scenario_live3_runtime.py",
+      "version": null
+    },
+    "autonomy.adapters.scenario_phase_dds": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex/Codex/src/autonomy/adapters/scenario_phase_dds.py",
+      "version": null
+    },
+    "autonomy.scenario_integrated": {
+      "path": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex/Codex/src/autonomy/scenario_integrated.py",
+      "version": null
+    },
+    "numpy": {
+      "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/numpy/__init__.py",
+      "version": "1.24.4"
+    },
+    "carla": {
+      "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/carla/__init__.py",
+      "version": null
+    },
+    "py_trees": {
+      "path": "/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/py_trees/__init__.py",
+      "version": null
+    }
+  },
+  "source_count": 366,
+  "source_manifest_sha256": "c14e9abaf6564cd39db34bdfb5c7fac720de52cff25eea8fb22d2079fba97f23",
+  "environment": {
+    "python": "/home/USER/.venvs/m4-scenario-runner-0916/bin/python",
+    "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex/Codex",
+    "rclpy": "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py",
+    "rmw": "rmw_fastrtps_cpp",
+    "clock_import": "Clock",
+    "string_import": "String"
+  },
+  "status": "FAIL",
+  "error": "ModuleNotFoundError(\"No module named 'lxml'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex/Codex/results/analysis/2026-11-11-integrated-entry-preflight/dependency-probe.py\", line 43, in <module>\n    module = importlib.import_module(name)\n  File \"/usr/lib/python3.10/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 992, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1004, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'lxml'\n"
+}

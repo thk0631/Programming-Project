@@ -1,0 +1,276 @@
+{
+  "status": "INTEGRATED_SIX_FEATURE_OFFLINE_E2E_PASS",
+  "actual_entry": "BLOCKED",
+  "actual": "NOT_RUN",
+  "actual_run_id": null,
+  "source_count": 366,
+  "unit_tests_unique": 18,
+  "summary": {
+    "normal_requests": 1651,
+    "readbacks": 1651,
+    "controller_calls": 1651,
+    "acks": 4953,
+    "confirmed_integration_records": 1651,
+    "roads": [
+      4,
+      7,
+      8,
+      19,
+      92,
+      232,
+      351
+    ],
+    "first_resume_frame": 1353,
+    "one_shot_frame": 1354,
+    "maximum_speed_kmh": 20.843534120832683,
+    "progress_m": 236.67368891144528,
+    "endpoint": {
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 0.21477247367801056,
+      "gt_remaining_m": 0.2147674754067168,
+      "sensor_endpoint_distance_m": 0.21477247367800686,
+      "gt_endpoint_distance_m": 0.2147674755685909,
+      "position_tolerance_m": 0.5,
+      "position_ok": true,
+      "signals_passed": true,
+      "normal_endpoint_stop": true,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0815042759522657,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 21,
+        "first_timestamp": 82.7,
+        "last_timestamp": 83.7,
+        "duration_s": 1.0,
+        "sample_count_20_pass": true,
+        "elapsed_time_pass": true,
+        "status": "PASS",
+        "consecutive_stop_samples": 21,
+        "stop_start_timestamp_s": 82.7,
+        "stop_end_timestamp_s": 83.7,
+        "stop_hold_duration_s": 1.0,
+        "time_tolerance_s": 2.886579864025407e-14
+      },
+      "complete": true
+    },
+    "signal_environment": [
+      {
+        "frame": 21,
+        "target": {
+          "465": "Green",
+          "461": "Red",
+          "475": "Green"
+        },
+        "role": "ENVIRONMENT_READBACK_NOT_RGB_RECOGNITION",
+        "restored": false
+      },
+      {
+        "frame": 362,
+        "target": {
+          "465": "Green",
+          "461": "Green",
+          "475": "Green"
+        },
+        "role": "ENVIRONMENT_READBACK_NOT_RGB_RECOGNITION",
+        "restored": false
+      }
+    ],
+    "phase_stage": "TERMINAL_BRAKE",
+    "final_control": {
+      "throttle": 0.0,
+      "brake": 1.0
+    },
+    "limitations": [
+      "SYNTHETIC_WORLD_PIXELS_DETECTOR_BUS_LONGITUDINAL_PLANT",
+      "STEERING_DYNAMICS_NOT_VERIFIED",
+      "NOT_ACTUAL_CARLA_OR_DDS"
+    ]
+  },
+  "features": {
+    "right_turn": {
+      "first_input_frame": 147,
+      "last_input_frame": 259,
+      "first_progress_m": 26.597631092219732,
+      "last_progress_m": 38.82007171967184
+    },
+    "left_turn": {
+      "first_input_frame": 1008,
+      "last_input_frame": 1135,
+      "first_progress_m": 135.85980389863371,
+      "last_progress_m": 153.80127747032972
+    },
+    "lead_stopped": {
+      "first_input_frame": 679,
+      "last_input_frame": 742,
+      "first_progress_m": 104.30214844065937,
+      "last_progress_m": 104.36103621445
+    },
+    "lead_restarted": {
+      "first_input_frame": 743,
+      "last_input_frame": 922,
+      "first_progress_m": 104.36103621445,
+      "last_progress_m": 115.94877458742342
+    },
+    "pedestrian_hold": {
+      "first_input_frame": 1231,
+      "last_input_frame": 1342,
+      "first_progress_m": 176.94815187728932,
+      "last_progress_m": 176.94815187728932
+    },
+    "signal_red_stopped": {
+      "first_input_frame": 341,
+      "last_input_frame": 361,
+      "first_progress_m": 55.211495524480576,
+      "last_progress_m": 55.211495524480576
+    },
+    "signal_green_released": {
+      "first_input_frame": 363,
+      "last_input_frame": 385,
+      "first_progress_m": 55.211495524480576,
+      "last_progress_m": 57.04421225854324
+    }
+  },
+  "termination": {
+    "reason": "ENDPOINT_STOP_CANDIDATE",
+    "clock": {
+      "timestamp_s": 83.75,
+      "frame": 1675
+    },
+    "follow_active_start": {
+      "timestamp_s": 1.2000000000000002,
+      "frame": 24
+    },
+    "elapsed_follow_s": 82.55,
+    "status": "ENDPOINT_STOP_CANDIDATE",
+    "brake_confirmed": true,
+    "error": null,
+    "endpoint": {
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 0.21477247367801056,
+      "gt_remaining_m": 0.2147674754067168,
+      "sensor_endpoint_distance_m": 0.21477247367800686,
+      "gt_endpoint_distance_m": 0.2147674755685909,
+      "position_tolerance_m": 0.5,
+      "position_ok": true,
+      "signals_passed": true,
+      "normal_endpoint_stop": true,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0815042759522657,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 21,
+        "first_timestamp": 82.7,
+        "last_timestamp": 83.7,
+        "duration_s": 1.0,
+        "sample_count_20_pass": true,
+        "elapsed_time_pass": true,
+        "status": "PASS",
+        "consecutive_stop_samples": 21,
+        "stop_start_timestamp_s": 82.7,
+        "stop_end_timestamp_s": 83.7,
+        "stop_hold_duration_s": 1.0,
+        "time_tolerance_s": 2.886579864025407e-14
+      },
+      "complete": true
+    },
+    "termination_mode": "prepared_route_endpoint",
+    "actual": "NOT_RUN",
+    "follow": "NOT_RUN",
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-integrated-full",
+        "session_id": "offline-integrated-full",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "aedabf5e4a787a91803212c6802f6e5bf7e9115462d148db9ce07168444bf4bc"
+      },
+      "epoch": 1651,
+      "frame": 1674,
+      "request_id": "request-1651",
+      "abort_s": null,
+      "deadline": 0.2165099999999995,
+      "reason": "ENDPOINT_STOP_CANDIDATE",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 83.75,
+        "frame": 1675
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 83.75,
+          "frame": 1675,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 83.75,
+          "frame": 1675
+        },
+        "readback_clock": {
+          "timestamp_s": 83.80000000000001,
+          "frame": 1676
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:ENDPOINT_STOP_CANDIDATE",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 0.016509999999999497,
+      "confirmed_s": 0.016509999999999497
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "cleanup_scope": "SYNTHETIC_OWNED_SENSORS_WORKER_BUS; ACTOR_WORLD_WINDOWS_REQUIRE_EXTERNAL_VERIFICATION",
+  "blockers": [
+    {
+      "Query": "ProcessOwnership",
+      "Error": "클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다."
+    },
+    {
+      "Query": "Ports",
+      "Error": "Exception calling \"GetActiveTcpListeners\" with \"0\" argument(s): \"액세스가 거부되었습니다.\""
+    },
+    {
+      "Query": "WindowsRestore",
+      "Error": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"클라이언트에서 CIM 리소스에 대한 액세스를 사용할 수 없습니다.\""
+    }
+  ],
+  "current_environment_file": "user-environment-20261110T1644060194104Z.json",
+  "current_c_free_gib": 89.28144836425781,
+  "source_manifest_sha256": "c14e9abaf6564cd39db34bdfb5c7fac720de52cff25eea8fb22d2079fba97f23",
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9"
+}

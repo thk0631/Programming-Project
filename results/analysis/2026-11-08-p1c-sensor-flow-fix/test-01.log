@@ -1,0 +1,39 @@
+test_01_original_failure_same_factory (test_p1c_sensor_flow.FlowTests.test_01_original_failure_same_factory) ... ERROR
+test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow) ... C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\USER\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5c7b9728-a7cf-4eaa-80d3-4b2841183b09}\\Temp\\tmpt6q53yw1'>
+  _warnings.warn(warn_message, ResourceWarning)
+ERROR
+
+======================================================================
+ERROR: test_01_original_failure_same_factory (test_p1c_sensor_flow.FlowTests.test_01_original_failure_same_factory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 183, in test_01_original_failure_same_factory
+    r=Rig(constructor=module.BorrowedSensorLease)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 111, in __init__
+    self.raw=Scene(ego_id,base);self.raw.bad=bad;self.plan=self.raw.plan;self.signals=signal_plan(ROOT,session)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 43, in __init__
+    self.sw,self.env,self.signal_rows=signal_fixture.cycling_fixture(active=10,state='Red',elapsed=.1)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable CachedSignalWorld object
+
+======================================================================
+ERROR: test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 189, in test_02_complete_actual_profile_flow
+    r=Rig()
+      ^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 111, in __init__
+    self.raw=Scene(ego_id,base);self.raw.bad=bad;self.plan=self.raw.plan;self.signals=signal_plan(ROOT,session)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 43, in __init__
+    self.sw,self.env,self.signal_rows=signal_fixture.cycling_fixture(active=10,state='Red',elapsed=.1)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable CachedSignalWorld object
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+FAILED (errors=2)

@@ -1,0 +1,17 @@
+test_existing_candidate_association_cases (test_f01_lost_candidate.LostCandidateTests.test_existing_candidate_association_cases) ... ok
+test_known_outside_requires_positive_current_space_and_continuity (test_f01_lost_candidate.LostCandidateTests.test_known_outside_requires_positive_current_space_and_continuity) ... ok
+cycle 0 s 0.0 v 0.0 npc -3.5 space 26.400000000000002 body -8.776920507143341 reason pedestrian_observed_approach
+cycle 100 s 18.86 v 0.01 npc -0.92 space 22.200000000000003 body -8.879295426975963 reason pedestrian_yield_hold
+cycle 200 s 19.69 v 1.21 npc 5.08 space 26.400000000000002 body 4.1887643606329465 reason pedestrian_sensor_clear_resume
+cycle 300 s 38.8 v 5.77 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+cycle 400 s 67.3 v 5.61 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+test_official_flicker_release_through_destination (test_f01_lost_candidate.LostCandidateTests.test_official_flicker_release_through_destination) ... ok
+test_official_reentry_and_unknown_stop (test_f01_lost_candidate.LostCandidateTests.test_official_reentry_and_unknown_stop) ... ok
+test_official_stale_transport_and_cleanup (test_f01_lost_candidate.LostCandidateTests.test_official_stale_transport_and_cleanup) ... ok
+test_safe_memory_never_clears_new_risk_or_zero_candidates (test_f01_lost_candidate.LostCandidateTests.test_safe_memory_never_clears_new_risk_or_zero_candidates) ... ok
+test_two_safe_and_third_unknown_inside_or_inward_remain_hold (test_f01_lost_candidate.LostCandidateTests.test_two_safe_and_third_unknown_inside_or_inward_remain_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 289.989s
+
+OK

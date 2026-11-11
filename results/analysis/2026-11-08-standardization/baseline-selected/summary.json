@@ -1,0 +1,32 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "D:\\CARLA\\client-check\\Scripts\\python.exe",
+  "command": [
+    "results/analysis/2026-11-08-standardization/run_offline_checks.py",
+    "baseline-selected",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type",
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_parent_world_change_rejected_before_localization"
+  ],
+  "tests_run": 2,
+  "success": false,
+  "elapsed_wall_s": 0.375,
+  "outcomes": [
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type",
+      "subtest": "test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type) (fault='dead')",
+      "status": "FAIL"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type",
+      "subtest": "test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type (test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type) (fault='world')",
+      "status": "FAIL"
+    },
+    {
+      "test": "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_parent_world_change_rejected_before_localization",
+      "status": "FAIL"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": []
+}

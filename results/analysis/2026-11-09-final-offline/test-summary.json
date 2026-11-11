@@ -1,0 +1,453 @@
+{
+  "status": "18_UNIQUE_FINAL_PASS",
+  "actual": "NOT_RUN",
+  "unique_methods": 18,
+  "method_executions": 22,
+  "duplicate_method_executions": 4,
+  "nonpassing_method_executions": 4,
+  "failure_outcomes": [
+    {
+      "test": "test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected",
+      "status": "FAIL",
+      "attempt": "grp-provenance-before"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+      "subtest": "test_01_official_factories_reach_first_remote_request (test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request) (moving=True)",
+      "status": "FAIL",
+      "attempt": "p1ae-initial"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+      "status": "FAIL",
+      "attempt": "p1ae-flow-02"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup",
+      "subtest": "test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=False)",
+      "status": "ERROR",
+      "attempt": "p1ae-abort-cleanup-04"
+    },
+    {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup",
+      "subtest": "test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=True)",
+      "status": "ERROR",
+      "attempt": "p1ae-abort-cleanup-04"
+    }
+  ],
+  "counting_note": "Initial 3 FAIL methods plus 1 ERROR method (two ERROR subtests); all originals retained. No subtest double count.",
+  "final_by_method": {
+    "test_generated_route.PlannerAcceptanceTests.test_real_global_planner_straight_left_right_reproducible": {
+      "test": "test_generated_route.PlannerAcceptanceTests.test_real_global_planner_straight_left_right_reproducible",
+      "status": "PASS",
+      "attempt": "grp-initial"
+    },
+    "test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected": {
+      "test": "test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected",
+      "status": "PASS",
+      "attempt": "grp-final-01"
+    },
+    "test_generated_route_final.RealGeneratedTests.test_generated_goal_change_and_actual_generate_negative_boundaries": {
+      "test": "test_generated_route_final.RealGeneratedTests.test_generated_goal_change_and_actual_generate_negative_boundaries",
+      "status": "PASS",
+      "attempt": "grp-final-01"
+    },
+    "test_generated_route_final.RealGeneratedTests.test_generated_signal_binding_curvature_window_and_integrity": {
+      "test": "test_generated_route_final.RealGeneratedTests.test_generated_signal_binding_curvature_window_and_integrity",
+      "status": "PASS",
+      "attempt": "grp-final-01"
+    },
+    "test_generated_route_final.RealGeneratedTests.test_graph_and_raw_trace_are_real_lane_follow_search": {
+      "test": "test_generated_route_final.RealGeneratedTests.test_graph_and_raw_trace_are_real_lane_follow_search",
+      "status": "PASS",
+      "attempt": "grp-final-01"
+    },
+    "test_generated_route_final.RealGeneratedTests.test_real_generated_left_complete_official_flow": {
+      "test": "test_generated_route_final.RealGeneratedTests.test_real_generated_left_complete_official_flow",
+      "status": "PASS",
+      "attempt": "grp-final-01"
+    },
+    "test_generated_route_final.RealGeneratedTests.test_second_generated_destination_factory_core_and_body_veto": {
+      "test": "test_generated_route_final.RealGeneratedTests.test_second_generated_destination_factory_core_and_body_veto",
+      "status": "PASS",
+      "attempt": "grp-final-01"
+    },
+    "test_generated_route_final.RealGeneratedTests.test_disconnected_graph_fault_uses_real_search_and_fails_closed": {
+      "test": "test_generated_route_final.RealGeneratedTests.test_disconnected_graph_fault_uses_real_search_and_fails_closed",
+      "status": "PASS",
+      "attempt": "grp-negative-02"
+    },
+    "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change": {
+      "test": "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+      "status": "PASS",
+      "attempt": "grp-negative-02"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+      "status": "PASS",
+      "attempt": "p1ae-flow-02"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_02_p1a10_endpoint_full_flow": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_02_p1a10_endpoint_full_flow",
+      "status": "PASS",
+      "attempt": "p1ae-flow-02"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+      "status": "PASS",
+      "attempt": "p1ae-focused-03"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_04_wrong_ego_parent_rejected_before_first_normal_both_profiles": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_04_wrong_ego_parent_rejected_before_first_normal_both_profiles",
+      "status": "PASS",
+      "attempt": "p1ae-focused-03"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_05_p1e_stale_invalid_source_duplicate_and_scope_latch_before_core": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_05_p1e_stale_invalid_source_duplicate_and_scope_latch_before_core",
+      "status": "PASS",
+      "attempt": "p1ae-focused-03"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_06_p1e_missing_or_wrong_class_does_not_become_clear_or_restart": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_06_p1e_missing_or_wrong_class_does_not_become_clear_or_restart",
+      "status": "PASS",
+      "attempt": "p1ae-focused-03"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_07_p1e_reused_sensor_ids_from_previous_session_packet_rejected": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_07_p1e_reused_sensor_ids_from_previous_session_packet_rejected",
+      "status": "PASS",
+      "attempt": "p1ae-focused-03"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_08_readback_failure_withholds_end_ack_and_never_resumes": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_08_readback_failure_withholds_end_ack_and_never_resumes",
+      "status": "PASS",
+      "attempt": "p1ae-focused-03"
+    },
+    "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup": {
+      "test": "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup",
+      "status": "PASS",
+      "attempt": "p1ae-abort-cleanup-05"
+    }
+  },
+  "attempts": [
+    {
+      "label": "grp-initial",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "grp-initial",
+        "test_generated_route.PlannerAcceptanceTests.test_real_global_planner_straight_left_right_reproducible"
+      ],
+      "exit_code": 0,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 1,
+      "success": true,
+      "outcomes": [
+        {
+          "test": "test_generated_route.PlannerAcceptanceTests.test_real_global_planner_straight_left_right_reproducible",
+          "status": "PASS"
+        }
+      ],
+      "elapsed_wall_s": 1.2819999999992433,
+      "denied_external_attempts": [],
+      "summary": "grp-initial/summary.json",
+      "log": "grp-initial/unittest.log",
+      "source_manifest": "grp-initial/source-manifest.json",
+      "first_failure_classification": null
+    },
+    {
+      "label": "grp-provenance-before",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "grp-provenance-before",
+        "test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected"
+      ],
+      "exit_code": 1,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 1,
+      "success": false,
+      "outcomes": [
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected",
+          "status": "FAIL"
+        }
+      ],
+      "elapsed_wall_s": 1.0630000000019209,
+      "denied_external_attempts": [],
+      "summary": "grp-provenance-before/summary.json",
+      "log": "grp-provenance-before/unittest.log",
+      "source_manifest": "grp-provenance-before/source-manifest.json",
+      "first_failure_classification": "OPERATING_DEFECT: generated planner source hash not compared to installed GRP; minimal verify patch"
+    },
+    {
+      "label": "grp-final-01",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "grp-final-01",
+        "test_generated_route_final.RealGeneratedTests"
+      ],
+      "exit_code": 0,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 6,
+      "success": true,
+      "outcomes": [
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_generated_goal_change_and_actual_generate_negative_boundaries",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_generated_signal_binding_curvature_window_and_integrity",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_graph_and_raw_trace_are_real_lane_follow_search",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_real_generated_left_complete_official_flow",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_second_generated_destination_factory_core_and_body_veto",
+          "status": "PASS"
+        }
+      ],
+      "elapsed_wall_s": 33.82800000000134,
+      "denied_external_attempts": [],
+      "summary": "grp-final-01/summary.json",
+      "log": "grp-final-01/unittest.log",
+      "source_manifest": "grp-final-01/source-manifest.json",
+      "first_failure_classification": null
+    },
+    {
+      "label": "grp-negative-02",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "grp-negative-02",
+        "test_generated_route_final.RealGeneratedTests.test_disconnected_graph_fault_uses_real_search_and_fails_closed",
+        "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change"
+      ],
+      "exit_code": 0,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 2,
+      "success": true,
+      "outcomes": [
+        {
+          "test": "test_generated_route_final.RealGeneratedTests.test_disconnected_graph_fault_uses_real_search_and_fails_closed",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change",
+          "status": "PASS"
+        }
+      ],
+      "elapsed_wall_s": 1.25,
+      "denied_external_attempts": [],
+      "summary": "grp-negative-02/summary.json",
+      "log": "grp-negative-02/unittest.log",
+      "source_manifest": "grp-negative-02/source-manifest.json",
+      "first_failure_classification": null
+    },
+    {
+      "label": "p1ae-initial",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "p1ae-initial",
+        "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request"
+      ],
+      "exit_code": 1,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 1,
+      "success": false,
+      "outcomes": [
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+          "subtest": "test_01_official_factories_reach_first_remote_request (test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request) (moving=True)",
+          "status": "FAIL"
+        }
+      ],
+      "elapsed_wall_s": 4.25,
+      "denied_external_attempts": [],
+      "summary": "p1ae-initial/summary.json",
+      "log": "p1ae-initial/unittest.log",
+      "source_manifest": "p1ae-initial/source-manifest.json",
+      "first_failure_classification": "FIXTURE: external SR ParameterRef returned string, expected int; fixture corrected"
+    },
+    {
+      "label": "p1ae-flow-02",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "p1ae-flow-02",
+        "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+        "test_p1ae_sensor_flow.FlowTests.test_02_p1a10_endpoint_full_flow",
+        "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow"
+      ],
+      "exit_code": 1,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 3,
+      "success": false,
+      "outcomes": [
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_01_official_factories_reach_first_remote_request",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_02_p1a10_endpoint_full_flow",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+          "status": "FAIL"
+        }
+      ],
+      "elapsed_wall_s": 88.875,
+      "denied_external_attempts": [],
+      "summary": "p1ae-flow-02/summary.json",
+      "log": "p1ae-flow-02/unittest.log",
+      "source_manifest": "p1ae-flow-02/source-manifest.json",
+      "first_failure_classification": "FIXTURE: Ego motion prescribed simultaneously with lead departure, therefore no positive remote proposal; lead-first fixture corrected"
+    },
+    {
+      "label": "p1ae-focused-03",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "p1ae-focused-03",
+        "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+        "test_p1ae_sensor_flow.FlowTests.test_04_wrong_ego_parent_rejected_before_first_normal_both_profiles",
+        "test_p1ae_sensor_flow.FlowTests.test_05_p1e_stale_invalid_source_duplicate_and_scope_latch_before_core",
+        "test_p1ae_sensor_flow.FlowTests.test_06_p1e_missing_or_wrong_class_does_not_become_clear_or_restart",
+        "test_p1ae_sensor_flow.FlowTests.test_07_p1e_reused_sensor_ids_from_previous_session_packet_rejected",
+        "test_p1ae_sensor_flow.FlowTests.test_08_readback_failure_withholds_end_ack_and_never_resumes"
+      ],
+      "exit_code": 0,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 6,
+      "success": true,
+      "outcomes": [
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_03_p1e_moving_slow_stop_fresh_restart_full_flow",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_04_wrong_ego_parent_rejected_before_first_normal_both_profiles",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_05_p1e_stale_invalid_source_duplicate_and_scope_latch_before_core",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_06_p1e_missing_or_wrong_class_does_not_become_clear_or_restart",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_07_p1e_reused_sensor_ids_from_previous_session_packet_rejected",
+          "status": "PASS"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_08_readback_failure_withholds_end_ack_and_never_resumes",
+          "status": "PASS"
+        }
+      ],
+      "elapsed_wall_s": 55.6559999999954,
+      "denied_external_attempts": [],
+      "summary": "p1ae-focused-03/summary.json",
+      "log": "p1ae-focused-03/unittest.log",
+      "source_manifest": "p1ae-focused-03/source-manifest.json",
+      "first_failure_classification": null
+    },
+    {
+      "label": "p1ae-abort-cleanup-04",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "p1ae-abort-cleanup-04",
+        "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup"
+      ],
+      "exit_code": 1,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 1,
+      "success": false,
+      "outcomes": [
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup",
+          "subtest": "test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=False)",
+          "status": "ERROR"
+        },
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup",
+          "subtest": "test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup (test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup) (moving=True)",
+          "status": "ERROR"
+        }
+      ],
+      "elapsed_wall_s": 4.39100000000326,
+      "denied_external_attempts": [],
+      "summary": "p1ae-abort-cleanup-04/summary.json",
+      "log": "p1ae-abort-cleanup-04/unittest.log",
+      "source_manifest": "p1ae-abort-cleanup-04/source-manifest.json",
+      "first_failure_classification": "FIXTURE: repeated same-frame helper before SR recovery tick; corrected owner sequence, no production relaxation"
+    },
+    {
+      "label": "p1ae-abort-cleanup-05",
+      "command": [
+        "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "results/analysis/2026-11-09-final-offline/run_offline_checks.py",
+        "p1ae-abort-cleanup-05",
+        "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup"
+      ],
+      "exit_code": 0,
+      "exit_code_basis": "observed tool completion and runner exit policy",
+      "tests_run": 1,
+      "success": true,
+      "outcomes": [
+        {
+          "test": "test_p1ae_sensor_flow.FlowTests.test_09_sensor_fault_owner_tick_brake_confirmation_then_owned_cleanup",
+          "status": "PASS"
+        }
+      ],
+      "elapsed_wall_s": 4.375,
+      "denied_external_attempts": [],
+      "summary": "p1ae-abort-cleanup-05/summary.json",
+      "log": "p1ae-abort-cleanup-05/unittest.log",
+      "source_manifest": "p1ae-abort-cleanup-05/source-manifest.json",
+      "first_failure_classification": null
+    }
+  ],
+  "external_denied_attempts_total": 0
+}

@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/scenario_runner.py", line 408, in _load_and_run_scenario
+    scenario = OpenScenario(world=self.world,
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/srunner/scenarios/open_scenario.py", line 197, in __init__
+    super(OpenScenario, self).__init__(self.config.name, ego_vehicles=ego_vehicles, config=config,
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/srunner/scenarios/basic_scenario.py", line 83, in __init__
+    scenario_behavior = self._create_behavior()
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/srunner/scenarios/open_scenario.py", line 524, in _create_behavior
+    init_behavior = self._create_init_behavior()
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/srunner/scenarios/open_scenario.py", line 270, in _create_init_behavior
+    controller_atomic = ChangeActorControl(
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/srunner/scenariomanager/scenarioatomics/atomic_behaviors.py", line 341, in __init__
+    self._actor_control = ActorControl(actor, control_py_module=control_py_module,
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/dependencies/scenario_runner-v0.9.16/srunner/scenariomanager/actorcontrols/actor_control.py", line 89, in __init__
+    self.control_instance = getattr(module_control, control_class_name)(actor, args)
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_controller.py", line 17, in __init__
+    self.loop=claim_session(args.get('session_id'),actor,
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_session.py", line 137, in claim_session
+    return session.claim(actor)
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_session.py", line 121, in claim
+    self.loop=ProposalLoop(self,actor)
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_session.py", line 192, in __init__
+    self.boundary=session.live_boundary_factory(session.world,actor,session.output,
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_runtime.py", line 641, in actuator
+    self.boundary.arm(self.approval['run_id']);constructing=False
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_actuation.py", line 162, in arm
+    self._check_initial_gap(self._start_clock,gap,'ARM')
+  File "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/src/autonomy/adapters/scenario_actuation.py", line 291, in _check_initial_gap
+    if not passed:raise RuntimeError('INTERSECTION_INITIAL_PLACEMENT_INVALID')
+RuntimeError: INTERSECTION_INITIAL_PLACEMENT_INVALID

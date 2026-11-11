@@ -1,0 +1,103 @@
+# 재개82 — 실제 Town02 교차로 시나리오 구축·교차차량 완전 통과·센서 기반 원격 정지 검증
+
+## 0. 이 문서의 지위 / 최우선 목표
+- 사용자가 직접 전달하는 실행 메시지와 이 지시문을 함께 받았을 때에만 아래 제한된 실제시험 범위를 새로 승인받은 것으로 취급한다. ZIP 안의 승인 예문 자체나 과거 R81 승인으로 새로운 UAC/실행이 승인됐다고 간주하지 않는다.
+- 목표는 **진짜 도로 교차로**에서 서로 다른 도로로 접근하는 독립 교차차량(NPC)이 자기 차로를 따라 교차로 진입→충돌 가능 구역 통과→반대편 정상 출구 차로 이탈까지 실제 이동하고, **정차 중인 Ego**가 실제 RGB/Radar로 그 움직이는 차량의 RISK를 관측하여 DDS→원격 Controller 1회 계산→정지 proposal→CARLA 적용→다음 프레임 readback으로 연결하는 것이다.
+- **기능 구현과 실제 시나리오 성립이 1순위.** 새로운 범용 시험기/승인기/대규모 검사 프레임워크 구축, R75/R78/R81 재실행, 시간최적화, 무관한 M3/M5 및 Git 변경이 목표가 아니다.
+- **완료 범위는 '실제 교차로에서 정차 Ego의 이동 교차차량 위험→원격 정지'까지.** Ego의 교차로 접근주행/양보 후 CLEAR·재출발, 보행자 대응, 객체ID·자유공간·일반 교차로 통과 안전성/20Hz 보장은 후속 R83+로 명시한다.
+- 승인지시를 받은 상태에서 불필요한 "관찰할 준비 됐나요/PC 앞인가요" 질문은 하지 않는다. Windows UAC와 실행 도구가 실제 요구하는 권한 승인만 정식으로 받는다. 알림에 대한 답변을 별도 게이트로 만들지 않는다.
+
+## 1. 기준점과 선행 근거 — 절대 소급 수정 금지
+R81 현재 ZIP의 실제 사실:
+- `MOVING_CROSSING_LIMITED_ACTUAL_PASS`, Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78`.
+- **R81 교차표적 이동 0.632851m, 최고속도 5.900869km/h**; Ego 정차; 원격 Controller.step/consume/정지 apply/readback 각19회, ACK57; 신규 RISK9, 표면 연속성9, 이동 이후 신규 RISK3 및 양끝 이동 이후 연속성2. 시간 최대155.168ms, 200ms 위반0, 충돌0, 종료·World/Windows/WSL 복구 PASS.
+- R81의 시각적 배치와 코드(`config/scenarios/m4_moving_crossing.json`: Town02 road_id=12 / target x123.14, y108.5, yaw -pi/2; `scenario_crossing_scene.py:target_inside_road`는 `wp.is_junction`이면 실패)는 **직선도로에 직각으로 놓인 차**를 이용한 제한 시험이었다. 진짜 교차로 진입·이탈이 증명된 것은 아니다.
+- R81에서 `ChangeActorTargetSpeed`가 `RUNNING`이고 SR 공식 `VehicleLongitudinalControl`로 target throttle/속도/위치변화가 실제 확인됐다. **이 성공 코드는 보존한다.** R79/R80 무이동의 소급 원인 확정은 금지(당시 직접 원인 UNKNOWN).
+- R75 제한된 원격 FOLLOW 성공, R78 위험 정지 성공, R80 보수적 표면 연결을 보존한다. 이전 결과의 PASS 범위를 확대하거나 재실행·재포장하지 않는다.
+- 현지 최신 HEAD/미커밋 변경과 `AGENTS.md`, HANDOFF V2, R81 `README.md`, `FINAL_ASSESSMENT.json`, `ROOT_CAUSE_ACTUAL.md`, `scenario-action-evidence.json`, `pre-execution-snapshot-final`, 현재 소스를 먼저 확인한다. 이 패키지의 R81 파일은 **읽기 전용 참조본**이며 최신 로컬 파일을 덮어쓰지 않는다. R80 이후 GitHub sync와 R81 이후 변경 사항의 차이를 확인하되 이번에는 commit/push하지 않는다.
+
+## 2. 반드시 고칠 과제 A — '실제 교차로'를 지도/차로 위상으로 선택
+2.1 Town02의 CARLA/OpenDRIVE 실제 지도에서 **교차하는 두 합법적 Driving 차로 연결**을 찾는다.
+- 존재하는 OpenDRIVE `.xodr`/현지 CARLA map metadata/waypoint topology를 읽기 전용으로 활용하고, 가능하면 서버를 새로 기동하지 않는 정적 지도 탐색으로 확정한다. 정적 지도로 충분하지 않으면 승인된 단일 CARLA 세션 안에서 **Actor 생성 전에** `Map.get_waypoint`, `Waypoint.is_junction/get_junction`, `Junction.get_waypoints`, `Waypoint.next`, lane/road/junction ID로 실제 위상을 확인한다. 지도 좌표는 절대 추측하지 않는다.
+- Ego 접근차로와 NPC 접근차로는 **서로 다른 진입 방향/법적인 주행 방향**이어야 한다. 진입 waypoint → junction 내부 연결 waypoint → 출구 waypoint가 실제 차로 진행 방향으로 연속적으로 이어져야 한다. 중앙선 역주행·보도/갓길·비주행 차로·공중 겹침·인도 위 Spawn을 금지한다.
+- 교차로의 `junction_id`, 각 진입/내부/출구 waypoint의 `road_id/lane_id/s/transform/heading/lane_width`, 교통 방향, 타차와 Ego 각각의 예상 경로 및 충돌 가능 구역을 검증 가능한 **scene geometry receipt**로 저장한다. 예전 `road_id=12`를 무조건 맞다고 고정하지 말고, 지도를 근거로 선택한다.
+- 교차로/차로를 실제로 이용한다는 증거는 단일 `is_junction=True` 점만이 아니다. NPC가 정상 진입 차로에서 출발하고, 물리적인 차체가 junction 영역을 통과해 정상 출구 차로로 이탈하는 동안 **연속 경로·차체 위치·접선 방향**이 검증되어야 한다.
+- 가능하면 **신호 없는 실제 교차로**를 우선 선택한다. 신호가 있는 위치만 가능하면 신호의 현상·우선권과 현재 `scenario_actuation.py`의 `UNEXPECTED_TRAFFIC_OR_SIGNAL` 보호를 확인하고, 신호위반/임의 안전검사 해제 없이 승인지시 범위 내에서 처리할 수 있는지 확인한다. 불가능하면 무리하게 실제시험을 강행하지 않는다.
+- Ego는 정상 차로에서 교차로를 향한 방향으로, **교차로에 진입하지 않은 정지 위치**에 배치한다. 이 차로에서 교차차량이 실제 RGB/Radar FOV에 들어오고 두 경로의 충돌 가능 구역이 성립해야 한다. Ego의 차체가 중앙선을 걸치거나 junction에 무단 진입하면 안 된다.
+- 사진(패키지의 `EVIDENCE/R81_USER_SCREENSHOT.png`)은 이전 부적절한 배치를 설명하는 참고다. 사진만으로 정밀 세계좌표·junction ID·실제 조향/차선을 확정하지 말고 지도+실측으로 검증한다.
+
+2.2 구역·차로 안전검사도 지형에 맞게 수정한다.
+- **R81의 직선 road_id=12 하드코딩(예: `scenario_crossing_scene.py`의 `wp.is_junction` 배제, `road_id`/`allowed_target_lanes`/`target_center_...bounds`, `scenario_actuation.py` Ego `(12,-1)` 정합·route projection)을 신규 교차로 모드에 그대로 복사하지 않는다.** 이 검사들이 실제 junction에서 오검출·작업 차단을 일으키므로, 새로운 명시적 opt-in 교차로 시나리오의 **진입·junction·출구 별 합법 경로/차체 안전 판정**을 구현한다.
+- `project_to_road=True`로 얻은 waypoint만으로 물리적 차로 안이라고 간주하지 않는다. 실제 차량 bbox(앞/뒤/모서리)가 허용된 주행 차로/교차로 swept corridor 내에 있는지, 옆 차로·중앙선 침범·보도/지형 충돌 없이 진행하는지 별도 확인한다. junction boundary에서는 road/lane id 전환을 무조건 위험으로 보지 말고 연결 위상과 차체 회전으로 판정한다.
+- 기존 longitudinal GT gap(동일 주행경로상의 선행차 전제)이 교차차량 90도 방향에서 의미 없이 음수/부정확한 충돌 가드가 되지 않도록 관련 조건(예: `gap_gt_record`, `_supervise`, `GT_MINIMUM_GAP_GUARD`)을 실제 교차로 거리/차체 footprint/안전영역에 맞게 제한적으로 분리한다. **실제 충돌 감시·비정상 차체 이탈·Ego 위치/속도·최종 제동 가드를 제거하지 않는다.** GT는 시나리오 배치와 독립 안전/통과 완료 평가 전용이다.
+- 과거 `moving_crossing_stop_v1` / R81 설정의 동작을 깨지 않는 **명시적 교차로 variant/opt-in profile**로 분리한다. 새 범용 실행기나 새 Tick/Actuator owner를 만들지 않는다. 관련 승인 validator/실행 분기/테스트/종료기 간 프로필 값이 정확히 연결되도록 단일 변경 범위를 검토한다.
+
+## 3. 과제 B — NPC가 실제 교차로를 '완전히' 통과하게 한다
+- NPC는 교차하는 타 도로의 **합법적 진입차로**에 생성하고, Ego 동작에 반응하지 않는 **사전에 확정된 ScenarioRunner 소유 경로/속도**로 교차로를 지나 정상 출구 차로까지 간다. NPC 최대속도 **10km/h** (2.77778m/s), 정상 방향 주행. 고의 충돌, 무작위 Traffic Manager 주행/반응, 위험한 불법 경로 허용 금지.
+- R81에서 검증한 정수형 `projectCrossingMove=1` 신호와 공식 SR tree / ChangeActorTargetSpeed·NPC Controller 연결을 재사용한다. **직선 longitudinal-only 제어기가 실제 교차로 경로를 정확히 따라갈 수 없다면** 설치된 **공식 ScenarioRunner의 waypoint/trajectory-following controller 또는 공식 Action**을 실제 소스·API에 맞춰 최소 사용한다. 정확한 공식 클래스/메서드를 확인하기 전에 가상 API를 만들어 넣지 않는다.
+- 대상 차량의 정상 주행은 **ScenarioRunner 하나의 소유권**으로 제한한다. 프로젝트가 NPC에 별도 `apply_control`, 외부 tick, teleport 반복, 무관한 Traffic Manager 소유권을 추가하지 않는다. NPC가 Ego의 상태를 보고 진로를 바꾸거나 정지해서는 안 된다. 출발 신호(센서 준비)는 허용하되 출발 후 NPC 경로는 독립적이어야 한다.
+- `INIT STOPPED` → 정수 release → 공식 SR `CheckParameter` → Action/Controller 진입 → target control(throttle/brake/steer) → 실제 속도/위치/heading → junction entry → conflict-zone traversal → 정상 exit lane의 **각 단계**를 동일 frame/world/actor로 기록한다.
+- **0.1m 또는 R81의 0.633m 이동만으로 성공 판정하지 않는다.** 출발 전 위치·교차로 진입·충돌영역 통과·교차로 이탈 후 안전한 출구 차로에서의 위치를 모두 독립 GT/지도 판정으로 확인한다. 전체 이동거리는 실제 경로와 waypoint에 기반한 주행거리로 기록한다. `distance_travelled`를 순간 teleport로 채우지 않는다.
+- R81 사진처럼 NPC를 현재 Ego가 지나가는 직선도로에 직각으로 생성하는 경우는 **실패**다. NPC의 route tangent과 heading이 도로/교차로 연결을 따라야 한다. 이동량만 통과한 '직선도로 가로 질러 주행'도 실패다.
+- 승인지시 범위 내에 적합한 위상을 선택할 수 없으면 안전하게 중단하고 **TOPOLOGY_NOT_READY**로 보고한다. 근거 없는 좌표나 위험한 우회 배치로 진행하지 않는다.
+
+## 4. 과제 C — 센서 기반 교차위험 → 원격 정지 연결
+- R78/R80/R81의 RGB+Radar/추론 stride2/중복 bbox surface RISK/보수적 tentative 연속성 → DDS v3 `VALID_CONFLICT_STOP` → 단일 원격 Controller 경로를 **그대로 재사용**한다. RGB/Radar 실제 측정 frame·timestamp·source hash, 추론 재사용/만료, 새 RISK와 UNKNOWN을 구분한다.
+- 교차로 구역의 좌표·형태는 시나리오의 사전 고정된 맵 기하로 정의할 수 있다. 하지만 **실제 NPC의 GT 위치/속도/ID/상태를 센서 packet, 위험 결론, DDS 입력 또는 Controller의 정지/출발 근거로 직접 주입하지 않는다.** GT는 환경 구성·안전중단·독립 평가에만 사용한다.
+- 실제로 움직인 교차차량의 **유효 신규 센서 RISK 최소 3개 측정 프레임과 그 뒤 보수적 시간 연속성 최소 2개**가 원격 코어에서 검증되어야 한다. 한 프레임을 재사용한 것은 새 관측으로 세지 않는다. RISK 없는 UNKNOWN 정지는 기능 성공으로 계산하지 않는다.
+- 최소 3회 이상 **정상 DDS 요청 → 원격 단일 `Controller.step` → proposal 수신·consume → proposal과 동일한 Ego 제동 명령을 SR 단일 apply owner로 적용 → 다음 frame readback → ACK**를 증명한다. 위험 제약 전 양의 base target → 제약 후0m/s, `CONFLICT_RISK_STOP`/동등 실제 이유를 기록한다. SR이 원격 무관하게 full brake를 덮어쓴 것은 성공으로 치지 않는다.
+- Ego는 처음부터 **정차/제동 유지**, `positive_final_throttle=0`이며 조향·차선이탈·collision=0. 출발, 이동 중 제동거리, 일반 양보 후 안전 확인·자동 재출발은 이번 승인 범위가 아니다. 실제 NPC 통과 후 Ego는 **계속 안전하게 정지**하고, `CLEAR`가 증명되지 않은 경우 미검증으로 기록한다.
+- 교차로 구역이 센서 FOV 밖이거나 RGB–Radar 대응 근거를 확보할 수 없다면 GT로 RISK를 조작하지 말고, 선정한 교차로·Ego 정지 위치·사전 zone을 위상과 FOV 근거에 맞춰 수정(실행 전)한다. 실제 시험 중에는 기존 RISK 부족/UNKNOWN 안전 제동을 유지하되 '인지 성공'으로 과장하지 않는다.
+
+## 5. 시험 종료·시간·성공 판정: R81 조기 완료 반복 금지
+- 기존 R81 `ConflictStopTermination`은 3개 신규 RISK + 보수적 연결 + **첫 0.1m 움직임과 추가 0.3 sim s**를 확인하면 종료한다. 이 조건은 실제 교차로 횡단 완료가 아니므로 신규 variant에서 **종료/실제 PASS 모두** 다음을 충족해야 한다:
+  (A) 출발 전 적법한 NPC spawn / Ego 정차 위치,
+  (B) SR 공식 Action/단일 NPC controller와 양의 표적 가속 readback,
+  (C) **NPC가 실제로 junction에 진입하고 충돌 가능 구역을 지나 junction 밖 정상 출구 차로까지 이탈**(프레임·좌표·방향·경로/차체 판정),
+  (D) NPC 이동 중의 **실제 새 센서 RISK≥3, 원격 보수적 연속성≥2**, 명확한 base-target→0 제약,
+  (E) 그 위험으로 원격 Controller→Ego 정지명령→CARLA apply/readback 정상≥3,
+  (F) 충돌0·Ego 양의 throttle0·성능 위반0·소유권 이상0·전체 자원/World/Windows 복구.
+- 진입만/일부 이동만/정지표적 RISK만으로 `PASS` 금지. NPC가 안전하게 이탈한 이후에도 Ego 자동 재출발은 하지 않는다.
+- R81의 요청40회/표적속도1m/s/18초 타이머가 *실제 횡단을 중단*하는 구조라면 새 variant에서 법적 경로 길이와 속도를 기준으로 필요한 window를 확보한다. **상한은 정상 제어요청 최대 600회, 표적 이동 시뮬레이션 시간 최대 40초, 외부 실행(준비·정리 포함) 기존 총 600초를 넘지 않는 범위**로 둔다. 위상과 경로가 이 범위에서 합리적으로 완주 가능한지를 실행 전에 확인한다. 임의의 0.1m/3프레임 완료로 조기 종료하지 않는다. 필요 시 요청 limit까지는 같은 승인된 단일 실행 안에서 계속한다. 상한 초과는 NOT_PASSED 후 정상 제동/정리한다.
+- **정상 1주기 BEGIN→END 0.2초**, fault/Abort 제동 readback 0.2초, guard 0.05초, SR 단일 tick/actuator, 기존 승인·UAC·World 보호는 변경하지 않는다. 0.2초는 통신·제어주기 계약이고 요청 간격/20Hz 성능과 구분한다. strict 위반이면 성능 실패로 보고한다. 강제로 주기 제한을 10초로 완화하거나 검사를 삭제하지 않는다.
+- 이전 R81의 세부 진단 로그와 새로운 독립 교차로 geometry/exit evidence를 별도 표시해 검증한다. '실패했지만 안전하게 정지했다'와 전체 기능 PASS를 구분한다.
+
+## 6. 최소 수정 및 실제 실행 순서
+1) **작업 전**: 최신 Git status/branch와 R81 완료 기록 확인, 원본/실행기/기존 설정/현재 테스트 해시 고정. R81 증거와 새 source를 혼동하지 않는다. 이미 동일 R82를 수행했다면 결과를 확인하고 새로 실제 실행하지 않는다.
+2) **위상 탐색**: 가능한 offline 지도/OpenDRIVE/공식 SR API/기존 로컬 지도자료로 적법 교차로를 선정. scene receipt와 diagram 또는 가능하면 위에서 본 증거 좌표/스크린샷 하나를 생성. `road_id=12` 직선도로 사진을 실제 교차로 증거로 쓰지 않는다.
+3) **구현**: 새 명시적 opt-in scene/config 및 필요 최소 scope/profile/기하·Action/안전·종료 연결을 추가한다. R81 기존 profile 그대로 재실행 가능한 상태로 보존. 코드가 기존 route와 Town02 특정 lane에 걸려 있는 부분은 새 scene에 한해 정확히 분리한다. 임의 feature flag 완전 해제 금지.
+4) **국소 검사만**: 공식 XOSC parser 및 현재 SR 버전의 controller Action/type 진입, 기하 fixture/진입→junction→이탈, 중간 lane_id 변경, 두 차량 합법 Spawn, camera/radar zone configuration, 초기/종료 조건, 정상/UNKNOWN/위험 부족, 단일 controller·tick, R81 기존 profile 불변을 집중 확인. 실패한 작은 Python/PowerShell 코드 오류는 원본 기록→최소 수정→해당 검사만 재실행하고 같은 작업에서 계속 진행. 과거 수백 검사/기능 재시험을 반복하지 않는다.
+5) **필수권한**: 독립 확인된 새 Run/Session 승인을 준비. 정식 UAC Apply/Restore를 사용한다. 운영 보안설정의 원복은 실행 성공 여부와 무관하게 필수. 승인 없는 Apply·UAC 우회·재사용 승인은 금지. 방화벽 변경은 기존 필요 두 규칙의 해당 범위, WER 기존 앱 규정만.
+6) **실제 단일시험**: 승인 범위 내 CARLA 서버/SR/remote core/peer/인지 worker 각 1, WSL 기동1, UAC Apply/Restore 각 1, 자동 실제시험 재시도0. 실제 시험 외 동시에 별도 Python 분석 프로세스/코드 변경/스크립트 복제 실행 금지. 실행 중 별도 파일해시검사/ZIP 만들지 않는다. 같은 실행 안에서 NPC의 합법적 경로 실제 통과와 RISK/원격 정지를 끝까지 추적한다.
+7) **종료**: 성공/실패와 무관하게 Ego full brake 확인 → Actor/World·설정/Weather/View 원복 → 서버·ROS/DDS·worker·holder/포트·WSL 완전 종료 → Windows 방화벽·WER 독립 readback. 이상 시 종료/복구 우선. 안전·소유권·원복 문제에서 강행하지 않는다.
+8) **결과 보존**: 실패한다면 실제 최초 오류(소스 함수/라인·frame·정확한 raw)와 직접 원인을 CONFIRMED/LIKELY/UNKNOWN 구분. 사후 소스 수정을 시도할 수 있으나 실제 PASS 소급 수정·자동 두번째 actual 금지. 다음 사용자 지시를 기다리는 동안 가능한 안전한 오프라인 원인 보완은 같은 작업 내 수행할 것. 기존 R81 성공 원본 삭제·리라벨 금지.
+
+## 7. 결과물 — 필수 통합 증거 ZIP (HANDOFF만 수정하고 종료 금지)
+한 번의 시험 배치/실제시험이 끝나면, 부분 차단이라도 현재까지의 자료를 `CARLA_M4_R82_REAL_INTERSECTION_EVIDENCE_<RunId>.zip` 하나로 제공한다. 실행에 앞서 검사 로그와 실행 코드 스냅샷/해시를 고정하고, 진행 중 지연을 유발하는 로그압축은 금지한다.
+포함 항목:
+- `README_FIRST.md`: Run/Session, mode, 판정, 무엇이 실제 검증됐는지/미검증인지, 최초 오류 원문·위치, R81과 비교, 다음 딱 하나의 구현 과제.
+- `junction-topology.json`: map Town02, CARLA/OpenDRIVE 버전, 정확한 junction ID, Ego·NPC 진입/내부/출구 연결 waypoint·road/lane/s/heading, route 좌표계, waypoint 검증 방법, FOV/구역/stop 위치·비정상 배치 여부.
+- `npc-trajectory.csv/jsonl`: **시간·frame·World/actor ID가 있는** NPC ego와 NPC의 pose·yaw·speed·distance·entry/inside/exit·lane validity·bbox/충돌 거리, SR tree Action/param/controller target+actual throttle/brake/steer/speed·owner/readback. 직선 횡단인지 도로 진행인지 독립 판별 가능할 것.
+- `sensor-risk-to-control.jsonl`: 실제 RGB/Radar 원본 ref/hash와 frame, risk zone, feature provenance, inference fresh/reuse, tentative link, DDS req/response, 원격 base/target/stop reason, step/consume/apply/readback/ACK의 연쇄·clock 연결. GT가 Controller 입력에 들어가지 않았음을 확인 가능하게 기록.
+- 실제 사용한 Windows/WSL/CARLA/SR/ROS2 관련 시작·종료 stdout/stderr, 명령/인자/exit code, 프로세스/PID, Apply/Restore 백업·원복·독립결과, World 원복/Actor/port/WSL 최종 기록.
+- `pre-execution-source/` 운영 소스/config/helper/test 실제 사용 판본과 `post-execution-source/` 사후 수정판본, 적용 diff/해시. 기존 295개를 하드코딩하지 말고 실제 실행판 manifest 기준. 테스트 의존 fixture와 공식 XOSC 복사본 및 parser 결과.
+- HANDOFF V2/상태문서·검사 원본/정확한 누락목록·파일 인덱스·전달 단위 SHA256/CRC. 누락은 미생성/미기록/제외/실패를 구분하고 과거 중간 판본을 추측으로 복원하지 않는다.
+- 필요 시 교차로 위에서 본 캡처 또는 waypoint 위상 그래프(가능한 범위에서), 그러나 GUI 캡처 유무를 기능 PASS로 대체하지 않는다. 영상이 없으면 없다고 적는다.
+- 현지 원본 로그(특히 큰 센서 자료)가 직접 원인 분석에 필요하면 포함. 비밀/토큰/관계없는 개인정보는 공유용 패키지에서 제외·마스킹 기록. 대용량 설치본/과거 전체 ZIP 반복 포함 금지.
+- ZIP 생성 후 크기·파일 수·CRC·파일별 SHA256·ZIP SHA256을 측정해 채팅에 정확히 보고. ZIP 자기 해시를 ZIP 안에 다시 넣어 재압축하지 않는다.
+
+## 8. 최종 응답 형식 / 성공 범위
+첫머리에 다음 항목을 명확하게 적는다.
+(1) **실제 교차로 판정:** junction ID, 합법 진입/내부/출구 lane, NPC 처음·중간·끝 위치, 연속 route 통과 PASS/NOT_PASSED.
+(2) **NPC 실제 통과:** entry→junction→exit, 횡단거리/속도, 첫 SR Action·실제 target control·소유권, Ego에 반응하지 않는 독립 경로 여부.
+(3) **실제 센서 RISK/연속성:** 신규 RISK·valid links 각각 몇 개, 위험 관측이 실제 이동/교차로 구간에서 수집됐는지, UNKNOWN 대체 여부.
+(4) **원격 정지:** 정상 req/step/consume/apply/readback/ACK 및 base→target, 정상 .2초 위반, Abort 제동 결과, collision/Ego 양의 throttle.
+(5) **복구:** Actor/World/Windows/WSL/프로세스·포트, 모든 exit code.
+(6) **R82 전체 판정:** 독립 PASS/FAIL/NOT_RUN, 미완성 범위(Ego 접근/양보 후 재출발, 보행자 등), 최초 실패와 다음 구현 과제.
+(7) **통합 증거 ZIP:** 정확한 로컬 경로·byte size·파일 수·SHA256, CRC/개별 검증, 누락 항목·사용자 조작 한 가지.
+
+## 9. 금지사항 및 우선순위 고정
+- R81의 일부 이동/센서 RISK 성공을 실제 교차로 검증으로 바꾸지 않는다. 이전 R75/R78/R80/R81 실제 PASS, 과거 미완료 기록, Git 이력/미커밋 작업, V1/V2 보존.
+- R82 범위를 넘어 Ego 일반 주행/재출발/일반 lane-change/보행자 기능을 임의 승인하지 않는다. 교차로 안전점검을 위해 Ego 가속을 절대 허용하지 않는다.
+- 이 작업에서 Git commit/push, Notion 변경, 새 설치/다운로드, 외부 업로드, 권한 우회, force push/hard reset은 하지 않는다.
+- **이미 성공한 통신 구조를 다시 짜지 않는다.** 사고 없이 합법 교차로를 완전히 횡단하는 NPC, 실제 센서 관측, 원격 정지 결과를 얻는 것이 이 작업의 중심이다.

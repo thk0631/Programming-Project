@@ -1,0 +1,6 @@
+ConvertFrom-Json: C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\p1a-low-speed-02\inspect_static.ps1:30
+Line |
+  30 |  $plan=$planText|Out-String|ConvertFrom-Json
+     |                             ~~~~~~~~~~~~~~~~
+     | Conversion from JSON failed with error: Unexpected character encountered while parsing value: M. Path '', line
+     | 0, position 0.

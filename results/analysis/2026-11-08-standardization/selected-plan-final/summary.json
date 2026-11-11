@@ -1,0 +1,66 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "D:\\CARLA\\client-check\\Scripts\\python.exe",
+  "command": [
+    "results/analysis/2026-11-08-standardization/run_offline_checks.py",
+    "selected-plan-final",
+    "test_scenario_moving_lead.MovingTests",
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+    "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit"
+  ],
+  "tests_run": 12,
+  "success": false,
+  "elapsed_wall_s": 4.014999999999418,
+  "outcomes": [
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_duplicate_request_frame_does_not_step_twice",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_late_reply_is_not_consumed_and_aborts",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_plan_and_actual_scope_no_creation_on_sensor_factory",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_producer_negative_classes_support_source_and_distinguish_absence",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_reused_relabelled_regressed_origins_never_release_stop",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_scene_copy_keeps_sr_owner_start_latch_and_finite_session",
+      "status": "ERROR"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_sensor_loss_fault_latches_no_reacceleration",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit",
+      "status": "PASS"
+    }
+  ],
+  "denied_external_attempts": []
+}

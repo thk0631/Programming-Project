@@ -1,0 +1,44 @@
+--- executed/scripts/run_m4_scenario.py
++++ post-actual/scripts/run_m4_scenario.py
+@@ -42,7 +42,9 @@
+                 args.output.resolve()!=ROOT/'results/m4'/approval['run_id']):
+             raise ValueError('LIVE3_RUNTIME_PATH_BINDING')
+         write_new(args.preparation_receipt.parent/'wsl-runner-identity.json',dict(pid=os.getpid(),
+-            start_ticks=Path('/proc/self/stat').read_text().split()[21],argv=sys.argv))
++            start_ticks=Path('/proc/self/stat').read_text().split()[21],
++            argv=[v.decode() for v in Path('/proc/self/cmdline').read_bytes().split(b'\0') if v],
++            python_argv=sys.argv))
+     os.environ['SCENARIO_RUNNER_ROOT']=str(SR)
+     os.environ['MPLCONFIGDIR']=str(args.output.parent/'mpl-cache')
+     result=execute(ROOT,args.output,approval,approval_path=args.approval,preparation_path=args.preparation_receipt)
+--- executed/src/autonomy/adapters/scenario_sensors.py
++++ post-actual/src/autonomy/adapters/scenario_sensors.py
+@@ -187,6 +187,9 @@
+         from ..m3_signal import ColorPolicy
+         from ..types import Signal
+         c=load(root);api=self.api;world=self.world;ego=self.ego
++        # R84 permits 1600 control requests plus bounded bootstrap frames.
++        # Only the audit-row storage cap changes; history/freshness stay intact.
++        self.front.association.record_capacity=c['max_requests']+64
+         light=world.get_traffic_light_from_opendrive_id('466')
+         if light is None or not any((w.road_id,w.lane_id)==(8,-1) for w in light.get_stop_waypoints()):
+             raise RuntimeError('R84_LAMP_LANE_MAPPING')
+--- executed/tests/test_scenario_local_restart.py
++++ post-actual/tests/test_scenario_local_restart.py
+@@ -144,7 +144,7 @@
+             lease=BorrowedSensorLease.__new__(BorrowedSensorLease)
+             lease.api=carla;lease.folder=Path(t);lease.owned=[];lease.errors=[];lease.closed=False
+             lease.tap=lease.stream=lease.backend=None;lease.callbacks={};lease.lifecycle=LifecycleJournal(t)
+-            lease.front=NS();events=[];attrs={};ego=NS(id=12,get_transform=lambda:carla.Transform(),
++            lease.front=NS(association=NS(record_capacity=256));events=[];attrs={};ego=NS(id=12,get_transform=lambda:carla.Transform(),
+                 bounding_box=carla.BoundingBox(carla.Location(),carla.Vector3D(2.44,1.,.8)))
+             sensor=NS(id=13,parent=ego,type_id='sensor.camera.depth',attributes=attrs,is_alive=True,
+                 listen=lambda cb:events.append('listen'),stop=lambda:events.append('stop'),destroy=lambda:(events.append('destroy') or True))
+@@ -161,6 +161,7 @@
+                      FrontSensorConfig('a','radar','sensor.other.radar','12',SensorMount((2.54,0.,.8),(0.,0.,0.)),0.,RadarSpec(30.,10.,60.,1500)))
+             lease.sensor_manifest=[];lease._setup_depth(ROOT,'OFFLINE',configs)
+             self.assertTrue(lease.depth_enabled);self.assertEqual([sensor],lease.owned)
++            self.assertEqual(1664,lease.front.association.record_capacity)
+             self.assertFalse(lease.depth_producer.calibrated)
+             self.assertFalse(lease.depth_producer.calibration['readback_verified'])
+             # First SR frame supplies both actor snapshots and image extrinsics.

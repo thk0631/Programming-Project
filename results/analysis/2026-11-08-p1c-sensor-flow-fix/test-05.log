@@ -1,0 +1,36 @@
+test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow) ... ERROR
+
+======================================================================
+ERROR: test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 211, in test_02_complete_actual_profile_flow
+    c=r.step();self.assertEqual(0,c.throttle)
+      ^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 179, in step
+    self.world.tick()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 124, in <lambda>
+    self.world=PacedWorld(self.raw,self.out);self.world.tick=lambda **kw:self.owner_tick()
+                                                                         ^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_sensor_flow.py", line 173, in owner_tick
+    return PacedWorld.tick(self.world)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 444, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\m3_tick_pacing.py", line 25, in request
+    frame = tick()
+            ^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 422, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 728, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+----------------------------------------------------------------------
+Ran 1 test in 66.780s
+
+FAILED (errors=1)

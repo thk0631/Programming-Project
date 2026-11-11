@@ -1,0 +1,213 @@
+{
+  "status": "GEOMETRY_LIMIT_CONFIRMED_SENSOR_CHANGE_REQUIRES_APPROVAL",
+  "actual_runs": 0,
+  "camera": {
+    "xyz": [
+      2.35,
+      0.0,
+      3.2
+    ],
+    "rotation": [
+      -65.0,
+      0.0,
+      0.0
+    ],
+    "width": 640,
+    "height": 480,
+    "horizontal_fov_deg": 120,
+    "vertical_fov_deg": 104.82182106205009,
+    "upper_usable_ray_elevation_deg": -12.704786427636364,
+    "actual_transform": [
+      117.63121795654297,
+      236.91497802734375,
+      3.4151058197021484,
+      -64.99998474121094,
+      -179.96519470214844,
+      3.945704207808376e-09
+    ]
+  },
+  "body": {
+    "front_m": 2.45,
+    "half_width_m": 1.5,
+    "volume_height_m": [
+      0.1,
+      2.15
+    ],
+    "actual_actor_bounds": [
+      [
+        -2.452479839324951,
+        -0.9183528423309326,
+        0.0037063956260681152
+      ],
+      [
+        -2.452479839324951,
+        -0.9183528423309326,
+        1.4939839839935303
+      ],
+      [
+        -2.452479839324951,
+        0.9183604717254639,
+        0.0037063956260681152
+      ],
+      [
+        -2.452479839324951,
+        0.9183604717254639,
+        1.4939839839935303
+      ],
+      [
+        2.439901828765869,
+        -0.9183528423309326,
+        0.0037063956260681152
+      ],
+      [
+        2.439901828765869,
+        -0.9183528423309326,
+        1.4939839839935303
+      ],
+      [
+        2.439901828765869,
+        0.9183604717254639,
+        0.0037063956260681152
+      ],
+      [
+        2.439901828765869,
+        0.9183604717254639,
+        1.4939839839935303
+      ]
+    ]
+  },
+  "initial_segment": 12,
+  "progress_m": 3.000008190058268,
+  "curve_start_ahead_front_m": 62.81998960166149,
+  "before_prefix_m": 4.5,
+  "after_prefix_m": 4.5,
+  "first_unknown": {
+    "offset_m": 4.5,
+    "floor_samples": 480,
+    "floor_valid": 480,
+    "floor_in_view": 480,
+    "volume_free": false,
+    "volume_in_view": false,
+    "status": "UNKNOWN",
+    "volume_samples": 5040,
+    "volume_geometric_visible": 4920,
+    "volume_invalid_in_view": 0,
+    "volume_blocked_or_mixed": 0,
+    "volume_uv_range": [
+      225.92358431646247,
+      414.07243060825687,
+      -0.46086325035813047,
+      127.86027503609779
+    ],
+    "floor_invalid_in_view": 0,
+    "floor_off_plane": 0,
+    "floor_pixel_support_miss": 0
+  },
+  "required_room_m": {
+    "20": 11.328549382716048,
+    "35": 29.117901234567903
+  },
+  "model": "deceleration2m/s2,delay0.3s,margin1m,speed_error0.3m/s; DESIGN_NOT_MEASURED",
+  "geometry_candidates": [
+    {
+      "pitch_deg": -65.0,
+      "continuous_geometric_visibility_m": 4.5,
+      "near_floor_visible": true,
+      "near_volume_visible": true,
+      "at_12m": false,
+      "at_30m": false,
+      "interpretation": "STATIC_GEOMETRY_ONLY_NO_NEW_DEPTH_NO_CLEARANCE"
+    },
+    {
+      "pitch_deg": -60.0,
+      "continuous_geometric_visibility_m": 7.5,
+      "near_floor_visible": true,
+      "near_volume_visible": true,
+      "at_12m": false,
+      "at_30m": false,
+      "interpretation": "STATIC_GEOMETRY_ONLY_NO_NEW_DEPTH_NO_CLEARANCE"
+    },
+    {
+      "pitch_deg": -55.0,
+      "continuous_geometric_visibility_m": 21.700000000000003,
+      "near_floor_visible": true,
+      "near_volume_visible": true,
+      "at_12m": true,
+      "at_30m": false,
+      "interpretation": "STATIC_GEOMETRY_ONLY_NO_NEW_DEPTH_NO_CLEARANCE"
+    },
+    {
+      "pitch_deg": -50.0,
+      "continuous_geometric_visibility_m": 0.0,
+      "near_floor_visible": true,
+      "near_volume_visible": false,
+      "at_12m": true,
+      "at_30m": true,
+      "interpretation": "STATIC_GEOMETRY_ONLY_NO_NEW_DEPTH_NO_CLEARANCE"
+    },
+    {
+      "pitch_deg": -45.0,
+      "continuous_geometric_visibility_m": 0.0,
+      "near_floor_visible": true,
+      "near_volume_visible": false,
+      "at_12m": true,
+      "at_30m": true,
+      "interpretation": "STATIC_GEOMETRY_ONLY_NO_NEW_DEPTH_NO_CLEARANCE"
+    },
+    {
+      "pitch_deg": -40.0,
+      "continuous_geometric_visibility_m": 0.0,
+      "near_floor_visible": true,
+      "near_volume_visible": false,
+      "at_12m": true,
+      "at_30m": true,
+      "interpretation": "STATIC_GEOMETRY_ONLY_NO_NEW_DEPTH_NO_CLEARANCE"
+    },
+    {
+      "pitch_deg": -35.0,
+      "continuous_geometric_visibility_m": 0.0,
+      "near_floor_visible": false,
+      "near_volume_visible": false,
+      "at_12m": true,
+      "at_30m": true,
+      "interpretation": "STATIC_GEOMETRY_ONLY_NO_NEW_DEPTH_NO_CLEARANCE"
+    }
+  ],
+  "target": {
+    "target": {
+      "x_m": 115.98121716129904,
+      "y_m": -236.91397778404354,
+      "z_m": 0.0
+    },
+    "speed_mps": 2.8894590642992832,
+    "stop_required": false,
+    "behavior": "CRUISE",
+    "reasons": [
+      "cruise_limit"
+    ],
+    "stamp": {
+      "source": "derived",
+      "timestamp_s": 280.5478876121342,
+      "frame": 117092,
+      "valid": true
+    }
+  },
+  "command": {
+    "steer": 3.1312384773207742e-06,
+    "throttle": 1.0,
+    "brake": 0.0,
+    "stamp": {
+      "source": "derived",
+      "timestamp_s": 280.5478876121342,
+      "frame": 117092,
+      "valid": true
+    }
+  },
+  "step": {
+    "request-269": 1
+  },
+  "consume": {
+    "request-269": 1
+  },
+  "source": "Three actual depth frames and saved wire; no new RGB inference/DDS/CARLA; alternate-pose results geometry only"
+}

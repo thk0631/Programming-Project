@@ -1,0 +1,172 @@
+# R80 GitHub 동기화 완료
+
+**PUSH_CONFIRMED**
+
+- 저장소: https://github.com/thk0631/Programming-Project
+- 브랜치: main
+- 로컬 HEAD / 독립 조회 원격 HEAD / 새 커밋: `e905c75dc44f44325c549273e84308286c946217`
+- 일반 push exit 0, 이력 재작성·강제 push·브랜치 변경 없음.
+- 반영 118파일: root-document 6, config 2, docs 4, experiments 7, scripts 24, src 28, tests 47
+- 시작 시 변경 116개 전부 포함. README 및 기존 Git 검토 문서도 갱신.
+- R75/R78 제한된 actual PASS, R79/R80 이동 교차차량 NOT_PASSED, M4 INCOMPLETE 유지.
+- Python AST 80, JSON 3, PowerShell 구문 22 확인. staged diff 검사 exit 0, 미해결 내부 import 누락 0.
+- 새 Git 게시본에서 개인정보·자격증명 후보 검사 통과. 과거 Git 이력은 수정하지 않음.
+- 충돌·push 권한 문제 없음. 실제 기능 시험 및 CARLA/WSL/DDS/UAC/R81 실행 모두 0회.
+
+## 원본 보존 및 남은 로컬 변경
+
+- 로컬 118파일 SHA-256, 커밋 게시본 118파일 SHA-256 확인.
+- R80 실제 원본 436파일 및 기존 증거 ZIP SHA-256 일치. V1 및 과거 문서 본문 보존.
+- 작업트리는 clean이 아님: 개인정보 원문 13파일과 파일 끝 줄바꿈 원문 4파일의 차이를 의도적으로 보존.
+- 미반영 기능 코드 누락은 없으며 staged 잔여·비무시 untracked 파일 0개.
+- Git의 개인 설치 경로 자리표시자는 현 PC 실행 경로가 아님. 실제 실행 코드·해시는 로컬 원본을 기준으로 함.
+- 최종 집계의 최초 13개 예상 assertion은 실제 17개로 실패. 추가 4개가 파일 끝 줄바꿈 차이임을 검증하여 보고만 수정했으며 소스·커밋은 변경하지 않음.
+
+- `CHATGPT_HANDOFF_V2.md`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `STATUS.md`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `docs/DECISIONS.md`: ORIGINAL_FINAL_NEWLINE_PRESERVED_PUBLICATION_NORMALIZED
+- `docs/DEVELOPMENT_LOG.md`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `docs/M4_SYSTEM_INTEGRATION_2026-10-12.md`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `experiments/m3_crossing_yield/offline-demo.json`: ORIGINAL_FINAL_NEWLINE_PRESERVED_PUBLICATION_NORMALIZED
+- `scripts/invoke_m4_scenario_session.ps1`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `scripts/m4_rpc_preparation.ps1`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `scripts/m4_scenario_dds_bootstrap.bash`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `scripts/run_m4_scenario_dds_environment.py`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `src/autonomy/adapters/scenario_detector_process.py`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `src/autonomy/adapters/scenario_live3_process.py`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `tests/check_m4_live3_entry.ps1`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `tests/check_m4_r74_pipeline.py`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `tests/test_scenario_dds_environment.py`: PRIVATE_LOCAL_VALUES_PRESERVED_PUBLICATION_ANONYMIZED
+- `tests/test_scenario_functional_live3.py`: ORIGINAL_FINAL_NEWLINE_PRESERVED_PUBLICATION_NORMALIZED
+- `tests/test_scenario_phase_dds.py`: ORIGINAL_FINAL_NEWLINE_PRESERVED_PUBLICATION_NORMALIZED
+
+## 반영 파일 전체 목록
+
+- `AGENTS.md` (root-document)
+- `CHATGPT_HANDOFF_V2.md` (root-document)
+- `NEXT_ACTIONS.md` (root-document)
+- `PROJECT.md` (root-document)
+- `README.md` (root-document)
+- `STATUS.md` (root-document)
+- `config/scenarios/m4_conflict_stop_diagnostic.json` (config)
+- `config/scenarios/m4_moving_crossing.json` (config)
+- `docs/DECISIONS.md` (docs)
+- `docs/DEVELOPMENT_LOG.md` (docs)
+- `docs/GIT_HANDOFF_REVIEW.md` (docs)
+- `docs/M4_SYSTEM_INTEGRATION_2026-10-12.md` (docs)
+- `experiments/m3_conflict_tracking/README.md` (experiments)
+- `experiments/m3_conflict_tracking/producer.py` (experiments)
+- `experiments/m3_conflict_tracking/test_producer.py` (experiments)
+- `experiments/m3_crossing_yield/README.md` (experiments)
+- `experiments/m3_crossing_yield/crossing_yield.py` (experiments)
+- `experiments/m3_crossing_yield/offline-demo.json` (experiments)
+- `experiments/m3_crossing_yield/test_crossing_yield.py` (experiments)
+- `scripts/check_m4_scenario_dds.py` (scripts)
+- `scripts/evaluate_m5_results.py` (scripts)
+- `scripts/invoke_m3_pi_preparation.ps1` (scripts)
+- `scripts/invoke_m4_live3_preparation.ps1` (scripts)
+- `scripts/invoke_m4_scenario_dds.ps1` (scripts)
+- `scripts/invoke_m4_scenario_session.ps1` (scripts)
+- `scripts/m3_pi_window.ps1` (scripts)
+- `scripts/m4_dds_entry.ps1` (scripts)
+- `scripts/m4_dds_startup.py` (scripts)
+- `scripts/m4_live3_delivery.py` (scripts)
+- `scripts/m4_phase_c7.py` (scripts)
+- `scripts/m4_phase_dds_suite.py` (scripts)
+- `scripts/m4_phase_replay.py` (scripts)
+- `scripts/m4_phase_test_world.py` (scripts)
+- `scripts/m4_readonly_rpc_probe.py` (scripts)
+- `scripts/m4_rpc_preparation.ps1` (scripts)
+- `scripts/m4_scenario_b.py` (scripts)
+- `scripts/m4_scenario_c.py` (scripts)
+- `scripts/m4_scenario_c_batch.py` (scripts)
+- `scripts/m4_scenario_dds_bootstrap.bash` (scripts)
+- `scripts/observe_m3_pi_preparation.ps1` (scripts)
+- `scripts/run_m4_live3_core.py` (scripts)
+- `scripts/run_m4_scenario.py` (scripts)
+- `scripts/run_m4_scenario_dds_environment.py` (scripts)
+- `src/autonomy/adapters/conflict_observations.py` (src)
+- `src/autonomy/adapters/m2_control_adapter.py` (src)
+- `src/autonomy/adapters/scenario_actuation.py` (src)
+- `src/autonomy/adapters/scenario_backend.py` (src)
+- `src/autonomy/adapters/scenario_bridge.py` (src)
+- `src/autonomy/adapters/scenario_crossing_scene.py` (src)
+- `src/autonomy/adapters/scenario_dds.py` (src)
+- `src/autonomy/adapters/scenario_detector_process.py` (src)
+- `src/autonomy/adapters/scenario_diagnostic.py` (src)
+- `src/autonomy/adapters/scenario_live3_authority.py` (src)
+- `src/autonomy/adapters/scenario_live3_process.py` (src)
+- `src/autonomy/adapters/scenario_live3_runtime.py` (src)
+- `src/autonomy/adapters/scenario_phase.py` (src)
+- `src/autonomy/adapters/scenario_phase_dds.py` (src)
+- `src/autonomy/adapters/scenario_phase_runtime.py` (src)
+- `src/autonomy/adapters/scenario_phase_test_authority.py` (src)
+- `src/autonomy/adapters/scenario_ros2_node.py` (src)
+- `src/autonomy/adapters/scenario_runtime.py` (src)
+- `src/autonomy/adapters/scenario_sensors.py` (src)
+- `src/autonomy/adapters/scenario_session.py` (src)
+- `src/autonomy/adapters/scenario_termination.py` (src)
+- `src/autonomy/crossing_yield.py` (src)
+- `src/autonomy/evaluation.py` (src)
+- `src/autonomy/m3_conflict_core.py` (src)
+- `src/autonomy/m3_follow.py` (src)
+- `src/autonomy/ros2_contract.py` (src)
+- `src/autonomy/scenario_conflict.py` (src)
+- `src/autonomy/scenario_continuity.py` (src)
+- `tests/check_m4_c_batch_entry.ps1` (tests)
+- `tests/check_m4_c_entry.ps1` (tests)
+- `tests/check_m4_launcher_preflight.ps1` (tests)
+- `tests/check_m4_live3_delivery.ps1` (tests)
+- `tests/check_m4_live3_entry.ps1` (tests)
+- `tests/check_m4_r69_preparation.ps1` (tests)
+- `tests/check_m4_r70_rpc.ps1` (tests)
+- `tests/check_m4_r71_window.ps1` (tests)
+- `tests/check_m4_r73_notification.ps1` (tests)
+- `tests/check_m4_r73_world_id.ps1` (tests)
+- `tests/check_m4_r74_context.ps1` (tests)
+- `tests/check_m4_r74_pipeline.ps1` (tests)
+- `tests/check_m4_r74_pipeline.py` (tests)
+- `tests/check_m4_remaining_entry.ps1` (tests)
+- `tests/test_conflict_feature_support.py` (tests)
+- `tests/test_m3_conflict_core.py` (tests)
+- `tests/test_m3_conflict_observations.py` (tests)
+- `tests/test_m3_pi_preparation.ps1` (tests)
+- `tests/test_m4_live3_delivery.py` (tests)
+- `tests/test_m4_live3_delivery_budget.py` (tests)
+- `tests/test_m4_r70_probe.py` (tests)
+- `tests/test_m4_uac_notification.py` (tests)
+- `tests/test_m5_evaluation.py` (tests)
+- `tests/test_scenario_brake_confirmation.py` (tests)
+- `tests/test_scenario_c01_actual_driver.py` (tests)
+- `tests/test_scenario_c_batch.py` (tests)
+- `tests/test_scenario_conflict_stop.py` (tests)
+- `tests/test_scenario_consume_commit.py` (tests)
+- `tests/test_scenario_crossing_recovery.py` (tests)
+- `tests/test_scenario_dds_c.py` (tests)
+- `tests/test_scenario_dds_environment.py` (tests)
+- `tests/test_scenario_functional_live3.py` (tests)
+- `tests/test_scenario_functional_v2.py` (tests)
+- `tests/test_scenario_live3_execution.py` (tests)
+- `tests/test_scenario_live3_runtime.py` (tests)
+- `tests/test_scenario_moving_crossing.py` (tests)
+- `tests/test_scenario_phase.py` (tests)
+- `tests/test_scenario_phase_actual_test.py` (tests)
+- `tests/test_scenario_phase_brake.py` (tests)
+- `tests/test_scenario_phase_c7.py` (tests)
+- `tests/test_scenario_phase_dds.py` (tests)
+- `tests/test_scenario_phase_end.py` (tests)
+- `tests/test_scenario_phase_replay.py` (tests)
+- `tests/test_scenario_remote_follow.py` (tests)
+- `tests/test_scenario_runtime.py` (tests)
+- `tests/test_scenario_source_checkpoint.py` (tests)
+- `tests/test_scenario_startup_graph.py` (tests)
+
+## 제외한 파일과 사유
+
+- 제외 전체 경로 목록: [ignored-files-complete-local.txt](ignored-files-complete-local.txt), 수집 시점 71,004개. 이번 감사 폴더 산출물도 Git 제외.
+- results/analysis 실행 원본·센서자료·분석 결과·증거 ZIP: 대용량 실행 근거/개인 환경 정보. 로컬 유지.
+- 설치물·모델 가중치·가상환경·캐시·빌드 산출물: 재현에 별도 환경 필요, Git 제외 유지.
+- 개인정보는 게시본에서만 대체. 로컬 원문 보존. 자격증명·비밀키는 수집/게시하지 않음.
+- 필요한 미공개 원본 의존 위치: [local-evidence-dependencies.json](local-evidence-dependencies.json). 실행 근거가 없는 환경에서 재현 PASS를 주장하지 않음.
+- 기존 추적 checkpoint 대용량 JSON 2개는 변경하지 않고 보존; 이번 커밋의 추가 대용량 자료가 아님.
+- 분류/해시 전체: [classification.json](classification.json). 최종 판정: [final-result.json](final-result.json).

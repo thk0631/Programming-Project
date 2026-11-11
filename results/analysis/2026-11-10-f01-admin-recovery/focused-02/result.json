@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "actual": "NOT_RUN",
+  "unique_cases": 15,
+  "cases": [
+    {
+      "status": "PASS",
+      "case": "remote-only",
+      "new_blocked": false,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "closed-local",
+      "new_blocked": false,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "listener",
+      "new_blocked": true,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "bound",
+      "new_blocked": true,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "active-local-client",
+      "new_blocked": true,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "time-wait",
+      "new_blocked": true,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "historical-null",
+      "new_blocked": true,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "historical-untyped-one",
+      "new_blocked": true,
+      "old_blocked": true
+    },
+    {
+      "status": "PASS",
+      "case": "udp-local"
+    },
+    {
+      "status": "PASS",
+      "case": "carla-process"
+    },
+    {
+      "status": "PASS",
+      "case": "query-failure"
+    },
+    {
+      "status": "PASS",
+      "case": "early-exception-full-record-streams-exit"
+    },
+    {
+      "status": "PASS",
+      "case": "consumed-evidence-preserved"
+    },
+    {
+      "status": "PASS",
+      "case": "logging-failure-keeps-first-error-and-finally"
+    },
+    {
+      "status": "PASS",
+      "case": "successful-exit-preserved"
+    }
+  ],
+  "os_queries": "DOUBLES_ONLY"
+}

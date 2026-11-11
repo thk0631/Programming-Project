@@ -1,0 +1,188 @@
+{
+  "scope": "OFFLINE_ONLY",
+  "unique_tests": 28,
+  "invocations": 38,
+  "final_pass": 28,
+  "latest": {
+    "test_p1d_sensor_flow.FlowTests.test_factory_to_first_remote_request_both_directions": {
+      "status": "PASS",
+      "attempt": "factory-mapped"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core": {
+      "status": "PASS",
+      "attempt": "content-and-flow"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_left_complete": {
+      "status": "PASS",
+      "attempt": "final-p1d-flow"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_right_complete": {
+      "status": "PASS",
+      "attempt": "final-p1d-flow"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_reused_numeric_ids_old_packet_rejected": {
+      "status": "PASS",
+      "attempt": "failure-boundaries"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_owner_and_packet_failures_latch_before_core": {
+      "status": "PASS",
+      "attempt": "failure-boundaries"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_partial_creation_or_listen_failure_cleans_only_owned": {
+      "status": "PASS",
+      "attempt": "failure-boundaries"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_readback_missing_or_mismatch_never_credits_ack_or_resumes": {
+      "status": "PASS",
+      "attempt": "failure-boundaries"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_monitor_footprint_keeps_two_metre_veto_and_body_corridor": {
+      "status": "PASS",
+      "attempt": "failure-boundaries"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_plan_mutated_after_factory_and_during_execution_rejected": {
+      "status": "PASS",
+      "attempt": "failure-boundaries"
+    },
+    "test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_expected_rgb_signal_identity_supervised_independently_of_gt_color": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_foreign_turn_identity_before_core_step_and_curved_lead_rejected": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_route_direction_discontinuity_lane_and_pose_rejected": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_sensor_factory_uses_exact_turn_route_and_no_actual_enable": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stationary_actor_loss_or_unexpected_signal_remains_veto": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_shared_constructor_rejects_duplicate_dead_foreign_world_and_type": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_sensor_binding_integration.SensorBindingIntegrationTests.test_previous_localization_callback_binding_rejected_before_acceptance": {
+      "status": "PASS",
+      "attempt": "shared-impact"
+    },
+    "test_p1d_sensor_flow.FlowTests.test_signal_wait_within_profile_window_does_not_exhaust_collector": {
+      "status": "PASS",
+      "attempt": "final-p1d-flow"
+    }
+  },
+  "attempts": [
+    {
+      "label": "factory-baseline",
+      "tests_run": 1,
+      "success": false,
+      "denied": []
+    },
+    {
+      "label": "factory-before-fix",
+      "tests_run": 1,
+      "success": false,
+      "denied": []
+    },
+    {
+      "label": "factory-mapped",
+      "tests_run": 1,
+      "success": true,
+      "denied": []
+    },
+    {
+      "label": "content-before-fix",
+      "tests_run": 1,
+      "success": false,
+      "denied": []
+    },
+    {
+      "label": "content-and-flow",
+      "tests_run": 3,
+      "success": false,
+      "denied": []
+    },
+    {
+      "label": "continuous-flow-fixed",
+      "tests_run": 2,
+      "success": false,
+      "denied": []
+    },
+    {
+      "label": "monitor-arm-flow",
+      "tests_run": 2,
+      "success": true,
+      "denied": []
+    },
+    {
+      "label": "failure-boundaries",
+      "tests_run": 6,
+      "success": true,
+      "denied": []
+    },
+    {
+      "label": "shared-impact",
+      "tests_run": 17,
+      "success": true,
+      "denied": []
+    },
+    {
+      "label": "wait-budget-before",
+      "tests_run": 1,
+      "success": false,
+      "denied": []
+    },
+    {
+      "label": "final-p1d-flow",
+      "tests_run": 3,
+      "success": true,
+      "denied": []
+    }
+  ]
+}

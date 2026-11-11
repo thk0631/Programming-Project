@@ -1,0 +1,85 @@
+{
+  "reason": "SAFETY_ABORT:RuntimeError:CORE_EXCEPTION:ValueError",
+  "clock": {
+    "timestamp_s": 1.1,
+    "frame": 22
+  },
+  "follow_active_start": null,
+  "elapsed_follow_s": null,
+  "status": "NOT_PASSED",
+  "brake_confirmed": true,
+  "error": "CLEANUP_BEFORE_CONFIRMATION",
+  "endpoint": null,
+  "termination_mode": "pedestrian_stop_hold",
+  "pedestrian_stop": {
+    "complete": false,
+    "stop_start_s": null
+  },
+  "actual": "NOT_RUN",
+  "follow": "NOT_RUN",
+  "brake_confirmation": {
+    "binding": {
+      "run_id": "offline-combined-complete",
+      "session_id": "offline-combined-complete",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "065ca395d63cddfa3c27d46f57c533ff8ff5d6e60e6ba99789448bae9b431a8d"
+    },
+    "epoch": 1,
+    "frame": 22,
+    "request_id": "request-1",
+    "abort_s": 0.0,
+    "deadline": 0.2,
+    "reason": "CORE_EXCEPTION:ValueError",
+    "status": "CONFIRMED",
+    "error": null,
+    "clock": {
+      "timestamp_s": 1.1,
+      "frame": 22
+    },
+    "command": {
+      "steer": 0.0,
+      "throttle": 0.0,
+      "brake": 1.0,
+      "stamp": {
+        "source": "derived",
+        "timestamp_s": 1.1,
+        "frame": 22,
+        "valid": true
+      }
+    },
+    "api_returned": true,
+    "tick_used": true,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 1.1,
+        "frame": 22
+      },
+      "readback_clock": {
+        "timestamp_s": 1.1500000000000001,
+        "frame": 23
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:RuntimeError:CORE_EXCEPTION:ValueError",
+      "matched": true
+    },
+    "confirmed_s": 0.0
+  },
+  "meaning": "Command readback only; not physical stop or cleanup success"
+}

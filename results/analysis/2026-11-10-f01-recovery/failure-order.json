@@ -1,0 +1,73 @@
+{
+  "peer_abort": {
+    "binding": {
+      "run_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+      "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+      "world_id": 8664096387432399891,
+      "ego_id": 112,
+      "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+    },
+    "epoch": 16,
+    "frame": 120201,
+    "request_id": "request-16",
+    "abort_s": 346.255396166,
+    "deadline": 346.455396166,
+    "reason": "CONFLICT_OBJECT_BOUND",
+    "status": "WAIT_BRAKE",
+    "error": null,
+    "clock": null,
+    "command": null,
+    "api_returned": false,
+    "tick_used": false,
+    "readback": null
+  },
+  "brake_confirmed": {
+    "event": "BRAKE_COMMAND_CONFIRMED_NOT_PHYSICAL_STOP",
+    "stage": "REQUEST",
+    "epoch": 16,
+    "frame": 120201,
+    "request_id": "request-16",
+    "local_s": 346.264784522,
+    "deadline": 346.439840574,
+    "pid": 499,
+    "thread_id": 123404148498432,
+    "clock_domain": "PROCESS_MONOTONIC",
+    "binding": {
+      "run_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+      "session_id": "m4sr-live3-29c992c79f63409db8841aee9bcfebfa",
+      "world_id": 8664096387432399891,
+      "ego_id": 112,
+      "core_config_sha256": "6062b0da3deec5d275556b72886022362e74496d3acd75131da73e06a2643a75"
+    },
+    "owner": "SR_OWNER",
+    "expected_next_frame": 120202
+  },
+  "core_errors": [
+    "RuntimeError:CYCLE_DEADLINE"
+  ],
+  "core_cleanup": {
+    "guard": {
+      "status": "CLOSED",
+      "reason": "CYCLE_DEADLINE",
+      "fault_wall": 346.444183696
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "core": {
+      "state": "CLOSED",
+      "reason": "CYCLE_DEADLINE",
+      "sensor_cleanup_errors": [],
+      "scenario_performance": "NOT_EVALUATED",
+      "world_vehicle_cleanup": "EXTERNAL_OWNER_MUST_CONFIRM",
+      "actuation_enabled": false
+    }
+  },
+  "native_stderr": "Fatal Python error: _enter_buffered_busy: could not acquire lock for <_io.BufferedReader name='<stdin>'> at interpreter shutdown, possibly due to daemon threads\nPython runtime state: finalizing (tstate=0x000063e3cb003490)\n\nCurrent thread 0x00007aafde5e1000 (most recent call first):\n  <no Python frame>\n",
+  "conclusion": "Peer encoder failed after BEGIN, leaving remote cycle pending; parent waited until observation end to close core. Core deadline preceded buffered stdin daemon interpreter fatal error. No guard deadline changed."
+}

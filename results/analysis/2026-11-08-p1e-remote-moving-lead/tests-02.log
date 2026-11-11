@@ -1,0 +1,14 @@
+test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack) ... FAIL
+
+======================================================================
+FAIL: test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_moving_lead.py", line 96, in test_moving_slower_stop_fresh_departure_single_core_readback_ack
+    self.assertIsNone(r.loop.termination.request)
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:INITIAL_GT_GAP_OUT_OF_APPROVED_RANGE', 'clock': {'timestamp_s': 1.1, 'frame': 22}, 'follow_active_start': None, 'elapsed_follow_s': None} is not None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.078s
+
+FAILED (failures=1)

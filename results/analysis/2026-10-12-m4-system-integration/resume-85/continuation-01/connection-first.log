@@ -1,0 +1,93 @@
+test_actual_runtime_xosc_writer (test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer) ... ok
+test_cruise_release_requires_reached20_two_seconds_green (test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green) ... ok
+test_duplicate_does_not_call_again (test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again) ... ERROR
+test_production_codec_endpoint_one_step_each (test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each) ... ERROR
+test_production_profile_route_core (test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core) ... ok
+test_remote_target_tamper_rejected (test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected) ... ERROR
+test_request_version_and_binding_not_interchangeable (test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable) ... ERROR
+test_scope_cap_does_not_change_old_profiles (test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles) ... ok
+
+======================================================================
+ERROR: test_duplicate_does_not_call_again (test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_connection.py", line 35, in test_duplicate_does_not_call_again
+    ep=self.setup_core();wire=encode_scenario_request(self.request())
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 513, in encode_scenario_request
+    value=_scenario_request(request)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 323, in _scenario_request
+    value = _scenario_value(request, cls, wire=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 199, in _scenario_value
+    raise ValueError('scenario Python type mismatch: '+annotation.__name__)
+ValueError: scenario Python type mismatch: LeadSelection
+
+======================================================================
+ERROR: test_production_codec_endpoint_one_step_each (test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_connection.py", line 27, in test_production_codec_endpoint_one_step_each
+    r=self.request(f);wire=encode_scenario_request(r)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 513, in encode_scenario_request
+    value=_scenario_request(request)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 323, in _scenario_request
+    value = _scenario_value(request, cls, wire=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 199, in _scenario_value
+    raise ValueError('scenario Python type mismatch: '+annotation.__name__)
+ValueError: scenario Python type mismatch: LeadSelection
+
+======================================================================
+ERROR: test_remote_target_tamper_rejected (test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_connection.py", line 45, in test_remote_target_tamper_rejected
+    ep=self.setup_core();r=self.request();reply=decode_scenario_reply(ep.handle(encode_scenario_request(r)),r)
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 513, in encode_scenario_request
+    value=_scenario_request(request)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 323, in _scenario_request
+    value = _scenario_value(request, cls, wire=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 199, in _scenario_value
+    raise ValueError('scenario Python type mismatch: '+annotation.__name__)
+ValueError: scenario Python type mismatch: LeadSelection
+
+======================================================================
+ERROR: test_request_version_and_binding_not_interchangeable (test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_connection.py", line 40, in test_request_version_and_binding_not_interchangeable
+    ep=self.setup_core();r=self.request();wire=encode_scenario_request(r)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 513, in encode_scenario_request
+    value=_scenario_request(request)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 323, in _scenario_request
+    value = _scenario_value(request, cls, wire=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\ros2_contract.py", line 199, in _scenario_value
+    raise ValueError('scenario Python type mismatch: '+annotation.__name__)
+ValueError: scenario Python type mismatch: LeadSelection
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.094s
+
+FAILED (errors=4)

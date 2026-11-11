@@ -1,0 +1,59 @@
+{
+  "unique_final_pass": 5,
+  "executions": 6,
+  "duplicates": 1,
+  "first_error": "test fixture address list indexed with string; original traceback retained",
+  "actual": "NOT_RUN",
+  "attempts": [
+    {
+      "label": "monitor-01",
+      "exit_code": 1,
+      "command": [
+        "results/analysis/2026-11-09-monitor-policy/run_offline_checks.py",
+        "monitor-01",
+        "test_monitor_policy.MonitorTests",
+        "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto",
+        "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow"
+      ],
+      "outcomes": [
+        {
+          "test": "test_monitor_policy.MonitorTests.test_original_goal_unchanged_rejected_and_right_independent",
+          "status": "ERROR"
+        },
+        {
+          "test": "test_monitor_policy.MonitorTests.test_original_max_nominal_room_is_insufficient",
+          "status": "PASS"
+        },
+        {
+          "test": "test_monitor_policy.MonitorTests.test_supported_selection_repeat_restore_and_tampering",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_monitor_real_map_corners_and_two_metre_veto",
+          "status": "PASS"
+        },
+        {
+          "test": "test_generated_route_binding.BindingTests.test_bound_generated_left_official_flow",
+          "status": "PASS"
+        }
+      ],
+      "log": "monitor-01/unittest.log"
+    },
+    {
+      "label": "monitor-02",
+      "exit_code": 0,
+      "command": [
+        "results/analysis/2026-11-09-monitor-policy/run_offline_checks.py",
+        "monitor-02",
+        "test_monitor_policy.MonitorTests.test_original_goal_unchanged_rejected_and_right_independent"
+      ],
+      "outcomes": [
+        {
+          "test": "test_monitor_policy.MonitorTests.test_original_goal_unchanged_rejected_and_right_independent",
+          "status": "PASS"
+        }
+      ],
+      "log": "monitor-02/unittest.log"
+    }
+  ]
+}

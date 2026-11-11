@@ -1,0 +1,98 @@
+{
+  "status": "OFFLINE_PARTIAL_NO_ACTUAL",
+  "missing_categories": {
+    "03_SENSOR_DATA": "No R84 actual",
+    "04_DDS_CONTROL": "New restart DDS path not implemented",
+    "05_SCENARIO": "No R84 actual",
+    "06_RECOVERY": "No resources started"
+  },
+  "bundles": [
+    {
+      "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-84\\delivery\\00_SUMMARY.zip",
+      "bytes": 122059,
+      "sha256": "035a30c3d57739ea4dc5681fa7631ea0d633414a8994751d813d706010c95294",
+      "files": [
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/README.md",
+          "bytes": 3332,
+          "sha256": "76865dd5d8a526f34cbaac5811dac441bf177488999bf76ff36fd4791cca8bb9"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/assessment.json",
+          "bytes": 256,
+          "sha256": "ad59b3028387590641ed5ada08c01ad02acb061350fd7aa566ccdad88d93a62d"
+        },
+        {
+          "path": "CHATGPT_HANDOFF_V2.md",
+          "bytes": 344442,
+          "sha256": "11605e402797043dd0a4be6f75fed9f537fb4a283cf911dc9ab656c687368e94"
+        }
+      ],
+      "CRC": "PASS",
+      "SHA256": "PASS"
+    },
+    {
+      "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-84\\delivery\\01_SOURCE.zip",
+      "bytes": 14862,
+      "sha256": "f6ab0b038b5053090d34c1eb01a5a2aff49d64d04a9ea07f98bce02c8860e523",
+      "files": [
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/offline-source/tests/test_scenario_restart.py",
+          "bytes": 2538,
+          "sha256": "4c282f52033551ef0c2820b2cb1481f820e1cbfc47b5b682ecab429435b80709"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/offline-source/src/autonomy/scenario_restart.py",
+          "bytes": 6765,
+          "sha256": "ab5c72508f40d684655e214cf33645f1496b919cea36c512617b6ea023eead72"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/implementation.diff",
+          "bytes": 9779,
+          "sha256": "4d7f2a53bf62818bc99019dd135a9a8458a7a450603e7926f3fafefa528eb90c"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/source-before.json",
+          "bytes": 17325,
+          "sha256": "f23f0a0d65c38e6afe110730ec9572a3760f80e5d726a0792e60542a7e16324b"
+        }
+      ],
+      "CRC": "PASS",
+      "SHA256": "PASS"
+    },
+    {
+      "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-84\\delivery\\02_RUNTIME_LOGS.zip",
+      "bytes": 7847,
+      "sha256": "901e001908a852cadf7dd68a0b62eb2de12786daf77f477034ad32476c9c5a09",
+      "files": [
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/test-01.log",
+          "bytes": 5082,
+          "sha256": "3b2de4f122982fbedd328711d0146a7a3123a95f7ace77744b3cdb2cc63eacad"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/test-02.log",
+          "bytes": 831,
+          "sha256": "aa9ddfe5530da8e19290069619465f4a67c20e4f3e557b94387f10b1189526eb"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/git-status-before.txt",
+          "bytes": 2139,
+          "sha256": "686e6eedf54c326517f28c0f81d7e5a040b1ee547b5b2dea0c8618094c375c01"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/git-head-before.txt",
+          "bytes": 41,
+          "sha256": "af9aa0d8a7e3217929875d73fb3d79da728b8006555f227b7dc91b7c508dee59"
+        },
+        {
+          "path": "results/analysis/2026-10-12-m4-system-integration/resume-84/USER_INSTRUCTION.txt",
+          "bytes": 12955,
+          "sha256": "f896396a90ec491903badd7e83d3a773bca1a499ff6a6edc02685bb964622477"
+        }
+      ],
+      "CRC": "PASS",
+      "SHA256": "PASS"
+    }
+  ]
+}

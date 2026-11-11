@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-11-10-f01-path-risk\replay.py", line 83, in <module>
+    run('m4sr-live3-48f735d6ef4d429886d67ec2b09cca9e','road19')
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-11-10-f01-path-risk\replay.py", line 65, in run
+    command,detail=core.propose(newreq.estimate,newreq.clock,endpoint=newreq.endpoint,pedestrian=newreq.pedestrian,clearance=newreq.clearance)
+                   ^^^^^^^^^^^^
+AttributeError: 'ScenarioCoreBridge' object has no attribute 'propose'

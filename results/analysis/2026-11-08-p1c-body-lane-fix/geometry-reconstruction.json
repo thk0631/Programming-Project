@@ -1,0 +1,862 @@
+{
+  "scope": "RECONSTRUCTION_NOT_HISTORICAL_ACTOR_SNAPSHOT",
+  "client_rpc": 0,
+  "world_tick": 0,
+  "inputs": {
+    "results\\m4\\m4sr-live3-0cf2c84881aa4f2b8dd9595c5392970a\\scenario.xosc": "fd9fa422685c378dc2fe90269684354c4dbc6aaaa6241774f2c5943373f6125c",
+    "results\\analysis\\2026-10-12-m4-system-integration\\resume-82\\package\\_references\\Town02.xodr": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d"
+  },
+  "tolerance_proof": {
+    "min_monitor_vertex_road_s": 0.017231445312477778,
+    "worst_bumper_gap_m": 2.0219344367783023,
+    "required_gap_m": 2.0,
+    "placement_m": 0.5,
+    "heading_rad": 0.05,
+    "endpoint_tolerance_m": 0.5,
+    "scope": "STATIC_BOUNDED_GEOMETRY; settling/motion still require actual readback"
+  },
+  "collector_diagnostic": {
+    "event": "BODY_GEOMETRY",
+    "status": "FAIL",
+    "code": "TURN_BODY_LANE_NOT_APPROVED",
+    "first_failed_vertex": 4,
+    "actor_id": 113,
+    "actor_role": "lead",
+    "clock": {
+      "timestamp_s": 268.477164093405,
+      "frame": 114310
+    },
+    "expected_corridor": [
+      [
+        5,
+        1,
+        -1
+      ]
+    ],
+    "vertices": [
+      {
+        "index": 0,
+        "xyz_carla": [
+          56.15296936035156,
+          188.496337890625,
+          0.5037064552307129
+        ],
+        "waypoint": {
+          "road_id": 5,
+          "lane_id": 1,
+          "junction_id": -1,
+          "s": 3.4524731445312278,
+          "lane_type": "Driving",
+          "is_junction": false,
+          "lane_width_m": 4.0
+        }
+      },
+      {
+        "index": 1,
+        "xyz_carla": [
+          56.15296936035156,
+          188.496337890625,
+          1.9939839839935303
+        ],
+        "waypoint": {
+          "road_id": 5,
+          "lane_id": 1,
+          "junction_id": -1,
+          "s": 3.4524731445312278,
+          "lane_type": "Driving",
+          "is_junction": false,
+          "lane_width_m": 4.0
+        }
+      },
+      {
+        "index": 2,
+        "xyz_carla": [
+          56.15380859375,
+          186.6596221923828,
+          0.5037064552307129
+        ],
+        "waypoint": {
+          "road_id": 5,
+          "lane_id": 1,
+          "junction_id": -1,
+          "s": 3.4524655151366965,
+          "lane_type": "Driving",
+          "is_junction": false,
+          "lane_width_m": 4.0
+        }
+      },
+      {
+        "index": 3,
+        "xyz_carla": [
+          56.15380859375,
+          186.6596221923828,
+          1.9939839839935303
+        ],
+        "waypoint": {
+          "road_id": 5,
+          "lane_id": 1,
+          "junction_id": -1,
+          "s": 3.4524655151366965,
+          "lane_type": "Driving",
+          "is_junction": false,
+          "lane_width_m": 4.0
+        }
+      },
+      {
+        "index": 4,
+        "xyz_carla": [
+          51.26058578491211,
+          188.4940948486328,
+          0.5037064552307129
+        ],
+        "waypoint": {
+          "road_id": 224,
+          "lane_id": 1,
+          "junction_id": 188,
+          "s": 13.947641777711313,
+          "lane_type": "Driving",
+          "is_junction": true,
+          "lane_width_m": 4.0
+        }
+      }
+    ],
+    "center_carla": [
+      53.70090866088867,
+      187.5768585205078,
+      0.5
+    ],
+    "yaw_deg": 180.02626037597656,
+    "lane_margin_m": null,
+    "role_of_evidence": "GT_SAFETY_ONLY_NOT_CORE_INPUT"
+  },
+  "original": {
+    "hero": {
+      "center": [
+        92.7009048461914,
+        187.59474182128906,
+        0.5
+      ],
+      "heading_deg": 180.02626037597656,
+      "length_m": 4.89238166809082,
+      "width_m": 1.8367133140563965,
+      "vertices": [
+        {
+          "index": 0,
+          "xyz_carla": [
+            95.15296173095703,
+            188.51422119140625,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247123718259,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655708829014,
+          "route_progress_m": -2.452477532062952,
+          "route_lateral_m": 0.9183568113342525,
+          "is_junction": false
+        },
+        {
+          "index": 1,
+          "xyz_carla": [
+            95.15296173095703,
+            188.51422119140625,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247123718259,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655708829014,
+          "route_progress_m": -2.452477532062952,
+          "route_lateral_m": 0.9183568113342525,
+          "is_junction": false
+        },
+        {
+          "index": 2,
+          "xyz_carla": [
+            95.15380859375,
+            186.67750549316406,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247505187986,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503190890023,
+          "route_progress_m": -2.452483613133066,
+          "route_lateral_m": -0.9183590821312821,
+          "is_junction": false
+        },
+        {
+          "index": 3,
+          "xyz_carla": [
+            95.15380859375,
+            186.67750549316406,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247505187986,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503190890023,
+          "route_progress_m": -2.452483613133066,
+          "route_lateral_m": -0.9183590821312821,
+          "is_junction": false
+        },
+        {
+          "index": 4,
+          "xyz_carla": [
+            90.26058197021484,
+            188.51197814941406,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56009338378904,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655743796818,
+          "route_progress_m": 2.439874716751328,
+          "route_lateral_m": 0.9183667473951944,
+          "is_junction": false
+        },
+        {
+          "index": 5,
+          "xyz_carla": [
+            90.26058197021484,
+            188.51197814941406,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56009338378904,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655743796818,
+          "route_progress_m": 2.439874716751328,
+          "route_lateral_m": 0.9183667473951944,
+          "is_junction": false
+        },
+        {
+          "index": 6,
+          "xyz_carla": [
+            90.26142120361328,
+            186.67526245117188,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56008575439451,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503225857829,
+          "route_progress_m": 2.4399323171830565,
+          "route_lateral_m": -0.9183491416753427,
+          "is_junction": false
+        },
+        {
+          "index": 7,
+          "xyz_carla": [
+            90.26142120361328,
+            186.67526245117188,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56008575439451,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503225857829,
+          "route_progress_m": 2.4399323171830565,
+          "route_lateral_m": -0.9183491416753427,
+          "is_junction": false
+        }
+      ]
+    },
+    "lead": {
+      "center": [
+        53.70090866088867,
+        187.5768585205078,
+        0.5
+      ],
+      "heading_deg": 180.02626037597656,
+      "length_m": 4.89238166809082,
+      "width_m": 1.8367133140563965,
+      "vertices": [
+        {
+          "index": 0,
+          "xyz_carla": [
+            56.15296936035156,
+            188.496337890625,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 3.4524731445312278,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183503120954415,
+          "route_progress_m": 36.547518935949014,
+          "route_lateral_m": 0.9183568359476264,
+          "is_junction": false
+        },
+        {
+          "index": 1,
+          "xyz_carla": [
+            56.15296936035156,
+            188.496337890625,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 3.4524731445312278,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183503120954415,
+          "route_progress_m": 36.547518935949014,
+          "route_lateral_m": 0.9183568359476264,
+          "is_junction": false
+        },
+        {
+          "index": 2,
+          "xyz_carla": [
+            56.15380859375,
+            186.6596221923828,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 3.4524655151366965,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655813732428,
+          "route_progress_m": 36.54752049068734,
+          "route_lateral_m": -0.9183590540254434,
+          "is_junction": false
+        },
+        {
+          "index": 3,
+          "xyz_carla": [
+            56.15380859375,
+            186.6596221923828,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 3.4524655151366965,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655813732428,
+          "route_progress_m": 36.54752049068734,
+          "route_lateral_m": -0.9183590540254434,
+          "is_junction": false
+        },
+        {
+          "index": 4,
+          "xyz_carla": [
+            51.26058578491211,
+            188.4940948486328,
+            0.5037064552307129
+          ],
+          "tuple": [
+            224,
+            1,
+            188
+          ],
+          "s": 13.947641777711313,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183558223717222,
+          "route_progress_m": 41.439903025578026,
+          "route_lateral_m": 0.9183533665120992,
+          "is_junction": true
+        },
+        {
+          "index": 5,
+          "xyz_carla": [
+            51.26058578491211,
+            188.4940948486328,
+            1.9939839839935303
+          ],
+          "tuple": [
+            224,
+            1,
+            188
+          ],
+          "s": 13.947641777711313,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183558223717222,
+          "route_progress_m": 41.439903025578026,
+          "route_lateral_m": 0.9183533665120992,
+          "is_junction": true
+        },
+        {
+          "index": 6,
+          "xyz_carla": [
+            51.26142883300781,
+            186.65737915039062,
+            0.5037064552307129
+          ],
+          "tuple": [
+            200,
+            1,
+            188
+          ],
+          "s": 16.56009888648985,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655743783518,
+          "route_progress_m": 41.439900765619484,
+          "route_lateral_m": -0.9183625252072136,
+          "is_junction": true
+        },
+        {
+          "index": 7,
+          "xyz_carla": [
+            51.26142883300781,
+            186.65737915039062,
+            1.9939839839935303
+          ],
+          "tuple": [
+            200,
+            1,
+            188
+          ],
+          "s": 16.56009888648985,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655743783518,
+          "route_progress_m": 41.439900765619484,
+          "route_lateral_m": -0.9183625252072136,
+          "is_junction": true
+        }
+      ]
+    }
+  },
+  "first_reconstructed_failure": {
+    "role": "monitor",
+    "actor_id": 113,
+    "vertex": {
+      "index": 4,
+      "xyz_carla": [
+        51.26058578491211,
+        188.4940948486328,
+        0.5037064552307129
+      ],
+      "tuple": [
+        224,
+        1,
+        188
+      ],
+      "s": 13.947641777711313,
+      "lane_type": "Driving",
+      "lane_width_m": 4.0,
+      "lateral_m": -0.9183558223717222,
+      "route_progress_m": 41.439903025578026,
+      "route_lateral_m": 0.9183533665120992,
+      "is_junction": true
+    },
+    "expected": [
+      5,
+      1,
+      -1
+    ],
+    "historical_frame": 114310,
+    "frame_role": "first recorded callback; vertex is reconstruction"
+  },
+  "repaired": {
+    "hero": {
+      "center": [
+        92.7009048461914,
+        187.59474182128906,
+        0.5
+      ],
+      "heading_deg": 180.02626037597656,
+      "length_m": 4.89238166809082,
+      "width_m": 1.8367133140563965,
+      "vertices": [
+        {
+          "index": 0,
+          "xyz_carla": [
+            95.15296173095703,
+            188.51422119140625,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247123718259,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655708829014,
+          "route_progress_m": -2.452477532062952,
+          "route_lateral_m": 0.9183568113342525,
+          "is_junction": false
+        },
+        {
+          "index": 1,
+          "xyz_carla": [
+            95.15296173095703,
+            188.51422119140625,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247123718259,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655708829014,
+          "route_progress_m": -2.452477532062952,
+          "route_lateral_m": 0.9183568113342525,
+          "is_junction": false
+        },
+        {
+          "index": 2,
+          "xyz_carla": [
+            95.15380859375,
+            186.67750549316406,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247505187986,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503190890023,
+          "route_progress_m": -2.452483613133066,
+          "route_lateral_m": -0.9183590821312821,
+          "is_junction": false
+        },
+        {
+          "index": 3,
+          "xyz_carla": [
+            95.15380859375,
+            186.67750549316406,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 42.45247505187986,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503190890023,
+          "route_progress_m": -2.452483613133066,
+          "route_lateral_m": -0.9183590821312821,
+          "is_junction": false
+        },
+        {
+          "index": 4,
+          "xyz_carla": [
+            90.26058197021484,
+            188.51197814941406,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56009338378904,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655743796818,
+          "route_progress_m": 2.439874716751328,
+          "route_lateral_m": 0.9183667473951944,
+          "is_junction": false
+        },
+        {
+          "index": 5,
+          "xyz_carla": [
+            90.26058197021484,
+            188.51197814941406,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56009338378904,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183655743796818,
+          "route_progress_m": 2.439874716751328,
+          "route_lateral_m": 0.9183667473951944,
+          "is_junction": false
+        },
+        {
+          "index": 6,
+          "xyz_carla": [
+            90.26142120361328,
+            186.67526245117188,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56008575439451,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503225857829,
+          "route_progress_m": 2.4399323171830565,
+          "route_lateral_m": -0.9183491416753427,
+          "is_junction": false
+        },
+        {
+          "index": 7,
+          "xyz_carla": [
+            90.26142120361328,
+            186.67526245117188,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 37.56008575439451,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183503225857829,
+          "route_progress_m": 2.4399323171830565,
+          "route_lateral_m": -0.9183491416753427,
+          "is_junction": false
+        }
+      ]
+    },
+    "lead": {
+      "center": [
+        55.70090866088867,
+        187.57777404785156,
+        0.5
+      ],
+      "heading_deg": 180.02626037597656,
+      "length_m": 4.89238166809082,
+      "width_m": 1.8367133140563965,
+      "vertices": [
+        {
+          "index": 0,
+          "xyz_carla": [
+            58.15296936035156,
+            188.49725341796875,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 5.452473144531227,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183503120954415,
+          "route_progress_m": 34.54751872640145,
+          "route_lateral_m": 0.9183568289626546,
+          "is_junction": false
+        },
+        {
+          "index": 1,
+          "xyz_carla": [
+            58.15296936035156,
+            188.49725341796875,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 5.452473144531227,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183503120954415,
+          "route_progress_m": 34.54751872640145,
+          "route_lateral_m": 0.9183568289626546,
+          "is_junction": false
+        },
+        {
+          "index": 2,
+          "xyz_carla": [
+            58.15380859375,
+            186.66053771972656,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 5.452465515136696,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655813732428,
+          "route_progress_m": 34.54752028113977,
+          "route_lateral_m": -0.9183590610104153,
+          "is_junction": false
+        },
+        {
+          "index": 3,
+          "xyz_carla": [
+            58.15380859375,
+            186.66053771972656,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 5.452465515136696,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655813732428,
+          "route_progress_m": 34.54752028113977,
+          "route_lateral_m": -0.9183590610104153,
+          "is_junction": false
+        },
+        {
+          "index": 4,
+          "xyz_carla": [
+            53.26058578491211,
+            188.49501037597656,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 0.5600933837890403,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183503138438317,
+          "route_progress_m": 39.43990281603046,
+          "route_lateral_m": 0.9183533595271273,
+          "is_junction": false
+        },
+        {
+          "index": 5,
+          "xyz_carla": [
+            53.26058578491211,
+            188.49501037597656,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 0.5600933837890403,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": -0.9183503138438317,
+          "route_progress_m": 39.43990281603046,
+          "route_lateral_m": 0.9183533595271273,
+          "is_junction": false
+        },
+        {
+          "index": 6,
+          "xyz_carla": [
+            53.26142883300781,
+            186.65829467773438,
+            0.5037064552307129
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 0.560085754394509,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655813732428,
+          "route_progress_m": 39.43990055607191,
+          "route_lateral_m": -0.9183625321921854,
+          "is_junction": false
+        },
+        {
+          "index": 7,
+          "xyz_carla": [
+            53.26142883300781,
+            186.65829467773438,
+            1.9939839839935303
+          ],
+          "tuple": [
+            5,
+            1,
+            -1
+          ],
+          "s": 0.560085754394509,
+          "lane_type": "Driving",
+          "lane_width_m": 4.0,
+          "lateral_m": 0.9183655813732428,
+          "route_progress_m": 39.43990055607191,
+          "route_lateral_m": -0.9183625321921854,
+          "is_junction": false
+        }
+      ]
+    }
+  },
+  "canonical_route": {
+    "points": 59,
+    "transitions": 0,
+    "max_canonical_error_m": 0.0,
+    "actual": false,
+    "scope": "static centerline/connectivity only; body envelope separate"
+  }
+}

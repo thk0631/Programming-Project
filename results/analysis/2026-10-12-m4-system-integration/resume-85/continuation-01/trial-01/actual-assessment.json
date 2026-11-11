@@ -1,0 +1,138 @@
+{
+  "trial": "trial-01",
+  "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+  "status": "NOT_PASSED",
+  "world_id": 2780782632185908796,
+  "earliest_fault": "INTERSECTION_INITIAL_PLACEMENT_INVALID",
+  "initial_placement": [
+    {
+      "frame": 115037,
+      "passed": false,
+      "ego_margin_m": -0.6187811011655464,
+      "npc_margin_m": -0.6187762200106537
+    }
+  ],
+  "geometry": {
+    "status": "PASS",
+    "world_id": 2780782632185908796,
+    "map": "Carla/Maps/Town02",
+    "junction_id": 76,
+    "routes": [
+      {
+        "route": "ego_route",
+        "samples": 467,
+        "connected": true
+      },
+      {
+        "route": "npc_route",
+        "samples": 186,
+        "connected": true
+      }
+    ],
+    "stop_line": {
+      "road": 11,
+      "lane": -1,
+      "s": 61.34772872924807,
+      "x": 63.633506774902344,
+      "y": 236.8822021484375
+    }
+  },
+  "actor_preparation": null,
+  "weather": "NOT_VERIFIED",
+  "dds_readiness": "NOT_RUN",
+  "normal_step_count": 0,
+  "normal_consume_count": 0,
+  "normal_apply_count": 0,
+  "normal_readback_count": 0,
+  "normal_cycle_count": 0,
+  "phase_ack_count": 0,
+  "phase_event_counts": {
+    "BRAKE_AUTHORIZED": 2,
+    "LOCAL_ABORT_AUTHORITY_REVOKED": 1,
+    "BRAKE_API_RETURNED": 1,
+    "BRAKE_CONFIRMATION_FAILED": 1
+  },
+  "positive_final_throttle": 0,
+  "all_brake_api_count": 2,
+  "bootstrap_brake_decisions": 0,
+  "warning": "normal_frames/actuation CYCLE_COMPLETE include preparation brakes; only remote epoch completion is a normal driving cycle",
+  "abort_brake_ms": null,
+  "abort_brake_status": "NOT_VERIFIED",
+  "cycle_deadline_fault": false,
+  "completed_cycle_timing": "NOT_RUN",
+  "callbacks": {},
+  "saved_sensor_frames": [],
+  "rgb_signals": [],
+  "driving": null,
+  "speed20": "NOT_RUN",
+  "cruise": "NOT_RUN",
+  "risk_yield": "NOT_RUN",
+  "resume": "NOT_RUN",
+  "junction_passage": "NOT_RUN",
+  "cleanup": {
+    "runtime_exit": 1,
+    "server_exit": 0,
+    "forced": false,
+    "owned_processes_after": [],
+    "ports_after": [],
+    "worker": {
+      "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+      "pid": 537,
+      "exit_code": 0,
+      "forced_kill": false,
+      "failure": null,
+      "errors": [],
+      "cooperative_eof_requested": true,
+      "kill_reason": null,
+      "alive": false
+    },
+    "remote_core_exit": null,
+    "remote_core_status": "NOT_CREATED",
+    "context": {
+      "status": "PASS"
+    },
+    "all_new_actor_cleanup": {
+      "status": "PASS",
+      "remaining_new_actors": [],
+      "world_id": 2780782632185908796,
+      "automatic_destroy": false
+    },
+    "world": "RESTORE_VERIFIED",
+    "windows": "RESTORED_READBACK_PASS",
+    "apply_exit": 0,
+    "restore_exit": 0,
+    "holder": {
+      "HasExited": true,
+      "UTC": "2026-11-03T14:48:20.2441190+00:00",
+      "ExitCode": 0,
+      "WindowsPid": 21328
+    },
+    "wsl_immediate": {
+      "UTC": "2026-11-03T14:48:20.2938389+00:00",
+      "Command": "wsl.exe --list --verbose",
+      "State": "Running",
+      "ExitCode": 0,
+      "Text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Running         2\r\n\r\n\r\n"
+    },
+    "wsl_followup": {
+      "Command": "wsl.exe --list --verbose",
+      "ExitCode": 0,
+      "Text": "  NAME            STATE           VERSION\n\n* Ubuntu-22.04    Stopped         2\n\n",
+      "ObservedUTC": "2026-11-03T14:49:38.3298632Z"
+    }
+  },
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 321.913728487,
+      "status": "PASS",
+      "end_s": 323.427235706
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 323.740606857,
+      "status": "PASS",
+      "end_s": 325.151749158
+    }
+  ]
+}

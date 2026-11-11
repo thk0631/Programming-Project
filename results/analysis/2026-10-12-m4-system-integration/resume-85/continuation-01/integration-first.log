@@ -1,0 +1,20 @@
+test_background_and_clipping_not_vehicle_clearance (test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance) ... ok
+test_binding_and_replay_rejected (test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected) ... ok
+test_complete_body_exit_not_surface_exit (test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit) ... ok
+test_distinct_ambiguous_vehicle_not_merged (test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged) ... ok
+test_duplicate_boxes_do_not_drop_positive_support (test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support) ... ok
+test_missing_does_not_prove_exit_or_reuse_identity (test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity) ... ok
+test_real_session_codec_core_apply_readback_ack (test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack) ... FAIL
+
+======================================================================
+FAIL: test_real_session_codec_core_apply_readback_ack (test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_integration.py", line 111, in test_real_session_codec_core_apply_readback_ack
+    self.assertFalse(r.child.guard.fault.is_set(),(r.child.guard.reason,r.loop.termination.request))
+AssertionError: True is not false : ("SAFETY_ABORT:ImportError:cannot import name 'load_route' from 'autonomy.route' (C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\���α׷���������Ʈ-Codex\\Codex\\src\\autonomy\\route.py)", {'reason': "SAFETY_ABORT:ImportError:cannot import name 'load_route' from 'autonomy.route' (C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\���α׷���������Ʈ-Codex\\Codex\\src\\autonomy\\route.py)", 'clock': {'timestamp_s': 10.0, 'frame': 200}, 'follow_active_start': None, 'elapsed_follow_s': None})
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.678s
+
+FAILED (failures=1)

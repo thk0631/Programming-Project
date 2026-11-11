@@ -1,0 +1,90 @@
+--- executed/src/autonomy/adapters/scenario_approach_scene.py
++++ postactual/src/autonomy/adapters/scenario_approach_scene.py
+@@ -10,15 +10,31 @@
+   pose.set(key,str(c['actors']['hero'][field]))
+  tree.find('FileHeader').set('description','CARLA:M4Town02BoundedEgoApproach_YIELD_NO_RESTART')
+ 
+-def verify_stop_boundary(world,c):
++def verify_stop_boundary(world,c,record=None):
+  light=world.get_traffic_light_from_opendrive_id(c['ego_signal_opendrive_id'])
+- if light is None:raise RuntimeError('APPROACH_STOP_LINE_NOT_VERIFIED')
+- waypoints=[w for w in light.get_stop_waypoints() if w.road_id==8 and w.lane_id==-1]
+- positions=[base.project((w.transform.location.x,w.transform.location.y),c['ego_route'])['s_m'] for w in waypoints]
+- if not positions or any(not math.isfinite(s) or c['ego_no_go_s_m']>=s for s in positions):
+-  raise RuntimeError('APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP')
+- return dict(status='PASS',source='ACTUAL_TRAFFIC_LIGHT_STOP_WAYPOINT_API',signal_id=light.id,
+-             stop_waypoint_progress_m=positions,design_no_go_s_m=c['ego_no_go_s_m'])
++ evidence=dict(status='NOT_VERIFIED',source='ACTUAL_TRAFFIC_LIGHT_STOP_WAYPOINT_API',
++     signal_opendrive_id=c['ego_signal_opendrive_id'],design_no_go_s_m=c['ego_no_go_s_m'],
++     returned_waypoints=[],selected_road_lane=[8,-1],stop_waypoint_progress_m=[])
++ try:
++  if light is None:raise RuntimeError('APPROACH_STOP_LINE_NOT_VERIFIED')
++  evidence['signal_id']=light.id
++  for w in light.get_stop_waypoints():
++   p=w.transform.location;projection=base.project((p.x,p.y),c['ego_route'])
++   row=dict(road_id=w.road_id,lane_id=w.lane_id,s=w.s,x_m=p.x,y_m=p.y,z_m=p.z,
++            projected_progress_m=projection['s_m'],projection_distance_m=projection['distance_m'])
++   evidence['returned_waypoints'].append(row)
++   if w.road_id==8 and w.lane_id==-1:evidence['stop_waypoint_progress_m'].append(projection['s_m'])
++  positions=evidence['stop_waypoint_progress_m']
++  if not positions or any(not math.isfinite(s) or c['ego_no_go_s_m']>=s for s in positions):
++   evidence['failure_detail']='NO_ROAD8_LANE_MINUS1_WAYPOINT' if not positions else 'DESIGN_NOT_STRICTLY_UPSTREAM_OR_NONFINITE'
++   raise RuntimeError('APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP')
++  evidence['status']='PASS'
++ except Exception as exc:
++  evidence.update(status='FAIL',error=type(exc).__name__+':'+str(exc))
++  if record is not None:record(evidence)
++  raise
++ if record is not None:record(evidence)
++ return evidence
+ 
+ def record(clock,world,ego,target,ego_state,target_state,c):
+  r=base.record(clock,world,ego,target,ego_state,target_state,c)
+--- executed/src/autonomy/adapters/scenario_runtime.py
++++ postactual/src/autonomy/adapters/scenario_runtime.py
+@@ -522,7 +522,10 @@
+                 topology=verify_topology(self.world,carla_api,load(self.root))
+                 if self.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1':
+                     from .scenario_approach_scene import verify_stop_boundary
+-                    topology['ego_stop_boundary']=verify_stop_boundary(self.world,load(self.root))
++                    write('intersection-topology-before-stop-gate.json',topology)
++                    topology['ego_stop_boundary']=self.lifecycle.call('R83_STOP_BOUNDARY_READBACK',
++                        lambda:verify_stop_boundary(self.world,load(self.root),
++                            record=lambda proof:write('ego-stop-boundary-actual.json',proof)))
+                 write('intersection-topology-actual.json',topology)
+             self.runtime_parser=True
+             def on_spawn(actor):
+--- executed/tests/test_scenario_approach.py
++++ postactual/tests/test_scenario_approach.py
+@@ -90,9 +90,30 @@
+   self.assertEqual(b,p.read_bytes())
+  def test_actual_stop_waypoint_missing_or_downstream_design_block(self):
+   c=load(ROOT);r=c['ego_route']
+-  for pts in ([],[NS(road_id=8,lane_id=-1,transform=NS(location=NS(x=r[0]['x'],y=r[0]['y']))) ]):
++  for pts in ([],[NS(road_id=8,lane_id=-1,s=r[0]['s'],transform=NS(location=NS(x=r[0]['x'],y=r[0]['y'],z=0.))) ]):
+    w=NS(get_traffic_light_from_opendrive_id=lambda i:NS(id=4,get_stop_waypoints=lambda:pts))
+    with self.assertRaises(RuntimeError):scene.verify_stop_boundary(w,c)
++ def test_postactual_stop_gate_logs_empty_vs_wrong_boundary_without_relaxation(self):
++  from autonomy.adapters.scenario_lifecycle import LifecycleJournal
++  c=load(ROOT);r=c['ego_route']
++  for points,reason in (([],'NO_ROAD8_LANE_MINUS1_WAYPOINT'),
++      ([NS(road_id=8,lane_id=-1,s=r[0]['s'],transform=NS(location=NS(x=r[0]['x'],y=r[0]['y'],z=0.)))],'DESIGN_NOT_STRICTLY_UPSTREAM_OR_NONFINITE')):
++   with tempfile.TemporaryDirectory() as tmp:
++    journal=LifecycleJournal(tmp);proofs=[]
++    world=NS(get_traffic_light_from_opendrive_id=lambda i:NS(id=4,get_stop_waypoints=lambda:points))
++    with self.assertRaisesRegex(RuntimeError,'APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM'):
++     journal.call('R83_STOP_BOUNDARY_READBACK',lambda:scene.verify_stop_boundary(world,c,record=proofs.append))
++    self.assertEqual(1,len(proofs));self.assertEqual(reason,proofs[0]['failure_detail'])
++    self.assertEqual(len(points),len(proofs[0]['returned_waypoints']))
++    events=[json.loads(s) for s in journal.path.read_text().splitlines()]
++    self.assertEqual(['STARTED','FAILED'],[v['state'] for v in events])
++ def test_postactual_stop_gate_retains_pass_and_logs_original_geometry(self):
++  c=load(ROOT);p=next(p for p in c['ego_route'] if p['road_id']==8 and p['y']<202.)
++  point=NS(road_id=8,lane_id=-1,s=p['s'],transform=NS(location=NS(x=p['x'],y=p['y'],z=p['z'])))
++  proofs=[];w=NS(get_traffic_light_from_opendrive_id=lambda i:NS(id=4,get_stop_waypoints=lambda:[point]))
++  v=scene.verify_stop_boundary(w,c,record=proofs.append)
++  self.assertEqual('PASS',v['status']);self.assertEqual([v],proofs)
++  self.assertGreater(v['stop_waypoint_progress_m'][0],c['ego_no_go_s_m'])
+  def test_independent_red_signal_boundary_and_speed_veto(self):
+   c=load(ROOT)
+   row=dict(footprint_gap_m=12.,target_speed_mps=2.,ego_speed_mps=.6,timestamp_s=1.,

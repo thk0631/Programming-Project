@@ -1,0 +1,151 @@
+{
+  "timestamp_utc": "2026-11-05T15:51:02.429067+00:00",
+  "git_head": "e905c75dc44f44325c549273e84308286c946217",
+  "documents": {
+    "CHATGPT_HANDOFF_V2.md": {
+      "prior_sha256": "9152c9866f2faf64596df332684a88cd6b8fd3efcb0d56eb5cb37e9f664eaf90",
+      "after_sha256": "3a35a1eecde257c51559fc77a9606367b048d83aa4c5da3f7ff703e9f557590f",
+      "prior_body_byte_preserved": true,
+      "mode": "prepend"
+    },
+    "STATUS.md": {
+      "prior_sha256": "2364bb9a9e679a72e4879e20961db99abde9d61d23a9bb79bae589ddd23e3996",
+      "after_sha256": "d2247ea332d9c6fbe1b91c473fc907a65e57d9a42d5dd05710ddd277e6cd9350",
+      "prior_body_byte_preserved": true,
+      "mode": "prepend"
+    },
+    "NEXT_ACTIONS.md": {
+      "prior_sha256": "acdc2484ee5b341b88e49d1756b2a8449af4451f7de3ac5cd28593c5a59f3e8f",
+      "after_sha256": "0472d1a6edc8896e611c663dc2e6fc3a1560539f0312f1cc00b5ed89290aed2a",
+      "prior_body_byte_preserved": true,
+      "mode": "prepend"
+    },
+    "PROJECT.md": {
+      "prior_sha256": "10ee70f0916340fd64a5338c4fba92c8dc6457ce2df5bd9833072101021dacad",
+      "after_sha256": "d70a19a8238cbf3a0d00e7ca9b086293db0d7041cd0ebc8f923136d83e573e3e",
+      "prior_body_byte_preserved": true,
+      "mode": "prepend"
+    },
+    "docs/NOV2026_DELIVERY_PLAN.md": {
+      "prior_sha256": "df37d126894ac6bb07c239a97708182ff897484b0436bde13b045ed117833c45",
+      "after_sha256": "6ab41ec516a3ef199c2a3c11e916671a62683876dedb59cfc3ce77742769222e",
+      "prior_body_byte_preserved": true,
+      "mode": "prepend"
+    },
+    "docs/M4_SYSTEM_INTEGRATION_2026-10-12.md": {
+      "prior_sha256": "823c9e8df107e5c20b75081f95a82bdf6d351e2b25e85c90121087e9582d524a",
+      "after_sha256": "6dfb511cda36805bddff8300edcd58707ef05febfc0c63dae902285b91737395",
+      "prior_body_byte_preserved": true,
+      "mode": "prepend"
+    },
+    "docs/DEVELOPMENT_LOG.md": {
+      "prior_sha256": "6d3c79404c13e18d4b7f7883f10bc5e1b5af96c7382c4533aaacbee323832085",
+      "after_sha256": "d4bbbd9a800af54a44964081f50f3e1cce4a2d1b5fa707905a95b17f4dbccbf6",
+      "prior_body_byte_preserved": true,
+      "mode": "append"
+    },
+    "docs/DECISIONS.md": {
+      "prior_sha256": "3e54cd66da27b05617bb5c5f82994396b7975828468d8c57691165afc21fdcf8",
+      "after_sha256": "2348367370c8b843ec7c59bd45f8ac4bd139b98cdd6a2f3fe0e94d49974f25fb",
+      "prior_body_byte_preserved": true,
+      "mode": "append"
+    },
+    "docs/DEVELOPMENT_WORKFLOW_NOV2026.md": {
+      "prior_sha256": "8ca87f1389ade660a93d4a001fdb9ccf61401e66ff5fdd9dc670d774be193c7e",
+      "after_sha256": "a3db169e0c0abff047864b6c7d7bc493de4c61a28c8cbeaaff9cc5179a173060",
+      "prior_body_byte_preserved": true,
+      "mode": "prepend"
+    }
+  },
+  "source_manifest_matches": true,
+  "operating_changes": {
+    "config/scenarios/m4_intersection_driving.json": {
+      "before": "c7a53e48499f923b2ed94dce39aa798784c19951ef84efb23da511213a642388",
+      "after": "131054bb134cdd843cb067a1b67918767000fdd0130f91e5207a7630151a36e2"
+    },
+    "src/autonomy/adapters/intersection_path_observations.py": {
+      "before": "699a41bc1c2e50aefb013631b471e4828fc8ecc50a9e790a55738414634ac8c6",
+      "after": "1548f201eaf985e305a942cb703bdae06b266783509545c9082b4ddc6b4e58aa"
+    },
+    "src/autonomy/adapters/scenario_sensors.py": {
+      "before": "2ca8b1937814477452c57d59f447c17ad1ac5c8d0d9af3cca78a2a03a450e37e",
+      "after": "5a0754e63a411e560be709035dadf01d23087e61d99083c59371f3656bc245b0"
+    },
+    "src/autonomy/scenario_driving.py": {
+      "before": "ff13f002c76c2803851d0e0a81f8f45e4afb2e6b48c4944e3d9c721de060beaa",
+      "after": "61acbe26431488ace681ece889c24fa473801b88662852ea4bef801005d946df"
+    }
+  },
+  "old_references": {
+    "CHATGPT_HANDOFF.md": {
+      "bytes": 519340,
+      "sha256": "fc18118726a656bd3100cb5d3694be8b72ca5ba8fceceba1870f64bc0a0fde94",
+      "scope": "read-only reference, not duplicated or rewritten"
+    },
+    "results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-02/assessment.json": {
+      "bytes": 20868,
+      "sha256": "2d1e7254b96a1790d6a58018c087e125bcb52f41f4564a45ffbf479729919f02",
+      "scope": "read-only reference, not duplicated or rewritten"
+    },
+    "results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-03/replay-result.json": {
+      "bytes": 26669,
+      "sha256": "d08c7a330b2ffaa8785efed044d276caf20bd1a66c851955f5d907c4ec865023",
+      "scope": "read-only reference, not duplicated or rewritten"
+    },
+    "results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-04/distance-profile.json": {
+      "bytes": 217150,
+      "sha256": "134ebd3d4a829974f625dbcb82afe7c659ddccb38d98d2ba8cc7f96d28be76ec",
+      "scope": "read-only reference, not duplicated or rewritten"
+    },
+    "results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-05/baseline.json": {
+      "bytes": 39358,
+      "sha256": "d5c67bf23548492f1dcc55ef5f0aa02644f78ec666ba71ae92b32b2fad190fdb",
+      "scope": "read-only reference, not duplicated or rewritten"
+    },
+    "results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-05/README.md": {
+      "bytes": 7825,
+      "sha256": "5fb81aa24256ade46d4509468e61867216d6488013bea1375c2ccf9124c77fe2",
+      "scope": "read-only reference, not duplicated or rewritten"
+    },
+    "results/m4/m4sr-live3-b350938b39074e1b9993b04701de7d69/live3-peer-events.json": {
+      "bytes": 4346914,
+      "sha256": "f9b8648910db6ce6c9cadb96f81aeb32f0f9fdcb5a9e0ac6f91f94cc5f75d2da",
+      "scope": "preserved actual c02; not new actual"
+    },
+    "results/m4/m4sr-live3-b350938b39074e1b9993b04701de7d69/sensors/front-observations.jsonl": {
+      "bytes": 49252582,
+      "sha256": "b5d37f4937d275c52eab189d078e07c4b52dd1d5308fcd06a54852e276e32843",
+      "scope": "preserved actual c02; not new actual"
+    },
+    "results/m4/m4sr-live3-b350938b39074e1b9993b04701de7d69/sensors/depth-calibration-verified.json": {
+      "bytes": 2838,
+      "sha256": "c9a7f365f193f0c862f4a99a2cdf2d591c108c5d018e6038c7157c9dbfa25886",
+      "scope": "preserved actual c02; not new actual"
+    },
+    "results/m4/m4sr-live3-b350938b39074e1b9993b04701de7d69/sensors/depth-pose-readbacks.jsonl": {
+      "bytes": 1011765,
+      "sha256": "f0201a0d655038eebc7df34cfcf52928ef0f5a44885fb6facdcba8b5a2dc59e9",
+      "scope": "preserved actual c02; not new actual"
+    },
+    "saved_actual_frame_117090": {
+      "sha256": "c4835986f81c184f4d28954556b29a85020b6b209236d9ed297f5378eb40a7ed",
+      "verified_by": "verify_depth.py original raw bytes before replay"
+    },
+    "saved_actual_frame_117091": {
+      "sha256": "c4835986f81c184f4d28954556b29a85020b6b209236d9ed297f5378eb40a7ed",
+      "verified_by": "verify_depth.py original raw bytes before replay"
+    },
+    "saved_actual_frame_117092": {
+      "sha256": "c4835986f81c184f4d28954556b29a85020b6b209236d9ed297f5378eb40a7ed",
+      "verified_by": "verify_depth.py original raw bytes before replay"
+    }
+  },
+  "actual_attempts": 0,
+  "new_run_id": false,
+  "execution_receipts_created": false,
+  "git_mutations": false,
+  "global_system_changes": false,
+  "old_evidence_writes_by_this_task": false,
+  "old_full_evidence_tree_rehashed": false,
+  "limitations": "Reference hashes are current verification; not an independent whole-disk before/after proof."
+}

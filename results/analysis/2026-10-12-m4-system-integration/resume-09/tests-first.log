@@ -20,10 +20,10 @@ test_wrong_map_blocks_before_official_settings_tick_or_actor_calls (test_session
 ERROR: test_wrong_map_blocks_before_official_settings_tick_or_actor_calls (test_session_identity.IdentityTests.test_wrong_map_blocks_before_official_settings_tick_or_actor_calls)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_session_identity.py", line 113, in test_wrong_map_blocks_before_official_settings_tick_or_actor_calls
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_session_identity.py", line 113, in test_wrong_map_blocks_before_official_settings_tick_or_actor_calls
     wrapper=runner_type(Base,None,None,NS(__file__='synthetic'))(NS(),ROOT,ROOT,{'run_id':'synthetic'},None)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 189, in __init__
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 189, in __init__
     if self.manager:
        ^^^^^^^^^^^^
 AttributeError: 'IntegratedRunner' object has no attribute 'manager'

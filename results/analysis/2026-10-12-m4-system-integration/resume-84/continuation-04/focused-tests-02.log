@@ -1,0 +1,30 @@
+test_complete_missing_depth_rejects_and_latches_after_three_new_frames (test_scenario_local_restart.MeasuredGroundTests.test_complete_missing_depth_rejects_and_latches_after_three_new_frames) ... ok
+test_high_flat_surface_cannot_replace_ground (test_scenario_local_restart.MeasuredGroundTests.test_high_flat_surface_cannot_replace_ground) ... ok
+test_measured_height_and_tilt_not_world_zero (test_scenario_local_restart.MeasuredGroundTests.test_measured_height_and_tilt_not_world_zero) ... ERROR
+test_mismatched_frame_and_calibration_never_fabricated (test_scenario_local_restart.MeasuredGroundTests.test_mismatched_frame_and_calibration_never_fabricated) ... ok
+test_obstacle_occlusion_invalid_maxrange_never_clear (test_scenario_local_restart.MeasuredGroundTests.test_obstacle_occlusion_invalid_maxrange_never_clear) ... ok
+test_packed_bytes_units_edges_and_rotation (test_scenario_local_restart.MeasuredGroundTests.test_packed_bytes_units_edges_and_rotation) ... ok
+test_required_volume_corners_and_footprint_are_visible_in_candidate (test_scenario_local_restart.MeasuredGroundTests.test_required_volume_corners_and_footprint_are_visible_in_candidate) ... ok
+test_risk_before_calibration_cannot_skip_acquire_or_release (test_scenario_local_restart.MeasuredGroundTests.test_risk_before_calibration_cannot_skip_acquire_or_release) ... ok
+test_unstable_models_have_bounded_acquisition (test_scenario_local_restart.MeasuredGroundTests.test_unstable_models_have_bounded_acquisition) ... ok
+test_depth_lease_readback_ownership_close_and_late_callback (test_scenario_local_restart.RuntimeTests.test_depth_lease_readback_ownership_close_and_late_callback) ... ok
+
+======================================================================
+ERROR: test_measured_height_and_tilt_not_world_zero (test_scenario_local_restart.MeasuredGroundTests.test_measured_height_and_tilt_not_world_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 128, in test_measured_height_and_tilt_not_world_zero
+    for frame in (20,21,22):p,d=self.obs(self.plane(.02,.01),frame)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 47, in obs
+    return self.p.observe(image,rgb,radar,e,q.clock,signal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\restart_depth.py", line 185, in observe
+    if self.rejected:raise RuntimeError('DEPTH_CALIBRATION_REJECTED:'+metrics['model']['reason'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: DEPTH_CALIBRATION_REJECTED:INSUFFICIENT_LOW_SUPPORT
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.889s
+
+FAILED (errors=1)

@@ -1,0 +1,306 @@
+--- before/src/autonomy/adapters/scenario_crossing_scene.py
++++ execution/src/autonomy/adapters/scenario_crossing_scene.py
+@@ -11,6 +11,7 @@
+ import xml.etree.ElementTree as ET
+ 
+ CONFIG='config/scenarios/m4_moving_crossing.json'
++TARGET_CONTROLLER='srunner.scenariomanager.actorcontrols.vehicle_longitudinal_control'
+ 
+ 
+ def load(root):
+@@ -33,7 +34,20 @@
+     pose=private.find('.//WorldPosition')
+     for key,field in (('x','carla_x_m'),('y','carla_y_m'),('h','carla_yaw_rad')):pose.set(key,str(c[field]))
+     if private.find('.//AbsoluteTargetSpeed').get('value')!='0':raise ValueError('TARGET_MUST_START_STOPPED')
++    # Default NpcVehicleControl creates a road-following LocalPlanner, which is
++    # not this perpendicular, straight crossing. SR owns this explicit official
++    # longitudinal controller; project perception/control never drives target.
++    if private.find('.//ControllerAction') is not None:raise ValueError('DUPLICATE_TARGET_CONTROLLER')
++    controller_action=ET.SubElement(ET.SubElement(private,'PrivateAction'),'ControllerAction')
++    controller=ET.SubElement(ET.SubElement(controller_action,'AssignControllerAction'),
++                             'Controller',name='CrossingStraightControl')
++    ET.SubElement(ET.SubElement(controller,'Properties'),'Property',name='module',value=TARGET_CONTROLLER)
++    overrides=ET.SubElement(controller_action,'OverrideControllerValueAction')
++    for name,field in (('Throttle','value'),('Brake','value'),('Clutch','value'),
++                       ('ParkingBrake','value'),('SteeringWheel','value'),('Gear','number')):
++        ET.SubElement(overrides,name,**{field:'0','active':'false'})
+     event=tree.find('.//Story/Act/ManeuverGroup/Maneuver/Event')
++    event.set('name','CrossingMotion');event.find('Action').set('name','CrossingSpeed1mps')
+     action=event.find('.//SpeedAction')
+     action.find('SpeedActionDynamics').set('value','10000')
+     action.find('SpeedActionTarget/AbsoluteTargetSpeed').set('value',str(c['target_speed_mps']))
+@@ -85,7 +99,47 @@
+     distinct={r['frame']:r for r in rows};ordered=[distinct[k] for k in sorted(distinct)]
+     displacement=math.dist(ordered[0]['target_xyz_m'][:2],ordered[-1]['target_xyz_m'][:2]) if ordered else 0.
+     maximum=max((r['target_speed_mps'] for r in ordered),default=0.)
++    first_motion=next((r for r in ordered if math.dist(ordered[0]['target_xyz_m'][:2],r['target_xyz_m'][:2])
++                       >=c['minimum_evaluation_displacement_m']),None) if ordered else None
+     return dict(status='PASS' if len(ordered)>=3 and displacement>=c['minimum_evaluation_displacement_m']
+         and maximum>0 and all(not safety_errors(r,c) for r in ordered) else 'NOT_PASSED',
+         samples=ordered,displacement_m=displacement,max_target_speed_mps=maximum,
++        first_motion_frame=first_motion['frame'] if first_motion else None,
++        first_motion_timestamp_s=first_motion['timestamp_s'] if first_motion else None,
+         role='INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY')
++
++
++def record_sr_motion(runner,provider,trees):
++    """Read actual SR tree/controller after its tick; no tick or command writer.
++
++    Only environment/evaluation evidence. Never sent to sensor packets or DDS.
++    """
++    world=runner.world;snapshot=world.get_snapshot()
++    registry=getattr(trees.blackboard.Blackboard(),'ActorsWithController',{})
++    targets=[a for a in runner.manager.other_actors if a.attributes.get('role_name')=='lead']
++    if len(targets)!=1:raise RuntimeError('CROSSING_TARGET_OWNER_NOT_UNIQUE')
++    actor=targets[0];wrapper=registry.get(actor.id);control=getattr(wrapper,'control_instance',None)
++    if control is not None and (type(control).__module__!=TARGET_CONTROLLER
++                              or getattr(control,'_actor',None).id!=actor.id):
++        raise RuntimeError('CROSSING_TARGET_CONTROLLER_OWNER_MISMATCH')
++    nodes=[]
++    for node in runner.manager.scenario_tree.iterate():
++        kind=type(node).__name__
++        if kind in ('CheckParameter','ChangeActorTargetSpeed','UpdateAllActorControls') or 'Crossing' in node.name:
++            target=getattr(node,'_actor',None)
++            nodes.append(dict(name=node.name,kind=kind,status=str(node.status),
++                actor_id=getattr(target,'id',None),parameter=getattr(node,'_parameter_ref',None),
++                target_speed_mps=getattr(node,'_target_speed',None),action_start_s=getattr(node,'_start_time',None)))
++    applied=actor.get_control();state=snapshot.find(actor.id)
++    velocity=state.get_velocity() if state else actor.get_velocity()
++    runner.lifecycle.record('SR_CROSSING_AFTER_TREE','OBSERVED',frame=snapshot.frame,
++        simulation_time_s=snapshot.timestamp.elapsed_seconds,world_id=world.id,actor_id=actor.id,
++        registry_owner=type(wrapper).__name__ if wrapper else None,
++        controller_module=type(control).__module__ if control else None,
++        target_speed_mps=getattr(control,'_target_speed',None),
++        last_speed_action_s=wrapper.get_last_longitudinal_command() if wrapper else None,
++        release_value=provider.get_osc_global_param_value('projectCrossingMove'),nodes=nodes,
++        actual_target_control={k:getattr(applied,k) for k in
++            ('throttle','brake','steer','hand_brake','reverse','manual_gear_shift','gear')},
++        velocity_world_mps=[velocity.x,velocity.y,velocity.z],
++        role='SR_ENVIRONMENT_ACTION_AND_INDEPENDENT_EVALUATION_ONLY')
+--- before/src/autonomy/adapters/scenario_runtime.py
++++ execution/src/autonomy/adapters/scenario_runtime.py
+@@ -446,6 +446,21 @@
+                 raise ValueError('M4_INITIAL_MAP_FORBIDS_SR_RELOAD')
+             super().__init__(args)
+             if self.manager:
++                if approval.get('phase_brake_profile')=='moving_crossing_stop_v1':
++                    official_load=self.manager.load_scenario
++                    def load_with_crossing_trace(*a,**kw):
++                        result=official_load(*a,**kw)
++                        tree=self.manager.scenario_tree;official_tick=tree.tick_once
++                        def tick_with_crossing_trace():
++                            result=official_tick()
++                            from .scenario_crossing_scene import record_sr_motion
++                            record_sr_motion(self,provider,py_trees)
++                            return result
++                        tree.tick_once=tick_with_crossing_trace
++                        self.lifecycle.record('SR_CROSSING_TREE_BOUND','OBSERVED',
++                            owner='ScenarioRunner',tree=tree.name,extra_ticks=0)
++                        return result
++                    self.manager.load_scenario=load_with_crossing_trace
+                 official_manager_cleanup=self.manager.cleanup
+                 def cleanup_manager_once():
+                     if self._manager_cleanup_started:return
+@@ -824,7 +839,10 @@
+                                 runner.boundary.normal_requests!=runner.boundary.normal_confirmations or
+                                 runner.boundary.abort_reason or not runner.boundary.preparation.ready):
+                             result['errors'].append('CONFLICT_STOP_EVIDENCE_NOT_COMPLETE')
+-                        if runner.boundary.moving_crossing:result['crossing_motion']=runner.boundary.crossing_motion_summary()
++                        if runner.boundary.moving_crossing:
++                            result['crossing_motion']=runner.boundary.crossing_motion_summary()
++                            if result['crossing_motion']['status']!='PASS':
++                                result['errors'].append('CROSSING_ACTUAL_MOTION_NOT_CONFIRMED')
+                         result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
+                     elif runner.brake_only:
+                         result['actual_driving']='NOT_RUN'
+--- before/src/autonomy/adapters/scenario_session.py
++++ execution/src/autonomy/adapters/scenario_session.py
+@@ -157,7 +157,8 @@
+         self.lease=None;self.boundary=None;self.closed=False;self.last_clock=None;self.last_command=None
+         self.normal_start=None
+         self.termination=(ConflictStopTermination(session.follow_complete,self._termination_record,session.phase_contract,
+-            require_continuity=session.moving_crossing)
++            require_continuity=session.moving_crossing,
++            motion_evaluation=(lambda:self.boundary.crossing_motion_summary()) if session.moving_crossing else None)
+             if session.conflict_stop else BrakeDiagnosticTermination(session.follow_complete,self._termination_record,
+                               session.phase_contract) if session.phase_brake_only else
+             FollowTermination(session.follow_complete,self._termination_record)
+--- before/src/autonomy/adapters/scenario_termination.py
++++ execution/src/autonomy/adapters/scenario_termination.py
+@@ -93,10 +93,11 @@
+ 
+ class ConflictStopTermination(FollowTermination):
+     """Three distinct new RISK measurements after END/readback, at most 20 calls."""
+-    def __init__(self,stop_scenario,record,phase,*,require_continuity=False):
++    def __init__(self,stop_scenario,record,phase,*,require_continuity=False,motion_evaluation=None):
+         super().__init__(stop_scenario,record)
+         self.phase=phase;self.proposals={};self.confirmed={}
+         self.require_continuity=require_continuity;self.max_requests=40 if require_continuity else 20
++        self.motion_evaluation=motion_evaluation;self.motion_result=None
+ 
+     def proposed(self,detail):
+         c=detail['conflict_constraint']
+@@ -113,7 +114,19 @@
+         constrained=any(v['status']=='RISK' and v['base_target']['speed_mps']>0 for v in self.confirmed.values())
+         from ..scenario_continuity import verified_risk_links
+         continuous=not self.require_continuity or len(verified_risk_links(self.confirmed.values()))>=2
+-        if len(fresh)>=3 and constrained and continuous:return 'CONFLICT_STOP_COMPLETE'
++        moving_ok=True
++        if self.require_continuity:
++            # GT may only veto early test completion; never authorizes a control
++            # command or manufactures sensor risk/continuity/free-space evidence.
++            self.motion_result=self.motion_evaluation() if callable(self.motion_evaluation) else None
++            m=self.motion_result or {};first=m.get('first_motion_frame');time_s=m.get('first_motion_timestamp_s')
++            after=[r for r in self.confirmed.values() if type(first) is int and r['measurement_frame']>=first]
++            after_fresh={r['measurement_frame'] for r in after if r['status']=='RISK'
++                         and r['new_measurement'] and not r['reused']}
++            moving_ok=(m.get('status')=='PASS' and type(time_s) in (int,float)
++                       and clock.timestamp_s-time_s>=.3 and len(after_fresh)>=3
++                       and len(verified_risk_links(after))>=2)
++        if len(fresh)>=3 and constrained and continuous and moving_ok:return 'CONFLICT_STOP_COMPLETE'
+         if len(completed)>=self.max_requests:return 'CONFLICT_EVIDENCE_LIMIT_NOT_MET'
+         return None
+ 
+@@ -126,6 +139,7 @@
+         self.result={**self.request,'brake_confirmed':brake_confirmed,'error':error,
+             'status':'CONFLICT_STOP_COMPLETE' if ok else 'NOT_PASSED',
+             'confirmed_constraints':self.confirmed,'follow':'NOT_RUN',
++            **({'independent_motion_evaluation':self.motion_result} if self.require_continuity else {}),
+             'meaning':('Moving surface tentative association to remote stop; no clearance or avoidance' if self.require_continuity
+                        else 'Stopped surface RISK to remote stop only; no clearance or moving avoidance')}
+         try:self.record({'event':'CONFLICT_STOP_TERMINATED',**self.result})
+--- before/tests/test_scenario_crossing_recovery.py
++++ execution/tests/test_scenario_crossing_recovery.py
+@@ -163,12 +163,21 @@
+             live.LivePathTests.setUp(self)
+             try:
+                 r=self.r
+-                for _ in range(5):
++                # R81: sensor-only completion is insufficient. Independent
++                # synthetic motion may gate termination, never the DDS input.
++                origin=r.now()
++                r.boundary.crossing_motion_summary=lambda:dict(status='PASS',
++                    first_motion_frame=origin.frame,first_motion_timestamp_s=origin.timestamp_s)
++                count=0
++                while r.loop.termination.decision(r.now()) is None:
++                    self.assertLess(count,40)
+                     c=r.loop.step();self.assertEqual((0,1),(c.throttle,c.brake));r.world.tick();r.boundary.confirm_previous(r.now())
++                    count+=1
+                 result=r.finish_brake();self.assertEqual('CONFLICT_STOP_COMPLETE',result['status'])
+-                self.assertEqual((5,5,15),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
++                self.assertGreaterEqual(count,6)
++                self.assertEqual((count,count,count*3),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
+                 self.assertEqual(r.peer.tracker.consumed,r.core.service.endpoint.step_counts)
+-                self.assertEqual(2,len(verified_risk_links(result['confirmed_constraints'].values())))
++                self.assertGreaterEqual(len(verified_risk_links(result['confirmed_constraints'].values())),2)
+                 self.assertEqual(1,len(moves));self.assertTrue(all(c.throttle==0 and c.brake==1 for c in r.raw.ego.commands))
+             finally:live.LivePathTests.tearDown(self)
+ 
+--- before/tests/test_scenario_crossing_motion.py
++++ execution/tests/test_scenario_crossing_motion.py
+@@ -0,0 +1,105 @@
++"""R81 official action/control and independent motion completion. No CARLA RPC."""
++import ast
++import math
++import operator
++from pathlib import Path
++from types import SimpleNamespace as NS
++import unittest
++from unittest.mock import patch
++from autonomy.adapters import scenario_crossing_scene as scene
++from autonomy.adapters.scenario_termination import ConflictStopTermination
++from autonomy.sensor_contract import SimulationClock
++
++ROOT=Path(__file__).resolve().parents[1]
++SR=ROOT/'results/dependencies/scenario_runner-v0.9.16/srunner'
++
++
++def official_class(file,name,env):
++    parsed=ast.parse((SR/file).read_text(encoding='utf8'))
++    cls=next(n for n in parsed.body if isinstance(n,ast.ClassDef) and n.name==name)
++    exec(compile(ast.Module(body=[cls],type_ignores=[]),str(SR/file),'exec'),env)
++    return env[name]
++
++
++class MotionTests(unittest.TestCase):
++    def test_official_speed_action_reaches_explicit_controller(self):
++        # Execute the pinned official class bodies, not an invented speed writer.
++        status=NS(RUNNING='RUNNING',SUCCESS='SUCCESS',FAILURE='FAILURE')
++        registry={};bb=NS(ActorsWithController=registry)
++        env={'math':math,'operator':operator,'py_trees':NS(blackboard=NS(Blackboard=lambda:bb),common=NS(Status=status))}
++        basic=official_class('scenariomanager/actorcontrols/basic_control.py','BasicControl',env)
++        env['BasicControl']=basic
++        cls=official_class('scenariomanager/actorcontrols/vehicle_longitudinal_control.py','VehicleLongitudinalControl',env)
++        applied=[];control=NS(throttle=0.,brake=0.,steer=0.,reverse=False)
++        actor=NS(id=7,is_alive=True,get_control=lambda:control,get_velocity=lambda:NS(x=0.,y=0.),
++                 apply_control=lambda c:applied.append(dict(vars(c))))
++        instance=cls(actor);instance.run_step();self.assertEqual(0,applied[-1]['throttle'])
++        wrapper=NS(update_target_speed=lambda speed,start_time=None:instance.update_target_speed(speed))
++        registry[actor.id]=wrapper
++        class Atomic:
++            def __init__(self,name,actor):self.logger=NS(debug=lambda *a:None);self._actor=actor
++            def initialise(self):pass
++        env.update(AtomicBehavior=Atomic,GameTime=NS(get_time=lambda:1.),
++                   CarlaDataProvider=NS(get_location=lambda a:NS(x=123.14,y=108.5)))
++        action=official_class('scenariomanager/scenarioatomics/atomic_behaviors.py','ChangeActorTargetSpeed',env)(actor,1.,duration=10000)
++        action.initialise();instance.run_step()
++        self.assertEqual(1.,instance._target_speed)
++        self.assertEqual((1.,0.,0.),(applied[-1]['throttle'],applied[-1]['brake'],applied[-1]['steer']))
++        self.assertNotIn('_local_planner',vars(instance))
++
++    def make_termination(self,motion):
++        p=NS(epoch=0,events=[]);t=ConflictStopTermination(lambda:None,lambda x:None,p,
++             require_continuity=True,motion_evaluation=lambda:motion)
++        for i in range(1,7):
++            p.epoch=i;p.events.append({'event':'CYCLE_COMPLETE','epoch':i})
++            t.proposed({'conflict_constraint':dict(status='RISK',measurement_frame=i,new_measurement=True,
++                reused=False,base_target={'speed_mps':1.},continuity={
++                'verification':'VERIFIED_FROM_PREVIOUS_RECEIVED_SENSOR_FRAME','links':[
++                dict(status='TENTATIVE_SENSOR_ASSOCIATION',feature='crossing',previous_frame=i-1,
++                     previous_measurement_id=str(i-1),measurement_id=str(i))]})})
++        return p,t
++
++    def test_stationary_risk_links_cannot_complete(self):
++        p,t=self.make_termination(dict(status='NOT_PASSED',first_motion_frame=None,first_motion_timestamp_s=None))
++        self.assertIsNone(t.decision(SimulationClock(1.,6)))
++        p.events=[dict(event='CYCLE_COMPLETE',epoch=i) for i in range(1,41)]
++        self.assertEqual('CONFLICT_EVIDENCE_LIMIT_NOT_MET',t.decision(SimulationClock(2.,40)))
++
++    def test_movement_and_after_motion_risks_required(self):
++        motion=dict(status='PASS',first_motion_frame=5,first_motion_timestamp_s=.5)
++        _,t=self.make_termination(motion)
++        self.assertIsNone(t.decision(SimulationClock(1.,6)))  # only two after motion
++        motion.update(first_motion_frame=3)
++        self.assertIsNone(t.decision(SimulationClock(.6,6)))  # observation too short
++        self.assertEqual('CONFLICT_STOP_COMPLETE',t.decision(SimulationClock(1.,6)))
++
++    def test_missing_motion_evidence_fail_closed(self):
++        _,t=self.make_termination(None)
++        self.assertIsNone(t.decision(SimulationClock(1.,6)))
++
++    def test_vertical_settling_not_motion(self):
++        c=scene.load(ROOT);rows=[dict(frame=i,timestamp_s=i*.05,target_xyz_m=[123.14,108.5,i*.001],
++             target_yaw_deg=-90.,target_speed_mps=.003,ego_speed_mps=0.,target_inside_road=True) for i in range(5)]
++        report=scene.summary(rows,c)
++        self.assertEqual('NOT_PASSED',report['status']);self.assertIsNone(report['first_motion_frame'])
++
++    def test_actual_tree_target_controller_evidence_readonly(self):
++        calls=[];actor=NS(id=7,attributes={'role_name':'lead'},get_control=lambda:NS(
++            throttle=1.,brake=0.,steer=0.,hand_brake=False,reverse=False,manual_gear_shift=False,gear=1))
++        kind=type('VehicleLongitudinalControl',(),{'__module__':scene.TARGET_CONTROLLER})
++        control=kind();control._actor=actor;control._target_speed=1.
++        state=NS(get_velocity=lambda:NS(x=0.,y=-.2,z=0.))
++        snapshot=NS(frame=22,timestamp=NS(elapsed_seconds=1.1),find=lambda i:state)
++        tree=NS(iterate=lambda:[])
++        runner=NS(world=NS(id=3,get_snapshot=lambda:snapshot),manager=NS(other_actors=[actor],scenario_tree=tree),
++                  lifecycle=NS(record=lambda *a,**kw:calls.append(kw)))
++        wrapper=NS(control_instance=control,get_last_longitudinal_command=lambda:1.)
++        trees=NS(blackboard=NS(Blackboard=lambda:NS(ActorsWithController={7:wrapper})))
++        scene.record_sr_motion(runner,NS(get_osc_global_param_value=lambda k:1),trees)
++        self.assertEqual((7,1.),(calls[0]['actor_id'],calls[0]['actual_target_control']['throttle']))
++        wrapper.control_instance=NS(_actor=actor)
++        with self.assertRaisesRegex(RuntimeError,'OWNER_MISMATCH'):
++            scene.record_sr_motion(runner,NS(),trees)
++
++
++if __name__=='__main__':unittest.main()

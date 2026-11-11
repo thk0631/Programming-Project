@@ -1,0 +1,664 @@
+{
+  "status": "ARCHIVE_INTEGRITY_PASS_NOT_FUNCTIONAL_PASS",
+  "task": "R85",
+  "actual_run": null,
+  "actual_count": 0,
+  "source_version": "3b536c3bd1cc14760fdc49afb6bdf58524a9c2dad2eb2de4f7ce271fb1d44ab1",
+  "prior_actual_references": [
+    "R84:m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40",
+    "M3:m3pi-20261012-candidate3-baseline-01"
+  ],
+  "files": 92,
+  "duplicates": 0,
+  "missing_selected_originals": [],
+  "exclusions": [],
+  "size_exceptions": [],
+  "not_recorded": {
+    "actual_r85_logs": "NOT_CREATED_NO_EXECUTION",
+    "actual_r85_sensor_data": "NOT_CREATED_NO_EXECUTION",
+    "actual_r85_execution_source": "NOT_APPLICABLE_NO_ACTUAL_RUN",
+    "actual_high_speed_braking": "NOT_AVAILABLE_IN_REVIEWED_BASELINE",
+    "whole_object_exit": "NOT_PRODUCED_BY_SAVED_SURFACE_OBSERVATIONS",
+    "actual_dds_v6": "NOT_IMPLEMENTED",
+    "recovery": "NOT_APPLICABLE_NO_SYSTEM_CHANGES"
+  },
+  "bundles": [
+    {
+      "name": "00_SUMMARY.zip",
+      "category": "00_SUMMARY",
+      "absolute_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\delivery\\00_SUMMARY.zip",
+      "bytes": 2150760,
+      "files": 27,
+      "sha256": "a32512ddfafe8ff3995a8bca35b5b19c02d647802b4ad18330736d82ea51b6ef",
+      "CRC": "PASS_ALL",
+      "file_sha256": "PASS_ALL",
+      "members": [
+        {
+          "original_relative_path": "AGENTS.md",
+          "bytes": 9173,
+          "sha256": "fed33a9c30380a5df59bf42e7731c364b78c836176995f919596f831d5c1cbfc",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "CHATGPT_HANDOFF_V2.md",
+          "bytes": 352289,
+          "sha256": "6035a732c9151db6e92857211d21cde83b7df9f6df3a0651a10871f0bba9b54a",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "NEXT_ACTIONS.md",
+          "bytes": 443976,
+          "sha256": "1b9c5b4ac6b35de99f69da02485e173e4f8789d38dbfbce005868531e8452cae",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "PROJECT.md",
+          "bytes": 108081,
+          "sha256": "3c48c27793673d11a6693bfb6c6b989210f447c92e3a63fe701c58206196f52b",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "STATUS.md",
+          "bytes": 489217,
+          "sha256": "c0441e57ba655cf34ee4d08d9cd4a181314741fdeba3a4cc2ea8b66d92b99cae",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "docs/DECISIONS.md",
+          "bytes": 353120,
+          "sha256": "a0c38b130243bd41477fb975f3a807ad82b77f8660a3e6ec8085d6a00f2b51e5",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "docs/DEVELOPMENT_LOG.md",
+          "bytes": 538250,
+          "sha256": "0d4be96945612bbf5eec8cb4451a528c12085ef747bf1c4dac63fe5cd47242dd",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "docs/M4_SYSTEM_INTEGRATION_2026-10-12.md",
+          "bytes": 425416,
+          "sha256": "c9e6f1b3bd1e44b308df7ebb2ae5a88ce5ec692a8a57f1d0199839f6596e0792",
+          "role": "CURRENT_DOCUMENT_HISTORY_RETAINED"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/MISSING_OR_NOT_RECORDED.json",
+          "bytes": 406,
+          "sha256": "cbd0de6d549de613c8005050355743d3b2768378d96327ac4541ba705cc978ce",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/NEXT_ACTION.md",
+          "bytes": 764,
+          "sha256": "5b83ddb8b0f55deb1cc23b8aa3d7c7f664fd64fc217f8cb2b4a7713ba4c5f593",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/README.md",
+          "bytes": 7113,
+          "sha256": "3da9c7b38171e454d2c48cc07c4beadd2a3c472ec0823ea4459abfa41374dda5",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/assessment.json",
+          "bytes": 1899,
+          "sha256": "d6676d9edccbbcec4ecbf74aff81fe614364e09ead1f113e2826d1d2955024d9",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/baseline.json",
+          "bytes": 38347,
+          "sha256": "29b4e69ab0a6b0f60bebd98c8def36c99add681ce2e9fef1e706822f7ddf0e1b",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/AGENTS.md",
+          "bytes": 9173,
+          "sha256": "fed33a9c30380a5df59bf42e7731c364b78c836176995f919596f831d5c1cbfc",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/CHATGPT_HANDOFF.md",
+          "bytes": 519340,
+          "sha256": "fc18118726a656bd3100cb5d3694be8b72ca5ba8fceceba1870f64bc0a0fde94",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/CHATGPT_HANDOFF_V2.md",
+          "bytes": 350546,
+          "sha256": "4aefa4572b953a2be526507795501704486802048aeacfda595107993b00f24f",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/NEXT_ACTIONS.md",
+          "bytes": 442233,
+          "sha256": "2ca1ebfbc7b731768138b56942d403cb39a982152269044f0c0d81db5f0b6ebd",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/PROJECT.md",
+          "bytes": 106338,
+          "sha256": "64591cddc3db08dfb7b144715b79dae8e67522f9da399ddbde5a0e9bc0590945",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/STATUS.md",
+          "bytes": 487474,
+          "sha256": "2552ba7ccab9b260107216a7346d7228ee89971accac0078a0fdf6b5a30129e9",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/docs/DECISIONS.md",
+          "bytes": 351377,
+          "sha256": "de64286bdf70c45e8d267efb9607090c79c447a7fc4e4eb03a143aa80cdc16e3",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/docs/DEVELOPMENT_LOG.md",
+          "bytes": 536507,
+          "sha256": "c45433259816753841917c844347e3b4b0cd12c21582a790ebe2ff69bf28348c",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/docs/M4_SYSTEM_INTEGRATION_2026-10-12.md",
+          "bytes": 423673,
+          "sha256": "2fe679c755444f927ac0a0fe07dc9d344e35f189589605d91e2e4cc5095ad18a",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/input-references.json",
+          "bytes": 4010,
+          "sha256": "2c0b2750ca19feaaf1d1f5f1bbaba1b6aff1eacf08c77bea387067e03ab825d5",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/preservation.json",
+          "bytes": 3682,
+          "sha256": "c9ae5b23c518459e7c337d590b05bd1cf7adc189b73a95101b0acd17dd2e6446",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-final/input-references.json",
+          "bytes": 4010,
+          "sha256": "2c0b2750ca19feaaf1d1f5f1bbaba1b6aff1eacf08c77bea387067e03ab825d5",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/source-manifest.json",
+          "bytes": 34436,
+          "sha256": "3b536c3bd1cc14760fdc49afb6bdf58524a9c2dad2eb2de4f7ce271fb1d44ab1",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/test-summary.json",
+          "bytes": 14210,
+          "sha256": "773cce7c9d756323735e9843da577df28b400ec98f96f4014c371e189998161e",
+          "role": "R85_OFFLINE_ONLY"
+        }
+      ]
+    },
+    {
+      "name": "01_SOURCE.zip",
+      "category": "01_SOURCE",
+      "absolute_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\delivery\\01_SOURCE.zip",
+      "bytes": 104531,
+      "files": 29,
+      "sha256": "24a378c1208c1f8f6d9ffe650dafc0eaad7ac634cc1538dc29f80f42db7ca6d0",
+      "CRC": "PASS_ALL",
+      "file_sha256": "PASS_ALL",
+      "members": [
+        {
+          "original_relative_path": "config/scenarios/m4_approach_ego_route.json",
+          "bytes": 9942,
+          "sha256": "a28f30e799256ebd0c005d655dab388e410e8a3bfce21774ef05d813bfa6b790",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "config/scenarios/m4_local_depth_restart.json",
+          "bytes": 301,
+          "sha256": "3030ba6aa658420ec38ddb04edd69d52cadc0ffb8ba0c83d6a571198ebca6c08",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/src/autonomy/adapters/scenario_bridge.py",
+          "bytes": 13146,
+          "sha256": "1058d6eecb1017c30f8de0a27433da2ffe618575ceb684f886133bfef00baf80",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/before/src/autonomy/m3_follow.py",
+          "bytes": 7572,
+          "sha256": "b8f960ba829064bde24541d27ba23e619b2aabed468adbb3f0ca95bfc14a4f51",
+          "role": "R85_OFFLINE_ONLY_PRECHANGE_COPY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/collect_baseline.py",
+          "bytes": 3581,
+          "sha256": "c43c73364d81db18796e262b46193d0edd9b0b74cb2766c4ac286501962c3ef0",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/finalize_result.py",
+          "bytes": 14936,
+          "sha256": "25e34ec34d980bda1acbb1533d1bad4f6076ff02c54702ce8d1426a0f7a89933",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/implementation.diff",
+          "bytes": 38408,
+          "sha256": "15bd32b711c640a25abe6703e0e8a825f337e414e20911175e23f33d70c4639f",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/package_result.py",
+          "bytes": 6676,
+          "sha256": "a339ce5468bb4ff21d37bcec2715c8fdec7842f81d248621fb0d354e4e337594",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay_saved.py",
+          "bytes": 7089,
+          "sha256": "96a41753e9ab7d817d0e9efdd21ea7c6e52e70283d05c388e646a638ec078e50",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/source/src/autonomy/adapters/intersection_path_observations.py",
+          "bytes": 6608,
+          "sha256": "5b3fb81ecadc1abf4ff83660ff58dab5b0edfb2f6fa70dff7754fdcc7bfc7412",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/source/src/autonomy/adapters/intersection_surface_motion.py",
+          "bytes": 3506,
+          "sha256": "ba2b64ab09498e8d0d83b1098830a3884e9a0157e253bde24f3b98197a20aaa5",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/source/src/autonomy/adapters/scenario_bridge.py",
+          "bytes": 14449,
+          "sha256": "dfb2adaca6391743a32a95c0cfbef41876b025e84afed28037959897c38e64e2",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/source/src/autonomy/intersection_driving.py",
+          "bytes": 12046,
+          "sha256": "a0d0726549551a9443be245921eef032281227a434a0a8e090f40f068da056e2",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/source/tests/test_intersection_driving.py",
+          "bytes": 10798,
+          "sha256": "50f20b7578b94c27c133c95ba0aca049bbe691723f49c9f85831e94849f81607",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "src/autonomy/adapters/conflict_observations.py",
+          "bytes": 13685,
+          "sha256": "0f992dd04541dd028d3e68849a35f7d6b1b47528a3f2caf8273877fb849007a6",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/adapters/restart_depth.py",
+          "bytes": 13370,
+          "sha256": "b9f12cdd9c70ed6d44c2244e09bcb0d0b4bd13ae324b58aeef8bc2ca63e77d6d",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/behavior.py",
+          "bytes": 4554,
+          "sha256": "51222cad0a67c256d52507d3f4c07fdfdef02cfadb19ae0a870b2a68d290394f",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/controller.py",
+          "bytes": 9829,
+          "sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/crossing_yield.py",
+          "bytes": 12504,
+          "sha256": "3af028230c6c61715e7f03d7ec7e5ecac3d6b35e6c39c56ddebc012afbbe5d73",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/m3_follow.py",
+          "bytes": 7572,
+          "sha256": "b8f960ba829064bde24541d27ba23e619b2aabed468adbb3f0ca95bfc14a4f51",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/ros2_contract.py",
+          "bytes": 27683,
+          "sha256": "b372b629c090f1188e5551f2c91e5971e078a8cab0622a82c2ab0052d8580640",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/route.py",
+          "bytes": 2124,
+          "sha256": "8ecae4ea92bd71caad56b76cfd4ef72a9670209e083f0c694dbfab5dcf0fd597",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/scenario_conflict.py",
+          "bytes": 12335,
+          "sha256": "a1191e5f3ce4721cdd2548527887676cbd21cc1651ef5024339c6be105fbd7f6",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/scenario_continuity.py",
+          "bytes": 10881,
+          "sha256": "8f3c7db3575b468e6aef94bb801bf2ed60d0cec4d2c7f7a168f4a0d6a8047f48",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/scenario_local_restart.py",
+          "bytes": 9044,
+          "sha256": "fda4c87fe6d0bfeaef20b28cee2d21bb40c07fd5f0a39d345d82b8fcba227e01",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/sensor_contract.py",
+          "bytes": 2344,
+          "sha256": "95a981127ebf651342de776551c57f1a051acecf85d0d5beb309d1b53cfdddd7",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "src/autonomy/types.py",
+          "bytes": 3706,
+          "sha256": "15d31421172c85307c2f5717b0b324eea0e8a5ede5e918e8df512d9369597d6f",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "tests/test_scenario_bridge.py",
+          "bytes": 7832,
+          "sha256": "b79c233b9708f21b7e4a58d91ba314b962dbaf8631205559b92ddcaced36459e",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        },
+        {
+          "original_relative_path": "tests/test_scenario_local_restart.py",
+          "bytes": 22547,
+          "sha256": "5f22f1b893516194984a4184cd4a70eaa7601949a195f9f806d6a80ef3ff08f4",
+          "role": "UNCHANGED_REUSED_DEPENDENCY"
+        }
+      ]
+    },
+    {
+      "name": "02_RUNTIME_LOGS.zip",
+      "category": "02_RUNTIME_LOGS",
+      "absolute_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\delivery\\02_RUNTIME_LOGS.zip",
+      "bytes": 6955,
+      "files": 7,
+      "sha256": "f69a6dd5a61c15f79fbd995ba591b41265fb78cc8f987b500114bb3287461801",
+      "CRC": "PASS_ALL",
+      "file_sha256": "PASS_ALL",
+      "members": [
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-01.log",
+          "bytes": 679,
+          "sha256": "2a3734fde68e5f0c5ee620dc3101fb31de0256d608e4925171dac7189f72cac0",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-02.log",
+          "bytes": 1959,
+          "sha256": "da57251759198e3db65986a6119467835259861b6681f3d68e984420304d8b37",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-03.log",
+          "bytes": 1959,
+          "sha256": "fa2cee652e3110d6158c687113bbc235965f695d09a99bdc03e8e3558a39f333",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/tests-01.log",
+          "bytes": 4055,
+          "sha256": "a9adb084b0858334f787a6908499a28a62942e8b5d7ea86e88efa4f42aab666e",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/tests-bridge-final.log",
+          "bytes": 11047,
+          "sha256": "b177237c2e31b90cfb1f3bbc5471d530d4c5ce064bc10380afe98aecfc9c2e57",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/tests-depth-02.log",
+          "bytes": 369,
+          "sha256": "a96c179916d58b7d4b07a1fc6ad22c72ea18bfd6718f54b542b8db3ec49a988a",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/tests-r84-runtime-correct-env.log",
+          "bytes": 451,
+          "sha256": "848874ffdadcf65cc4c7dfb81339eed4500fa9b10028a4a5a32b0bab3ecb7a3e",
+          "role": "R85_OFFLINE_ONLY"
+        }
+      ]
+    },
+    {
+      "name": "03_SENSOR_DATA.zip",
+      "category": "03_SENSOR_DATA",
+      "absolute_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\delivery\\03_SENSOR_DATA.zip",
+      "bytes": 6370625,
+      "files": 21,
+      "sha256": "285321d8fe0199b858a5b955a390a2b407ece56451563365c5dcfce0a394655a",
+      "CRC": "PASS_ALL",
+      "file_sha256": "PASS_ALL",
+      "members": [
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/repeated-measurements.json",
+          "bytes": 26499,
+          "sha256": "77c5efbc79926383b68c121fbe0bd232f3a16ee89c3827b74be1aeba9e6334e0",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-final/repeated-measurements.json",
+          "bytes": 26499,
+          "sha256": "77c5efbc79926383b68c121fbe0bd232f3a16ee89c3827b74be1aeba9e6334e0",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-final/saved-depth-replay.json",
+          "bytes": 144637,
+          "sha256": "2208af7326311337dc478048aca02fee3d529dcf47ac78e5c1a642645cb17907",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-final/saved-surface-motion.json",
+          "bytes": 20895,
+          "sha256": "16350451d1fe3a9097d7b047a905d495cf19060ef29e585e7f9b1bd610385360",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/saved-depth-replay.json",
+          "bytes": 28822,
+          "sha256": "cb812f4d3bd08f373dc21eae08f8b2c20dcc10160ef7a537c5a600b6d04d4e21",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/saved-surface-motion.json",
+          "bytes": 20895,
+          "sha256": "16350451d1fe3a9097d7b047a905d495cf19060ef29e585e7f9b1bd610385360",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth-calibration-verified.json",
+          "bytes": 2837,
+          "sha256": "ea69137346486ebf62796c1117f06b08d1eeeea542d497e1f8aadc3e2dd05f1b",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth-pose-readbacks.jsonl",
+          "bytes": 830078,
+          "sha256": "699294efd5a2a2d1aff8f0f2c2b918e065097fc210967e0e26e2d11315f9a6f9",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114866.bgra",
+          "bytes": 1228800,
+          "sha256": "2c7f05ed16419086c1bec12646c7b9959c29b2d15ebabe907873594e9d7cf5b9",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114867.bgra",
+          "bytes": 1228800,
+          "sha256": "2c7f05ed16419086c1bec12646c7b9959c29b2d15ebabe907873594e9d7cf5b9",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114868.bgra",
+          "bytes": 1228800,
+          "sha256": "2c7f05ed16419086c1bec12646c7b9959c29b2d15ebabe907873594e9d7cf5b9",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114869.bgra",
+          "bytes": 1228800,
+          "sha256": "a65fa0bf52c52c239d99b06a07ad18aecf2ea96c146bea7539f68f7d1a256959",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114870.bgra",
+          "bytes": 1228800,
+          "sha256": "8e820cfc20e56a8707582554166fcbf4647d191f03538e31e3e621c6bada948b",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114871.bgra",
+          "bytes": 1228800,
+          "sha256": "7a02713881b4545abcfa5637bdde1b186dbd23705945f9e024668a893bf087b2",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114872.bgra",
+          "bytes": 1228800,
+          "sha256": "e83b115d0a77fde3042acac9a4bb2857ac9e0bcaff9c9497baa86bfc31bbd0ea",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114873.bgra",
+          "bytes": 1228800,
+          "sha256": "4c87cdba07ff15c75b3614a9ad5d85ed340f953ea42f20d8dfb2be0efb38237b",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114874.bgra",
+          "bytes": 1228800,
+          "sha256": "7f0fb5f150bef0d2e2609b73f703fc67dc0f2371d27b788abd55ce850ef761ac",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114875.bgra",
+          "bytes": 1228800,
+          "sha256": "92cd1888b0b7e226ea1a74cdfbed2b74072175dc340e0a4c8561b31ecbea5c96",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114876.bgra",
+          "bytes": 1228800,
+          "sha256": "87640aab56fc717574924b1c66eef68f9e72e96afa738177f84af9eb14d533de",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/depth/000114877.bgra",
+          "bytes": 1228800,
+          "sha256": "879a859e548f6976e147f24a02eebaad4d3b13b132f40bf0d07cd86d5d781216",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/front-observations.jsonl",
+          "bytes": 37764989,
+          "sha256": "3adc565a26e55d5a18684cf06cc681e56ca1673cffe1488db186e03a6e64469f",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        }
+      ]
+    },
+    {
+      "name": "04_DDS_CONTROL.zip",
+      "category": "04_DDS_CONTROL",
+      "absolute_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\delivery\\04_DDS_CONTROL.zip",
+      "bytes": 538267,
+      "files": 2,
+      "sha256": "3c0f38509a5c59d386217e9b75a5c45a953bca08ca9c4f6ee23c0b35553d2e70",
+      "CRC": "PASS_ALL",
+      "file_sha256": "PASS_ALL",
+      "members": [
+        {
+          "original_relative_path": "results/m3/m3pi-20261012-candidate3-baseline-01/control.jsonl",
+          "bytes": 2076762,
+          "sha256": "187629b30011628f9313d20cdfda87a6731a52506d1a8e7bb9410e4fe3ab3f8b",
+          "role": "PRIOR_M3_ACTUAL_BRAKING_REFERENCE_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/sensors/commands.jsonl",
+          "bytes": 5192606,
+          "sha256": "1919affa7b88977fadd4e55412f98bc8ced4315735f0c3a989461443cc595a87",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        }
+      ]
+    },
+    {
+      "name": "05_SCENARIO.zip",
+      "category": "05_SCENARIO",
+      "absolute_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\delivery\\05_SCENARIO.zip",
+      "bytes": 76756,
+      "files": 5,
+      "sha256": "7f81981667968e83f568ed470a67960f7ef364ff792712c0d2fa26e55a870211",
+      "CRC": "PASS_ALL",
+      "file_sha256": "PASS_ALL",
+      "members": [
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-83/continuation-01/package/_references/Town02.xodr",
+          "bytes": 915949,
+          "sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/replay-final/sensor-and-geometry-summary.json",
+          "bytes": 2392,
+          "sha256": "2159ab67104b37bffaec053b82656125105bde5331367e7a17a6567f106996cc",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/saved-evidence-audit.json",
+          "bytes": 50932,
+          "sha256": "e086acc5061645c5b905317ec89964daabe542f621c892c56b76948cfef07891",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/sensor-and-geometry-summary.json",
+          "bytes": 2392,
+          "sha256": "d4dacd3b23c27b2e67e46a21a3c43a418d9df71bd41761ae099741b64dccad3c",
+          "role": "R85_OFFLINE_ONLY"
+        },
+        {
+          "original_relative_path": "results/m4/m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40/ego-stop-boundary-actual.json",
+          "bytes": 1777,
+          "sha256": "1724e1062ff523ba66ccbb2d9d31ae0fdd2fbd34a475355675863e94eac347e9",
+          "role": "PRIOR_R84_ACTUAL_ORIGINAL_USED_FOR_REPLAY_NOT_R85_ACTUAL"
+        }
+      ]
+    },
+    {
+      "name": "06_RECOVERY.zip",
+      "category": "06_RECOVERY",
+      "absolute_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\resume-85\\delivery\\06_RECOVERY.zip",
+      "bytes": 417,
+      "files": 1,
+      "sha256": "3f2631fcfebef7f1ebcbe44ac4d78b656231580ffebcfd072ac2ccb40bb1554f",
+      "CRC": "PASS_ALL",
+      "file_sha256": "PASS_ALL",
+      "members": [
+        {
+          "original_relative_path": "results/analysis/2026-10-12-m4-system-integration/resume-85/RECOVERY_NOT_APPLICABLE.json",
+          "bytes": 183,
+          "sha256": "0dbf4d8b749c94b03e75228f6afb134bf67f9f3841de0fda10387bb2f6030521",
+          "role": "R85_OFFLINE_ONLY"
+        }
+      ]
+    }
+  ],
+  "preservation": "All selected originals byte-identical. Prior complete archives not repackaged."
+}

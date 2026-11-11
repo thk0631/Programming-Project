@@ -1,0 +1,238 @@
+{
+  "evidence_notice": "기존 저장 원본의 발표용 발췌. 이번 작업에서 실험·재처리·추론을 실행하지 않음. 원본은 변경하지 않음.",
+  "source_repository_path": "results/m3/m3urban-20261003-ego-only-video-01-checks/assessment.json",
+  "source_sha256": "34c5dfe66546480481ff90b2718f9605aa2c5c39396f28cfbec1b92d7dd9b8ed",
+  "selection": "과거 직접 Python 제어 실측. 인증/영상절대경로/사용자정보 제외. 현재 ROS2 공식 통합 검증으로 승계하지 않음.",
+  "data": {
+    "run_id": "m3urban-20261003-ego-only-video-01",
+    "verdict": "DEMO FUNCTIONAL PASS — VIDEO_CAPTURE_REPRODUCTION",
+    "actual_count": 1,
+    "checkpoint": "4613276a88ec9794520aaa08860a603aaa9d2f43",
+    "original_result_status": "PASS_PENDING_SERVER_EXIT",
+    "server_exit": 0,
+    "modes": {
+      "STARTUP": 4,
+      "CRUISE": 299,
+      "STOP_SIGNAL": 394,
+      "SAFETY_STOP": 10,
+      "TURN": 130
+    },
+    "command_attempts": 837,
+    "command_returns": 837,
+    "completed": 837,
+    "frames": [
+      29688,
+      30524
+    ],
+    "requested_kmh": 20,
+    "all_speed": {
+      "sensor_kmh": {
+        "n": 837,
+        "min": 0.0,
+        "mean": 8.525112051262184,
+        "max": 22.019349353023767
+      },
+      "gt_kmh": {
+        "n": 837,
+        "min": 0.0,
+        "mean": 8.528354642731504,
+        "max": 22.040094009697203
+      }
+    },
+    "straight_speed": {
+      "sensor_kmh": {
+        "n": 576,
+        "min": 0.0,
+        "mean": 8.172641291646446,
+        "max": 22.019349353023767
+      },
+      "gt_kmh": {
+        "n": 576,
+        "min": 0.0,
+        "mean": 8.180352437277696,
+        "max": 22.040094009697203
+      }
+    },
+    "turn_speed": {
+      "sensor_kmh": {
+        "n": 132,
+        "min": 7.710466507968967,
+        "mean": 9.246388552483742,
+        "max": 11.703551204605528
+      },
+      "gt_kmh": {
+        "n": 132,
+        "min": 7.703438465589019,
+        "mean": 9.258639352353729,
+        "max": 11.622876319586267
+      }
+    },
+    "turn_entry_frame": 30268,
+    "turn_exit_frame": 30400,
+    "final_yaw_change_deg": 90.44354248046874,
+    "A_hold": {
+      "first_frame": 29925,
+      "last_frame": 30173,
+      "duration_s": 12.400000184774399,
+      "samples": 249,
+      "min_observed_stop_margin_m": 1.9964086551183726
+    },
+    "B_hold": {
+      "first_frame": 30504,
+      "last_frame": 30524,
+      "duration_s": 1.0000000149011612,
+      "samples": 21,
+      "min_observed_stop_margin_m": 1.9976626628366603
+    },
+    "A_retire": 30201,
+    "B_activation": {
+      "frame": 30382,
+      "time": 43.19723805040121,
+      "mode": "TURN",
+      "signal_id": "461",
+      "source_signal_id": "461",
+      "observation_target": "461",
+      "control_relevant_target": "461",
+      "cache_target_identity": "461",
+      "cache_actor_id": 44,
+      "produced_monotonic": 8876.359,
+      "cache_inserted_monotonic": 8876.359,
+      "control_consume_monotonic": 8876.359,
+      "signal": {
+        "relevant": true,
+        "state": "yellow",
+        "stop_line_distance_m": 21.121875151341214,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 43.14723804965615,
+          "frame": 30381,
+          "valid": true
+        }
+      },
+      "raw_rgb_color": "yellow",
+      "signal_age_s": 0.05000000074505806,
+      "pose_stamp": {
+        "source": "derived",
+        "timestamp_s": 43.14723804965615,
+        "frame": 30381,
+        "valid": true
+      },
+      "green_count": 0,
+      "retired_signals": 1,
+      "progress_m": 80.76036783797763,
+      "front_s": 83.14478002890203,
+      "remaining_m": 28.379639411479033,
+      "caps": {
+        "request": 5.555555555555555,
+        "lead": null,
+        "signal": 8.74571327024645,
+        "curvature": 2.8472071064904974,
+        "endpoint": 9.186344116918171
+      },
+      "binding": [
+        "curvature"
+      ],
+      "target": {
+        "target": {
+          "x_m": 41.851023245948404,
+          "y_m": -201.23947277880703,
+          "z_m": 0.0
+        },
+        "speed_mps": 2.8472071064904974,
+        "stop_required": false,
+        "behavior": "CRUISE",
+        "reasons": [
+          "cruise_limit",
+          "signal_stop_limit",
+          "curvature_limit"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 43.19723805040121,
+          "frame": 30382,
+          "valid": true
+        }
+      },
+      "command": {
+        "steer": 0.18352722901037297,
+        "throttle": 0.38281549366320294,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 43.19723805040121,
+          "frame": 30382,
+          "valid": true
+        }
+      },
+      "input_error": null,
+      "abort": null,
+      "lead_mode": "DISABLED_BY_SCENARIO",
+      "lead": null,
+      "sensor_speed_mps": 2.725734997965273,
+      "panel": "TURN speed=9.8 target=10.2 km/h signal=461:yellow lead=DISABLED gap=None caps_kmh={'request': 20.0, 'lead': None, 'signal': 31.48, 'curvature': 10.25, 'endpoint': 33.07} reasons=curvature",
+      "evaluation_only": {
+        "ego": {
+          "position": {
+            "x_m": 42.21214294433594,
+            "y_m": -196.45327758789062,
+            "z_m": 0.21530787646770477
+          },
+          "speed_mps": 2.7325743385567276,
+          "yaw_rad": -1.8386265760405849,
+          "stamp": {
+            "source": "ground_truth",
+            "timestamp_s": 43.19723805040121,
+            "frame": 30382,
+            "valid": true
+          }
+        },
+        "whole_body_margin_m": 0.6150897631091452
+      },
+      "attempted": true,
+      "returned": true,
+      "cycle_completed": true
+    },
+    "collision": 0,
+    "invalid_control": 0,
+    "abort": 0,
+    "endpoint": "NOT_EXERCISED_B_RED_STOP_COMPLETED",
+    "final_progress_m": 99.82915378676893,
+    "final_endpoint_remaining_m": 9.310853462687732,
+    "cleanup": {
+      "errors": [],
+      "collision_query_ok": true,
+      "destroy_140": true,
+      "destroy_139": true,
+      "destroy_138": true,
+      "destroy_137": true,
+      "destroy_136": true,
+      "destroy_135": true,
+      "actors_absent": true,
+      "settings_restored": true,
+      "weather_restored": true,
+      "view_position_error_m": 0.0,
+      "view_angle_error_deg": 0.0,
+      "view_restored": true,
+      "map_unchanged": true,
+      "collisions": [],
+      "ok": true,
+      "carla_cleanup_ok": true,
+      "sensor_pipeline_finalization_ok": true,
+      "partial_diagnostics_preserved": false,
+      "world_restoration_ok": true,
+      "front_shutdown_ok": true
+    },
+    "restoration": {
+      "settings": true,
+      "weather": true,
+      "position_error_m": 0.0,
+      "angle_error_deg": 0.0,
+      "map": true,
+      "ok": true
+    },
+    "purpose": "DEMO / VIDEO_CAPTURE_REPRODUCTION",
+    "official_validation": "UNCHANGED: m3urban-20261002-ego-only-02",
+    "sequence": "REPRODUCED",
+    "A_green_restart_frame": 30182
+  }
+}

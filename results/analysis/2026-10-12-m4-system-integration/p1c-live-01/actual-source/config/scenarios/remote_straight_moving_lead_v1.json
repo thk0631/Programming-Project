@@ -1,0 +1,15 @@
+{
+  "profile": "remote_straight_moving_lead_v1",
+  "default_enabled": false,
+  "actual_enabled": false,
+  "requested_speed_mps": 5.555555555555555,
+  "lead_max_speed_mps": 2.7777777777777777,
+  "scene_owner": "scenario_runner",
+  "window_s": 18.0,
+  "stages": [
+    {"after_follow_active_s": 0.0, "speed_mps": 2.0},
+    {"after_follow_active_s": 4.0, "speed_mps": 0.5},
+    {"after_follow_active_s": 7.0, "speed_mps": 0.0},
+    {"after_follow_active_s": 10.0, "speed_mps": 1.5}
+  ]
+}

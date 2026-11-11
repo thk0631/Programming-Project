@@ -1,0 +1,895 @@
+{
+  "status": "FOCUSED_FINAL_CHECKS_PASS_NOT_ACTUAL_FUNCTION_PASS",
+  "initial_unique": 57,
+  "route_repair_tests": 6,
+  "signal_repair_tests": 5,
+  "final_distinct_valid_tests": 61,
+  "scope": "Tests checked at their relevant source revisions; no claim all61 rerun after the last change",
+  "recorded_test_invocations": 173,
+  "recorded_distinct_ids": 61,
+  "recorded_duplicate_invocations": 112,
+  "first_errors_retained": [
+    {
+      "log": "connection-first.log",
+      "id": "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again",
+      "status": "ERROR"
+    },
+    {
+      "log": "connection-first.log",
+      "id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+      "status": "ERROR"
+    },
+    {
+      "log": "connection-first.log",
+      "id": "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected",
+      "status": "ERROR"
+    },
+    {
+      "log": "connection-first.log",
+      "id": "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable",
+      "status": "ERROR"
+    },
+    {
+      "log": "integration-first.log",
+      "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+      "status": "FAIL"
+    },
+    {
+      "log": "integration-second.log",
+      "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+      "status": "FAIL"
+    },
+    {
+      "log": "integration-third.log",
+      "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+      "status": "FAIL"
+    },
+    {
+      "log": "integration-fifth.log",
+      "id": "test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only.test_rotated_lamp_projection_is_geometry_only",
+      "status": "ERROR"
+    }
+  ],
+  "latest_recorded_status": {
+    "test_intersection_driving.DepthPathTests.test_missing_pose_readback_cannot_certify.test_missing_pose_readback_cannot_certify": "ok",
+    "test_intersection_driving.DepthPathTests.test_unobserved_long_path_stays_unknown.test_unobserved_long_path_stays_unknown": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_driving_evidence_cannot_enter_old_scope.test_driving_evidence_cannot_enter_old_scope": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_existing_default_cannot_raise_speed.test_existing_default_cannot_raise_speed": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_gt_or_surface_radial_velocity_rejected.test_gt_or_surface_radial_velocity_rejected": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_missing_actor_is_not_observed_exit.test_missing_actor_is_not_observed_exit": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_observed_room_shorter_than_stopping_distance.test_observed_room_shorter_than_stopping_distance": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_reported_progress_must_match_sensor_ego.test_reported_progress_must_match_sensor_ego": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_rgb_red_veto_even_with_clear_space.test_rgb_red_veto_even_with_clear_space": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_stale_then_fresh_stays_fault.test_stale_then_fresh_stays_fault": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_synthetic_approach_yield_resume_passage_single_step.test_synthetic_approach_yield_resume_passage_single_step": "ok",
+    "test_intersection_driving.DrivingBridgeTests.test_unknown_space_never_releases.test_unknown_space_never_releases": "ok",
+    "test_intersection_driving.EnvelopeTests.test_arrival_overlap_and_noncollision_timing.test_arrival_overlap_and_noncollision_timing": "ok",
+    "test_intersection_driving.EnvelopeTests.test_distance_increases_and_inverse.test_distance_increases_and_inverse": "ok",
+    "test_intersection_driving.EnvelopeTests.test_local_two_metres_does_not_allow20.test_local_two_metres_does_not_allow20": "ok",
+    "test_intersection_driving.EnvelopeTests.test_no_nonfinite_or_unsupported_speed.test_no_nonfinite_or_unsupported_speed": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent.test_core_exception_safe_and_cleanup_idempotent": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks.test_duplicate_skipped_and_wrong_time_ticks": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged.test_existing_core_commands_and_world_unchanged": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop.test_invalid_and_gt_inputs_stop": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp.test_invalid_initial_clock_has_no_fabricated_stamp": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort.test_missing_startup_wait_then_abort": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed.test_ownership_and_actuation_fail_closed": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator.test_real_config_to_core_without_actor_or_simulator": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume.test_stale_lead_latches_no_resume": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input.test_timeout_not_success_and_closed_rejects_input": "ok",
+    "test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract.test_xosc_geometry_and_contract": "ok",
+    "test_intersection_driving.SurfaceTests.test_actual_units_surface_velocity_not_object_exit.test_actual_units_surface_velocity_not_object_exit": "ok",
+    "test_intersection_driving.SurfaceTests.test_ambiguous_boxes_have_no_velocity.test_ambiguous_boxes_have_no_velocity": "ok",
+    "test_intersection_driving.SurfaceTests.test_gap_resets_and_duplicate_rejected.test_gap_resets_and_duplicate_rejected": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer.test_actual_runtime_xosc_writer": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green.test_cruise_release_requires_reached20_two_seconds_green": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core.test_production_profile_route_core": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable": "ok",
+    "test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles.test_scope_cap_does_not_change_old_profiles": "ok",
+    "test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance.test_background_and_clipping_not_vehicle_clearance": "ok",
+    "test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected.test_binding_and_replay_rejected": "ok",
+    "test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit.test_complete_body_exit_not_surface_exit": "ok",
+    "test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged.test_distinct_ambiguous_vehicle_not_merged": "ok",
+    "test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support.test_duplicate_boxes_do_not_drop_positive_support": "ok",
+    "test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity.test_missing_does_not_prove_exit_or_reuse_identity": "ok",
+    "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack": "ok",
+    "test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only.test_rotated_lamp_projection_is_geometry_only": "ok",
+    "test_intersection_driving_integration.GeometryTests.test_zero_actual_rows_cannot_pass.test_zero_actual_rows_cannot_pass": "ok",
+    "test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume.test_lost_reply_stops_without_apply_or_resume": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop.test_codec_endpoint_real_controller_one_step_release_once_stop": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume.test_fault_boundary_and_malformed_proof_do_not_resume": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_production_xosc_writer_retains_original_and_adds_park.test_production_xosc_writer_retains_original_and_adds_park": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release.test_red_unknown_missing_cells_current_risk_block_release": "ok",
+    "test_scenario_local_restart.RuntimeTests.test_real_session_codec_core_actuator_readback_ack_and_cleanup.test_real_session_codec_core_actuator_readback_ack_and_cleanup": "ok",
+    "test_restart_lamp_interior.LampInteriorTests.test_actual_background_red_reproduction_and_geometry_fix.test_actual_background_red_reproduction_and_geometry_fix": "ok",
+    "test_restart_lamp_interior.LampInteriorTests.test_actual_red_and_green_sequence_no_temporal_reuse.test_actual_red_and_green_sequence_no_temporal_reuse": "ok",
+    "test_restart_lamp_interior.LampInteriorTests.test_bad_geometry_and_stale_image_never_green.test_bad_geometry_and_stale_image_never_green": "ok",
+    "test_restart_lamp_interior.LampInteriorTests.test_dark_and_two_lit_colors_remain_unknown.test_dark_and_two_lit_colors_remain_unknown": "ok",
+    "test_intersection_driving_integration.GeometryTests.test_actual_spawn_footprints_have_real_road_coverage_behind.test_actual_spawn_footprints_have_real_road_coverage_behind": "ok",
+    "test_intersection_driving_integration.GeometryTests.test_route_prefix_does_not_relax_sideways_violation.test_route_prefix_does_not_relax_sideways_violation": "ok",
+    "test_intersection_signal_connection.SignalConnectionTests.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs": "ok",
+    "test_intersection_signal_connection.SignalConnectionTests.test_sensor_origin_mismatch_still_rejected.test_sensor_origin_mismatch_still_rejected": "ok"
+  },
+  "logs": [
+    {
+      "path": "focused-first.log",
+      "tests": 30,
+      "rows": [
+        {
+          "id": "test_intersection_driving.DepthPathTests.test_missing_pose_readback_cannot_certify.test_missing_pose_readback_cannot_certify",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DepthPathTests.test_unobserved_long_path_stays_unknown.test_unobserved_long_path_stays_unknown",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_driving_evidence_cannot_enter_old_scope.test_driving_evidence_cannot_enter_old_scope",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_existing_default_cannot_raise_speed.test_existing_default_cannot_raise_speed",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_gt_or_surface_radial_velocity_rejected.test_gt_or_surface_radial_velocity_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_missing_actor_is_not_observed_exit.test_missing_actor_is_not_observed_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_observed_room_shorter_than_stopping_distance.test_observed_room_shorter_than_stopping_distance",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_reported_progress_must_match_sensor_ego.test_reported_progress_must_match_sensor_ego",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_rgb_red_veto_even_with_clear_space.test_rgb_red_veto_even_with_clear_space",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_stale_then_fresh_stays_fault.test_stale_then_fresh_stays_fault",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_synthetic_approach_yield_resume_passage_single_step.test_synthetic_approach_yield_resume_passage_single_step",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_unknown_space_never_releases.test_unknown_space_never_releases",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_arrival_overlap_and_noncollision_timing.test_arrival_overlap_and_noncollision_timing",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_distance_increases_and_inverse.test_distance_increases_and_inverse",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_local_two_metres_does_not_allow20.test_local_two_metres_does_not_allow20",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_no_nonfinite_or_unsupported_speed.test_no_nonfinite_or_unsupported_speed",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent.test_core_exception_safe_and_cleanup_idempotent",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks.test_duplicate_skipped_and_wrong_time_ticks",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged.test_existing_core_commands_and_world_unchanged",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop.test_invalid_and_gt_inputs_stop",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp.test_invalid_initial_clock_has_no_fabricated_stamp",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort.test_missing_startup_wait_then_abort",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed.test_ownership_and_actuation_fail_closed",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator.test_real_config_to_core_without_actor_or_simulator",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume.test_stale_lead_latches_no_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input.test_timeout_not_success_and_closed_rejects_input",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract.test_xosc_geometry_and_contract",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_actual_units_surface_velocity_not_object_exit.test_actual_units_surface_velocity_not_object_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_ambiguous_boxes_have_no_velocity.test_ambiguous_boxes_have_no_velocity",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_gap_resets_and_duplicate_rejected.test_gap_resets_and_duplicate_rejected",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "connection-first.log",
+      "tests": 8,
+      "rows": [
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer.test_actual_runtime_xosc_writer",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green.test_cruise_release_requires_reached20_two_seconds_green",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again",
+          "status": "ERROR"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+          "status": "ERROR"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core.test_production_profile_route_core",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected",
+          "status": "ERROR"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable",
+          "status": "ERROR"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles.test_scope_cap_does_not_change_old_profiles",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "connection-second.log",
+      "tests": 8,
+      "rows": [
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer.test_actual_runtime_xosc_writer",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green.test_cruise_release_requires_reached20_two_seconds_green",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core.test_production_profile_route_core",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles.test_scope_cap_does_not_change_old_profiles",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "bounded-connection-test.log",
+      "tests": 38,
+      "rows": [
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer.test_actual_runtime_xosc_writer",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green.test_cruise_release_requires_reached20_two_seconds_green",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core.test_production_profile_route_core",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles.test_scope_cap_does_not_change_old_profiles",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DepthPathTests.test_missing_pose_readback_cannot_certify.test_missing_pose_readback_cannot_certify",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DepthPathTests.test_unobserved_long_path_stays_unknown.test_unobserved_long_path_stays_unknown",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_driving_evidence_cannot_enter_old_scope.test_driving_evidence_cannot_enter_old_scope",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_existing_default_cannot_raise_speed.test_existing_default_cannot_raise_speed",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_gt_or_surface_radial_velocity_rejected.test_gt_or_surface_radial_velocity_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_missing_actor_is_not_observed_exit.test_missing_actor_is_not_observed_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_observed_room_shorter_than_stopping_distance.test_observed_room_shorter_than_stopping_distance",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_reported_progress_must_match_sensor_ego.test_reported_progress_must_match_sensor_ego",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_rgb_red_veto_even_with_clear_space.test_rgb_red_veto_even_with_clear_space",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_stale_then_fresh_stays_fault.test_stale_then_fresh_stays_fault",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_synthetic_approach_yield_resume_passage_single_step.test_synthetic_approach_yield_resume_passage_single_step",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_unknown_space_never_releases.test_unknown_space_never_releases",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_arrival_overlap_and_noncollision_timing.test_arrival_overlap_and_noncollision_timing",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_distance_increases_and_inverse.test_distance_increases_and_inverse",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_local_two_metres_does_not_allow20.test_local_two_metres_does_not_allow20",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_no_nonfinite_or_unsupported_speed.test_no_nonfinite_or_unsupported_speed",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent.test_core_exception_safe_and_cleanup_idempotent",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks.test_duplicate_skipped_and_wrong_time_ticks",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged.test_existing_core_commands_and_world_unchanged",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop.test_invalid_and_gt_inputs_stop",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp.test_invalid_initial_clock_has_no_fabricated_stamp",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort.test_missing_startup_wait_then_abort",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed.test_ownership_and_actuation_fail_closed",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator.test_real_config_to_core_without_actor_or_simulator",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume.test_stale_lead_latches_no_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input.test_timeout_not_success_and_closed_rejects_input",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract.test_xosc_geometry_and_contract",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_actual_units_surface_velocity_not_object_exit.test_actual_units_surface_velocity_not_object_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_ambiguous_boxes_have_no_velocity.test_ambiguous_boxes_have_no_velocity",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_gap_resets_and_duplicate_rejected.test_gap_resets_and_duplicate_rejected",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "integration-first.log",
+      "tests": 7,
+      "rows": [
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance.test_background_and_clipping_not_vehicle_clearance",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected.test_binding_and_replay_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit.test_complete_body_exit_not_surface_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged.test_distinct_ambiguous_vehicle_not_merged",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support.test_duplicate_boxes_do_not_drop_positive_support",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity.test_missing_does_not_prove_exit_or_reuse_identity",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "path": "integration-second.log",
+      "tests": 1,
+      "rows": [
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "path": "integration-third.log",
+      "tests": 1,
+      "rows": [
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "path": "integration-fourth.log",
+      "tests": 1,
+      "rows": [
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "integration-fifth.log",
+      "tests": 10,
+      "rows": [
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance.test_background_and_clipping_not_vehicle_clearance",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected.test_binding_and_replay_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit.test_complete_body_exit_not_surface_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged.test_distinct_ambiguous_vehicle_not_merged",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support.test_duplicate_boxes_do_not_drop_positive_support",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity.test_missing_does_not_prove_exit_or_reuse_identity",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only.test_rotated_lamp_projection_is_geometry_only",
+          "status": "ERROR"
+        },
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_zero_actual_rows_cannot_pass.test_zero_actual_rows_cannot_pass",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume.test_lost_reply_stops_without_apply_or_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "lamp-fixed.log",
+      "tests": 1,
+      "rows": [
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only.test_rotated_lamp_projection_is_geometry_only",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "final-focused.log",
+      "tests": 57,
+      "rows": [
+        {
+          "id": "test_intersection_driving.DepthPathTests.test_missing_pose_readback_cannot_certify.test_missing_pose_readback_cannot_certify",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DepthPathTests.test_unobserved_long_path_stays_unknown.test_unobserved_long_path_stays_unknown",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_driving_evidence_cannot_enter_old_scope.test_driving_evidence_cannot_enter_old_scope",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_existing_default_cannot_raise_speed.test_existing_default_cannot_raise_speed",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_gt_or_surface_radial_velocity_rejected.test_gt_or_surface_radial_velocity_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_missing_actor_is_not_observed_exit.test_missing_actor_is_not_observed_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_observed_room_shorter_than_stopping_distance.test_observed_room_shorter_than_stopping_distance",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_reported_progress_must_match_sensor_ego.test_reported_progress_must_match_sensor_ego",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_rgb_red_veto_even_with_clear_space.test_rgb_red_veto_even_with_clear_space",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_stale_then_fresh_stays_fault.test_stale_then_fresh_stays_fault",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_synthetic_approach_yield_resume_passage_single_step.test_synthetic_approach_yield_resume_passage_single_step",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.DrivingBridgeTests.test_unknown_space_never_releases.test_unknown_space_never_releases",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_arrival_overlap_and_noncollision_timing.test_arrival_overlap_and_noncollision_timing",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_distance_increases_and_inverse.test_distance_increases_and_inverse",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_local_two_metres_does_not_allow20.test_local_two_metres_does_not_allow20",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.EnvelopeTests.test_no_nonfinite_or_unsupported_speed.test_no_nonfinite_or_unsupported_speed",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_core_exception_safe_and_cleanup_idempotent.test_core_exception_safe_and_cleanup_idempotent",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_duplicate_skipped_and_wrong_time_ticks.test_duplicate_skipped_and_wrong_time_ticks",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_existing_core_commands_and_world_unchanged.test_existing_core_commands_and_world_unchanged",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_and_gt_inputs_stop.test_invalid_and_gt_inputs_stop",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_invalid_initial_clock_has_no_fabricated_stamp.test_invalid_initial_clock_has_no_fabricated_stamp",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_missing_startup_wait_then_abort.test_missing_startup_wait_then_abort",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_ownership_and_actuation_fail_closed.test_ownership_and_actuation_fail_closed",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_real_config_to_core_without_actor_or_simulator.test_real_config_to_core_without_actor_or_simulator",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_stale_lead_latches_no_resume.test_stale_lead_latches_no_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_timeout_not_success_and_closed_rejects_input.test_timeout_not_success_and_closed_rejects_input",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_bridge.ScenarioBridgeTests.test_xosc_geometry_and_contract.test_xosc_geometry_and_contract",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_actual_units_surface_velocity_not_object_exit.test_actual_units_surface_velocity_not_object_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_ambiguous_boxes_have_no_velocity.test_ambiguous_boxes_have_no_velocity",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving.SurfaceTests.test_gap_resets_and_duplicate_rejected.test_gap_resets_and_duplicate_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_actual_runtime_xosc_writer.test_actual_runtime_xosc_writer",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_cruise_release_requires_reached20_two_seconds_green.test_cruise_release_requires_reached20_two_seconds_green",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_duplicate_does_not_call_again.test_duplicate_does_not_call_again",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_profile_route_core.test_production_profile_route_core",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_remote_target_tamper_rejected.test_remote_target_tamper_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_request_version_and_binding_not_interchangeable.test_request_version_and_binding_not_interchangeable",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_scope_cap_does_not_change_old_profiles.test_scope_cap_does_not_change_old_profiles",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance.test_background_and_clipping_not_vehicle_clearance",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected.test_binding_and_replay_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit.test_complete_body_exit_not_surface_exit",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged.test_distinct_ambiguous_vehicle_not_merged",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support.test_duplicate_boxes_do_not_drop_positive_support",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity.test_missing_does_not_prove_exit_or_reuse_identity",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only.test_rotated_lamp_projection_is_geometry_only",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_zero_actual_rows_cannot_pass.test_zero_actual_rows_cannot_pass",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume.test_lost_reply_stops_without_apply_or_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop.test_codec_endpoint_real_controller_one_step_release_once_stop",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume.test_fault_boundary_and_malformed_proof_do_not_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_local_restart.LocalCoreTests.test_production_xosc_writer_retains_original_and_adds_park.test_production_xosc_writer_retains_original_and_adds_park",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release.test_red_unknown_missing_cells_current_risk_block_release",
+          "status": "ok"
+        },
+        {
+          "id": "test_scenario_local_restart.RuntimeTests.test_real_session_codec_core_actuator_readback_ack_and_cleanup.test_real_session_codec_core_actuator_readback_ack_and_cleanup",
+          "status": "ok"
+        },
+        {
+          "id": "test_restart_lamp_interior.LampInteriorTests.test_actual_background_red_reproduction_and_geometry_fix.test_actual_background_red_reproduction_and_geometry_fix",
+          "status": "ok"
+        },
+        {
+          "id": "test_restart_lamp_interior.LampInteriorTests.test_actual_red_and_green_sequence_no_temporal_reuse.test_actual_red_and_green_sequence_no_temporal_reuse",
+          "status": "ok"
+        },
+        {
+          "id": "test_restart_lamp_interior.LampInteriorTests.test_bad_geometry_and_stale_image_never_green.test_bad_geometry_and_stale_image_never_green",
+          "status": "ok"
+        },
+        {
+          "id": "test_restart_lamp_interior.LampInteriorTests.test_dark_and_two_lit_colors_remain_unknown.test_dark_and_two_lit_colors_remain_unknown",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "route-repair-focused.log",
+      "tests": 6,
+      "rows": [
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_actual_spawn_footprints_have_real_road_coverage_behind.test_actual_spawn_footprints_have_real_road_coverage_behind",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only.test_rotated_lamp_projection_is_geometry_only",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_route_prefix_does_not_relax_sideways_violation.test_route_prefix_does_not_relax_sideways_violation",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.GeometryTests.test_zero_actual_rows_cannot_pass.test_zero_actual_rows_cannot_pass",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume.test_lost_reply_stops_without_apply_or_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "path": "post-trial02-focused.log",
+      "tests": 5,
+      "rows": [
+        {
+          "id": "test_intersection_signal_connection.SignalConnectionTests.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs.test_saved_actual_wrapper_reproduces_failure_and_real_boundary_repairs",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_signal_connection.SignalConnectionTests.test_sensor_origin_mismatch_still_rejected.test_sensor_origin_mismatch_still_rejected",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each.test_production_codec_endpoint_one_step_each",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume.test_lost_reply_stops_without_apply_or_resume",
+          "status": "ok"
+        },
+        {
+          "id": "test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack.test_real_session_codec_core_apply_readback_ack",
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "notable_repaired_production_errors": [
+    "optional LeadSelection annotation",
+    "reply collision window tuple JSON",
+    "map curved reference-s advance",
+    "spawn finite route coverage",
+    "SignalEstimate to TrafficSignalObservation"
+  ]
+}

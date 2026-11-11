@@ -1,0 +1,39 @@
+test_driving_violations_record_without_brake_override_or_early_exit (test_f01_observation.ObservationTests.test_driving_violations_record_without_brake_override_or_early_exit) ... ERROR
+test_control_faults_brake_once_then_observe_without_normal_restart (test_f01_observation.ObservationTests.test_control_faults_brake_once_then_observe_without_normal_restart) ... ok
+test_risk_hold_continues_full_sixty_seconds (test_f01_observation.ObservationTests.test_risk_hold_continues_full_sixty_seconds) ... FAIL
+
+======================================================================
+ERROR: test_driving_violations_record_without_brake_override_or_early_exit (test_f01_observation.ObservationTests.test_driving_violations_record_without_brake_override_or_early_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_observation.py", line 97, in test_driving_violations_record_without_brake_override_or_early_exit
+    for _ in range(4):r.step(r.raw.progress+.08)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1ae_sensor_flow.py", line 177, in step
+    self.boundary.confirm_previous(SimulationClock(self.raw.frame*.05,self.raw.frame))
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_pedestrian_trial.py", line 235, in confirm_previous
+    result=super().confirm_previous(clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_endpoint_runtime.py", line 171, in confirm_previous
+    result=self.endpoint_completion.observe(pending['ego'],pending['truth'],pending['clock'],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\m3_urban_completion.py", line 50, in observe
+    raise ValueError('ENDPOINT_EVALUATION_INVALID_CORRIDOR')
+ValueError: ENDPOINT_EVALUATION_INVALID_CORRIDOR
+
+======================================================================
+FAIL: test_risk_hold_continues_full_sixty_seconds (test_f01_observation.ObservationTests.test_risk_hold_continues_full_sixty_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_observation.py", line 74, in test_risk_hold_continues_full_sixty_seconds
+    result=r.terminal()
+           ^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1ae_sensor_flow.py", line 180, in terminal
+    self.loop.step();assert self.loop.termination.result is None
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 3 tests in 140.655s
+
+FAILED (failures=1, errors=1)

@@ -1,0 +1,165 @@
+{
+  "status": "CURRENT_366_SOURCE_ARCHITECTURE; INTEGRATED_ACTUAL_NOT_RUN",
+  "layout": "top-down; group by actual process; internal functions are not individual ROS nodes",
+  "processes": [
+    {
+      "id": "carla",
+      "label": "Windows / CARLA 0.9.16 server",
+      "role": "physics, rendering, world and sensors",
+      "process": "carla",
+      "source": [
+        "CARLA 0.9.16 API / live10 initial-identity.json"
+      ]
+    },
+    {
+      "id": "peer",
+      "label": "WSL / ScenarioRunner + adapter + scenario_peer",
+      "role": "sole tick and Ego writer; callbacks, production, codec, actuation/readback",
+      "process": "peer",
+      "source": [
+        "src/autonomy/adapters/scenario_runtime.py",
+        "src/autonomy/adapters/scenario_sensors.py",
+        "src/autonomy/adapters/scenario_phase.py"
+      ]
+    },
+    {
+      "id": "detector",
+      "label": "WSL / RF-DETR worker subprocess",
+      "role": "inference on received RGB; not ROS node",
+      "process": "detector",
+      "source": [
+        "src/autonomy/adapters/scenario_detector_process.py",
+        "scripts/scenario_detector_worker.py"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "WSL / independent core + scenario_core",
+      "role": "strict decoding, sensor-only decision constraints, one Controller",
+      "process": "core",
+      "source": [
+        "src/autonomy/adapters/scenario_live3_process.py",
+        "src/autonomy/adapters/scenario_ros2_node.py",
+        "src/autonomy/adapters/scenario_bridge.py"
+      ]
+    }
+  ],
+  "ros_nodes": [
+    "scenario_peer",
+    "scenario_core"
+  ],
+  "internal_functions_not_nodes": [
+    "localization",
+    "RGB/Depth/Radar observation producers",
+    "signal/lead/pedestrian state owners",
+    "Controller.step",
+    "strict codec"
+  ],
+  "edges": [
+    {
+      "from": "carla",
+      "to": "peer",
+      "label": "RGB / Radar / Depth / GNSS / IMU callbacks + world frame",
+      "transport": "CARLA API",
+      "payload": "RGB / Radar / Depth / GNSS / IMU callbacks + world frame",
+      "unit": "sensor-native measurements with frame/timestamp; actuator normalized control; next-frame control readback",
+      "source": [
+        "src/autonomy/adapters/scenario_sensors.py",
+        "src/autonomy/adapters/scenario_phase.py:714-733,906-935"
+      ]
+    },
+    {
+      "from": "peer",
+      "to": "carla",
+      "label": "sole SR tick + command apply; next-frame control readback",
+      "transport": "CARLA API",
+      "payload": "sole SR tick + command apply; next-frame control readback",
+      "unit": "sensor-native measurements with frame/timestamp; actuator normalized control; next-frame control readback",
+      "source": [
+        "src/autonomy/adapters/scenario_sensors.py",
+        "src/autonomy/adapters/scenario_phase.py:714-733,906-935"
+      ]
+    },
+    {
+      "from": "peer",
+      "to": "detector",
+      "label": "1280x720 RGB + bounded request identity",
+      "transport": "stdin pipe",
+      "payload": "1280x720 RGB + bounded request identity",
+      "unit": "RGB uint8 pixels; bbox pixel coordinates; confidence dimensionless; frame integer",
+      "source": [
+        "src/autonomy/adapters/scenario_detector_process.py",
+        "scripts/scenario_detector_worker.py"
+      ]
+    },
+    {
+      "from": "detector",
+      "to": "peer",
+      "label": "bbox / label / confidence",
+      "transport": "stdout pipe",
+      "payload": "bbox / label / confidence",
+      "unit": "RGB uint8 pixels; bbox pixel coordinates; confidence dimensionless; frame integer",
+      "source": [
+        "src/autonomy/adapters/scenario_detector_process.py",
+        "scripts/scenario_detector_worker.py"
+      ]
+    },
+    {
+      "from": "peer",
+      "to": "core",
+      "label": "request + phase_request",
+      "transport": "ROS2 DDS std_msgs/msg/String strict JSON",
+      "payload": "request + phase_request",
+      "unit": "strict typed fields: frame integer, simulation timestamp s, position m, velocity m/s, yaw rad, throttle/brake 0..1, steer -1..1",
+      "source": [
+        "src/autonomy/ros2_contract.py:653-699",
+        "src/autonomy/adapters/scenario_dds.py:199-246",
+        "src/autonomy/adapters/scenario_phase_dds.py"
+      ]
+    },
+    {
+      "from": "core",
+      "to": "peer",
+      "label": "reply + phase_ack",
+      "transport": "ROS2 DDS std_msgs/msg/String strict JSON",
+      "payload": "reply + phase_ack",
+      "unit": "strict typed fields: frame integer, simulation timestamp s, position m, velocity m/s, yaw rad, throttle/brake 0..1, steer -1..1",
+      "source": [
+        "src/autonomy/ros2_contract.py:653-699",
+        "src/autonomy/adapters/scenario_dds.py:199-246",
+        "src/autonomy/adapters/scenario_phase_dds.py"
+      ]
+    }
+  ],
+  "qos": {
+    "reliability": "RELIABLE",
+    "durability": "VOLATILE",
+    "history": "KEEP_LAST",
+    "depth": 1,
+    "application_queue_capacity": 1
+  },
+  "namespace": "/m4_scenario/s_<SHA256 of canonical ScenarioBinding>",
+  "control_priority": [
+    "contract invalid or Abort -> safety brake",
+    "minimum of signal / lead / pedestrian / depth / turn / endpoint / cruise constraints",
+    "one Controller -> one proposal -> owner applies/readback"
+  ],
+  "gt_dashed_edges": "Scene setup, NPC actions, static map calibration, independent evaluation and veto only; never label these RGB perception",
+  "timing": {
+    "sr_dt_simulation_s": 0.05,
+    "normal_cycle_wall_s": 0.2,
+    "normal_mode": "strict; selected F01 debug diagnostic_only",
+    "command_freshness_wall_s": 0.2,
+    "phase_ack_wall_s": 0.2,
+    "guard_wall_s": 0.05,
+    "selected_stall_wall_s": 2.0
+  },
+  "sources": [
+    "src/autonomy/adapters/scenario_ros2_node.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_phase_dds.py",
+    "src/autonomy/adapters/scenario_live3_process.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_bridge.py"
+  ]
+}

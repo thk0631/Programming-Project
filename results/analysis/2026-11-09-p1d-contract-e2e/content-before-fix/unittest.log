@@ -1,0 +1,46 @@
+test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) ... 
+  test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='document') ... FAIL
+  test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='caps') ... FAIL
+  test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='endpoint') ... FAIL
+  test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='signal') ... FAIL
+
+======================================================================
+FAIL: test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='document')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 285, in test_mutated_selected_turn_content_rejected_before_factory_or_core
+    with self.assertRaises(ValueError):create_prepared_turn_bridge(p)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='caps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 285, in test_mutated_selected_turn_content_rejected_before_factory_or_core
+    with self.assertRaises(ValueError):create_prepared_turn_bridge(p)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='endpoint')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 286, in test_mutated_selected_turn_content_rejected_before_factory_or_core
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='signal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 285, in test_mutated_selected_turn_content_rejected_before_factory_or_core
+    with self.assertRaises(ValueError):create_prepared_turn_bridge(p)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.128s
+
+FAILED (failures=4)

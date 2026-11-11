@@ -1,0 +1,57 @@
+{
+  "failures": 0,
+  "results": [
+    {
+      "name": "B_not_ready",
+      "reason": "B_NOT_READY_INGRESS_DEADLINE_RACE",
+      "expected": "B_NOT_READY_INGRESS_DEADLINE_RACE",
+      "status": "PASS"
+    },
+    {
+      "name": "B_used",
+      "reason": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "expected": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "status": "PASS"
+    },
+    {
+      "name": "B_without_explicit_profile",
+      "reason": "ENTRY_SCOPE",
+      "expected": "ENTRY_SCOPE",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown_B",
+      "reason": "ENTRY_TEST_PROFILE",
+      "expected": "ENTRY_TEST_PROFILE",
+      "status": "PASS"
+    },
+    {
+      "name": "A_unchanged",
+      "reason": null,
+      "expected": null,
+      "status": "PASS"
+    },
+    {
+      "name": "default_unchanged",
+      "reason": null,
+      "expected": null,
+      "status": "PASS"
+    },
+    {
+      "name": "A_used",
+      "reason": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "expected": "ENTRY_APPROVAL_USED_NO_RETRY",
+      "status": "PASS"
+    },
+    {
+      "name": "A_changed_source_hash",
+      "reason": "ENTRY_SOURCE_CHANGED",
+      "expected": "ENTRY_SOURCE_CHANGED",
+      "status": "PASS"
+    }
+  ],
+  "WSLCalls": 0,
+  "ProcessStarts": 0,
+  "ActualApprovalCreated": false,
+  "tests": 8
+}

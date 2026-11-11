@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "unique_cases": 26,
+  "groups": {
+    "ports_and_logging": 15,
+    "rollback": 5,
+    "delivery": 1,
+    "read_only_entry": 5
+  },
+  "modified": [
+    "scripts/m4_live3_delivery.py",
+    "scripts/prepare_m4_diagnostics.ps1"
+  ],
+  "new": [
+    "scripts/invoke_m4_diagnostics_logged.ps1"
+  ],
+  "unchanged_prior_operating_sources": 350,
+  "f01_tests_repeated": 0,
+  "index_unchanged": true,
+  "actual": "NOT_RUN",
+  "current_windows": "CIM_QUERY_BLOCKED_EXCEPT_WER_ABSENT",
+  "old_failure_exception": "UNKNOWN"
+}

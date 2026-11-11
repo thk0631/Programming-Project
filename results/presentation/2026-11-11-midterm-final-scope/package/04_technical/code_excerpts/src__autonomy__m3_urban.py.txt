@@ -1,0 +1,98 @@
+SOURCE: src/autonomy/m3_urban.py
+SOURCE_SHA256: 94a41dd9a0f896322ea70b673dc070719cdba2ba8c4e9763e0279d829b586966
+SOURCE_LINES: 117
+SELECTED_LINES: 18-107
+PURPOSE: GREEN2 및 곡률 감속 envelope
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0018: class RouteSignals:
+0019:     """GREEN confirmation belongs to one target. Passing requires fresh permission."""
+0020:     def __init__(self, boundaries):
+0021:         self.boundaries = tuple(boundaries)
+0022:         for i,b in enumerate(self.boundaries):
+0023:             if (not isinstance(b.identity,str) or not b.identity
+0024:                     or not all(math.isfinite(v) for v in (b.activate_s,b.stop_s))
+0025:                     or b.activate_s >= b.stop_s
+0026:                     or (i and self.boundaries[i-1].stop_s >= b.activate_s)):
+0027:                 raise ValueError('Invalid signal order/activation')
+0028:         if len({b.identity for b in boundaries}) != len(boundaries):
+0029:             raise ValueError('Duplicate signal identity')
+0030:         self.index=0;self.green_count=0;self.last_frame=-1;self.last_progress=-math.inf
+0031: 
+0032:     def observe(self, front_s, target_id, observation, clock):
+0033:         if not math.isfinite(front_s) or front_s < self.last_progress-.15:
+0034:             raise ValueError('Route discontinuity requires a new signal session')
+0035:         self.last_progress=front_s
+0036:         stamp=Stamp(Source.DERIVED,clock.timestamp_s,clock.frame,True)
+0037:         if self.index>=len(self.boundaries):
+0038:             return TrafficSignalObservation(False,Signal.UNKNOWN,None,stamp)
+0039:         b=self.boundaries[self.index]
+0040:         if front_s < b.activate_s:
+0041:             return TrafficSignalObservation(False,Signal.UNKNOWN,None,stamp)
+0042:         fresh=(target_id==b.identity and isinstance(observation,TrafficSignalObservation)
+0043:                and observation.relevant and observation.stamp.source in (Source.SENSOR,Source.DERIVED)
+0044:                and observation.stamp.frame >= self.last_frame
+0045:                and follow_stamp_fresh(observation.stamp,clock))
+0046:         if not fresh:
+0047:             self.green_count=0
+0048:             return TrafficSignalObservation(True,Signal.UNKNOWN,b.stop_s-front_s,replace(stamp,valid=False))
+0049:         if observation.stamp.frame > self.last_frame:
+0050:             self.last_frame=observation.stamp.frame
+0051:             self.green_count=self.green_count+1 if observation.state is Signal.GREEN else 0
+0052:         state=observation.state
+0053:         if state is Signal.GREEN and self.green_count<2:state=Signal.UNKNOWN
+0054:         if front_s > b.stop_s:
+0055:             if state is not Signal.GREEN:
+0056:                 raise ValueError('Signal boundary crossed without fresh GREEN2')
+0057:             self.index+=1;self.green_count=0;self.last_frame=-1
+0058:             # Passed target is retired. Next target stays UNKNOWN until its own RGB.
+0059:             return self.observe(front_s,None,None,clock)
+0060:         return TrafficSignalObservation(True,state,b.stop_s-front_s,observation.stamp)
+0061: 
+0062: 
+0063: def curvature_profile(route, yaws, request_mps=20/3.6, lateral_accel=1., deceleration=1.5):
+0064:     """Design caps with a backward braking envelope. Not a tuned actuator model."""
+0065:     if len(yaws)!=len(route.points) or min(request_mps,lateral_accel,deceleration)<=0:
+0066:         raise ValueError('Invalid speed profile')
+0067:     caps=[request_mps]*len(yaws)
+0068:     for i,d in enumerate(route.lengths):
+0069:         k=abs(math.remainder(yaws[i+1]-yaws[i],2*math.pi))/d
+0070:         if k>1e-9:caps[i]=caps[i+1]=min(caps[i],caps[i+1],math.sqrt(lateral_accel/k))
+0071:     for i in range(len(caps)-2,-1,-1):
+0072:         caps[i]=min(caps[i],math.sqrt(caps[i+1]**2+2*deceleration*route.lengths[i]))
+0073:     return caps
+0074: 
+0075: 
+0076: def straight_lead_guard(observation, route_yaw_change_rad, expected_lead=True):
+0077:     """Do not mislabel straight P10/radial estimates as validated curved estimates."""
+0078:     if expected_lead and not observation.exists:return 'EXPECTED_LEAD_NOT_OBSERVED'
+0079:     if observation.exists and abs(route_yaw_change_rad)>1e-6:
+0080:         return 'CURVED_LEAD_METRICS_NOT_VALIDATED'
+0081:     return None
+0082: 
+0083: 
+0084: def constrained_target(world, curve_cap_mps, remaining_m, request_mps=20/3.6, *, lead_enabled=True):
+0085:     if not math.isfinite(curve_cap_mps) or curve_cap_mps<0:
+0086:         raise ValueError('Invalid curvature cap')
+0087:     cfg=BehaviorConfig(cruise_speed_mps=request_mps,lead_enabled=lead_enabled)
+0088:     target=decide(world,cfg)
+0089:     # Diagnostic caps use the same policy operands, without clipping every cap
+0090:     # to cruise (that would falsely label GREEN/unlimited lead as binding).
+0091:     lead_cap=None
+0092:     if target.behavior is not Behavior.EMERGENCY_STOP and world.lead is not None and world.lead.exists and world.lead.on_route:
+0093:         room=max(0.,world.lead.gap_m-cfg.standstill_gap_m)
+0094:         speed=max(0.,world.ego.speed_mps+world.lead.relative_speed_mps)
+0095:         lead_cap=min(room/cfg.time_headway_s,math.sqrt(speed*speed+2*cfg.deceleration_mps2*room))
+0096:     signal_cap=None
+0097:     if target.behavior is not Behavior.EMERGENCY_STOP and world.signal.relevant and world.signal.state in (Signal.RED,Signal.YELLOW):
+0098:         signal_cap=math.sqrt(2*cfg.deceleration_mps2*max(0.,world.signal.stop_line_distance_m-cfg.signal_buffer_m))
+0099:     caps=dict(request=request_mps,
+0100:         lead=lead_cap, signal=signal_cap,
+0101:         curvature=curve_cap_mps,
+0102:         endpoint=math.sqrt(3*max(0.,remaining_m-.25)))
+0103:     if curve_cap_mps<target.speed_mps:
+0104:         target=replace(target,speed_mps=curve_cap_mps,stop_required=curve_cap_mps==0,
+0105:                        reasons=target.reasons+('curvature_limit',))
+0106:     target=endpoint_target(target,remaining_m)
+0107:     binding=[name for name,v in caps.items() if v is not None and math.isclose(v,target.speed_mps,abs_tol=1e-9)]

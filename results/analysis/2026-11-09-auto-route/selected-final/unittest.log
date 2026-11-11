@@ -1,0 +1,50 @@
+test_canonical_inputs_geometry_repeat_and_goal_change (test_generated_route.CanonicalStageTests.test_canonical_inputs_geometry_repeat_and_goal_change) ... ok
+test_canonical_left_complete_official_flow (test_generated_route.CanonicalStageTests.test_canonical_left_complete_official_flow) ... ok
+test_content_changes_unbound_signal_and_finite_window_rejected (test_generated_route.CanonicalStageTests.test_content_changes_unbound_signal_and_finite_window_rejected) ... ok
+test_distinct_straight_factory_core_and_schema_binding (test_generated_route.CanonicalStageTests.test_distinct_straight_factory_core_and_schema_binding) ... ok
+test_negative_inputs_map_direction_junction_lane_change_and_disconnection (test_generated_route.CanonicalStageTests.test_negative_inputs_map_direction_junction_lane_change_and_disconnection) ... ok
+test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) ... ok
+test_both_saved_routes_through_remote_curve_steer_endpoint_readback (test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback) ... {"scope": "OFFLINE_DOUBLE_NOT_ACTUAL", "direction": "LEFT", "requests": 23, "steps": 23, "consumes": 23, "readbacks": 23, "acks": 69, "endpoint": {"scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK", "sensor_remaining_m": 0.19999999999998863, "gt_remaining_m": 0.19999999999998863, "sensor_endpoint_distance_m": 0.19999999999999432, "gt_endpoint_distance_m": 0.19999999999999432, "position_tolerance_m": 0.5, "position_ok": true, "signals_passed": true, "normal_endpoint_stop": true, "command_applied": true, "sensor_speed_mps": 0.0, "gt_speed_mps": 0.0, "stop_speed_mps": 0.2, "both_speeds_ok": true, "whole_body_margin_m": 1.1999902663281943, "hold": {"criterion": "elapsed_time_v1", "required_s": 1.0, "samples": 21, "first_timestamp": 1.2, "last_timestamp": 2.2, "duration_s": 1.0000000000000002, "sample_count_20_pass": true, "elapsed_time_pass": true, "status": "PASS", "consecutive_stop_samples": 21, "stop_start_timestamp_s": 1.2, "stop_end_timestamp_s": 2.2, "stop_hold_duration_s": 1.0000000000000002, "time_tolerance_s": 1.1102230246251565e-15}, "complete": true}, "termination": "ENDPOINT_STOP_CANDIDATE"}
+{"scope": "OFFLINE_DOUBLE_NOT_ACTUAL", "direction": "RIGHT", "requests": 23, "steps": 23, "consumes": 23, "readbacks": 23, "acks": 69, "endpoint": {"scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK", "sensor_remaining_m": 0.19999999999999574, "gt_remaining_m": 0.19999999999999574, "sensor_endpoint_distance_m": 0.19999999999999432, "gt_endpoint_distance_m": 0.19999999999999432, "position_tolerance_m": 0.5, "position_ok": true, "signals_passed": true, "normal_endpoint_stop": true, "command_applied": true, "sensor_speed_mps": 0.0, "gt_speed_mps": 0.0, "stop_speed_mps": 0.2, "both_speeds_ok": true, "whole_body_margin_m": 1.1999902663281943, "hold": {"criterion": "elapsed_time_v1", "required_s": 1.0, "samples": 21, "first_timestamp": 1.2, "last_timestamp": 2.2, "duration_s": 1.0000000000000002, "sample_count_20_pass": true, "elapsed_time_pass": true, "status": "PASS", "consecutive_stop_samples": 21, "stop_start_timestamp_s": 1.2, "stop_end_timestamp_s": 2.2, "stop_hold_duration_s": 1.0000000000000002, "time_tolerance_s": 1.1102230246251565e-15}, "complete": true}, "termination": "ENDPOINT_STOP_CANDIDATE"}
+ok
+test_expected_rgb_signal_identity_supervised_independently_of_gt_color (test_scenario_turns.TurnsTests.test_expected_rgb_signal_identity_supervised_independently_of_gt_color) ... ok
+test_foreign_turn_identity_before_core_step_and_curved_lead_rejected (test_scenario_turns.TurnsTests.test_foreign_turn_identity_before_core_step_and_curved_lead_rejected) ... ok
+test_route_direction_discontinuity_lane_and_pose_rejected (test_scenario_turns.TurnsTests.test_route_direction_discontinuity_lane_and_pose_rejected) ... ok
+test_sensor_factory_uses_exact_turn_route_and_no_actual_enable (test_scenario_turns.TurnsTests.test_sensor_factory_uses_exact_turn_route_and_no_actual_enable) ... ok
+test_signal_unknown_and_missing_readback_never_endpoint_success (test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success) ... ok
+test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) ... ok
+test_wrong_binding_schema_and_reply_steer_cannot_be_consumed (test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed) ... ok
+test_left_complete (test_p1d_sensor_flow.FlowTests.test_left_complete) ... ERROR
+test_right_complete (test_p1d_sensor_flow.FlowTests.test_right_complete) ... ok
+test_02_complete_actual_profile_flow (test_p1c_sensor_flow.FlowTests.test_02_complete_actual_profile_flow) ... ok
+test_twenty_request_single_core_proposal_apply_readback_and_acks (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks) ... ok
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ok
+test_wrong_route_binding_rejected_before_controller (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller) ... ok
+test_moving_slower_stop_fresh_departure_single_core_readback_ack (test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack) ... ok
+test_red_unknown_green2_and_endpoint_remain_stricter_than_departure (test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure) ... ok
+test_selected_plan_preserves_strict_run_config_and_signal_scope (test_scenario_moving_lead.MovingTests.test_selected_plan_preserves_strict_run_config_and_signal_scope) ... ok
+
+======================================================================
+ERROR: test_left_complete (test_p1d_sensor_flow.FlowTests.test_left_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 420, in test_left_complete
+    def test_left_complete(self):self.complete('LEFT')
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 409, in complete
+    finally:r.close()
+            ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1d_sensor_flow.py", line 186, in close
+    shutil.copytree(self.out,dest)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 600, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 498, in _copytree
+    os.makedirs(dst, exist_ok=dirs_exist_ok)
+  File "<frozen os>", line 225, in makedirs
+FileExistsError: [WinError 183] 파일이 이미 있으므로 만들 수 없습니다: 'C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-09-auto-route\\selected-final\\p1d-flow\\offline-complete-left-world-17'
+
+----------------------------------------------------------------------
+Ran 23 tests in 188.678s
+
+FAILED (errors=1)

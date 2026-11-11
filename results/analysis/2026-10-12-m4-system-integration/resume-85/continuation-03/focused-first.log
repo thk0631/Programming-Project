@@ -1,0 +1,98 @@
+test_missing_local_space_holds (test_r85_c03_boundaries.ApproachTests.test_missing_local_space_holds) ... ok
+test_red_still_holds (test_r85_c03_boundaries.ApproachTests.test_red_still_holds) ... ok
+test_unknown_cannot_enter_conflict (test_r85_c03_boundaries.ApproachTests.test_unknown_cannot_enter_conflict) ... ok
+test_unknown_distant_crossing_allows_only_depth_bounded_initial_approach (test_r85_c03_boundaries.ApproachTests.test_unknown_distant_crossing_allows_only_depth_bounded_initial_approach) ... ok
+test_unknown_does_not_release_yield (test_r85_c03_boundaries.ApproachTests.test_unknown_does_not_release_yield) ... ok
+test_late_normal_native_return_does_not_issue_expired_settings_rpc (test_r85_c03_boundaries.TickTests.test_late_normal_native_return_does_not_issue_expired_settings_rpc) ... ERROR
+test_already_confirmed_same_abort_is_reused_without_resend (test_scenario_brake_confirmation.BrakeConfirmationTests.test_already_confirmed_same_abort_is_reused_without_resend) ... ok
+test_apply_return_after_budget_is_late_observation (test_scenario_brake_confirmation.BrakeConfirmationTests.test_apply_return_after_budget_is_late_observation) ... ok
+test_brake_tick_duplicate_never_native_retry (test_scenario_brake_confirmation.BrakeConfirmationTests.test_brake_tick_duplicate_never_native_retry) ... ok
+test_brake_tick_inflight_nested_tick_blocked (test_scenario_brake_confirmation.BrakeConfirmationTests.test_brake_tick_inflight_nested_tick_blocked) ... ok
+test_cleanup_before_confirmation_terminal_no_new_tick (test_scenario_brake_confirmation.BrakeConfirmationTests.test_cleanup_before_confirmation_terminal_no_new_tick) ... ok
+test_confirmation_success_cleanup_failure_remain_separate (test_scenario_brake_confirmation.BrakeConfirmationTests.test_confirmation_success_cleanup_failure_remain_separate) ... ok
+test_deadline_equal (test_scenario_brake_confirmation.BrakeConfirmationTests.test_deadline_equal) ... ok
+test_deadline_equal_cannot_select_carla_zero_timeout_fallback (test_scenario_brake_confirmation.BrakeConfirmationTests.test_deadline_equal_cannot_select_carla_zero_timeout_fallback) ... ok
+test_deadline_just_after (test_scenario_brake_confirmation.BrakeConfirmationTests.test_deadline_just_after) ... ok
+test_deadline_just_before (test_scenario_brake_confirmation.BrakeConfirmationTests.test_deadline_just_before) ... ok
+test_ego_mismatch_no_tick (test_scenario_brake_confirmation.BrakeConfirmationTests.test_ego_mismatch_no_tick) ... ok
+test_epoch_binding_tamper_rejected (test_scenario_brake_confirmation.BrakeConfirmationTests.test_epoch_binding_tamper_rejected) ... ok
+test_existing_guard_monitors_recovery_with_owner_and_ros_clock_frozen (test_scenario_brake_confirmation.BrakeConfirmationTests.test_existing_guard_monitors_recovery_with_owner_and_ros_clock_frozen) ... ok
+test_expire_after_apply_before_tick (test_scenario_brake_confirmation.BrakeConfirmationTests.test_expire_after_apply_before_tick) ... ok
+test_first_abort_anchor_includes_owner_delay_no_extension (test_scenario_brake_confirmation.BrakeConfirmationTests.test_first_abort_anchor_includes_owner_delay_no_extension) ... ok
+test_followup_reply_apply_prepare_rejected_after_abort (test_scenario_brake_confirmation.BrakeConfirmationTests.test_followup_reply_apply_prepare_rejected_after_abort) ... ok
+test_foreign_session_binding_rejected (test_scenario_brake_confirmation.BrakeConfirmationTests.test_foreign_session_binding_rejected) ... ok
+test_invalid_clock_fail_closed (test_scenario_brake_confirmation.BrakeConfirmationTests.test_invalid_clock_fail_closed) ... ok
+test_known_normal_return_can_precede_one_distinct_brake_tick (test_scenario_brake_confirmation.BrakeConfirmationTests.test_known_normal_return_can_precede_one_distinct_brake_tick) ... ok
+test_normal_tick_inflight_abort_no_overlap_or_reclassification (test_scenario_brake_confirmation.BrakeConfirmationTests.test_normal_tick_inflight_abort_no_overlap_or_reclassification) ... ok
+test_old_frame_cached_full_brake_cannot_confirm (test_scenario_brake_confirmation.BrakeConfirmationTests.test_old_frame_cached_full_brake_cannot_confirm) ... ok
+test_owner_returns_after_budget_no_tick_terminal (test_scenario_brake_confirmation.BrakeConfirmationTests.test_owner_returns_after_budget_no_tick_terminal) ... ok
+test_per_call_frame_wait_is_remaining_not_global_rpc_timeout (test_scenario_brake_confirmation.BrakeConfirmationTests.test_per_call_frame_wait_is_remaining_not_global_rpc_timeout) ... ok
+test_post_readback_safety_error_does_not_erase_command_evidence (test_scenario_brake_confirmation.BrakeConfirmationTests.test_post_readback_safety_error_does_not_erase_command_evidence) ... ok
+test_readback_operation_overruns_fixed_budget (test_scenario_brake_confirmation.BrakeConfirmationTests.test_readback_operation_overruns_fixed_budget) ... ok
+test_sensor_wait_cancellation_then_owner_brake (test_scenario_brake_confirmation.BrakeConfirmationTests.test_sensor_wait_cancellation_then_owner_brake) ... ok
+test_single_brake_tick_readback_cleanup_not_physical_stop (test_scenario_brake_confirmation.BrakeConfirmationTests.test_single_brake_tick_readback_cleanup_not_physical_stop) ... ok
+test_sub_millisecond_remaining_cannot_select_global_timeout (test_scenario_brake_confirmation.BrakeConfirmationTests.test_sub_millisecond_remaining_cannot_select_global_timeout) ... ok
+test_tick_returns_after_budget_no_retroactive_success (test_scenario_brake_confirmation.BrakeConfirmationTests.test_tick_returns_after_budget_no_retroactive_success) ... ok
+test_unissued_tick_cannot_forge_return_receipt (test_scenario_brake_confirmation.BrakeConfirmationTests.test_unissued_tick_cannot_forge_return_receipt) ... ok
+test_unknown_command_progress_no_resend (test_scenario_brake_confirmation.BrakeConfirmationTests.test_unknown_command_progress_no_resend) ... ok
+test_unknown_tick_progress_preserved_no_second_call (test_scenario_brake_confirmation.BrakeConfirmationTests.test_unknown_tick_progress_preserved_no_second_call) ... ok
+test_worker_death_does_not_require_remote_ready_to_brake (test_scenario_brake_confirmation.BrakeConfirmationTests.test_worker_death_does_not_require_remote_ready_to_brake) ... ok
+test_world_mismatch_no_tick_or_brake_bypass (test_scenario_brake_confirmation.BrakeConfirmationTests.test_world_mismatch_no_tick_or_brake_bypass) ... ok
+test_wrong_readback_flags_fail_without_resend (test_scenario_brake_confirmation.BrakeConfirmationTests.test_wrong_readback_flags_fail_without_resend) ... ok
+test_wrong_readback_value_fails_cleanup_succeeds (test_scenario_brake_confirmation.BrakeConfirmationTests.test_wrong_readback_value_fails_cleanup_succeeds) ... ok
+test_background_and_clipping_not_vehicle_clearance (test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance) ... ok
+test_binding_and_replay_rejected (test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected) ... ok
+test_complete_body_exit_not_surface_exit (test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit) ... ok
+test_distinct_ambiguous_vehicle_not_merged (test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged) ... ok
+test_duplicate_boxes_do_not_drop_positive_support (test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support) ... ok
+test_missing_does_not_prove_exit_or_reuse_identity (test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity) ... ok
+
+======================================================================
+ERROR: test_late_normal_native_return_does_not_issue_expired_settings_rpc (test_r85_c03_boundaries.TickTests.test_late_normal_native_return_does_not_issue_expired_settings_rpc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 425, in issued
+    if phase:phase.tick_returned(self,result)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 750, in tick_returned
+    try:self._brake_check_locked()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 458, in _brake_check_locked
+    self._brake_fail_locked('BRAKE_CONFIRMATION_TIMEOUT');raise RuntimeError('BRAKE_CONFIRMATION_TIMEOUT')
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: BRAKE_CONFIRMATION_TIMEOUT
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_r85_c03_boundaries.py", line 42, in test_late_normal_native_return_does_not_issue_expired_settings_rpc
+    with self.assertRaisesRegex(RuntimeError,'TIMEOUT'):h.world.tick()
+                                                        ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 432, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_phase.py", line 92, in request
+    def request(_,fn):return fn(),{'offline_external_pacer':True}
+                             ^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 427, in issued
+    if phase:phase.owner_tick_failure(exc)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 481, in owner_tick_failure
+    if self.owner_abort_callback:self.owner_abort_callback(str(reason))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 296, in _phase_tick_failed
+    self.termination.begin_stop('SAFETY_ABORT:TICK:'+reason,clock)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_termination.py", line 38, in begin_stop
+    self.request={'reason':reason,'clock':asdict(clock),
+                                          ^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\dataclasses.py", line 1328, in asdict
+    raise TypeError("asdict() should be called on dataclass instances")
+TypeError: asdict() should be called on dataclass instances
+
+----------------------------------------------------------------------
+Ran 48 tests in 20.146s
+
+FAILED (errors=1)

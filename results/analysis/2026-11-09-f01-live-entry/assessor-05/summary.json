@@ -1,0 +1,24 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-f01-live-entry/run_offline_checks.py",
+    "assessor-05",
+    "test_f01_live_entry.EntryTests.test_final_assessor_requires_f01_and_external_cleanup"
+  ],
+  "tests_run": 1,
+  "success": false,
+  "elapsed_wall_s": 0.3279999999940628,
+  "outcomes": [
+    {
+      "test": "test_f01_live_entry.EntryTests.test_final_assessor_requires_f01_and_external_cleanup",
+      "status": "FAIL"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "map_route_evidence": [],
+  "turn_flow_summary": [],
+  "test_p1ae_sensor_flow": []
+}

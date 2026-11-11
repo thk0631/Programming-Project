@@ -1,0 +1,19 @@
+{
+  "run_id": "f01-env-0f01c7e876b44fee93fbe0653f73798e",
+  "status": "CLEANUP_NOT_VERIFIED",
+  "actual_driving": false,
+  "stations": [],
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-02\\observe_environment.py\", line 356, in run\n    detail=capture_station(world,candidate,progress,folder,owned,output,started+180.,run_id,data['ego_corners'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-02\\observe_environment.py\", line 272, in capture_station\n    collect_frames(world,streams,queues,sensor_pose,2,output,deadline)\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-02\\observe_environment.py\", line 210, in collect_frames\n    frame=world.tick(5.);snapshot=world.get_snapshot()\n          ^^^^^^^^^^^^^^\nRuntimeError: time-out of 10000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000\n"
+    }
+  ],
+  "cleanup": {
+    "errors": [
+      "SERVER_DEAD_WORLD_SPECTATOR_SENSOR_READBACK_NOT_VERIFIED"
+    ]
+  },
+  "continuous_80m_visibility": "NOT_PROVEN_BY_MAXIMUM_SEVEN_STATIC_POSITIONS"
+}

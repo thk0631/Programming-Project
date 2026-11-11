@@ -1,0 +1,21 @@
+{
+  "FirstFailure": {
+    "Message": "SERVER_EXIT_DURING_CAPTURE",
+    "ErrorRecord": "SERVER_EXIT_DURING_CAPTURE",
+    "UTC": "2026-11-10T04:46:25.2905862+00:00",
+    "Stack": "at Invoke-SurveyOnce, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-01\\observe-once.ps1: line 129\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-01\\observe-once.ps1: line 176",
+    "Position": "At C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-road-observe-01\\observe-once.ps1:129 char:38\r\n+ … if($supervisor.Process.HasExited){throw 'SERVER_EXIT_DURING_CAPTURE'}\r\n+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "Type": "System.Management.Automation.RuntimeException"
+  },
+  "ServerDispatches": 1,
+  "AdditionalExecution": "FORBIDDEN",
+  "IndexUnchanged": true,
+  "UTC": "2026-11-10T04:47:05.6966126+00:00",
+  "WindowsSettings": "NO_FIREWALL_WER_UAC_MUTATION_REQUESTED",
+  "RunId": "f01-env-77a31757f56a42098fc8c9ca10d12ff0",
+  "CleanupErrors": [
+    "CAMERA_WORKER_NOT_EXITED_AFTER_STOP",
+    "camera-observation:PROCESS_STILL_RUNNING"
+  ],
+  "Driving": false
+}

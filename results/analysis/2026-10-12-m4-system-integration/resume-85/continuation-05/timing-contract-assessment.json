@@ -1,0 +1,34 @@
+{
+  "correction": "Initial commentary equated >0.2s sensor processing with CYCLE overrun. Operating call order shows sensor read occurs in PREPARE before begin_request. That equivalence is incorrect.",
+  "call_order": [
+    "scenario_session.step -> phase.prepare(clock): PREPARE fixed2s (existing bounded startup exception)",
+    "scenario_sensors.read: raw write/hash,pose readback,RGB/Radar inference,RouteDepthProducer.observe",
+    "scenario_session -> bridge.observe -> scenario_dds -> phase.begin_request: normal CYCLE .2s",
+    "DDS/core/consume/apply/native tick/post-validation/END ACK"
+  ],
+  "measured_depth_cpu": {
+    "n": 5,
+    "min_s": 0.2910801000034553,
+    "median_s": 0.38468870000360766,
+    "p95_s": 0.44765020000049843,
+    "max_s": 0.4568010000002687
+  },
+  "cycle_violation_proven": false,
+  "prepare_pass_proven": false,
+  "actual_benchmark": false,
+  "consequences": [
+    "PREPARE must include all other sensing/inference/RPC work under existing2s",
+    "shared CPU/memory/disk work can indirectly delay DDS/guard/tick; unmeasured",
+    "median*1600=615.5019200057723s for depth alone, extrapolation not observed run",
+    "20Hz storage rate is per simulation second; synchronous paused simulation need not produce20 wall-clock fps"
+  ],
+  "retained": {
+    "cycle_s": 0.2,
+    "abort_s": 0.2,
+    "guard_s": 0.05,
+    "overall_wall_s": 600,
+    "cleanup_reserved_s": 20,
+    "historical_1_231811_cause": "UNKNOWN",
+    "historical_abort": "NOT_VERIFIED"
+  }
+}

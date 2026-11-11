@@ -1,0 +1,8 @@
+{
+  "first": "collect-actual.stdout-stderr.log: collector compared compressed .bgra.zlib SHA to runtime raw BGRA payload SHA; assertion failed.",
+  "correction": "Match runtime writer: zlib decompress, verify raw byte count and raw SHA; record container SHA separately.",
+  "preserved": "First collector code, traceback, and source-freeze files retained; second extraction did not overwrite them.",
+  "actual_runtime_error": null,
+  "operating_source_changed": false,
+  "additional_actual": 0
+}

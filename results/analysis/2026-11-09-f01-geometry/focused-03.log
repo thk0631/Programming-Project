@@ -1,0 +1,16 @@
+.F
+======================================================================
+FAIL: test_invalid_geometry_brakes_through_existing_owner_before_record_io (test_f01_geometry_preparation.GeometryTests.test_invalid_geometry_brakes_through_existing_owner_before_record_io)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_geometry_preparation.py", line 124, in test_invalid_geometry_brakes_through_existing_owner_before_record_io
+    self.assertEqual('F01_NPC_INVALID_GEOMETRY',r.geometry_saved['first_failure']['failure'])
+AssertionError: 'F01_NPC_INVALID_GEOMETRY' != 'SAFETY_ABORT:RuntimeError:LOCALIZATION_COLLECTION_INVALID'
+- F01_NPC_INVALID_GEOMETRY
++ SAFETY_ABORT:RuntimeError:LOCALIZATION_COLLECTION_INVALID
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 15.337s
+
+FAILED (failures=1)

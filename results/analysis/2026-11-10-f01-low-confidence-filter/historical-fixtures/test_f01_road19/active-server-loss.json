@@ -1,0 +1,40 @@
+{
+  "errors": [],
+  "request": {
+    "reason": "SAFETY_ABORT:RuntimeError:INJECTED_CARLA_SERVER_UNAVAILABLE",
+    "clock": {
+      "timestamp_s": 2.15,
+      "frame": 43
+    },
+    "follow_active_start": {
+      "timestamp_s": 2.15,
+      "frame": 43
+    },
+    "elapsed_follow_s": 0.0
+  },
+  "confirmation": {
+    "binding": {
+      "run_id": "offline-p1ae-resume20-road19-server-loss",
+      "session_id": "offline-p1ae-resume20-road19-server-loss",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "e90f2ee283c1d72a3c368b4d5e3e38ec455302fe038839ea06d6c619a4aed7f5"
+    },
+    "epoch": 1,
+    "frame": 43,
+    "request_id": "request-1",
+    "abort_s": 4e-05,
+    "deadline": 0.20004000000000002,
+    "reason": "SAFETY_ABORT:RuntimeError:INJECTED_CARLA_SERVER_UNAVAILABLE",
+    "status": "NOT_VERIFIED",
+    "error": "WAIT_BRAKE",
+    "clock": null,
+    "command": null,
+    "api_returned": false,
+    "tick_used": false,
+    "readback": null
+  },
+  "normal_controller_delta": 0,
+  "safety": "SERVER_UNAVAILABLE_BRAKE_DELIVERY_NOT_VERIFIED",
+  "world_restore": "NOT_VERIFIED"
+}

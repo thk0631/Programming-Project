@@ -1,0 +1,94 @@
+SOURCE: src/autonomy/controller.py
+SOURCE_SHA256: f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36
+SOURCE_LINES: 175
+SELECTED_LINES: 38-66,122-175
+PURPOSE: P1A/B 경로 조향·속도 PI·목적지 cap
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0038: def endpoint_target(target, remaining_m, deceleration=1.5):
+0039:     if not finite(remaining_m) or deceleration <= 0:
+0040:         raise ValueError('Invalid endpoint constraint')
+0041:     cap=math.sqrt(2*deceleration*max(0.,remaining_m-.25))
+0042:     if cap < target.speed_mps:
+0043:         return replace(target,speed_mps=cap,stop_required=cap==0,
+0044:                        reasons=target.reasons+('endpoint_limit',))
+0045:     return target
+0046: 
+0047: 
+0048: class Controller:
+0049:     def __init__(self,wheelbase_m=2.85,max_steer_rad=.70,*,integral_policy=BASELINE_INTEGRAL_POLICY,
+0050:                  integral_parameters=None, output_policy=BASELINE_OUTPUT_POLICY, output_parameters=None):
+0051:         if not finite(wheelbase_m) or not finite(max_steer_rad) or min(wheelbase_m,max_steer_rad)<=0:
+0052:             raise ValueError('Invalid steering geometry')
+0053:         self.wheelbase=wheelbase_m
+0054:         self.max_steer=max_steer_rad
+0055:         self.integral_policy=validate_integral_policy(integral_policy)
+0056:         self.integral_parameters=validate_integral_parameters(integral_policy,integral_parameters)
+0057:         self.output_parameters=validate_output_policy(output_policy,output_parameters)
+0058:         self.output_policy=output_policy
+0059:         if self.output_parameters is not None and integral_policy!=BASELINE_INTEGRAL_POLICY:
+0060:             raise ValueError('Throttle damping requires unchanged Baseline integral')
+0061:         self._throttle_damping=ThrottleDamping(self.output_parameters) if self.output_parameters is not None else None
+0062:         self.integral=0.
+0063:         self.previous_target=None
+0064:         self._rise_previous=None
+0065:         self._rise_acceleration=0.
+0066:         self.last_integral_trace=None
+
+[... selected range ...]
+
+0122:     def step(self,ego,target,dt=.05):
+0123:         if not finite(dt) or dt<=0:
+0124:             if self._throttle_damping is not None:self._throttle_damping.reset()
+0125:             if self.integral_policy in CONTINUOUS_INTEGRAL_POLICIES:self._reset_rise()
+0126:             raise ValueError('Invalid dt')
+0127:         if self.integral_policy in CONTINUOUS_INTEGRAL_POLICIES and not .001<=dt<=.2:
+0128:             self._reset_rise()
+0129:             raise ValueError('Candidate 2 dt outside numerical range')
+0130:         if self._throttle_damping is not None and not .001<=dt<=.2:
+0131:             self._throttle_damping.reset()
+0132:             raise ValueError('Throttle damping dt outside numerical range')
+0133:         stamp=Stamp(Source.DERIVED,ego.stamp.timestamp_s,ego.stamp.frame,True)
+0134:         valid=(ego.position.valid() and finite(ego.yaw_rad) and finite(ego.speed_mps)
+0135:                and ego.speed_mps>=0 and finite(target.speed_mps) and target.speed_mps>=0
+0136:                and ego.stamp.valid and target.stamp.fresh(ego.stamp.timestamp_s,.1,ego.stamp.frame)
+0137:                and target.stamp.frame==ego.stamp.frame)
+0138:         if self.integral_policy in CONTINUOUS_INTEGRAL_POLICIES or self._throttle_damping is not None:
+0139:             valid=valid and ego.stamp.source in (Source.SENSOR,Source.DERIVED)
+0140:         if not valid or target.stop_required:
+0141:             if self._throttle_damping is not None:self._throttle_damping.reset()
+0142:             self.integral=0.
+0143:             if self.integral_policy in CONTINUOUS_INTEGRAL_POLICIES:self._reset_rise()
+0144:             return ControlCommand(0.,0.,1.,stamp)
+0145:         if target.target is None or not target.target.valid():
+0146:             if self._throttle_damping is not None:self._throttle_damping.reset()
+0147:             self.integral=0.
+0148:             if self.integral_policy in CONTINUOUS_INTEGRAL_POLICIES:self._reset_rise()
+0149:             return ControlCommand(0.,0.,1.,stamp)
+0150:         if self._throttle_damping is not None:self._throttle_damping.observe(ego,target,dt)
+0151:         integral_before=self.integral
+0152:         dx,dy=target.target.x_m-ego.position.x_m,target.target.y_m-ego.position.y_m
+0153:         local_y=-math.sin(ego.yaw_rad)*dx+math.cos(ego.yaw_rad)*dy
+0154:         angle=math.atan2(2*self.wheelbase*local_y,max(dx*dx+dy*dy,.01))
+0155:         steer=max(-1.,min(1.,angle/self.max_steer))
+0156:         error=target.speed_mps-ego.speed_mps
+0157:         if self.previous_target is not None and target.speed_mps<self.previous_target-.05:
+0158:             self.integral=min(0.,self.integral)
+0159:         self.previous_target=target.speed_mps
+0160:         # Opt-in: release only positive stored I before this cycle's PI output.
+0161:         if self.integral_policy==RELEASE_POSITIVE_INTEGRAL_POLICY and error<=0 and self.integral>0:
+0162:             self.integral=0.
+0163:         candidate=max(-2.,min(2.,self.integral+error*dt))
+0164:         if self.integral_policy in CONTINUOUS_INTEGRAL_POLICIES:
+0165:             candidate=self._approach_integral(ego,target,error,dt)
+0166:         effort=.55*error+.18*candidate
+0167:         if -1 < effort < 1:
+0168:             self.integral=candidate
+0169:         if self.integral_policy in CONTINUOUS_INTEGRAL_POLICIES:
+0170:             self.last_integral_trace.update(p_term=.55*error,i_term=.18*candidate,
+0171:                 effort=effort,integral_stored=self.integral)
+0172:         if self._throttle_damping is not None:
+0173:             throttle,brake=self._throttle_damping.apply(effort,error,integral_before,candidate,self.integral)
+0174:             return ControlCommand(steer,throttle,brake,stamp)
+0175:         return ControlCommand(steer,max(0.,min(1.,effort)),max(0.,min(1.,-effort)),stamp)

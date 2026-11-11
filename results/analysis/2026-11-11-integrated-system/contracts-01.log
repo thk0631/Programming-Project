@@ -1,0 +1,25 @@
+test_depth_invalid_cannot_grant_initial_acceleration (test_integrated_demo_contract.ContractTests.test_depth_invalid_cannot_grant_initial_acceleration) ... ok
+test_environment_unknown_red_and_restore_need_fresh_snapshot (test_integrated_demo_contract.ContractTests.test_environment_unknown_red_and_restore_need_fresh_snapshot) ... ok
+test_explicit_live_plan_manifest_and_authority (test_integrated_demo_contract.ContractTests.test_explicit_live_plan_manifest_and_authority) ... ERROR
+test_missing_readback_no_ack_or_next_normal_step (test_integrated_demo_contract.ContractTests.test_missing_readback_no_ack_or_next_normal_step) ... ok
+test_segment_lead_scope_and_local_heading (test_integrated_demo_contract.ContractTests.test_segment_lead_scope_and_local_heading) ... ok
+test_stale_mixed_session_and_parent_stop_before_core (test_integrated_demo_contract.ContractTests.test_stale_mixed_session_and_parent_stop_before_core) ... ok
+
+======================================================================
+ERROR: test_explicit_live_plan_manifest_and_authority (test_integrated_demo_contract.ContractTests.test_explicit_live_plan_manifest_and_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_contract.py", line 36, in test_explicit_live_plan_manifest_and_authority
+    service=load_scenario_dds_core(ROOT,b,io,requested_speed_mps=20/3.6)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_ros2_node.py", line 46, in load_scenario_dds_core
+    return ScenarioDdsCore(binding,create_prepared_turn_bridge(plan),io,time_contract='sr_step_bound_v1')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_dds.py", line 546, in __init__
+    raise ValueError('EXPLICIT_TIME_CONTRACT_MISMATCH')
+ValueError: EXPLICIT_TIME_CONTRACT_MISMATCH
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.567s
+
+FAILED (errors=1)

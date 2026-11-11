@@ -1,0 +1,117 @@
+{
+  "actual": false,
+  "python_unique": 31,
+  "python_final_pass": 31,
+  "python_final_unresolved": {},
+  "python_reported_invocations": 48,
+  "duplicate_reported_invocations": 17,
+  "attempts": [
+    {
+      "log": "test-01.log",
+      "reported_cases": 1,
+      "status": "FIRST_ERROR_PRESERVED"
+    },
+    {
+      "log": "test-02.log",
+      "reported_cases": 7,
+      "status": "FIRST_ERROR_PRESERVED"
+    },
+    {
+      "log": "test-03.log",
+      "reported_cases": 7,
+      "status": "FIRST_ERROR_PRESERVED"
+    },
+    {
+      "log": "test-04.log",
+      "reported_cases": 22,
+      "status": "FIRST_ERROR_PRESERVED"
+    },
+    {
+      "log": "test-05.log",
+      "reported_cases": 1,
+      "status": "PASS"
+    },
+    {
+      "log": "test-06.log",
+      "reported_cases": 2,
+      "status": "PASS"
+    },
+    {
+      "log": "test-07.log",
+      "reported_cases": 2,
+      "status": "PASS"
+    },
+    {
+      "log": "test-08.log",
+      "reported_cases": 2,
+      "status": "PASS"
+    },
+    {
+      "log": "post-actual/test-09.log",
+      "reported_cases": 4,
+      "status": "PASS"
+    },
+    {
+      "log": "post-actual/test-10.log",
+      "reported_cases": 1,
+      "status": "PASS"
+    }
+  ],
+  "tests": {
+    "test_scenario_local_restart.DepthTests.test_mismatched_frame_and_calibration_never_fabricated.test_mismatched_frame_and_calibration_never_fabricated": "ok",
+    "test_scenario_local_restart.DepthTests.test_obstacle_occlusion_invalid_maxrange_never_clear.test_obstacle_occlusion_invalid_maxrange_never_clear": "ok",
+    "test_scenario_local_restart.DepthTests.test_packed_bytes_units_edges_and_rotation.test_packed_bytes_units_edges_and_rotation": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop.test_codec_endpoint_real_controller_one_step_release_once_stop": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume.test_fault_boundary_and_malformed_proof_do_not_resume": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_production_xosc_writer_retains_original_and_adds_park.test_production_xosc_writer_retains_original_and_adds_park": "ok",
+    "test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release.test_red_unknown_missing_cells_current_risk_block_release": "ok",
+    "test_scenario_approach.ApproachTests.test_actual_stop_waypoint_missing_or_downstream_design_block.test_actual_stop_waypoint_missing_or_downstream_design_block": "ok",
+    "test_scenario_approach.ApproachTests.test_approach_termination_requires_ego_risk_stop_even_after_npc_exit.test_approach_termination_requires_ego_risk_stop_even_after_npc_exit": "ok",
+    "test_scenario_approach.ApproachTests.test_forged_reply_cannot_label_risk_as_approach.test_forged_reply_cannot_label_risk_as_approach": "ok",
+    "test_scenario_approach.ApproachTests.test_independent_red_signal_boundary_and_speed_veto.test_independent_red_signal_boundary_and_speed_veto": "ok",
+    "test_scenario_approach.ApproachTests.test_initial_geometry_and_connected_map_no_client.test_initial_geometry_and_connected_map_no_client": "ok",
+    "test_scenario_approach.ApproachTests.test_old_v3_unknown_still_full_brake.test_old_v3_unknown_still_full_brake": "ok",
+    "test_scenario_approach.ApproachTests.test_postactual_stop_gate_logs_empty_vs_wrong_boundary_without_relaxation.test_postactual_stop_gate_logs_empty_vs_wrong_boundary_without_relaxation": "ok",
+    "test_scenario_approach.ApproachTests.test_postactual_stop_gate_retains_pass_and_logs_original_geometry.test_postactual_stop_gate_retains_pass_and_logs_original_geometry": "ok",
+    "test_scenario_approach.ApproachTests.test_room_speed_heading_veto_remote.test_room_speed_heading_veto_remote": "ok",
+    "test_scenario_approach.ApproachTests.test_scope_old_profiles_unmodified.test_scope_old_profiles_unmodified": "ok",
+    "test_scenario_approach.ApproachTests.test_stale_and_missing_stop_no_acceleration.test_stale_and_missing_stop_no_acceleration": "ok",
+    "test_scenario_approach.ApproachTests.test_unknown_stop_and_boundary_stop_not_success.test_unknown_stop_and_boundary_stop_not_success": "ok",
+    "test_scenario_approach.ApproachTests.test_v3_cannot_open_new_core_and_v4_cannot_open_old_core.test_v3_cannot_open_new_core_and_v4_cannot_open_old_core": "ok",
+    "test_scenario_approach.ApproachTests.test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step.test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step": "ok",
+    "test_scenario_approach.ApproachTests.test_xosc_actual_writer_no_duplicate_actions_original_unchanged.test_xosc_actual_writer_no_duplicate_actions_original_unchanged": "ok",
+    "test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart.test_actual_owner_classes_dds_double_core_apply_readback_no_restart": "ok",
+    "test_scenario_approach_boundary.BoundaryTests.test_current_signal_identity_wrong_lane_and_shift_fail_closed.test_current_signal_identity_wrong_lane_and_shift_fail_closed": "ok",
+    "test_scenario_approach_boundary.BoundaryTests.test_new_room_keeps_budget_and_boundary_stop_does_not_become_risk.test_new_room_keeps_budget_and_boundary_stop_does_not_become_risk": "ok",
+    "test_scenario_approach_boundary.BoundaryTests.test_npc_and_previous_route_files_unchanged.test_npc_and_previous_route_files_unchanged": "ok",
+    "test_scenario_approach_boundary.BoundaryTests.test_old_fails_new_passes_same_saved_actual_stop_with_both_operands.test_old_fails_new_passes_same_saved_actual_stop_with_both_operands": "ok",
+    "test_scenario_approach_boundary.BoundaryTests.test_stored_body_fits_real_road8_and_front_upstream_without_client.test_stored_body_fits_real_road8_and_front_upstream_without_client": "ok",
+    "test_scenario_local_restart.RuntimeTests.test_real_session_codec_core_actuator_readback_ack_and_cleanup.test_real_session_codec_core_actuator_readback_ack_and_cleanup": "ok",
+    "test_scenario_local_restart.RuntimeTests.test_depth_lease_readback_ownership_close_and_late_callback.test_depth_lease_readback_ownership_close_and_late_callback": "ok",
+    "test_scenario_local_restart.RuntimeTests.test_natural_green_wait_80s_and_npc_40s_are_distinct.test_natural_green_wait_80s_and_npc_40s_are_distinct": "ok"
+  },
+  "powershell_unique": 9,
+  "powershell_pass": 9,
+  "official_xsd": {
+    "status": "PASS",
+    "actual": "NOT_RUN",
+    "validator": "System.Xml official XSD; not runtime parser",
+    "schema_sha256": "e75a4475573866acf921db8849d6d5195bd66d155b6bcc78daaeb590b723354a",
+    "xosc_sha256": "ff439c87e7f0332dcbe12c234801a13be1c8f277a2309f36ae9866d0609ce13f"
+  },
+  "post_actual_comparison": {
+    "actual_rerun": false,
+    "scenario": "spawn cache identity transform, next SR snapshot correct",
+    "executed_method": "FAIL_EXPECTED:DEPTH_EXTRINSIC_READBACK",
+    "post_actual_method": "PASS",
+    "actual_matrix_values": "NOT_RECORDED_UNKNOWN"
+  },
+  "first_errors": "test01 no numpy in Windows CARLA venv; test02 exact float config mismatch; test03 test wildcard name collision; test04 chosen interpreter lacked carla for 2 geometry tests. All retained and targeted corrections verified.",
+  "old_r84_six_repeated": 0,
+  "old_r83_actual_repeated": 0,
+  "test_collection_errors_preserved": {
+    "unittest.loader._FailedTest.test_scenario_local_restart.test_scenario_local_restart": "ERROR"
+  },
+  "test_collection_error_count": 1,
+  "accounting_note": "Initial summary counted unittest import-failure sentinel as a test. Original summary/logs preserved; corrected unique test count excludes loader sentinel only."
+}

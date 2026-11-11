@@ -1,0 +1,27 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-p1d-contract-e2e/run_offline_checks.py",
+    "continuous-flow-fixed",
+    "test_p1d_sensor_flow.FlowTests.test_left_complete",
+    "test_p1d_sensor_flow.FlowTests.test_right_complete"
+  ],
+  "tests_run": 2,
+  "success": false,
+  "elapsed_wall_s": 0.4069999999992433,
+  "outcomes": [
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_left_complete",
+      "status": "ERROR"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_right_complete",
+      "status": "ERROR"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "turn_flow_summary": []
+}

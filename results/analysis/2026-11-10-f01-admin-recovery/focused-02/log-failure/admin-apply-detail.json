@@ -1,0 +1,27 @@
+{
+  "Action": "Apply",
+  "Events": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-02\\log-failure",
+  "ProcessId": 16784,
+  "MutationStarted": true,
+  "ExitCode": 1,
+  "LastStage": "RESTORE_COMPLETE",
+  "EndedUTC": "2026-11-09T23:33:08.4622613+00:00",
+  "StartedUTC": "2026-11-09T23:33:08.4349350+00:00",
+  "RunId": "offline-admin",
+  "Stderr": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-02\\log-failure\\admin-apply-stderr.log",
+  "Stdout": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-11-10-f01-admin-recovery\\focused-02\\log-failure\\admin-apply-stdout.log",
+  "FirstError": {
+    "Message": "ORIGINAL_APPLY_ERROR",
+    "ExceptionType": "System.Management.Automation.RuntimeException",
+    "FullyQualifiedErrorId": "ORIGINAL_APPLY_ERROR",
+    "Category": "OperationStopped: (ORIGINAL_APPLY_ERROR:String) [], RuntimeException",
+    "Stage": "FIREWALL_APPLY",
+    "ScriptName": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1",
+    "Line": 71,
+    "Position": "At C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1:71 char:7\r\n+   try{throw 'ORIGINAL_APPLY_ERROR'}catch{Write-M4AdminFailure $_}\r\n+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "ScriptStackTrace": "at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 71\r\nat Invoke-M4AdminLogged, <No file>: line 11\r\nat <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 65",
+    "ErrorRecord": "\r\nPSMessageDetails      : \r\nException             : System.Management.Automation.RuntimeException: ORIGINAL_APPLY_ERROR\r\nTargetObject          : ORIGINAL_APPLY_ERROR\r\nCategoryInfo          : OperationStopped: (ORIGINAL_APPLY_ERROR:String) [], RuntimeException\r\nFullyQualifiedErrorId : ORIGINAL_APPLY_ERROR\r\nErrorDetails          : \r\nInvocationInfo        : System.Management.Automation.InvocationInfo\r\nScriptStackTrace      : at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 71\r\n                        at Invoke-M4AdminLogged, <No file>: line 11\r\n                        at <ScriptBlock>, C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\check_f01_admin_recovery.ps1: line 65\r\nPipelineIterationInfo : {}\r\n\r\n",
+    "InnerExceptions": [],
+    "MutationStarted": true
+  }
+}

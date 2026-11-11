@@ -1,0 +1,14 @@
+test_driving_violations_record_without_brake_override_or_early_exit (test_f01_observation.ObservationTests.test_driving_violations_record_without_brake_override_or_early_exit) ... FAIL
+
+======================================================================
+FAIL: test_driving_violations_record_without_brake_override_or_early_exit (test_f01_observation.ObservationTests.test_driving_violations_record_without_brake_override_or_early_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_observation.py", line 105, in test_driving_violations_record_without_brake_override_or_early_exit
+    self.assertTrue(any('LANE' in k or 'BOUND' in k for k in b.debug_observe.violation_counts))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 3.157s
+
+FAILED (failures=1)

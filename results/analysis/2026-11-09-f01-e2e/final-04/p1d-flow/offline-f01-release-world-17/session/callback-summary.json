@@ -1,0 +1,46 @@
+{
+  "gnss": {
+    "count": 10,
+    "last": {
+      "sensor_id": "119",
+      "frame": 28,
+      "timestamp_s": 1.4000000000000001,
+      "source": "SENSOR",
+      "monotonic_ns": 13407062000000
+    }
+  },
+  "imu": {
+    "count": 10,
+    "last": {
+      "sensor_id": "120",
+      "frame": 28,
+      "timestamp_s": 1.4000000000000001,
+      "source": "SENSOR",
+      "monotonic_ns": 13407062000000
+    }
+  },
+  "rgb": {
+    "count": 10,
+    "last": {
+      "sensor_id": "offline-f01-release-rgb",
+      "frame": 28,
+      "timestamp_s": 1.4000000000000001,
+      "source": "SENSOR",
+      "monotonic_ns": 13407062000000,
+      "config_reference": "offline-f01-release-camera",
+      "parent_ego_reference": "112"
+    }
+  },
+  "radar": {
+    "count": 10,
+    "last": {
+      "sensor_id": "122",
+      "frame": 28,
+      "timestamp_s": 1.4000000000000001,
+      "source": "SENSOR",
+      "monotonic_ns": 13407062000000,
+      "config_reference": "offline-f01-release-radar-122",
+      "parent_ego_reference": "112"
+    }
+  }
+}

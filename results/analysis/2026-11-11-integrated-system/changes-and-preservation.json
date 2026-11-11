@@ -1,0 +1,43 @@
+{
+  "changed": [
+    "src/autonomy/adapters/pedestrian_clearance.py",
+    "src/autonomy/adapters/scenario_backend.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_endpoint_runtime.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/adapters/scenario_live3_runtime.py",
+    "src/autonomy/adapters/scenario_observation.py",
+    "src/autonomy/adapters/scenario_pedestrian_trial.py",
+    "src/autonomy/adapters/scenario_ros2_node.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "src/autonomy/m3_follow.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/scenario_endpoint.py",
+    "src/autonomy/scenario_pedestrian.py",
+    "src/autonomy/scenario_pedestrian_trial.py",
+    "src/autonomy/scenario_signal_trial.py",
+    "src/autonomy/scenario_turns.py"
+  ],
+  "added": [
+    "config/routes/integrated_demo_v1.json",
+    "config/scenarios/integrated_demo_v1.json",
+    "src/autonomy/adapters/scenario_integrated_runtime.py",
+    "src/autonomy/integrated_pedestrian_stage.py",
+    "src/autonomy/scenario_integrated.py"
+  ],
+  "unchanged_count": 341,
+  "source_count": 366,
+  "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9",
+  "index_unchanged": true,
+  "preserved_archive_sha256": "af5c2e8655931bdb3b004d72d11148be3545da2497108eec9767db82a1f80423",
+  "manifest_sha256": "c14e9abaf6564cd39db34bdfb5c7fac720de52cff25eea8fb22d2079fba97f23",
+  "unchanged_critical": [
+    "src/autonomy/adapters/scenario_controller.py",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/controller.py",
+    "src/autonomy/pedestrian_one_shot.py"
+  ]
+}

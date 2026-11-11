@@ -1,0 +1,48 @@
+& 'C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe' -NoProfile -Command {
+    $ErrorActionPreference = 'Stop'
+    $PSNativeCommandUseErrorActionPreference = $false
+    Set-Location -LiteralPath 'C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex'
+    $base = Join-Path (Get-Location).Path 'results\analysis\2026-10-12-m4-system-integration\f01-live-03'
+    $record = Join-Path $base 'prepare-attempt-01'
+    $python = 'D:\CARLA\client-check\Scripts\python.exe'
+    $shell = (Get-Process -Id $PID).Path
+    $run = 'm4sr-live3-5cf38f461dac4398b312085fe799a319'
+    if (Test-Path -LiteralPath (Join-Path $record 'operator-confirmation.json')) { throw 'ONE_SHOT_ALREADY_RELEASED_NO_RETRY' }
+    Write-Host 'F01: target 4 / cap 5 km/h, one trial, no retry. Keep this window open through cleanup.'
+    Write-Host 'Approve the existing UAC Apply and Restore dialogs yourself. Observe the trial throughout.'
+    if ((Read-Host 'Type OBSERVE only when ready to observe this single trial') -cne 'OBSERVE') { throw 'OPERATOR_NOT_READY_NO_LAUNCH' }
+    & $python -X utf8 -B (Join-Path $base 'release-operator-approval.py') --operator-observing
+    if ($LASTEXITCODE -ne 0) { throw 'APPROVAL_RELEASE_FAILED_NO_LAUNCH' }
+    & $shell -NoProfile -File '.\scripts\invoke_m4_live3_preparation.ps1' -RecordDirectory $record -Execute *> (Join-Path $record 'official-entry.log')
+    $entryExit = $LASTEXITCODE
+    @{ RunId=$run; ExitCode=$entryExit; UTC=[DateTimeOffset]::UtcNow.ToString('o'); AutomaticRetry=$false } |
+        ConvertTo-Json | Set-Content -LiteralPath (Join-Path $record 'official-entry-exit.json') -Encoding utf8
+    Write-Host "Official preparation exit: $entryExit"
+    Get-Content -LiteralPath (Join-Path $record 'official-entry.log') -Tail 20
+    $runtime = Join-Path (Get-Location).Path "results\m4\$run\result.json"
+    $supervisor = Join-Path (Get-Location).Path "results\m4\$run-checks\supervisor-result.json"
+    if ((Test-Path -LiteralPath $runtime) -and (Test-Path -LiteralPath $supervisor)) {
+        & $python -X utf8 -B '.\scripts\finalize_m4_scenario.py' --run-id $run *> (Join-Path $record 'official-finalizer.log')
+        Write-Host "Existing driving evaluator exit: $LASTEXITCODE"
+        Get-Content -LiteralPath (Join-Path $record 'official-finalizer.log')
+    } else { Write-Host 'Driving verdict NOT_VERIFIED: runtime/supervisor evidence missing. Do not retry.' }
+    foreach ($name in @('execution-closed.json','restored-readback.json','network-result.json')) {
+        $path = Join-Path $record $name
+        if (Test-Path -LiteralPath $path) { Write-Host "--- $name"; Get-Content -LiteralPath $path }
+        else { Write-Host "$name : NOT_RECORDED (not a cleanup PASS)" }
+    }
+    $runtimeFolder = Join-Path (Get-Location).Path "results\m4\$run"
+    if (Test-Path -LiteralPath $runtimeFolder) {
+        Get-ChildItem -LiteralPath $runtimeFolder -Filter 'f01-geometry.json' -Recurse -File | ForEach-Object {
+            Write-Host "Geometry evidence: $($_.FullName)"
+            $geometry = Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json
+            if ($null -ne $geometry.first_failure) {
+                $geometry.first_failure | ConvertTo-Json -Depth 12
+            } else {
+                $geometry.preparation | ConvertTo-Json -Depth 5
+            }
+        }
+    }
+    Write-Host "Evidence: $record"
+    Write-Host 'STOP. Do not rerun, even if this attempt failed.'
+}

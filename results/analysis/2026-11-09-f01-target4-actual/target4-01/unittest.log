@@ -1,0 +1,41 @@
+test_official_live_entry_complete (test_f01_live_entry.EntryTests.test_official_live_entry_complete) ... ERROR
+test_exact_profile_and_saved_map_xosc (test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc) ... ERROR
+test_final_assessor_requires_f01_and_external_cleanup (test_f01_live_entry.EntryTests.test_final_assessor_requires_f01_and_external_cleanup) ... ok
+
+======================================================================
+ERROR: test_official_live_entry_complete (test_f01_live_entry.EntryTests.test_official_live_entry_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_live_entry.py", line 173, in test_official_live_entry_complete
+    r=rig('complete')
+      ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_live_entry.py", line 52, in rig
+    return flow.Rig(label='f01-'+label)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1ae_sensor_flow.py", line 131, in __init__
+    self.core=assemble_live_child(ROOT,authority('core'),_test_api=self.bus.api())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_live3_process.py", line 64, in assemble_live_child
+    return _assemble_phase_services(root,binding,role,guard,requested_speed_mps=authority.approval['requested_speed_kmh']/3.6,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_ros2_node.py", line 122, in _assemble_phase_services
+    else:service=load_scenario_dds_core(root,binding,io,requested_speed_mps=requested_speed_mps)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_ros2_node.py", line 49, in load_scenario_dds_core
+    raise ValueError('ENDPOINT_LIVE_CORE_BINDING')
+ValueError: ENDPOINT_LIVE_CORE_BINDING
+
+======================================================================
+ERROR: test_exact_profile_and_saved_map_xosc (test_f01_live_entry.EntryTests.test_exact_profile_and_saved_map_xosc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_live_entry.py", line 207, in test_exact_profile_and_saved_map_xosc
+    auth.validate(approval())
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_live3_authority.py", line 106, in validate
+    raise ValueError('LIVE3_EXPLICIT_AUTHORITY_OR_LIFETIME_REQUIRED')
+ValueError: LIVE3_EXPLICIT_AUTHORITY_OR_LIFETIME_REQUIRED
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.284s
+
+FAILED (errors=2)

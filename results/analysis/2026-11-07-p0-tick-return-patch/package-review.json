@@ -1,0 +1,48 @@
+{
+  "zip_path": "C:\\Users\\USER\\Downloads\\CARLA_P0_tick_return_%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%ED%9B%84%EB%B3%B4%ED%8C%A8%EC%B9%98.zip",
+  "bytes": 15017,
+  "sha256": "3e632c02460575df6ecf13cde688dfd5f800bdd24690fb736271a4c581f7c4f7",
+  "crc": "PASS",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2459,
+      "sha256": "fd7a9463e4539a03cc06f8625d0897a1e45a265b0be0a2b6e37e34dd86218817"
+    },
+    {
+      "path": "scenario_phase_minimal.patch",
+      "bytes": 1235,
+      "sha256": "d7b858b6a4743fb4fc57d1085a9bdd60ac2bf6a3bf990b11c20cdd83d719fbfa"
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_phase.py",
+      "bytes": 45428,
+      "sha256": "9f1697ab02671ac501755353b27b8949841b7bff14d7d3de93fd2b2a054262f6"
+    },
+    {
+      "path": "tests/test_phase_return_pre_rpc_deadline.py",
+      "bytes": 4109,
+      "sha256": "f9820f94e64096dd9d23a42714e17e10173a37d881013df024d5b2252c4a0921"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 468,
+      "sha256": "2f5a1c27650ba94e3caefa56fe77d4431ba7e0e38a9107f7c5849b8e434016ab"
+    }
+  ],
+  "manifest": {
+    "source_file": "src/autonomy/adapters/scenario_phase.py",
+    "base_sha256": "e8f8354d0f9b786141a5de1a228e11df9d3ff4d220503a3572c57647e976d919",
+    "candidate_sha256": "9f1697ab02671ac501755353b27b8949841b7bff14d7d3de93fd2b2a054262f6",
+    "test_sha256": "f9820f94e64096dd9d23a42714e17e10173a37d881013df024d5b2252c4a0921",
+    "code_change_lines_added": 13,
+    "base_line_endings": "CRLF",
+    "candidate_line_endings": "CRLF",
+    "status": "OFFLINE_CANDIDATE_NOT_DEPLOYED"
+  },
+  "current_source_sha256": "e8f8354d0f9b786141a5de1a228e11df9d3ff4d220503a3572c57647e976d919",
+  "actual_candidate_sha256": "9f1697ab02671ac501755353b27b8949841b7bff14d7d3de93fd2b2a054262f6",
+  "current_equals_candidate": false,
+  "claimed_external_tests": "59/59 per README; no raw test log supplied; not current validation",
+  "intake_console_error": "Initial README output hit cp949 UnicodeEncodeError; UTF-8 read succeeded; no source mutation"
+}

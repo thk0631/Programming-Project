@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\scripts\m4_live3_delivery.py", line 272, in <module>
+    claim_preparation(args.record_directory) if args.claim else verify_delivery(args.record_directory))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\scripts\m4_live3_delivery.py", line 183, in claim_preparation
+    raise ValueError('DELIVERY_ATTEMPT_DIRECTORY')
+ValueError: DELIVERY_ATTEMPT_DIRECTORY
+Exception: C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\scripts\invoke_m4_live3_preparation.ps1:72
+Line |
+  72 |   if($LASTEXITCODE -ne 0){throw 'LIVE3_DELIVERY_GATE_FAILED'}
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | LIVE3_DELIVERY_GATE_FAILED

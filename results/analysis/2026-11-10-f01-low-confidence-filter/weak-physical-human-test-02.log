@@ -1,0 +1,14 @@
+test_low_confidence_physical_human_depth_stop (test_f01_low_confidence_filter.FilterTests.test_low_confidence_physical_human_depth_stop) ... FAIL
+
+======================================================================
+FAIL: test_low_confidence_physical_human_depth_stop (test_f01_low_confidence_filter.FilterTests.test_low_confidence_physical_human_depth_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_low_confidence_filter.py", line 74, in test_low_confidence_physical_human_depth_stop
+    self.assertGreaterEqual(stopped,21)
+AssertionError: 0 not greater than or equal to 21
+
+----------------------------------------------------------------------
+Ran 1 test in 67.570s
+
+FAILED (failures=1)

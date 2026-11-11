@@ -1,0 +1,30 @@
+test_background_and_clipping_not_vehicle_clearance (test_intersection_driving_integration.BodyTests.test_background_and_clipping_not_vehicle_clearance) ... ok
+test_binding_and_replay_rejected (test_intersection_driving_integration.BodyTests.test_binding_and_replay_rejected) ... ok
+test_complete_body_exit_not_surface_exit (test_intersection_driving_integration.BodyTests.test_complete_body_exit_not_surface_exit) ... ok
+test_distinct_ambiguous_vehicle_not_merged (test_intersection_driving_integration.BodyTests.test_distinct_ambiguous_vehicle_not_merged) ... ok
+test_duplicate_boxes_do_not_drop_positive_support (test_intersection_driving_integration.BodyTests.test_duplicate_boxes_do_not_drop_positive_support) ... ok
+test_missing_does_not_prove_exit_or_reuse_identity (test_intersection_driving_integration.BodyTests.test_missing_does_not_prove_exit_or_reuse_identity) ... ok
+test_rotated_lamp_projection_is_geometry_only (test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only) ... ERROR
+test_zero_actual_rows_cannot_pass (test_intersection_driving_integration.GeometryTests.test_zero_actual_rows_cannot_pass) ... ok
+test_lost_reply_stops_without_apply_or_resume (test_intersection_driving_integration.PipelineTests.test_lost_reply_stops_without_apply_or_resume) ... ok
+test_real_session_codec_core_apply_readback_ack (test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack) ... ok
+
+======================================================================
+ERROR: test_rotated_lamp_projection_is_geometry_only (test_intersection_driving_integration.GeometryTests.test_rotated_lamp_projection_is_geometry_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_integration.py", line 152, in test_rotated_lamp_projection_is_geometry_only
+    a=generic_lamp_roi(vertices,ego,camera);self.assertIsNotNone(a)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\adapters\restart_observations.py", line 26, in generic_lamp_roi
+    uv=[project_camera(p,camera.spec) for p in camera_points(vertices,ego,camera.mounting.translation_m)]
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\m3_signal_shadow.py", line 8, in camera_points
+    if not ego.stamp.valid or ego.stamp.source not in (Source.SENSOR,Source.DERIVED):
+           ^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'stamp'
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.485s
+
+FAILED (errors=1)

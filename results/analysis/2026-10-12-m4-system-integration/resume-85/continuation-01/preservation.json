@@ -1,0 +1,92 @@
+{
+  "head": "e905c75dc44f44325c549273e84308286c946217",
+  "head_unchanged": true,
+  "V1_unchanged": true,
+  "baseline_files": 520,
+  "baseline_hashes": "PASS",
+  "executed_snapshots": [
+    {
+      "trial": "trial-01",
+      "manifest": "source-manifest-final.json",
+      "files": 319,
+      "status": "PASS"
+    },
+    {
+      "trial": "trial-01",
+      "manifest": "test-source-manifest-final.json",
+      "files": 197,
+      "status": "PASS"
+    },
+    {
+      "trial": "trial-02",
+      "manifest": "source-manifest-final.json",
+      "files": 319,
+      "status": "PASS"
+    },
+    {
+      "trial": "trial-02",
+      "manifest": "test-source-manifest-final.json",
+      "files": 197,
+      "status": "PASS"
+    }
+  ],
+  "actual_original_files": 679,
+  "actual_original_hashes": "PASS",
+  "docs_appended_only": [
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "previous_bytes_preserved": true,
+      "before_sha256": "6035a732c9151db6e92857211d21cde83b7df9f6df3a0651a10871f0bba9b54a",
+      "after_sha256": "636607aa442cf0c5dd0a469cc165ac92f696c76e72effe1d1754774948bf995a"
+    },
+    {
+      "path": "PROJECT.md",
+      "previous_bytes_preserved": true,
+      "before_sha256": "3c48c27793673d11a6693bfb6c6b989210f447c92e3a63fe701c58206196f52b",
+      "after_sha256": "c55199b143dc5d235489d7392fb2b16d58e6a4e7b29ab7bc01c484a319cb5290"
+    },
+    {
+      "path": "STATUS.md",
+      "previous_bytes_preserved": true,
+      "before_sha256": "c0441e57ba655cf34ee4d08d9cd4a181314741fdeba3a4cc2ea8b66d92b99cae",
+      "after_sha256": "3cbcc1d3fdabcd254f09b0a27b091446c88f318011ebed8b935d363631a1ec11"
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "previous_bytes_preserved": true,
+      "before_sha256": "1b9c5b4ac6b35de99f69da02485e173e4f8789d38dbfbce005868531e8452cae",
+      "after_sha256": "8e91e4adb63f69bef0cd48472dfa9ae668a0f8837ef06eb2f14ca6de91c91e89"
+    },
+    {
+      "path": "docs/M4_SYSTEM_INTEGRATION_2026-10-12.md",
+      "previous_bytes_preserved": true,
+      "before_sha256": "c9e6f1b3bd1e44b308df7ebb2ae5a88ce5ec692a8a57f1d0199839f6596e0792",
+      "after_sha256": "85c78c77b05053cc1139899458e545848a83ede2e10fb6e861bcd81facdcb9b4"
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "previous_bytes_preserved": true,
+      "before_sha256": "0d4be96945612bbf5eec8cb4451a528c12085ef747bf1c4dac63fe5cd47242dd",
+      "after_sha256": "9e4c07c8be03796415874f5bacc644fd0f211c789fc1fdfdf40c1a9140a50bc5"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "previous_bytes_preserved": true,
+      "before_sha256": "a0c38b130243bd41477fb975f3a807ad82b77f8660a3e6ec8085d6a00f2b51e5",
+      "after_sha256": "14ab713830d92c154b14c59ac62d86153017bafd96fee6ff0cecc3abf43128fc"
+    }
+  ],
+  "protected_unchanged": [
+    "src/autonomy/controller.py",
+    "src/autonomy/behavior.py",
+    "config/scenarios/m4_local_depth_restart.json",
+    "config/scenarios/m4_intersection_approach.json"
+  ],
+  "post_trial02_changed_operating_files": [
+    "src/autonomy/adapters/scenario_sensors.py"
+  ],
+  "git_commit_push": false,
+  "notion": false,
+  "prior_raw": "No prior run originals modified; not claiming a full old-raw archive rehash",
+  "git_status_after": " M AGENTS.md\n M CHATGPT_HANDOFF_V2.md\n M NEXT_ACTIONS.md\n M PROJECT.md\n M STATUS.md\n M docs/DECISIONS.md\n M docs/DEVELOPMENT_LOG.md\n M docs/M4_SYSTEM_INTEGRATION_2026-10-12.md\n M experiments/m3_crossing_yield/offline-demo.json\n M scripts/invoke_m4_scenario_session.ps1\n M scripts/m4_live3_delivery.py\n M scripts/m4_rpc_preparation.ps1\n M scripts/m4_scenario_dds_bootstrap.bash\n M scripts/run_m4_scenario.py\n M scripts/run_m4_scenario_dds_environment.py\n M src/autonomy/adapters/scenario_actuation.py\n M src/autonomy/adapters/scenario_backend.py\n M src/autonomy/adapters/scenario_bridge.py\n M src/autonomy/adapters/scenario_crossing_scene.py\n M src/autonomy/adapters/scenario_dds.py\n M src/autonomy/adapters/scenario_detector_process.py\n M src/autonomy/adapters/scenario_diagnostic.py\n M src/autonomy/adapters/scenario_live3_authority.py\n M src/autonomy/adapters/scenario_live3_process.py\n M src/autonomy/adapters/scenario_live3_runtime.py\n M src/autonomy/adapters/scenario_phase.py\n M src/autonomy/adapters/scenario_ros2_node.py\n M src/autonomy/adapters/scenario_runtime.py\n M src/autonomy/adapters/scenario_sensors.py\n M src/autonomy/adapters/scenario_session.py\n M src/autonomy/adapters/scenario_termination.py\n M src/autonomy/m3_follow.py\n M src/autonomy/ros2_contract.py\n M src/autonomy/scenario_conflict.py\n M tests/check_m4_live3_entry.ps1\n M tests/check_m4_r74_pipeline.py\n M tests/test_scenario_crossing_recovery.py\n M tests/test_scenario_dds_environment.py\n M tests/test_scenario_functional_live3.py\n M tests/test_scenario_phase_dds.py\n?? config/scenarios/m4_approach_ego_route.json\n?? config/scenarios/m4_driving_ego_route.json\n?? config/scenarios/m4_intersection_approach.json\n?? config/scenarios/m4_intersection_conflict.json\n?? config/scenarios/m4_intersection_crossing.json\n?? config/scenarios/m4_intersection_driving.json\n?? config/scenarios/m4_intersection_ego_route.json\n?? config/scenarios/m4_local_depth_restart.json\n?? config/scenarios/m4_restart_observation.json\n?? src/autonomy/adapters/intersection_object_tracks.py\n?? src/autonomy/adapters/intersection_path_observations.py\n?? src/autonomy/adapters/intersection_surface_motion.py\n?? src/autonomy/adapters/restart_depth.py\n?? src/autonomy/adapters/restart_observations.py\n?? src/autonomy/adapters/scenario_approach_scene.py\n?? src/autonomy/adapters/scenario_driving_scene.py\n?? src/autonomy/adapters/scenario_intersection_scene.py\n?? src/autonomy/adapters/scenario_restart_scene.py\n?? src/autonomy/intersection_driving.py\n?? src/autonomy/scenario_approach.py\n?? src/autonomy/scenario_driving.py\n?? src/autonomy/scenario_intersection.py\n?? src/autonomy/scenario_local_restart.py\n?? src/autonomy/scenario_restart.py\n?? tests/fixtures/r85_first_signal_estimate.json\n?? tests/test_intersection_driving.py\n?? tests/test_intersection_driving_connection.py\n?? tests/test_intersection_driving_integration.py\n?? tests/test_intersection_signal_connection.py\n?? tests/test_restart_lamp_interior.py\n?? tests/test_restart_observations.py\n?? tests/test_scenario_approach.py\n?? tests/test_scenario_approach_boundary.py\n?? tests/test_scenario_crossing_motion.py\n?? tests/test_scenario_intersection.py\n?? tests/test_scenario_local_restart.py\n?? tests/test_scenario_restart.py\n"
+}

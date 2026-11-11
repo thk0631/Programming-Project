@@ -1,0 +1,21 @@
+{
+  "kind": "OFFLINE_CACHED_SNAPSHOT_DOUBLE_NOT_ACTUAL",
+  "before_source": "results\\analysis\\2026-11-08-p1c-signal-readback-fix\\before\\src\\autonomy\\adapters\\scenario_signal_trial.py",
+  "red_error": "P1C_RED_APPLY_READBACK",
+  "restore": {
+    "status": "FAIL",
+    "errors": [
+      "READBACK_MISMATCH",
+      "READBACK_MISMATCH",
+      "READBACK_MISMATCH"
+    ],
+    "restored_ids": [
+      8,
+      9,
+      10
+    ]
+  },
+  "ticks_owned_by_test_sr": 1,
+  "reason": "Setter requests are queued; getters read the last snapshot; no original actual values inferred.",
+  "actual_root_cause": "UNKNOWN: old Run did not preserve mismatch values/frame"
+}

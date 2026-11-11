@@ -1,0 +1,33 @@
+test_multiple_outside_independent_and_count_not_veto (test_f01_path_risk.PathRiskTests.test_multiple_outside_independent_and_count_not_veto) ... ok
+test_one_intrudes_unknown_loss_depth_and_inward (test_f01_path_risk.PathRiskTests.test_one_intrudes_unknown_loss_depth_and_inward) ... FAIL
+test_operating_multiple_one_risk_then_clear_reentry (test_f01_path_risk.PathRiskTests.test_operating_multiple_one_risk_then_clear_reentry) ... FAIL
+test_operating_stale_codec_transport_faults (test_f01_path_risk.PathRiskTests.test_operating_stale_codec_transport_faults) ... ok
+cycle 0 s 0.0 v 0.0 npc -3.5 space 26.400000000000002 body -8.771180293334977 reason pedestrian_observed_approach
+cycle 100 s 18.86 v 0.01 npc -0.92 space 22.200000000000003 body -8.861230989963367 reason pedestrian_yield_hold
+cycle 200 s 19.96 v 1.42 npc 5.08 space 26.400000000000002 body -8.870765741730922 reason pedestrian_sensor_clear_resume
+cycle 300 s 39.96 v 5.79 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+cycle 400 s 68.42 v 5.61 npc 7.9 space 26.400000000000002 body None reason pedestrian_sensor_clear_resume
+test_road19_multiple_official_full_flow (test_f01_path_risk.PathRiskTests.test_road19_multiple_official_full_flow) ... ok
+
+======================================================================
+FAIL: test_one_intrudes_unknown_loss_depth_and_inward (test_f01_path_risk.PathRiskTests.test_one_intrudes_unknown_loss_depth_and_inward)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_path_risk.py", line 59, in test_one_intrudes_unknown_loss_depth_and_inward
+    self.assertIn(False,results);self.assertIsNone(p.since)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.4 is not None
+
+======================================================================
+FAIL: test_operating_multiple_one_risk_then_clear_reentry (test_f01_path_risk.PathRiskTests.test_operating_multiple_one_risk_then_clear_reentry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_path_risk.py", line 78, in test_operating_multiple_one_risk_then_clear_reentry
+    self.assertTrue(owner.risk_seen);self.assertFalse(owner.released)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 197.061s
+
+FAILED (failures=2)

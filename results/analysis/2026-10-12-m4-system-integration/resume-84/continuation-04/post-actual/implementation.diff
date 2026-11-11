@@ -1,0 +1,61 @@
+--- actual/src/autonomy/adapters/scenario_sensors.py
++++ post-actual/src/autonomy/adapters/scenario_sensors.py
+@@ -1,6 +1,7 @@
+ """Borrowed ScenarioRunner ego, owned sensors only. No tick or actuation API."""
+ from dataclasses import asdict
+ import hashlib
++import math
+ import json
+ from pathlib import Path
+ import queue
+@@ -203,7 +204,8 @@
+             lamp_reference='opendrive:466/road:8/lane:-1',color_policy=policy,ground_z_m=0.,
+             stop_xy=(c['ego_design_boundary_source']['stop_x_m'],c['ego_design_boundary_source']['stop_y_m']))
+         bp=world.get_blueprint_library().find('sensor.camera.depth')
+-        attrs={'image_size_x':'640','image_size_y':'480','fov':'110','sensor_tick':'0','lens_k':'0','lens_kcube':'0'}
++        attrs={'image_size_x':str(c['depth_width']),'image_size_y':str(c['depth_height']),
++            'fov':str(c['depth_fov']),'sensor_tick':'0','lens_k':'0','lens_kcube':'0'}
+         for k,v in attrs.items():bp.set_attribute(k,v)
+         xyz=c['depth_xyz'];rot=c['depth_rotation']
+         sensor=world.spawn_actor(bp,api.Transform(api.Location(x=xyz[0],y=xyz[1],z=xyz[2]),
+@@ -240,9 +242,14 @@
+             snapshot_frame=snapshot.frame,snapshot_time_s=snapshot.timestamp.elapsed_seconds,
+             ego_id=self.ego.id,depth_id=self.depth_sensor_id,image_sensor_id=packet.origin.sensor_id,
+             image_frame=packet.origin.stamp.frame,image_timestamp_s=packet.origin.stamp.timestamp_s,
++            image_intrinsics=[packet.width,packet.height,packet.fov],
++            requested_intrinsics=[c['depth_width'],c['depth_height'],c['depth_fov']],
+             tolerance=dict(translation_m=.01,rotation_matrix_component=.001,image_matrix_component=.01,rtol=0),
+             requested_xyz=c['depth_xyz'],requested_rotation=c['depth_rotation'],status='FAIL')
+         try:
++            if (packet.width!=c['depth_width'] or packet.height!=c['depth_height'] or
++                not math.isfinite(packet.fov) or abs(packet.fov-c['depth_fov'])>1e-6):
++                raise RuntimeError('DEPTH_INTRINSIC_FRAME_READBACK')
+             if (self.world.id!=self.depth_producer.calibration['world_id'] or snapshot.frame!=clock.frame or
+                 snapshot.timestamp.elapsed_seconds!=clock.timestamp_s or packet.origin.stamp.frame!=clock.frame or
+                 packet.origin.stamp.timestamp_s!=clock.timestamp_s or packet.origin.sensor_id!=str(self.depth_sensor_id)):
+--- actual/tests/test_scenario_local_restart.py
++++ post-actual/tests/test_scenario_local_restart.py
+@@ -234,11 +234,13 @@
+             lease.sensor_manifest=[];lease._setup_depth(ROOT,'OFFLINE',configs)
+             self.assertTrue(lease.depth_enabled);self.assertEqual([sensor],lease.owned)
+             self.assertEqual(1664,lease.front.association.record_capacity)
++            self.assertEqual(str(load(ROOT)['depth_fov']),attrs['fov'])
+             self.assertFalse(lease.depth_producer.calibrated)
+             self.assertFalse(lease.depth_producer.calibration['readback_verified'])
+             # First SR frame supplies both actor snapshots and image extrinsics.
+             q=request5();pose=(2.35,0.,3.2,-65.,0.,0.)
+-            packet=DepthFrame(MeasurementOrigin('13',q.local.depth_origin.stamp),640,480,120.,b'',pose)
++            packet=DepthFrame(MeasurementOrigin('13',q.local.depth_origin.stamp),int(attrs['image_size_x']),
++                int(attrs['image_size_y']),float(attrs['fov']),b'',pose)
+             snap=NS(frame=q.clock.frame,timestamp=NS(elapsed_seconds=q.clock.timestamp_s),
+                 find=lambda actor_id:ego if actor_id==12 else sensor_snapshot['actor'] if actor_id==13 else None)
+             lease.world.get_snapshot=lambda:snap
+@@ -249,6 +251,8 @@
+             self.assertEqual(12,proof['ego_id']);self.assertEqual(13,proof['depth_id'])
+             self.assertEqual(.01,proof['tolerance']['translation_m'])
+             self.assertEqual(4,len(proof['ego_matrix']));self.assertLess(proof['rotation_angle_error_deg'],.1)
++            with self.assertRaisesRegex(RuntimeError,'DEPTH_INTRINSIC_FRAME_READBACK'):
++                lease._verify_depth_pose(replace(packet,fov=110.),q.clock)
+             lease.world.id=99
+             with self.assertRaisesRegex(RuntimeError,'DEPTH_POSE_FRAME_WORLD_BINDING'):
+                 lease._verify_depth_pose(packet,q.clock)

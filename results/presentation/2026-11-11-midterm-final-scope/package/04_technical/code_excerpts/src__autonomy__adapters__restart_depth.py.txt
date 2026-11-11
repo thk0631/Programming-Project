@@ -1,0 +1,73 @@
+SOURCE: src/autonomy/adapters/restart_depth.py
+SOURCE_SHA256: b9f12cdd9c70ed6d44c2244e09bcb0d0b4bd13ae324b58aeef8bc2ca63e77d6d
+SOURCE_LINES: 200
+SELECTED_LINES: 1-65
+PURPOSE: Depth decode와 좌표 의미
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """R84 packed depth -> bounded observed local volume; no occupancy GT.
+0002: 
+0003: UE pinhole forward-axis depth, not unit-ray distance. 10cm cells are checked
+0004: at 2.5cm floor spacing and 5cm volume spacing. Missing/occluded cells stay 0.
+0005: This is a finite-resolution simulator observation, not continuous-space proof.
+0006: """
+0007: from dataclasses import dataclass, asdict
+0008: import hashlib,json,math
+0009: from ..types import Stamp,Source
+0010: from ..sensor_contract import MeasurementOrigin
+0011: from ..scenario_local_restart import LocalPermission
+0012: 
+0013: @dataclass(frozen=True)
+0014: class DepthFrame:
+0015:     origin: MeasurementOrigin
+0016:     width: int
+0017:     height: int
+0018:     fov: float
+0019:     payload: bytes
+0020:     transform: tuple[float,...]
+0021: 
+0022: def decode(payload,width=640,height=480):
+0023:     import numpy as np
+0024:     if type(payload) is not bytes or len(payload)!=width*height*4:raise ValueError('DEPTH_BYTES')
+0025:     a=np.frombuffer(payload,dtype=np.uint8).reshape(height,width,4).astype(np.uint32)
+0026:     return (a[:,:,2]+256*a[:,:,1]+65536*a[:,:,0]).astype(np.float64)*(1000./16777215.)
+0027: 
+0028: def rotation(pitch,yaw,roll):
+0029:     import numpy as np
+0030:     p,y,r=map(math.radians,(pitch,yaw,roll));cp,sp,cy,sy,cr,sr=math.cos(p),math.sin(p),math.cos(y),math.sin(y),math.cos(r),math.sin(r)
+0031:     return np.array([[cp*cy,cy*sp*sr-sy*cr,-cy*sp*cr-sy*sr],
+0032:                      [cp*sy,sy*sp*sr+cy*cr,-sy*sp*cr+cy*sr],[sp,-cp*sr,cp*cr]])
+0033: 
+0034: class DepthCorridor:
+0035:     def __init__(self,config,calibration):
+0036:         import numpy as np
+0037:         self.c=config;self.calibration=calibration
+0038:         self.digest=hashlib.sha256(json.dumps(calibration,sort_keys=True).encode()).hexdigest()
+0039:         self.R=rotation(*config['depth_rotation']);self.t=np.array(config['depth_xyz'])
+0040:         self.f=config['depth_width']/(2*math.tan(math.radians(config['depth_fov']/2)))
+0041:         self.calibrated=False;self.calibration_frames=[];self.last_frame=None
+0042:         self.bad_frames=0;self.rejected=False;self.last_plane=None;self.last_detail={};self.acquisition_frames=0
+0043:         # Four-by-four interior floor samples per 10cm cell.
+0044:         x=2.45+(np.arange(80)+.5)*.025;y=-1.5+(np.arange(120)+.5)*.025
+0045:         self.xy=np.stack(np.meshgrid(x,y,indexing='ij'),axis=-1).reshape(-1,2)
+0046:         # Whole swept 2m x 3m volume, incl .5m move + 1.5m local reserve.
+0047:         # Independent 6.3m boundary budget remains in remote constraint.
+0048:         xx=2.45+(np.arange(40)+.5)*.05;yy=-1.5+(np.arange(60)+.5)*.05
+0049:         zz=np.arange(.10,2.151,.05)
+0050:         self.volume=np.stack(np.meshgrid(xx,yy,zz,indexing='ij'),axis=-1).reshape(-1,3)
+0051:         v,u=np.indices((config['depth_height'],config['depth_width']))
+0052:         self.rays=np.stack((np.ones_like(u),(u-config['depth_width']/2)/self.f,
+0053:                            -(v-config['depth_height']/2)/self.f),axis=-1)
+0054: 
+0055:     def project(self,points):
+0056:         import numpy as np
+0057:         cam=(points-self.t)@self.R
+0058:         u=self.c['depth_width']/2+self.f*cam[:,1]/cam[:,0]
+0059:         v=self.c['depth_height']/2-self.f*cam[:,2]/cam[:,0]
+0060:         valid=(cam[:,0]>.01)&np.isfinite(u)&np.isfinite(v)&(u>=1)&(v>=1)&(u<self.c['depth_width']-2)&(v<self.c['depth_height']-2)
+0061:         return cam,u,v,valid
+0062: 
+0063:     def sample(self,depth,points):
+0064:         import numpy as np
+0065:         cam,u,v,valid=self.project(points)

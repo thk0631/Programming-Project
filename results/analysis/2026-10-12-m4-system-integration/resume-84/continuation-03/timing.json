@@ -1,0 +1,32 @@
+{
+  "cycle": {
+    "mean_s": 0.09105258514285543,
+    "max_s": 0.13595835599994643,
+    "count": 511,
+    "violations": 0
+  },
+  "cycles_file": "normal-cycles.json",
+  "startup": {
+    "anchor_s": 365.714117046,
+    "legacy_deadline_s": 367.714117046,
+    "owner_deadline_s": 907.682809961,
+    "legacy_startup_prepare_2s_met": false,
+    "elapsed_s": 2.038825894000013
+  },
+  "first_response": {
+    "anchor_s": 366.171987718,
+    "legacy_deadline_s": 368.171987718,
+    "deadline_s": 907.682809961,
+    "status": "SUCCESS",
+    "elapsed_s": 1.5110167119999574,
+    "legacy_first_request_2s_met": true
+  },
+  "abort_ms": 14.498967000008633,
+  "control_sim_elapsed": 25.55000038072467,
+  "upper_runtime_lease_s": 600,
+  "cleanup_reserved_s": 20,
+  "control_limit_sim_s": 80,
+  "npc_limit_sim_s": 40,
+  "guard_s": 0.05,
+  "note": "Cycle uses the request-side single monotonic domain; PREPARE and startup are separate. Abort timing is command confirmation not braking-distance proof."
+}

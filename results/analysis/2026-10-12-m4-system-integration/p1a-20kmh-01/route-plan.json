@@ -1,0 +1,65 @@
+{
+  "route_length_m": 59.99999861985458,
+  "route_source": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
+  "start": {
+    "x_m": 136.50137329101562,
+    "y_m": -105.44943237304688,
+    "z_m": 0.0,
+    "yaw_rad": 3.140912482247387,
+    "road_id": 12,
+    "lane_id": -1,
+    "lane_width_m": 4.0,
+    "s": 45.0
+  },
+  "goal": {
+    "x_m": 76.50138854980469,
+    "y_m": -105.40862274169922,
+    "z_m": 0.0,
+    "yaw_rad": 3.140912482247387,
+    "road_id": 12,
+    "lane_id": -1,
+    "lane_width_m": 4.0,
+    "s": 105.0
+  },
+  "monitor": {
+    "x_m": 56.50139236450195,
+    "y_m": -105.39501953125,
+    "z_m": 0.0,
+    "yaw_rad": 3.140912482247387,
+    "road_id": 12,
+    "lane_id": -1,
+    "lane_width_m": 4.0,
+    "s": 125.0
+  },
+  "monitor_distance_beyond_goal_m": 20.000000811486444,
+  "endpoint_deceleration_model_mps2": 1.5,
+  "endpoint_limit_begins_remaining_m": 10.538065843621398,
+  "cycle_delay_distance_at_target_m": 1.1111111111111112,
+  "minimum_band_hold_sim_s": 3.0,
+  "hold_distance_at_target_m": 16.666666666666664,
+  "planning_only": [
+    {
+      "assumed_acceleration_mps2": 0.5,
+      "acceleration_distance_m": 30.864197530864196,
+      "total_with_braking_delay_hold_m": 59.18004115226337
+    },
+    {
+      "assumed_acceleration_mps2": 1.0,
+      "acceleration_distance_m": 15.432098765432098,
+      "total_with_braking_delay_hold_m": 43.74794238683127
+    },
+    {
+      "assumed_acceleration_mps2": 2.0,
+      "acceleration_distance_m": 7.716049382716049,
+      "total_with_braking_delay_hold_m": 36.03189300411522
+    }
+  ],
+  "assumptions": "Acceleration/deceleration model is planning, not new actual dynamics. Existing Controller unchanged; actual map binding before actors; no traffic/junction/signal veto weakened.",
+  "actual_20": "NOT_RUN",
+  "success_band_kmh": [
+    19.0,
+    21.0
+  ],
+  "caution_kmh": 25.0,
+  "caution_automatic_abort": false
+}

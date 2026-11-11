@@ -1,0 +1,1287 @@
+{
+  "normal_requests": 27,
+  "normal_applies": 27,
+  "next_frame_readbacks": 27,
+  "acks": 81,
+  "risk_first_index": 5,
+  "samples": [
+    {
+      "clock": {
+        "timestamp_s": 1.1,
+        "frame": 22
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1,
+          "frame": 22,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 4.5599988459789085,
+        "measurement_frame": 21,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.4986428887968,
+            "y_m": -105.4295043939129,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "signal_stop_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.1,
+            "frame": 22,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.1500000000000001,
+        "frame": 23
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1500000000000001,
+          "frame": 23,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 4.5599988459789085,
+        "measurement_frame": 23,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.4986428887968,
+            "y_m": -105.4295043939129,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "signal_unverified_hold"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.1500000000000001,
+            "frame": 23,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.2000000000000002,
+        "frame": 24
+      },
+      "target_mps": 3.1999992787367364,
+      "command": {
+        "steer": -4.1720456605822944e-07,
+        "throttle": 1.0,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.2000000000000002,
+          "frame": 24,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 4.5599988459789085,
+        "measurement_frame": 23,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.4986428887968,
+            "y_m": -105.4295043939129,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.2000000000000002,
+            "frame": 24,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.25,
+        "frame": 25
+      },
+      "target_mps": 3.136876693412728,
+      "command": {
+        "steer": -2.5113875840682032e-08,
+        "throttle": 0.6355140877178597,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.25,
+          "frame": 25,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 1.9999999711983103,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 4.459998847418992,
+        "measurement_frame": 25,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 166.79864306182387,
+            "y_m": -105.42998199389437,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.25,
+            "frame": 25,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.3,
+        "frame": 26
+      },
+      "target_mps": 3.072457547975408,
+      "command": {
+        "steer": -3.6278647788827447e-07,
+        "throttle": 0.5995037537643214,
+        "brake": 0.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.3,
+          "frame": 26,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 2.000000027824565,
+      "pedestrian": {
+        "reason": "pedestrian_unverified_boundary_approach",
+        "held": false,
+        "zone_gap_m": 4.359998846027764,
+        "measurement_frame": 25,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 166.69864306598276,
+            "y_m": -105.43004913256345,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.3,
+            "frame": 26,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.35,
+        "frame": 27
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.35,
+          "frame": 27,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 1.9999999711971643,
+      "pedestrian": {
+        "reason": "pedestrian_risk_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 27,
+        "observation_status": "RISK",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 166.5986431069491,
+            "y_m": -105.43011627120782,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.35,
+            "frame": 27,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.4000000000000001,
+        "frame": 28
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4000000000000001,
+          "frame": 28,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_risk_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 27,
+        "observation_status": "RISK",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "signal_stop_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.4000000000000001,
+            "frame": 28,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.4500000000000002,
+        "frame": 29
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4500000000000002,
+          "frame": 29,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 29,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "signal_stop_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.4500000000000002,
+            "frame": 29,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.5,
+        "frame": 30
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.5,
+          "frame": 30,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 29,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "signal_stop_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.5,
+            "frame": 30,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.55,
+        "frame": 31
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.55,
+          "frame": 31,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 31,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "signal_stop_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.55,
+            "frame": 31,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.6,
+        "frame": 32
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6,
+          "frame": 32,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 31,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 0.0,
+          "stop_required": true,
+          "behavior": "STOP_SIGNAL",
+          "reasons": [
+            "cruise_limit",
+            "signal_unverified_hold"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.6,
+            "frame": 32,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.6500000000000001,
+        "frame": 33
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6500000000000001,
+          "frame": 33,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 33,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.6500000000000001,
+            "frame": 33,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.7000000000000002,
+        "frame": 34
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.7000000000000002,
+          "frame": 34,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 33,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.7000000000000002,
+            "frame": 34,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.75,
+        "frame": 35
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.75,
+          "frame": 35,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 35,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.75,
+            "frame": 35,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.8,
+        "frame": 36
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.8,
+          "frame": 36,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 35,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.8,
+            "frame": 36,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.85,
+        "frame": 37
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.85,
+          "frame": 37,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 37,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.85,
+            "frame": 37,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.9000000000000001,
+        "frame": 38
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9000000000000001,
+          "frame": 38,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 37,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.9000000000000001,
+            "frame": 38,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 1.9500000000000002,
+        "frame": 39
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9500000000000002,
+          "frame": 39,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 39,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 1.9500000000000002,
+            "frame": 39,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.0,
+        "frame": 40
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0,
+          "frame": 40,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 39,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.0,
+            "frame": 40,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.0500000000000003,
+        "frame": 41
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 41,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.0500000000000003,
+            "frame": 41,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.1,
+        "frame": 42
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.1,
+          "frame": 42,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 41,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.1,
+            "frame": 42,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.15,
+        "frame": 43
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.15,
+          "frame": 43,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 43,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.15,
+            "frame": 43,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.2,
+        "frame": 44
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.2,
+          "frame": 44,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 43,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.2,
+            "frame": 44,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.25,
+        "frame": 45
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.25,
+          "frame": 45,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 45,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.25,
+            "frame": 45,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.3000000000000003,
+        "frame": 46
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.3000000000000003,
+          "frame": 46,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 45,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.3000000000000003,
+            "frame": 46,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.35,
+        "frame": 47
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.35,
+          "frame": 47,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 47,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.35,
+            "frame": 47,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "clock": {
+        "timestamp_s": 2.4000000000000004,
+        "frame": 48
+      },
+      "target_mps": 0.0,
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.4000000000000004,
+          "frame": 48,
+          "valid": true
+        }
+      },
+      "ego_speed_mps": 0.0,
+      "pedestrian": {
+        "reason": "pedestrian_stop_latched",
+        "held": true,
+        "zone_gap_m": 4.259998847467907,
+        "measurement_frame": 47,
+        "observation_status": "UNKNOWN",
+        "clearance": "NOT_PROVEN",
+        "actual": "NOT_RUN",
+        "base_target": {
+          "target": {
+            "x_m": 167.1986429610081,
+            "y_m": -105.4297103875016,
+            "z_m": 0.0
+          },
+          "speed_mps": 5.555555555555555,
+          "stop_required": false,
+          "behavior": "CRUISE",
+          "reasons": [
+            "cruise_limit"
+          ],
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 2.4000000000000004,
+            "frame": 48,
+            "valid": true
+          }
+        }
+      }
+    }
+  ],
+  "scope": "SYNTHETIC_EXTERNALS_PRODUCTION_CODE",
+  "actual": "NOT_RUN"
+}

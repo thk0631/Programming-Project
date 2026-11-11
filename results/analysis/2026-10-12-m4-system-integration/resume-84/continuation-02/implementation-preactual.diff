@@ -1,0 +1,1213 @@
+--- before/config/scenarios/m4_local_depth_restart.json
++++ after/config/scenarios/m4_local_depth_restart.json
+@@ -0,0 +1 @@
++{"profile":"intersection_local_depth_restart_v1","max_requests":1600,"control_window_s":80.0,"restart_target_mps":0.3,"restart_distance_m":0.5,"ego_speed_limit_mps":0.8333333333333333,"depth_xyz":[2.35,0.0,3.2],"depth_rotation":[-65.0,0.0,0.0],"depth_width":640,"depth_height":480,"depth_fov":110.0}
+--- before/scripts/invoke_m4_scenario_session.ps1
++++ after/scripts/invoke_m4_scenario_session.ps1
+@@ -18,7 +18,7 @@
+  return '/mnt/'+$Matches[1].ToLowerInvariant()+'/'+$Matches[2].Replace('\','/')
+ }
+ function Assert-Live3Approval($a) {
+- if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
++ if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+  $fixed=@{scope='PHASE_BRAKE_ONLY';phase_brake_profile=$a.phase_brake_profile;initial_map_profile='M4Town02';
+   max_server_starts=1;max_driving_attempts=0;max_positive_throttle_applications=0;normal_driving_authorized=$false;
+   saved_rgb_warmup_iterations=0;same_world_required=$true;weather_gate_required=$true;max_map_loads=0;
+@@ -31,7 +31,8 @@
+  if($a.phase_brake_profile -ceq 'moving_crossing_stop_v1'){$fixed.scope='MOVING_CROSSING_STOP';$fixed.normal_cycles=40}
+  if($a.phase_brake_profile -ceq 'intersection_crossing_stop_v1'){$fixed.scope='INTERSECTION_CROSSING_STOP';$fixed.normal_cycles=600}
+  if($a.phase_brake_profile -ceq 'intersection_ego_approach_yield_v1'){$fixed.scope='INTERSECTION_EGO_APPROACH_YIELD';$fixed.normal_cycles=600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=600;$fixed.normal_driving_authorized=$true}
+- $expectedSpeed=if($a.phase_brake_profile -ceq 'intersection_ego_approach_yield_v1'){2.16}else{10}
++ if($a.phase_brake_profile -ceq 'intersection_local_depth_restart_v1'){$fixed.scope='INTERSECTION_LOCAL_DEPTH_RESTART';$fixed.normal_cycles=1600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=1600;$fixed.normal_driving_authorized=$true}
++ $expectedSpeed=if($a.phase_brake_profile -cin @('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')){2.16}else{10}
+  foreach($k in $fixed.Keys){
+   if($a.PSObject.Properties.Name -notcontains $k -or $null -eq $a.$k){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+   $v=$a.$k;$e=$fixed[$k];$type=if($e -is [int]){$v -is [int] -or $v -is [long]}else{$v.GetType() -eq $e.GetType()}
+@@ -73,7 +74,7 @@
+  param([switch]$BeforeDiagnostics)
+  if(-not $ApprovalPath){throw 'APPROVAL_PATH_REQUIRED'}
+  $a=Get-Content -LiteralPath $ApprovalPath -Raw|ConvertFrom-Json -DateKind String
+- $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'))
++ $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'))
+  if($BeforeDiagnostics -and (-not $live -or $a.diagnostics_ready -isnot [bool] -or $a.diagnostics_ready)){
+   throw 'LIVE3_PENDING_DIAGNOSTICS_REQUIRED'
+  }
+@@ -306,7 +307,7 @@
+  exit 0
+ }
+ $a=Read-Approval
+-$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
++$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+ if($live3 -and -not $ServerWorker){
+  . (Join-Path $root 'scripts/start_m1_town02.ps1')
+  $preflight=Get-M4LauncherPreflight $a.initial_map_profile
+--- before/scripts/m4_live3_delivery.py
++++ after/scripts/m4_live3_delivery.py
+@@ -51,7 +51,7 @@
+ def deliver_helpers(template_dir, bash_source, destination, old_run, new_run, *, profile=PROFILE):
+     """Simple copies are bytes; only three explicit generated files use UTF8/LF."""
+     source, destination = Path(template_dir), Path(destination)
+-    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+         raise ValueError('DELIVERY_PROFILE_INVALID')
+     if not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', new_run) or new_run == old_run:
+         raise ValueError('NEW_RUN_REQUIRED')
+@@ -75,10 +75,10 @@
+                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                     if text.count(marker)!=1:raise ValueError('DELIVERY_EXECUTION_SCOPE_MARKER')
+                     text=text.replace(marker,"DrivingBudget=1;Mode='REMOTE_FOLLOW_LIMITED'")
+-                if name=='run-once.ps1' and profile=='intersection_ego_approach_yield_v1':
++                if name=='run-once.ps1' and profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                     if text.count(marker)!=1:raise ValueError('DELIVERY_MODE_MARKER')
+-                    text=text.replace(marker,"DrivingBudget=1;Mode='INTERSECTION_EGO_APPROACH_YIELD'")
++                    text=text.replace(marker,"DrivingBudget=1;Mode='"+("INTERSECTION_LOCAL_DEPTH_RESTART" if profile=="intersection_local_depth_restart_v1" else "INTERSECTION_EGO_APPROACH_YIELD")+"'")
+                 if name=='run-once.ps1' and profile in ('conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1'):
+                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                     if text.count(marker)!=1:raise ValueError('DELIVERY_EXECUTION_SCOPE_MARKER')
+@@ -90,6 +90,10 @@
+                 text = text.replace(anchor, "try:\n    from m4_live3_delivery import verify_delivery\n"
+                                     "    out['delivery_readback']=verify_delivery(Path(__file__).parent)\n"
+                                     "    from autonomy.adapters.scenario_live3_process import environment\n")
++                if profile=='intersection_local_depth_restart_v1':
++                    marker="    out['live_environment']=environment(root,out['role'])\n"
++                    if text.count(marker)!=1:raise ValueError('DEPTH_PEER_IMPORT_ANCHOR')
++                    text=text.replace(marker,marker+"    if out['role']=='peer':\n        import numpy\n        from autonomy.adapters.restart_depth import DepthCorridor\n        out['depth_dependency']={'numpy':numpy.__version__,'path':numpy.__file__}\n")
+             data, mode = text.encode('utf-8'), 'UTF8_NO_BOM_LF_GENERATED'
+         staged.append((name, path, raw, data, mode))
+     # Validate everything before writing any output; never replace an old helper.
+@@ -141,7 +145,7 @@
+     run = approval.get('run_id', '')
+     if (not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', run) or manifest['run_id'] != run or
+             approval.get('session_id') != run or approval.get('approval_id') != run.replace('m4sr-', 'm4-') or
+-            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')):
++            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')):
+         raise ValueError('DELIVERY_APPROVAL_BINDING')
+     expected_generator = approval['source_manifest'].get('scripts/m4_live3_delivery.py')
+     if manifest['generator_sha256'] != expected_generator or digest(Path(__file__).read_bytes()) != expected_generator:
+--- before/scripts/run_m4_scenario.py
++++ after/scripts/run_m4_scenario.py
+@@ -33,7 +33,7 @@
+         parser.error('--execute requires --approval, --output and --preparation-receipt from Windows supervisor')
+     from autonomy.adapters.scenario_runtime import approval_data,execute
+     approval=approval_data(args.approval)
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+         from autonomy.adapters.scenario_live3_authority import validate,write_new
+         validate(approval,ROOT)
+         if Path.cwd()!=ROOT:raise ValueError('LIVE3_RUNTIME_CWD')
+--- before/src/autonomy/adapters/restart_depth.py
++++ after/src/autonomy/adapters/restart_depth.py
+@@ -0,0 +1,115 @@
++"""R84 packed depth -> bounded observed local volume; no occupancy GT.
++
++UE pinhole forward-axis depth, not unit-ray distance. 10cm cells are checked
++at 2.5cm floor spacing and 5cm volume spacing. Missing/occluded cells stay 0.
++This is a finite-resolution simulator observation, not continuous-space proof.
++"""
++from dataclasses import dataclass, asdict
++import hashlib,json,math
++from ..types import Stamp,Source
++from ..sensor_contract import MeasurementOrigin
++from ..scenario_local_restart import LocalPermission
++
++@dataclass(frozen=True)
++class DepthFrame:
++    origin: MeasurementOrigin
++    width: int
++    height: int
++    fov: float
++    payload: bytes
++    transform: tuple[float,...]
++
++def decode(payload,width=640,height=480):
++    import numpy as np
++    if type(payload) is not bytes or len(payload)!=width*height*4:raise ValueError('DEPTH_BYTES')
++    a=np.frombuffer(payload,dtype=np.uint8).reshape(height,width,4).astype(np.uint32)
++    return (a[:,:,2]+256*a[:,:,1]+65536*a[:,:,0]).astype(np.float64)*(1000./16777215.)
++
++def rotation(pitch,yaw,roll):
++    import numpy as np
++    p,y,r=map(math.radians,(pitch,yaw,roll));cp,sp,cy,sy,cr,sr=math.cos(p),math.sin(p),math.cos(y),math.sin(y),math.cos(r),math.sin(r)
++    return np.array([[cp*cy,cy*sp*sr-sy*cr,-cy*sp*cr-sy*sr],
++                     [cp*sy,sy*sp*sr+cy*cr,-sy*sp*cr+cy*sr],[sp,-cp*sr,cp*cr]])
++
++class DepthCorridor:
++    def __init__(self,config,calibration):
++        import numpy as np
++        self.c=config;self.calibration=calibration
++        self.digest=hashlib.sha256(json.dumps(calibration,sort_keys=True).encode()).hexdigest()
++        self.R=rotation(*config['depth_rotation']);self.t=np.array(config['depth_xyz'])
++        self.f=config['depth_width']/(2*math.tan(math.radians(config['depth_fov']/2)))
++        self.calibrated=False;self.calibration_frames=[]
++        # Four-by-four interior floor samples per 10cm cell.
++        x=2.45+(np.arange(80)+.5)*.025;y=-1.5+(np.arange(120)+.5)*.025
++        self.xy=np.stack(np.meshgrid(x,y,indexing='ij'),axis=-1).reshape(-1,2)
++        # Whole swept 2m x 3m volume, incl .5m move + 1.5m local reserve.
++        # Independent 6.3m boundary budget remains in remote constraint.
++        xx=2.45+(np.arange(40)+.5)*.05;yy=-1.5+(np.arange(60)+.5)*.05
++        zz=np.arange(.10,2.151,.05)
++        self.volume=np.stack(np.meshgrid(xx,yy,zz,indexing='ij'),axis=-1).reshape(-1,3)
++        v,u=np.indices((config['depth_height'],config['depth_width']))
++        self.rays=np.stack((np.ones_like(u),(u-config['depth_width']/2)/self.f,
++                           -(v-config['depth_height']/2)/self.f),axis=-1)
++
++    def project(self,points):
++        import numpy as np
++        cam=(points-self.t)@self.R
++        u=self.c['depth_width']/2+self.f*cam[:,1]/cam[:,0]
++        v=self.c['depth_height']/2-self.f*cam[:,2]/cam[:,0]
++        valid=(cam[:,0]>.01)&np.isfinite(u)&np.isfinite(v)&(u>=1)&(v>=1)&(u<self.c['depth_width']-2)&(v<self.c['depth_height']-2)
++        return cam,u,v,valid
++
++    def sample(self,depth,points):
++        import numpy as np
++        cam,u,v,valid=self.project(points)
++        ui=np.clip(np.floor(u).astype(int),1,self.c['depth_width']-3)
++        vi=np.clip(np.floor(v).astype(int),1,self.c['depth_height']-3)
++        ds=np.stack([depth[vi+dv,ui+du] for du,dv in ((0,0),(1,0),(0,1),(1,1))])
++        valid &= np.all(np.isfinite(ds)&(ds>.01)&(ds<999.),axis=0)
++        return cam,ds,valid
++
++    def observe(self,frame,rgb,radar,estimate,clock,signal):
++        import numpy as np
++        if (frame.origin.stamp.frame!=clock.frame or frame.origin.stamp.timestamp_s!=clock.timestamp_s or
++            not frame.origin.stamp.valid or frame.origin.stamp.source is not Source.SENSOR or
++            (frame.width,frame.height,frame.fov)!=(640,480,110.) or
++            rgb.stamp.frame!=clock.frame or radar.stamp.frame!=clock.frame):raise ValueError('DEPTH_SYNC_CALIBRATION')
++        d=decode(frame.payload);floor=-estimate.ego.position.z_m
++        fp=np.column_stack((self.xy,np.full(len(self.xy),floor)))
++        cam,ds,good=self.sample(d,fp)
++        # Sample-neighbour axial difference converted conservatively to metres.
++        error=np.max(abs(ds-cam[:,0]),axis=0)
++        floor_ok=good&(error<=.05)
++        cells=floor_ok.reshape(20,4,30,4).all(axis=(1,3))
++        vp=self.volume.copy();vp[:,2]+=floor
++        vc,vd,vg=self.sample(d,vp)
++        # Positive measured surface must be behind each tested volume point.
++        free=vg&(np.min(vd,axis=0)>vc[:,0]+.02)
++        volumes=free.reshape(20,2,30,2,-1).all(axis=(1,3,4))
++        # Every measured pixel, not only the floor samples, vetoes in-volume hits.
++        points=(self.rays*d[:,:,None])@self.R.T+self.t
++        hit=((points[:,:,0]>=2.45)&(points[:,:,0]<=4.45)&(abs(points[:,:,1])<=1.5)&
++             (points[:,:,2]>floor+.10)&(points[:,:,2]<floor+2.2)&(d>.01)&(d<999.))
++        obstacle=int(hit.sum())
++        # Same-Run stopped acquisition must verify planar centre AND lateral areas.
++        planar=bool(cells.all() and good.all() and error.max()<=.05)
++        if (not self.calibrated and estimate.ego.speed_mps<=.05 and planar and
++            self.calibration.get('readback_verified') is True):
++            self.calibration_frames.append(clock.frame)
++            if len(self.calibration_frames)>=3 and self.calibration_frames[-3:]==list(range(clock.frame-2,clock.frame+1)):
++                self.calibrated=True
++        elif not self.calibrated:self.calibration_frames=[]
++        color=signal.observation.state.value.upper() if signal.observation.stamp.valid else 'UNKNOWN'
++        if color not in ('RED','YELLOW','GREEN'):color='UNKNOWN'
++        proof=LocalPermission(Stamp(Source.DERIVED,clock.timestamp_s,clock.frame,True),frame.origin,
++            MeasurementOrigin(rgb.sensor_id,rgb.stamp),MeasurementOrigin(radar.sensor_id,radar.stamp),
++            hashlib.sha256(frame.payload).hexdigest(),hashlib.sha256(rgb.payload).hexdigest(),self.digest,
++            'ego-front-x2.45:4.45-y-1.5:1.5',''.join('1' if b else '0' for b in cells.flat),
++            ''.join('1' if b else '0' for b in volumes.flat),self.calibrated,color,
++            'opendrive:466/road:8/lane:-1',float(error.max()),obstacle,clock.timestamp_s+.1)
++        return proof,dict(floor_cells=int(cells.sum()),volume_cells=int(volumes.sum()),cells=600,
++            floor_max_error_m=float(error.max()),obstacle_pixels=obstacle,calibrated=self.calibrated,
++            calibration_frames=self.calibration_frames,depth_semantics='FORWARD_AXIS_Z_BUFFER',
++            floor_sample_spacing_m=.025,volume_sample_spacing_m=.05,minimum_obstacle_height_m=.10,
++            uncertainty='Sub-resolution and unsampled geometry not certified; UNKNOWN outside corridor',
++            proof=asdict(proof))
+--- before/src/autonomy/adapters/scenario_actuation.py
++++ after/src/autonomy/adapters/scenario_actuation.py
+@@ -65,9 +65,10 @@
+         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+-        self.approach_yield=phase_brake_profile=='intersection_ego_approach_yield_v1'
++        self.local_restart=phase_brake_profile=='intersection_local_depth_restart_v1'
++        self.approach_yield=phase_brake_profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield
+-        self.moving_crossing=phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
++        self.moving_crossing=phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+         self.phase_enabled=phase_brake_profile is not None
+         self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
+@@ -105,6 +106,7 @@
+             from .scenario_crossing_scene import load
+             if self.intersection:from ..scenario_intersection import load
+             if self.approach_yield:from ..scenario_approach import load
++            if self.local_restart:from ..scenario_local_restart import load
+             self.crossing_config=load(Path(__file__).resolve().parents[3])
+         self.preparation=preparation  # Mandatory in the live runner; optional for isolated actuator tests.
+         self.output=Path(output);self.output.mkdir(parents=True,exist_ok=True)
+@@ -317,6 +319,7 @@
+         from .scenario_crossing_scene import summary
+         if self.intersection:from .scenario_intersection_scene import summary
+         if self.approach_yield:from .scenario_approach_scene import summary
++        if self.local_restart:from .scenario_restart_scene import summary
+         return summary(self.crossing_rows,self.crossing_config)
+ 
+     def _sensor_lead_valid(self,estimate,selection,clock,detail):
+@@ -475,7 +478,11 @@
+         from ..ros2_contract import ScenarioMovingRequest,ScenarioApproachRequest,_scenario_request
+         try:
+             cls=ScenarioApproachRequest if self.approach_yield else ScenarioMovingRequest
+-            _scenario_request(cls(self.phase_contract.binding,'actuation-check',clock,estimate,selection,conflicts))
++            extra={}
++            if self.local_restart:
++                from ..ros2_contract import ScenarioLocalRestartRequest
++                cls=ScenarioLocalRestartRequest;extra['local']=self.local_permission
++            _scenario_request(cls(self.phase_contract.binding,'actuation-check',clock,estimate,selection,conflicts,**extra))
+         except (ValueError,TypeError,AttributeError):return False
+         return (detail.get('state')=='RUNNING' and detail.get('observation_status')=='VALID_CONFLICT_STOP'
+             and detail.get('observation')==(asdict(selection.observation) if selection is not None else None)
+@@ -530,7 +537,8 @@
+                 self.abort_reason=self.abort_reason or 'GT_SUPERVISOR:'+','.join(reasons)
+             if (self.remote_follow or self.conflict_stop) and self.abort_reason:raise RuntimeError(self.abort_reason)
+             if self.approach_yield and ready:
+-                from .scenario_approach_scene import check_proposal
++                if self.local_restart:from .scenario_restart_scene import check_proposal
++                else:from .scenario_approach_scene import check_proposal
+                 check_proposal(self,proposal,estimate,detail,gt)
+             if self.conflict_stop and not self.approach_yield and ready:
+                 c=detail.get('conflict_constraint',{})
+@@ -557,7 +565,8 @@
+                 self.approach_rows.append(dict(frame=clock.frame,timestamp_s=clock.timestamp_s,
+                     sensor_speed_mps=estimate.ego.speed_mps,gt_speed_mps=truth.speed_mps,
+                     gt_progress_m=gt['sample']['progress_m'],throttle=proposal.throttle,brake=proposal.brake,
+-                    reason=c['reason'],stop_latch=c['approach']['stop_latch'],
++                    reason=c['reason'],stop_latch=c.get('approach',{}).get('stop_latch'),
++                    restart=c.get('restart'),
+                     fresh_risk=c['status']=='RISK' and c['new_measurement'] and not c['reused']))
+             evaluation_sample=None
+             if self.started and not self.phase_brake_only and not self.conflict_stop:
+--- before/src/autonomy/adapters/scenario_backend.py
++++ after/src/autonomy/adapters/scenario_backend.py
+@@ -222,11 +222,15 @@
+             request = decode_scenario_request(wire, self.binding)
+             if self.guard is not None:admission = self.guard.admission(request, self.step_counts)
+             self.sequence.claim(request)  # Before ANY controller state mutation.
+-            from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest
++            from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest
+             from ..scenario_approach import ApproachConstraint
+             if (type(request) is ScenarioApproachRequest)!=(type(self.core.conflict_constraint) is ApproachConstraint):
+                 raise ValueError('APPROACH_CORE_SCOPE_MISMATCH')
+-            options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest) else {}
++            from ..scenario_local_restart import LocalRestartConstraint
++            if (type(request) is ScenarioLocalRestartRequest)!=(type(self.core.conflict_constraint) is LocalRestartConstraint):
++                raise ValueError('LOCAL_CORE_SCOPE_MISMATCH')
++            options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest) else {}
++            if type(request) is ScenarioLocalRestartRequest:options['local']=request.local
+             if admission is None:
+                 self.step_counts[request.request_id] = 1
+                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ after/src/autonomy/adapters/scenario_bridge.py
+@@ -36,6 +36,9 @@
+         from ..scenario_intersection import layout
+         config=layout(root,config)
+     if profile=='intersection_ego_approach_yield_v1':
++        from ..scenario_approach import layout
++        config=layout(root,config)
++    if profile=='intersection_local_depth_restart_v1':
+         from ..scenario_approach import layout
+         config=layout(root,config)
+     route_bytes = (root / config['route_file']).read_bytes()
+@@ -97,6 +100,9 @@
+         from ..scenario_conflict import ConflictStopConstraint
+         from ..scenario_approach import ApproachConstraint
+         cls=ApproachConstraint if conflict_config and 'approach' in conflict_config else ConflictStopConstraint
++        if conflict_config and conflict_config.get('local_restart'):
++            from ..scenario_local_restart import LocalRestartConstraint
++            cls=LocalRestartConstraint
+         self.conflict_constraint=cls(conflict_config) if conflict_config is not None else None
+ 
+     def register_sensor_cleanup(self, sensor_identity, dispose):
+@@ -123,7 +129,7 @@
+                 {'state': self.state, 'reason': self.reason, 'applied': False,
+                  'actuation_enabled': False, 'command_is_proposal': True})
+ 
+-    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None):
++    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None):
+         # Optional transport gate precedes last_clock, FOLLOW and Controller mutation.
+         if admission is not None:admission.enter_core()
+         if self.state == 'CLOSED':
+@@ -144,7 +150,11 @@
+                 raise ValueError('CONFLICT_FEATURE_SELECTION')
+             from ..scenario_approach import ApproachConstraint
+             constraint=(self.conflict_constraint.bind_approach(conflicts,clock,estimate) if type(self.conflict_constraint) is ApproachConstraint
+-                else self.conflict_constraint.bind(conflicts,clock) if self.conflict_constraint else None)
++                else self.conflict_constraint.bind(conflicts,clock) if self.conflict_constraint and not self.conflict_constraint.config.get('local_restart') else None)
++            from ..scenario_local_restart import LocalRestartConstraint
++            if type(self.conflict_constraint) is LocalRestartConstraint:
++                constraint=self.conflict_constraint.bind_local(conflicts,clock,estimate,local)
++            elif local is not None:raise ValueError('LOCAL_SCOPE_MISMATCH')
+             stop_only=None
+             if self.conflict_constraint and self.conflict_constraint.continuity is not None:
+                 from ..scenario_continuity import validate_stop_inputs
+--- before/src/autonomy/adapters/scenario_dds.py
++++ after/src/autonomy/adapters/scenario_dds.py
+@@ -376,7 +376,7 @@
+         try:self.guard.check();self.worker.check();return self.tracker.poll()
+         except Exception as exc:self.abort(str(exc));raise
+ 
+-    def observe(self, estimate, selection, clock, *, conflicts=None):
++    def observe(self, estimate, selection, clock, *, conflicts=None, local=None):
+         if not self.busy.acquire(blocking=False):
+             self.guard.abort('PEER_REENTRANT');raise RuntimeError('PEER_REENTRANT')
+         self.ready=False
+@@ -388,7 +388,7 @@
+             request=ScenarioRequest(self.binding,'request-'+str(self.serial),clock,estimate,selection)
+             if conflicts is not None:
+                 from ..ros2_contract import with_conflicts
+-                request=with_conflicts(request,conflicts,approach=getattr(self.guard,'phase_live_authority',None) is not None and
++                request=with_conflicts(request,conflicts,local=local,approach=getattr(self.guard,'phase_live_authority',None) is not None and
+                     self.guard.phase_live_authority.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1')
+             self.io.record('request_created',request_id=request.request_id,frame=clock.frame)
+             wire=self.tracker.submit(request)
+--- before/src/autonomy/adapters/scenario_diagnostic.py
++++ after/src/autonomy/adapters/scenario_diagnostic.py
+@@ -44,7 +44,7 @@
+ 
+ def reject_actual_diagnostic(approval):
+     """Called before imports/actors/processes; a saved test receipt cannot open it."""
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+         from .scenario_live3_authority import validate
+         try:validate(approval)
+         except ValueError as exc:raise ValueError('PHASE_BRAKE_ONLY_ACTUAL_DISABLED:'+str(exc)) from exc
+--- before/src/autonomy/adapters/scenario_intersection_scene.py
++++ after/src/autonomy/adapters/scenario_intersection_scene.py
+@@ -106,7 +106,7 @@
+         reasons.append('INTERSECTION_SIGNAL_CHANGED_BEFORE_ENTRY')
+     return reasons
+ 
+-def summary(rows,c,*,safety_check=safety_errors):
++def summary(rows,c,*,safety_check=safety_errors,freeze_at_exit=False):
+     rows=sorted({r['frame']:r for r in rows}.values(),key=lambda r:r['frame'])
+     first=next((r for r in rows if math.dist(rows[0]['target_xyz_m'][:2],r['target_xyz_m'][:2])>=.1),None) if rows else None
+     entry=next((r for r in rows if r['stage']=='JUNCTION'),None)
+@@ -117,7 +117,7 @@
+     zone=next((r for r in rows if r['conflict_zone_occupied']),None)
+     traversed=bool(entry and zone and exit and entry['frame']<=zone['frame']<exit['frame'] and rows[0]['stage']=='APPROACH'
+                    and exit['npc']['route_lane']==[5,-1])
+-    elapsed=rows[-1]['timestamp_s']-first['timestamp_s'] if first else 0.
++    elapsed=(exit if freeze_at_exit and exit else rows[-1])['timestamp_s']-first['timestamp_s'] if first else 0.
+     ok=traversed and entered_green and continuous and elapsed<=40 and all(not safety_check(r,c) for r in rows)
+     return dict(status='PASS' if ok else 'NOT_PASSED',samples=rows,displacement_m=math.dist(rows[0]['target_xyz_m'][:2],rows[-1]['target_xyz_m'][:2]) if rows else 0.,
+         distance_travelled_m=sum(distances),max_target_speed_mps=max((r['target_speed_mps'] for r in rows),default=0.),
+--- before/src/autonomy/adapters/scenario_live3_authority.py
++++ after/src/autonomy/adapters/scenario_live3_authority.py
+@@ -17,7 +17,8 @@
+ from ..scenario_continuity import PROFILE as MOVING_PROFILE,SCOPE as MOVING_SCOPE
+ from ..scenario_intersection import PROFILE as INTERSECTION_PROFILE,SCOPE as INTERSECTION_SCOPE
+ from ..scenario_approach import PROFILE as APPROACH_PROFILE,SCOPE as APPROACH_SCOPE,REQUESTED_KMH
+-STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE,INTERSECTION_PROFILE,APPROACH_PROFILE)
++from ..scenario_local_restart import PROFILE as RESTART_PROFILE,SCOPE as RESTART_SCOPE
++STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE,INTERSECTION_PROFILE,APPROACH_PROFILE,RESTART_PROFILE)
+ LIVE_PROFILES=(PROFILE,*STARTUP_PROFILES)
+ LIFETIME={'runtime_wall_s':600,'cleanup_reserve_s':20,'core_close_s':5,'startup_s':8}
+ SCOPE={'scope':'PHASE_BRAKE_ONLY','phase_brake_profile':PROFILE,'initial_map_profile':'M4Town02',
+@@ -40,6 +41,8 @@
+     if profile==INTERSECTION_PROFILE:scope.update(scope=INTERSECTION_SCOPE,normal_cycles=600)
+     if profile==APPROACH_PROFILE:scope.update(scope=APPROACH_SCOPE,normal_cycles=600,max_driving_attempts=1,
+         max_positive_throttle_applications=600,normal_driving_authorized=True)
++    if profile==RESTART_PROFILE:scope.update(scope=RESTART_SCOPE,normal_cycles=1600,max_driving_attempts=1,
++        max_positive_throttle_applications=1600,normal_driving_authorized=True)
+     return scope
+ 
+ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+@@ -80,7 +83,7 @@
+         raise ValueError('LIVE3_FRESH_RUN_SESSION_REQUIRED')
+     if (approval.get('execution_authorized') is not True or
+             not re.fullmatch('[0-9a-f]{64}',approval.get('instruction_sha256','')) or
+-            approval.get('live3_lifetime')!=LIFETIME or approval.get('requested_speed_kmh')!=(REQUESTED_KMH if approval['phase_brake_profile']==APPROACH_PROFILE else 10) or
++            approval.get('live3_lifetime')!=LIFETIME or approval.get('requested_speed_kmh')!=(REQUESTED_KMH if approval['phase_brake_profile'] in (APPROACH_PROFILE,RESTART_PROFILE) else 10) or
+             approval.get('criteria')!=CRITERIA):
+         raise ValueError('LIVE3_EXPLICIT_AUTHORITY_OR_LIFETIME_REQUIRED')
+     if root is not None:verify_sources(root,approval.get('source_manifest'))
+@@ -250,13 +253,14 @@
+     terminal=runtime.get('live3_termination') or {};after=supervisor.get('after') or {}
+     sensor_worker=runtime.get('worker_cleanup') or {};core=c.get('core') or {}
+     counts={'request-1':1,'request-2':1,'request-3':1}
+-    approach=runtime.get('scope')==APPROACH_SCOPE
+-    intersection=runtime.get('scope') in (INTERSECTION_SCOPE,APPROACH_SCOPE)
+-    moving=runtime.get('scope') in (MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE)
+-    conflict=runtime.get('scope') in (CONFLICT_SCOPE,MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE)
++    restart=runtime.get('scope')==RESTART_SCOPE
++    approach=runtime.get('scope')==APPROACH_SCOPE or restart
++    intersection=runtime.get('scope') in (INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
++    moving=runtime.get('scope') in (MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
++    conflict=runtime.get('scope') in (CONFLICT_SCOPE,MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
+     if conflict:
+         n=runtime.get('diagnostic_requests',0)
+-        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 3<=n<=(600 if intersection else 40 if moving else 20) else {}
++        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 3<=n<=(1600 if restart else 600 if intersection else 40 if moving else 20) else {}
+     checks=dict(runtime_complete=runtime.get('status')=='RUNTIME_COMPLETED_PENDING_EXTERNAL_CLEANUP' and runtime.get('errors')==[],
+         diagnostic_only=runtime.get('actual_driving')=='NOT_RUN' and runtime.get('ros2_in_control_path') is True,
+         terminal=terminal.get('status')==('CONFLICT_STOP_COMPLETE' if conflict else 'DIAGNOSTIC_COMPLETE') and terminal.get('brake_confirmed') is True,
+@@ -290,6 +294,7 @@
+         if approach:
+             del checks['all_remote_targets_stop']
+             checks['ego_moving_risk_stop']=runtime.get('ego_approach',{}).get('status')=='PASS'
++            if restart:checks['limited_restart']=runtime.get('local_restart',{}).get('status')=='PASS'
+             checks['all_risk_targets_stop']=bool(risk) and all(r.get('reason')=='CONFLICT_RISK_STOP' and
+                 r.get('constrained_target',{}).get('speed_mps')==0 and r.get('constrained_target',{}).get('stop_required') is True for r in risk)
+         if moving:
+--- before/src/autonomy/adapters/scenario_phase.py
++++ after/src/autonomy/adapters/scenario_phase.py
+@@ -672,7 +672,7 @@
+                         matched or self.guard.cycle_budget_s!=.2 or self.epoch>361 or command!=self.command):
+                     raise RuntimeError('REMOTE_FOLLOW_APPLY_PERMIT')
+                 if getattr(self.boundary,'conflict_stop',False) and (
+-                        matched or self.guard.cycle_budget_s!=.2 or self.epoch>(600 if getattr(self.boundary,'intersection',False) else 40 if getattr(self.boundary,'moving_crossing',False) else 20) or
++                        matched or self.guard.cycle_budget_s!=.2 or self.epoch>(1600 if getattr(self.boundary,'local_restart',False) else 600 if getattr(self.boundary,'intersection',False) else 40 if getattr(self.boundary,'moving_crossing',False) else 20) or
+                         command!=self.command or (not getattr(self.boundary,'approach_yield',False) and (command.throttle,command.brake,command.steer)!=(0.,1.,0.))):
+                     raise RuntimeError('CONFLICT_STOP_APPLY_PERMIT')
+                 self.stage='APPLY_IN_FLIGHT';self._event('APPLY_AUTHORIZED')
+--- before/src/autonomy/adapters/scenario_restart_scene.py
++++ after/src/autonomy/adapters/scenario_restart_scene.py
+@@ -0,0 +1,105 @@
++"""R84 independent veto/evaluation and bounded natural-green wait.
++
++GT can veto motion and evaluate completion; cannot create local permission.
++"""
++from . import scenario_approach_scene as approach
++from .scenario_termination import ConflictStopTermination
++from ..scenario_approach import sensor_room
++from ..scenario_local_restart import local_clear,validate_local
++
++def add_park_action(tree):
++    import copy,xml.etree.ElementTree as ET
++    ET.SubElement(tree.find('ParameterDeclarations'),'ParameterDeclaration',
++        name='projectCrossingPark',parameterType='integer',value='0')
++    maneuver=tree.find('.//Story/Act/ManeuverGroup/Maneuver')
++    event=copy.deepcopy(maneuver.find('Event'));event.set('name','R84ParkAfterRearExit')
++    event.find('Action').set('name','R84ParkTarget')
++    event.find('.//AbsoluteTargetSpeed').set('value','0')
++    event.find('.//ParameterCondition').set('parameterRef','projectCrossingPark')
++    event.find('.//Condition').set('name','R84RearExitObserved')
++    # Existing 10000-second SR action keeps Story alive until project termination.
++    maneuver.append(event)
++    tree.find('FileHeader').set('description','CARLA:R84LocalDepthRestart_NaturalGreen')
++
++def park_after_exit(boundary,provider,journal):
++    if getattr(boundary,'npc_park_requested',False) or not boundary.crossing_rows:return
++    row=boundary.crossing_rows[-1]
++    if row['stage']!='EXIT':return
++    provider.update_osc_global_params({'projectCrossingPark':1})
++    if provider.get_osc_global_param_value('projectCrossingPark')!=1:raise RuntimeError('NPC_PARK_SIGNAL_NOT_SET')
++    boundary.npc_park_requested=True
++    journal.record('R84_SR_NPC_PARK_REQUEST','OBSERVED',frame=row['frame'],simulation_time_s=row['timestamp_s'],
++        owner='ScenarioRunner official SpeedAction',actual_stop='SEPARATE_SPEED_READBACK')
++
++def check_proposal(boundary,proposal,estimate,detail,gt):
++    c=boundary.crossing_config;p=boundary.local_permission
++    proof=detail['conflict_constraint'];r=proof['restart'];room=sensor_room(estimate.ego,c)
++    if any(r.get(k)!=v for k,v in room.items()):raise RuntimeError('LOCAL_SENSOR_ROOM_MISMATCH')
++    state=r['state'];prior=getattr(boundary,'restart_state','ACQUIRE')
++    allowed={'ACQUIRE':{'ACQUIRE','APPROACH','YIELD_HOLD','FINAL_HOLD'},
++             'APPROACH':{'APPROACH','YIELD_HOLD','FINAL_HOLD'},
++             'YIELD_HOLD':{'YIELD_HOLD','WAIT_LOCAL_CLEAR_AND_GREEN','FINAL_HOLD'},
++             'WAIT_LOCAL_CLEAR_AND_GREEN':{'WAIT_LOCAL_CLEAR_AND_GREEN','YIELD_HOLD','RESTART_LIMITED','FINAL_HOLD'},
++             'RESTART_LIMITED':{'RESTART_LIMITED','FINAL_HOLD'},'FINAL_HOLD':{'FINAL_HOLD'}}
++    if state not in allowed[prior]:raise RuntimeError('LOCAL_STATE_TRANSITION')
++    if state in ('APPROACH','RESTART_LIMITED'):
++        if (not p.calibration_verified or proof['status']=='RISK' or not room['geometry_valid'] or
++            room['available_m']<=6.3 or gt['crossing_motion']['ego_no_go_remaining_m']<=6.3):raise RuntimeError('LOCAL_BOUNDARY_VETO')
++    if state=='RESTART_LIMITED':
++        if (not local_clear(p) or p.signal_color!='GREEN' or
++            gt['crossing_motion']['ego_signal']['state']!='Green'):raise RuntimeError('LOCAL_GREEN_SPACE_VETO')
++        if prior!='RESTART_LIMITED':
++            if getattr(boundary,'restart_released',False):raise RuntimeError('SECOND_RESTART_FORBIDDEN')
++            boundary.restart_released=True;boundary.restart_gt_start=gt['sample']['progress_m']
++        if gt['sample']['progress_m']-boundary.restart_gt_start>=2.:raise RuntimeError('LOCAL_MAXIMUM_DISTANCE')
++    elif state!='APPROACH' and (proposal.throttle,proposal.brake,proposal.steer)!=(0.,1.,0.):
++        raise RuntimeError('LOCAL_HOLD_PROPOSAL_REQUIRED')
++    boundary.restart_state=state
++
++def summary(rows,c):
++    from .scenario_intersection_scene import summary as base
++    # Freeze NPC traversal duration at first complete exit, still validate every
++    # later safety sample. Waiting for Ego's natural green is not NPC motion.
++    return base(rows,c,safety_check=approach.safety_errors,freeze_at_exit=True)
++
++def evaluate(rows,confirmed_frames):
++    r=[v for v in rows if v['frame'] in confirmed_frames];risk=next((v for v in r if v['fresh_risk'] and v['reason']=='CONFLICT_RISK_STOP' and v['gt_speed_mps']>.2 and v['sensor_speed_mps']>.2),None)
++    release=next((v for v in r if (v.get('restart') or {}).get('state')=='RESTART_LIMITED'),None)
++    final=[v for v in r if (v.get('restart') or {}).get('state')=='FINAL_HOLD']
++    stationary=[]
++    for v in final:
++        if max(v['gt_speed_mps'],v['sensor_speed_mps'])<=.05 and v['throttle']==0 and v['brake']==1:stationary.append(v)
++        else:stationary=[]
++    distance=(r[-1]['gt_progress_m']-release['gt_progress_m']) if release and r else 0.
++    held=stationary[-1]['timestamp_s']-stationary[0]['timestamp_s'] if stationary else 0.
++    ok=bool(risk and release and release['frame']>risk['frame'] and .5<=distance<=2 and held>=1.-1e-7 and
++            any(v['throttle']>0 and (v.get('restart') or {}).get('state')=='RESTART_LIMITED' for v in r))
++    return dict(status='PASS' if ok else 'NOT_PASSED',first_moving_risk=risk,release=release,restart_distance_m=distance,
++        stop_hold_s=held,positive_normal_commands=sum(v['throttle']>0 for v in r),confirmed_samples=len(r),
++        max_speed_mps=max((v['gt_speed_mps'] for v in r),default=0.),global_clearance=False)
++
++class RestartTermination(ConflictStopTermination):
++    def __init__(self,stop_scenario,record,phase,*,motion_evaluation,boundary):
++        super().__init__(stop_scenario,record,phase,require_continuity=True,motion_evaluation=motion_evaluation,intersection=True)
++        self.max_requests=1600;self.boundary=boundary;self.restart_result=None
++
++    def decision(self,clock,*,normal_stop=False):
++        if not clock.valid():raise RuntimeError('INVALID_TERMINATION_CLOCK')
++        completed={e['epoch'] for e in self.phase.events if e['event']=='CYCLE_COMPLETE'}
++        self.confirmed={k:v for k,v in self.proposals.items() if k in completed}
++        self.motion_result=self.motion_evaluation()
++        b=self.boundary();self.restart_result=evaluate(b.approach_rows,b.approach_confirmed_frames)
++        fresh={v['measurement_frame'] for v in self.confirmed.values() if v['status']=='RISK' and v['new_measurement'] and not v['reused']}
++        if (self.motion_result.get('status')=='PASS' and self.restart_result['status']=='PASS' and len(fresh)>=3):
++            return 'CONFLICT_STOP_COMPLETE'
++        if self.start:
++            elapsed=clock.timestamp_s-self.start.timestamp_s
++            if elapsed>=40 and not self.motion_result.get('complete_traversal'):return 'NPC_MOTION_WINDOW_EXPIRED'
++            if elapsed>=80:return 'LOCAL_RESTART_CONTROL_WINDOW_EXPIRED'
++        if len(completed)>=1600:return 'LOCAL_RESTART_REQUEST_LIMIT'
++        return None
++
++    def complete(self,*,brake_confirmed,error=None):
++        result=super().complete(brake_confirmed=brake_confirmed,error=error)
++        result.update(local_restart=self.restart_result,meaning='Observed local upstream restart only; global UNKNOWN remains UNKNOWN')
++        return result
+--- before/src/autonomy/adapters/scenario_runtime.py
++++ after/src/autonomy/adapters/scenario_runtime.py
+@@ -23,7 +23,7 @@
+ 
+ 
+ def same_world_session(approval):
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):return True
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):return True
+     return approval.get('approval_id') in (
+         'm4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
+ 
+@@ -76,7 +76,7 @@
+     """Direct callers and CLI share the same fail-closed execution gates."""
+     from .scenario_diagnostic import reject_actual_diagnostic
+     reject_actual_diagnostic(data)
+-    live=data.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
++    live=data.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+     if not live and data.get('approval_id') not in REGISTERED_APPROVALS:
+         raise ValueError('UNREGISTERED_APPROVAL_ID')
+     if data.get('run_id')=='m4sr-20261014-town02-clearnoon-follow-28' and data.get('approval_id')!='m4-resume28':
+@@ -192,7 +192,7 @@
+     return proof
+ 
+ 
+-def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False,intersection=False,approach_yield=False):
++def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False,intersection=False,approach_yield=False,local_restart=False):
+     """Run-local copy of the same scenario, no tracked success config overwrite."""
+     tree=ET.parse(Path(root)/'config/scenarios/m4_town02_stationary_lead.xosc')
+     add_runtime_environment(tree, load_weather_contract(root))
+@@ -235,6 +235,9 @@
+         if not follow_window:raise ValueError('MOVING_TERMINATION_OWNER_REQUIRED')
+         from .scenario_crossing_scene import configure_xosc
+         configure_xosc(tree,root)
++    if local_restart:
++        from .scenario_restart_scene import add_park_action
++        add_park_action(tree)
+     target=Path(output)/'scenario.xosc'
+     with target.open('xb') as stream:tree.write(stream,encoding='utf8',xml_declaration=True)
+     return target
+@@ -429,7 +432,7 @@
+     class IntegratedRunner(base):
+         def __init__(self,args,root,output,approval,backend):
+             from .scenario_diagnostic import MODE,PROFILE,reject_actual_diagnostic
+-            self.phase_diagnostic=approval.get('scope') in (MODE,'REMOTE_FOLLOW_LIMITED','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD')
++            self.phase_diagnostic=approval.get('scope') in (MODE,'REMOTE_FOLLOW_LIMITED','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART')
+             self.phase_runtime=offline_phase_runtime
+             if self.phase_diagnostic:
+                 from .scenario_phase_runtime import OfflinePhaseRuntime
+@@ -454,7 +457,7 @@
+                 raise ValueError('M4_INITIAL_MAP_FORBIDS_SR_RELOAD')
+             super().__init__(args)
+             if self.manager:
+-                if approval.get('phase_brake_profile') in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++                if approval.get('phase_brake_profile') in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                     official_load=self.manager.load_scenario
+                     def load_with_crossing_trace(*a,**kw):
+                         result=official_load(*a,**kw)
+@@ -463,6 +466,9 @@
+                             result=official_tick()
+                             from .scenario_crossing_scene import record_sr_motion
+                             record_sr_motion(self,provider,py_trees)
++                            if approval.get('scope')=='INTERSECTION_LOCAL_DEPTH_RESTART' and self.boundary is not None:
++                                from .scenario_restart_scene import park_after_exit
++                                park_after_exit(self.boundary,provider,self.lifecycle)
+                             return result
+                         tree.tick_once=tick_with_crossing_trace
+                         self.lifecycle.record('SR_CROSSING_TREE_BOUND','OBSERVED',
+@@ -516,11 +522,11 @@
+             if same_world_session(self.approval):
+                 record_world_boundary(self.client,self.lifecycle,'WORLD_B_SR_INITIALIZED',
+                     expected_id=self.initial_world_id,expected_map='Town02')
+-            if self.approval.get('phase_brake_profile') in ('intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++            if self.approval.get('phase_brake_profile') in ('intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                 from .scenario_intersection_scene import verify_topology,load
+-                if self.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1':from ..scenario_approach import load
++                if self.approval['phase_brake_profile'] in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):from ..scenario_approach import load
+                 topology=verify_topology(self.world,carla_api,load(self.root))
+-                if self.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1':
++                if self.approval['phase_brake_profile'] in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                     from .scenario_approach_scene import verify_stop_boundary
+                     write('intersection-topology-before-stop-gate.json',topology)
+                     topology['ego_stop_boundary']=self.lifecycle.call('R83_STOP_BOUNDARY_READBACK',
+@@ -591,7 +597,7 @@
+                 from .scenario_actuation import ScenarioActuation,ActuationCriteria
+                 from .scenario_preparation import ActorPreparation
+                 prep_config=json.loads((self.root/'config/scenarios/m4_town02_stationary_lead.json').read_text())
+-                if self.approval.get('phase_brake_profile')=='intersection_ego_approach_yield_v1':
++                if self.approval.get('phase_brake_profile') in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                     from ..scenario_approach import layout
+                     prep_config=layout(self.root,prep_config)
+                 elif self.approval.get('phase_brake_profile')=='intersection_crossing_stop_v1':
+@@ -627,9 +633,9 @@
+                 hasattr(self.phase_runtime,'create_session') else ScenarioSession)
+             def release_crossing(clock):
+                 from srunner.tools.openscenario_parser import ParameterRef
+-                if self.approval.get('phase_brake_profile') in ('intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++                if self.approval.get('phase_brake_profile') in ('intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                     from .scenario_intersection_scene import can_release,load
+-                    if self.approval.get('phase_brake_profile')=='intersection_ego_approach_yield_v1':from ..scenario_approach import load
++                    if self.approval.get('phase_brake_profile') in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):from ..scenario_approach import load
+                     if not hasattr(self,'intersection_signal_wait_start'):self.intersection_signal_wait_start=clock.timestamp_s
+                     if clock.timestamp_s-self.intersection_signal_wait_start>40.:
+                         raise RuntimeError('INTERSECTION_GREEN_WAIT_TIMEOUT')
+@@ -653,7 +659,7 @@
+                 weather_gate=self.weather_gate,
+                 **({'moving_start':lambda clock:self.lifecycle.call('OFFICIAL_SR_CROSSING_PARAMETER_RELEASE',
+                     lambda:release_crossing(clock))}
+-                    if self.approval.get('phase_brake_profile') in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1') else {}),
++                    if self.approval.get('phase_brake_profile') in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1') else {}),
+                 diagnostic_complete=lambda:self.lifecycle.call('BRAKE_ONLY_SENSOR_COMPLETE_STOP_SR',self.manager.stop_scenario),
+                 follow_complete=lambda:self.lifecycle.call('FOLLOW_TERMINATION_STOP_SR',self.manager.stop_scenario),
+                 **(self.phase_runtime.session_options() if self.phase_diagnostic else {}))
+@@ -731,7 +737,7 @@
+     with (Path(preparation_path).parent/'runtime-consumed.json').open('x',encoding='utf8') as permit:
+         json.dump(proof,permit)
+     live_owner=None
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+         from .scenario_live3_authority import claim_runtime
+         live_owner=claim_runtime(root,approval,approval_path,Path(preparation_path).parent)
+     from types import SimpleNamespace
+@@ -779,8 +785,8 @@
+             phase_runtime=ActualLive3Runtime(live_owner,output)
+             result['ros2_in_control_path']=True
+         xosc=prepare_xosc(root,output,approval['run_id'],follow_window=approval.get('scope')!='BRAKE_ONLY' and
+-            (live_owner is None or approval.get('scope') in ('REMOTE_FOLLOW_LIMITED','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD')),
+-            moving_crossing=approval.get('scope')=='MOVING_CROSSING_STOP',intersection=approval.get('scope') in ('INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD'),approach_yield=approval.get('scope')=='INTERSECTION_EGO_APPROACH_YIELD')
++            (live_owner is None or approval.get('scope') in ('REMOTE_FOLLOW_LIMITED','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART')),
++            moving_crossing=approval.get('scope')=='MOVING_CROSSING_STOP',intersection=approval.get('scope') in ('INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'),approach_yield=approval.get('scope') in ('INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'),local_restart=approval.get('scope')=='INTERSECTION_LOCAL_DEPTH_RESTART')
+         args=SimpleNamespace(host=approval['host'],port=approval['port'],timeout=10.,debug=False,sync=True,frameRate=20.,
+             agent=None,agentConfig=None,waitForEgo=False,reloadWorld=False,trafficManagerPort=8000,trafficManagerSeed=2042,
+             openscenario=str(xosc),openscenarioparams=None,openscenario2=None,route=None,scenario=None,record='',
+@@ -865,7 +871,7 @@
+                                 runner.boundary.diagnostic_requests!=3 or runner.boundary.diagnostic_confirmations!=3):
+                             result['errors'].append('LIVE3_THREE_CYCLES_NOT_COMPLETE')
+                         result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
+-                    elif live_owner and approval['scope'] in ('CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD'):
++                    elif live_owner and approval['scope'] in ('CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'):
+                         termination=getattr(getattr(loop,'termination',None),'result',None)
+                         result.update(scope=approval['scope'],actual_driving='NOT_RUN',
+                             live3_termination=termination,diagnostic_requests=runner.boundary.normal_requests,
+@@ -884,7 +890,9 @@
+                         result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
+                         if runner.boundary.approach_yield:
+                             from .scenario_approach_scene import evaluate
++                            if runner.boundary.local_restart:from .scenario_restart_scene import evaluate
+                             result['ego_approach']=evaluate(runner.boundary.approach_rows,runner.boundary.approach_confirmed_frames)
++                            if runner.boundary.local_restart:result['local_restart']=result['ego_approach']
+                             result['actual_driving']='EXERCISED' if result['ego_approach']['positive_normal_commands'] else 'NOT_EXERCISED'
+                             if result['ego_approach']['status']!='PASS':result['errors'].append('APPROACH_RISK_STOP_NOT_CONFIRMED')
+                     elif runner.brake_only:
+@@ -940,7 +948,7 @@
+     """Join independent evidence after processes exit; never rewrite raw verdicts."""
+     if not runtime.get('run_id') or runtime['run_id']!=supervisor.get('run_id'):
+         raise ValueError('FINALIZATION_SESSION_MISMATCH')
+-    if runtime.get('scope') in ('PHASE_BRAKE_ONLY','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD'):
++    if runtime.get('scope') in ('PHASE_BRAKE_ONLY','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'):
+         from .scenario_live3_authority import finalize_live3
+         return finalize_live3(runtime,supervisor)
+     pending=runtime.get('pending_evaluation',{})
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ after/src/autonomy/adapters/scenario_sensors.py
+@@ -121,6 +121,7 @@
+         self.folder=Path(folder);self.owned=[];self.errors=[];self.closed=False
+         self.tap=None;self.stream=None;self.backend=backend
+         self.front_queue=queue.Queue(maxsize=32);self.callback_error=None
++        self.depth_enabled=False;self.local_permission=None
+         self.callbacks={kind:{'count':0,'last':None} for kind in ('gnss','imu','rgb','radar')}
+         self.lifecycle=LifecycleJournal(self.folder)
+         snapshot=world.get_snapshot()
+@@ -159,15 +160,17 @@
+             self.front=FrontPipeline(session_id,configs,backend,route,corners)
+             from ..scenario_conflict import PROFILE as CONFLICT_PROFILE,load_config
+             phase=getattr(world,'phase_contract',None)
+-            if phase is not None and phase.guard.profile in (CONFLICT_PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++            if phase is not None and phase.guard.profile in (CONFLICT_PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                 from .conflict_observations import ConflictObservationAdapter
+                 from ..crossing_yield import ConflictZone
+-                cfg=load_config(project_root,'intersection_crossing_stop_v1' if phase.guard.profile=='intersection_ego_approach_yield_v1' else phase.guard.profile);zone=ConflictZone(**cfg['zone'])
++                cfg=load_config(project_root,'intersection_crossing_stop_v1' if phase.guard.profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1') else phase.guard.profile);zone=ConflictZone(**cfg['zone'])
+                 self.front.conflict_observer=ConflictObservationAdapter(*configs,
+                     zones={'crossing':zone,'pedestrian':zone},max_age_s=cfg['max_age_s'],
+                     geometry_evidence=cfg['sha256'])
+                 self.front.conflict_config=cfg;self.front.conflict_binding=phase.binding
+-                self.front.continuity_enabled=phase.guard.profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
++                self.front.continuity_enabled=phase.guard.profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
++            if phase is not None and phase.guard.profile=='intersection_local_depth_restart_v1':
++                self._setup_depth(project_root,session_id,configs)
+             (self.folder/'rgb').mkdir(exist_ok=False)
+             self.stream=(self.folder/'front-observations.jsonl').open('x',encoding='utf8')
+             (self.folder/'sensor-ownership.json').write_text(json.dumps({'session_id':session_id,'ego_id':ego.id,
+@@ -176,6 +179,65 @@
+             phase=getattr(world,'phase_contract',None)
+             if phase is None or not phase.defer_failure(self,str(exc)):self.close()
+             raise
++
++    def _setup_depth(self,root,session_id,configs):
++        from ..scenario_local_restart import load
++        from .restart_depth import DepthCorridor
++        from .restart_observations import RestartObservationProducer
++        from ..m3_signal import ColorPolicy
++        from ..types import Signal
++        c=load(root);api=self.api;world=self.world;ego=self.ego
++        light=world.get_traffic_light_from_opendrive_id('466')
++        if light is None or not any((w.road_id,w.lane_id)==(8,-1) for w in light.get_stop_waypoints()):
++            raise RuntimeError('R84_LAMP_LANE_MAPPING')
++        boxes=light.get_light_boxes()
++        if len(boxes)!=1:raise RuntimeError('R84_LAMP_BOX_AMBIGUOUS')
++        vertices=tuple((p.x,p.y,p.z) for p in boxes[0].get_world_vertices(api.Transform()))
++        h=json.loads((Path(root)/'config/m3_signal_hsv_temporary.json').read_bytes())
++        policy=ColorPolicy(tuple((Signal[k],*v) for k,v in h['hue_bands'].items()),
++            h['min_saturation'],h['min_value'],h['minimum_pixels'],h['minimum_fraction'])
++        self.front.restart_observer=RestartObservationProducer(*configs,lamp_vertices=vertices,
++            lamp_reference='opendrive:466/road:8/lane:-1',color_policy=policy,ground_z_m=0.,
++            stop_xy=(c['ego_design_boundary_source']['stop_x_m'],c['ego_design_boundary_source']['stop_y_m']))
++        bp=world.get_blueprint_library().find('sensor.camera.depth')
++        attrs={'image_size_x':'640','image_size_y':'480','fov':'110','sensor_tick':'0','lens_k':'0','lens_kcube':'0'}
++        for k,v in attrs.items():bp.set_attribute(k,v)
++        xyz=c['depth_xyz'];rot=c['depth_rotation']
++        sensor=world.spawn_actor(bp,api.Transform(api.Location(x=xyz[0],y=xyz[1],z=xyz[2]),
++            api.Rotation(pitch=rot[0],yaw=rot[1],roll=rot[2])),attach_to=ego)
++        self.owned.append(sensor)
++        if sensor.parent is None or sensor.parent.id!=ego.id or sensor.type_id!='sensor.camera.depth':raise RuntimeError('DEPTH_OWNER')
++        if any(abs(float(sensor.attributes[k])-float(v))>1e-6 for k,v in attrs.items()):raise RuntimeError('DEPTH_INTRINSIC_READBACK')
++        import numpy as np
++        relative=np.array(ego.get_transform().get_inverse_matrix())@np.array(sensor.get_transform().get_matrix())
++        from .restart_depth import rotation
++        if not np.allclose(relative[:3,3],xyz,atol=.01) or not np.allclose(relative[:3,:3],rotation(*rot),atol=.001):
++            raise RuntimeError('DEPTH_EXTRINSIC_READBACK')
++        corners=[(v.x,v.y,v.z) for v in ego.bounding_box.get_local_vertices()]
++        if max(v[0] for v in corners)>=2.45 or max(abs(v[1]) for v in corners)>=1.5 or max(v[2] for v in corners)>=2.:
++            raise RuntimeError('DEPTH_SWEPT_FOOTPRINT_TOO_SMALL')
++        calibration=dict(readback_verified=True,session_id=session_id,world_id=world.id,ego_id=ego.id,
++            depth_id=sensor.id,relative_matrix=relative.tolist(),attributes=dict(sensor.attributes),
++            lamp_actor_id=light.id,opendrive_id='466',lamp_vertices=vertices,lane=[8,-1],ego_corners=corners,
++            pose_validation='ACTUAL_STATIC_CALIBRATION_NOT_OCCUPANCY',ground_world_z_m=0.)
++        self.depth_producer=DepthCorridor(c,calibration)
++        self.sensor_manifest.append(dict(kind='depth',id=sensor.id,parent_id=ego.id,attributes=dict(sensor.attributes),mount_xyz=xyz,mount_rotation=rot))
++        (self.folder/'depth').mkdir(exist_ok=False)
++        (self.folder/'depth-calibration.json').write_text(json.dumps(calibration,indent=2),encoding='utf8')
++        self.callbacks['depth']={'count':0,'last':None};self.depth_enabled=True
++        sensor.listen(lambda data:self._depth_callback(sensor.id,data))
++
++    def _depth_callback(self,sensor_id,data):
++        if self.closed:return
++        try:
++            from .restart_depth import DepthFrame
++            self._callback_record('depth',str(sensor_id),data)
++            t=data.transform
++            frame=DepthFrame(MeasurementOrigin(str(sensor_id),Stamp(Source.SENSOR,data.timestamp,data.frame,True)),
++                data.width,data.height,data.fov,bytes(data.raw_data),
++                (t.location.x,t.location.y,t.location.z,t.rotation.pitch,t.rotation.yaw,t.rotation.roll))
++            self.front_queue.put_nowait(('depth',frame))
++        except Exception as exc:self.callback_error=type(exc).__name__+':'+str(exc)
+ 
+     def _localization_callback(self, kind, sensor_id, data):
+         if self.closed:return
+@@ -204,7 +266,7 @@
+         if raw['collector_violation']:raise RuntimeError('LOCALIZATION_COLLECTION_INVALID')
+         estimate=self.provider.update(gnss,imu,clock)
+         packets={};deadline=time.monotonic()+2.
+-        while len(packets)<2:
++        while len(packets)<(3 if self.depth_enabled else 2):
+             if phase_wait:phase_wait.check()
+             if self.callback_error:raise RuntimeError('FRONT_CALLBACK:'+self.callback_error)
+             remaining=deadline-time.monotonic()
+@@ -214,8 +276,9 @@
+                              else self.front_queue.get(timeout=remaining))
+             except queue.Empty:raise RuntimeError('MISSING_FRONT_PACKET')
+             # Discard only pre-arming samples; later holes/stale never become absence.
+-            if packet.stamp.frame<=self.start_clock.frame:continue
+-            if kind in packets or packet.stamp.frame!=clock.frame or packet.stamp.timestamp_s!=clock.timestamp_s:
++            stamp=packet.origin.stamp if kind=='depth' else packet.stamp
++            if stamp.frame<=self.start_clock.frame:continue
++            if kind in packets or stamp.frame!=clock.frame or stamp.timestamp_s!=clock.timestamp_s:
+                 raise RuntimeError('FRONT_FRAME_TIME_INVALID')
+             packets[kind]=packet
+         if self.callback_error:raise RuntimeError('FRONT_CALLBACK:'+self.callback_error)
+@@ -226,10 +289,21 @@
+              'rgb_stamp':asdict(packets['rgb'].stamp),'rgb_sha256':hashlib.sha256(packets['rgb'].payload).hexdigest(),
+              'rgb_bytes':len(packets['rgb'].payload),'rgb_raw_file':str(image_path.relative_to(self.folder)),
+              'rgb_format':'zlib-compressed BGRA 1280x720; lossless'}
++        if self.depth_enabled:
++            p=packets['depth'];path=self.folder/'depth'/f'{clock.frame:09d}.bgra'
++            with path.open('xb') as f:f.write(p.payload)
++            row['depth']=dict(raw_file=str(path.relative_to(self.folder)),sha256=hashlib.sha256(p.payload).hexdigest(),
++                frame=p.origin.stamp.frame,timestamp_s=p.origin.stamp.timestamp_s,transform=p.transform,
++                status='ACQUIRED_NOT_YET_EVALUATED')
+         try:
+             selection,detail=self.front.update(packets['rgb'],packets['radar'],estimate,clock,
+                 **({'phase_wait':phase_wait} if phase_wait else {}))
+             row['producer']=detail
++            if self.depth_enabled and estimate.status=='READY':
++                self.local_permission,depth_detail=self.depth_producer.observe(p,packets['rgb'],packets['radar'],
++                    estimate,clock,self.front.restart_observation['signal'])
++                row['depth'].update(status='EVALUATED',**depth_detail)
++                detail['local_permission']=asdict(self.local_permission)
+         except BaseException as exc:
+             row['producer']={'status':'FAILED','error':type(exc).__name__+':'+str(exc)}
+             if phase_wait and phase_wait.phase.failure_owner is not None:
+--- before/src/autonomy/adapters/scenario_session.py
++++ after/src/autonomy/adapters/scenario_session.py
+@@ -33,9 +33,10 @@
+         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
+         self.phase_enabled=phase_brake_profile is not None
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+-        self.approach_yield=phase_brake_profile=='intersection_ego_approach_yield_v1'
++        self.local_restart=phase_brake_profile=='intersection_local_depth_restart_v1'
++        self.approach_yield=phase_brake_profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield
+-        self.moving_crossing=phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
++        self.moving_crossing=phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+         self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
+         if self.phase_enabled:
+@@ -171,6 +172,11 @@
+                 motion_evaluation=lambda:self.boundary.crossing_motion_summary(),
+                 approach_evaluation=lambda:__import__('autonomy.adapters.scenario_approach_scene',fromlist=['evaluate']).evaluate(
+                     self.boundary.approach_rows,self.boundary.approach_confirmed_frames))
++        if session.local_restart:
++            from .scenario_restart_scene import RestartTermination
++            self.termination=RestartTermination(session.follow_complete,self._termination_record,session.phase_contract,
++                motion_evaluation=lambda:self.boundary.crossing_motion_summary(),
++                boundary=lambda:self.boundary)
+         self.sensor_diagnostic=None
+         self.phase_ready_clock=None
+         try:
+@@ -312,6 +318,7 @@
+         if self.boundary:
+             if self.session.weather_gate and (ready or (command and command.throttle>0)):
+                 self.session.weather_gate.check('BEFORE_FOLLOW_ACTIVE' if self.normal_start is None else 'BEFORE_NORMAL_COMMAND')
++            if self.session.local_restart and ready:self.boundary.local_permission=self.lease.local_permission
+             application=self.boundary.step(command,estimate,selection,clock,detail,ready=ready,
+                 **({'conflicts':self.lease.front.conflict_packet} if ready and self.session.moving_crossing else {}))
+         row={'session_id':self.session.session_id,'ego_id':self.actor.id,
+@@ -430,7 +437,8 @@
+             if self.session.conflict_stop:
+                 packet=self.lease.front.conflict_packet
+                 if packet is None:raise RuntimeError('CONFLICT_EVIDENCE_MISSING')
+-                command,detail=self.bridge.observe(estimate,selection,clock,conflicts=packet)
++                command,detail=self.bridge.observe(estimate,selection,clock,conflicts=packet,
++                    **({'local':self.lease.local_permission} if self.session.local_restart else {}))
+             else:command,detail=self.bridge.observe(estimate,selection,clock)
+             detail.update(sensors=sensor_detail,ego_estimate=asdict(estimate))
+             expected_observation='VALID_CONFLICT_STOP' if self.session.moving_crossing else 'VALID_LEAD'
+--- before/src/autonomy/m3_follow.py
++++ after/src/autonomy/m3_follow.py
+@@ -112,7 +112,8 @@
+             if target_constraint is not None:target=target_constraint(target)
+             if stop_only and (not target.stop_required or target.speed_mps!=0):
+                 from .scenario_approach import allow_target
+-                if not allow_target(target_constraint,target):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
++                from .scenario_local_restart import allow_target as allow_local_target
++                if not (allow_target(target_constraint,target) or allow_local_target(target_constraint,target)):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
+             if admission is not None:admission.enter_step()
+             command=self.controller.step(ego,target,.05)
+         return command,dict(behavior=target.behavior.value,target=asdict(target),
+--- before/src/autonomy/ros2_contract.py
++++ after/src/autonomy/ros2_contract.py
+@@ -303,8 +303,14 @@
+     # measurement_age_s is the producer's original value, not recomputed on reuse.
+ 
+ 
++from .scenario_local_restart import LocalPermission, SCHEMA as LOCAL_RESTART_SCHEMA
++@dataclass(frozen=True)
++class ScenarioLocalRestartRequest(ScenarioApproachRequest):
++    local: LocalPermission
++
++
+ def _scenario_request(request):
+-    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest) else ScenarioRequest
++    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest) else ScenarioRequest
+     value = _scenario_value(request, cls, wire=False)
+     _scenario_binding(value.binding)
+     _scenario_text(value.request_id)
+@@ -329,16 +335,19 @@
+             or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
+             or not isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,.05,rel_tol=0,abs_tol=1e-7)):
+         raise ValueError('invalid ego lineage time')
+-    if cls in (ScenarioMovingRequest,ScenarioApproachRequest):
++    if cls in (ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):
+         from .scenario_continuity import validate_stop_inputs
+         validate_stop_inputs(value.conflicts,value.selection,clock,binding=value.binding,estimate=estimate)
+     else:_scenario_selection(value.selection, clock)
+-    if cls in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest):
+-        (validate_moving if cls in (ScenarioMovingRequest,ScenarioApproachRequest) else validate_packet)(value.conflicts,value.binding,clock)
++    if cls in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):
++        (validate_moving if cls in (ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest) else validate_packet)(value.conflicts,value.binding,clock)
+         for e in value.conflicts.evidence:
+             if ((value.selection is not None and tuple(o.sensor_id for o in e.origins[:2])!=tuple(o.sensor_id for o in value.selection.evidence.origins))
+                     or tuple(o.sensor_id for o in e.origins[2:])!=tuple(o.sensor_id for o in value.estimate.origins)):
+                 raise ValueError('CONFLICT_SENSOR_IDENTITY_BINDING')
++    if cls is ScenarioLocalRestartRequest:
++        from .scenario_local_restart import validate_local
++        validate_local(value.local,clock,estimate)
+     return value
+ 
+ 
+@@ -364,15 +373,15 @@
+         expected = flags | {'behavior','target','observation_status','observation','observation_age_s',
+             'abort_reason','controller_input_origin','signal_mode','freshness_bound_s',
+             'observation_validation_started_monotonic_s'}
+-        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest):expected.add('conflict_constraint')
++        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):expected.add('conflict_constraint')
+         if set(d) != expected or not value.valid or value.command is None:
+             raise ValueError('incomplete running reply')
+         target = _scenario_value(d['target'], core.MotionTarget, wire=True)
+-        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest):
++        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):
+             c=d['conflict_constraint'];p=request.conflicts
+             fields={'base_target','constrained_target','reason','config_sha256','measurement_frame',
+                     'measurement_timestamp_s','new_measurement','reused','status','source','actual_ready'}
+-            if type(request) in (ScenarioMovingRequest,ScenarioApproachRequest):
++            if type(request) in (ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):
+                 fields.add('continuity')
+                 link=c.get('continuity',{})
+                 if (set(link)!={'verification','links','identity_verified','exit_status','release_allowed'}
+@@ -380,8 +389,9 @@
+                         or link['links']!=_scenario_plain(request.conflicts.continuity)
+                         or link['identity_verified'] is not False or link['exit_status']!='NOT_PROVEN' or link['release_allowed'] is not False):
+                     raise ValueError('CONTINUITY_REPLY_CONTRACT')
+-            approach=type(request) is ScenarioApproachRequest
+-            if approach:fields.add('approach')
++            local=type(request) is ScenarioLocalRestartRequest
++            approach=type(request) is ScenarioApproachRequest or local
++            if approach:fields.add('restart' if local else 'approach')
+             if set(c)!=fields:raise ValueError('CONFLICT_REPLY_FIELDS')
+             base=_scenario_value(c['base_target'],core.MotionTarget,wire=True)
+             expected_status=('RISK' if request.clock.timestamp_s-p.evidence[0].stamp.timestamp_s<=.1+1e-9
+@@ -398,9 +408,10 @@
+                     or target.target!=base.target or target.stamp!=base.stamp or target.behavior!=base.behavior):
+                 raise ValueError('CONFLICT_REPLY_CONSTRAINT')
+             if approach:
+-                from .scenario_approach import check_reply
++                if local:from .scenario_local_restart import check_reply
++                else:from .scenario_approach import check_reply
+                 check_reply(c,target,base,request)
+-        moving=type(request) in (ScenarioMovingRequest,ScenarioApproachRequest)
++        moving=type(request) in (ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest)
+         observation = _scenario_value(d['observation'], core.LeadVehicleObservation | None if moving else core.LeadVehicleObservation, wire=True)
+         if (observation != (request.selection.observation if request.selection is not None else None)
+                 or d['observation_status'] != ('VALID_CONFLICT_STOP' if moving else 'VALID_LEAD')
+@@ -458,10 +469,11 @@
+ 
+ 
+ def scenario_schema(request):
+-    return APPROACH_SCHEMA if type(request) is ScenarioApproachRequest else MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
+-
+-
+-def with_conflicts(request, conflicts, *, approach=False):
++    return LOCAL_RESTART_SCHEMA if type(request) is ScenarioLocalRestartRequest else APPROACH_SCHEMA if type(request) is ScenarioApproachRequest else MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
++
++
++def with_conflicts(request, conflicts, *, approach=False, local=None):
++    if local is not None:return ScenarioLocalRestartRequest(request.binding,request.request_id,request.clock,request.estimate,request.selection,conflicts,local)
+     cls=ScenarioApproachRequest if approach else ScenarioMovingRequest if type(conflicts) is MovingConflictPacket else ScenarioConflictRequest
+     return cls(request.binding,request.request_id,request.clock,request.estimate,request.selection,conflicts)
+ 
+@@ -480,7 +492,7 @@
+     envelope=json.loads(text,object_pairs_hook=_unique)
+     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+     schema=envelope.get('schema')
+-    cls={APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
++    cls={LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
+     if value.binding != expected_binding:
+--- before/src/autonomy/scenario_conflict.py
++++ after/src/autonomy/scenario_conflict.py
+@@ -19,6 +19,9 @@
+ 
+ 
+ def core_files(profile=None):
++    if profile=='intersection_local_depth_restart_v1':
++        from .scenario_local_restart import CONFIG
++        return (*core_files('intersection_ego_approach_yield_v1'),CONFIG,'config/m3_signal_hsv_temporary.json','config/scenarios/m4_restart_observation.json')
+     base=('config/scenarios/m4_town02_stationary_lead.json','config/m1_route.json')
+     if profile=='intersection_ego_approach_yield_v1':
+         from .scenario_approach import CONFIG,ROUTE
+@@ -184,6 +187,11 @@
+ 
+ 
+ def load_profile_config(root, profile):
++    if profile=='intersection_local_depth_restart_v1':
++        from .scenario_local_restart import load
++        config=load_profile_config(root,'intersection_ego_approach_yield_v1')
++        config['approach']=load(root);config['local_restart']=True
++        return config
+     if profile not in (PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):return None
+     config=load_config(root,'intersection_crossing_stop_v1' if profile=='intersection_ego_approach_yield_v1' else profile)
+     if profile=='intersection_ego_approach_yield_v1':
+--- before/src/autonomy/scenario_local_restart.py
++++ after/src/autonomy/scenario_local_restart.py
+@@ -0,0 +1,147 @@
++"""R84 v5: measured local permission, never global conflict clearance.
++
++Only a normal yield hold can release once. Transport/core faults still close
++the owning bridge. No CARLA or image dependency crosses this contract.
++"""
++from dataclasses import dataclass, asdict, replace
++from .sensor_contract import MeasurementOrigin
++from .types import Stamp, Source
++from .scenario_conflict import ConflictStopConstraint
++from .scenario_approach import sensor_room
++import hashlib, json, math
++from pathlib import Path
++
++PROFILE='intersection_local_depth_restart_v1'
++SCOPE='INTERSECTION_LOCAL_DEPTH_RESTART'
++SCHEMA='autonomy.scenario.local_restart.v5'
++CONFIG='config/scenarios/m4_local_depth_restart.json'
++
++def load(root):
++    from .scenario_approach import load as approach_load
++    c=approach_load(root)
++    r=json.loads((Path(root)/CONFIG).read_bytes())
++    if r != {'profile':PROFILE,'max_requests':1600,'control_window_s':80.,
++             'restart_target_mps':.3,'restart_distance_m':.5,'ego_speed_limit_mps':3/3.6,
++             'depth_xyz':[2.35,0.,3.2],'depth_rotation':[-65.,0.,0.],
++             'depth_width':640,'depth_height':480,'depth_fov':110.}:
++        raise ValueError('RESTART_FIXED_CONTRACT')
++    c.update(r);return c
++
++@dataclass(frozen=True)
++class LocalPermission:
++    stamp: Stamp
++    depth_origin: MeasurementOrigin
++    rgb_origin: MeasurementOrigin
++    radar_origin: MeasurementOrigin
++    depth_sha256: str
++    rgb_sha256: str
++    calibration_sha256: str
++    zone_id: str
++    # 20 by 30 ground cells, each 0.1m square. One character per cell.
++    floor_cells: str
++    volume_cells: str
++    calibration_verified: bool
++    signal_color: str
++    signal_reference: str
++    floor_error_max_m: float
++    obstacle_pixels: int
++    valid_until_s: float
++
++def validate_local(p,clock,estimate=None):
++    if type(p) is not LocalPermission:raise ValueError('LOCAL_PERMISSION_TYPE')
++    for origin in (p.depth_origin,p.rgb_origin,p.radar_origin):
++        if (type(origin) is not MeasurementOrigin or not origin.sensor_id or
++            origin.stamp.source is not Source.SENSOR or origin.stamp.frame!=clock.frame or
++            origin.stamp.timestamp_s!=clock.timestamp_s or not origin.stamp.valid):
++            raise ValueError('LOCAL_ORIGIN_FRAME')
++    if (p.stamp.source is not Source.DERIVED or p.stamp.frame!=clock.frame or
++        p.stamp.timestamp_s!=clock.timestamp_s or not p.stamp.valid or
++        not math.isclose(p.valid_until_s,clock.timestamp_s+.1,abs_tol=1e-9) or
++        p.zone_id!='ego-front-x2.45:4.45-y-1.5:1.5' or
++        len(p.floor_cells)!=600 or len(p.volume_cells)!=600 or
++        set(p.floor_cells+p.volume_cells)-set('10') or
++        type(p.calibration_verified) is not bool or p.signal_color not in ('RED','YELLOW','GREEN','UNKNOWN') or
++        p.signal_reference!='opendrive:466/road:8/lane:-1' or
++        not math.isfinite(p.floor_error_max_m) or p.floor_error_max_m<0 or
++        type(p.obstacle_pixels) is not int or p.obstacle_pixels<0):
++        raise ValueError('LOCAL_PERMISSION_CONTRACT')
++    for h in (p.depth_sha256,p.rgb_sha256,p.calibration_sha256):
++        if len(h)!=64 or any(c not in '0123456789abcdef' for c in h):raise ValueError('LOCAL_EVIDENCE_HASH')
++    return p
++
++def local_clear(p):
++    return (p.calibration_verified and p.floor_cells=='1'*600 and p.volume_cells=='1'*600
++            and p.floor_error_max_m<=.05 and p.obstacle_pixels==0)
++
++class LocalRestartConstraint(ConflictStopConstraint):
++    def __init__(self,config):
++        super().__init__(config)
++        self.state='ACQUIRE';self.hard_stop=None;self.risk_seen=False
++        self.release_count=0;self.clear_frames=[];self.start_progress=None
++        self.last_local_frame=None;self.stationary_since=None;self.sensor_binding=None
++
++    def bind_local(self,packet,clock,estimate,local):
++        validate_local(local,clock,estimate)
++        binding=(local.depth_origin.sensor_id,local.rgb_origin.sensor_id,local.radar_origin.sensor_id,local.calibration_sha256)
++        if self.sensor_binding is not None and binding!=self.sensor_binding:raise ValueError('LOCAL_CALIBRATION_OR_SENSOR_CHANGED')
++        self.sensor_binding=binding
++        if tuple(o.sensor_id for o in packet.evidence[0].origins[:2])!=binding[1:3]:raise ValueError('LOCAL_FRONT_SENSOR_BINDING')
++        old=super().bind(packet,clock);c=self.config['approach'];room=sensor_room(estimate.ego,c)
++        risk=any(e.status=='RISK' for e in packet.evidence)
++        valid=all(e.status in ('RISK','UNKNOWN') for e in packet.evidence) and clock.timestamp_s-packet.evidence[0].stamp.timestamp_s<=.1+1e-9
++        if self.last_local_frame is not None and clock.frame!=self.last_local_frame+1:raise ValueError('LOCAL_SEQUENCE')
++        self.last_local_frame=clock.frame
++        if not valid or not room['geometry_valid'] or room['available_m']<=c['braking_budget_m']:
++            self.hard_stop=self.hard_stop or 'INPUT_OR_BOUNDARY_STOP'
++        stopped=estimate.ego.speed_mps<=.05
++        self.stationary_since=(self.stationary_since if self.stationary_since is not None else clock.timestamp_s) if stopped else None
++        if self.hard_stop:self.state='FINAL_HOLD'
++        elif risk:
++            self.risk_seen=True;self.clear_frames=[]
++            self.state='FINAL_HOLD' if self.release_count else 'YIELD_HOLD'
++        elif self.state=='ACQUIRE':
++            if local.calibration_verified and stopped:self.state='APPROACH'
++        elif self.state in ('YIELD_HOLD','WAIT_LOCAL_CLEAR_AND_GREEN'):
++            self.state='WAIT_LOCAL_CLEAR_AND_GREEN'
++            eligible=(local_clear(local) and local.signal_color=='GREEN' and stopped and
++                      self.stationary_since is not None and clock.timestamp_s-self.stationary_since>=1.-1e-7)
++            self.clear_frames=(self.clear_frames+[clock.frame])[-3:] if eligible else []
++            if len(self.clear_frames)==3 and self.clear_frames==list(range(clock.frame-2,clock.frame+1)):
++                self.state='RESTART_LIMITED';self.release_count=1;self.start_progress=room['sensor_progress_m']
++        elif self.state=='RESTART_LIMITED':
++            if (not local_clear(local) or local.signal_color!='GREEN' or
++                room['sensor_progress_m']-self.start_progress>=c['restart_distance_m']):self.state='FINAL_HOLD'
++        speed=(c['approach_target_mps'] if self.state=='APPROACH' else c['restart_target_mps'] if self.state=='RESTART_LIMITED' else 0.)
++        reason='CONFLICT_RISK_STOP' if risk else 'R84_'+self.state
++        def constrain(base):
++            old(base)
++            target=replace(base,speed_mps=min(base.speed_mps,speed),stop_required=base.stop_required or speed==0.,reasons=(*base.reasons,reason))
++            self.details.update(constrained_target=asdict(target),reason=reason,
++                restart=dict(profile=PROFILE,state=self.state,hard_stop=self.hard_stop,
++                    risk_seen=self.risk_seen,release_count=self.release_count,
++                    clear_frames=list(self.clear_frames),start_progress_m=self.start_progress,
++                    global_clearance=False,local_permission_sha256=hashlib.sha256(json.dumps(asdict(local),sort_keys=True,default=lambda v:v.value).encode()).hexdigest(),**room))
++            return target
++        constrain.local_restart_owner=self
++        return constrain
++
++def allow_target(constraint,target):
++    owner=getattr(constraint,'local_restart_owner',None)
++    return type(owner) is LocalRestartConstraint and owner.details['constrained_target']==asdict(target)
++
++def check_reply(c,target,base,request):
++    p=validate_local(request.local,request.clock,request.estimate);r=c['restart']
++    if (r['profile']!=PROFILE or r['global_clearance'] is not False or r['release_count'] not in (0,1) or
++        r['local_permission_sha256']!=hashlib.sha256(json.dumps(asdict(p),sort_keys=True,default=lambda v:v.value).encode()).hexdigest()):
++        raise ValueError('LOCAL_REPLY_PROOF')
++    moving=r['state'] in ('APPROACH','RESTART_LIMITED')
++    if c['status']=='RISK' and moving:raise ValueError('CURRENT_RISK_PRIORITY')
++    if moving:
++        cap=.6 if r['state']=='APPROACH' else .3
++        if (r['hard_stop'] is not None or not r['geometry_valid'] or r['available_m']<=6.3 or
++            not p.calibration_verified or target.speed_mps!=min(base.speed_mps,cap) or target.stop_required!=base.stop_required):
++            raise ValueError('LOCAL_MOTION_NOT_AUTHORIZED')
++        if r['state']=='RESTART_LIMITED' and (not local_clear(p) or p.signal_color!='GREEN' or
++            r['release_count']!=1 or not r['risk_seen'] or len(r['clear_frames'])!=3 or
++            r['sensor_progress_m']-r['start_progress_m']>=.5):raise ValueError('LOCAL_RELEASE_NOT_AUTHORIZED')
++    elif target.speed_mps!=0 or not target.stop_required:raise ValueError('LOCAL_HOLD_REQUIRED')

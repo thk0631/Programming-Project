@@ -1,0 +1,42 @@
+{
+  "status": "STATIC_DRAFT_PREPARED",
+  "run_id": "m4sr-live3-28e911310ecc43df8e6ed46887614f33",
+  "profile": "remote_straight_moving_lead_v1",
+  "folder": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\p1e-live-01\\prepare-attempt-01",
+  "source_files": 334,
+  "helpers": 6,
+  "helper_metadata": "PASS",
+  "xosc": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\p1e-live-01\\xosc-offline\\scenario.xosc",
+  "plan_sha256": "b19adce13b4925afa799a2cfd0335461308b9153eb5d7d0702697cdbad1bad05",
+  "route_length_m": 90.00858146212951,
+  "trial": {
+    "profile": "remote_straight_moving_lead_v1",
+    "default_enabled": false,
+    "actual_enabled": true,
+    "requested_speed_mps": 2.7777777777777777,
+    "lead_max_speed_mps": 2.7777777777777777,
+    "scene_owner": "scenario_runner",
+    "window_s": 30.0,
+    "stages": [
+      {
+        "after_follow_active_s": 0.0,
+        "speed_mps": 2.0
+      },
+      {
+        "after_follow_active_s": 4.0,
+        "speed_mps": 0.5
+      },
+      {
+        "after_follow_active_s": 7.0,
+        "speed_mps": 0.0
+      },
+      {
+        "after_follow_active_s": 12.0,
+        "speed_mps": 1.5
+      }
+    ]
+  },
+  "resources": 0,
+  "claims": 0,
+  "approval": "NOT_GRANTED"
+}

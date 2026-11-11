@@ -1,0 +1,16 @@
+test_flicker_recovery_and_distinct_nearby_trends (test_f01_path_risk.PathRiskTests.test_flicker_recovery_and_distinct_nearby_trends) ... FAIL
+test_multiple_outside_independent_and_count_not_veto (test_f01_path_risk.PathRiskTests.test_multiple_outside_independent_and_count_not_veto) ... ok
+test_one_intrudes_unknown_loss_depth_and_inward (test_f01_path_risk.PathRiskTests.test_one_intrudes_unknown_loss_depth_and_inward) ... ok
+
+======================================================================
+FAIL: test_flicker_recovery_and_distinct_nearby_trends (test_f01_path_risk.PathRiskTests.test_flicker_recovery_and_distinct_nearby_trends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_path_risk.py", line 64, in test_flicker_recovery_and_distinct_nearby_trends
+    self.assertTrue(p.observe(clear(env(0,4),env(1,8)),i*.05,20.,80.))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=1)

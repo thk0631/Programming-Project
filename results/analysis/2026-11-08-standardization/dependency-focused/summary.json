@@ -1,0 +1,25 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-08-standardization/run_offline_checks.py",
+    "dependency-focused",
+    "test_scenario_moving_lead.MovingTests.test_scene_copy_keeps_sr_owner_start_latch_and_finite_session",
+    "test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort"
+  ],
+  "tests_run": 2,
+  "success": false,
+  "elapsed_wall_s": 0.7649999999994179,
+  "outcomes": [
+    {
+      "test": "test_scenario_moving_lead.MovingTests.test_scene_copy_keeps_sr_owner_start_latch_and_finite_session",
+      "status": "PASS"
+    },
+    {
+      "test": "test_scenario_local_restart.MeasuredGroundTests.test_production_sensor_read_rejected_calibration_calls_existing_abort",
+      "status": "ERROR"
+    }
+  ],
+  "denied_external_attempts": []
+}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-11-10-f01-path-risk\replay.py", line 83, in <module>
+    run('m4sr-live3-48f735d6ef4d429886d67ec2b09cca9e','road19')
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-11-10-f01-path-risk\replay.py", line 68, in run
+    base=_scenario_value(owner.detail['base_target'],MotionTarget,wire=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 202, in _scenario_value
+    return annotation(**{k: _scenario_value(v, hints[k], wire=wire) for k, v in raw.items()})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\ros2_contract.py", line 223, in _scenario_value
+    raise ValueError('scenario enum string required')
+ValueError: scenario enum string required

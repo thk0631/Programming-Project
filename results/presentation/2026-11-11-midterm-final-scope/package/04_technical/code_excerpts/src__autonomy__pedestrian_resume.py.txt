@@ -1,0 +1,118 @@
+SOURCE: src/autonomy/pedestrian_resume.py
+SOURCE_SHA256: 6bbe532a3f5be1f9232775ec834b90916a60503dd74d5e47b96b8d0649c23cef
+SOURCE_LINES: 527
+SELECTED_LINES: 402-511
+PURPOSE: 위험 HOLD·1초/0.5초·Depth 제약
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0402:     def constrain(self, base, ego, packet, clock, clearance):
+0403:         p=self.prepared;c=p.config['f01'];now=clock.timestamp_s
+0404:         was_released=self.released
+0405:         completed=getattr(self,'pedestrian_yield_completed',False)
+0406:         try:
+0407:             validate_packet(packet,self.binding,clock,config=c)
+0408:             validate_clearance(clearance,self.binding,packet,clock,p.binding.route_sha256)
+0409:             selected=p.config.get('resume_policy',POLICY)
+0410:             if selected!=POLICY and (clearance.loss_4s is None or clearance.loss_4s.policy!=selected):
+0411:                 raise ValueError('F01_RESUME_POLICY_EVIDENCE_MIX')
+0412:             ids=(clearance.depth.sensor_id,clearance.rgb.sensor_id)
+0413:             if self.sensor_ids is not None and ids!=self.sensor_ids:raise ValueError('F01_CLEARANCE_SENSOR_CHANGED')
+0414:             self.sensor_ids=ids
+0415:             if (not ego.stamp.valid or ego.stamp.source not in (Source.SENSOR,Source.DERIVED) or
+0416:                     ego.stamp.frame!=clock.frame or ego.stamp.timestamp_s!=now or
+0417:                     not isfinite(ego.speed_mps) or ego.speed_mps<0):raise ValueError('F01_RESUME_SENSOR_POSE')
+0418:             s=project_static(p.route,ego.position).s
+0419:             if not isclose(s,clearance.progress_m,abs_tol=1e-5):raise ValueError('F01_CLEARANCE_POSE_MIX')
+0420:             if self.last is not None and (clock.frame!=self.last.frame+1 or not isclose(now-self.last.timestamp_s,.05,abs_tol=1e-7)):
+0421:                 raise ValueError('F01_RESUME_FRAME_CONTINUITY')
+0422:             self.last=clock
+0423:             e=packet.evidence[1]
+0424:             if any(x.reason=='CONFLICT_CAPACITY_STOP' and (not completed or x.feature!='pedestrian') for x in packet.evidence):self.fault='CAPACITY_STOP'
+0425:             if not completed and clearance.reason=='PERSON_CAPACITY_UNKNOWN':self.fault='CAPACITY_STOP'
+0426:             if any(not x.stamp.fresh(now,.1,clock.frame) or x.status in ('INVALID','STALE') for x in packet.evidence):self.fault='INVALID_RISK_EVIDENCE'
+0427:             independent_risk=completed and any(x.feature!='pedestrian' and x.status=='RISK' for x in packet.evidence)
+0428:             risk=any(x.status=='RISK' for x in packet.evidence)
+0429:             path_clear=True if completed else self.departure.observe(clearance,now,s,p.route.length,horizon_s=.35+ego.speed_mps/2.)
+0430:             if completed and (not clearance.loss_4s.detector_fresh):self.fault='INVALID_RISK_EVIDENCE'
+0431:             # A fresh measured candidate intersecting the swept body is a veto
+0432:             # even if the older fixed crossing-zone packet has no RISK label.
+0433:             path_risk=any(v.observed and v.s_max_m>=s-c['front_m'] and
+0434:                           v.s_min_m<=p.route.length+c['front_m'] and
+0435:                           v.lateral_min_m<clearance.path_half_width_m and
+0436:                           v.lateral_max_m> -clearance.path_half_width_m for v in clearance.candidates)
+0437:             risk = (risk or path_risk) and not completed
+0438:             if not completed and self.released and clearance.candidates and not clearance.body_observed and not self.departure.memory_clear:
+0439:                 self.released=False;self.clear_since=None;self.state='HOLD'
+0440:             if not completed and self.released and (self.departure.missing_blockers or self.departure.unresolved or self.departure.unresolved_overflow):
+0441:                 self.released=False;self.clear_since=None;self.state='HOLD'
+0442:             if risk:
+0443:                 self.risk_seen=True;self.released=False;self.state='BRAKE_YIELD';self.clear_since=None
+0444:                 # A new/current hazard starts a new departure episode. Evidence
+0445:                 # from the approach cannot prove clearance for this episode.
+0446:                 # Rebase on ALL currently measured candidates, never on GT or
+0447:                 # a selected person identity; unknown current candidates still
+0448:                 # block every clearance observation below.
+0449:                 self.departure.previous=tuple(v for v in clearance.candidates if v.observed)
+0450:                 self.departure.anchor=();self.departure.since=None
+0451:             if was_released and not self.released:
+0452:                 self.stopped_since=None
+0453:                 if hasattr(self.departure,'set_release'):self.departure.set_release(False)
+0454:             if not self.released and self.risk_seen:
+0455:                 if ego.speed_mps<=.2:
+0456:                     if self.stopped_since is None:self.stopped_since=now
+0457:                     self.state='HOLD'
+0458:                 else:self.stopped_since=None
+0459:                 stopped=self.stopped_since is not None and now-self.stopped_since>=1.-1e-7
+0460:                 needed=max(6.,p.config['crossing_s_m']-s-c['front_m']+3.)
+0461:                 clear=(stopped and not risk and path_clear and clearance.calibrated and (clearance.body_observed or self.departure.memory_clear) and
+0462:                        clearance.visible_distance_m>=needed)
+0463:                 if clear:
+0464:                     self.state='CLEARANCE_CONFIRM'
+0465:                     if self.clear_since is None:self.clear_since=now
+0466:                     if now-self.clear_since>=.5-1e-7 and not self.fault:
+0467:                         self.released=True;self.state='RESUME';self.cap=0.
+0468:                 else:self.clear_since=None
+0469:             # Depth prefix limits all commanded travel, including after release.
+0470:             # 0.35s sensor/control/guard budget and 2m reserve, model a=2m/s².
+0471:             space=clearance.visible_distance_m if clearance.calibrated else 0.
+0472:             space_cap=max(0.,sqrt(.7*.7+4.*max(0.,space-2.))-.7)
+0473:             boundary=max(0.,p.config['crossing_s_m']-2.-s-c['front_m']-2.)
+0474:             limit=min(20/3.6,space_cap)
+0475:             if independent_risk:limit=0.
+0476:             if not self.risk_seen:limit=min(limit,sqrt(4.*boundary))
+0477:             if self.risk_seen and not self.released:limit=0.
+0478:             if self.released:
+0479:                 self.cap=min(limit,self.cap+.05)  # target recovery at 1m/s²; existing Controller owns actuation
+0480:                 limit=self.cap
+0481:                 if s>p.config['crossing_s_m']+3.:self.state='ROUTE_CRUISE'
+0482:             if self.fault:limit=0.;self.state='FAULT_HOLD'
+0483:             if self.fault:self.released=False
+0484:             if hasattr(self.departure,'set_release'):self.departure.set_release(self.released)
+0485:             reason=('pedestrian_resume_fault_hold' if self.fault else 'independent_crossing_risk_hold' if independent_risk else 'pedestrian_one_shot_completed_depth_limited' if completed else 'pedestrian_sensor_clear_resume' if self.released
+0486:                     else 'pedestrian_yield_hold' if self.risk_seen else 'pedestrian_observed_approach')
+0487:             speed=min(base.speed_mps,limit)
+0488:             target=replace(base,speed_mps=speed,stop_required=base.stop_required or speed==0.,reasons=(*base.reasons,reason))
+0489:             self.detail=dict(state=self.state,reason=reason,fault=self.fault,risk_seen=self.risk_seen,
+0490:                 held=self.risk_seen and not self.released,released=self.released,cap_mps=limit,
+0491:                 clearance_since_s=self.clear_since,stopped_since_s=self.stopped_since,progress_m=s,
+0492:                 base_target=asdict(base),clearance=asdict(clearance),path_departure=self.departure.diagnostics())
+0493:             return target
+0494:         except (ValueError,TypeError,AttributeError):
+0495:             self.fault='INVALID_CONTRACT';self.released=False;self.state='FAULT_HOLD'
+0496:             if hasattr(self.departure,'set_release'):self.departure.set_release(False)
+0497:             raise
+0498: 
+0499: 
+0500: def check_reply(proof,target,request):
+0501:     """Stateless reply bound; temporal state has one owner in the remote core."""
+0502:     from .ros2_contract import _scenario_value,_scenario_plain
+0503:     from .types import MotionTarget
+0504:     fields={'state','reason','fault','risk_seen','held','released','cap_mps','clearance_since_s','stopped_since_s','progress_m','base_target','clearance','path_departure'}
+0505:     if set(proof)!=fields or proof['clearance']!=_scenario_plain(request.clearance):raise ValueError('F01_RESUME_PROOF')
+0506:     if any(type(proof[k]) is not bool for k in ('risk_seen','held','released')):raise ValueError('F01_RESUME_STATE')
+0507:     one=proof['path_departure'].get('one_shot')
+0508:     completed=False
+0509:     if request.clearance.loss_4s is not None and request.clearance.loss_4s.policy=='pedestrian_one_shot_yield_v1' and one is None:
+0510:         raise ValueError('F01_ONE_SHOT_PROOF_REQUIRED')
+0511:     if one is not None:

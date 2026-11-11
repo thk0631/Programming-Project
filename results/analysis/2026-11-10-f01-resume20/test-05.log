@@ -1,0 +1,14 @@
+test_official_first_request (test_f01_resume20.ResumeTests.test_official_first_request) ... FAIL
+
+======================================================================
+FAIL: test_official_first_request (test_f01_resume20.ResumeTests.test_official_first_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 135, in test_official_first_request
+    self.assertGreater(r.loop.lease.clearance_input.visible_distance_m,20.,r.loop.lease.clearance_producer.detail)
+AssertionError: 10.0 not greater than 20.0 : {'ground': {'coefficients_ego_z_ax_by_c': [-2.8571881349613e-06, 5.082197683525802e-21, 9.391555017494858e-06], 'samples': 3084, 'inliers': 3084, 'residual_p50_m': 1.0270071798739397e-05, 'residual_p95_m': 2.4520251335530576e-05, 'residual_max_inlier_m': 2.4670626077971116e-05, 'support_tiles': [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], 'support_height_body_bottom_m': 0.0, 'meaning': 'LOW_CONTINUOUS_SUPPORT_CANDIDATE_NOT_SEMANTIC_ROAD_CLASS', 'reason': 'MEASURED_SUPPORT_MODEL_VALID'}, 'calibrated': True, 'visible_distance_m': 10.0, 'person_candidates': 1, 'body_lateral_interval_m': None, 'reason': 'BODY_SUPPORT_PARTIAL_OR_OCCLUDED', 'volume_spacing_m': [0.2, 0.15, 0.15], 'depth_margin_m': 0.02, 'semantics': 'FINITE_SENSOR_RESOLUTION_WITH_ERROR_MARGIN; full silhouette hypothesis, not identity or GT', 'actual_accuracy': 'NOT_VALIDATED_BY_OFFLINE_TEST'}
+
+----------------------------------------------------------------------
+Ran 1 test in 3.424s
+
+FAILED (failures=1)

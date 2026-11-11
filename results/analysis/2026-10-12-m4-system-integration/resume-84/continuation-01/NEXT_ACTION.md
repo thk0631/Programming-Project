@@ -1,0 +1,1 @@
+R84 전용 근거리 positive depth/coverage 생산기를 승인된 센서 구성으로 확정하고 구현. 기존 RGB신호 producer를 유지한 뒤 버전DDS 요청/원격재출발에 연결. 현재센서에서 UNKNOWN을 CLEAR로 바꾸지 말 것. R85 시작하지 않음.

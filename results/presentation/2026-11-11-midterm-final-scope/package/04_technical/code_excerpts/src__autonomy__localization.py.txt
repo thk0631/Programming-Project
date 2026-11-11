@@ -1,0 +1,65 @@
+SOURCE: src/autonomy/localization.py
+SOURCE_SHA256: 7f02c13aeac6efa62e32683d6ba02f6f7983d3a5af3c65a05adbf5d1c6f83bd9
+SOURCE_LINES: 93
+SELECTED_LINES: 37-93
+PURPOSE: GNSS/IMU에서 수평 위치·속도 추정
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0037:     def update(self, gnss: GnssMeasurement | None, imu: ImuMeasurement | None,
+0038:                clock: SimulationClock) -> EgoEstimate:
+0039:         if not isinstance(clock, SimulationClock) or not clock.valid():
+0040:             return self._reject('INVALID_CLOCK')
+0041:         if self._clock and (clock.frame < self._clock.frame or clock.timestamp_s < self._clock.timestamp_s):
+0042:             return self._reject('CLOCK_REGRESSION')
+0043:         self._clock = clock
+0044:         if gnss is None or imu is None:
+0045:             return self._reject('MISSING_MEASUREMENT')
+0046:         if type(gnss) is not GnssMeasurement or type(imu) is not ImuMeasurement:
+0047:             return self._reject('INVALID_MEASUREMENT_TYPE')
+0048:         origins = (MeasurementOrigin(gnss.sensor_id, gnss.stamp), MeasurementOrigin(imu.sensor_id, imu.stamp))
+0049:         for measurement in (gnss, imu):
+0050:             error = stamp_error(measurement.stamp, clock) or measurement_error(measurement)
+0051:             if error:
+0052:                 return self._reject(error, origins)
+0053:             if clock.timestamp_s - measurement.stamp.timestamp_s > self.timing.max_age_s:
+0054:                 return self._reject('STALE_MEASUREMENT', origins)
+0055:         ids = (gnss.sensor_id, imu.sensor_id)
+0056:         if self._sensor_ids is not None and ids != self._sensor_ids:
+0057:             return self._reject('SENSOR_ID_CHANGED', origins)
+0058:         stamp = gnss.stamp
+0059:         if stamp.frame != imu.stamp.frame or stamp.timestamp_s != imu.stamp.timestamp_s:
+0060:             return self._reject('PAIR_MISMATCH', origins)
+0061:         if self._last_stamp:
+0062:             if stamp.frame == self._last_stamp.frame:
+0063:                 return self._reject('DUPLICATE_FRAME', origins)
+0064:             if stamp.frame < self._last_stamp.frame or stamp.timestamp_s <= self._last_stamp.timestamp_s:
+0065:                 return self._reject('OUT_OF_ORDER', origins)
+0066:         # No prediction/relabeling: this baseline only emits the current control frame.
+0067:         if stamp.frame != clock.frame:
+0068:             return self._reject('FRAME_LAG', origins)
+0069:         try:
+0070:             yaw = compass_to_yaw(imu.compass_rad, self.mounting.imu_yaw_rad)
+0071:             antenna = self.georeference.to_project(gnss.latitude_deg, gnss.longitude_deg, gnss.altitude_m)
+0072:             position = self.mounting.vehicle_position(antenna, yaw)
+0073:         except (ValueError, OverflowError):
+0074:             return self._reject('COORDINATE_ERROR', origins)
+0075:         if not position.valid():
+0076:             return self._reject('COORDINATE_ERROR', origins)
+0077:         previous = self._previous
+0078:         self._last_stamp, self._sensor_ids = stamp, ids
+0079:         self._previous = (position, stamp, origins)
+0080:         if previous is None:
+0081:             return EgoEstimate('INITIALIZING', None, origins)
+0082:         old_position, old_stamp, old_origins = previous
+0083:         dt = stamp.timestamp_s - old_stamp.timestamp_s
+0084:         if stamp.frame != old_stamp.frame + 1 or dt > self.timing.max_pair_interval_s:
+0085:             return self._reject('PAIR_GAP', origins)
+0086:         # M2-C0: horizontal reference-point displacement on the limited level route.
+0087:         # Altitude stays in position; vertical noise must not inflate driving speed.
+0088:         speed = math.hypot(position.x_m-old_position.x_m,
+0089:                            position.y_m-old_position.y_m) / dt
+0090:         if not finite(speed):
+0091:             return self._reject('INVALID_SPEED', origins)
+0092:         ego = EgoState(position, speed, yaw, Stamp(Source.DERIVED, stamp.timestamp_s, stamp.frame, True))
+0093:         return EgoEstimate('READY', ego, old_origins + origins)

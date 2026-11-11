@@ -1,0 +1,114 @@
+SOURCE: src/autonomy/adapters/scenario_phase_dds.py
+SOURCE_SHA256: b2b898131d6144721b63ec3e873d63ec6b3ef86d266fa8f0347cdcd95fdeb986
+SOURCE_LINES: 228
+SELECTED_LINES: 59-79,115-155,186-223
+PURPOSE: phase/ACK의 유한 전달
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0059: class PhaseChannels:
+0060:     """Two extra topics, each application queue capacity 1, same executor.
+0061: 
+0062:     Callback is decode/validate/enqueue only. Remote transition occurs on the
+0063:     existing core service thread. No callback waits or additional guard thread.
+0064:     """
+0065:     def __init__(self,io,api,qos):
+0066:         self.io=io;self.guard=io.guard;self.binding=io.binding
+0067:         self.tx=Queue(maxsize=1);self.rx=Queue(maxsize=1)
+0068:         self.closed=False;self.events=[];self.completed=None
+0069:         self.expected=None;self.lock=Lock();self.remote_busy=Lock()
+0070:         self.pub_topic='phase_request' if io.role=='peer' else 'phase_ack'
+0071:         self.sub_topic='phase_ack' if io.role=='peer' else 'phase_request'
+0072:         self.publisher=io.node.create_publisher(api.String,self.pub_topic,qos)
+0073:         self.subscription=io.node.create_subscription(api.String,self.sub_topic,self.receive,qos)
+0074: 
+0075:     def event(self,name,**fields):
+0076:         self.events.append(dict(event=name,local_s=self.guard.monotonic(),**fields))
+0077: 
+0078:     def ready(self):
+0079:         return self.publisher.get_subscription_count()==1 and self.io.node.count_publishers(self.sub_topic)==1
+
+[... selected range ...]
+
+0115:     def publish_once(self):
+0116:         if self.closed:return
+0117:         try:wire,rejection=self.tx.get_nowait()
+0118:         except Empty:return
+0119:         if not rejection:self.guard.check()
+0120:         self.event('publish_start')
+0121:         self.publisher.publish(self.io.String(data=wire))  # no lock held
+0122:         self.event('publish_return')
+0123:         if not rejection:
+0124:             self.guard.check()
+0125:             value,record=decode(wire,self.binding)
+0126:             if self.io.role=='core' and record.stage=='ACK_END':
+0127:                 if self.closed or self.io.closed or not self.io.tx.empty():
+0128:                     raise RuntimeError('END_ACK_IO_NOT_COMPLETE')
+0129:                 self.guard.phase_owner.end_ack_published(record)
+0130:                 self.event('core_end_complete',phase_id=value['phase_id'],
+0131:                            session_deadline_s=self.guard.session_deadline)
+0132: 
+0133:     def handle_remote(self):
+0134:         if self.io.role!='core':raise RuntimeError('PHASE_CORE_ONLY')
+0135:         if not self.remote_busy.acquire(False):
+0136:             self.guard.abort('PHASE_HANDLER_REENTRANT');raise RuntimeError('PHASE_HANDLER_REENTRANT')
+0137:         record=None
+0138:         try:
+0139:             self.guard.check()
+0140:             if self.closed:raise RuntimeError('PHASE_IO_CLOSED')
+0141:             # The IO thread may have delivered END ACK before publish returns.
+0142:             # Leave a racing PARK queued until local ACK responsibility ends.
+0143:             with self.guard.lock:
+0144:                 self.guard._check()
+0145:                 if self.guard.phase_owner.stage=='END_ACK_PENDING':return False
+0146:             try:value,record,received=self.rx.get_nowait()
+0147:             except Empty:return False
+0148:             self.event('handler_start',phase_id=value['phase_id'],received_s=received)
+0149:             if record.stage=='END' and self.completed!=(record.epoch,record.frame,record.request_id):
+0150:                 raise RuntimeError('PHASE_END_BEFORE_CORE_COMPLETION')
+0151:             reply=read_phase(self.guard.phase_owner.receive(phase_wire(record)),self.binding)
+0152:             wire=encode(reply,accepted=True,reason='REMOTE_TRANSITION_ACCEPTED')
+0153:             self.guard.check()  # encoding/handler time is inside the local lease
+0154:             self.send(wire)
+0155:             self.event('handler_return',phase_id=value['phase_id'])
+
+[... selected range ...]
+
+0186: class DdsPhaseLink:
+0187:     """SR owner wait, never called from a ROS callback; one outstanding ACK.
+0188: 
+0189:     Fixed PhaseWait deadline includes encoding/publish/queue/handler/ACK. This
+0190:     transport never alters a deadline or waits for a remote Abort ACK.
+0191:     """
+0192:     def __init__(self,io):
+0193:         if io.role!='peer' or io.phase is None:raise ValueError('PHASE_PEER_IO_REQUIRED')
+0194:         self.io=io;self.offline_only=io.offline_only;self.busy=Lock();self.records=[]
+0195: 
+0196:     def exchange(self,wire,wait):
+0197:         if not self.busy.acquire(False):
+0198:             self.io.guard.abort('PHASE_REQUEST_IN_PROGRESS');raise RuntimeError('PHASE_REQUEST_IN_PROGRESS')
+0199:         channel=self.io.phase
+0200:         try:
+0201:             wait.check()
+0202:             record=read_phase(wire,self.io.binding)
+0203:             outgoing=encode(record)
+0204:             with channel.lock:
+0205:                 if channel.closed or channel.expected is not None or not channel.rx.empty():
+0206:                     raise RuntimeError('PHASE_PENDING_OR_CLOSED')
+0207:                 channel.expected=identity(record)
+0208:             wait.check();channel.send(outgoing)
+0209:             while True:
+0210:                 wait.check()  # deadline/abort checked even if an ACK is already queued
+0211:                 try:value,reply,received=channel.rx.get_nowait()
+0212:                 except Empty:
+0213:                     self.io.wait(min(.005,wait.remaining()));continue
+0214:                 wait.check()
+0215:                 if (value['ack_for']!=identity(record) or reply.stage!='ACK_'+record.stage or
+0216:                         (reply.epoch,reply.frame,reply.request_id)!=(record.epoch,record.frame,record.request_id)):
+0217:                     raise RuntimeError('PHASE_ACK_CORRELATION')
+0218:                 if not value['accepted']:raise RuntimeError('PHASE_REJECTED:'+value['reason'])
+0219:                 response=phase_wire(reply)
+0220:                 wait.check()
+0221:                 self.records.append((wire,response))
+0222:                 channel.event('consume_ack',phase_id=value['phase_id'],received_s=received)
+0223:                 return response  # PhaseContract.accept_ack does final guarded commit

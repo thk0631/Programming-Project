@@ -1,0 +1,22 @@
+test_selected_final_assessor_never_promotes_to_formal_pass (test_f01_resume20.ResumeTests.test_selected_final_assessor_never_promotes_to_formal_pass) ... ERROR
+test_complete (test_f01_official_flow.OfficialTests.test_complete) ... ok
+
+======================================================================
+ERROR: test_selected_final_assessor_never_promotes_to_formal_pass (test_f01_resume20.ResumeTests.test_selected_final_assessor_never_promotes_to_formal_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_f01_resume20.py", line 133, in test_selected_final_assessor_never_promotes_to_formal_pass
+    runtime=json.loads((ROOT/'results/m4'/old/'result.json').read_text(encoding='utf8-sig'))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+LookupError: unknown encoding: utf8-sig
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.754s
+
+FAILED (errors=1)

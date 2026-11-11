@@ -1,0 +1,5 @@
+ParentContainsErrorRecordException: C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-83\check_xsd.ps1:8
+Line |
+   8 |  try{while($reader.Read()){}}finally{$reader.Close()}
+     |            ~~~~~~~~~~~~~~
+     | Exception calling "Read" with "0" argument(s): "System does not support 'utf8' encoding. Line 1, position 31."

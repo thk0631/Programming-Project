@@ -1,0 +1,15 @@
+{
+  "profile": "remote_route_signal_v1",
+  "schema": "autonomy.scenario.route_signal.v1",
+  "default_enabled": false,
+  "actual_enabled": false,
+  "signal_reader": "autonomy.m3_signal.observe_signal",
+  "signal_state_owner": "autonomy.m3_urban.RouteSignals",
+  "color_policy": "config/m3_signal_hsv_temporary.json",
+  "green_distinct_frames": 2,
+  "source_age_s": 0.25,
+  "route_association": "PreparedSignalPlan: verified static road/lane/stop/lamp geometry; no GT color",
+  "endpoint_session": "create_prepared_endpoint_session(signal_plan=...) explicit offline injection",
+  "controller_owner": "existing ScenarioCoreBridge.SensorFollowControl.Controller",
+  "future_actual_requirements": "new route-specific map/camera binding and independent actual approval; no launcher dispatch in P1C"
+}

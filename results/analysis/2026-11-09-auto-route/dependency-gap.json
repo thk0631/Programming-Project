@@ -1,0 +1,16 @@
+{
+  "status": "MISSING_DEPENDENCY",
+  "missing_file": "tmp/auto-route-deps/networkx-3.4.2-py3-none-any.whl",
+  "expected_path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex\\Codex\\tmp\\auto-route-deps\\networkx-3.4.2-py3-none-any.whl",
+  "reason": "Installed CARLA GlobalRoutePlanner imports NetworkX. Neither the Windows base Python nor CARLA client venv provides it. WSL was not started.",
+  "observations": [
+    "Scoped local/cache search found no NetworkX wheel or Windows package.",
+    "pip download to C:/workspace/auto-route-deps failed with WinError 5 before download.",
+    "pip --isolated --disable-pip-version-check download --no-deps --only-binary=:all: --index-url https://pypi.org/simple --dest tmp/auto-route-deps networkx==3.4.2 exited 1: DNS getaddrinfo failed.",
+    "In-app-browser fallback failed: Tab 1 is not part of browser session. No downloaded dependency.",
+    "Required real planner acceptance recorded ModuleNotFoundError networkx; no fake planner supplied."
+  ],
+  "dependency_installed": false,
+  "actual_runtime_started": false,
+  "observations_scope": "Tool-result observations; full runtime error in stage-initial/unittest.log"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    "exact_new_P1C_scope",
+    "all_four_phase_fields_required",
+    "unapproved_draft_stops"
+  ],
+  "actual_calls": 0,
+  "unique_checks": 3,
+  "rejected": [
+    "pre_ego_signal_gate",
+    "pre_ego_max_ticks",
+    "pre_ego_simulation_s",
+    "total_simulation_s"
+  ],
+  "helper_powershell_parse": "PASS",
+  "claims": 0,
+  "PSVersion": "7.6.9"
+}

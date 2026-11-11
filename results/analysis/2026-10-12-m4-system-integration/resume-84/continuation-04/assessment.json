@@ -1,0 +1,159 @@
+{
+  "status": "R84_CONTINUATION04_ACTUAL_NOT_PASSED_INTRINSIC_DELIVERY_MISMATCH",
+  "run_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+  "resource_free_entry_failures": 2,
+  "actual_attempts": 1,
+  "actual_retries": 0,
+  "wsl_starts": 1,
+  "server_starts": 1,
+  "sr_sessions": 1,
+  "ros_peer": 1,
+  "ros_core": 1,
+  "inference_workers": 1,
+  "first_error": "SAFETY_ABORT:ValueError:DEPTH_SYNC_CALIBRATION",
+  "failure_frame": 114103,
+  "expected_fov_deg": 120.0,
+  "actual_sensor_fov_deg": 110.0,
+  "cause": "CONFIRMED: blueprint fov remained literal110 while config/producer120; focused fixture incorrectly injected120 without factory attribute binding",
+  "normal_requests": 0,
+  "controller_steps": 0,
+  "consumes": 0,
+  "normal_apply": 0,
+  "normal_readbacks": 0,
+  "phase_ack": 0,
+  "depth_callbacks": 3,
+  "depth_raw_files": 2,
+  "rgb_raw_files": 2,
+  "same_frame_pose_pass": 2,
+  "actual_ground_calibration": "NOT_RUN",
+  "actual_local_space": "NOT_VERIFIED",
+  "approach": "NOT_RUN",
+  "moving_risk_stop": "NOT_RUN",
+  "restart": "NOT_RUN",
+  "restart_distance_m": null,
+  "restart_max_speed_mps": null,
+  "final_hold": "NOT_RUN",
+  "positive_final_throttle": 0,
+  "rgb_green": "NOT_VERIFIED",
+  "npc_traversal": "NOT_RUN",
+  "cycle_timing": "NOT_RUN",
+  "cycle_deadline_faults": 0,
+  "abort_brake": {
+    "status": "CONFIRMED",
+    "milliseconds": 13.855745999990177,
+    "readback": {
+      "event": "CONTROL_CONFIRMED",
+      "request_clock": {
+        "timestamp_s": 267.8735500238836,
+        "frame": 114103
+      },
+      "readback_clock": {
+        "timestamp_s": 267.92355002462864,
+        "frame": 114104
+      },
+      "expected": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": -0.0
+      },
+      "actual": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "steer": 0.0
+      },
+      "flags": {
+        "hand_brake": false,
+        "reverse": false,
+        "manual_gear_shift": false
+      },
+      "gear": 0,
+      "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:ValueError:DEPTH_SYNC_CALIBRATION",
+      "matched": true
+    },
+    "meaning": "COMMAND_CONFIRMATION_NOT_PHYSICAL_STOP_DISTANCE"
+  },
+  "cleanup": {
+    "peer_exit": 1,
+    "core_exit": 0,
+    "worker": {
+      "session_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+      "pid": 535,
+      "exit_code": 0,
+      "forced_kill": false,
+      "failure": null,
+      "errors": [],
+      "cooperative_eof_requested": true,
+      "kill_reason": null,
+      "alive": false
+    },
+    "server_exit": 0,
+    "forced_termination": false,
+    "core_context": {
+      "status": "PASS"
+    },
+    "peer_context": {
+      "status": "PASS"
+    },
+    "new_actors": {
+      "status": "PASS",
+      "remaining_new_actors": [],
+      "world_id": 34053520430886195,
+      "automatic_destroy": false
+    },
+    "world": "RESTORE_VERIFIED",
+    "world_id": 34053520430886195,
+    "windows": "RESTORED_READBACK_PASS",
+    "uac_apply_exit": 0,
+    "uac_restore_exit": 0,
+    "holder_exit": 0,
+    "remaining_os": {
+      "processes": [],
+      "ports": []
+    },
+    "wsl_followup": {
+      "utc": "2026-11-03T10:55:18.3645119+00:00",
+      "text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n",
+      "exit_code": 0,
+      "command": "wsl.exe --list --verbose"
+    },
+    "settings": true,
+    "weather": true,
+    "view_position_error_m": 0.0,
+    "view_angle_error_deg": 0.0,
+    "map": true,
+    "map_load_calls": 0
+  },
+  "source_freeze": [
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 318.358350658,
+        "status": "PASS",
+        "end_s": 319.754378737
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 333.227414115,
+        "status": "PASS",
+        "end_s": 334.701372566
+      }
+    ],
+    [
+      {
+        "stage": "BEFORE_READY",
+        "start_s": 326.762784838,
+        "status": "PASS",
+        "end_s": 328.164868041
+      },
+      {
+        "stage": "AFTER_RESOURCE_CLOSE",
+        "start_s": 330.246523598,
+        "status": "PASS",
+        "end_s": 331.63127709
+      }
+    ]
+  ],
+  "replay": "reprocess-summary-final.json",
+  "postactual": "post-actual/source-manifest-after-repair.json",
+  "m4": "INCOMPLETE"
+}

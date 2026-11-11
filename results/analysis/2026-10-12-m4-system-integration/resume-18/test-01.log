@@ -45,10 +45,10 @@ test_no_live_inference_never_marks_sensor_ready (test_scenario_resume08.BrakeOnl
 ERROR: test_actual_stop_criteria_early_candidate_then_confirmed_terminal_brake (test_scenario_resume18.Resume18Tests.test_actual_stop_criteria_early_candidate_then_confirmed_terminal_brake)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 130, in test_actual_stop_criteria_early_candidate_then_confirmed_terminal_brake
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 130, in test_actual_stop_criteria_early_candidate_then_confirmed_terminal_brake
     loop=self.build_loop()
          ^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
     self.assertEqual(1.4,self.loop.normal_start.timestamp_s)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'timestamp_s'
@@ -57,10 +57,10 @@ AttributeError: 'NoneType' object has no attribute 'timestamp_s'
 ERROR: test_real_project_loop_timeout_then_verified_brake_single_stop (test_scenario_resume18.Resume18Tests.test_real_project_loop_timeout_then_verified_brake_single_stop)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 119, in test_real_project_loop_timeout_then_verified_brake_single_stop
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 119, in test_real_project_loop_timeout_then_verified_brake_single_stop
     loop=self.build_loop()
          ^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
     self.assertEqual(1.4,self.loop.normal_start.timestamp_s)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'timestamp_s'
@@ -69,10 +69,10 @@ AttributeError: 'NoneType' object has no attribute 'timestamp_s'
 ERROR: test_safety_brake_unconfirmed_cannot_pass_or_retry (test_scenario_resume18.Resume18Tests.test_safety_brake_unconfirmed_cannot_pass_or_retry)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 150, in test_safety_brake_unconfirmed_cannot_pass_or_retry
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 150, in test_safety_brake_unconfirmed_cannot_pass_or_retry
     loop=self.build_loop();self.lease.fault='error';self.clock(29);loop.step()
          ^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
     self.assertEqual(1.4,self.loop.normal_start.timestamp_s)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'timestamp_s'
@@ -81,10 +81,10 @@ AttributeError: 'NoneType' object has no attribute 'timestamp_s'
 ERROR: test_sensor_failure_latches_brake_and_completes_not_passed (test_scenario_resume18.Resume18Tests.test_sensor_failure_latches_brake_and_completes_not_passed)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 140, in test_sensor_failure_latches_brake_and_completes_not_passed
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 140, in test_sensor_failure_latches_brake_and_completes_not_passed
     loop=self.build_loop();self.lease.fault='invalid';self.clock(29);loop.step()
          ^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
     self.assertEqual(1.4,self.loop.normal_start.timestamp_s)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'timestamp_s'
@@ -93,10 +93,10 @@ AttributeError: 'NoneType' object has no attribute 'timestamp_s'
 ERROR: test_stale_sensor_abort (test_scenario_resume18.Resume18Tests.test_stale_sensor_abort)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 146, in test_stale_sensor_abort
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 146, in test_stale_sensor_abort
     loop=self.build_loop();self.lease.fault='stale';self.clock(29);loop.step()
          ^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 116, in build_loop
     self.assertEqual(1.4,self.loop.normal_start.timestamp_s)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'timestamp_s'
@@ -105,13 +105,13 @@ AttributeError: 'NoneType' object has no attribute 'timestamp_s'
 ERROR: test_no_live_inference_never_marks_sensor_ready (test_scenario_resume08.BrakeOnlyTests.test_no_live_inference_never_marks_sensor_ready)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume08.py", line 75, in test_no_live_inference_never_marks_sensor_ready
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume08.py", line 75, in test_no_live_inference_never_marks_sensor_ready
     w,lease,loop,_=fixture.prepared_loop('missing')
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_runtime.py", line 129, in prepared_loop
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_runtime.py", line 129, in prepared_loop
     session=ScenarioSession('review-'+str(len(self.loops)),world,lambda:world,ROOT,
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 46, in __init__
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_session.py", line 46, in __init__
     raise ValueError('NORMAL_ACTUATION_REQUIRES_SR_STOP_CALLBACK')
 ValueError: NORMAL_ACTUATION_REQUIRES_SR_STOP_CALLBACK
 
@@ -119,7 +119,7 @@ ValueError: NORMAL_ACTUATION_REQUIRES_SR_STOP_CALLBACK
 FAIL: test_arm_brakes_before_sensors_then_proposal_supervisor_apply_and_response (test_scenario_actuation.ScenarioActuationTests.test_arm_brakes_before_sensors_then_proposal_supervisor_apply_and_response)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_actuation.py", line 121, in test_arm_brakes_before_sensors_then_proposal_supervisor_apply_and_response
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_actuation.py", line 121, in test_arm_brakes_before_sensors_then_proposal_supervisor_apply_and_response
     self.assertIsNone(row['prior_command_response'])
 AssertionError: {'observed_frame': 20, 'prior_application_frame': 19, 'gt_speed_mps': 1.0, 'applied_api_returned': True, 'physical_snapshot_observed': True, 'desired_response_confirmed': False, 'meaning': 'observed physical response; not proof command caused or achieved desired motion'} is not None
 

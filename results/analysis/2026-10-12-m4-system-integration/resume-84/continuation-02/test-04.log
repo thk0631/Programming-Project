@@ -1,0 +1,43 @@
+test_packed_bytes_units_edges_and_rotation (test_scenario_local_restart.DepthTests.test_packed_bytes_units_edges_and_rotation) ... ok
+test_actual_stop_waypoint_missing_or_downstream_design_block (test_scenario_approach.ApproachTests.test_actual_stop_waypoint_missing_or_downstream_design_block) ... ok
+test_approach_termination_requires_ego_risk_stop_even_after_npc_exit (test_scenario_approach.ApproachTests.test_approach_termination_requires_ego_risk_stop_even_after_npc_exit) ... ok
+test_forged_reply_cannot_label_risk_as_approach (test_scenario_approach.ApproachTests.test_forged_reply_cannot_label_risk_as_approach) ... ok
+test_independent_red_signal_boundary_and_speed_veto (test_scenario_approach.ApproachTests.test_independent_red_signal_boundary_and_speed_veto) ... ok
+test_initial_geometry_and_connected_map_no_client (test_scenario_approach.ApproachTests.test_initial_geometry_and_connected_map_no_client) ... ERROR
+test_old_v3_unknown_still_full_brake (test_scenario_approach.ApproachTests.test_old_v3_unknown_still_full_brake) ... ok
+test_postactual_stop_gate_logs_empty_vs_wrong_boundary_without_relaxation (test_scenario_approach.ApproachTests.test_postactual_stop_gate_logs_empty_vs_wrong_boundary_without_relaxation) ... ok
+test_postactual_stop_gate_retains_pass_and_logs_original_geometry (test_scenario_approach.ApproachTests.test_postactual_stop_gate_retains_pass_and_logs_original_geometry) ... ok
+test_room_speed_heading_veto_remote (test_scenario_approach.ApproachTests.test_room_speed_heading_veto_remote) ... ok
+test_scope_old_profiles_unmodified (test_scenario_approach.ApproachTests.test_scope_old_profiles_unmodified) ... ok
+test_stale_and_missing_stop_no_acceleration (test_scenario_approach.ApproachTests.test_stale_and_missing_stop_no_acceleration) ... ok
+test_unknown_stop_and_boundary_stop_not_success (test_scenario_approach.ApproachTests.test_unknown_stop_and_boundary_stop_not_success) ... ok
+test_v3_cannot_open_new_core_and_v4_cannot_open_old_core (test_scenario_approach.ApproachTests.test_v3_cannot_open_new_core_and_v4_cannot_open_old_core) ... ok
+test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step (test_scenario_approach.ApproachTests.test_v4_roundtrip_unknown_approach_then_risk_stop_latched_single_step) ... ok
+test_xosc_actual_writer_no_duplicate_actions_original_unchanged (test_scenario_approach.ApproachTests.test_xosc_actual_writer_no_duplicate_actions_original_unchanged) ... ok
+test_actual_owner_classes_dds_double_core_apply_readback_no_restart (test_scenario_approach.RuntimePathTests.test_actual_owner_classes_dds_double_core_apply_readback_no_restart) ... ok
+test_current_signal_identity_wrong_lane_and_shift_fail_closed (test_scenario_approach_boundary.BoundaryTests.test_current_signal_identity_wrong_lane_and_shift_fail_closed) ... ok
+test_new_room_keeps_budget_and_boundary_stop_does_not_become_risk (test_scenario_approach_boundary.BoundaryTests.test_new_room_keeps_budget_and_boundary_stop_does_not_become_risk) ... ok
+test_npc_and_previous_route_files_unchanged (test_scenario_approach_boundary.BoundaryTests.test_npc_and_previous_route_files_unchanged) ... ok
+test_old_fails_new_passes_same_saved_actual_stop_with_both_operands (test_scenario_approach_boundary.BoundaryTests.test_old_fails_new_passes_same_saved_actual_stop_with_both_operands) ... ok
+test_stored_body_fits_real_road8_and_front_upstream_without_client (test_scenario_approach_boundary.BoundaryTests.test_stored_body_fits_real_road8_and_front_upstream_without_client) ... ERROR
+
+======================================================================
+ERROR: test_initial_geometry_and_connected_map_no_client (test_scenario_approach.ApproachTests.test_initial_geometry_and_connected_map_no_client)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_approach.py", line 139, in test_initial_geometry_and_connected_map_no_client
+    import carla
+ModuleNotFoundError: No module named 'carla'
+
+======================================================================
+ERROR: test_stored_body_fits_real_road8_and_front_upstream_without_client (test_scenario_approach_boundary.BoundaryTests.test_stored_body_fits_real_road8_and_front_upstream_without_client)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_approach_boundary.py", line 36, in test_stored_body_fits_real_road8_and_front_upstream_without_client
+    import carla
+ModuleNotFoundError: No module named 'carla'
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.619s
+
+FAILED (errors=2)

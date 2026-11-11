@@ -1,0 +1,301 @@
+{
+  "run_id": "m4sr-live3-20637a813efa4889b254b36de4bdf238",
+  "actual_verdict": "R83_EGO_APPROACH_YIELD_NOT_PASSED",
+  "classification": "SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS",
+  "first_error": "RuntimeError:APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP",
+  "ego_displacement_m": null,
+  "ego_max_speed_kmh": null,
+  "metric_reason": "Ego actor not spawned; not measured zero motion",
+  "positive_apply_count": 0,
+  "normal_steps": 0,
+  "normal_consumes": 0,
+  "normal_applies": 0,
+  "normal_readbacks": 0,
+  "phase_ack": 0,
+  "new_risks": 0,
+  "continuity": 0,
+  "npc_traversal": "NOT_RUN",
+  "moving_risk_remote_stop": "NOT_RUN",
+  "normal_cycle_and_abort_timing": "NOT_RUN",
+  "clearnoon_applied": "NOT_VERIFIED_BEFORE_SR_ENVIRONMENT",
+  "actual_counts": {
+    "wsl_new_starts": 1,
+    "carla_starts": 1,
+    "sr_runtime_starts": 1,
+    "ros2_peer_contexts": 0,
+    "remote_core_children": 0,
+    "inference_workers": 1,
+    "inference_requests": 0,
+    "ego_actors": 0,
+    "npc_actors": 0,
+    "sensor_actors": 0,
+    "uac_apply": 1,
+    "uac_restore": 1,
+    "retries": 0
+  },
+  "runtime_exit": 1,
+  "server_exit": 0,
+  "forced_termination": false,
+  "worker_cleanup": {
+    "session_id": "m4sr-live3-20637a813efa4889b254b36de4bdf238",
+    "pid": 534,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "live3_cleanup": {
+    "core": null,
+    "context": null,
+    "remote_core": null,
+    "errors": [],
+    "source_checkpoints": [],
+    "consumed": {},
+    "ack_count": 0
+  },
+  "world_restored": true,
+  "map_load_calls": 0,
+  "world_id": 17765585281450421339,
+  "new_actors_remaining": [],
+  "windows_restore": {
+    "WERPresent": false,
+    "UTC": "2026-11-03T06:11:42.0896922+00:00",
+    "Rules": [
+      {
+        "Rule": {
+          "Name": "TCP Query User{168C81A7-7FE9-41E5-8C01-78F831656C62}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "Enabled": "True",
+          "Direction": "Inbound",
+          "Action": "Allow",
+          "Profile": "Public",
+          "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "EdgeTraversalPolicy": "DeferToUser",
+          "Protocol": "TCP",
+          "LocalAddress": [
+            "Any"
+          ],
+          "RemoteAddress": [
+            "Any"
+          ],
+          "LocalPort": [
+            "Any"
+          ],
+          "RemotePort": [
+            "Any"
+          ]
+        },
+        "Store": "PersistentStore",
+        "Matches": true
+      },
+      {
+        "Rule": {
+          "Name": "TCP Query User{168C81A7-7FE9-41E5-8C01-78F831656C62}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "Enabled": "True",
+          "Direction": "Inbound",
+          "Action": "Allow",
+          "Profile": "Public",
+          "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "EdgeTraversalPolicy": "DeferToUser",
+          "Protocol": "TCP",
+          "LocalAddress": [
+            "Any"
+          ],
+          "RemoteAddress": [
+            "Any"
+          ],
+          "LocalPort": [
+            "Any"
+          ],
+          "RemotePort": [
+            "Any"
+          ]
+        },
+        "Store": "ActiveStore",
+        "Matches": true
+      },
+      {
+        "Rule": {
+          "Name": "UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "Enabled": "True",
+          "Direction": "Inbound",
+          "Action": "Allow",
+          "Profile": "Public",
+          "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "EdgeTraversalPolicy": "DeferToUser",
+          "Protocol": "UDP",
+          "LocalAddress": [
+            "Any"
+          ],
+          "RemoteAddress": [
+            "Any"
+          ],
+          "LocalPort": [
+            "Any"
+          ],
+          "RemotePort": [
+            "Any"
+          ]
+        },
+        "Store": "PersistentStore",
+        "Matches": true
+      },
+      {
+        "Rule": {
+          "Name": "UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "Enabled": "True",
+          "Direction": "Inbound",
+          "Action": "Allow",
+          "Profile": "Public",
+          "Program": "D:\\carla\\0.9.16\\carlaue4\\binaries\\win64\\carlaue4-win64-shipping.exe",
+          "EdgeTraversalPolicy": "DeferToUser",
+          "Protocol": "UDP",
+          "LocalAddress": [
+            "Any"
+          ],
+          "RemoteAddress": [
+            "Any"
+          ],
+          "LocalPort": [
+            "Any"
+          ],
+          "RemotePort": [
+            "Any"
+          ]
+        },
+        "Store": "ActiveStore",
+        "Matches": true
+      }
+    ],
+    "Status": "RESTORED_READBACK_PASS"
+  },
+  "execution_closed": {
+    "AdditionalExecution": "FORBIDDEN",
+    "UTC": "2026-11-03T06:11:42.1122426+00:00",
+    "ApplyExit": 0,
+    "Failure": "SESSION_EXIT_1",
+    "RestoreExit": 0,
+    "SessionExit": 1,
+    "RunId": "m4sr-live3-20637a813efa4889b254b36de4bdf238"
+  },
+  "holder_exit": 0,
+  "immediate_wsl": "Running",
+  "final_wsl": {
+    "UTC": "2026-11-03T06:12:20.8022908+00:00",
+    "Command": "wsl.exe --list --verbose",
+    "ExitCode": 0,
+    "Text": "  NAME            STATE           VERSION\r\n\r\n* Ubuntu-22.04    Stopped         2\r\n\r\n\r\n",
+    "Starts": 0
+  },
+  "all_resources_released": true,
+  "overall_runtime_normal_exit": false,
+  "source_changed_during_execution": false,
+  "raw_files": 315,
+  "confirmed_cause": "New safety gate rejected the actual traffic-light stop-waypoint result before Actors; no acceleration permitted.",
+  "unknown": "Empty road8/lane-1 filtered list versus design boundary inequality/nonfinite cannot be distinguished: values not logged in executed version.",
+  "cleanup": {
+    "status": "RESOURCES_RESTORED_PASS_NOT_RUNTIME_SUCCESS",
+    "server_exit": 0,
+    "inference_worker_exit": 0,
+    "holder_exit": 0,
+    "uac_apply_exit": 0,
+    "uac_restore_exit": 0,
+    "runtime_exit": 1,
+    "windows_rules": 4,
+    "windows_wer_present": false,
+    "world_same": true,
+    "world_ids": [
+      {
+        "utc": "2026-11-03T06:11:04.646685+00:00",
+        "stage": "WORLD_A_INITIAL_RPC",
+        "state": "OBSERVED",
+        "world_id": 17765585281450421339,
+        "map_raw": "Carla/Maps/Town02",
+        "frame": 111735,
+        "simulation_time_s": 252.27731509879231
+      },
+      {
+        "utc": "2026-11-03T06:11:16.801635+00:00",
+        "stage": "WORLD_B_SR_INITIALIZED",
+        "state": "OBSERVED",
+        "world_id": 17765585281450421339,
+        "map_raw": "Carla/Maps/Town02",
+        "frame": 116502,
+        "simulation_time_s": 264.5567657984793
+      },
+      {
+        "utc": "2026-11-03T06:11:18.285990+00:00",
+        "stage": "WORLD_D_AFTER_CLEANUP",
+        "state": "OBSERVED",
+        "world_id": 17765585281450421339,
+        "map_raw": "Carla/Maps/Town02",
+        "frame": 116527,
+        "simulation_time_s": 264.7161527983844
+      },
+      {
+        "utc": "2026-11-03T06:11:18.509386+00:00",
+        "stage": "WORLD_E_AFTER_RESTORE",
+        "state": "OBSERVED",
+        "world_id": 17765585281450421339,
+        "map_raw": "Carla/Maps/Town02",
+        "frame": 116609,
+        "simulation_time_s": 264.94014360010624
+      }
+    ],
+    "map_load_calls": 0,
+    "settings": true,
+    "weather": true,
+    "view": true,
+    "initial_actor_count": 111,
+    "final_actor_count": 111,
+    "new_actor_remaining": 0,
+    "original_actor_ids_preserved": true,
+    "forced_termination": false,
+    "final_wsl": "Stopped",
+    "owned_processes_remaining": 0,
+    "ports_remaining": 0
+  },
+  "postactual_repair": "Record actual stop-waypoint return rows, selected lanes/progress, failure subreason and lifecycle; safety predicate unchanged. Offline3PASS only.",
+  "safety_metrics": {
+    "collision": "NOT_RUN_NO_VEHICLES",
+    "signal_violation": "NOT_RUN_NO_VEHICLES",
+    "ego_junction_entry": "NOT_RUN_NO_VEHICLES",
+    "positive_throttle": 0
+  },
+  "implementation_files": [
+    "config/scenarios/m4_approach_ego_route.json",
+    "config/scenarios/m4_intersection_approach.json",
+    "scripts/invoke_m4_scenario_session.ps1",
+    "scripts/m4_live3_delivery.py",
+    "scripts/run_m4_scenario.py",
+    "src/autonomy/adapters/scenario_actuation.py",
+    "src/autonomy/adapters/scenario_approach_scene.py",
+    "src/autonomy/adapters/scenario_backend.py",
+    "src/autonomy/adapters/scenario_bridge.py",
+    "src/autonomy/adapters/scenario_dds.py",
+    "src/autonomy/adapters/scenario_diagnostic.py",
+    "src/autonomy/adapters/scenario_intersection_scene.py",
+    "src/autonomy/adapters/scenario_live3_authority.py",
+    "src/autonomy/adapters/scenario_live3_process.py",
+    "src/autonomy/adapters/scenario_live3_runtime.py",
+    "src/autonomy/adapters/scenario_phase.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "src/autonomy/adapters/scenario_sensors.py",
+    "src/autonomy/adapters/scenario_session.py",
+    "src/autonomy/adapters/scenario_termination.py",
+    "src/autonomy/m3_follow.py",
+    "src/autonomy/ros2_contract.py",
+    "src/autonomy/scenario_approach.py",
+    "src/autonomy/scenario_conflict.py"
+  ],
+  "postactual_files": [
+    "src/autonomy/adapters/scenario_approach_scene.py",
+    "src/autonomy/adapters/scenario_runtime.py",
+    "tests/test_scenario_approach.py"
+  ],
+  "milestone": "M4_INCOMPLETE",
+  "actual_approval_consumed": true,
+  "additional_execution": "FORBIDDEN_WITH_THIS_APPROVAL"
+}

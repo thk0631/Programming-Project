@@ -1,0 +1,38 @@
+test_signal_then_person_complete (test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete) ... FAIL
+test_person_then_signal_complete (test_p1c_p1e_f01_flow.TripleTests.test_person_then_signal_complete) ... FAIL
+test_signal_wire_faults_brake_without_resume (test_p1c_p1e_f01_flow.TripleTests.test_signal_wire_faults_brake_without_resume) ... ok
+
+======================================================================
+FAIL: test_signal_then_person_complete (test_p1c_p1e_f01_flow.TripleTests.test_signal_then_person_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_p1e_f01_flow.py", line 125, in test_signal_then_person_complete
+    def test_signal_then_person_complete(self):self.complete(True)
+                                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_p1e_f01_flow.py", line 43, in complete
+    stopped(cycle()[0]);self.assertGreater(cycle()[0].throttle,0.)
+            ^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_p1e_f01_flow.py", line 37, in cycle
+    self.assertEqual(calls[-1]['target'],row['constraint_evidence']['final_target'])
+AssertionError: {'tar[121 chars]or': <Behavior.STOP_SIGNAL: 'STOP_SIGNAL'>, 'r[221 chars]rue}} != {'tar[121 chars]or': 'STOP_SIGNAL', 'reasons': ['cruise_limit'[179 chars]rue}}
+Diff is 858 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_person_then_signal_complete (test_p1c_p1e_f01_flow.TripleTests.test_person_then_signal_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_p1e_f01_flow.py", line 126, in test_person_then_signal_complete
+    def test_person_then_signal_complete(self):self.complete(False)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_p1e_f01_flow.py", line 43, in complete
+    stopped(cycle()[0]);self.assertGreater(cycle()[0].throttle,0.)
+            ^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_p1c_p1e_f01_flow.py", line 37, in cycle
+    self.assertEqual(calls[-1]['target'],row['constraint_evidence']['final_target'])
+AssertionError: {'tar[121 chars]or': <Behavior.STOP_SIGNAL: 'STOP_SIGNAL'>, 'r[221 chars]rue}} != {'tar[121 chars]or': 'STOP_SIGNAL', 'reasons': ['cruise_limit'[179 chars]rue}}
+Diff is 858 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.706s
+
+FAILED (failures=2)

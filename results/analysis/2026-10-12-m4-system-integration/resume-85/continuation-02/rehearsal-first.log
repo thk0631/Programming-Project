@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\results\analysis\2026-10-12-m4-system-integration\resume-85\continuation-02\rehearse.py", line 45, in <module>
+    tracker.receive(response);consumed=tracker.consume()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\src\autonomy\adapters\scenario_backend.py", line 128, in receive
+    raise RuntimeError('REMOTE_ABORTED:' + str(reply.detail.get('reason')))
+RuntimeError: REMOTE_ABORTED:MALFORMED_SENSOR_INPUT

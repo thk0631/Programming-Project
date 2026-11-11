@@ -1,0 +1,49 @@
+[
+  {
+    "case": "FIRST_RED",
+    "status": "PASS",
+    "request_id": "request-1",
+    "frame": 116824,
+    "signal": "red",
+    "wire_sha256": "88547b12ceebf1267ec4af09d9a3cd185702c2960284a09674cded1d0db8cd07",
+    "command_and_target_equal_actual": true,
+    "step": 1,
+    "consume": 1,
+    "reasons": [
+      "cruise_limit",
+      "SPACE_OR_CONFLICT_COVERAGE_UNKNOWN",
+      "RGB_SIGNAL_NOT_GREEN"
+    ]
+  },
+  {
+    "case": "FIRST_ACTUAL_GREEN",
+    "status": "PASS",
+    "request_id": "request-269",
+    "frame": 117092,
+    "signal": "green",
+    "wire_sha256": "04f11744660cbe2c1b4bbf68f5b0da5200e422c7f4a0a7e5ae05e0f73851b825",
+    "command_and_target_equal_actual": true,
+    "step": 1,
+    "consume": 1,
+    "reasons": [
+      "cruise_limit",
+      "SPACE_OR_CONFLICT_COVERAGE_UNKNOWN"
+    ]
+  },
+  {
+    "case": "LAST_REQUEST_480",
+    "status": "PASS",
+    "request_id": "request-480",
+    "frame": 117303,
+    "signal": "yellow",
+    "wire_sha256": "a092b4d796029f87c18f613bced60186d5700a0713f0c9be001633894aa4d625",
+    "command_and_target_equal_actual": true,
+    "step": 1,
+    "consume": 1,
+    "reasons": [
+      "cruise_limit",
+      "SPACE_OR_CONFLICT_COVERAGE_UNKNOWN",
+      "RGB_SIGNAL_NOT_GREEN"
+    ]
+  }
+]

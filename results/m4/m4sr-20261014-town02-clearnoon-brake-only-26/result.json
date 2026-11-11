@@ -1,0 +1,249 @@
+{
+  "run_id": "m4sr-20261014-town02-clearnoon-brake-only-26",
+  "status": "RUNTIME_COMPLETED_PENDING_EXTERNAL_CLEANUP",
+  "runtime_parser": "PASS",
+  "actual_driving": "NOT_RUN",
+  "ros2_in_control_path": false,
+  "errors": [],
+  "pacing_scope": "SR manager ticks after world preparation; official initialization/batch ticks are not claimed paced",
+  "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "ports": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "official_runner_return": true,
+  "remaining_actors": {
+    "vehicle.*": [],
+    "walker.*": [],
+    "sensor.*": []
+  },
+  "all_new_actor_cleanup": {
+    "status": "PASS",
+    "remaining_new_actors": [],
+    "world_id": 11001979865648624068,
+    "automatic_destroy": false
+  },
+  "weather_precheck": {
+    "status": "PASS",
+    "classification": "ENVIRONMENT_PRECHECK",
+    "reason": null,
+    "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+  },
+  "normal_frames": 29,
+  "scope": "BRAKE_ONLY",
+  "actor_preparation": {
+    "state": "PRE_DRIVE_READY",
+    "ready": true,
+    "reason": null,
+    "start_frame": 113324,
+    "stable_since_frame": 113330,
+    "speed_limit_mps": 0.2,
+    "hold_s": 1.0,
+    "timeout_s": 2.0,
+    "scope": "GT preparation veto only; no ground-contact or normal FOLLOW success claim"
+  },
+  "sensor_diagnostic": {
+    "status": "PASS",
+    "clock": {
+      "timestamp_s": 264.9593723267317,
+      "frame": 113352
+    },
+    "ego_estimate": {
+      "status": "READY",
+      "ego": {
+        "position": {
+          "x_m": 136.50137329008368,
+          "y_m": -105.44943237304688,
+          "z_m": 0.2151060849428177
+        },
+        "speed_mps": 0.0,
+        "yaw_rad": 3.140912671877315,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 264.9593723267317,
+          "frame": 113352,
+          "valid": true
+        }
+      },
+      "origins": [
+        {
+          "sensor_id": "117",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 264.9093723259866,
+            "frame": 113351,
+            "valid": true
+          }
+        },
+        {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 264.9093723259866,
+            "frame": 113351,
+            "valid": true
+          }
+        },
+        {
+          "sensor_id": "117",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 264.9593723267317,
+            "frame": 113352,
+            "valid": true
+          }
+        },
+        {
+          "sensor_id": "118",
+          "stamp": {
+            "source": "sensor",
+            "timestamp_s": 264.9593723267317,
+            "frame": 113352,
+            "valid": true
+          }
+        }
+      ]
+    },
+    "sensors": {
+      "localization": {
+        "gnss": {
+          "kind": "gnss",
+          "sensor_id": 117,
+          "sensor_frame": 113352,
+          "sensor_timestamp_s": 264.9593723267317,
+          "latitude": 0.0009476474267779612,
+          "longitude": 0.0012267033807325679,
+          "altitude": 0.2151060849428177,
+          "arrival_sequence": 3,
+          "arrival_monotonic_s": 321.857134787,
+          "collection_frame": 113352,
+          "collection_simulation_time_s": 264.9593723267317,
+          "arrival_since_tick_request_s": -0.008320558999969307
+        },
+        "imu": {
+          "kind": "imu",
+          "sensor_id": 118,
+          "sensor_frame": 113352,
+          "sensor_timestamp_s": 264.9593723267317,
+          "compass": 4.713068962097168,
+          "accelerometer": [
+            54629.23046875,
+            42142.63671875,
+            -76.17662811279297
+          ],
+          "gyroscope": [
+            6.940800290067273e-08,
+            8.358147596254639e-08,
+            2.7498151325411335e-12
+          ],
+          "arrival_sequence": 4,
+          "arrival_monotonic_s": 321.857216962,
+          "collection_frame": 113352,
+          "collection_simulation_time_s": 264.9593723267317,
+          "arrival_since_tick_request_s": -0.00823838399998067
+        },
+        "collector_violation": false,
+        "collector_counts": {
+          "duplicate": 0,
+          "out_of_order": 0,
+          "missing": 0,
+          "callback_error": 0
+        }
+      },
+      "front_status": "PRODUCED",
+      "callbacks": {
+        "gnss": {
+          "count": 2,
+          "last": {
+            "sensor_id": "117",
+            "frame": 113352,
+            "timestamp_s": 264.9593723267317,
+            "source": "SENSOR",
+            "monotonic_ns": 321857123004
+          }
+        },
+        "imu": {
+          "count": 2,
+          "last": {
+            "sensor_id": "118",
+            "frame": 113352,
+            "timestamp_s": 264.9593723267317,
+            "source": "SENSOR",
+            "monotonic_ns": 321857203858
+          }
+        },
+        "rgb": {
+          "count": 2,
+          "last": {
+            "sensor_id": "119",
+            "frame": 113352,
+            "timestamp_s": 264.9593723267317,
+            "source": "SENSOR",
+            "monotonic_ns": 321867856613
+          }
+        },
+        "radar": {
+          "count": 2,
+          "last": {
+            "sensor_id": "120",
+            "frame": 113352,
+            "timestamp_s": 264.9593723267317,
+            "source": "SENSOR",
+            "monotonic_ns": 321857472252
+          }
+        }
+      },
+      "live_inference": {
+        "status": "SUCCESS",
+        "frame": 113352,
+        "timestamp_s": 264.9593723267317,
+        "input_kind": "CURRENT_CARLA_RGB",
+        "rgb_raw_file": "rgb/000113352.bgra.zlib"
+      }
+    },
+    "normal_follow": "NOT_RUN"
+  },
+  "pending_evaluation": {
+    "status": "NOT_RUN",
+    "reason": "NORMAL_FOLLOW_NOT_AUTHORIZED"
+  },
+  "diagnostic_cleanup": {
+    "reason": "OSC_CONTROLLER_RESET",
+    "sensors": {
+      "errors": [],
+      "owned_sensor_ids": [
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    "core": {
+      "state": "CLOSED",
+      "reason": "OSC_CONTROLLER_RESET",
+      "sensor_cleanup_errors": [],
+      "scenario_performance": "NOT_EVALUATED",
+      "world_vehicle_cleanup": "EXTERNAL_OWNER_MUST_CONFIRM",
+      "actuation_enabled": false
+    },
+    "follow_termination": null,
+    "boundary": {
+      "errors": [],
+      "owned_collision_sensors_clean": true,
+      "borrowed_actors_destroyed": false
+    },
+    "scenario_actors_destroyed_by_project": false,
+    "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+    "performance": "NOT_RUN"
+  },
+  "worker_cleanup": {
+    "session_id": "m4sr-20261014-town02-clearnoon-brake-only-26",
+    "pid": 486,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "world_restored": true
+}

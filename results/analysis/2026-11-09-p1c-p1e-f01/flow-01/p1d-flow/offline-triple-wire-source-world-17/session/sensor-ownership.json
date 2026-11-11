@@ -1,0 +1,308 @@
+{
+  "session_id": "offline-triple-wire-source",
+  "ego_id": 112,
+  "world_id": 17,
+  "sensors": [
+    {
+      "kind": "gnss",
+      "id": 119,
+      "parent_id": 112,
+      "attributes": {
+        "sensor_tick": "0.0",
+        "noise_seed": "2042",
+        "noise_lat_bias": "0.0",
+        "noise_lat_stddev": "0.0",
+        "noise_lon_bias": "0.0",
+        "noise_lon_stddev": "0.0",
+        "noise_alt_bias": "0.0",
+        "noise_alt_stddev": "0.0"
+      },
+      "mount_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "runtime_binding": {
+        "identity": {
+          "session_id": "offline-triple-wire-source",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "offline-triple-wire-source",
+            "session_id": "offline-triple-wire-source",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "bf8b544b51df4a531f8d88907e349f6623e10617d3aa62b7ff59275b543984f7"
+          }
+        },
+        "kind": "gnss",
+        "actor_id": 119,
+        "sensor_type": "sensor.other.gnss",
+        "front_config": null
+      }
+    },
+    {
+      "kind": "imu",
+      "id": 120,
+      "parent_id": 112,
+      "attributes": {
+        "sensor_tick": "0.0",
+        "noise_seed": "2042",
+        "noise_accel_stddev_x": "0.0",
+        "noise_gyro_stddev_x": "0.0",
+        "noise_gyro_bias_x": "0.0",
+        "noise_accel_stddev_y": "0.0",
+        "noise_gyro_stddev_y": "0.0",
+        "noise_gyro_bias_y": "0.0",
+        "noise_accel_stddev_z": "0.0",
+        "noise_gyro_stddev_z": "0.0",
+        "noise_gyro_bias_z": "0.0"
+      },
+      "mount_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "runtime_binding": {
+        "identity": {
+          "session_id": "offline-triple-wire-source",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "offline-triple-wire-source",
+            "session_id": "offline-triple-wire-source",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "bf8b544b51df4a531f8d88907e349f6623e10617d3aa62b7ff59275b543984f7"
+          }
+        },
+        "kind": "imu",
+        "actor_id": 120,
+        "sensor_type": "sensor.other.imu",
+        "front_config": null
+      }
+    },
+    {
+      "kind": "rgb",
+      "id": 121,
+      "parent_id": 112,
+      "attributes": {
+        "image_size_x": "1280",
+        "image_size_y": "720",
+        "fov": "90",
+        "sensor_tick": "0",
+        "lens_k": "0",
+        "lens_kcube": "0"
+      },
+      "mount_xyz": [
+        1.5,
+        0.0,
+        2.0
+      ],
+      "session_camera_binding": {
+        "session_id": "offline-triple-wire-source",
+        "world_id": 17,
+        "ego_id": 112,
+        "plan_sha256": "fc3ee1d1bb99e598465ff7d779c30be1e576844c560037ec1e612540e086adf3",
+        "logical_ego_reference": "offline-triple-wire-source-hero",
+        "actual_sensor_id": 121,
+        "actual_parent_id": 112,
+        "packet_config": {
+          "reference": "offline-triple-wire-source-camera",
+          "sensor_id": "offline-triple-wire-source-rgb",
+          "sensor_type": "sensor.camera.rgb",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              1.5,
+              0.0,
+              2.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "width": 1280,
+            "height": 720,
+            "horizontal_fov_deg": 90.0
+          }
+        },
+        "static_camera_sha256": "154ad6fc7840806b899484853b21661b6080c90eaaf3d59e3b66eda996aac526"
+      },
+      "packet_config": {
+        "reference": "offline-triple-wire-source-camera",
+        "sensor_id": "offline-triple-wire-source-rgb",
+        "sensor_type": "sensor.camera.rgb",
+        "parent_ego_reference": "112",
+        "mounting": {
+          "translation_m": [
+            1.5,
+            0.0,
+            2.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested_sensor_tick_s": 0.0,
+        "spec": {
+          "width": 1280,
+          "height": 720,
+          "horizontal_fov_deg": 90.0
+        }
+      },
+      "runtime_binding": {
+        "identity": {
+          "session_id": "offline-triple-wire-source",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "offline-triple-wire-source",
+            "session_id": "offline-triple-wire-source",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "bf8b544b51df4a531f8d88907e349f6623e10617d3aa62b7ff59275b543984f7"
+          }
+        },
+        "kind": "rgb",
+        "actor_id": 121,
+        "sensor_type": "sensor.camera.rgb",
+        "front_config": {
+          "reference": "offline-triple-wire-source-camera",
+          "sensor_id": "offline-triple-wire-source-rgb",
+          "sensor_type": "sensor.camera.rgb",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              1.5,
+              0.0,
+              2.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "width": 1280,
+            "height": 720,
+            "horizontal_fov_deg": 90.0
+          }
+        }
+      }
+    },
+    {
+      "kind": "radar",
+      "id": 122,
+      "parent_id": 112,
+      "attributes": {
+        "horizontal_fov": "30",
+        "vertical_fov": "10",
+        "range": "60",
+        "points_per_second": "1500",
+        "sensor_tick": "0"
+      },
+      "mount_xyz": [
+        2.54,
+        0.0,
+        0.8
+      ],
+      "packet_config": {
+        "reference": "offline-triple-wire-source-radar-122",
+        "sensor_id": "122",
+        "sensor_type": "sensor.other.radar",
+        "parent_ego_reference": "112",
+        "mounting": {
+          "translation_m": [
+            2.54,
+            0.0,
+            0.8
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested_sensor_tick_s": 0.0,
+        "spec": {
+          "horizontal_fov_deg": 30.0,
+          "vertical_fov_deg": 10.0,
+          "range_m": 60.0,
+          "points_per_second": 1500
+        }
+      },
+      "runtime_binding": {
+        "identity": {
+          "session_id": "offline-triple-wire-source",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "offline-triple-wire-source",
+            "session_id": "offline-triple-wire-source",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "bf8b544b51df4a531f8d88907e349f6623e10617d3aa62b7ff59275b543984f7"
+          }
+        },
+        "kind": "radar",
+        "actor_id": 122,
+        "sensor_type": "sensor.other.radar",
+        "front_config": {
+          "reference": "offline-triple-wire-source-radar-122",
+          "sensor_id": "122",
+          "sensor_type": "sensor.other.radar",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              2.54,
+              0.0,
+              0.8
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "horizontal_fov_deg": 30.0,
+            "vertical_fov_deg": 10.0,
+            "range_m": 60.0,
+            "points_per_second": 1500
+          }
+        }
+      }
+    }
+  ],
+  "signal_runtime_binding": {
+    "session_id": "offline-triple-wire-source",
+    "world_id": 17,
+    "ego_id": 112,
+    "plan_sha256": "fc3ee1d1bb99e598465ff7d779c30be1e576844c560037ec1e612540e086adf3",
+    "logical_ego_reference": "offline-triple-wire-source-hero",
+    "association_record_capacity": 2401
+  },
+  "sensor_identity": {
+    "session_id": "offline-triple-wire-source",
+    "world_id": 17,
+    "ego_id": 112,
+    "scenario_binding": {
+      "run_id": "offline-triple-wire-source",
+      "session_id": "offline-triple-wire-source",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "bf8b544b51df4a531f8d88907e349f6623e10617d3aa62b7ff59275b543984f7"
+    }
+  },
+  "tick_owner": "scenario_runner"
+}

@@ -1,0 +1,39 @@
+{
+  "status": "ROUTE_SPACE_FOCUSED_OFFLINE_PASS_NEW_VIEW_ACTUAL_NOT_VERIFIED",
+  "run_id": "m4sr-live3-8a7b66a86d6840f3a3cdcbf98d222361",
+  "source_count": 353,
+  "changed": [
+    "config/scenarios/remote_pedestrian_resume20_v1.json",
+    "src/autonomy/adapters/pedestrian_clearance.py",
+    "src/autonomy/scenario_pedestrian_resume.py"
+  ],
+  "unchanged": 350,
+  "index_unchanged": true,
+  "focused_unique_tests": 3,
+  "final_logs": [
+    "test-01.log: saved replay test only",
+    "test-03.log: two boundary/changed-scene tests"
+  ],
+  "normal": 563,
+  "controller": 563,
+  "apply": 563,
+  "readback": 563,
+  "ack": 1689,
+  "scene": "MODEL_HIGH_OCCLUDER_OWN_BODY_AND_EXTERNAL_SENSOR_PHYSICS_BUS",
+  "same_actual_inputs": "12 selected frames (7 requested +5 successful behavior boundaries), each with two preceding calibration frames",
+  "new_camera_actual": "NOT_VERIFIED",
+  "helper_validation": {
+    "status": "PASS",
+    "run_id": "m4sr-live3-8a7b66a86d6840f3a3cdcbf98d222361",
+    "files": 6,
+    "manifest_sha256": "a496e048858f24b45127c46efe26adf40d721b2aaed59f22b51fbefab87a37a0",
+    "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\\ud504\ub85c\uadf8\ub798\ubc0d\ud504\ub85c\uc81d\ud2b8-Codex\\Codex\\results\\analysis\\2026-10-12-m4-system-integration\\f01-resume20-live-06\\prepare-attempt-01",
+    "contexts": 0,
+    "participant_creation": 0
+  },
+  "parse_files": 5,
+  "approval_validation": "unpublished draft in memory only",
+  "published": false,
+  "actual_this_task": "NOT_RUN",
+  "m4": "INCOMPLETE"
+}

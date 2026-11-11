@@ -1,0 +1,119 @@
+{
+  "unique": 20,
+  "attempts": 21,
+  "duplicate_attempts": 1,
+  "first_pass": 19,
+  "first_fail": 1,
+  "final_pass": 20,
+  "final_fail": 0,
+  "attempt_records": [
+    {
+      "test": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_blocked_or_mixed_depth_does_not_claim_identified_obstacle",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_default_still_stops_at_first_injected_invalid_slice",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_diagnostic_full_range_keeps_default_proof_and_first_unknown",
+      "status": "FAIL",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_far_free_islands_cannot_bridge_unknown",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_invalid_diagnostic_flag_is_rejected",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_projection_inverse_preserves_sensor_relative_coordinates",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving.DepthPathTests.test_missing_pose_readback_cannot_certify",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving.DepthPathTests.test_unobserved_long_path_stays_unknown",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c03_boundaries.ApproachTests.test_missing_local_space_holds",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c03_boundaries.ApproachTests.test_red_still_holds",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c03_boundaries.ApproachTests.test_unknown_cannot_enter_conflict",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c03_boundaries.ApproachTests.test_unknown_distant_crossing_allows_only_depth_bounded_initial_approach",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c03_boundaries.ApproachTests.test_unknown_does_not_release_yield",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c03_boundaries.TickTests.test_late_normal_native_return_does_not_issue_expired_settings_rpc",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving.EnvelopeTests.test_arrival_overlap_and_noncollision_timing",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving.EnvelopeTests.test_distance_increases_and_inverse",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving.EnvelopeTests.test_local_two_metres_does_not_allow20",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving.EnvelopeTests.test_no_nonfinite_or_unsupported_speed",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving.DrivingBridgeTests.test_synthetic_approach_yield_resume_passage_single_step",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_intersection_driving_connection.ConnectionTests.test_production_codec_endpoint_one_step_each",
+      "status": "ok",
+      "log": "focused-first.log"
+    },
+    {
+      "test": "test_r85_c04_depth_diagnostics.DepthDiagnosticsTests.test_diagnostic_full_range_keeps_default_proof_and_first_unknown",
+      "status": "ok",
+      "log": "focused-repair.log"
+    }
+  ],
+  "first_failure": "Synthetic ideal floor first-UNKNOWN assumed identical to actual frame; test corrected to inspect first geometrically clipped slice. No operating code/safety threshold changed for this repair.",
+  "replay": "Three saved frames; old/new ObservedPath identical; one request269 remote endpoint/codec/tracker step and consume each1",
+  "actual_runs": 0
+}

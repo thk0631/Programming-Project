@@ -1,0 +1,974 @@
+--- before/scripts/invoke_m4_scenario_session.ps1
++++ current/scripts/invoke_m4_scenario_session.ps1
+@@ -18,7 +18,7 @@
+  return '/mnt/'+$Matches[1].ToLowerInvariant()+'/'+$Matches[2].Replace('\','/')
+ }
+ function Assert-Live3Approval($a) {
+- if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
++ if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+  $fixed=@{scope='PHASE_BRAKE_ONLY';phase_brake_profile=$a.phase_brake_profile;initial_map_profile='M4Town02';
+   max_server_starts=1;max_driving_attempts=0;max_positive_throttle_applications=0;normal_driving_authorized=$false;
+   saved_rgb_warmup_iterations=0;same_world_required=$true;weather_gate_required=$true;max_map_loads=0;
+@@ -34,6 +34,10 @@
+  if($a.phase_brake_profile -ceq 'intersection_local_depth_restart_v1'){$fixed.scope='INTERSECTION_LOCAL_DEPTH_RESTART';$fixed.normal_cycles=1600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=1600;$fixed.normal_driving_authorized=$true}
+  if($a.phase_brake_profile -ceq 'intersection_driving_v1'){$fixed.scope='INTERSECTION_DRIVING';$fixed.normal_cycles=1600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=1600;$fixed.normal_driving_authorized=$true}
+  $expectedSpeed=if($a.phase_brake_profile -ceq 'intersection_driving_v1'){20}elseif($a.phase_brake_profile -cin @('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')){2.16}else{10}
++ if($a.phase_brake_profile -ceq 'remote_prepared_endpoint_v1'){
++  $fixed.scope='REMOTE_PREPARED_ENDPOINT';$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=1201
++  $fixed.normal_driving_authorized=$true;$fixed.normal_cycles=1201
++ }
+  foreach($k in $fixed.Keys){
+   if($a.PSObject.Properties.Name -notcontains $k -or $null -eq $a.$k){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+   $v=$a.$k;$e=$fixed[$k];$type=if($e -is [int]){$v -is [int] -or $v -is [long]}else{$v.GetType() -eq $e.GetType()}
+@@ -47,6 +51,7 @@
+  if(@($a.live3_lifetime.PSObject.Properties).Count -ne 4){throw 'LIVE3_LIFETIME'}
+  foreach($k in $times.Keys){if($a.live3_lifetime.$k -isnot [ValueType] -or $a.live3_lifetime.$k -is [bool] -or $a.live3_lifetime.$k -ne $times[$k]){throw 'LIVE3_LIFETIME'}}
+  $criteria=@{approved=$true;initial_gap_min_m=9.5;initial_gap_max_m=10.5;approach_m=1.;minimum_safe_gap_m=2.;final_gap_min_m=2.5;final_gap_max_m=4.5}
++ if($a.phase_brake_profile -ceq 'remote_prepared_endpoint_v1'){$criteria.initial_gap_min_m=2.;$criteria.initial_gap_max_m=1000.}
+  if(@($a.criteria.PSObject.Properties).Count -ne $criteria.Count){throw 'LIVE3_FIXED_CRITERIA_REQUIRED'}
+  foreach($k in $criteria.Keys){if($a.criteria.$k -ne $criteria[$k]){throw 'LIVE3_FIXED_CRITERIA_REQUIRED'}}
+  $paths=@(Get-ChildItem -LiteralPath (Join-Path $root 'src/autonomy') -Recurse -File -Filter '*.py')+
+@@ -75,7 +80,7 @@
+  param([switch]$BeforeDiagnostics)
+  if(-not $ApprovalPath){throw 'APPROVAL_PATH_REQUIRED'}
+  $a=Get-Content -LiteralPath $ApprovalPath -Raw|ConvertFrom-Json -DateKind String
+- $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1'))
++ $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1'))
+  if($BeforeDiagnostics -and (-not $live -or $a.diagnostics_ready -isnot [bool] -or $a.diagnostics_ready)){
+   throw 'LIVE3_PENDING_DIAGNOSTICS_REQUIRED'
+  }
+@@ -308,7 +313,7 @@
+  exit 0
+ }
+ $a=Read-Approval
+-$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1')
++$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1')
+ if($live3 -and -not $ServerWorker){
+  . (Join-Path $root 'scripts/start_m1_town02.ps1')
+  $preflight=Get-M4LauncherPreflight $a.initial_map_profile
+--- before/scripts/m4_live3_delivery.py
++++ current/scripts/m4_live3_delivery.py
+@@ -51,7 +51,7 @@
+ def deliver_helpers(template_dir, bash_source, destination, old_run, new_run, *, profile=PROFILE):
+     """Simple copies are bytes; only three explicit generated files use UTF8/LF."""
+     source, destination = Path(template_dir), Path(destination)
+-    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1'):
++    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1'):
+         raise ValueError('DELIVERY_PROFILE_INVALID')
+     if not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', new_run) or new_run == old_run:
+         raise ValueError('NEW_RUN_REQUIRED')
+@@ -79,6 +79,10 @@
+                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                     if text.count(marker)!=1:raise ValueError('DELIVERY_EXECUTION_SCOPE_MARKER')
+                     text=text.replace(marker,"DrivingBudget=1;Mode='REMOTE_FOLLOW_LIMITED'")
++                if name=='run-once.ps1' and profile=='remote_prepared_endpoint_v1':
++                    marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
++                    if text.count(marker)!=1:raise ValueError('DELIVERY_ENDPOINT_SCOPE_MARKER')
++                    text=text.replace(marker,"DrivingBudget=1;Mode='REMOTE_PREPARED_ENDPOINT'")
+                 if name=='run-once.ps1' and profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                     if text.count(marker)!=1:raise ValueError('DELIVERY_MODE_MARKER')
+@@ -149,7 +153,7 @@
+     run = approval.get('run_id', '')
+     if (not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', run) or manifest['run_id'] != run or
+             approval.get('session_id') != run or approval.get('approval_id') != run.replace('m4sr-', 'm4-') or
+-            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1')):
++            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1')):
+         raise ValueError('DELIVERY_APPROVAL_BINDING')
+     expected_generator = approval['source_manifest'].get('scripts/m4_live3_delivery.py')
+     if manifest['generator_sha256'] != expected_generator or digest(Path(__file__).read_bytes()) != expected_generator:
+--- before/scripts/run_m4_scenario.py
++++ current/scripts/run_m4_scenario.py
+@@ -33,7 +33,7 @@
+         parser.error('--execute requires --approval, --output and --preparation-receipt from Windows supervisor')
+     from autonomy.adapters.scenario_runtime import approval_data,execute
+     approval=approval_data(args.approval)
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1'):
+         from autonomy.adapters.scenario_live3_authority import validate,write_new
+         validate(approval,ROOT)
+         if Path.cwd()!=ROOT:raise ValueError('LIVE3_RUNTIME_CWD')
+--- before/src/autonomy/scenario_endpoint.py
++++ current/src/autonomy/scenario_endpoint.py
+@@ -13,6 +13,9 @@
+ SCHEMA='autonomy.scenario.prepared_endpoint.v1'
+ COORDINATES='project right-handed; CARLA y/yaw negated'
+ CONFIG='config/scenarios/remote_prepared_endpoint_v1.json'
++LIVE_CONFIG='config/scenarios/remote_prepared_endpoint_low_speed_v1.json'
++SCOPE='REMOTE_PREPARED_ENDPOINT'
++LIVE_CYCLES=1201
+ 
+ 
+ @dataclass(frozen=True)
+@@ -62,13 +65,14 @@
+                     route_length_m=self.route.length,segment=p.segment)
+ 
+ 
+-def load_prepared_endpoint(root, *, profile):
++def load_prepared_endpoint(root, *, profile, live=False):
+     if profile!=PROFILE:raise ValueError('EXPLICIT_ENDPOINT_PROFILE_REQUIRED')
+-    root=Path(root);raw=(root/CONFIG).read_bytes();c=json.loads(raw)
+-    expected=dict(profile=PROFILE,default_enabled=False,actual_enabled=False,map='Town02',
++    if type(live) is not bool:raise ValueError('ENDPOINT_EXPLICIT_LIVE_SELECTION')
++    root=Path(root);raw=(root/(LIVE_CONFIG if live else CONFIG)).read_bytes();c=json.loads(raw)
++    expected=dict(profile=PROFILE,default_enabled=False,actual_enabled=live,map='Town02',
+         coordinate_system=COORDINATES,dt_s=.05,road_id=12,lane_id=-1,
+-        requested_speed_mps=20/3.6,position_tolerance_m=.5,stop_speed_mps=.2,stop_hold_s=1.,
+-        window_s=120.,lead_sensor_scope='DISABLED_CLOSED_PREPARED_SCENE_NOT_FREE_SPACE',
++        requested_speed_mps=(10 if live else 20)/3.6,position_tolerance_m=.5,stop_speed_mps=.2,stop_hold_s=1.,
++        window_s=(60. if live else 120.),lead_sensor_scope='DISABLED_CLOSED_PREPARED_SCENE_NOT_FREE_SPACE',
+         actor_policy='SR_OWNED_STATIONARY_MONITOR_BEYOND_ENDPOINT',minimum_actor_gap_m=2.)
+     if any(c.get(k)!=v or type(c.get(k)) is not type(v) for k,v in expected.items()):
+         raise ValueError('ENDPOINT_CONFIG_CONTRACT')
+@@ -109,3 +113,55 @@
+             or any(getattr(phase.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))
+             or phase.binding.world_id!=world.id):
+         raise ValueError('ENDPOINT_ACTUAL_DISABLED_OR_INVALID_OWNER')
++
++
++def require_scope(world, phase, prepared=None):
++    """Only sealed P1A live authority can open the low-speed route; C7 cannot."""
++    from threading import get_ident
++    authority=getattr(getattr(phase,'guard',None),'phase_live_authority',None)
++    if authority is None:
++        require_offline(world,phase)
++        if prepared is not None and prepared.config['actual_enabled']:
++            raise ValueError('ENDPOINT_LIVE_AUTHORITY_REQUIRED')
++        return
++    from .adapters.scenario_live3_authority import require
++    require(authority,phase.binding,'peer');authority.world(world)
++    if (phase.owner_thread!=get_ident() or phase.guard.offline_only or
++            authority.approval['phase_brake_profile']!=PROFILE or
++            authority.approval['requested_speed_kmh']!=10):
++        raise ValueError('ENDPOINT_LIVE_SCOPE')
++    expected=load_prepared_endpoint(authority.root,profile=PROFILE,live=True)
++    if phase.binding.core_config_sha256!=expected.binding.config_sha256 or (prepared is not None and (
++            prepared.binding!=expected.binding or prepared.config!=expected.config or
++            prepared.route.points!=expected.route.points or prepared.start!=expected.start or
++            prepared.stationary_actor!=expected.stationary_actor)):
++        raise ValueError('ENDPOINT_LIVE_ROUTE_BINDING')
++
++
++def preparation_config(prepared, base):
++    """Retain the official SR two-actor owner and existing settling criteria."""
++    import copy
++    result=copy.deepcopy(base)
++    for role,point in (('hero',prepared.start),('lead',prepared.stationary_actor)):
++        result['actors'][role].update(carla_x_m=point['x_m'],carla_y_m=-point['y_m'],
++            carla_spawn_z_m=.5,carla_yaw_rad=-point['yaw_rad'])
++    return result
++
++
++def verify_map(world, api, prepared):
++    """Read-only map binding before SR actors; not perception/free-space proof."""
++    roadmap=world.get_map(); rows=[]
++    if roadmap.name.split('/')[-1]!=prepared.binding.map_name:raise ValueError('ENDPOINT_MAP_MISMATCH')
++    for point in (*prepared.route.points,Point(prepared.stationary_actor['x_m'],
++            prepared.stationary_actor['y_m'],prepared.stationary_actor['z_m'])):
++        wp=roadmap.get_waypoint(api.Location(x=point.x_m,y=-point.y_m,z=point.z_m),project_to_road=False)
++        if wp is None:raise ValueError('ENDPOINT_MAP_POINT_NOT_ON_ROAD')
++        location=wp.transform.location
++        error=math.hypot(location.x-point.x_m,-location.y-point.y_m)
++        yaw=-math.radians(wp.transform.rotation.yaw)
++        heading_error=abs(math.atan2(math.sin(yaw-prepared.start['yaw_rad']),math.cos(yaw-prepared.start['yaw_rad'])))
++        rows.append(dict(road=wp.road_id,lane=wp.lane_id,junction=wp.is_junction,error_m=error,heading_error_rad=heading_error))
++        if (wp.road_id,wp.lane_id)!=(12,-1) or wp.is_junction or error>.5 or heading_error>.05:
++            raise ValueError('ENDPOINT_ACTUAL_MAP_ROUTE_MISMATCH:'+json.dumps(rows[-1]))
++    return dict(world_id=world.id,map=roadmap.name,route_binding=asdict(prepared.binding),points=rows,
++        scope='MAP_GEOMETRY_ONLY; dynamic traffic veto remains in actuation')
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ current/src/autonomy/adapters/scenario_bridge.py
+@@ -80,11 +80,11 @@
+             raise ValueError('Unsupported ownership, timing or live actuation')
+ 
+ 
+-def load_prepared_endpoint_bridge(project_root, *, profile):
++def load_prepared_endpoint_bridge(project_root, *, profile, live=False):
+     from ..scenario_endpoint import load_prepared_endpoint
+-    prepared=load_prepared_endpoint(project_root,profile=profile)
++    prepared=load_prepared_endpoint(project_root,profile=profile,live=live)
+     return ScenarioCoreBridge(prepared.route,wheelbase_m=prepared.config['wheelbase_m'],
+-        max_steer_rad=prepared.config['max_steer_rad'],requested_speed_mps=20/3.6,prepared_route=prepared)
++        max_steer_rad=prepared.config['max_steer_rad'],requested_speed_mps=prepared.config['requested_speed_mps'],prepared_route=prepared)
+ 
+ 
+ class ScenarioCoreBridge:
+@@ -111,7 +111,7 @@
+         from ..scenario_endpoint import PreparedEndpoint
+         if prepared_route is not None and (type(prepared_route) is not PreparedEndpoint
+                 or prepared_route.route is not route or conflict_config is not None or driving_constraint is not None
+-                or requested_speed_mps!=20/3.6):raise ValueError('ENDPOINT_CORE_SCOPE')
++                or requested_speed_mps!=prepared_route.config['requested_speed_mps']):raise ValueError('ENDPOINT_CORE_SCOPE')
+         self.prepared_route=prepared_route
+         self.driving_constraint = driving_constraint
+         if requested_speed_mps is not None:
+--- before/src/autonomy/adapters/scenario_diagnostic.py
++++ current/src/autonomy/adapters/scenario_diagnostic.py
+@@ -8,9 +8,9 @@
+ 
+ 
+ def require_offline_profile(profile,world,phase):
+-    from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE,require_offline
++    from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE,require_scope
+     if profile==ENDPOINT_PROFILE:
+-        require_offline(world,phase);return
++        require_scope(world,phase);return
+     from .scenario_live3_runtime import LIVE_PROFILES,require_live3_double
+     if profile in LIVE_PROFILES:
+         authority=getattr(getattr(phase,'guard',None),'phase_live_authority',None)
+@@ -47,7 +47,7 @@
+ 
+ def reject_actual_diagnostic(approval):
+     """Called before imports/actors/processes; a saved test receipt cannot open it."""
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1'):
+         from .scenario_live3_authority import validate
+         try:validate(approval)
+         except ValueError as exc:raise ValueError('PHASE_BRAKE_ONLY_ACTUAL_DISABLED:'+str(exc)) from exc
+--- before/src/autonomy/adapters/scenario_endpoint_runtime.py
++++ current/src/autonomy/adapters/scenario_endpoint_runtime.py
+@@ -1,12 +1,12 @@
+ """Opt-in endpoint adapter: borrowed SR actors, existing sole actuator/tick owner.
+ 
+-Current activation is offline only. A stationary SR actor beyond the endpoint
++Actual activation requires sealed low-speed authority. A stationary SR actor beyond the endpoint
+ remains a collision/identity/minimum-gap veto, never an endpoint success input.
+ """
+ from dataclasses import asdict
+ import math
+ 
+-from ..scenario_endpoint import PROFILE,load_prepared_endpoint,require_offline,check_reply
++from ..scenario_endpoint import PROFILE,load_prepared_endpoint,require_offline,require_scope,check_reply
+ from ..m3_urban_completion import EndpointCompletion
+ from ..m3_urban_ego import project_static
+ from .scenario_actuation import ScenarioActuation,ActuationCriteria
+@@ -16,10 +16,11 @@
+ class EndpointActuation(ScenarioActuation):
+     def __init__(self,world,ego,stationary_actor,prepared,output,**kwargs):
+         phase=kwargs.get('phase_contract')
+-        require_offline(world,phase);prepared.verify(world,phase.binding)
++        require_scope(world,phase,prepared);prepared.verify(world,phase.binding)
+         self.prepared_route=prepared
+         self.endpoint_completion=EndpointCompletion(prepared.route,.5,0)
+         self.endpoint_pending=None;self.endpoint_rows=[];self.endpoint_terminal=None
++        self.pre_drive_brake_confirmed=False;self.endpoint_motion=[]
+         super().__init__(world,ego,stationary_actor,prepared.route,output,
+             phase_brake_profile=PROFILE,**kwargs)
+ 
+@@ -49,7 +50,22 @@
+         core_detail={k:v for k,v in detail.items() if k not in ('sensors','ego_estimate')}
+         scenario_reply_from_core(request,proposal,core_detail)
+         check_reply(core_detail['prepared_route'],self.phase_contract.binding,self.prepared_route,estimate.ego)
++        if self.prepared_route.config['actual_enabled']:
++            if not self.pre_drive_brake_confirmed:raise ValueError('ENDPOINT_PRE_DRIVE_BRAKE_NOT_CONFIRMED')
++            if estimate.ego.speed_mps>10/3.6 or detail['target']['speed_mps']>10/3.6:
++                raise ValueError('ENDPOINT_SENSOR_OR_TARGET_SPEED_LIMIT_10_KMH')
+         return True
++
++    def _supervise(self,gt,*,settling=False):
++        reasons=super()._supervise(gt,settling=settling)
++        if self.prepared_route.config['actual_enabled'] and gt['gap']['ego_gt_speed_mps']>10/3.6:
++            reasons.append('ENDPOINT_GT_SPEED_LIMIT_10_KMH')
++        return reasons
++
++    def actual_motion_confirmed(self):
++        rows=self.endpoint_motion
++        return bool(rows and max(r['progress_m'] for r in rows)-min(r['progress_m'] for r in rows)>=1.
++            and max(r['speed_mps'] for r in rows)>.2)
+ 
+     def step(self,proposal,estimate,selection,clock,detail,*,ready=False,conflicts=None):
+         if conflicts is not None:raise ValueError('ENDPOINT_CONFLICT_SCOPE')
+@@ -82,6 +98,10 @@
+                 readback_clock=asdict(clock),request_id=pending['request_id'],route_binding=pending['route_binding'],
+                 **result)
+             self.endpoint_rows.append(record);self._record(record)
++            self.endpoint_motion.append(dict(progress_m=self.route.length-result['gt_remaining_m'],
++                speed_mps=result['gt_speed_mps']))
++        if confirmed and confirmed['reason'].startswith('PREPARATION'):
++            self.pre_drive_brake_confirmed=True
+         return confirmed
+ 
+     def normal_stop_candidate(self):
+@@ -90,7 +110,8 @@
+             and not self.supervisor_interventions and not self.collisions and not self.application_errors
+             and self.pending_control is None and self.endpoint_pending is None
+             and self.normal_requests==self.normal_confirmations and self.normal_requests>0
+-            and self.phase_contract.stage=='COMPLETE' and not self.phase_contract.guard.fault.is_set())
++            and self.phase_contract.stage=='COMPLETE' and not self.phase_contract.guard.fault.is_set()
++            and (not self.prepared_route.config['actual_enabled'] or self.actual_motion_confirmed()))
+ 
+     def emergency_stop(self,reason,clock=None):
+         # A brake replacement cannot confirm the discarded normal proposal.
+@@ -140,16 +161,16 @@
+             and b.endpoint_completion.last and b.endpoint_completion.last['complete'])
+         self.result={**self.request,'status':'ENDPOINT_STOP_CANDIDATE' if ok else 'NOT_PASSED',
+             'brake_confirmed':brake_confirmed,'error':error,'endpoint':b.endpoint_completion.last,
+-            'termination_mode':'prepared_route_endpoint','actual':'NOT_RUN','follow':'NOT_RUN'}
++            'termination_mode':'prepared_route_endpoint','actual':('EXERCISED' if b.prepared_route.config['actual_enabled'] else 'NOT_RUN'),'follow':'NOT_RUN'}
+         b.endpoint_terminal=self.result
+         try:self.record(dict(event='ENDPOINT_TERMINATED',**self.result))
+         finally:self.stop_scenario()
+         return self.result
+ 
+ 
+-def configure_xosc(tree,root):
++def configure_xosc(tree,root,*,live=False):
+     """Only the explicit run copy changes: SR still spawns both real actors."""
+-    p=load_prepared_endpoint(root,profile=PROFILE)
++    p=load_prepared_endpoint(root,profile=PROFILE,live=live)
+     for name,point in (('hero',p.start),('lead',p.stationary_actor)):
+         nodes=tree.findall(f".//Private[@entityRef='{name}']/PrivateAction/TeleportAction/Position/WorldPosition")
+         if len(nodes)!=1:raise ValueError('ENDPOINT_XOSC_ACTOR_PLACEMENT')
+--- before/src/autonomy/adapters/scenario_live3_authority.py
++++ current/src/autonomy/adapters/scenario_live3_authority.py
+@@ -19,7 +19,8 @@
+ from ..scenario_approach import PROFILE as APPROACH_PROFILE,SCOPE as APPROACH_SCOPE,REQUESTED_KMH
+ from ..scenario_local_restart import PROFILE as RESTART_PROFILE,SCOPE as RESTART_SCOPE
+ from ..scenario_driving import PROFILE as DRIVING_PROFILE,SCOPE as DRIVING_SCOPE
+-STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE,INTERSECTION_PROFILE,APPROACH_PROFILE,RESTART_PROFILE,DRIVING_PROFILE)
++from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE,SCOPE as ENDPOINT_SCOPE,LIVE_CYCLES
++STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE,INTERSECTION_PROFILE,APPROACH_PROFILE,RESTART_PROFILE,DRIVING_PROFILE,ENDPOINT_PROFILE)
+ LIVE_PROFILES=(PROFILE,*STARTUP_PROFILES)
+ LIFETIME={'runtime_wall_s':600,'cleanup_reserve_s':20,'core_close_s':5,'startup_s':8}
+ SCOPE={'scope':'PHASE_BRAKE_ONLY','phase_brake_profile':PROFILE,'initial_map_profile':'M4Town02',
+@@ -46,7 +47,13 @@
+         max_positive_throttle_applications=1600,normal_driving_authorized=True)
+     if profile==DRIVING_PROFILE:scope.update(scope=DRIVING_SCOPE,normal_cycles=1600,max_driving_attempts=1,
+         max_positive_throttle_applications=1600,normal_driving_authorized=True)
++    if profile==ENDPOINT_PROFILE:scope.update(scope=ENDPOINT_SCOPE,normal_cycles=LIVE_CYCLES,max_driving_attempts=1,
++        max_positive_throttle_applications=LIVE_CYCLES,normal_driving_authorized=True)
+     return scope
++
++def criteria_for(profile):
++    # Endpoint success does not use gap. Retained real stationary actor is a safety veto only.
++    return {**CRITERIA,'initial_gap_min_m':2.,'initial_gap_max_m':1000.} if profile==ENDPOINT_PROFILE else dict(CRITERIA)
+ 
+ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+ def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+@@ -87,7 +94,7 @@
+     if (approval.get('execution_authorized') is not True or
+             not re.fullmatch('[0-9a-f]{64}',approval.get('instruction_sha256','')) or
+             approval.get('live3_lifetime')!=LIFETIME or approval.get('requested_speed_kmh')!=(20 if approval['phase_brake_profile']==DRIVING_PROFILE else REQUESTED_KMH if approval['phase_brake_profile'] in (APPROACH_PROFILE,RESTART_PROFILE) else 10) or
+-            approval.get('criteria')!=CRITERIA):
++            approval.get('criteria')!=criteria_for(approval['phase_brake_profile'])):
+         raise ValueError('LIVE3_EXPLICIT_AUTHORITY_OR_LIFETIME_REQUIRED')
+     if root is not None:verify_sources(root,approval.get('source_manifest'))
+     return approval
+@@ -257,17 +264,21 @@
+     sensor_worker=runtime.get('worker_cleanup') or {};core=c.get('core') or {}
+     counts={'request-1':1,'request-2':1,'request-3':1}
+     driving=runtime.get('scope')==DRIVING_SCOPE
++    endpoint=runtime.get('scope')==ENDPOINT_SCOPE
+     restart=runtime.get('scope')==RESTART_SCOPE
+     approach=runtime.get('scope')==APPROACH_SCOPE or restart
+     intersection=runtime.get('scope') in (INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
+     moving=runtime.get('scope') in (MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
+     conflict=runtime.get('scope') in (CONFLICT_SCOPE,MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
+-    if conflict or driving:
++    if endpoint:
++        n=runtime.get('diagnostic_requests',0)
++        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 21<=n<=LIVE_CYCLES else {}
++    elif conflict or driving:
+         n=runtime.get('diagnostic_requests',0)
+         counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 3<=n<=(1600 if restart or driving else 600 if intersection else 40 if moving else 20) else {}
+     checks=dict(runtime_complete=runtime.get('status')=='RUNTIME_COMPLETED_PENDING_EXTERNAL_CLEANUP' and runtime.get('errors')==[],
+         diagnostic_only=runtime.get('actual_driving')=='NOT_RUN' and runtime.get('ros2_in_control_path') is True,
+-        terminal=terminal.get('status')==('DRIVING_COMPLETE' if driving else 'CONFLICT_STOP_COMPLETE' if conflict else 'DIAGNOSTIC_COMPLETE') and terminal.get('brake_confirmed') is True,
++        terminal=terminal.get('status')==('ENDPOINT_STOP_CANDIDATE' if endpoint else 'DRIVING_COMPLETE' if driving else 'CONFLICT_STOP_COMPLETE' if conflict else 'DIAGNOSTIC_COMPLETE') and terminal.get('brake_confirmed') is True,
+         cycles=bool(counts) and runtime.get('diagnostic_requests')==runtime.get('diagnostic_confirmations')==len(counts),
+         step_consume_ack=remote.get('step_counts')==c.get('consumed')==counts and c.get('ack_count')==3*len(counts),
+         core_closed=remote.get('status')=='PASS' and remote.get('stop_lf') is True and remote.get('errors')==[] and
+@@ -284,6 +295,15 @@
+         server_closed=supervisor.get('server_exit_code')==0 and supervisor.get('supervisor_exit_code')==0 and
+             supervisor.get('server_identity_matched') is True and supervisor.get('forced_termination') is False,
+         supervisor=supervisor.get('errors')==[],resources=after.get('processes')==[] and after.get('ports')==[])
++    if endpoint:
++        del checks['diagnostic_only']
++        proof=runtime.get('endpoint') or {}
++        checks.update(approved_motion_scope=runtime.get('actual_driving')=='EXERCISED' and runtime.get('ros2_in_control_path') is True,
++            endpoint_complete=proof.get('status')=='PASS' and (proof.get('last') or {}).get('complete') is True,
++            pre_drive_brake=proof.get('pre_drive_brake_confirmed') is True,
++            collision_cleanup=proof.get('collision_cleanup') is True,
++            actor_preparation=(runtime.get('actor_preparation') or {}).get('ready') is True,
++            project_sensors_clean=(runtime.get('diagnostic_cleanup') or {}).get('sensors',{}).get('errors')==[])
+     if driving:
+         del checks['diagnostic_only']
+         checks['approved_motion_scope']=runtime.get('actual_driving')=='EXERCISED' and runtime.get('ros2_in_control_path') is True
+@@ -312,6 +332,6 @@
+             checks['actual_target_motion']=runtime.get('crossing_motion',{}).get('status')=='PASS'
+         checks['project_sensors_clean']=(runtime.get('diagnostic_cleanup') or {}).get('sensors',{}).get('errors')==[]
+     return dict(run_id=runtime['run_id'],status='PASS' if all(v is True for v in checks.values()) else 'NOT_PASSED',
+-        checks=checks,scope=('R85_ISOLATED_INTERSECTION_DRIVING; not general traffic or 35kmh validation' if driving else 'BOUNDED_EGO_APPROACH_RISK_STOP; no restart, clearance or M4 completion' if approach else 'MOVING_CROSSING_STOP; tentative surface links only, no clearance or M4 completion' if moving else 'CONFLICT_STOP_DIAGNOSTIC; NOT clearance, moving avoidance or M4 completion' if conflict
++        checks=checks,scope=('P1A_LOW_SPEED_ENDPOINT; NOT 20kmh, other features or general Abort validation' if endpoint else 'R85_ISOLATED_INTERSECTION_DRIVING; not general traffic or 35kmh validation' if driving else 'BOUNDED_EGO_APPROACH_RISK_STOP; no restart, clearance or M4 completion' if approach else 'MOVING_CROSSING_STOP; tentative surface links only, no clearance or M4 completion' if moving else 'CONFLICT_STOP_DIAGNOSTIC; NOT clearance, moving avoidance or M4 completion' if conflict
+                             else 'LIVE3_BRAKE_ONLY; NOT FOLLOW or M4 completion'),ros2_in_control_path=True,
+         windows_restore='SEPARATE_READBACK_REQUIRED',wsl_restore='SEPARATE_FINAL_STATE_REQUIRED')
+--- before/src/autonomy/adapters/scenario_live3_runtime.py
++++ current/src/autonomy/adapters/scenario_live3_runtime.py
+@@ -206,6 +206,11 @@
+             core_files(self.profile)}
+         digest=hashlib.sha256(json.dumps(dict(files=files,requested_speed_mps=requested_speed_mps),
+             sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
++        if self.profile=='remote_prepared_endpoint_v1':
++            from ..scenario_endpoint import load_prepared_endpoint
++            prepared=load_prepared_endpoint(self.root,profile=self.profile,live=True)
++            if requested_speed_mps!=prepared.config['requested_speed_mps']:raise ValueError('ENDPOINT_LIVE_SPEED_BINDING')
++            digest=prepared.binding.config_sha256
+         self.binding=ScenarioBinding(self.run_id,session_id,world.id,ego.id,digest)
+         authority=self.owner.bind(self.binding,world)
+         try:
+--- before/src/autonomy/adapters/scenario_phase.py
++++ current/src/autonomy/adapters/scenario_phase.py
+@@ -669,6 +669,9 @@
+                     raise RuntimeError('PHASE_APPLY_PERMIT')
+                 if getattr(self.boundary,'phase_brake_only',False) and not matched:
+                     raise RuntimeError('DIAGNOSTIC_OVERRIDE_REQUIRED')
++                if getattr(self.boundary,'endpoint',False) and (matched or self.guard.cycle_budget_s!=.2 or
++                        self.epoch>int(self.boundary.prepared_route.config['window_s']/.05)+1 or command!=self.command):
++                    raise RuntimeError('ENDPOINT_APPLY_PERMIT')
+                 if getattr(self.boundary,'remote_follow',False) and (
+                         matched or self.guard.cycle_budget_s!=.2 or self.epoch>361 or command!=self.command):
+                     raise RuntimeError('REMOTE_FOLLOW_APPLY_PERMIT')
+--- before/src/autonomy/adapters/scenario_ros2_node.py
++++ current/src/autonomy/adapters/scenario_ros2_node.py
+@@ -37,6 +37,16 @@
+     from ..scenario_conflict import core_files,load_config,PROFILE,load_profile_config
+     authority=getattr(io.guard,'phase_live_authority',None)
+     profile=authority.approval['phase_brake_profile'] if authority else getattr(io.guard,'profile',None)
++    from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE
++    if profile==ENDPOINT_PROFILE:
++        from .scenario_bridge import load_prepared_endpoint_bridge
++        bridge=load_prepared_endpoint_bridge(root,profile=profile,live=True)
++        if requested_speed_mps!=10/3.6 or binding.core_config_sha256!=bridge.prepared_route.binding.config_sha256:
++            raise ValueError('ENDPOINT_LIVE_CORE_BINDING')
++        if authority is None:raise ValueError('ENDPOINT_LIVE_CORE_AUTHORITY')
++        from .scenario_live3_authority import require
++        require(authority,binding,'core')
++        return ScenarioDdsCore(binding,bridge,io,time_contract='sr_step_bound_v1')
+     files={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in
+            core_files(profile)}
+     payload=dict(files=files,requested_speed_mps=requested_speed_mps)
+--- before/src/autonomy/adapters/scenario_runtime.py
++++ current/src/autonomy/adapters/scenario_runtime.py
+@@ -23,7 +23,7 @@
+ 
+ 
+ def same_world_session(approval):
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1'):return True
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1'):return True
+     return approval.get('approval_id') in (
+         'm4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
+ 
+@@ -76,7 +76,7 @@
+     """Direct callers and CLI share the same fail-closed execution gates."""
+     from .scenario_diagnostic import reject_actual_diagnostic
+     reject_actual_diagnostic(data)
+-    live=data.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1')
++    live=data.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1')
+     if not live and data.get('approval_id') not in REGISTERED_APPROVALS:
+         raise ValueError('UNREGISTERED_APPROVAL_ID')
+     if data.get('run_id')=='m4sr-20261014-town02-clearnoon-follow-28' and data.get('approval_id')!='m4-resume28':
+@@ -192,7 +192,7 @@
+     return proof
+ 
+ 
+-def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False,intersection=False,approach_yield=False,local_restart=False,driving=False,prepared_endpoint=False):
++def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False,intersection=False,approach_yield=False,local_restart=False,driving=False,prepared_endpoint=False,endpoint_live=False):
+     """Run-local copy of the same scenario, no tracked success config overwrite."""
+     tree=ET.parse(Path(root)/'config/scenarios/m4_town02_stationary_lead.xosc')
+     add_runtime_environment(tree, load_weather_contract(root))
+@@ -223,11 +223,12 @@
+             if timer is not None and timer in timers:
+                 parent.remove(timer)
+                 ET.SubElement(parent,'ParameterCondition',parameterRef=parameter,value='1',rule='equalTo')
++    if endpoint_live and not prepared_endpoint:raise ValueError("ENDPOINT_EXPLICIT_RUN_COPY_REQUIRED")
+     if prepared_endpoint:
+         if not follow_window or any((moving_crossing,intersection,approach_yield,local_restart,driving)):
+             raise ValueError('ENDPOINT_TERMINATION_OWNER_REQUIRED')
+         from .scenario_endpoint_runtime import configure_xosc
+-        configure_xosc(tree,root)
++        configure_xosc(tree,root,live=endpoint_live)
+     elif driving:
+         if not follow_window or any((moving_crossing,intersection,approach_yield,local_restart)):
+             raise ValueError('DRIVING_TERMINATION_OWNER_REQUIRED')
+@@ -446,7 +447,7 @@
+     class IntegratedRunner(base):
+         def __init__(self,args,root,output,approval,backend):
+             from .scenario_diagnostic import MODE,PROFILE,reject_actual_diagnostic
+-            self.phase_diagnostic=approval.get('scope') in (MODE,'REMOTE_FOLLOW_LIMITED','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART','INTERSECTION_DRIVING')
++            self.phase_diagnostic=approval.get('scope') in (MODE,'REMOTE_FOLLOW_LIMITED','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART','INTERSECTION_DRIVING','REMOTE_PREPARED_ENDPOINT')
+             self.phase_runtime=offline_phase_runtime
+             if self.phase_diagnostic:
+                 from .scenario_phase_runtime import OfflinePhaseRuntime
+@@ -547,6 +548,12 @@
+                         lambda:verify_stop_boundary(self.world,load(self.root),
+                             record=lambda proof:write('ego-stop-boundary-actual.json',proof)))
+                 write('intersection-topology-actual.json',topology)
++            self.endpoint_prepared=None
++            if self.approval.get('phase_brake_profile')=='remote_prepared_endpoint_v1':
++                from ..scenario_endpoint import load_prepared_endpoint,verify_map
++                self.endpoint_prepared=load_prepared_endpoint(self.root,profile='remote_prepared_endpoint_v1',live=True)
++                proof=self.lifecycle.call('ENDPOINT_ACTUAL_MAP_BINDING',lambda:verify_map(self.world,carla_api,self.endpoint_prepared))
++                write('endpoint-map-before-actors.json',proof)
+             self.runtime_parser=True
+             if self.approval.get('phase_brake_profile')=='intersection_driving_v1':
+                 from .scenario_driving_scene import verify_geometry,load
+@@ -607,7 +614,7 @@
+                 provider.request_new_actors=staticmethod(recorded_batch)
+             def sensors(world,ego,folder):
+                 return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,
+-                    project_root=self.root,session_id=self.approval['run_id'],backend=self.backend)
++                    project_root=self.root,session_id=self.approval['run_id'],backend=self.backend,prepared_route=getattr(self,'endpoint_prepared',None))
+             if self.phase_diagnostic:
+                 self.phase_runtime.bind(self.approval['run_id'],self.world,actor,
+                     requested_speed_mps=self.approval['requested_speed_kmh']/3.6)
+@@ -627,6 +634,10 @@
+                 elif self.approval.get('phase_brake_profile')=='moving_crossing_stop_v1':
+                     from .scenario_crossing_scene import preparation_config
+                     prep_config=preparation_config(self.root,prep_config)
++                endpoint=getattr(self,'endpoint_prepared',None)
++                if endpoint is not None:
++                    from ..scenario_endpoint import preparation_config
++                    prep_config=preparation_config(endpoint,prep_config)
+                 route_config=json.loads((self.root/prep_config['route_file']).read_text())
+                 leads=[a for a in world.get_actors().filter('vehicle.*') if a.attributes.get('role_name')=='lead']
+                 if len(leads)!=1:raise RuntimeError('EXACTLY_ONE_SR_LEAD_REQUIRED')
+@@ -641,7 +652,12 @@
+                        load_stationary_lead_bridge(self.root).follow.route)
+                 diagnostic=(dict(phase_contract=self.phase_runtime.child.phase,
+                     phase_brake_profile=self.phase_runtime.profile) if self.phase_diagnostic else {})
+-                self.boundary=ScenarioActuation(world,ego,leads[0],route,
++                boundary_type=ScenarioActuation
++                if endpoint is not None:
++                    from .scenario_endpoint_runtime import EndpointActuation
++                    boundary_type=EndpointActuation;route=endpoint
++                    diagnostic.pop('phase_brake_profile')
++                self.boundary=boundary_type(world,ego,leads[0],route,
+                     folder,carla_api=carla_api,session_id=self.approval['run_id'],
+                     validate_session=lambda a:validate(),exclusive_writer_check=writer,
+                     criteria=ActuationCriteria(**self.approval['criteria']),enabled=True,
+@@ -677,7 +693,7 @@
+                 live_boundary_factory=actuator,actuation_approved=True,
+                 requested_speed_mps=self.approval['requested_speed_kmh']/3.6,
+                 lead_ready_timeout_s=self.approval['lead_ready_timeout_s'],brake_only=self.brake_only,
+-                weather_gate=self.weather_gate,
++                weather_gate=self.weather_gate,prepared_route=getattr(self,'endpoint_prepared',None),
+                 **({'moving_start':lambda clock:self.lifecycle.call('OFFICIAL_SR_CROSSING_PARAMETER_RELEASE',
+                     lambda:release_crossing(clock))}
+                     if self.approval.get('phase_brake_profile') in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1') else {}),
+@@ -758,7 +774,7 @@
+     with (Path(preparation_path).parent/'runtime-consumed.json').open('x',encoding='utf8') as permit:
+         json.dump(proof,permit)
+     live_owner=None
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1'):
+         from .scenario_live3_authority import claim_runtime
+         live_owner=claim_runtime(root,approval,approval_path,Path(preparation_path).parent)
+     from types import SimpleNamespace
+@@ -806,8 +822,9 @@
+             phase_runtime=ActualLive3Runtime(live_owner,output)
+             result['ros2_in_control_path']=True
+         xosc=prepare_xosc(root,output,approval['run_id'],follow_window=approval.get('scope')!='BRAKE_ONLY' and
+-            (live_owner is None or approval.get('scope') in ('REMOTE_FOLLOW_LIMITED','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART','INTERSECTION_DRIVING')),
+-            moving_crossing=approval.get('scope')=='MOVING_CROSSING_STOP',intersection=approval.get('scope') in ('INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'),approach_yield=approval.get('scope') in ('INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'),local_restart=approval.get('scope')=='INTERSECTION_LOCAL_DEPTH_RESTART',driving=approval.get('scope')=='INTERSECTION_DRIVING')
++            (live_owner is None or approval.get('scope') in ('REMOTE_FOLLOW_LIMITED','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART','INTERSECTION_DRIVING','REMOTE_PREPARED_ENDPOINT')),
++            moving_crossing=approval.get('scope')=='MOVING_CROSSING_STOP',intersection=approval.get('scope') in ('INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'),approach_yield=approval.get('scope') in ('INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART'),local_restart=approval.get('scope')=='INTERSECTION_LOCAL_DEPTH_RESTART',driving=approval.get('scope')=='INTERSECTION_DRIVING',
++            prepared_endpoint=approval.get('scope')=='REMOTE_PREPARED_ENDPOINT',endpoint_live=approval.get('scope')=='REMOTE_PREPARED_ENDPOINT')
+         args=SimpleNamespace(host=approval['host'],port=approval['port'],timeout=10.,debug=False,sync=True,frameRate=20.,
+             agent=None,agentConfig=None,waitForEgo=False,reloadWorld=False,trafficManagerPort=8000,trafficManagerSeed=2042,
+             openscenario=str(xosc),openscenarioparams=None,openscenario2=None,route=None,scenario=None,record='',
+@@ -892,6 +909,20 @@
+                                 runner.boundary.diagnostic_requests!=3 or runner.boundary.diagnostic_confirmations!=3):
+                             result['errors'].append('LIVE3_THREE_CYCLES_NOT_COMPLETE')
+                         result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
++                    elif live_owner and approval['scope']=='REMOTE_PREPARED_ENDPOINT':
++                        b=runner.boundary;termination=getattr(getattr(loop,'termination',None),'result',None)
++                        endpoint_ok=bool(b.endpoint_completion.last and b.endpoint_completion.last['complete'] and b.actual_motion_confirmed()
++                            and not any((b.abort_reason,b.readback_errors,b.application_errors,b.supervisor_interventions,b.collisions,b.cleanup_errors))
++                            and termination and termination.get('status')=='ENDPOINT_STOP_CANDIDATE' and termination.get('brake_confirmed') is True)
++                        result.update(scope=approval['scope'],actual_driving='EXERCISED' if b.actual_motion_confirmed() else 'NOT_EXERCISED',
++                            live3_termination=termination,diagnostic_requests=b.normal_requests,diagnostic_confirmations=b.normal_confirmations,
++                            actor_preparation=b.preparation.summary(),diagnostic_cleanup=getattr(loop,'cleanup',None),
++                            endpoint=dict(status='PASS' if endpoint_ok else 'NOT_PASSED',last=b.endpoint_completion.last,
++                                motion=b.endpoint_motion,pre_drive_brake_confirmed=b.pre_drive_brake_confirmed,
++                                route_binding=asdict(b.prepared_route.binding),collision_cleanup=b.closed and not b.cleanup_errors))
++                        write('endpoint-readbacks.json',b.endpoint_rows)
++                        if not endpoint_ok:result['errors'].append('ENDPOINT_NORMAL_STOP_NOT_CONFIRMED')
++                        result['pending_evaluation']={'status':'NOT_RUN','reason':'FOLLOW_GAP_NOT_ENDPOINT_SUCCESS'}
+                     elif live_owner and approval['scope']=='INTERSECTION_DRIVING':
+                         termination=getattr(getattr(loop,'termination',None),'result',None)
+                         result.update(scope=approval['scope'],actual_driving='EXERCISED' if runner.boundary.normal_requests else 'NOT_EXERCISED',
+@@ -981,7 +1012,7 @@
+     """Join independent evidence after processes exit; never rewrite raw verdicts."""
+     if not runtime.get('run_id') or runtime['run_id']!=supervisor.get('run_id'):
+         raise ValueError('FINALIZATION_SESSION_MISMATCH')
+-    if runtime.get('scope') in ('PHASE_BRAKE_ONLY','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART','INTERSECTION_DRIVING'):
++    if runtime.get('scope') in ('PHASE_BRAKE_ONLY','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD','INTERSECTION_LOCAL_DEPTH_RESTART','INTERSECTION_DRIVING','REMOTE_PREPARED_ENDPOINT'):
+         from .scenario_live3_authority import finalize_live3
+         return finalize_live3(runtime,supervisor)
+     pending=runtime.get('pending_evaluation',{})
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ current/src/autonomy/adapters/scenario_sensors.py
+@@ -118,11 +118,11 @@
+     doubles; this module never constructs a Client or calls world.tick().
+     """
+     def __init__(self, world, ego, folder, *, carla_api, project_root, session_id, backend, prepared_route=None):
+-        from ..scenario_endpoint import require_offline
++        from ..scenario_endpoint import require_scope
+         self.endpoint_binding=prepared_route.binding if prepared_route is not None else None
+         if prepared_route is not None:
+             phase=getattr(world,'phase_contract',None)
+-            require_offline(world,phase);prepared_route.verify(world,phase.binding)
++            require_scope(world,phase,prepared_route);prepared_route.verify(world,phase.binding)
+         self.world,self.ego,self.api=world,ego,carla_api
+         self.folder=Path(folder);self.owned=[];self.errors=[];self.closed=False
+         self.tap=None;self.stream=None;self.backend=backend
+--- before/src/autonomy/adapters/scenario_session.py
++++ current/src/autonomy/adapters/scenario_session.py
+@@ -38,7 +38,7 @@
+         self.prepared_route=prepared_route
+         if self.endpoint:
+             prepared_route.verify(world,phase_contract.binding)
+-            if requested_speed_mps!=20/3.6:raise ValueError('ENDPOINT_REQUESTED_SPEED')
++            if requested_speed_mps!=prepared_route.config['requested_speed_mps']:raise ValueError('ENDPOINT_REQUESTED_SPEED')
+         self.phase_enabled=phase_brake_profile is not None
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+         self.driving=phase_brake_profile=='intersection_driving_v1'
+--- before/config/scenarios/remote_prepared_endpoint_low_speed_v1.json
++++ current/config/scenarios/remote_prepared_endpoint_low_speed_v1.json
+@@ -0,0 +1,32 @@
++{
++  "profile": "remote_prepared_endpoint_v1",
++  "default_enabled": false,
++  "actual_enabled": true,
++  "map": "Town02",
++  "coordinate_system": "project right-handed; CARLA y/yaw negated",
++  "dt_s": 0.05,
++  "route_id": "town02_road12_endpoint_40m_v1",
++  "route_file": "config/m1_route.json",
++  "route_sha256": "dcec9ac5084b65726de91851fa648e6c70096749e1ca9b805bdf53646cb76171",
++  "first_point": 0,
++  "last_point": 20,
++  "stationary_actor_point": 40,
++  "road_id": 12,
++  "lane_id": -1,
++  "requested_speed_mps": 2.7777777777777777,
++  "wheelbase_m": 2.86046875,
++  "max_steer_rad": 1.2217303432379762,
++  "position_tolerance_m": 0.5,
++  "stop_speed_mps": 0.2,
++  "stop_hold_s": 1.0,
++  "window_s": 60.0,
++  "lead_sensor_scope": "DISABLED_CLOSED_PREPARED_SCENE_NOT_FREE_SPACE",
++  "actor_policy": "SR_OWNED_STATIONARY_MONITOR_BEYOND_ENDPOINT",
++  "minimum_actor_gap_m": 2.0,
++  "owners": {
++    "world": "scenario_runner",
++    "vehicles": "scenario_runner",
++    "tick": "scenario_runner",
++    "sensors": "project_sensor_adapter"
++  }
++}
+--- before/tests/test_scenario_endpoint_live_entry.py
++++ current/tests/test_scenario_endpoint_live_entry.py
+@@ -0,0 +1,267 @@
++"""P1A live opt-in wiring; external APIs only. No process, CARLA or DDS participant."""
++import ast,copy,json,math,tempfile,unittest
++from dataclasses import replace
++from pathlib import Path
++from types import SimpleNamespace as NS
++from unittest.mock import patch
++import test_scenario_prepared_endpoint as old
++import test_scenario_runtime as fixtures
++from autonomy.scenario_endpoint import (PROFILE,SCOPE,LIVE_CONFIG,load_prepared_endpoint,
++    require_scope,verify_map,preparation_config)
++from autonomy.adapters import scenario_live3_authority as auth
++from autonomy.adapters.scenario_endpoint_runtime import EndpointActuation
++from autonomy.adapters.scenario_actuation import ActuationCriteria
++from autonomy.adapters.scenario_session import ScenarioSession
++from autonomy.adapters.scenario_bridge import load_prepared_endpoint_bridge
++from autonomy.adapters.scenario_ros2_node import load_scenario_dds_core
++from autonomy.adapters.scenario_runtime import prepare_xosc,validate_approval,finalize_result,runner_type
++from autonomy.ros2_contract import ScenarioBinding
++
++ROOT=Path(__file__).resolve().parents[1]
++
++
++def approval():
++    # Synthetic fixture only: never published or consumed as an execution authority.
++    a={**fixtures.approved(),**auth.scope_for(PROFILE),
++       'approval_id':'m4-live3-'+'1'*32,'run_id':'m4sr-live3-'+'1'*32,
++       'session_id':'m4sr-live3-'+'1'*32,'requested_speed_kmh':10,
++       'criteria':auth.criteria_for(PROFILE),'live3_lifetime':dict(auth.LIFETIME),
++       'instruction_sha256':'2'*64,'source_manifest':{},'offline_fixture':True}
++    return a
++
++
++def live_session(**kw):
++    # Reuse the existing external ROS bus/World fixture, with the real P1A authority seam.
++    p=load_prepared_endpoint(kw['root'],profile=PROFILE,live=True)
++    world=kw['world'];phase=kw['phase'];a=approval()
++    a['session_id']=a['run_id']=kw['session_id']
++    world._world.evidence_source='EXTERNAL_CARLA_API_DOUBLE'
++    authority=auth.LiveAuthority(auth._SEAL,ROOT,a,'3'*64,
++        auth.Lease(580.,600.,phase.guard.monotonic),'peer',phase.binding,world)
++    phase.guard.phase_live_authority=authority;phase.guard.offline_only=False
++    phase.guard.profile=PROFILE
++    def boundary(w,e,folder,validate):
++        b=EndpointActuation(w,e,kw['stationary_actor'],p,folder/'endpoint',
++            carla_api=kw['carla_api'],session_id=kw['session_id'],validate_session=lambda actor:validate(),
++            exclusive_writer_check=kw['exclusive_writer_check'],criteria=ActuationCriteria(**a['criteria']),
++            enabled=True,phase_contract=phase)
++        b.arm(kw['session_id']);return b
++    return ScenarioSession(kw['session_id'],world,kw['current_world'],ROOT,kw['output'],kw['sensor_factory'],
++        expected_ego_id=kw['ego'].id,live_boundary_factory=boundary,actuation_approved=True,
++        requested_speed_mps=10/3.6,follow_complete=kw['stop_scenario'],backend='offline_remote',
++        offline_backend_factory=lambda *a:kw['peer'],time_contract='sr_step_bound_v1',phase_contract=phase,
++        phase_brake_profile=PROFILE,prepared_route=p)
++
++
++class EntryTests(unittest.TestCase):
++    def test_actual_runtime_binding_with_external_context_and_process(self):
++        from autonomy.adapters.scenario_live3_runtime import ActualLive3Runtime
++        from autonomy.adapters.scenario_live3_process import assemble_live_child
++        from autonomy.adapters.scenario_runtime import PacedWorld
++        from test_scenario_backend import SteadyDouble
++        from test_scenario_dds import Bus
++        from test_scenario_live3_execution import ContextDouble
++        clock=SteadyDouble();clock.value=0.;a=approval()
++        # Source I/O is a separate official entry test. These ports cannot start OS/ROS resources.
++        a['source_manifest']={n:'4'*64 for n in ('config/m1_route.json','config/scenarios/m4_town02_stationary_lead.json')}
++        with tempfile.TemporaryDirectory() as d,patch.object(auth,'verify_sources'):
++            raw=old.World();raw.evidence_source='EXTERNAL_CARLA_API_DOUBLE'
++            raw.get_actor=lambda i:raw.ego if i==raw.ego.id else raw.lead
++            world=PacedWorld(raw,Path(d))
++            owner=auth.RuntimeOwner(auth._SEAL,ROOT,a,'3'*64,auth.Lease(580.,600.,clock),Path(d))
++            runtime=ActualLive3Runtime(owner,Path(d),context_factory=ContextDouble,
++                process_factory=lambda *args:NS(folder=Path(d)),
++                assembler=lambda root,authority,**kw:assemble_live_child(root,authority,_test_api=Bus().api(),**kw))
++            child=runtime.bind(a['run_id'],world,raw.ego,requested_speed_mps=10/3.6)
++            p=load_prepared_endpoint(ROOT,profile=PROFILE,live=True)
++            self.assertEqual(p.binding.config_sha256,runtime.binding.core_config_sha256)
++            self.assertIs(child.phase,world.phase_contract);self.assertEqual(.2,child.guard.cycle_budget_s)
++            with self.assertRaisesRegex(RuntimeError,'ALREADY_BOUND'):
++                runtime.bind(a['run_id'],world,raw.ego,requested_speed_mps=10/3.6)
++            runtime.close();world.close()
++
++    def test_exact_authority_and_old_scopes(self):
++        a=approval();auth.validate(a);validate_approval(a)
++        for change in ({'requested_speed_kmh':20},{'execution_authorized':False},
++            {'scope':'REMOTE_FOLLOW_LIMITED'},{'normal_cycles':1202},{'criteria':auth.CRITERIA},
++            {'session_id':'old-run'},{'max_automatic_retries':1}):
++            with self.subTest(change=change),self.assertRaises(ValueError):auth.validate({**a,**change})
++        self.assertEqual(361,auth.scope_for(auth.REMOTE_FOLLOW_PROFILE)['normal_cycles'])
++        self.assertEqual(auth.CRITERIA,auth.criteria_for(auth.REMOTE_FOLLOW_PROFILE))
++        self.assertEqual(3,auth.scope_for(auth.PROFILE)['normal_cycles'])
++
++    def test_low_config_and_run_copy_only(self):
++        p=load_prepared_endpoint(ROOT,profile=PROFILE,live=True)
++        previous=load_prepared_endpoint(ROOT,profile=PROFILE)
++        self.assertEqual(10/3.6,p.config['requested_speed_mps']);self.assertFalse(p.config['default_enabled'])
++        self.assertEqual(previous.route.points,p.route.points);self.assertNotEqual(previous.binding,p.binding)
++        self.assertEqual(20/3.6,previous.config['requested_speed_mps']);self.assertFalse(previous.config['actual_enabled'])
++        with tempfile.TemporaryDirectory() as d:
++            x=prepare_xosc(ROOT,Path(d),'offline-endpoint-entry',follow_window=True,prepared_endpoint=True,endpoint_live=True)
++            import xml.etree.ElementTree as ET
++            tree=ET.parse(x)
++            for role,point in (('hero',p.start),('lead',p.stationary_actor)):
++                n=tree.find(f".//Private[@entityRef='{role}']//WorldPosition")
++                self.assertEqual(point['x_m'],float(n.get('x')))
++            self.assertTrue(all(float(n.get('value'))==0 for n in tree.findall('.//AbsoluteTargetSpeed')))
++        cfg=preparation_config(p,json.loads((ROOT/'config/scenarios/m4_town02_stationary_lead.json').read_text()))
++        self.assertEqual(-p.stationary_actor['y_m'],cfg['actors']['lead']['carla_y_m'])
++
++    def test_map_lane_yaw_junction_binding(self):
++        p=load_prepared_endpoint(ROOT,profile=PROFILE,live=True)
++        def waypoint(loc,**kw):return NS(road_id=12,lane_id=-1,is_junction=False,
++            transform=NS(location=loc,rotation=NS(yaw=-math.degrees(p.start['yaw_rad']))))
++        m=NS(name='/Game/Carla/Maps/Town02',get_waypoint=waypoint);w=NS(id=2,get_map=lambda:m)
++        api=NS(Location=lambda **kw:NS(**kw))
++        self.assertEqual(22,len(verify_map(w,api,p)['points']))
++        for values in ({'lane_id':1},{'is_junction':True},{'road_id':8}):
++            def bad(loc,**kw):
++                v=waypoint(loc,**kw)
++                for k,x in values.items():setattr(v,k,x)
++                return v
++            m.get_waypoint=bad
++            with self.assertRaisesRegex(ValueError,'MAP_ROUTE'):verify_map(w,api,p)
++
++    def test_actual_core_loader_pins_10kmh_hash_and_authority(self):
++        from autonomy.adapters.scenario_phase import PhaseGuard,RemotePhase
++        from test_scenario_backend import SteadyDouble
++        from autonomy.adapters.scenario_ros2_node import create_scenario_io
++        from test_scenario_dds import Bus
++        clock=SteadyDouble();a=approval();p=load_prepared_endpoint(ROOT,profile=PROFILE,live=True)
++        b=ScenarioBinding(a['run_id'],a['session_id'],17,3,p.binding.config_sha256)
++        authority=auth.LiveAuthority(auth._SEAL,ROOT,a,'3'*64,auth.Lease(580.,600.,clock),'core',b)
++        g=PhaseGuard(clock,live_authority=authority)
++        io=create_scenario_io(b,'core',g,_test_api=Bus().api())
++        remote=RemotePhase(b,g)
++        core=load_scenario_dds_core(ROOT,b,io,requested_speed_mps=10/3.6)
++        self.assertEqual(p.binding,core.endpoint.core.prepared_route.binding)
++        self.assertEqual({},core.endpoint.step_counts)
++        for binding,speed in ((replace(b,core_config_sha256='f'*64),10/3.6),(b,20/3.6)):
++            with self.assertRaisesRegex(ValueError,'ENDPOINT_LIVE_CORE_BINDING'):
++                load_scenario_dds_core(ROOT,binding,io,requested_speed_mps=speed)
++
++    def test_no_authority_cannot_open_live_route(self):
++        p=load_prepared_endpoint(ROOT,profile=PROFILE,live=True)
++        phase=NS(guard=NS(phase_live_authority=None,offline_only=False,phase_test_authority=object()))
++        with self.assertRaises(ValueError):require_scope(NS(id=1),phase,p)
++
++    def test_official_sr_factory_selects_endpoint_actuator_sensor_and_session(self):
++        p=load_prepared_endpoint(ROOT,profile=PROFILE,live=True);a=approval();calls=[]
++        world=NS(get_actors=lambda:NS(filter=lambda pattern:[NS(attributes={'role_name':'lead'})]),
++            get_spectator=lambda:NS(set_transform=lambda value:calls.append('view')))
++        actor=NS(id=3,get_transform=lambda:fixtures.API.Transform(fixtures.Vector(x=0.,y=0.,z=0.),NS()))
++        class Base:
++            def _prepare_ego_vehicles(self,vehicles):self.ego_vehicles=[actor]
++        provider=NS(request_new_actors=lambda:[],get_world=lambda:world)
++        trees=NS(blackboard=NS(Blackboard=lambda:NS(ActorsWithController={})))
++        cls=runner_type(Base,provider,trees,fixtures.API)
++        runner=cls.__new__(cls)
++        with tempfile.TemporaryDirectory() as d:
++            runner.root=ROOT;runner.output=Path(d);runner.approval=a;runner.world=world
++            runner.brake_only=False;runner.phase_diagnostic=True;runner.endpoint_prepared=p
++            runner.backend=object();runner.weather_gate=None;runner.manager=NS(stop_scenario=lambda:None)
++            runner.lifecycle=NS(record=lambda *a,**kw:None,call=lambda name,fn:fn())
++            captured={}
++            def session(*args,**kw):captured.update(args=args,kw=kw);return NS()
++            phase=object()
++            runner.phase_runtime=NS(bind=lambda *a,**kw:calls.append('bind'),profile=PROFILE,
++                child=NS(phase=phase),initial_ticks=NS(phase=None),session_options=lambda:{},create_session=session)
++            runner._prepare_ego_vehicles([])
++            self.assertIs(p,captured['kw']['prepared_route'])
++            with patch('autonomy.adapters.scenario_runtime.BorrowedSensorLease') as sensor:
++                captured['args'][5](world,actor,Path(d))
++                self.assertIs(p,sensor.call_args.kwargs['prepared_route'])
++            with patch('autonomy.adapters.scenario_endpoint_runtime.EndpointActuation') as boundary:
++                value=captured['kw']['live_boundary_factory'](world,actor,Path(d),lambda:None)
++                self.assertIs(value,boundary.return_value)
++                self.assertIs(p,boundary.call_args.args[3])
++                self.assertIs(phase,boundary.call_args.kwargs['phase_contract'])
++                self.assertNotIn('phase_brake_profile',boundary.call_args.kwargs)
++                self.assertEqual(p.stationary_actor['x_m'],boundary.call_args.kwargs['preparation'].actors['lead']['carla_x_m'])
++                boundary.return_value.arm.assert_called_once_with(a['run_id'])
++
++
++class LiveBoundaryTests(unittest.TestCase):
++    def setUp(self):
++        with patch.object(old,'load_prepared_endpoint',side_effect=lambda root,profile:load_prepared_endpoint(root,profile=profile,live=True)),\
++             patch.object(old,'load_prepared_endpoint_bridge',side_effect=lambda root,profile:load_prepared_endpoint_bridge(root,profile=profile,live=True)),\
++             patch.object(old,'create_prepared_endpoint_session',side_effect=live_session):
++            self.r=old.Rig()
++
++    def tearDown(self):self.r.close()
++
++    def test_single_remote_controller_normal_endpoint_and_stop_readback(self):
++        r=self.r;self.assertTrue(r.boundary.pre_drive_brake_confirmed)
++        r.position(0.,.1);first=r.cycle();self.assertGreater(first.throttle,0)
++        r.position(2.,1.);r.cycle()
++        for progress in (10.,20.,30.):r.position(progress,1.);r.cycle()
++        r.position(r.plan.route.length-.2)
++        for _ in range(21):r.cycle()
++        self.assertTrue(r.boundary.normal_stop_candidate())
++        self.assertEqual(r.boundary.normal_requests,r.boundary.normal_confirmations)
++        self.assertEqual(r.core.endpoint.step_counts,r.peer.tracker.consumed)
++        self.assertTrue(all(n==1 for n in r.peer.tracker.consumed.values()))
++        self.assertEqual(3*r.boundary.normal_requests,len(r.phase.link.records))
++        r.loop.step();r.world.tick();r.loop.step()
++        self.assertEqual('ENDPOINT_STOP_CANDIDATE',r.loop.termination.result['status'])
++        self.assertTrue(r.loop.termination.result['brake_confirmed'])
++
++    def test_finalization_requires_actual_motion_hold_and_external_cleanup(self):
++        runtime,supervisor=fixtures.RuntimeTests.finalization_evidence(self)
++        counts={f'request-{i}':1 for i in range(1,22)}
++        runtime.update(scope=SCOPE,ros2_in_control_path=True,world_restored=True,weather_precheck={'status':'PASS'},
++            live3_termination={'status':'ENDPOINT_STOP_CANDIDATE','brake_confirmed':True},diagnostic_requests=21,diagnostic_confirmations=21,
++            actor_preparation={'ready':True},diagnostic_cleanup={'sensors':{'errors':[]}},
++            endpoint={'status':'PASS','last':{'complete':True},'pre_drive_brake_confirmed':True,'collision_cleanup':True},
++            live3_cleanup={'consumed':counts,'ack_count':63,'errors':[],'context':{'status':'PASS'},
++                'core':{'worker':{'status':'PASS'},'io':{'status':'PASS'}},
++                'remote_core':{'status':'PASS','step_counts':counts,'stop_lf':True,'errors':[]}})
++        self.assertEqual('PASS',finalize_result(runtime,supervisor)['status'])
++        for key,value in [('endpoint',{}),('actual_driving','NOT_EXERCISED'),('world_restored',False),
++                ('diagnostic_confirmations',20),('live3_cleanup',{}),('errors',['CYCLE_DEADLINE'])]:
++            self.assertEqual('NOT_PASSED',finalize_result({**runtime,key:value},supervisor)['status'])
++        self.assertEqual('NOT_PASSED',finalize_result(runtime,{**supervisor,'server_exit_code':1})['status'])
++
++    def test_missing_bootstrap_readback_blocks_positive_apply(self):
++        r=self.r;r.boundary.pre_drive_brake_confirmed=False;r.boundary.pending_control=None;r.boundary.confirmed_control=None
++        r.loop.step();self.assertEqual(0,r.boundary.normal_requests)
++        self.assertTrue(r.pg.fault.is_set());self.assertIn('PREPARE_EVIDENCE_OR_REENTRY',r.boundary.abort_reason)
++
++    def test_gt_speed_limit_preserves_brake_and_no_normal_apply(self):
++        r=self.r;r.position(0.,1.,gt_speed=10/3.6+.001);r.loop.step()
++        self.assertEqual(0,r.boundary.normal_requests);self.assertTrue(r.pg.fault.is_set())
++        self.assertEqual((0,1),(r.raw.ego.commands[-1].throttle,r.raw.ego.commands[-1].brake))
++
++    def test_late_reply_never_consumed(self):
++        r=self.r;step=r.core.endpoint.core.follow.controller.step
++        def late(*a,**k):r.clock.advance(.201);return step(*a,**k)
++        with patch.object(r.core.endpoint.core.follow.controller,'step',side_effect=late):r.loop.step()
++        self.assertEqual({},r.peer.tracker.consumed);self.assertEqual(0,r.boundary.normal_requests)
++        self.assertTrue(r.pg.fault.is_set());self.assertAlmostEqual(.2,r.phase.brake['deadline']-r.phase.brake['abort_s'])
++
++    def test_either_speed_or_unconfirmed_apply_is_not_success(self):
++        r=self.r;r.position(0.,.1);r.cycle()
++        for progress in (10.,20.,30.):r.position(progress,1.);r.cycle()
++        r.position(r.plan.route.length-.2,.21)
++        for _ in range(21):r.cycle()
++        self.assertFalse(r.boundary.normal_stop_candidate())
++        r.position(r.plan.route.length-.2,0.,gt_speed=.21)
++        for _ in range(21):r.cycle()
++        self.assertFalse(r.boundary.normal_stop_candidate())
++        r.position(r.plan.route.length-.2);count=len(r.boundary.endpoint_rows);r.loop.step()
++        self.assertEqual(count,len(r.boundary.endpoint_rows))
++
++    def test_wrong_binding_or_sensor_clock_denied(self):
++        r=self.r;read=r.lease.read
++        def stale(clock,**kw):
++            e,s,d=read(clock,**kw);return replace(e,ego=replace(e.ego,stamp=replace(e.ego.stamp,frame=clock.frame-1))),s,d
++        with patch.object(r.lease,'read',side_effect=stale):r.loop.step()
++        self.assertEqual({},r.core.endpoint.step_counts);self.assertEqual(0,r.boundary.normal_requests)
++        with self.assertRaises(ValueError):require_scope(NS(id=17),r.phase,r.plan)
++
++    def test_endpoint_permission_never_overrides_proposal_or_budget(self):
++        r=self.r;r.phase.epoch=1201;r.loop.step()
++        self.assertTrue(r.pg.fault.is_set());self.assertEqual(0,r.boundary.normal_requests)
++
++
++if __name__=='__main__':unittest.main()
+--- before/tests/check_p1a_live_entry.ps1
++++ current/tests/check_p1a_live_entry.ps1
+@@ -0,0 +1,31 @@
++param([Parameter(Mandatory)][string]$Draft,[Parameter(Mandatory)][string]$Evidence)
++$ErrorActionPreference='Stop';Set-StrictMode -Version Latest
++$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
++$tokens=$null;$errors=$null
++$ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $root 'scripts/invoke_m4_scenario_session.ps1'),[ref]$tokens,[ref]$errors)
++if($errors.Count){throw 'ENTRY_PARSE_ERROR'}
++foreach($name in @('Wsl-Path','Assert-Live3Approval','Read-Approval')){
++ $fn=$ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true)
++ if($fn.Count -ne 1){throw 'FUNCTION_NOT_UNIQUE'}
++ . ([scriptblock]::Create($fn[0].Extent.Text))
++}
++$ApprovalPath=$Draft;$hostAddress='172.29.80.1';$a=Get-Content -LiteralPath $Draft -Raw|ConvertFrom-Json -DateKind String
++$rows=@()
++function Check($name,[scriptblock]$fn){& $fn;$script:rows+=@{name=$name;status='PASS';actual='NOT_RUN'}}
++function Reject([scriptblock]$fn,[string]$message){try{& $fn}catch{if($_.Exception.Message -like $message){return};throw};throw 'EXPECTED_REJECTION_MISSING'}
++Check 'official_exact_scope_sources' {Assert-Live3Approval $a}
++Check '20kmh_not_authorized' {$b=$a|ConvertTo-Json -Depth 30|ConvertFrom-Json;$b.requested_speed_kmh=20;Reject {Assert-Live3Approval $b} 'LIVE3_RUN_SESSION_BINDING'}
++Check 'old_scope_not_reusable' {$b=$a|ConvertTo-Json -Depth 30|ConvertFrom-Json;$b.scope='REMOTE_FOLLOW_LIMITED';Reject {Assert-Live3Approval $b} 'LIVE3_EXACT_SCOPE_REQUIRED'}
++Check 'draft_cannot_execute' {Reject {Read-Approval -BeforeDiagnostics} 'APPROVAL_REQUIRED_execution_authorized'}
++Check 'wrong_source_fails' {$b=$a|ConvertTo-Json -Depth 30|ConvertFrom-Json;$b.source_manifest.'scripts/run_m4_scenario.py'='f'*64;Reject {Assert-Live3Approval $b} 'LIVE3_SOURCE_CHANGED:*'}
++Check 'official_wsl_argv_no_dispatch' {
++ $python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python';$raw=Join-Path $root ('results/m4/'+$a.run_id)
++ function Start-Owned([string]$Name,[string]$Executable,[string[]]$Arguments){return @{Executable=$Executable;Arguments=$Arguments}}
++ $call=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.CommandAst] -and $n.GetCommandName() -ceq 'Start-Owned' -and $n.Extent.Text.Contains('approved-live3')},$true))
++ if($call.Count -ne 1){throw 'DISPATCH_NOT_UNIQUE'}
++ $r=& ([scriptblock]::Create($call[0].Extent.Text));$v=$r.Arguments
++ if($r.Executable -cne 'wsl.exe' -or $v.Count -ne 23 -or ($v[0..5]-join '|') -cne '-d|Ubuntu-22.04|--exec|/bin/bash|--noprofile|--norc' -or
++    $v[10] -cne (Wsl-Path (Join-Path $root 'scripts/run_m4_scenario.py')) -or $v[16] -cne (Wsl-Path $Draft) -or $v[18] -cne $a.run_id -or $v[22] -cne 'approved-live3'){throw 'ARGV_BINDING'}
++}
++@{status='PASS';checks=$rows;count=$rows.Count;dispatches=0;claims=0;actual='NOT_RUN'}|ConvertTo-Json -Depth 8|Set-Content -LiteralPath $Evidence -Encoding utf8
++$rows|Format-Table

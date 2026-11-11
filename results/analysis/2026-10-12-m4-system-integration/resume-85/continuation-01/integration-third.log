@@ -1,0 +1,14 @@
+test_real_session_codec_core_apply_readback_ack (test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack) ... FAIL
+
+======================================================================
+FAIL: test_real_session_codec_core_apply_readback_ack (test_intersection_driving_integration.PipelineTests.test_real_session_codec_core_apply_readback_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\���α׷���������Ʈ-Codex\Codex\tests\test_intersection_driving_integration.py", line 118, in test_real_session_codec_core_apply_readback_ack
+    self.assertFalse(r.child.guard.fault.is_set(),(r.child.guard.reason,r.loop.termination.request))
+AssertionError: True is not false : ('scenario diagnostics must be finite JSON values', {'reason': 'SAFETY_ABORT:ValueError:scenario diagnostics must be finite JSON values', 'clock': {'timestamp_s': 10.15, 'frame': 203}, 'follow_active_start': {'timestamp_s': 10.05, 'frame': 201}, 'elapsed_follow_s': 0.09999999999999964})
+
+----------------------------------------------------------------------
+Ran 1 test in 1.212s
+
+FAILED (failures=1)

@@ -1,0 +1,94 @@
+{
+  "UAC": 0,
+  "WindowsQueries": 0,
+  "cases": 21,
+  "Actual": "NOT_RUN",
+  "checks": [
+    {
+      "status": "PASS",
+      "case": "clean current snapshot"
+    },
+    {
+      "status": "PASS",
+      "case": "array captures remain empty"
+    },
+    {
+      "status": "PASS",
+      "case": "query denial stops before approval"
+    },
+    {
+      "status": "PASS",
+      "case": "RelatedProcesses occupied blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "Listeners occupied blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "Udp occupied blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "local TCP Listen blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "local TCP Bound blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "local TCP Established blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "local TCP TimeWait blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "local TCP  blocks"
+    },
+    {
+      "status": "PASS",
+      "case": "closed local TCP only"
+    },
+    {
+      "status": "PASS",
+      "case": "disk reserve"
+    },
+    {
+      "status": "PASS",
+      "case": "missing WSL inventory"
+    },
+    {
+      "status": "PASS",
+      "case": "file import failure"
+    },
+    {
+      "status": "PASS",
+      "case": "firewall drift"
+    },
+    {
+      "status": "PASS",
+      "case": "WER drift"
+    },
+    {
+      "status": "PASS",
+      "case": "specific worker identification and unrelated preservation"
+    },
+    {
+      "status": "PASS",
+      "case": "gate ordering and no static observer hook"
+    },
+    {
+      "status": "PASS",
+      "case": "server early death does not become timeout or retry"
+    },
+    {
+      "status": "PASS",
+      "case": "server death never claims restored world"
+    }
+  ],
+  "status": "PASS",
+  "WSL": 0
+}

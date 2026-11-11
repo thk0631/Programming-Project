@@ -1,0 +1,38 @@
+{
+  "scope": "OFFLINE_PRODUCTION_CODE_SYNTHETIC_EXTERNALS",
+  "actual": "NOT_RUN",
+  "interpreter": "C:\\Users\\USER\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "command": [
+    "results/analysis/2026-11-09-p1d-contract-e2e/run_offline_checks.py",
+    "content-before-fix",
+    "test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core"
+  ],
+  "tests_run": 1,
+  "success": false,
+  "elapsed_wall_s": 0.4069999999992433,
+  "outcomes": [
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core",
+      "subtest": "test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='document')",
+      "status": "FAIL"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core",
+      "subtest": "test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='caps')",
+      "status": "FAIL"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core",
+      "subtest": "test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='endpoint')",
+      "status": "FAIL"
+    },
+    {
+      "test": "test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core",
+      "subtest": "test_mutated_selected_turn_content_rejected_before_factory_or_core (test_p1d_sensor_flow.FlowTests.test_mutated_selected_turn_content_rejected_before_factory_or_core) (label='signal')",
+      "status": "FAIL"
+    }
+  ],
+  "denied_external_attempts": [],
+  "flow_summary": [],
+  "turn_flow_summary": []
+}

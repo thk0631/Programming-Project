@@ -1,0 +1,17 @@
+test_depth_lease_readback_ownership_close_and_late_callback (test_scenario_local_restart.RuntimeTests.test_depth_lease_readback_ownership_close_and_late_callback) ... FAIL
+
+======================================================================
+FAIL: test_depth_lease_readback_ownership_close_and_late_callback (test_scenario_local_restart.RuntimeTests.test_depth_lease_readback_ownership_close_and_late_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 237, in test_depth_lease_readback_ownership_close_and_late_callback
+    self.assertEqual(str(load(ROOT)['depth_fov']),attrs['fov'])
+AssertionError: '120.0' != '110'
+- 120.0
++ 110
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+FAILED (failures=1)

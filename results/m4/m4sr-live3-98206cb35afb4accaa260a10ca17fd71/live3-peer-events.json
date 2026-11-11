@@ -1,0 +1,318 @@
+[
+  {
+    "event": "startup_begin",
+    "local_s": 328.18984322,
+    "identity": {
+      "binding": {
+        "run_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "session_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "world_id": 34053520430886195,
+        "ego_id": 112,
+        "core_config_sha256": "c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde"
+      },
+      "role": "peer",
+      "case_id": "NOT_SPECIFIED"
+    },
+    "start_s": 328.189818794,
+    "deadline_s": 336.189818794
+  },
+  {
+    "event": "startup_graph_snapshot",
+    "local_s": 328.189992385,
+    "query_start_s": 328.189909016,
+    "query_end_s": 328.189935136,
+    "expected_nodes": [
+      [
+        "scenario_core",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ],
+      [
+        "scenario_peer",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ]
+    ],
+    "expected_count": 2,
+    "raw_nodes": [
+      [
+        "scenario_core",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ],
+      [
+        "scenario_peer",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ]
+    ],
+    "normalized_nodes": [
+      [
+        "scenario_core",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ],
+      [
+        "scenario_peer",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ]
+    ],
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "status": "READY",
+    "predicates": {
+      "query_valid": true,
+      "no_unexpected": true,
+      "no_duplicate": true,
+      "exact_nodes": true,
+      "connection_conflict": false,
+      "connections_complete": true
+    },
+    "query_error": null,
+    "scope": "entire participant-visible graph; no namespace filtering",
+    "connections": {
+      "subscriptions": 1,
+      "publishers": 1,
+      "phase_subscriptions": 1,
+      "phase_publishers": 1
+    },
+    "connections_observed_s": 328.189906842,
+    "identity": {
+      "binding": {
+        "run_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "session_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "world_id": 34053520430886195,
+        "ego_id": 112,
+        "core_config_sha256": "c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde"
+      },
+      "role": "peer",
+      "case_id": "NOT_SPECIFIED"
+    },
+    "owned_children": null,
+    "startup_start_s": 328.189818794,
+    "deadline_s": 336.189818794,
+    "elapsed_s": 0.00011634199995569361,
+    "hello_sent": false,
+    "hello_received": false,
+    "ready_received": false,
+    "phase": "STARTUP"
+  },
+  {
+    "event": "publish_start",
+    "local_s": 328.193271186,
+    "wire": "{\"binding\":{\"core_config_sha256\":\"c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde\",\"ego_id\":112,\"run_id\":\"m4sr-live3-98206cb35afb4accaa260a10ca17fd71\",\"session_id\":\"m4sr-live3-98206cb35afb4accaa260a10ca17fd71\",\"world_id\":34053520430886195},\"kind\":\"HELLO\",\"nonce\":\"b09aa8c9b6ae4de18a182284597aa131\",\"schema\":\"scenario.smoke.readiness.v1\"}"
+  },
+  {
+    "event": "publish_end",
+    "local_s": 328.193403599,
+    "wire": "{\"binding\":{\"core_config_sha256\":\"c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde\",\"ego_id\":112,\"run_id\":\"m4sr-live3-98206cb35afb4accaa260a10ca17fd71\",\"session_id\":\"m4sr-live3-98206cb35afb4accaa260a10ca17fd71\",\"world_id\":34053520430886195},\"kind\":\"HELLO\",\"nonce\":\"b09aa8c9b6ae4de18a182284597aa131\",\"schema\":\"scenario.smoke.readiness.v1\"}"
+  },
+  {
+    "event": "publish_return",
+    "local_start_s": 328.193270254,
+    "local_duration_s": 0.00013468699995655697
+  },
+  {
+    "event": "startup_graph_snapshot",
+    "local_s": 328.195243414,
+    "query_start_s": 328.195177618,
+    "query_end_s": 328.195193879,
+    "expected_nodes": [
+      [
+        "scenario_core",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ],
+      [
+        "scenario_peer",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ]
+    ],
+    "expected_count": 2,
+    "raw_nodes": [
+      [
+        "scenario_core",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ],
+      [
+        "scenario_peer",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ]
+    ],
+    "normalized_nodes": [
+      [
+        "scenario_core",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ],
+      [
+        "scenario_peer",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ]
+    ],
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "status": "READY",
+    "predicates": {
+      "query_valid": true,
+      "no_unexpected": true,
+      "no_duplicate": true,
+      "exact_nodes": true,
+      "connection_conflict": false,
+      "connections_complete": true
+    },
+    "query_error": null,
+    "scope": "entire participant-visible graph; no namespace filtering",
+    "connections": {
+      "subscriptions": 1,
+      "publishers": 1,
+      "phase_subscriptions": 1,
+      "phase_publishers": 1
+    },
+    "connections_observed_s": 328.195174583,
+    "identity": {
+      "binding": {
+        "run_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "session_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "world_id": 34053520430886195,
+        "ego_id": 112,
+        "core_config_sha256": "c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde"
+      },
+      "role": "peer",
+      "case_id": "NOT_SPECIFIED"
+    },
+    "owned_children": null,
+    "startup_start_s": 328.189818794,
+    "deadline_s": 336.189818794,
+    "elapsed_s": 0.005375084999968749,
+    "hello_sent": true,
+    "hello_received": false,
+    "ready_received": false,
+    "phase": "STARTUP"
+  },
+  {
+    "event": "receive",
+    "local_s": 328.199195911,
+    "wire": "{\"binding\":{\"core_config_sha256\":\"c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde\",\"ego_id\":112,\"run_id\":\"m4sr-live3-98206cb35afb4accaa260a10ca17fd71\",\"session_id\":\"m4sr-live3-98206cb35afb4accaa260a10ca17fd71\",\"world_id\":34053520430886195},\"kind\":\"READY\",\"nonce\":\"b09aa8c9b6ae4de18a182284597aa131\",\"schema\":\"scenario.smoke.readiness.v1\"}",
+    "callback_s": 328.199186122
+  },
+  {
+    "event": "startup_probe_matched",
+    "local_s": 328.200521455,
+    "kind": "READY",
+    "received_s": 328.199186122
+  },
+  {
+    "event": "startup_ready_decision",
+    "local_s": 328.200524632,
+    "identity": {
+      "binding": {
+        "run_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "session_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+        "world_id": 34053520430886195,
+        "ego_id": 112,
+        "core_config_sha256": "c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde"
+      },
+      "role": "peer",
+      "case_id": "NOT_SPECIFIED"
+    },
+    "graph": {
+      "query_start_s": 328.200412237,
+      "query_end_s": 328.200427917,
+      "expected_nodes": [
+        [
+          "scenario_core",
+          "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+        ],
+        [
+          "scenario_peer",
+          "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+        ]
+      ],
+      "expected_count": 2,
+      "raw_nodes": [
+        [
+          "scenario_core",
+          "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+        ],
+        [
+          "scenario_peer",
+          "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+        ]
+      ],
+      "normalized_nodes": [
+        [
+          "scenario_core",
+          "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+        ],
+        [
+          "scenario_peer",
+          "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+        ]
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicates": [],
+      "status": "READY",
+      "predicates": {
+        "query_valid": true,
+        "no_unexpected": true,
+        "no_duplicate": true,
+        "exact_nodes": true,
+        "connection_conflict": false,
+        "connections_complete": true
+      },
+      "query_error": null,
+      "scope": "entire participant-visible graph; no namespace filtering",
+      "connections": {
+        "subscriptions": 1,
+        "publishers": 1,
+        "phase_subscriptions": 1,
+        "phase_publishers": 1
+      },
+      "connections_observed_s": 328.200409181,
+      "identity": {
+        "binding": {
+          "run_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+          "session_id": "m4sr-live3-98206cb35afb4accaa260a10ca17fd71",
+          "world_id": 34053520430886195,
+          "ego_id": 112,
+          "core_config_sha256": "c0718993f8fcfbd73883767d9796fe8d9b3a1969f54854b5754be7a37ef98dde"
+        },
+        "role": "peer",
+        "case_id": "NOT_SPECIFIED"
+      },
+      "owned_children": null,
+      "startup_start_s": 328.189818794,
+      "deadline_s": 336.189818794,
+      "elapsed_s": 0.010609122999994725,
+      "hello_sent": true,
+      "hello_received": false,
+      "ready_received": false,
+      "phase": "STARTUP"
+    },
+    "start_s": 328.189818794,
+    "deadline_s": 336.189818794,
+    "decision_s": 328.200523129,
+    "probe_matched": true
+  },
+  {
+    "event": "graph_verified",
+    "local_s": 328.200526936,
+    "nodes": [
+      [
+        "scenario_core",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ],
+      [
+        "scenario_peer",
+        "/m4_scenario/s_68943c2771f93b85c4505aaf91be2404cf77fe8a94d558a4d8f8e5d3008cf9b2"
+      ]
+    ]
+  },
+  {
+    "event": "graph_ready",
+    "local_s": 328.200528148,
+    "role": "peer"
+  },
+  {
+    "event": "bidirectional_ready",
+    "local_s": 328.2005293,
+    "role": "peer"
+  }
+]

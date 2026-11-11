@@ -1,0 +1,2010 @@
+diff --git a/CHATGPT_HANDOFF_V2.md b/CHATGPT_HANDOFF_V2.md
+index 02d38f5..9c64bf1 100644
+--- a/CHATGPT_HANDOFF_V2.md
++++ b/CHATGPT_HANDOFF_V2.md
+@@ -1,3 +1,75 @@
++## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
++
++**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
++
++**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
++
++**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
++
++**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
++
++**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
++
++**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
++
++기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
++
++---
++
++## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
++
++**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
++
++**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
++
++**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
++
++**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
++
++**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
++
++**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
++
++---
++
++## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
++
++**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
++
++직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
++
++종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
++
++실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
++
++**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
++
++---
++
++## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
++
++**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
++
++이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
++
++정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
++
++WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
++
++운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
++
++**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
++
++---
++
+ ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
+ 
+ 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
+@@ -1498,7 +1570,7 @@ V1·M3/M4 원본·미커밋 보존, HEAD1a41596742b8e3f911b3768eb3d0894581fc3fce
+ 
+ **새 WSL Python3.10 환경 준비, 핵심50 PASS/exit0, 공식 controller hook·XSD PASS. 실제 SR runtime parser/센서/추론/주행은 NOT_RUN이며 현재 실제 주행 진입점은 NOT_READY다.**
+ 
+-`/home/USER/.venvs/m4-scenario-runner-0916`에 공식 v0.9.16 요구와 Linux CARLA0.9.16을 격리 설치했다. numpy1.24.4, py-trees0.8.3, xmlschema1.0.18 및 pip check/import PASS. 기존 Windows Python·WSL ROS2·M3 인지 환경 변경 없음. 새 venv 파일합계577,157,888bytes. 공식 SR 소스94ff3b8a 유지.
++`/home/USER/.venvs/m4-scenario-runner-0916`에 공식 v0.9.16 요구와 Linux CARLA0.9.16을 격리 설치했다. numpy1.24.4, py-trees0.8.3, xmlschema1.0.18 및 pip check/import PASS. 기존 Windows Python·WSL ROS2·M3 인지 환경 변경 없음. 새 venv 파일합계577,157,888bytes. 공식 SR 소스94ff3b8a 유지.
+ 
+ 같은 Town02 정지lead XOSC의 AssignControllerAction→공식 ActorControl→프로젝트 ScenarioController→ScenarioSession/센서 lease→기존 SensorFollowControl/Behavior/Baseline Controller를 연결했다. World/Actor/센서/모델 대역으로 공식 등록·호출·reset을 검사했다. Client/RPC/tick/apply_control0, borrowed Ego 제거0, 소유센서4개 정리. 명령은 applied:false로 계산·기록만 한다. SR은 World/차량/tick을 소유하고 프로젝트는 GNSS/IMU/RGB/Radar만 부착·정리한다.
+ 
+@@ -1876,7 +1948,7 @@ Baseline 기능/비교조건 실패면 Candidate를 실행하지 않는다. Cand
+ 
+ ## 8. 개발 환경과 재개 방법
+ 
+-- 프로젝트: `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. ZIP의 project/는 과거 사본이므로 현재 트리에 덮어쓰지 않는다.
++- 프로젝트: `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. ZIP의 project/는 과거 사본이므로 현재 트리에 덮어쓰지 않는다.
+ - Windows CARLA 설치 `D:/CARLA/0.9.16`, 기존 서버 exe `D:/CARLA/0.9.16/CarlaUE4/Binaries/Win64/CarlaUE4-Win64-Shipping.exe`. Python `D:/CARLA/client-check/Scripts/python.exe`(3.12.14), 기존 client/server0.9.16. 이번에는 CARLA 모듈 import/Client/RPC로 다시 확인하지 않았다.
+ - 오프라인 검사에는 `-B -X utf8`, 프로젝트 내부 새 격리 TEMP/TMP를 사용한다. 기존 Windows 권한·전역 환경·OneDrive 설정 변경 없음. 핵심 import/테스트는 CARLA/ROS2 없이 동작해야 한다.
+ - 이전 lead/Combined 추론은 WSL 환경을 쓴 이력이 있으나 이번 직선 PI는 Windows·lead/추론 OFF다. 과거 gateway/weights/배포판 경로를 새 승인 없이 실행하지 않는다. 관련 정확한 버전·명령은 각 actual 보고서 참조.
+diff --git a/NEXT_ACTIONS.md b/NEXT_ACTIONS.md
+index 4793819..1c85725 100644
+--- a/NEXT_ACTIONS.md
++++ b/NEXT_ACTIONS.md
+@@ -1,3 +1,75 @@
++## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
++
++**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
++
++**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
++
++**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
++
++**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
++
++**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
++
++**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
++
++기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
++
++---
++
++## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
++
++**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
++
++**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
++
++**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
++
++**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
++
++**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
++
++**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
++
++---
++
++## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
++
++**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
++
++직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
++
++종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
++
++실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
++
++**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
++
++---
++
++## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
++
++**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
++
++이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
++
++정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
++
++WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
++
++운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
++
++**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
++
++---
++
+ ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
+ 
+ 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
+diff --git a/PROJECT.md b/PROJECT.md
+index 206dc0f..353be93 100644
+--- a/PROJECT.md
++++ b/PROJECT.md
+@@ -1,3 +1,75 @@
++## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
++
++**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
++
++**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
++
++**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
++
++**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
++
++**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
++
++**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
++
++기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
++
++---
++
++## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
++
++**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
++
++**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
++
++**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
++
++**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
++
++**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
++
++**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
++
++---
++
++## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
++
++**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
++
++직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
++
++종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
++
++실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
++
++**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
++
++---
++
++## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
++
++**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
++
++이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
++
++정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
++
++WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
++
++운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
++
++**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
++
++---
++
+ ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
+ 
+ 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
+diff --git a/STATUS.md b/STATUS.md
+index 28a5c5c..3237084 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,3 +1,75 @@
++## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
++
++**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
++
++**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
++
++**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
++
++**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
++
++**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
++
++**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
++
++기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
++
++---
++
++## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
++
++**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
++
++**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
++
++**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
++
++**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
++
++**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
++
++**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
++
++---
++
++## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
++
++**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
++
++직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
++
++종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
++
++실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
++
++**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
++
++---
++
++## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
++
++**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
++
++이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
++
++정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
++
++WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
++
++운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
++
++**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
++
++---
++
+ ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
+ 
+ 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
+@@ -3102,7 +3174,7 @@ Notion 과목 아래 진행 총정리05/장비 이동 판단06 작성 및 재조
+ 
+ # 최신 상태 — 2026-09-11 1B 완료
+ 
+-재부팅 후 Ubuntu22.04.5 x86_64를 D:\WSL\Ubuntu-22.04에 WSL2로 설치(exit0). WSL2.7.13/VMP활성, D:4GiB스왑 실제 활성, 기본 일반 사용자 WSL_USER(UID1000) 및 로컬 비밀번호 설정 상태P 확인. 비밀번호 수집 없음. /home/USER/.venvs/carla-project의 Python3.10.12/pip22.0.2/pip check PASS, 사용자 소유권 확인. 마감 C:63.739/D:133.419GiB. 1B 완료,1C 미승인·미실행. ROS2/SR/방화벽 변경 없음. D1 최종 확정 보류. 상세 docs/D1_1B_RESULT.md. 아래는 과거 기록이다.
++재부팅 후 Ubuntu22.04.5 x86_64를 D:\WSL\Ubuntu-22.04에 WSL2로 설치(exit0). WSL2.7.13/VMP활성, D:4GiB스왑 실제 활성, 기본 일반 사용자 taeho(UID1000) 및 로컬 비밀번호 설정 상태P 확인. 비밀번호 수집 없음. /home/USER/.venvs/carla-project의 Python3.10.12/pip22.0.2/pip check PASS, 사용자 소유권 확인. 마감 C:63.739/D:133.419GiB. 1B 완료,1C 미승인·미실행. ROS2/SR/방화벽 변경 없음. D1 최종 확정 보류. 상세 docs/D1_1B_RESULT.md. 아래는 과거 기록이다.
+ 
+ # 최신 상태 — 2026-09-11 1B 재부팅 대기
+ 
+@@ -3161,7 +3233,7 @@ M0 완료 유지, M1 실제 실행 미착수. 같은 대화에서 집 데스크
+ 
+ ## 검증 증거
+ 
+-실행기 Python3.12.14: `C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`
++실행기 Python3.12.14: `C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`
+ 
+ | 실행 | 결과 |
+ |---|---|
+@@ -3192,7 +3264,7 @@ GPU 명칭8GB와 CIM 메모리 약2GiB 불일치, 초기/후속 디스크 여유
+ 
+ ## 2026-09-08T09:21:06.413366+09:00 프로젝트 경로 변경 확인
+ 
+-현재 루트: `C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex`. 이전 상위 폴더 이름이 프로그래밍프로젝트-Codex로 변경됨. 이 경로를 명시한 터미널 실행과 문서 쓰기/재읽기로 접근을 확인했다. 세션의 기본 작업 경로는 여전히 이전 위치여서 명시적 workdir가 필요했다. 새 경로가 세션의 기존 쓰기 허용 목록에 반영되지 않아 이 문서 갱신 명령에 한정한 권한 승인을 사용했다. 앱의 기본 경로나 지속 권한 설정을 변경한 것은 아니다.
++현재 루트: `C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex`. 이전 상위 폴더 이름이 프로그래밍프로젝트-Codex로 변경됨. 이 경로를 명시한 터미널 실행과 문서 쓰기/재읽기로 접근을 확인했다. 세션의 기본 작업 경로는 여전히 이전 위치여서 명시적 workdir가 필요했다. 새 경로가 세션의 기존 쓰기 허용 목록에 반영되지 않아 이 문서 갱신 명령에 한정한 권한 승인을 사용했다. 앱의 기본 경로나 지속 권한 설정을 변경한 것은 아니다.
+ 
+ README/NEXT_ACTIONS/ENVIRONMENT의 현재 경로를 갱신했다. 과거 m0_environment.json/m0_verification.txt의 경로는 당시 증거로 유지. 기존 코드/설정 18개 해시 일치. 코드 변경 없음, 단위 테스트 및 CARLA 실행은 이번 작업에서 NOT_RUN.
+ 
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index f02cbfd..2710ead 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -1,3 +1,75 @@
++## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
++
++**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
++
++**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
++
++**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
++
++**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
++
++**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
++
++**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
++
++기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
++
++---
++
++## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
++
++**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
++
++**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
++
++**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
++
++**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
++
++**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
++
++**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
++
++---
++
++## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
++
++**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
++
++직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
++
++종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
++
++실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
++
++**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
++
++---
++
++## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
++
++**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
++
++이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
++
++정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
++
++WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
++
++운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
++
++**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
++
++---
++
+ ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
+ 
+ 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
+@@ -2078,3 +2150,4 @@ Ubuntu신규1/ROS자식14/동시세션1/재시도0. 감독기·환경·holder ex
+ 근거: `results/analysis/2026-10-12-m4-system-integration/resume-57/README.md`, CONNECTION_IMPLEMENTATION, LIFETIME_AND_OWNERSHIP, NEXT_ACTUAL_PROPOSAL, implementation.diff, test-summary, live3-three-cycle-evidence 및 최초검사원본.
+ 
+ ---
++
+diff --git a/docs/DEVELOPMENT_LOG.md b/docs/DEVELOPMENT_LOG.md
+index 845ef7f..be77c08 100644
+--- a/docs/DEVELOPMENT_LOG.md
++++ b/docs/DEVELOPMENT_LOG.md
+@@ -1,3 +1,75 @@
++## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
++
++**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
++
++**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
++
++**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
++
++**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
++
++**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
++
++**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
++
++기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
++
++---
++
++## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
++
++**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
++
++**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
++
++**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
++
++**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
++
++**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
++
++**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
++
++---
++
++## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
++
++**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
++
++직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
++
++종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
++
++실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
++
++**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
++
++---
++
++## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
++
++**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
++
++이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
++
++정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
++
++WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
++
++운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
++
++**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
++
++---
++
+ ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
+ 
+ 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
+@@ -768,7 +840,7 @@ STATUS/NEXT_ACTIONS와 문서를 결과에 맞게 작성. 실제 CARLA/ROS2/Open
+ 
+ ## 2026-09-08T09:21:06.413366+09:00 프로젝트 경로 변경 확인
+ 
+-현재 루트: `C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex`. 이전 상위 폴더 이름이 프로그래밍프로젝트-Codex로 변경됨. 이 경로를 명시한 터미널 실행과 문서 쓰기/재읽기로 접근을 확인했다. 세션의 기본 작업 경로는 여전히 이전 위치여서 명시적 workdir가 필요했다. 새 경로가 세션의 기존 쓰기 허용 목록에 반영되지 않아 이 문서 갱신 명령에 한정한 권한 승인을 사용했다. 앱의 기본 경로나 지속 권한 설정을 변경한 것은 아니다.
++현재 루트: `C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex`. 이전 상위 폴더 이름이 프로그래밍프로젝트-Codex로 변경됨. 이 경로를 명시한 터미널 실행과 문서 쓰기/재읽기로 접근을 확인했다. 세션의 기본 작업 경로는 여전히 이전 위치여서 명시적 workdir가 필요했다. 새 경로가 세션의 기존 쓰기 허용 목록에 반영되지 않아 이 문서 갱신 명령에 한정한 권한 승인을 사용했다. 앱의 기본 경로나 지속 권한 설정을 변경한 것은 아니다.
+ 
+ README/NEXT_ACTIONS/ENVIRONMENT의 현재 경로를 갱신했다. 과거 m0_environment.json/m0_verification.txt의 경로는 당시 증거로 유지. 기존 코드/설정 18개 해시 일치. 코드 변경 없음, 단위 테스트 및 CARLA 실행은 이번 작업에서 NOT_RUN.
+ 
+@@ -830,14 +902,14 @@ CIM 첫 제한 환경 조회 접근 거부, 읽기 전용 제한 밖 재조회 e
+ Ubuntu 이미지 공식 SHA256 재일치, 대상 부재 확인 후 wsl --install --from-file D:\WSL\downloads\ubuntu-22.04.5-wsl-amd64.wsl --location D:\WSL\Ubuntu-22.04 --name Ubuntu-22.04 --version 2 --no-launch 실행 exit0. Lxss BasePath D:\WSL\Ubuntu-22.04, Version2 확인. Ubuntu22.04.5 x86_64, Python3.10.12.
+ apt-get update 목록47.7MB. apt-get --assume-no --no-install-recommends install python3-venv python3-pip에서 다운로드11.2MB/추가10.1MB, 신규6·필수 Python 의존성 갱신5·삭제0·138개 미갱신 확인. assume-no exit1은 의도된 중단. 예산 확인 후 -y로 같은 패키지 설치 exit0. 전체 업그레이드 없음. 최초 dpkg-query 미설치 패키지 exit1은 설치 전 상태이다.
+ python3 3.10.12/pip22.0.2/venv·ensurepip import PASS, dpkg --audit 출력 없음. D:\WSL\swap.vhdx 존재 및 Linux swapon SIZE4294967296bytes(4GiB) 활성. 동적 스왑 VHDX 파일 Length37,748,736bytes는 논리용량4GiB와 다르다. Ubuntu ext4.vhdx 측정 당시1,790,967,808bytes. C:63.705/D:133.481GiB(사용자 venv 생성 전).
+-사용자 선택 WSL_USER 수신 후 adduser --disabled-password --gecos 빈값 및 기본 WSL 일반 그룹 adm,cdrom,sudo,dip,plugdev 추가. wsl --manage Ubuntu-22.04 --set-default-user WSL_USER 성공. 실제 기본 whoami WSL_USER. /home/USER/.venvs/carla-project를 해당 계정으로 생성, Python3.10.12/pip22.0.2/pip check PASS(exit0), 소유권 WSL_USER:WSL_USER.
+-passwd WSL_USER만 실행하는 로컬 대화형 창 PID25384를 열었다. 비밀번호 수집/로그/해시 조회 없음. 최초 상태 조회 L(잠김)로 아직 로컬 입력 대기, 후속 P 확인 전 전체 완료로 표시하지 않는다.
++사용자 선택 taeho 수신 후 adduser --disabled-password --gecos 빈값 및 기본 WSL 일반 그룹 adm,cdrom,sudo,dip,plugdev 추가. wsl --manage Ubuntu-22.04 --set-default-user taeho 성공. 실제 기본 whoami taeho. /home/USER/.venvs/carla-project를 해당 계정으로 생성, Python3.10.12/pip22.0.2/pip check PASS(exit0), 소유권 taeho:taeho.
++passwd taeho만 실행하는 로컬 대화형 창 PID25384를 열었다. 비밀번호 수집/로그/해시 조회 없음. 최초 상태 조회 L(잠김)로 아직 로컬 입력 대기, 후속 P 확인 전 전체 완료로 표시하지 않는다.
+ 로컬 문서 기록 명령에서 따옴표 구문 오류(exit1)가 한 번 발생했고 해당 명령은 실행되지 않았다. here-string으로 수정하여 기록. 설치 실패와 구분한다.
+ 1C/CARLA/ROS2/SR/방화벽·미러 네트워크/전체 프로젝트 복제 미실행. 본체 src/tests/config 수정 없음. 일반 계정 환경 검증은 수행했으며 프로젝트 unittest/CARLA는 NOT_RUN.
+ 
+ 
+ ## 2026-09-11 1B 최종 완료
+-로컬 비밀번호 입력 후 passwd --status WSL_USER가 P(설정됨)를 반환(exit0). 비밀번호 문자열이나 해시를 읽지 않았다. 이전 L 상태는 입력 대기 당시 기록. WSL2/Ubuntu22.04/Python3.10/사용자venv/pip/기본 일반 사용자/D:배포판과4GiB스왑 활성 검증 모두 완료. 마감 C:63.739/D:133.419GiB. 1B PASS,1C·ROS2·SR·CARLA 실행 NOT_RUN 및 방화벽 변경 없음. 본체 폐루프 완료나 D1 최종 확정으로 해석하지 않는다.
++로컬 비밀번호 입력 후 passwd --status taeho가 P(설정됨)를 반환(exit0). 비밀번호 문자열이나 해시를 읽지 않았다. 이전 L 상태는 입력 대기 당시 기록. WSL2/Ubuntu22.04/Python3.10/사용자venv/pip/기본 일반 사용자/D:배포판과4GiB스왑 활성 검증 모두 완료. 마감 C:63.739/D:133.419GiB. 1B PASS,1C·ROS2·SR·CARLA 실행 NOT_RUN 및 방화벽 변경 없음. 본체 폐루프 완료나 D1 최종 확정으로 해석하지 않는다.
+ 
+ ## 2026-09-12 GitHub 비공개 첫 업로드 준비
+ 사용자 요청으로 Programming-Project 비공개 저장소 생성/첫 커밋 업로드 승인 확보. 필수 문서·Git·lock 읽기, main/no commits/remote 및 작성자 없음 확인. GitHub connector/gh 없음. Browser 스킬로 사용 가능한 브라우저 확인: Codex 브라우저만 있으며 github.com/new에서 로그인 화면. 로그인 정보를 추정하거나 비밀번호/토큰을 수집하지 않았다.
+@@ -853,7 +925,7 @@ PRESENTATION_EVIDENCE_PLAN.md 신규: 우선순위, 단계별 자료 확보, 설
+ WSL venv carla0.9.16 설치 exit0. Windows/WSL API 조회 성공, 방화벽 변경 없음. 신규 carla_wsl_probe.py로 Town02 차량 및 RGB320×180,300tick 반복3회 PASS. 초기1회 설정 문자열 비교 FAIL: None 시간 간격의 비정상 문자열 관측, 실제 속성 비교로 수정 후 재검증. 실패 원본 유지. 50tick 의도적 KeyboardInterrupt 정리 PASS, 자신의 서버 재시작 후300tick PASS. 서버 종료. PNG16장과 원본/통합 JSON 확보. 상세 D1_1C_RESULT.md. unittest 직접 호출 src경로 오류3개/exit1 후 기존 scripts/run_tests.py25개 PASS/exit0. 기존 문서 변경 보존, GitHub/Notion 업로드 없음. M1/ROS2/SR 미실행.
+ 
+ ## 2026-09-12 GitHub 첫 코드 업로드 완료
+-브라우저에서 thk0631/Programming-Project의 Private 표시와 사용자 초기 커밋27688627e0124ef295caa313d434482a81e1ec61(README만)을 확인했다. 저장소를 중복 생성하지 않았다. 기존 Git Credential Manager 인증으로 fetch exit0. 원격 초기 커밋에서 작성자 thk0631 및[EMAIL_REDACTED] 확인, 이 저장소 로컬 설정만 적용.
++브라우저에서 thk0631/Programming-Project의 Private 표시와 사용자 초기 커밋27688627e0124ef295caa313d434482a81e1ec61(README만)을 확인했다. 저장소를 중복 생성하지 않았다. 기존 Git Credential Manager 인증으로 fetch exit0. 원격 초기 커밋에서 작성자 thk0631 및136639603+thk0631@users.noreply.github.com 확인, 이 저장소 로컬 설정만 적용.
+ 원격 초기 커밋을 부모로 main을 연결하고 read-tree로 index만 초기화해 로컬 파일 보존. README의 원격 과목 설명도 보존. 명시한 프로젝트 파일54개 stage, git diff --cached --check PASS. 첫 코드 커밋7ee5301 생성 및 push -u origin main exit0. 강제 push/이력 삭제/전역 작성자 변경 없음. LF/CRLF 경고는 Git 줄바꿈 안내이며 실패 아님. 후속 문서 커밋으로 업로드 완료 상태를 갱신한다. 1C/CARLA/WSL/ROS2/SR 실행 및 설정 변경 없음. 지속 자동 업로드는 미설정.
+ 
+ ## 2026-09-14 중단된 M1 개발 이력 사후 복원
+@@ -3197,3 +3269,4 @@ Ubuntu신규1/ROS자식14/동시세션1/재시도0. 감독기·환경·holder ex
+ 근거: `results/analysis/2026-10-12-m4-system-integration/resume-57/README.md`, CONNECTION_IMPLEMENTATION, LIFETIME_AND_OWNERSHIP, NEXT_ACTUAL_PROPOSAL, implementation.diff, test-summary, live3-three-cycle-evidence 및 최초검사원본.
+ 
+ ---
++
+diff --git a/docs/M4_SYSTEM_INTEGRATION_2026-10-12.md b/docs/M4_SYSTEM_INTEGRATION_2026-10-12.md
+index 8be2821..6662fe7 100644
+--- a/docs/M4_SYSTEM_INTEGRATION_2026-10-12.md
++++ b/docs/M4_SYSTEM_INTEGRATION_2026-10-12.md
+@@ -1,3 +1,75 @@
++## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
++
++**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
++
++**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
++
++**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
++
++**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
++
++**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
++
++**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
++
++기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
++
++---
++
++## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
++
++**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
++
++**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
++
++**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
++
++**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
++
++**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
++
++**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
++
++---
++
++## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
++
++**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
++
++직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
++
++종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
++
++실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
++
++**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
++
++---
++
++## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
++
++**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
++
++이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
++
++정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
++
++WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
++
++운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
++
++**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
++
++근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
++
++---
++
+ ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
+ 
+ 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
+@@ -1233,7 +1305,7 @@ CARLA 서버·Client/RPC·ScenarioRunner·추론·센서/Actor·tick·실제 주
+ - 증거 폴더: `results/analysis/2026-10-12-m4-system-integration/resume-22/`. 집계 `verification-summary.json`, 공식 최종 `official-completion/result.json`, 당시 요청/변환/readback `official-completion/weather-readbacks.jsonl`, 테스트 로그와 변경 전 사본·범위 diff를 보존한다.
+ - 수정: runtime.py, session.py, 관련 friction 테스트 fixture. 추가: scenario_weather.py, m4_m3_clear_noon.json, test_scenario_resume22.py, check_m4_weather_boundary.py. Behavior/Controller/인지/추론/freshness/정지평가/PI 불변. lifecycle.py·원본XOSC·공식SR 불변. V1 원문 및 기존 문서 이력 보존, Git HEAD/기존 미커밋 작업 보존. commit/push/Notion/시스템변경0.
+ 
+-검사 명령 출처: Windows `D:/CARLA/client-check/Scripts/python.exe -X utf8 -B -m unittest -v`에 위 신규·관련 테스트를 지정했다(PYTHONPATH=src;tests, TEMP/TMP=resume-22/tmp, 프로세스 한정). 공식 검사는 기존 WSL `/home/USER/.venvs/m4-scenario-runner-0916/bin/python -B scripts/check_m4_weather_boundary.py --output <새 증거폴더>` 사용. 각 최종 검사 exit0. 설치/UAC 없음.
++검사 명령 출처: Windows `D:/CARLA/client-check/Scripts/python.exe -X utf8 -B -m unittest -v`에 위 신규·관련 테스트를 지정했다(PYTHONPATH=src;tests, TEMP/TMP=resume-22/tmp, 프로세스 한정). 공식 검사는 기존 WSL `/home/USER/.venvs/m4-scenario-runner-0916/bin/python -B scripts/check_m4_weather_boundary.py --output <새 증거폴더>` 사용. 각 최종 검사 exit0. 설치/UAC 없음.
+ 
+ ### 다음 실제시험 조건·유지할 판정
+ 
+@@ -1464,7 +1536,7 @@ frame114218의 최고 차량 confidence0.582010, 선택된 선행차 gap5.106494
+ - 첫 실패 `test-01.log`(1FAIL/6ERROR): 새 대역이 원래 센서초기화0.2초를 넘겨 기다린 문제·기존 대역의 새callback 누락·arm frame변경 기대값을 수정했다. 기준을 완화하지 않았다. `test-final.log`의1FAIL: 마지막 충돌은 검출됐으나 반환 error가 이전 worker reason에 가려져 terminal reason을 별도로 반환하도록 보완했다. 두 최초로그 유지.
+ - 공식 manager 첫 검사 exit1은 **테스트의 부동소수점 완전동등 비교**(19.400000000000002 vs19.4) 때문. frame388은 그대로 요구하고 시각비교 절대1e-12로 수정했다. 실행타이머/합격기준 완화가 아니다. 첫 실패 설명·tool 출력·후속결과는 `resume-18/failure-notes.txt`, `official-final-execution.json`에 보존. 첫 WSL sandbox 접근거부 후 허용된 호스트 권한으로 기존 환경만 사용했으며 설치/UAC/시스템변경은 없다.
+ 
+-검증 명령 출처: `scripts/check_m4_follow_boundaries.py --case parser|manager --output <새 증거폴더>`는 기존 WSL Python `/home/USER/.venvs/m4-scenario-runner-0916/bin/python -B` 사용. Windows 핵심검사는 `D:/CARLA/client-check/Scripts/python.exe -X utf8 -B -m unittest test_scenario_resume18.Resume18Tests test_scenario_actuation test_scenario_resume08.BrakeOnlyTests test_scenario_runtime test_scenario_resume07 test_scenario_hook -v`; PYTHONPATH=src;tests, TEMP/TMP=resume-18/tmp. 이 명령들은 오프라인검사이며 실제 실행명령이 아니다.
++검증 명령 출처: `scripts/check_m4_follow_boundaries.py --case parser|manager --output <새 증거폴더>`는 기존 WSL Python `/home/USER/.venvs/m4-scenario-runner-0916/bin/python -B` 사용. Windows 핵심검사는 `D:/CARLA/client-check/Scripts/python.exe -X utf8 -B -m unittest test_scenario_resume18.Resume18Tests test_scenario_actuation test_scenario_resume08.BrakeOnlyTests test_scenario_runtime test_scenario_resume07 test_scenario_hook -v`; PYTHONPATH=src;tests, TEMP/TMP=resume-18/tmp. 이 명령들은 오프라인검사이며 실제 실행명령이 아니다.
+ 
+ ### 보존 및 다음 단일 작업
+ 
+@@ -2218,7 +2290,7 @@ WER 지정폴더 덤프0, 해당 시간 Application/WER 이벤트0. 그러나 Un
+ 
+ Run `m4sr-20261012-session-diagnostic-05`, 23:06:05 KST 조회. `client.get_client_version()` = **`0.9.16`**, `get_server_version()` = **`0.9.16`**. `world.get_map().name` = **`Carla/Maps/Town10HD_Opt`**; 공식 SR와 같은 마지막 경로 요소는 `Town10HD_Opt`. 설정은 버전 `0.9.16`, 지도 `Town02`.
+ 
+-Python `/home/USER/.venvs/m4-scenario-runner-0916/bin/python`, 실제 모듈 `/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/carla/__init__.py`. 수집 오류 없음. 검사 시점 `BEFORE_SCENARIO_MAP_LOADING`. 실제 원본은 `results/m4/m4sr-20261012-session-diagnostic-05/identity.json`, 단계별 `identity-00..04.json`, `world-before-validation.json`, `original-guard-error.json`에 보존했다.
++Python `/home/USER/.venvs/m4-scenario-runner-0916/bin/python`, 실제 모듈 `/home/USER/.venvs/m4-scenario-runner-0916/lib/python3.10/site-packages/carla/__init__.py`. 수집 오류 없음. 검사 시점 `BEFORE_SCENARIO_MAP_LOADING`. 실제 원본은 `results/m4/m4sr-20261012-session-diagnostic-05/identity.json`, 단계별 `identity-00..04.json`, `world-before-validation.json`, `original-guard-error.json`에 보존했다.
+ 
+ 기존 비교 `('0.9.16','0.9.16',observed_map)==('0.9.16','0.9.16','Town02')`에서 지도만 불일치. `observer.snapshot → validate_snapshot → runner.run` 순서였다. 공식 고정 커밋 `94ff3b8af752bad2b9d464ad5105868906aa34c0`의 `ScenarioRunner._run_openscenario → OpenScenarioConfiguration._set_carla_town`은 현재 지도가 다를 때 `load_world(self.town)`을 호출한다. 그 후 `_load_and_run_scenario → _load_and_wait_for_world → _prepare_ego_vehicles`로 이어진다. 원인 분류는 **VALIDATION_ORDER_OR_FORMAT_ISSUE(검사 순서)**이며 관측 불일치 분류 MAP_MISMATCH와 구분한다.
+ 
+diff --git a/experiments/m3_crossing_yield/offline-demo.json b/experiments/m3_crossing_yield/offline-demo.json
+index 778d1a2..0c5638f 100644
+--- a/experiments/m3_crossing_yield/offline-demo.json
++++ b/experiments/m3_crossing_yield/offline-demo.json
+@@ -289,4 +289,4 @@
+       "actuation": false
+     }
+   ]
+-}
++}
+\ No newline at end of file
+diff --git a/scripts/invoke_m4_scenario_session.ps1 b/scripts/invoke_m4_scenario_session.ps1
+index 25b5c48..f306c5e 100644
+--- a/scripts/invoke_m4_scenario_session.ps1
++++ b/scripts/invoke_m4_scenario_session.ps1
+@@ -5,7 +5,7 @@ $ErrorActionPreference='Stop'
+ Set-StrictMode -Version Latest
+ $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+ $shell=(Get-Process -Id $PID).Path
+-$python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
++$python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
+ $peer='172.29.86.81';$hostAddress='172.29.80.1'
+ function New-Record([string]$Path,$Value) {
+  $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($Value|ConvertTo-Json -Depth 30))
+@@ -18,7 +18,7 @@ function Wsl-Path([string]$Path) {
+  return '/mnt/'+$Matches[1].ToLowerInvariant()+'/'+$Matches[2].Replace('\','/')
+ }
+ function Assert-Live3Approval($a) {
+- if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
++ if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+  $fixed=@{scope='PHASE_BRAKE_ONLY';phase_brake_profile=$a.phase_brake_profile;initial_map_profile='M4Town02';
+   max_server_starts=1;max_driving_attempts=0;max_positive_throttle_applications=0;normal_driving_authorized=$false;
+   saved_rgb_warmup_iterations=0;same_world_required=$true;weather_gate_required=$true;max_map_loads=0;
+@@ -29,6 +29,9 @@ function Assert-Live3Approval($a) {
+  }
+  if($a.phase_brake_profile -ceq 'conflict_stop_diagnostic_v1'){$fixed.scope='CONFLICT_STOP_DIAGNOSTIC';$fixed.normal_cycles=20}
+  if($a.phase_brake_profile -ceq 'moving_crossing_stop_v1'){$fixed.scope='MOVING_CROSSING_STOP';$fixed.normal_cycles=40}
++ if($a.phase_brake_profile -ceq 'intersection_crossing_stop_v1'){$fixed.scope='INTERSECTION_CROSSING_STOP';$fixed.normal_cycles=600}
++ if($a.phase_brake_profile -ceq 'intersection_ego_approach_yield_v1'){$fixed.scope='INTERSECTION_EGO_APPROACH_YIELD';$fixed.normal_cycles=600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=600;$fixed.normal_driving_authorized=$true}
++ $expectedSpeed=if($a.phase_brake_profile -ceq 'intersection_ego_approach_yield_v1'){2.16}else{10}
+  foreach($k in $fixed.Keys){
+   if($a.PSObject.Properties.Name -notcontains $k -or $null -eq $a.$k){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+   $v=$a.$k;$e=$fixed[$k];$type=if($e -is [int]){$v -is [int] -or $v -is [long]}else{$v.GetType() -eq $e.GetType()}
+@@ -37,7 +40,7 @@ function Assert-Live3Approval($a) {
+  if($a.approval_id -cnotmatch '^m4-live3-([0-9a-f]{32})$'){throw 'LIVE3_NEW_APPROVAL_REQUIRED'}
+  $token=$Matches[1]
+  if($a.run_id -cne ('m4sr-live3-'+$token) -or $a.session_id -cne $a.run_id -or
+-    $a.instruction_sha256 -cnotmatch '^[0-9a-f]{64}$' -or $a.requested_speed_kmh -ne 10){throw 'LIVE3_RUN_SESSION_BINDING'}
++    $a.instruction_sha256 -cnotmatch '^[0-9a-f]{64}$' -or $a.requested_speed_kmh -ne $expectedSpeed){throw 'LIVE3_RUN_SESSION_BINDING'}
+  $times=@{runtime_wall_s=600;cleanup_reserve_s=20;core_close_s=5;startup_s=8}
+  if(@($a.live3_lifetime.PSObject.Properties).Count -ne 4){throw 'LIVE3_LIFETIME'}
+  foreach($k in $times.Keys){if($a.live3_lifetime.$k -isnot [ValueType] -or $a.live3_lifetime.$k -is [bool] -or $a.live3_lifetime.$k -ne $times[$k]){throw 'LIVE3_LIFETIME'}}
+@@ -70,7 +73,7 @@ function Read-Approval {
+  param([switch]$BeforeDiagnostics)
+  if(-not $ApprovalPath){throw 'APPROVAL_PATH_REQUIRED'}
+  $a=Get-Content -LiteralPath $ApprovalPath -Raw|ConvertFrom-Json -DateKind String
+- $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'))
++ $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'))
+  if($BeforeDiagnostics -and (-not $live -or $a.diagnostics_ready -isnot [bool] -or $a.diagnostics_ready)){
+   throw 'LIVE3_PENDING_DIAGNOSTICS_REQUIRED'
+  }
+@@ -303,7 +306,7 @@ if(-not $Execute){
+  exit 0
+ }
+ $a=Read-Approval
+-$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')
++$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
+ if($live3 -and -not $ServerWorker){
+  . (Join-Path $root 'scripts/start_m1_town02.ps1')
+  $preflight=Get-M4LauncherPreflight $a.initial_map_profile
+diff --git a/scripts/m4_live3_delivery.py b/scripts/m4_live3_delivery.py
+index 180459e..287591b 100644
+--- a/scripts/m4_live3_delivery.py
++++ b/scripts/m4_live3_delivery.py
+@@ -51,7 +51,7 @@ def validate_bash(data):
+ def deliver_helpers(template_dir, bash_source, destination, old_run, new_run, *, profile=PROFILE):
+     """Simple copies are bytes; only three explicit generated files use UTF8/LF."""
+     source, destination = Path(template_dir), Path(destination)
+-    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
++    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
+         raise ValueError('DELIVERY_PROFILE_INVALID')
+     if not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', new_run) or new_run == old_run:
+         raise ValueError('NEW_RUN_REQUIRED')
+@@ -75,10 +75,14 @@ def deliver_helpers(template_dir, bash_source, destination, old_run, new_run, *,
+                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                     if text.count(marker)!=1:raise ValueError('DELIVERY_EXECUTION_SCOPE_MARKER')
+                     text=text.replace(marker,"DrivingBudget=1;Mode='REMOTE_FOLLOW_LIMITED'")
+-                if name=='run-once.ps1' and profile in ('conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
++                if name=='run-once.ps1' and profile=='intersection_ego_approach_yield_v1':
++                    marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
++                    if text.count(marker)!=1:raise ValueError('DELIVERY_MODE_MARKER')
++                    text=text.replace(marker,"DrivingBudget=1;Mode='INTERSECTION_EGO_APPROACH_YIELD'")
++                if name=='run-once.ps1' and profile in ('conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1'):
+                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                     if text.count(marker)!=1:raise ValueError('DELIVERY_EXECUTION_SCOPE_MARKER')
+-                    text=text.replace(marker,"DrivingBudget=0;Mode='"+("MOVING_CROSSING_STOP" if profile=="moving_crossing_stop_v1" else "CONFLICT_STOP_DIAGNOSTIC")+"'")
++                    text=text.replace(marker,"DrivingBudget=0;Mode='"+("INTERSECTION_CROSSING_STOP" if profile=="intersection_crossing_stop_v1" else "MOVING_CROSSING_STOP" if profile=="moving_crossing_stop_v1" else "CONFLICT_STOP_DIAGNOSTIC")+"'")
+             else:
+                 anchor = "try:\n    from autonomy.adapters.scenario_live3_process import environment\n"
+                 if text.count(anchor) != 1:
+@@ -137,7 +141,7 @@ def verify_delivery(folder):
+     run = approval.get('run_id', '')
+     if (not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', run) or manifest['run_id'] != run or
+             approval.get('session_id') != run or approval.get('approval_id') != run.replace('m4sr-', 'm4-') or
+-            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')):
++            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')):
+         raise ValueError('DELIVERY_APPROVAL_BINDING')
+     expected_generator = approval['source_manifest'].get('scripts/m4_live3_delivery.py')
+     if manifest['generator_sha256'] != expected_generator or digest(Path(__file__).read_bytes()) != expected_generator:
+diff --git a/scripts/m4_rpc_preparation.ps1 b/scripts/m4_rpc_preparation.ps1
+index 1988f78..9fb16b4 100644
+--- a/scripts/m4_rpc_preparation.ps1
++++ b/scripts/m4_rpc_preparation.ps1
+@@ -18,7 +18,7 @@ function Invoke-M4ReadOnlyRpcChild([string]$RunId,[string]$Root) {
+  $info.CreateNoWindow=$true;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
+  # GNU timeout owns this one read-only child; it never targets any other session.
+  $argv=@('-d','Ubuntu-22.04','--exec','/usr/bin/timeout','--signal=TERM','--kill-after=2s','12s',
+- '/home/USER/.venvs/m4-scenario-runner-0916/bin/python','-u','-B',$wslPath,'--run-id',$RunId,'--host','172.29.80.1','--port','2000')
++ '/home/USER/.venvs/m4-scenario-runner-0916/bin/python','-u','-B',$wslPath,'--run-id',$RunId,'--host','172.29.80.1','--port','2000')
+  foreach($arg in $argv){$info.ArgumentList.Add($arg)}
+  $p=[Diagnostics.Process]::new();$p.StartInfo=$info
+  if(-not $p.Start()){throw 'RPC_CHILD_START_FAILED'}
+diff --git a/scripts/m4_scenario_dds_bootstrap.bash b/scripts/m4_scenario_dds_bootstrap.bash
+index c07796f..eba10d3 100644
+--- a/scripts/m4_scenario_dds_bootstrap.bash
++++ b/scripts/m4_scenario_dds_bootstrap.bash
+@@ -10,7 +10,7 @@ readonly entry_python=$2 entry_script=$4 entry_root=$6 entry_output=$8
+ readonly entry_approval=${10} entry_session=${12} entry_setup=${14} entry_mode=${16}
+ if [[ $entry_mode == approved-live3 ]]; then
+     [[ $entry_session =~ ^m4sr-live3-[0-9a-f]{32}$ &&
+-       $entry_python == /home/USER/.venvs/m4-scenario-runner-0916/bin/python &&
++       $entry_python == /home/USER/.venvs/m4-scenario-runner-0916/bin/python &&
+        $entry_setup == /opt/ros/humble/setup.bash &&
+        $entry_script == "$entry_root/scripts/run_m4_scenario.py" &&
+        $entry_output == "$entry_root/results/m4/$entry_session" ]] || exit 64
+diff --git a/scripts/run_m4_scenario.py b/scripts/run_m4_scenario.py
+index 9a3900b..36efe8f 100644
+--- a/scripts/run_m4_scenario.py
++++ b/scripts/run_m4_scenario.py
+@@ -33,7 +33,7 @@ def main():
+         parser.error('--execute requires --approval, --output and --preparation-receipt from Windows supervisor')
+     from autonomy.adapters.scenario_runtime import approval_data,execute
+     approval=approval_data(args.approval)
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
+         from autonomy.adapters.scenario_live3_authority import validate,write_new
+         validate(approval,ROOT)
+         if Path.cwd()!=ROOT:raise ValueError('LIVE3_RUNTIME_CWD')
+diff --git a/scripts/run_m4_scenario_dds_environment.py b/scripts/run_m4_scenario_dds_environment.py
+index 5aebba8..4a8206d 100644
+--- a/scripts/run_m4_scenario_dds_environment.py
++++ b/scripts/run_m4_scenario_dds_environment.py
+@@ -72,7 +72,7 @@ def main():
+     packages=['ros-humble-rclpy','ros-humble-std-msgs','ros-humble-rmw-fastrtps-cpp','ros-humble-fastrtps']
+     p=subprocess.run(['dpkg-query','-W','-f=${Package}\t${Version}\n',*packages],capture_output=True,text=True,timeout=10)
+     env['packages']=dict(exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr)
+-    for name,python in [('system','/usr/bin/python3'),('sr_venv','/home/USER/.venvs/m4-scenario-runner-0916/bin/python')]:
++    for name,python in [('system','/usr/bin/python3'),('sr_venv','/home/USER/.venvs/m4-scenario-runner-0916/bin/python')]:
+         if not Path(python).is_file():env['interpreters'][name]=dict(status='NOT_FOUND',python=python);continue
+         command=[python,'-B',str(ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-33/phase2_probe.py')]
+         try:
+diff --git a/src/autonomy/adapters/scenario_actuation.py b/src/autonomy/adapters/scenario_actuation.py
+index 60e8e6f..36b14dc 100644
+--- a/src/autonomy/adapters/scenario_actuation.py
++++ b/src/autonomy/adapters/scenario_actuation.py
+@@ -65,7 +65,9 @@ class ScenarioActuation:
+         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+-        self.moving_crossing=phase_brake_profile=='moving_crossing_stop_v1'
++        self.approach_yield=phase_brake_profile=='intersection_ego_approach_yield_v1'
++        self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield
++        self.moving_crossing=phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+         self.phase_enabled=phase_brake_profile is not None
+         self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
+@@ -98,8 +100,11 @@ class ScenarioActuation:
+         self.last_final_gap=None;self._start_clock=None;self._gt_hint=0;self._sensor_hint=0
+         self.initial_gap_records=[];self.initial_preparation_checked=False
+         self.crossing_rows=[];self.crossing_config=None
++        self.approach_rows=[];self.approach_confirmed_frames=set();self.approach_stop_latch=None
+         if self.moving_crossing:
+             from .scenario_crossing_scene import load
++            if self.intersection:from ..scenario_intersection import load
++            if self.approach_yield:from ..scenario_approach import load
+             self.crossing_config=load(Path(__file__).resolve().parents[3])
+         self.preparation=preparation  # Mandatory in the live runner; optional for isolated actuator tests.
+         self.output=Path(output);self.output.mkdir(parents=True,exist_ok=True)
+@@ -183,7 +188,11 @@ class ScenarioActuation:
+         # Reuse the existing same-snapshot bumper support-plane implementation.
+         gap=M3DetectorAdapter.gap_gt_record(SimpleNamespace(_vehicle=self.ego,lead=self.lead),ego,lead)
+         road_map=self.world.get_map();margins=[];body_lanes=[]
+-        for vertex in self.ego.bounding_box.get_world_vertices(transform):
++        if self.intersection:
++            from .scenario_intersection_scene import body
++            eb=body(self.ego,ego,self.crossing_config['ego_route'])
++            margins=[eb['margin_m']];body_lanes=[eb['route_lane']]
++        for vertex in (() if self.intersection else self.ego.bounding_box.get_world_vertices(transform)):
+             wp=road_map.get_waypoint(vertex,project_to_road=True,lane_type=self.api.LaneType.Driving)
+             if wp is None or wp.is_junction or (wp.road_id,wp.lane_id)!=(12,-1):
+                 margins.append(-999.);body_lanes.append(None);continue
+@@ -198,6 +207,10 @@ class ScenarioActuation:
+         traffic={'other_vehicles':[a.id for a in actors.filter('vehicle.*') if a.id not in (self.ego_id,self.lead_id)],
+                  'walkers':[a.id for a in actors.filter('walker.*')],
+                  'relevant_signal':bool(self.ego.is_at_traffic_light())}
++        if self.intersection and traffic['relevant_signal']:
++            light=self.ego.get_traffic_light()
++            known=self.world.get_traffic_light_from_opendrive_id(self.crossing_config['ego_signal_opendrive_id'])
++            traffic['expected_stationary_ego_signal']=(light is not None and known is not None and light.id==known.id and (truth.speed_mps<=.2 or self.approach_yield))
+         response=None
+         if self.last_application and clock.frame>self.last_application['clock']['frame']:
+             response={'observed_frame':clock.frame,'prior_application_frame':self.last_application['clock']['frame'],
+@@ -211,13 +224,20 @@ class ScenarioActuation:
+         preparation_geometry={}
+         crossing_motion=None
+         if self.moving_crossing:
+-            from .scenario_crossing_scene import target_inside_road,motion_record
+-            inside=target_inside_road(self.lead,lead,road_map,self.api,self.crossing_config)
+-            crossing_motion=motion_record(clock,gap,inside)
++            if self.intersection:
++                from .scenario_intersection_scene import record
++                if self.approach_yield:from .scenario_approach_scene import record
++                crossing_motion=record(clock,self.world,self.ego,self.lead,ego,lead,self.crossing_config)
++            else:
++                from .scenario_crossing_scene import target_inside_road,motion_record
++                inside=target_inside_road(self.lead,lead,road_map,self.api,self.crossing_config)
++                crossing_motion=motion_record(clock,gap,inside)
+             # Settling remains checked by ActorPreparation's unchanged 2s/1s gates.
+             if not self.preparation or self.preparation.ready:self.crossing_rows.append(crossing_motion)
+         if self.preparation and not self.preparation.ready:
+             for prefix,actor,state in (('ego',self.ego,ego),('lead',self.lead,lead)):
++                if self.intersection:
++                    preparation_geometry[prefix]=crossing_motion['ego' if prefix=='ego' else 'npc']['valid'];continue
+                 if prefix=='lead' and self.moving_crossing:
+                     preparation_geometry[prefix]=crossing_motion['target_inside_road'];continue
+                 inside=True
+@@ -246,6 +266,18 @@ class ScenarioActuation:
+         return ego,lead
+ 
+     def _check_initial_gap(self,clock,gap,phase):
++        if self.intersection:
++            from .scenario_intersection_scene import record
++            if self.approach_yield:from .scenario_approach_scene import record
++            e,n=self._same_frame_actors(clock)
++            row=record(clock,self.world,self.ego,self.lead,e,n,self.crossing_config)
++            passed=(row['ego']['valid'] and row['npc']['valid'] and row['stage']=='APPROACH'
++                    and row['footprint_gap_m']>=self.crossing_config['minimum_footprint_gap_m'])
++            proof={'event':'INTERSECTION_INITIAL_PLACEMENT','phase':phase,'clock':asdict(clock),'passed':passed,'geometry':row,
++                   'role':'PLACEMENT_AND_SAFETY_ONLY_NOT_CORE_INPUT'}
++            self.initial_gap_records.append(proof);self._record(proof)
++            if not passed:raise RuntimeError('INTERSECTION_INITIAL_PLACEMENT_INVALID')
++            return
+         actual=gap['longitudinal_gt_gap_m']
+         passed=(finite(actual) and self.criteria.initial_gap_min_m<=actual<=self.criteria.initial_gap_max_m)
+         record={'event':'INITIAL_GAP_CHECK','phase':phase,'clock':asdict(clock),
+@@ -261,13 +293,18 @@ class ScenarioActuation:
+         if gt['collisions']:reasons.append('COLLISION_OR_COLLISION_CALLBACK_ERROR')
+         if (sample['lane_margin_m']<0 or abs(sample['cross_track_m'])>1
+                 or not -.5<=sample['progress_m']<=self.route.length+1):reasons.append('BODY_OR_ROUTE_VIOLATION')
+-        if traffic['other_vehicles'] or traffic['walkers'] or traffic['relevant_signal']:
++        if traffic['other_vehicles'] or traffic['walkers'] or (traffic['relevant_signal'] and
++                not (self.intersection and traffic.get('expected_stationary_ego_signal') is True)):
+             reasons.append('UNEXPECTED_TRAFFIC_OR_SIGNAL')
+-        if gap['longitudinal_gt_gap_m']<self.criteria.minimum_safe_gap_m:
++        if not self.intersection and gap['longitudinal_gt_gap_m']<self.criteria.minimum_safe_gap_m:
+             reasons.append('APPROVED_GT_MINIMUM_GAP_GUARD')
++        if self.intersection and gt['crossing_motion']['footprint_gap_m']<self.criteria.minimum_safe_gap_m:
++            reasons.append('APPROVED_GT_FOOTPRINT_MINIMUM_GAP_GUARD')
+         if not settling and not self.moving_crossing and gap['lead_gt_speed_mps']>.2:reasons.append('STATIONARY_LEAD_MOVED')
+         if self.moving_crossing and not settling:
+             from .scenario_crossing_scene import safety_errors
++            if self.intersection:from .scenario_intersection_scene import safety_errors
++            if self.approach_yield:from .scenario_approach_scene import safety_errors
+             reasons.extend(safety_errors(gt['crossing_motion'],self.crossing_config))
+         if self.remote_follow and gap['ego_gt_speed_mps']>10/3.6:
+             reasons.append('REMOTE_FOLLOW_GT_SPEED_LIMIT_10_KMH')
+@@ -278,6 +315,8 @@ class ScenarioActuation:
+ 
+     def crossing_motion_summary(self):
+         from .scenario_crossing_scene import summary
++        if self.intersection:from .scenario_intersection_scene import summary
++        if self.approach_yield:from .scenario_approach_scene import summary
+         return summary(self.crossing_rows,self.crossing_config)
+ 
+     def _sensor_lead_valid(self,estimate,selection,clock,detail):
+@@ -313,7 +352,7 @@ class ScenarioActuation:
+             and 'lead_gap_limit' in (detail.get('target') or {}).get('reasons',()))
+ 
+     def _apply(self,command,clock,reason):
+-        if self.conflict_stop and (command.throttle,command.brake,command.steer)!=(0.,1.,0.):
++        if self.conflict_stop and not self.approach_yield and (command.throttle,command.brake,command.steer)!=(0.,1.,0.):
+             raise RuntimeError('CONFLICT_STOP_POSITIVE_OR_NONSTOP_PROPOSAL')
+         # Diagnostic-only final hardware/API boundary, including emergency calls.
+         if self.brake_only:
+@@ -386,7 +425,9 @@ class ScenarioActuation:
+                 'expected':expected,'actual':actual,'flags':flags,'gear':control.gear,
+                 'reason':pending['reason'],'matched':True}
+             self._record(confirmed)
+-            if pending['reason'].startswith('NORMAL_SENSOR_'):self.normal_confirmations+=1
++            if pending['reason'].startswith('NORMAL_SENSOR_'):
++                self.normal_confirmations+=1
++                if self.approach_yield:self.approach_confirmed_frames.add(sent['frame'])
+             if pending['reason'].startswith('PHASE_DIAGNOSTIC:'):self.diagnostic_confirmations+=1
+             if self.pending_sample is not None:self.evaluation.observe(self.pending_sample)
+             self.pending_sample=None;self.pending_control=None;self.confirmed_control=confirmed
+@@ -431,9 +472,10 @@ class ScenarioActuation:
+         return None
+ 
+     def _moving_stop_valid(self,estimate,selection,clock,detail,conflicts):
+-        from ..ros2_contract import ScenarioMovingRequest,_scenario_request
++        from ..ros2_contract import ScenarioMovingRequest,ScenarioApproachRequest,_scenario_request
+         try:
+-            _scenario_request(ScenarioMovingRequest(self.phase_contract.binding,'actuation-check',clock,estimate,selection,conflicts))
++            cls=ScenarioApproachRequest if self.approach_yield else ScenarioMovingRequest
++            _scenario_request(cls(self.phase_contract.binding,'actuation-check',clock,estimate,selection,conflicts))
+         except (ValueError,TypeError,AttributeError):return False
+         return (detail.get('state')=='RUNNING' and detail.get('observation_status')=='VALID_CONFLICT_STOP'
+             and detail.get('observation')==(asdict(selection.observation) if selection is not None else None)
+@@ -487,7 +529,10 @@ class ScenarioActuation:
+                 self.supervisor_interventions.append({'clock':asdict(clock),'reasons':reasons})
+                 self.abort_reason=self.abort_reason or 'GT_SUPERVISOR:'+','.join(reasons)
+             if (self.remote_follow or self.conflict_stop) and self.abort_reason:raise RuntimeError(self.abort_reason)
+-            if self.conflict_stop and ready:
++            if self.approach_yield and ready:
++                from .scenario_approach_scene import check_proposal
++                check_proposal(self,proposal,estimate,detail,gt)
++            if self.conflict_stop and not self.approach_yield and ready:
+                 c=detail.get('conflict_constraint',{})
+                 if (c.get('status') not in ('RISK','UNKNOWN') or not detail['target']['stop_required']
+                         or detail['target']['speed_mps']!=0 or (proposal.throttle,proposal.brake,proposal.steer)!=(0.,1.,0.)):
+@@ -507,6 +552,13 @@ class ScenarioActuation:
+             applied=self._apply(final,clock,reason)
+             normal=ready and valid_control and not self.abort_reason
+             if normal:self.started=True
++            if normal and self.approach_yield:
++                c=detail['conflict_constraint']
++                self.approach_rows.append(dict(frame=clock.frame,timestamp_s=clock.timestamp_s,
++                    sensor_speed_mps=estimate.ego.speed_mps,gt_speed_mps=truth.speed_mps,
++                    gt_progress_m=gt['sample']['progress_m'],throttle=proposal.throttle,brake=proposal.brake,
++                    reason=c['reason'],stop_latch=c['approach']['stop_latch'],
++                    fresh_risk=c['status']=='RISK' and c['new_measurement'] and not c['reused']))
+             evaluation_sample=None
+             if self.started and not self.phase_brake_only and not self.conflict_stop:
+                 ego=estimate.ego if type(estimate) is EgoEstimate else None
+diff --git a/src/autonomy/adapters/scenario_backend.py b/src/autonomy/adapters/scenario_backend.py
+index 32a7499..ea104af 100644
+--- a/src/autonomy/adapters/scenario_backend.py
++++ b/src/autonomy/adapters/scenario_backend.py
+@@ -222,8 +222,11 @@ Serialized single-owner handle() calls are required. No actuator handle is held.
+             request = decode_scenario_request(wire, self.binding)
+             if self.guard is not None:admission = self.guard.admission(request, self.step_counts)
+             self.sequence.claim(request)  # Before ANY controller state mutation.
+-            from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest
+-            options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest) else {}
++            from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest
++            from ..scenario_approach import ApproachConstraint
++            if (type(request) is ScenarioApproachRequest)!=(type(self.core.conflict_constraint) is ApproachConstraint):
++                raise ValueError('APPROACH_CORE_SCOPE_MISMATCH')
++            options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest) else {}
+             if admission is None:
+                 self.step_counts[request.request_id] = 1
+                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
+diff --git a/src/autonomy/adapters/scenario_bridge.py b/src/autonomy/adapters/scenario_bridge.py
+index e70d663..c438a0a 100644
+--- a/src/autonomy/adapters/scenario_bridge.py
++++ b/src/autonomy/adapters/scenario_bridge.py
+@@ -19,7 +19,7 @@ from ..route import Route
+ from ..types import EgoState, Point, Source, finite
+ 
+ 
+-def load_stationary_lead_layout(project_root):
++def load_stationary_lead_layout(project_root,profile=None):
+     """Validated geometry/config only; no Controller created on the SR peer."""
+     root = Path(project_root)
+     config = json.loads((root / 'config/scenarios/m4_town02_stationary_lead.json').read_bytes())
+@@ -32,6 +32,12 @@ def load_stationary_lead_layout(project_root):
+             or config['owners']['sensors'] != 'project_sensor_adapter'
+             or config['dt_s'] != .05 or config['route_file'] != 'config/m1_route.json'):
+         raise ValueError('Unsupported scenario contract')
++    if profile=='intersection_crossing_stop_v1':
++        from ..scenario_intersection import layout
++        config=layout(root,config)
++    if profile=='intersection_ego_approach_yield_v1':
++        from ..scenario_approach import layout
++        config=layout(root,config)
+     route_bytes = (root / config['route_file']).read_bytes()
+     if hashlib.sha256(route_bytes).hexdigest() != config['route_sha256']:
+         raise ValueError('Route source changed')
+@@ -40,9 +46,9 @@ def load_stationary_lead_layout(project_root):
+     return config,route
+ 
+ 
+-def load_stationary_lead_bridge(project_root, *, requested_speed_mps=None, conflict_config=None):
++def load_stationary_lead_bridge(project_root, *, requested_speed_mps=None, conflict_config=None, profile=None):
+     """Load the one approved offline scenario. Actor/GT setup stays outside core."""
+-    config,route=load_stationary_lead_layout(project_root)
++    config,route=load_stationary_lead_layout(project_root,profile)
+     return ScenarioCoreBridge(route, wheelbase_m=config['wheelbase_m'],
+                               max_steer_rad=config['max_steer_rad'],
+                               requested_speed_mps=requested_speed_mps,conflict_config=conflict_config)
+@@ -89,7 +95,9 @@ class ScenarioCoreBridge:
+         self._disposals = []
+         self.cleanup_errors = []
+         from ..scenario_conflict import ConflictStopConstraint
+-        self.conflict_constraint=ConflictStopConstraint(conflict_config) if conflict_config is not None else None
++        from ..scenario_approach import ApproachConstraint
++        cls=ApproachConstraint if conflict_config and 'approach' in conflict_config else ConflictStopConstraint
++        self.conflict_constraint=cls(conflict_config) if conflict_config is not None else None
+ 
+     def register_sensor_cleanup(self, sensor_identity, dispose):
+         if self.state not in ('CREATED', 'RUNNING'):
+@@ -134,7 +142,9 @@ class ScenarioCoreBridge:
+         try:
+             if (self.conflict_constraint is None)!=(conflicts is None):
+                 raise ValueError('CONFLICT_FEATURE_SELECTION')
+-            constraint=self.conflict_constraint.bind(conflicts,clock) if self.conflict_constraint else None
++            from ..scenario_approach import ApproachConstraint
++            constraint=(self.conflict_constraint.bind_approach(conflicts,clock,estimate) if type(self.conflict_constraint) is ApproachConstraint
++                else self.conflict_constraint.bind(conflicts,clock) if self.conflict_constraint else None)
+             stop_only=None
+             if self.conflict_constraint and self.conflict_constraint.continuity is not None:
+                 from ..scenario_continuity import validate_stop_inputs
+diff --git a/src/autonomy/adapters/scenario_crossing_scene.py b/src/autonomy/adapters/scenario_crossing_scene.py
+index 79eb920..81df542 100644
+--- a/src/autonomy/adapters/scenario_crossing_scene.py
++++ b/src/autonomy/adapters/scenario_crossing_scene.py
+@@ -11,6 +11,7 @@ from pathlib import Path
+ import xml.etree.ElementTree as ET
+ 
+ CONFIG='config/scenarios/m4_moving_crossing.json'
++TARGET_CONTROLLER='srunner.scenariomanager.actorcontrols.vehicle_longitudinal_control'
+ 
+ 
+ def load(root):
+@@ -33,7 +34,20 @@ def configure_xosc(tree,root):
+     pose=private.find('.//WorldPosition')
+     for key,field in (('x','carla_x_m'),('y','carla_y_m'),('h','carla_yaw_rad')):pose.set(key,str(c[field]))
+     if private.find('.//AbsoluteTargetSpeed').get('value')!='0':raise ValueError('TARGET_MUST_START_STOPPED')
++    # Default NpcVehicleControl creates a road-following LocalPlanner, which is
++    # not this perpendicular, straight crossing. SR owns this explicit official
++    # longitudinal controller; project perception/control never drives target.
++    if private.find('.//ControllerAction') is not None:raise ValueError('DUPLICATE_TARGET_CONTROLLER')
++    controller_action=ET.SubElement(ET.SubElement(private,'PrivateAction'),'ControllerAction')
++    controller=ET.SubElement(ET.SubElement(controller_action,'AssignControllerAction'),
++                             'Controller',name='CrossingStraightControl')
++    ET.SubElement(ET.SubElement(controller,'Properties'),'Property',name='module',value=TARGET_CONTROLLER)
++    overrides=ET.SubElement(controller_action,'OverrideControllerValueAction')
++    for name,field in (('Throttle','value'),('Brake','value'),('Clutch','value'),
++                       ('ParkingBrake','value'),('SteeringWheel','value'),('Gear','number')):
++        ET.SubElement(overrides,name,**{field:'0','active':'false'})
+     event=tree.find('.//Story/Act/ManeuverGroup/Maneuver/Event')
++    event.set('name','CrossingMotion');event.find('Action').set('name','CrossingSpeed1mps')
+     action=event.find('.//SpeedAction')
+     action.find('SpeedActionDynamics').set('value','10000')
+     action.find('SpeedActionTarget/AbsoluteTargetSpeed').set('value',str(c['target_speed_mps']))
+@@ -85,7 +99,47 @@ def summary(rows,c):
+     distinct={r['frame']:r for r in rows};ordered=[distinct[k] for k in sorted(distinct)]
+     displacement=math.dist(ordered[0]['target_xyz_m'][:2],ordered[-1]['target_xyz_m'][:2]) if ordered else 0.
+     maximum=max((r['target_speed_mps'] for r in ordered),default=0.)
++    first_motion=next((r for r in ordered if math.dist(ordered[0]['target_xyz_m'][:2],r['target_xyz_m'][:2])
++                       >=c['minimum_evaluation_displacement_m']),None) if ordered else None
+     return dict(status='PASS' if len(ordered)>=3 and displacement>=c['minimum_evaluation_displacement_m']
+         and maximum>0 and all(not safety_errors(r,c) for r in ordered) else 'NOT_PASSED',
+         samples=ordered,displacement_m=displacement,max_target_speed_mps=maximum,
++        first_motion_frame=first_motion['frame'] if first_motion else None,
++        first_motion_timestamp_s=first_motion['timestamp_s'] if first_motion else None,
+         role='INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY')
++
++
++def record_sr_motion(runner,provider,trees):
++    """Read actual SR tree/controller after its tick; no tick or command writer.
++
++    Only environment/evaluation evidence. Never sent to sensor packets or DDS.
++    """
++    world=runner.world;snapshot=world.get_snapshot()
++    registry=getattr(trees.blackboard.Blackboard(),'ActorsWithController',{})
++    targets=[a for a in runner.manager.other_actors if a.attributes.get('role_name')=='lead']
++    if len(targets)!=1:raise RuntimeError('CROSSING_TARGET_OWNER_NOT_UNIQUE')
++    actor=targets[0];wrapper=registry.get(actor.id);control=getattr(wrapper,'control_instance',None)
++    if control is not None and (type(control).__module__!=TARGET_CONTROLLER
++                              or getattr(control,'_actor',None).id!=actor.id):
++        raise RuntimeError('CROSSING_TARGET_CONTROLLER_OWNER_MISMATCH')
++    nodes=[]
++    for node in runner.manager.scenario_tree.iterate():
++        kind=type(node).__name__
++        if kind in ('CheckParameter','ChangeActorTargetSpeed','UpdateAllActorControls') or 'Crossing' in node.name:
++            target=getattr(node,'_actor',None)
++            nodes.append(dict(name=node.name,kind=kind,status=str(node.status),
++                actor_id=getattr(target,'id',None),parameter=getattr(node,'_parameter_ref',None),
++                target_speed_mps=getattr(node,'_target_speed',None),action_start_s=getattr(node,'_start_time',None)))
++    applied=actor.get_control();state=snapshot.find(actor.id)
++    velocity=state.get_velocity() if state else actor.get_velocity()
++    runner.lifecycle.record('SR_CROSSING_AFTER_TREE','OBSERVED',frame=snapshot.frame,
++        simulation_time_s=snapshot.timestamp.elapsed_seconds,world_id=world.id,actor_id=actor.id,
++        registry_owner=type(wrapper).__name__ if wrapper else None,
++        controller_module=type(control).__module__ if control else None,
++        target_speed_mps=getattr(control,'_target_speed',None),
++        last_speed_action_s=wrapper.get_last_longitudinal_command() if wrapper else None,
++        release_value=provider.get_osc_global_param_value('projectCrossingMove'),nodes=nodes,
++        actual_target_control={k:getattr(applied,k) for k in
++            ('throttle','brake','steer','hand_brake','reverse','manual_gear_shift','gear')},
++        velocity_world_mps=[velocity.x,velocity.y,velocity.z],
++        role='SR_ENVIRONMENT_ACTION_AND_INDEPENDENT_EVALUATION_ONLY')
+diff --git a/src/autonomy/adapters/scenario_dds.py b/src/autonomy/adapters/scenario_dds.py
+index 59dff8a..8fce32b 100644
+--- a/src/autonomy/adapters/scenario_dds.py
++++ b/src/autonomy/adapters/scenario_dds.py
+@@ -388,7 +388,8 @@ process hooks are supplied by the future approved test supervisor.
+             request=ScenarioRequest(self.binding,'request-'+str(self.serial),clock,estimate,selection)
+             if conflicts is not None:
+                 from ..ros2_contract import with_conflicts
+-                request=with_conflicts(request,conflicts)
++                request=with_conflicts(request,conflicts,approach=getattr(self.guard,'phase_live_authority',None) is not None and
++                    self.guard.phase_live_authority.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1')
+             self.io.record('request_created',request_id=request.request_id,frame=clock.frame)
+             wire=self.tracker.submit(request)
+             # Include codec/queue time, not only time after publication begins.
+diff --git a/src/autonomy/adapters/scenario_detector_process.py b/src/autonomy/adapters/scenario_detector_process.py
+index 3efccc2..2f63e4f 100644
+--- a/src/autonomy/adapters/scenario_detector_process.py
++++ b/src/autonomy/adapters/scenario_detector_process.py
+@@ -88,8 +88,8 @@ class ScenarioDetectorProcess:
+     metadata = METADATA
+ 
+     def __init__(self, project_root, session_id, output_dir, *,
+-                 python_executable='/home/USER/.venvs/m3-perception-rfdetr/bin/python',
+-                 weights='/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth',
++                 python_executable='/home/USER/.venvs/m3-perception-rfdetr/bin/python',
++                 weights='/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth',
+                  startup_timeout_s=90., response_timeout_s=2.):
+         if (not isinstance(session_id, str) or not session_id.strip()
+                 or not 0 < startup_timeout_s <= 180 or not 0 < response_timeout_s <= 10):
+diff --git a/src/autonomy/adapters/scenario_diagnostic.py b/src/autonomy/adapters/scenario_diagnostic.py
+index c14092d..743111d 100644
+--- a/src/autonomy/adapters/scenario_diagnostic.py
++++ b/src/autonomy/adapters/scenario_diagnostic.py
+@@ -44,7 +44,7 @@ def require_offline_profile(profile,world,phase):
+ 
+ def reject_actual_diagnostic(approval):
+     """Called before imports/actors/processes; a saved test receipt cannot open it."""
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
+         from .scenario_live3_authority import validate
+         try:validate(approval)
+         except ValueError as exc:raise ValueError('PHASE_BRAKE_ONLY_ACTUAL_DISABLED:'+str(exc)) from exc
+diff --git a/src/autonomy/adapters/scenario_live3_authority.py b/src/autonomy/adapters/scenario_live3_authority.py
+index abf7a1a..b69c180 100644
+--- a/src/autonomy/adapters/scenario_live3_authority.py
++++ b/src/autonomy/adapters/scenario_live3_authority.py
+@@ -15,7 +15,9 @@ REMOTE_FOLLOW_SCOPE='REMOTE_FOLLOW_LIMITED'
+ from ..scenario_conflict import PROFILE as CONFLICT_PROFILE, SCOPE as CONFLICT_SCOPE
+ FUNCTIONAL_PROFILES=(FUNCTIONAL_PROFILE,FUNCTIONAL_V2_PROFILE)
+ from ..scenario_continuity import PROFILE as MOVING_PROFILE,SCOPE as MOVING_SCOPE
+-STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE)
++from ..scenario_intersection import PROFILE as INTERSECTION_PROFILE,SCOPE as INTERSECTION_SCOPE
++from ..scenario_approach import PROFILE as APPROACH_PROFILE,SCOPE as APPROACH_SCOPE,REQUESTED_KMH
++STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE,INTERSECTION_PROFILE,APPROACH_PROFILE)
+ LIVE_PROFILES=(PROFILE,*STARTUP_PROFILES)
+ LIFETIME={'runtime_wall_s':600,'cleanup_reserve_s':20,'core_close_s':5,'startup_s':8}
+ SCOPE={'scope':'PHASE_BRAKE_ONLY','phase_brake_profile':PROFILE,'initial_map_profile':'M4Town02',
+@@ -35,6 +37,9 @@ def scope_for(profile):
+             max_positive_throttle_applications=361,normal_driving_authorized=True,normal_cycles=361)
+     if profile==CONFLICT_PROFILE:scope.update(scope=CONFLICT_SCOPE,normal_cycles=20)
+     if profile==MOVING_PROFILE:scope.update(scope=MOVING_SCOPE,normal_cycles=40)
++    if profile==INTERSECTION_PROFILE:scope.update(scope=INTERSECTION_SCOPE,normal_cycles=600)
++    if profile==APPROACH_PROFILE:scope.update(scope=APPROACH_SCOPE,normal_cycles=600,max_driving_attempts=1,
++        max_positive_throttle_applications=600,normal_driving_authorized=True)
+     return scope
+ 
+ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+@@ -75,7 +80,7 @@ def validate(approval,root=None):
+         raise ValueError('LIVE3_FRESH_RUN_SESSION_REQUIRED')
+     if (approval.get('execution_authorized') is not True or
+             not re.fullmatch('[0-9a-f]{64}',approval.get('instruction_sha256','')) or
+-            approval.get('live3_lifetime')!=LIFETIME or approval.get('requested_speed_kmh')!=10 or
++            approval.get('live3_lifetime')!=LIFETIME or approval.get('requested_speed_kmh')!=(REQUESTED_KMH if approval['phase_brake_profile']==APPROACH_PROFILE else 10) or
+             approval.get('criteria')!=CRITERIA):
+         raise ValueError('LIVE3_EXPLICIT_AUTHORITY_OR_LIFETIME_REQUIRED')
+     if root is not None:verify_sources(root,approval.get('source_manifest'))
+@@ -245,11 +250,13 @@ def finalize_live3(runtime,supervisor):
+     terminal=runtime.get('live3_termination') or {};after=supervisor.get('after') or {}
+     sensor_worker=runtime.get('worker_cleanup') or {};core=c.get('core') or {}
+     counts={'request-1':1,'request-2':1,'request-3':1}
+-    moving=runtime.get('scope')==MOVING_SCOPE
+-    conflict=runtime.get('scope') in (CONFLICT_SCOPE,MOVING_SCOPE)
++    approach=runtime.get('scope')==APPROACH_SCOPE
++    intersection=runtime.get('scope') in (INTERSECTION_SCOPE,APPROACH_SCOPE)
++    moving=runtime.get('scope') in (MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE)
++    conflict=runtime.get('scope') in (CONFLICT_SCOPE,MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE)
+     if conflict:
+         n=runtime.get('diagnostic_requests',0)
+-        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 3<=n<=(40 if moving else 20) else {}
++        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 3<=n<=(600 if intersection else 40 if moving else 20) else {}
+     checks=dict(runtime_complete=runtime.get('status')=='RUNTIME_COMPLETED_PENDING_EXTERNAL_CLEANUP' and runtime.get('errors')==[],
+         diagnostic_only=runtime.get('actual_driving')=='NOT_RUN' and runtime.get('ros2_in_control_path') is True,
+         terminal=terminal.get('status')==('CONFLICT_STOP_COMPLETE' if conflict else 'DIAGNOSTIC_COMPLETE') and terminal.get('brake_confirmed') is True,
+@@ -270,6 +277,9 @@ def finalize_live3(runtime,supervisor):
+             supervisor.get('server_identity_matched') is True and supervisor.get('forced_termination') is False,
+         supervisor=supervisor.get('errors')==[],resources=after.get('processes')==[] and after.get('ports')==[])
+     if conflict:
++        if approach:
++            del checks['diagnostic_only']
++            checks['approved_motion_scope']=runtime.get('actual_driving')=='EXERCISED' and runtime.get('ros2_in_control_path') is True
+         rows=list(terminal.get('confirmed_constraints',{}).values())
+         risk=[r for r in rows if r.get('status')=='RISK' and r.get('new_measurement') is True and r.get('reused') is False]
+         checks['three_new_risk_frames']=len({r['measurement_frame'] for r in risk})>=3
+@@ -277,12 +287,17 @@ def finalize_live3(runtime,supervisor):
+         checks['all_remote_targets_stop']=len(rows)==len(counts) and all(
+             r.get('constrained_target',{}).get('stop_required') is True and
+             r.get('constrained_target',{}).get('speed_mps')==0 for r in rows)
++        if approach:
++            del checks['all_remote_targets_stop']
++            checks['ego_moving_risk_stop']=runtime.get('ego_approach',{}).get('status')=='PASS'
++            checks['all_risk_targets_stop']=bool(risk) and all(r.get('reason')=='CONFLICT_RISK_STOP' and
++                r.get('constrained_target',{}).get('speed_mps')==0 and r.get('constrained_target',{}).get('stop_required') is True for r in risk)
+         if moving:
+             from ..scenario_continuity import verified_risk_links
+             checks['tentative_links']=len(verified_risk_links(rows))>=2
+             checks['actual_target_motion']=runtime.get('crossing_motion',{}).get('status')=='PASS'
+         checks['project_sensors_clean']=(runtime.get('diagnostic_cleanup') or {}).get('sensors',{}).get('errors')==[]
+     return dict(run_id=runtime['run_id'],status='PASS' if all(v is True for v in checks.values()) else 'NOT_PASSED',
+-        checks=checks,scope=('MOVING_CROSSING_STOP; tentative surface links only, no clearance or M4 completion' if moving else 'CONFLICT_STOP_DIAGNOSTIC; NOT clearance, moving avoidance or M4 completion' if conflict
++        checks=checks,scope=('BOUNDED_EGO_APPROACH_RISK_STOP; no restart, clearance or M4 completion' if approach else 'MOVING_CROSSING_STOP; tentative surface links only, no clearance or M4 completion' if moving else 'CONFLICT_STOP_DIAGNOSTIC; NOT clearance, moving avoidance or M4 completion' if conflict
+                             else 'LIVE3_BRAKE_ONLY; NOT FOLLOW or M4 completion'),ros2_in_control_path=True,
+         windows_restore='SEPARATE_READBACK_REQUIRED',wsl_restore='SEPARATE_FINAL_STATE_REQUIRED')
+diff --git a/src/autonomy/adapters/scenario_live3_process.py b/src/autonomy/adapters/scenario_live3_process.py
+index 440c6ab..f5adad8 100644
+--- a/src/autonomy/adapters/scenario_live3_process.py
++++ b/src/autonomy/adapters/scenario_live3_process.py
+@@ -10,7 +10,7 @@ from .scenario_ros2_node import _assemble_phase_services
+ 
+ 
+ def environment(root,role):
+-    expected='/usr/bin/python3' if role=='core' else '/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
++    expected='/usr/bin/python3' if role=='core' else '/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
+     if (sys.platform!='linux' or os.environ.get('WSL_DISTRO_NAME')!='Ubuntu-22.04' or
+             sys.executable!=expected or Path.cwd()!=Path(root).resolve() or os.environ.get('ROS_DISTRO')!='humble'):
+         raise RuntimeError('LIVE3_PYTHON_CWD_OR_HUMBLE_ENVIRONMENT')
+@@ -61,7 +61,7 @@ def assemble_live_child(root,authority,*,worker=None,context=None,_test_api=None
+     if role=='peer' and (worker is None or worker.session_id!=binding.session_id):raise ValueError('LIVE3_WORKER_BINDING')
+     guard=PhaseGuard(authority.lease.clock,live_authority=authority)
+     guard.bind_session_deadline(authority.lease.normal_until)
+-    return _assemble_phase_services(root,binding,role,guard,requested_speed_mps=10/3.6,
++    return _assemble_phase_services(root,binding,role,guard,requested_speed_mps=authority.approval['requested_speed_kmh']/3.6,
+         worker=worker,context=context,_test_api=_test_api)
+ 
+ 
+diff --git a/src/autonomy/adapters/scenario_live3_runtime.py b/src/autonomy/adapters/scenario_live3_runtime.py
+index 2f2bc7f..43ac506 100644
+--- a/src/autonomy/adapters/scenario_live3_runtime.py
++++ b/src/autonomy/adapters/scenario_live3_runtime.py
+@@ -201,7 +201,7 @@ class ActualLive3Runtime(Live3PhaseRuntime):
+     def bind(self,session_id,world,ego,*,requested_speed_mps):
+         if self.used:raise RuntimeError('PHASE_RUNTIME_ALREADY_BOUND')
+         self.used=True;self.verify_sources()
+-        if session_id!=self.run_id or requested_speed_mps!=10/3.6:raise ValueError('LIVE3_RUNTIME_REQUEST')
++        if session_id!=self.run_id or requested_speed_mps!=self.owner.approval['requested_speed_kmh']/3.6:raise ValueError('LIVE3_RUNTIME_REQUEST')
+         files={name:self.source_manifest[name] for name in
+             core_files(self.profile)}
+         digest=hashlib.sha256(json.dumps(dict(files=files,requested_speed_mps=requested_speed_mps),
+diff --git a/src/autonomy/adapters/scenario_phase.py b/src/autonomy/adapters/scenario_phase.py
+index 4b19c76..8e8a2f7 100644
+--- a/src/autonomy/adapters/scenario_phase.py
++++ b/src/autonomy/adapters/scenario_phase.py
+@@ -672,8 +672,8 @@ class PhaseContract:
+                         matched or self.guard.cycle_budget_s!=.2 or self.epoch>361 or command!=self.command):
+                     raise RuntimeError('REMOTE_FOLLOW_APPLY_PERMIT')
+                 if getattr(self.boundary,'conflict_stop',False) and (
+-                        matched or self.guard.cycle_budget_s!=.2 or self.epoch>(40 if getattr(self.boundary,'moving_crossing',False) else 20) or
+-                        command!=self.command or (command.throttle,command.brake,command.steer)!=(0.,1.,0.)):
++                        matched or self.guard.cycle_budget_s!=.2 or self.epoch>(600 if getattr(self.boundary,'intersection',False) else 40 if getattr(self.boundary,'moving_crossing',False) else 20) or
++                        command!=self.command or (not getattr(self.boundary,'approach_yield',False) and (command.throttle,command.brake,command.steer)!=(0.,1.,0.))):
+                     raise RuntimeError('CONFLICT_STOP_APPLY_PERMIT')
+                 self.stage='APPLY_IN_FLIGHT';self._event('APPLY_AUTHORIZED')
+             else:
+diff --git a/src/autonomy/adapters/scenario_ros2_node.py b/src/autonomy/adapters/scenario_ros2_node.py
+index 4df9883..003d101 100644
+--- a/src/autonomy/adapters/scenario_ros2_node.py
++++ b/src/autonomy/adapters/scenario_ros2_node.py
+@@ -43,7 +43,7 @@ def load_scenario_dds_core(root, binding, io, *, requested_speed_mps):
+     digest=hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+     if binding.core_config_sha256!=digest:raise ValueError('SCENARIO_CORE_CONFIG_HASH_MISMATCH')
+     return ScenarioDdsCore(binding,load_stationary_lead_bridge(root,requested_speed_mps=requested_speed_mps,
+-                           conflict_config=load_profile_config(root,profile)),io,
++                           conflict_config=load_profile_config(root,profile),profile=profile),io,
+                            time_contract=getattr(io.guard,'time_contract','legacy'))
+ 
+ 
+diff --git a/src/autonomy/adapters/scenario_runtime.py b/src/autonomy/adapters/scenario_runtime.py
+index 3b5942b..9414e1c 100644
+--- a/src/autonomy/adapters/scenario_runtime.py
++++ b/src/autonomy/adapters/scenario_runtime.py
+@@ -23,7 +23,7 @@ REGISTERED_APPROVALS=('m4-resume06','m4-resume08','m4-resume10','m4-resume11',
+ 
+ 
+ def same_world_session(approval):
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):return True
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):return True
+     return approval.get('approval_id') in (
+         'm4-resume10','m4-resume11','m4-resume12','m4-resume14','m4-resume16','m4-resume19','m4-resume23','m4-resume26','m4-resume28')
+ 
+@@ -76,7 +76,7 @@ def validate_approval(data):
+     """Direct callers and CLI share the same fail-closed execution gates."""
+     from .scenario_diagnostic import reject_actual_diagnostic
+     reject_actual_diagnostic(data)
+-    live=data.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')
++    live=data.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
+     if not live and data.get('approval_id') not in REGISTERED_APPROVALS:
+         raise ValueError('UNREGISTERED_APPROVAL_ID')
+     if data.get('run_id')=='m4sr-20261014-town02-clearnoon-follow-28' and data.get('approval_id')!='m4-resume28':
+@@ -192,7 +192,7 @@ def validate_preparation(root,path,approval,approval_path):
+     return proof
+ 
+ 
+-def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False):
++def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossing=False,intersection=False,approach_yield=False):
+     """Run-local copy of the same scenario, no tracked success config overwrite."""
+     tree=ET.parse(Path(root)/'config/scenarios/m4_town02_stationary_lead.xosc')
+     add_runtime_environment(tree, load_weather_contract(root))
+@@ -223,7 +223,15 @@ def prepare_xosc(root, output, session_id, *, follow_window=False, moving_crossi
+             if timer is not None and timer in timers:
+                 parent.remove(timer)
+                 ET.SubElement(parent,'ParameterCondition',parameterRef=parameter,value='1',rule='equalTo')
+-    if moving_crossing:
++    if approach_yield:
++        if not intersection or not follow_window:raise ValueError('APPROACH_TERMINATION_OWNER_REQUIRED')
++        from .scenario_approach_scene import configure_xosc
++        configure_xosc(tree,root)
++    elif intersection:
++        if not follow_window:raise ValueError('INTERSECTION_TERMINATION_OWNER_REQUIRED')
++        from .scenario_intersection_scene import configure_xosc
++        configure_xosc(tree,root)
++    elif moving_crossing:
+         if not follow_window:raise ValueError('MOVING_TERMINATION_OWNER_REQUIRED')
+         from .scenario_crossing_scene import configure_xosc
+         configure_xosc(tree,root)
+@@ -421,7 +429,7 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+     class IntegratedRunner(base):
+         def __init__(self,args,root,output,approval,backend):
+             from .scenario_diagnostic import MODE,PROFILE,reject_actual_diagnostic
+-            self.phase_diagnostic=approval.get('scope') in (MODE,'REMOTE_FOLLOW_LIMITED','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP')
++            self.phase_diagnostic=approval.get('scope') in (MODE,'REMOTE_FOLLOW_LIMITED','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD')
+             self.phase_runtime=offline_phase_runtime
+             if self.phase_diagnostic:
+                 from .scenario_phase_runtime import OfflinePhaseRuntime
+@@ -446,6 +454,21 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+                 raise ValueError('M4_INITIAL_MAP_FORBIDS_SR_RELOAD')
+             super().__init__(args)
+             if self.manager:
++                if approval.get('phase_brake_profile') in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++                    official_load=self.manager.load_scenario
++                    def load_with_crossing_trace(*a,**kw):
++                        result=official_load(*a,**kw)
++                        tree=self.manager.scenario_tree;official_tick=tree.tick_once
++                        def tick_with_crossing_trace():
++                            result=official_tick()
++                            from .scenario_crossing_scene import record_sr_motion
++                            record_sr_motion(self,provider,py_trees)
++                            return result
++                        tree.tick_once=tick_with_crossing_trace
++                        self.lifecycle.record('SR_CROSSING_TREE_BOUND','OBSERVED',
++                            owner='ScenarioRunner',tree=tree.name,extra_ticks=0)
++                        return result
++                    self.manager.load_scenario=load_with_crossing_trace
+                 official_manager_cleanup=self.manager.cleanup
+                 def cleanup_manager_once():
+                     if self._manager_cleanup_started:return
+@@ -493,6 +516,17 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+             if same_world_session(self.approval):
+                 record_world_boundary(self.client,self.lifecycle,'WORLD_B_SR_INITIALIZED',
+                     expected_id=self.initial_world_id,expected_map='Town02')
++            if self.approval.get('phase_brake_profile') in ('intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++                from .scenario_intersection_scene import verify_topology,load
++                if self.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1':from ..scenario_approach import load
++                topology=verify_topology(self.world,carla_api,load(self.root))
++                if self.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1':
++                    from .scenario_approach_scene import verify_stop_boundary
++                    write('intersection-topology-before-stop-gate.json',topology)
++                    topology['ego_stop_boundary']=self.lifecycle.call('R83_STOP_BOUNDARY_READBACK',
++                        lambda:verify_stop_boundary(self.world,load(self.root),
++                            record=lambda proof:write('ego-stop-boundary-actual.json',proof)))
++                write('intersection-topology-actual.json',topology)
+             self.runtime_parser=True
+             def on_spawn(actor):
+                 if actor.attributes.get('role_name')=='hero':
+@@ -557,7 +591,13 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+                 from .scenario_actuation import ScenarioActuation,ActuationCriteria
+                 from .scenario_preparation import ActorPreparation
+                 prep_config=json.loads((self.root/'config/scenarios/m4_town02_stationary_lead.json').read_text())
+-                if self.approval.get('phase_brake_profile')=='moving_crossing_stop_v1':
++                if self.approval.get('phase_brake_profile')=='intersection_ego_approach_yield_v1':
++                    from ..scenario_approach import layout
++                    prep_config=layout(self.root,prep_config)
++                elif self.approval.get('phase_brake_profile')=='intersection_crossing_stop_v1':
++                    from ..scenario_intersection import layout
++                    prep_config=layout(self.root,prep_config)
++                elif self.approval.get('phase_brake_profile')=='moving_crossing_stop_v1':
+                     from .scenario_crossing_scene import preparation_config
+                     prep_config=preparation_config(self.root,prep_config)
+                 route_config=json.loads((self.root/prep_config['route_file']).read_text())
+@@ -570,7 +610,7 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+                     if constructing:return existing is None
+                     hook=getattr(existing,'control_instance',None)
+                     return getattr(getattr(hook,'loop',None),'session',None) is self.project_session
+-                route=(load_stationary_lead_layout(self.root)[1] if self.phase_diagnostic else
++                route=(load_stationary_lead_layout(self.root,self.approval.get('phase_brake_profile'))[1] if self.phase_diagnostic else
+                        load_stationary_lead_bridge(self.root).follow.route)
+                 diagnostic=(dict(phase_contract=self.phase_runtime.child.phase,
+                     phase_brake_profile=self.phase_runtime.profile) if self.phase_diagnostic else {})
+@@ -587,6 +627,15 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+                 hasattr(self.phase_runtime,'create_session') else ScenarioSession)
+             def release_crossing(clock):
+                 from srunner.tools.openscenario_parser import ParameterRef
++                if self.approval.get('phase_brake_profile') in ('intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
++                    from .scenario_intersection_scene import can_release,load
++                    if self.approval.get('phase_brake_profile')=='intersection_ego_approach_yield_v1':from ..scenario_approach import load
++                    if not hasattr(self,'intersection_signal_wait_start'):self.intersection_signal_wait_start=clock.timestamp_s
++                    if clock.timestamp_s-self.intersection_signal_wait_start>40.:
++                        raise RuntimeError('INTERSECTION_GREEN_WAIT_TIMEOUT')
++                    proof=can_release(self.world,load(self.root))
++                    self.lifecycle.record('INTERSECTION_SIGNAL_RELEASE','OBSERVED',frame=clock.frame,simulation_time_s=clock.timestamp_s,signal=proof)
++                    if not proof['ready']:return False
+                 provider.update_osc_global_params({'projectCrossingMove':1})
+                 value=provider.get_osc_global_param_value('projectCrossingMove')
+                 comparison=value==ParameterRef('1')
+@@ -595,6 +644,7 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+                     stored_value=value,stored_type=type(value).__name__,official_numeric_comparison=comparison,
+                     actual_movement='SEPARATE_GT_EVALUATION_REQUIRED')
+                 if type(value) is not int or not comparison:raise RuntimeError('CROSSING_RELEASE_CONDITION_NOT_MET')
++                return True
+             self.project_session=session_factory(self.approval['run_id'],self.world,provider.get_world,
+                 self.root,self.output/'sensors',sensors,expected_ego_id=actor.id,
+                 live_boundary_factory=actuator,actuation_approved=True,
+@@ -603,14 +653,17 @@ def runner_type(base, provider, py_trees, carla_api, friction_action_type=None,
+                 weather_gate=self.weather_gate,
+                 **({'moving_start':lambda clock:self.lifecycle.call('OFFICIAL_SR_CROSSING_PARAMETER_RELEASE',
+                     lambda:release_crossing(clock))}
+-                    if self.approval.get('phase_brake_profile')=='moving_crossing_stop_v1' else {}),
++                    if self.approval.get('phase_brake_profile') in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1') else {}),
+                 diagnostic_complete=lambda:self.lifecycle.call('BRAKE_ONLY_SENSOR_COMPLETE_STOP_SR',self.manager.stop_scenario),
+                 follow_complete=lambda:self.lifecycle.call('FOLLOW_TERMINATION_STOP_SR',self.manager.stop_scenario),
+                 **(self.phase_runtime.session_options() if self.phase_diagnostic else {}))
+             # View only; no ego/world control. Returned values recorded by supervisor.
+             transform=actor.get_transform()
+-            self.world.get_spectator().set_transform(carla_api.Transform(
+-                transform.location+carla_api.Location(x=8.,z=6.),carla_api.Rotation(pitch=-20.,yaw=180.)))
++            if self.approval.get('phase_brake_profile')=='intersection_crossing_stop_v1':
++                view=carla_api.Transform(transform.location+carla_api.Location(y=-5.,z=20.),carla_api.Rotation(pitch=-65.,yaw=-90.))
++            else:
++                view=carla_api.Transform(transform.location+carla_api.Location(x=8.,z=6.),carla_api.Rotation(pitch=-20.,yaw=180.))
++            self.world.get_spectator().set_transform(view)
+ 
+         def _analyze_scenario(self,config):
+             # No OSC criteria means no SR performance verdict. Project evaluation
+@@ -678,7 +731,7 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
+     with (Path(preparation_path).parent/'runtime-consumed.json').open('x',encoding='utf8') as permit:
+         json.dump(proof,permit)
+     live_owner=None
+-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
++    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
+         from .scenario_live3_authority import claim_runtime
+         live_owner=claim_runtime(root,approval,approval_path,Path(preparation_path).parent)
+     from types import SimpleNamespace
+@@ -726,8 +779,8 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
+             phase_runtime=ActualLive3Runtime(live_owner,output)
+             result['ros2_in_control_path']=True
+         xosc=prepare_xosc(root,output,approval['run_id'],follow_window=approval.get('scope')!='BRAKE_ONLY' and
+-            (live_owner is None or approval.get('scope') in ('REMOTE_FOLLOW_LIMITED','MOVING_CROSSING_STOP')),
+-            moving_crossing=approval.get('scope')=='MOVING_CROSSING_STOP')
++            (live_owner is None or approval.get('scope') in ('REMOTE_FOLLOW_LIMITED','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD')),
++            moving_crossing=approval.get('scope')=='MOVING_CROSSING_STOP',intersection=approval.get('scope') in ('INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD'),approach_yield=approval.get('scope')=='INTERSECTION_EGO_APPROACH_YIELD')
+         args=SimpleNamespace(host=approval['host'],port=approval['port'],timeout=10.,debug=False,sync=True,frameRate=20.,
+             agent=None,agentConfig=None,waitForEgo=False,reloadWorld=False,trafficManagerPort=8000,trafficManagerSeed=2042,
+             openscenario=str(xosc),openscenarioparams=None,openscenario2=None,route=None,scenario=None,record='',
+@@ -812,7 +865,7 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
+                                 runner.boundary.diagnostic_requests!=3 or runner.boundary.diagnostic_confirmations!=3):
+                             result['errors'].append('LIVE3_THREE_CYCLES_NOT_COMPLETE')
+                         result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
+-                    elif live_owner and approval['scope'] in ('CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP'):
++                    elif live_owner and approval['scope'] in ('CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD'):
+                         termination=getattr(getattr(loop,'termination',None),'result',None)
+                         result.update(scope=approval['scope'],actual_driving='NOT_RUN',
+                             live3_termination=termination,diagnostic_requests=runner.boundary.normal_requests,
+@@ -824,8 +877,16 @@ def execute(root,output,approval,*,approval_path=None,preparation_path=None):
+                                 runner.boundary.normal_requests!=runner.boundary.normal_confirmations or
+                                 runner.boundary.abort_reason or not runner.boundary.preparation.ready):
+                             result['errors'].append('CONFLICT_STOP_EVIDENCE_NOT_COMPLETE')
+-                        if runner.boundary.moving_crossing:result['crossing_motion']=runner.boundary.crossing_motion_summary()
++                        if runner.boundary.moving_crossing:
++                            result['crossing_motion']=runner.boundary.crossing_motion_summary()
++                            if result['crossing_motion']['status']!='PASS':
++                                result['errors'].append('CROSSING_ACTUAL_MOTION_NOT_CONFIRMED')
+                         result['pending_evaluation']={'status':'NOT_RUN','reason':'NORMAL_FOLLOW_NOT_AUTHORIZED'}
++                        if runner.boundary.approach_yield:
++                            from .scenario_approach_scene import evaluate
++                            result['ego_approach']=evaluate(runner.boundary.approach_rows,runner.boundary.approach_confirmed_frames)
++                            result['actual_driving']='EXERCISED' if result['ego_approach']['positive_normal_commands'] else 'NOT_EXERCISED'
++                            if result['ego_approach']['status']!='PASS':result['errors'].append('APPROACH_RISK_STOP_NOT_CONFIRMED')
+                     elif runner.brake_only:
+                         result['actual_driving']='NOT_RUN'
+                         result['scope']='BRAKE_ONLY'
+@@ -879,7 +940,7 @@ def finalize_result(runtime, supervisor):
+     """Join independent evidence after processes exit; never rewrite raw verdicts."""
+     if not runtime.get('run_id') or runtime['run_id']!=supervisor.get('run_id'):
+         raise ValueError('FINALIZATION_SESSION_MISMATCH')
+-    if runtime.get('scope') in ('PHASE_BRAKE_ONLY','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP'):
++    if runtime.get('scope') in ('PHASE_BRAKE_ONLY','CONFLICT_STOP_DIAGNOSTIC','MOVING_CROSSING_STOP','INTERSECTION_CROSSING_STOP','INTERSECTION_EGO_APPROACH_YIELD'):
+         from .scenario_live3_authority import finalize_live3
+         return finalize_live3(runtime,supervisor)
+     pending=runtime.get('pending_evaluation',{})
+diff --git a/src/autonomy/adapters/scenario_sensors.py b/src/autonomy/adapters/scenario_sensors.py
+index 359257c..1bcb8a3 100644
+--- a/src/autonomy/adapters/scenario_sensors.py
++++ b/src/autonomy/adapters/scenario_sensors.py
+@@ -144,20 +144,20 @@ class BorrowedSensorLease:
+                         SensorMount(xyz,(0.,0.,0.)),0.,RgbSpec(1280,720,90.) if kind=='rgb' else RadarSpec(30.,10.,60.,1500))
+                     configs.append(cfg)
+                     sensor.listen(lambda data,k=kind,c=cfg:self._front_callback(k,c,data))
+-            route=(load_stationary_lead_layout(project_root)[1] if getattr(world,'phase_brake_mode',False)
++            route=(load_stationary_lead_layout(project_root,getattr(getattr(world,'phase_contract',None),'guard',None).profile)[1] if getattr(world,'phase_brake_mode',False)
+                    else load_stationary_lead_bridge(project_root).follow.route)
+             self.front=FrontPipeline(session_id,configs,backend,route,corners)
+             from ..scenario_conflict import PROFILE as CONFLICT_PROFILE,load_config
+             phase=getattr(world,'phase_contract',None)
+-            if phase is not None and phase.guard.profile in (CONFLICT_PROFILE,'moving_crossing_stop_v1'):
++            if phase is not None and phase.guard.profile in (CONFLICT_PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):
+                 from .conflict_observations import ConflictObservationAdapter
+                 from ..crossing_yield import ConflictZone
+-                cfg=load_config(project_root);zone=ConflictZone(**cfg['zone'])
++                cfg=load_config(project_root,'intersection_crossing_stop_v1' if phase.guard.profile=='intersection_ego_approach_yield_v1' else phase.guard.profile);zone=ConflictZone(**cfg['zone'])
+                 self.front.conflict_observer=ConflictObservationAdapter(*configs,
+                     zones={'crossing':zone,'pedestrian':zone},max_age_s=cfg['max_age_s'],
+                     geometry_evidence=cfg['sha256'])
+                 self.front.conflict_config=cfg;self.front.conflict_binding=phase.binding
+-                self.front.continuity_enabled=phase.guard.profile=='moving_crossing_stop_v1'
++                self.front.continuity_enabled=phase.guard.profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
+             (self.folder/'rgb').mkdir(exist_ok=False)
+             self.stream=(self.folder/'front-observations.jsonl').open('x',encoding='utf8')
+             (self.folder/'sensor-ownership.json').write_text(json.dumps({'session_id':session_id,'ego_id':ego.id,
+diff --git a/src/autonomy/adapters/scenario_session.py b/src/autonomy/adapters/scenario_session.py
+index c7e901d..5458f39 100644
+--- a/src/autonomy/adapters/scenario_session.py
++++ b/src/autonomy/adapters/scenario_session.py
+@@ -33,7 +33,9 @@ class ScenarioSession:
+         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
+         self.phase_enabled=phase_brake_profile is not None
+         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
+-        self.moving_crossing=phase_brake_profile=='moving_crossing_stop_v1'
++        self.approach_yield=phase_brake_profile=='intersection_ego_approach_yield_v1'
++        self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield
++        self.moving_crossing=phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1')
+         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
+         self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
+         if self.phase_enabled:
+@@ -157,11 +159,18 @@ class ProposalLoop:
+         self.lease=None;self.boundary=None;self.closed=False;self.last_clock=None;self.last_command=None
+         self.normal_start=None
+         self.termination=(ConflictStopTermination(session.follow_complete,self._termination_record,session.phase_contract,
+-            require_continuity=session.moving_crossing)
++            require_continuity=session.moving_crossing,intersection=session.intersection,
++            motion_evaluation=(lambda:self.boundary.crossing_motion_summary()) if session.moving_crossing else None)
+             if session.conflict_stop else BrakeDiagnosticTermination(session.follow_complete,self._termination_record,
+                               session.phase_contract) if session.phase_brake_only else
+             FollowTermination(session.follow_complete,self._termination_record)
+             if session.live_boundary_factory and not session.brake_only else None)
++        if session.approach_yield:
++            from .scenario_termination import ApproachTermination
++            self.termination=ApproachTermination(session.follow_complete,self._termination_record,session.phase_contract,
++                motion_evaluation=lambda:self.boundary.crossing_motion_summary(),
++                approach_evaluation=lambda:__import__('autonomy.adapters.scenario_approach_scene',fromlist=['evaluate']).evaluate(
++                    self.boundary.approach_rows,self.boundary.approach_confirmed_frames))
+         self.sensor_diagnostic=None
+         self.phase_ready_clock=None
+         try:
+@@ -379,8 +388,10 @@ class ProposalLoop:
+                 if (lead_not_ready or live.get('status')!='SUCCESS' or
+                         live.get('frame')!=clock.frame or live.get('timestamp_s')!=clock.timestamp_s):
+                     raise RuntimeError('PHASE_INITIAL_SENSOR_OR_LEAD_NOT_READY')
++                if self.session.intersection and self.session.moving_start(clock) is not True:
++                    return self.record(clock,brake_candidate(clock),{'state':'INTERSECTION_WAIT_GREEN','sensors':sensor_detail},estimate=estimate)
+                 phase.check_live();phase.startup_ready();self.phase_ready_clock=clock
+-                if self.session.moving_crossing:self.session.moving_start(clock)
++                if self.session.moving_crossing and not self.session.intersection:self.session.moving_start(clock)
+                 return self.record(clock,brake_candidate(clock),
+                     {'state':'PHASE_BOOTSTRAP_READY','sensors':sensor_detail,'ego_estimate':asdict(estimate)},
+                     estimate=estimate,selection=selection)
+diff --git a/src/autonomy/adapters/scenario_termination.py b/src/autonomy/adapters/scenario_termination.py
+index 623c65e..0e68799 100644
+--- a/src/autonomy/adapters/scenario_termination.py
++++ b/src/autonomy/adapters/scenario_termination.py
+@@ -93,10 +93,13 @@ class BrakeDiagnosticTermination(FollowTermination):
+ 
+ class ConflictStopTermination(FollowTermination):
+     """Three distinct new RISK measurements after END/readback, at most 20 calls."""
+-    def __init__(self,stop_scenario,record,phase,*,require_continuity=False):
++    def __init__(self,stop_scenario,record,phase,*,require_continuity=False,motion_evaluation=None,intersection=False):
+         super().__init__(stop_scenario,record)
+         self.phase=phase;self.proposals={};self.confirmed={}
+-        self.require_continuity=require_continuity;self.max_requests=40 if require_continuity else 20
++        if intersection and not require_continuity:raise ValueError("INTERSECTION_CONTINUITY_REQUIRED")
++        self.intersection=intersection
++        self.require_continuity=require_continuity;self.max_requests=600 if intersection else 40 if require_continuity else 20
++        self.motion_evaluation=motion_evaluation;self.motion_result=None
+ 
+     def proposed(self,detail):
+         c=detail['conflict_constraint']
+@@ -113,7 +116,21 @@ class ConflictStopTermination(FollowTermination):
+         constrained=any(v['status']=='RISK' and v['base_target']['speed_mps']>0 for v in self.confirmed.values())
+         from ..scenario_continuity import verified_risk_links
+         continuous=not self.require_continuity or len(verified_risk_links(self.confirmed.values()))>=2
+-        if len(fresh)>=3 and constrained and continuous:return 'CONFLICT_STOP_COMPLETE'
++        moving_ok=True
++        if self.require_continuity:
++            # GT may only veto early test completion; never authorizes a control
++            # command or manufactures sensor risk/continuity/free-space evidence.
++            self.motion_result=self.motion_evaluation() if callable(self.motion_evaluation) else None
++            m=self.motion_result or {};first=m.get('junction_entry_frame') if self.intersection else m.get('first_motion_frame');time_s=m.get('first_motion_timestamp_s')
++            if self.intersection and self.start and clock.timestamp_s-self.start.timestamp_s>=40.:
++                return 'INTERSECTION_MOTION_WINDOW_EXPIRED'
++            after=[r for r in self.confirmed.values() if type(first) is int and r['measurement_frame']>=first]
++            after_fresh={r['measurement_frame'] for r in after if r['status']=='RISK'
++                         and r['new_measurement'] and not r['reused']}
++            moving_ok=(m.get('status')=='PASS' and type(time_s) in (int,float)
++                       and clock.timestamp_s-time_s>=.3 and len(after_fresh)>=3
++                       and len(verified_risk_links(after))>=2)
++        if len(fresh)>=3 and constrained and continuous and moving_ok:return 'CONFLICT_STOP_COMPLETE'
+         if len(completed)>=self.max_requests:return 'CONFLICT_EVIDENCE_LIMIT_NOT_MET'
+         return None
+ 
+@@ -126,8 +143,30 @@ class ConflictStopTermination(FollowTermination):
+         self.result={**self.request,'brake_confirmed':brake_confirmed,'error':error,
+             'status':'CONFLICT_STOP_COMPLETE' if ok else 'NOT_PASSED',
+             'confirmed_constraints':self.confirmed,'follow':'NOT_RUN',
++            **({'independent_motion_evaluation':self.motion_result} if self.require_continuity else {}),
+             'meaning':('Moving surface tentative association to remote stop; no clearance or avoidance' if self.require_continuity
+                        else 'Stopped surface RISK to remote stop only; no clearance or moving avoidance')}
+         try:self.record({'event':'CONFLICT_STOP_TERMINATED',**self.result})
+         finally:self.stop_scenario()
+         return self.result
++
++
++class ApproachTermination(ConflictStopTermination):
++    """R83 completes only after physical movement, sensor-risk stop and NPC exit."""
++    def __init__(self,stop_scenario,record,phase,*,motion_evaluation,approach_evaluation):
++        super().__init__(stop_scenario,record,phase,require_continuity=True,
++                         motion_evaluation=motion_evaluation,intersection=True)
++        self.approach_evaluation=approach_evaluation;self.approach_result=None
++
++    def decision(self,clock,*,normal_stop=False):
++        reason=super().decision(clock,normal_stop=normal_stop)
++        self.approach_result=self.approach_evaluation()
++        if reason=='CONFLICT_STOP_COMPLETE' and self.approach_result.get('status')!='PASS':
++            return 'APPROACH_EVIDENCE_LIMIT_NOT_MET' if len(self.confirmed)>=600 else None
++        return reason
++
++    def complete(self,*,brake_confirmed,error=None):
++        result=super().complete(brake_confirmed=brake_confirmed,error=error)
++        result['ego_approach_evaluation']=self.approach_result
++        result['meaning']='Bounded upstream sensor-risk stop; no clearance or restart'
++        return result
+diff --git a/src/autonomy/m3_follow.py b/src/autonomy/m3_follow.py
+index f1409bc..3296a31 100644
+--- a/src/autonomy/m3_follow.py
++++ b/src/autonomy/m3_follow.py
+@@ -110,7 +110,9 @@ class SensorFollowControl:
+             target=endpoint_target(decide(self.world,behavior),self.route.length-projection.s)
+             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+             if target_constraint is not None:target=target_constraint(target)
+-            if stop_only and (not target.stop_required or target.speed_mps!=0):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
++            if stop_only and (not target.stop_required or target.speed_mps!=0):
++                from .scenario_approach import allow_target
++                if not allow_target(target_constraint,target):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
+             if admission is not None:admission.enter_step()
+             command=self.controller.step(ego,target,.05)
+         return command,dict(behavior=target.behavior.value,target=asdict(target),
+diff --git a/src/autonomy/ros2_contract.py b/src/autonomy/ros2_contract.py
+index 4fbe62b..8958849 100644
+--- a/src/autonomy/ros2_contract.py
++++ b/src/autonomy/ros2_contract.py
+@@ -148,6 +148,13 @@ class ScenarioMovingRequest(ScenarioRequest):
+     conflicts: MovingConflictPacket
+ 
+ 
++from .scenario_approach import SCHEMA as APPROACH_SCHEMA
++
++@dataclass(frozen=True)
++class ScenarioApproachRequest(ScenarioMovingRequest):
++    pass
++
++
+ @dataclass(frozen=True)
+ class ScenarioReply:
+     binding: ScenarioBinding
+@@ -297,7 +304,7 @@ def _scenario_selection(selection, clock):
+ 
+ 
+ def _scenario_request(request):
+-    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest) else ScenarioRequest
++    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest) else ScenarioRequest
+     value = _scenario_value(request, cls, wire=False)
+     _scenario_binding(value.binding)
+     _scenario_text(value.request_id)
+@@ -322,12 +329,12 @@ def _scenario_request(request):
+             or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
+             or not isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,.05,rel_tol=0,abs_tol=1e-7)):
+         raise ValueError('invalid ego lineage time')
+-    if cls is ScenarioMovingRequest:
++    if cls in (ScenarioMovingRequest,ScenarioApproachRequest):
+         from .scenario_continuity import validate_stop_inputs
+         validate_stop_inputs(value.conflicts,value.selection,clock,binding=value.binding,estimate=estimate)
+     else:_scenario_selection(value.selection, clock)
+-    if cls in (ScenarioConflictRequest,ScenarioMovingRequest):
+-        (validate_moving if cls is ScenarioMovingRequest else validate_packet)(value.conflicts,value.binding,clock)
++    if cls in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest):
++        (validate_moving if cls in (ScenarioMovingRequest,ScenarioApproachRequest) else validate_packet)(value.conflicts,value.binding,clock)
+         for e in value.conflicts.evidence:
+             if ((value.selection is not None and tuple(o.sensor_id for o in e.origins[:2])!=tuple(o.sensor_id for o in value.selection.evidence.origins))
+                     or tuple(o.sensor_id for o in e.origins[2:])!=tuple(o.sensor_id for o in value.estimate.origins)):
+@@ -357,15 +364,15 @@ def _scenario_reply(reply, request):
+         expected = flags | {'behavior','target','observation_status','observation','observation_age_s',
+             'abort_reason','controller_input_origin','signal_mode','freshness_bound_s',
+             'observation_validation_started_monotonic_s'}
+-        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest):expected.add('conflict_constraint')
++        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest):expected.add('conflict_constraint')
+         if set(d) != expected or not value.valid or value.command is None:
+             raise ValueError('incomplete running reply')
+         target = _scenario_value(d['target'], core.MotionTarget, wire=True)
+-        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest):
++        if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest):
+             c=d['conflict_constraint'];p=request.conflicts
+             fields={'base_target','constrained_target','reason','config_sha256','measurement_frame',
+                     'measurement_timestamp_s','new_measurement','reused','status','source','actual_ready'}
+-            if type(request) is ScenarioMovingRequest:
++            if type(request) in (ScenarioMovingRequest,ScenarioApproachRequest):
+                 fields.add('continuity')
+                 link=c.get('continuity',{})
+                 if (set(link)!={'verification','links','identity_verified','exit_status','release_allowed'}
+@@ -373,6 +380,8 @@ def _scenario_reply(reply, request):
+                         or link['links']!=_scenario_plain(request.conflicts.continuity)
+                         or link['identity_verified'] is not False or link['exit_status']!='NOT_PROVEN' or link['release_allowed'] is not False):
+                     raise ValueError('CONTINUITY_REPLY_CONTRACT')
++            approach=type(request) is ScenarioApproachRequest
++            if approach:fields.add('approach')
+             if set(c)!=fields:raise ValueError('CONFLICT_REPLY_FIELDS')
+             base=_scenario_value(c['base_target'],core.MotionTarget,wire=True)
+             expected_status=('RISK' if request.clock.timestamp_s-p.evidence[0].stamp.timestamp_s<=.1+1e-9
+@@ -383,12 +392,15 @@ def _scenario_reply(reply, request):
+                     or type(c['new_measurement']) is not bool or type(c['reused']) is not bool
+                     or c['reused']!=(c['measurement_frame']!=request.clock.frame)
+                     or c['status']!=expected_status or c['source']!='SENSOR'
+-                    or c['actual_ready'] is not False or not target.stop_required or target.speed_mps!=0
+-                    or c['reason']!='CONFLICT_'+c['status']+'_STOP'
++                    or c['actual_ready'] is not False
++                    or (not approach and (not target.stop_required or target.speed_mps!=0 or c['reason']!='CONFLICT_'+c['status']+'_STOP'))
+                     or target.reasons!=(*base.reasons,c['reason'])
+                     or target.target!=base.target or target.stamp!=base.stamp or target.behavior!=base.behavior):
+                 raise ValueError('CONFLICT_REPLY_CONSTRAINT')
+-        moving=type(request) is ScenarioMovingRequest
++            if approach:
++                from .scenario_approach import check_reply
++                check_reply(c,target,base,request)
++        moving=type(request) in (ScenarioMovingRequest,ScenarioApproachRequest)
+         observation = _scenario_value(d['observation'], core.LeadVehicleObservation | None if moving else core.LeadVehicleObservation, wire=True)
+         if (observation != (request.selection.observation if request.selection is not None else None)
+                 or d['observation_status'] != ('VALID_CONFLICT_STOP' if moving else 'VALID_LEAD')
+@@ -446,11 +458,11 @@ def _scenario_decode(text, cls, kind, schema=SCENARIO_SCHEMA):
+ 
+ 
+ def scenario_schema(request):
+-    return MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
++    return APPROACH_SCHEMA if type(request) is ScenarioApproachRequest else MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
+ 
+ 
+-def with_conflicts(request, conflicts):
+-    cls=ScenarioMovingRequest if type(conflicts) is MovingConflictPacket else ScenarioConflictRequest
++def with_conflicts(request, conflicts, *, approach=False):
++    cls=ScenarioApproachRequest if approach else ScenarioMovingRequest if type(conflicts) is MovingConflictPacket else ScenarioConflictRequest
+     return cls(request.binding,request.request_id,request.clock,request.estimate,request.selection,conflicts)
+ 
+ 
+@@ -468,7 +480,7 @@ def decode_scenario_request(text, expected_binding):
+     envelope=json.loads(text,object_pairs_hook=_unique)
+     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+     schema=envelope.get('schema')
+-    cls={MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
++    cls={APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
+     if value.binding != expected_binding:
+diff --git a/src/autonomy/scenario_conflict.py b/src/autonomy/scenario_conflict.py
+index b4270ee..14a8dc9 100644
+--- a/src/autonomy/scenario_conflict.py
++++ b/src/autonomy/scenario_conflict.py
+@@ -20,15 +20,24 @@ SCHEMA = 'autonomy.scenario.conflict.v2'
+ 
+ def core_files(profile=None):
+     base=('config/scenarios/m4_town02_stationary_lead.json','config/m1_route.json')
++    if profile=='intersection_ego_approach_yield_v1':
++        from .scenario_approach import CONFIG,ROUTE
++        from .scenario_intersection import CONFLICT_CONFIG
++        return (*base,CONFIG,CONFLICT_CONFIG,ROUTE)
++    if profile=='intersection_crossing_stop_v1':
++        from .scenario_intersection import CONFIG,CONFLICT_CONFIG,ROUTE
++        return (*base,CONFIG,CONFLICT_CONFIG,ROUTE)
+     if profile=='moving_crossing_stop_v1':return (*base,CONFIG_PATH,'config/scenarios/m4_moving_crossing.json')
+     return (*base,CONFIG_PATH) if profile==PROFILE else base
+ 
+ 
+-def load_config(root):
+-    raw = (Path(root)/CONFIG_PATH).read_bytes()
++def load_config(root,profile=None):
++    from .scenario_intersection import PROFILE as IP,CONFLICT_CONFIG
++    selected=IP if profile==IP else PROFILE
++    raw = (Path(root)/(CONFLICT_CONFIG if profile==IP else CONFIG_PATH)).read_bytes()
+     data = json.loads(raw)
+     if (set(data) != {'profile','coordinates','zone','max_age_s','geometry_source'}
+-            or data['profile'] != PROFILE or data['coordinates'] != 'project_world_xy_m'
++            or data['profile'] != selected or data['coordinates'] != 'project_world_xy_m'
+             or data['max_age_s'] != .1 or data['geometry_source'] !=
+                 'STATIC_SCENARIO_ROUTE_DESIGN_NOT_ACTOR_OBSERVATION'):
+         raise ValueError('CONFLICT_CONFIG_CONTRACT')
+@@ -175,9 +184,12 @@ def validate_packet(packet, binding, clock, *, config=None):
+ 
+ 
+ def load_profile_config(root, profile):
+-    if profile not in (PROFILE,'moving_crossing_stop_v1'):return None
+-    config=load_config(root)
+-    if profile=='moving_crossing_stop_v1':config['continuity_enabled']=True
++    if profile not in (PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):return None
++    config=load_config(root,'intersection_crossing_stop_v1' if profile=='intersection_ego_approach_yield_v1' else profile)
++    if profile=='intersection_ego_approach_yield_v1':
++        from .scenario_approach import load
++        config['approach']=load(root)
++    if profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):config['continuity_enabled']=True
+     return config
+ 
+ 
+diff --git a/tests/check_m4_live3_entry.ps1 b/tests/check_m4_live3_entry.ps1
+index e41cbe9..26297d9 100644
+--- a/tests/check_m4_live3_entry.ps1
++++ b/tests/check_m4_live3_entry.ps1
+@@ -23,7 +23,7 @@ Check 'wrong_lifetime_rejected' {$b=$a|ConvertTo-Json -Depth 30|ConvertFrom-Json
+ Check 'wrong_session_rejected' {$b=$a|ConvertTo-Json -Depth 30|ConvertFrom-Json;$b.session_id='other';Reject {Assert-Live3Approval $b}}
+ Check 'unicode_space_path' {$got=Wsl-Path 'C:\테스트 폴더\프로젝트\scripts\run_m4_scenario.py';if($got -cne '/mnt/c/테스트 폴더/프로젝트/scripts/run_m4_scenario.py'){throw 'PATH_CHANGED'}}
+ Check 'production_dispatch_argv_with_recording_process_port' {
+- $python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python';$raw=Join-Path $root ('results/m4/'+$a.run_id)
++ $python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python';$raw=Join-Path $root ('results/m4/'+$a.run_id)
+  function Start-Owned([string]$Name,[string]$Executable,[string[]]$Arguments){return @{Name=$Name;Executable=$Executable;Arguments=$Arguments}}
+  $call=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.CommandAst] -and
+   $n.GetCommandName() -ceq 'Start-Owned' -and $n.Extent.Text.Contains('approved-live3')},$true))
+diff --git a/tests/check_m4_r74_pipeline.py b/tests/check_m4_r74_pipeline.py
+index 11af238..b4a63e9 100644
+--- a/tests/check_m4_r74_pipeline.py
++++ b/tests/check_m4_r74_pipeline.py
+@@ -23,7 +23,7 @@ from m4_live3_delivery import (deliver_helpers, write_preparation_metadata,
+ from autonomy.adapters.scenario_live3_authority import source_paths, sha, write_new
+ from autonomy.adapters import scenario_runtime
+ 
+-PWSH = Path('C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
++PWSH = Path('C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
+ R73 = ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-73'
+ RUNS = ('m4sr-live3-12455ac5c84b4f479c706096dad93bb5',
+         'm4sr-live3-459060134e8440b1b9df1ec3a20f19f8')
+@@ -75,7 +75,7 @@ def validate_python_boundary(root, folder, approval):
+     assert v[7::2]==['--python','--script','--project-root','--output','--approval','--entry-session','--setup','--mode']
+     wsl=lambda p: '/mnt/'+str(p)[0].lower()+str(p)[2:].replace(chr(92),'/')
+     assert v[6]==wsl(root/'scripts/m4_scenario_dds_bootstrap.bash')
+-    assert v[8]=='/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
++    assert v[8]=='/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
+     assert v[10]==wsl(root/'scripts/run_m4_scenario.py')
+     assert v[12]==wsl(root) and v[14]==wsl(root/'results/m4'/approval['run_id'])
+     assert v[16]==wsl(folder/'approval.json') and v[18]==approval['run_id']
+diff --git a/tests/test_scenario_crossing_recovery.py b/tests/test_scenario_crossing_recovery.py
+index cae880c..e8b57dc 100644
+--- a/tests/test_scenario_crossing_recovery.py
++++ b/tests/test_scenario_crossing_recovery.py
+@@ -163,12 +163,21 @@ class NoLeadLivePathTests(unittest.TestCase):
+             live.LivePathTests.setUp(self)
+             try:
+                 r=self.r
+-                for _ in range(5):
++                # R81: sensor-only completion is insufficient. Independent
++                # synthetic motion may gate termination, never the DDS input.
++                origin=r.now()
++                r.boundary.crossing_motion_summary=lambda:dict(status='PASS',
++                    first_motion_frame=origin.frame,first_motion_timestamp_s=origin.timestamp_s)
++                count=0
++                while r.loop.termination.decision(r.now()) is None:
++                    self.assertLess(count,40)
+                     c=r.loop.step();self.assertEqual((0,1),(c.throttle,c.brake));r.world.tick();r.boundary.confirm_previous(r.now())
++                    count+=1
+                 result=r.finish_brake();self.assertEqual('CONFLICT_STOP_COMPLETE',result['status'])
+-                self.assertEqual((5,5,15),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
++                self.assertGreaterEqual(count,6)
++                self.assertEqual((count,count,count*3),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
+                 self.assertEqual(r.peer.tracker.consumed,r.core.service.endpoint.step_counts)
+-                self.assertEqual(2,len(verified_risk_links(result['confirmed_constraints'].values())))
++                self.assertGreaterEqual(len(verified_risk_links(result['confirmed_constraints'].values())),2)
+                 self.assertEqual(1,len(moves));self.assertTrue(all(c.throttle==0 and c.brake==1 for c in r.raw.ego.commands))
+             finally:live.LivePathTests.tearDown(self)
+ 
+diff --git a/tests/test_scenario_dds_environment.py b/tests/test_scenario_dds_environment.py
+index b3c04d7..a649f00 100644
+--- a/tests/test_scenario_dds_environment.py
++++ b/tests/test_scenario_dds_environment.py
+@@ -39,7 +39,7 @@ class EnvironmentClockGateTests(unittest.TestCase):
+             return 'ID=ubuntu\nVERSION_ID=22.04' if path.as_posix()=='/etc/os-release' else real_read(path,*a,**kw)
+         def is_file(path):
+             if path.as_posix()=='/usr/bin/python3':return True
+-            if path.as_posix()=='/home/USER/.venvs/m4-scenario-runner-0916/bin/python':return False
++            if path.as_posix()=='/home/USER/.venvs/m4-scenario-runner-0916/bin/python':return False
+             return real_file(path)
+         with tempfile.TemporaryDirectory(prefix='r56-env-',dir=ROOT/'results') as tmp:
+             out=Path(tmp)
+diff --git a/tests/test_scenario_functional_live3.py b/tests/test_scenario_functional_live3.py
+index efc83ca..656d03a 100644
+--- a/tests/test_scenario_functional_live3.py
++++ b/tests/test_scenario_functional_live3.py
+@@ -162,3 +162,4 @@ class FunctionalTests(unittest.TestCase):
+         self.r=functional();PhaseBrakeTests.test_late_readback(self)
+     def test_native_unknown(self):
+         self.r=functional();PhaseBrakeTests.test_tick_timeout_no_retry(self)
++
+diff --git a/tests/test_scenario_phase_dds.py b/tests/test_scenario_phase_dds.py
+index beeda4e..e651b0f 100644
+--- a/tests/test_scenario_phase_dds.py
++++ b/tests/test_scenario_phase_dds.py
+@@ -425,3 +425,4 @@ class PhaseWireTests(unittest.TestCase):
+     def test_explicit_selection_no_legacy_fallback(self):
+         with self.assertRaisesRegex(ValueError,'EXPLICIT_PHASE_SELECTION_REQUIRED'):
+             d.prepare_phase_child(ROOT,dict(binding=asdict(self.binding)),'core')
++

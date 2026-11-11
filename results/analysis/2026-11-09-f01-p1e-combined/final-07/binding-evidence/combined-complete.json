@@ -1,0 +1,1101 @@
+{
+  "requests": 38,
+  "controller_steps": 38,
+  "controller_instances": 1,
+  "normal_applies": 38,
+  "readbacks": 38,
+  "acks": 114,
+  "moving_lead_departures": 2,
+  "pedestrian_held": true,
+  "target_trace": [
+    {
+      "owner": 2327535143344,
+      "frame": 22,
+      "target": {
+        "target": {
+          "x_m": 167.4986428887968,
+          "y_m": -105.4295043939129,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "STOP_SIGNAL",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1,
+          "frame": 22,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 23,
+      "target": {
+        "target": {
+          "x_m": 167.4986428887968,
+          "y_m": -105.4295043939129,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "STOP_SIGNAL",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_unverified_hold",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.1500000000000001,
+          "frame": 23,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 24,
+      "target": {
+        "target": {
+          "x_m": 167.4986428887968,
+          "y_m": -105.4295043939129,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.2000000000000002,
+          "frame": 24,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 25,
+      "target": {
+        "target": {
+          "x_m": 167.32364293257157,
+          "y_m": -105.42962455683265,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.25,
+          "frame": 25,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 26,
+      "target": {
+        "target": {
+          "x_m": 167.2986429388251,
+          "y_m": -105.42964172296604,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.3,
+          "frame": 26,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 27,
+      "target": {
+        "target": {
+          "x_m": 167.27364294507865,
+          "y_m": -105.42965888909944,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.35,
+          "frame": 27,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 28,
+      "target": {
+        "target": {
+          "x_m": 167.24864295133239,
+          "y_m": -105.42967605523285,
+          "z_m": 0.0
+        },
+        "speed_mps": 3.3338000000000014,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4000000000000001,
+          "frame": 28,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 29,
+      "target": {
+        "target": {
+          "x_m": 167.22364295758575,
+          "y_m": -105.42969322136625,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.6671333333333328,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.4500000000000002,
+          "frame": 29,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 30,
+      "target": {
+        "target": {
+          "x_m": 167.1986429638395,
+          "y_m": -105.42971038749965,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.6671333333333328,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.5,
+          "frame": 30,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 31,
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.55,
+          "frame": 31,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 32,
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6,
+          "frame": 32,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 33,
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.6500000000000001,
+          "frame": 33,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 34,
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.7000000000000002,
+          "frame": 34,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 35,
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.0004666666666673,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.75,
+          "frame": 35,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 36,
+      "target": {
+        "target": {
+          "x_m": 167.3486429263181,
+          "y_m": -105.42960739069925,
+          "z_m": 0.0
+        },
+        "speed_mps": 1.0004666666666673,
+        "stop_required": false,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_unverified_boundary_approach"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.8,
+          "frame": 36,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 37,
+      "target": {
+        "target": {
+          "x_m": 167.17364297009286,
+          "y_m": -105.42972755363306,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_risk_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.85,
+          "frame": 37,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 38,
+      "target": {
+        "target": {
+          "x_m": 167.1486429565272,
+          "y_m": -105.42974471978006,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_risk_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9000000000000001,
+          "frame": 38,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 39,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 1.9500000000000002,
+          "frame": 39,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 40,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0,
+          "frame": 40,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 41,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.0500000000000003,
+          "frame": 41,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 42,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_stop_limit",
+          "moving_lead_wait_fresh_departure",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.1,
+          "frame": 42,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 43,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "STOP_SIGNAL",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "signal_unverified_hold",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.15,
+          "frame": 43,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 44,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.2,
+          "frame": 44,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 45,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.25,
+          "frame": 45,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 46,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.3000000000000003,
+          "frame": 46,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 47,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.35,
+          "frame": 47,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 48,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.4000000000000004,
+          "frame": 48,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 49,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.45,
+          "frame": 49,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 50,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5,
+          "frame": 50,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 51,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.5500000000000003,
+          "frame": 51,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 52,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6,
+          "frame": 52,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 53,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.6500000000000004,
+          "frame": 53,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 54,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.7,
+          "frame": 54,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 55,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.75,
+          "frame": 55,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 56,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.8000000000000003,
+          "frame": 56,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 57,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.85,
+          "frame": 57,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 58,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.9000000000000004,
+          "frame": 58,
+          "valid": true
+        }
+      }
+    },
+    {
+      "owner": 2327535143344,
+      "frame": 59,
+      "target": {
+        "target": {
+          "x_m": 167.29864293599385,
+          "y_m": -105.42964172296799,
+          "z_m": 0.0
+        },
+        "speed_mps": 0.0,
+        "stop_required": true,
+        "behavior": "FOLLOW",
+        "reasons": [
+          "cruise_limit",
+          "lead_gap_limit",
+          "pedestrian_stop_latched"
+        ],
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 2.95,
+          "frame": 59,
+          "valid": true
+        }
+      }
+    }
+  ],
+  "terminal": {
+    "reason": "PEDESTRIAN_STOP_HELD",
+    "clock": {
+      "timestamp_s": 3.0,
+      "frame": 60
+    },
+    "follow_active_start": {
+      "timestamp_s": 1.1,
+      "frame": 22
+    },
+    "elapsed_follow_s": 1.9,
+    "status": "PEDESTRIAN_STOP_HELD",
+    "brake_confirmed": true,
+    "error": null,
+    "endpoint": {
+      "scope": "EVALUATION_ONLY_NO_CONTROL_FEEDBACK",
+      "sensor_remaining_m": 29.799991662041062,
+      "gt_remaining_m": 29.7999916632107,
+      "sensor_endpoint_distance_m": 29.79999166117418,
+      "gt_endpoint_distance_m": 29.799991662343817,
+      "position_tolerance_m": 0.5,
+      "position_ok": false,
+      "signals_passed": false,
+      "normal_endpoint_stop": false,
+      "command_applied": true,
+      "sensor_speed_mps": 0.0,
+      "gt_speed_mps": 0.0,
+      "stop_speed_mps": 0.2,
+      "both_speeds_ok": true,
+      "whole_body_margin_m": 1.0799821811600772,
+      "hold": {
+        "criterion": "elapsed_time_v1",
+        "required_s": 1.0,
+        "samples": 0,
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "duration_s": 0.0,
+        "sample_count_20_pass": false,
+        "elapsed_time_pass": false,
+        "status": "FAIL",
+        "consecutive_stop_samples": 0,
+        "stop_start_timestamp_s": null,
+        "stop_end_timestamp_s": null,
+        "stop_hold_duration_s": 0.0,
+        "time_tolerance_s": 0.0
+      },
+      "complete": false
+    },
+    "termination_mode": "pedestrian_stop_hold",
+    "pedestrian_stop": {
+      "complete": true,
+      "stop_start_s": 1.9500000000000002
+    },
+    "actual": "NOT_RUN",
+    "follow": "NOT_RUN",
+    "brake_confirmation": {
+      "binding": {
+        "run_id": "offline-combined-complete",
+        "session_id": "offline-combined-complete",
+        "world_id": 17,
+        "ego_id": 112,
+        "core_config_sha256": "065ca395d63cddfa3c27d46f57c533ff8ff5d6e60e6ba99789448bae9b431a8d"
+      },
+      "epoch": 38,
+      "frame": 59,
+      "request_id": "request-38",
+      "abort_s": null,
+      "deadline": 0.20038,
+      "reason": "PEDESTRIAN_STOP_HELD",
+      "status": "CONFIRMED",
+      "error": null,
+      "clock": {
+        "timestamp_s": 3.0,
+        "frame": 60
+      },
+      "command": {
+        "steer": 0.0,
+        "throttle": 0.0,
+        "brake": 1.0,
+        "stamp": {
+          "source": "derived",
+          "timestamp_s": 3.0,
+          "frame": 60,
+          "valid": true
+        }
+      },
+      "api_returned": true,
+      "tick_used": true,
+      "readback": {
+        "event": "CONTROL_CONFIRMED",
+        "request_clock": {
+          "timestamp_s": 3.0,
+          "frame": 60
+        },
+        "readback_clock": {
+          "timestamp_s": 3.0500000000000003,
+          "frame": 61
+        },
+        "expected": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "actual": {
+          "throttle": 0.0,
+          "brake": 1.0,
+          "steer": -0.0
+        },
+        "flags": {
+          "hand_brake": false,
+          "reverse": false,
+          "manual_gear_shift": false
+        },
+        "gear": 0,
+        "reason": "FINALIZATION:PEDESTRIAN_STOP_HELD",
+        "matched": true
+      },
+      "kind": "TERMINAL",
+      "stop_s": 0.00038000000000000035,
+      "confirmed_s": 0.00038000000000000035
+    },
+    "meaning": "Command readback only; not physical stop or cleanup success"
+  },
+  "actual": "NOT_RUN"
+}

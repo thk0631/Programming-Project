@@ -1,0 +1,1184 @@
+[
+  {
+    "case": "ABORT_TO_CLEANUP",
+    "confirmation": {
+      "reason": "SAFETY_ABORT:OFFLINE47_ABORT",
+      "clock": {
+        "timestamp_s": 265.16983122751117,
+        "frame": 112727
+      },
+      "follow_active_start": {
+        "timestamp_s": 265.16983122751117,
+        "frame": 112727
+      },
+      "elapsed_follow_s": 0.0,
+      "brake_confirmed": true,
+      "error": null,
+      "status": "NOT_PASSED",
+      "follow": "EXERCISED",
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "abort_s": 0.025,
+        "deadline": 0.225,
+        "reason": "OFFLINE47_ABORT",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 265.16983122751117,
+          "frame": 112727
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.16983122751117,
+            "frame": 112727,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 265.16983122751117,
+            "frame": 112727
+          },
+          "readback_clock": {
+            "timestamp_s": 265.2198312282562,
+            "frame": 112728
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:OFFLINE47_ABORT",
+          "matched": true
+        },
+        "confirmed_s": 0.030000000000000002
+      },
+      "meaning": "Command readback only; not physical stop or cleanup success"
+    },
+    "cleanup": {
+      "reason": "SCENARIO_ENDED",
+      "sensors": {
+        "errors": []
+      },
+      "core": {
+        "reason": "SCENARIO_ENDED",
+        "guard": {
+          "status": "CLOSED",
+          "reason": "OFFLINE47_ABORT",
+          "fault_wall": 0.025
+        },
+        "io": {
+          "status": "PASS",
+          "errors": [],
+          "phase_discarded": {
+            "tx": 0,
+            "rx": 0
+          }
+        },
+        "worker": {
+          "status": "PASS",
+          "exit_code": 0,
+          "errors": []
+        },
+        "errors": []
+      },
+      "follow_termination": {
+        "reason": "SAFETY_ABORT:OFFLINE47_ABORT",
+        "clock": {
+          "timestamp_s": 265.16983122751117,
+          "frame": 112727
+        },
+        "follow_active_start": {
+          "timestamp_s": 265.16983122751117,
+          "frame": 112727
+        },
+        "elapsed_follow_s": 0.0,
+        "brake_confirmed": true,
+        "error": null,
+        "status": "NOT_PASSED",
+        "follow": "EXERCISED",
+        "brake_confirmation": {
+          "binding": {
+            "run_id": "offline46",
+            "session_id": "offline46",
+            "world_id": 17474855519469859596,
+            "ego_id": 112,
+            "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+          },
+          "epoch": 1,
+          "frame": 112727,
+          "request_id": "request-1",
+          "abort_s": 0.025,
+          "deadline": 0.225,
+          "reason": "OFFLINE47_ABORT",
+          "status": "CONFIRMED",
+          "error": null,
+          "clock": {
+            "timestamp_s": 265.16983122751117,
+            "frame": 112727
+          },
+          "command": {
+            "steer": 0.0,
+            "throttle": 0.0,
+            "brake": 1.0,
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 265.16983122751117,
+              "frame": 112727,
+              "valid": true
+            }
+          },
+          "api_returned": true,
+          "tick_used": true,
+          "readback": {
+            "event": "CONTROL_CONFIRMED",
+            "request_clock": {
+              "timestamp_s": 265.16983122751117,
+              "frame": 112727
+            },
+            "readback_clock": {
+              "timestamp_s": 265.2198312282562,
+              "frame": 112728
+            },
+            "expected": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "actual": {
+              "throttle": 0.0,
+              "brake": 1.0,
+              "steer": -0.0
+            },
+            "flags": {
+              "hand_brake": false,
+              "reverse": false,
+              "manual_gear_shift": false
+            },
+            "gear": 0,
+            "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:OFFLINE47_ABORT",
+            "matched": true
+          },
+          "confirmed_s": 0.030000000000000002
+        },
+        "meaning": "Command readback only; not physical stop or cleanup success"
+      },
+      "boundary": {
+        "errors": [],
+        "owned_collision_sensors_clean": true,
+        "borrowed_actors_destroyed": false
+      },
+      "scenario_actors_destroyed_by_project": false,
+      "world_restored": "EXTERNAL_CONFIRMATION_REQUIRED",
+      "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+      "performance": "NOT_RUN",
+      "deferred_detector_cleanup": [],
+      "phase_errors": [],
+      "brake_confirmation": {
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "abort_s": 0.025,
+        "deadline": 0.225,
+        "reason": "OFFLINE47_ABORT",
+        "status": "CONFIRMED",
+        "error": null,
+        "clock": {
+          "timestamp_s": 265.16983122751117,
+          "frame": 112727
+        },
+        "command": {
+          "steer": 0.0,
+          "throttle": 0.0,
+          "brake": 1.0,
+          "stamp": {
+            "source": "derived",
+            "timestamp_s": 265.16983122751117,
+            "frame": 112727,
+            "valid": true
+          }
+        },
+        "api_returned": true,
+        "tick_used": true,
+        "readback": {
+          "event": "CONTROL_CONFIRMED",
+          "request_clock": {
+            "timestamp_s": 265.16983122751117,
+            "frame": 112727
+          },
+          "readback_clock": {
+            "timestamp_s": 265.2198312282562,
+            "frame": 112728
+          },
+          "expected": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "actual": {
+            "throttle": 0.0,
+            "brake": 1.0,
+            "steer": -0.0
+          },
+          "flags": {
+            "hand_brake": false,
+            "reverse": false,
+            "manual_gear_shift": false
+          },
+          "gear": 0,
+          "reason": "LATCHED_EMERGENCY:SAFETY_ABORT:OFFLINE47_ABORT",
+          "matched": true
+        },
+        "confirmed_s": 0.030000000000000002
+      },
+      "native_progress": "NO_CALL_IN_FLIGHT"
+    },
+    "events": [
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": null,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "SENSOR_CREATION_START",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": null,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.0
+      },
+      {
+        "event": "SENSOR_CREATION_RETURN",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": null,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.0
+      },
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": null,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.0,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "kind": "BOOTSTRAP"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.0,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.0,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.0
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.0,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.005,
+        "returned_frame": 112726
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.0,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "returned_frame": 112726
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.005
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "readback_frame": 112726
+      },
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "TICK_AUTHORIZED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "kind": "BOOTSTRAP"
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.005
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.01,
+        "returned_frame": 112727
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.005,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "returned_frame": 112727
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.01,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "observed_s": 0.01
+      },
+      {
+        "event": "READBACK_VERIFIED",
+        "stage": "STARTUP",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.01,
+        "deadline": null,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null,
+        "readback_frame": 112727
+      },
+      {
+        "event": "PREPARE_BUDGET_STARTED",
+        "stage": "PREPARE_VERIFY",
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "local_s": 0.01,
+        "deadline": 2.01,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": null
+      },
+      {
+        "event": "PREPARE_STARTED",
+        "stage": "PREPARE",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "",
+        "local_s": 0.01,
+        "deadline": 2.01,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "ACK_PARK",
+        "stage": "PREPARE",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "",
+        "local_s": 0.01,
+        "deadline": 2.01,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "REQUEST_STARTED",
+        "stage": "REQUEST",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.01,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "ACK_BEGIN",
+        "stage": "REQUEST",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.01,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "CONSUMED_PROPOSAL",
+        "stage": "PROPOSAL",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.024,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "APPLY_AUTHORIZED",
+        "stage": "APPLY_IN_FLIGHT",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.024,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "APPLY_RETURNED_TICK_AVAILABLE",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "LOCAL_ABORT_AUTHORITY_REVOKED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "abort": {
+          "binding": {
+            "run_id": "offline46",
+            "session_id": "offline46",
+            "world_id": 17474855519469859596,
+            "ego_id": 112,
+            "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+          },
+          "epoch": 1,
+          "frame": 112727,
+          "request_id": "request-1",
+          "abort_s": 0.025,
+          "deadline": 0.225,
+          "reason": "OFFLINE47_ABORT",
+          "status": "WAIT_BRAKE",
+          "error": null,
+          "clock": null,
+          "command": null,
+          "api_returned": false,
+          "tick_used": false,
+          "readback": null
+        }
+      },
+      {
+        "event": "SR_OWNER_STOP_ENTRY",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "observed_s": 0.025
+      },
+      {
+        "event": "BRAKE_AUTHORIZED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "BRAKE_API_RETURNED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "observed_s": 0.025
+      },
+      {
+        "event": "BRAKE_TICK_AUTHORIZED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "BRAKE_TICK_FRAME_WAIT_BOUND",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "remaining_s": 0.2
+      },
+      {
+        "event": "TICK_NATIVE_CALL_ENTERED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      },
+      {
+        "event": "NATIVE_TICK_START",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "observed_s": 0.025
+      },
+      {
+        "event": "NATIVE_TICK_RETURN",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "observed_s": 0.030000000000000002,
+        "returned_frame": 112728
+      },
+      {
+        "event": "BRAKE_TICK_RETURN_OBSERVED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.025,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "observed_s": 0.030000000000000002,
+        "returned_frame": 112728
+      },
+      {
+        "event": "TICK_RETURNED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.030000000000000002,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "returned_frame": 112728
+      },
+      {
+        "event": "POST_TICK_VALIDATION_END",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.030000000000000002,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "observed_s": 0.030000000000000002
+      },
+      {
+        "event": "ABORT_READBACK_OBSERVED",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.030000000000000002,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728,
+        "readback_frame": 112728,
+        "observed_s": 0.030000000000000002
+      },
+      {
+        "event": "BRAKE_COMMAND_CONFIRMED_NOT_PHYSICAL_STOP",
+        "stage": "APPLIED",
+        "epoch": 1,
+        "frame": 112727,
+        "request_id": "request-1",
+        "local_s": 0.030000000000000002,
+        "deadline": 0.21000000000000002,
+        "pid": 10868,
+        "thread_id": 20816,
+        "clock_domain": "PROCESS_MONOTONIC",
+        "binding": {
+          "run_id": "offline46",
+          "session_id": "offline46",
+          "world_id": 17474855519469859596,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "owner": "SR_OWNER",
+        "expected_next_frame": 112728
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "status": "CONFIRMED_BLUEPRINT_INTRINSIC_CONTRACT_GAP",
+  "before_expected_failure": true,
+  "before_source": "pre-execution-snapshot/src/autonomy/adapters/scenario_sensors.py",
+  "after_test": "post-actual/tests-01.log",
+  "actual_retry": 0,
+  "reason": "Original test injected packet FOV120 rather than reading actual blueprint attributes; new test consumes actual factory attrs before pose test."
+}

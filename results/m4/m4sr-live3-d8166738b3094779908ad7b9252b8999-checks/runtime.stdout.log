@@ -1,0 +1,68 @@
+{
+  "run_id": "m4sr-live3-d8166738b3094779908ad7b9252b8999",
+  "status": "FAILED_OR_INCOMPLETE",
+  "runtime_parser": "NOT_COMPLETED",
+  "actual_driving": "NOT_RUN",
+  "ros2_in_control_path": true,
+  "errors": [
+    "ValueError:P1C_RED_APPLY_READBACK",
+    "P1C_SIGNAL_RESTORE_FAILED",
+    "WEATHER_NOT_VERIFIED"
+  ],
+  "pacing_scope": "SR manager ticks after world preparation; official initialization/batch ticks are not claimed paced",
+  "server_exit": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "ports": "EXTERNAL_CONFIRMATION_REQUIRED",
+  "signal_environment_restore": {
+    "status": "FAIL",
+    "errors": [
+      "READBACK_MISMATCH",
+      "READBACK_MISMATCH",
+      "READBACK_MISMATCH"
+    ],
+    "restored_ids": [
+      8,
+      9,
+      10
+    ]
+  },
+  "remaining_actors": {
+    "vehicle.*": [],
+    "walker.*": [],
+    "sensor.*": []
+  },
+  "all_new_actor_cleanup": {
+    "status": "PASS",
+    "remaining_new_actors": [],
+    "world_id": 12457799215659757253,
+    "automatic_destroy": false
+  },
+  "weather_precheck": {
+    "status": "NOT_VERIFIED",
+    "classification": "ENVIRONMENT_PRECHECK",
+    "reason": null,
+    "actual_carla": "DETERMINED_BY_EXECUTION_CONTEXT"
+  },
+  "worker_cleanup": {
+    "session_id": "m4sr-live3-d8166738b3094779908ad7b9252b8999",
+    "pid": 538,
+    "exit_code": 0,
+    "forced_kill": false,
+    "failure": null,
+    "errors": [],
+    "cooperative_eof_requested": true,
+    "kill_reason": null,
+    "alive": false
+  },
+  "live3_cleanup": {
+    "core": null,
+    "context": null,
+    "remote_core": null,
+    "errors": [],
+    "source_checkpoints": [],
+    "consumed": {},
+    "ack_count": 0
+  },
+  "world_restored": true,
+  "failure_classification": "ENVIRONMENT_PRECHECK_FAILURE",
+  "performance_evaluation": "NOT_EVALUATED_ENVIRONMENT_NOT_VERIFIED"
+}

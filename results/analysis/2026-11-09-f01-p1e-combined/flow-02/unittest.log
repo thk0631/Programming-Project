@@ -1,0 +1,25 @@
+test_follow_restart_then_person_hold_and_termination (test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination) ... Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_p1e_combined.py", line 53, in observed
+    try:return step(owner,*a,**kw)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\m3_follow.py", line 154, in step
+    if turn_plan is not None:target,turn_proof=turn_plan.constrain(self.world,target,clock)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_turns.py", line 192, in constrain
+    if world.lead is not None and world.lead.exists:raise ValueError('MAP_ROUTE_LEAD_UNSUPPORTED')
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: MAP_ROUTE_LEAD_UNSUPPORTED
+FAIL
+
+======================================================================
+FAIL: test_follow_restart_then_person_hold_and_termination (test_f01_p1e_combined.CombinedTests.test_follow_restart_then_person_hold_and_termination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_f01_p1e_combined.py", line 66, in test_follow_restart_then_person_hold_and_termination
+    self.assertIsNone(r.loop.termination.request,str(r.loop.termination.request))
+AssertionError: {'reason': 'SAFETY_ABORT:RuntimeError:CORE_EXCEPTION:ValueError', 'clock': {'timestamp_s': 1.1, 'frame': 22}, 'follow_active_start': None, 'elapsed_follow_s': None} is not None : {'reason': 'SAFETY_ABORT:RuntimeError:CORE_EXCEPTION:ValueError', 'clock': {'timestamp_s': 1.1, 'frame': 22}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.266s
+
+FAILED (failures=1)

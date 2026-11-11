@@ -1,0 +1,4 @@
+재개81 — 이동 교차차량 실제 주행 기능 완성
+사용자 직접 지시: R80 원본과 실행 당시 소스 확인. 교차차량 이동 Action 생성/활성화/실행, 시작신호/제어소유권/실제명령, Town02 위치/방향/경로를 확인하고 수정. 신규 RISK와 연속성만으로 조기종료하지 않고 실제 이동 이후 센서→원격정지 검증. R75/R78 성공경로·v3 stop-only·Radar 연속성 유지. GT는 독립 평가.
+새 실제시험 단1회 승인: Town02/ClearNoon, 이동교차차량1대 최고10km/h, Ego정차/full brake 양의 최종throttle0, 정상요청<=40, 자동재시도0. 정상/Abort .2초, guard .05초. 필요한 WSL/CARLA/SR/ROS2 각1, peer/core/인지worker 각1, 정식 UAC Apply/Restore 각최대1. 기존 CARLA 방화벽2규칙 주소/포트2000-2002 EdgeTraversalBlock 및 앱별WER 진단의 적용/원복과 독립확인. Actor/World/Windows/WSL 복원.
+사소한 오류는 같은작업에서 수정, 이미성공한시험 불필요반복금지. 새실행기/검사프레임워크금지. 관찰준비재질문금지(AGENTS 명시적 면제, observation_ready=false/NOT_CONFIRMED), OS권한정상수행. 종료후 실행당시코드/원본센서/SRAction/원격제어/diff/원복/HANDOFF 통합ZIP. Git commit/push금지.

@@ -1,0 +1,176 @@
+SOURCE: src/autonomy/pedestrian_last_valid_4s.py
+SOURCE_SHA256: 0db5515afcc9bce6b1dff794f6abbafd32e9b06518763ad18ef41cc008bbe748
+SOURCE_LINES: 168
+SELECTED_LINES: 1-168
+PURPOSE: 선택형 마지막 유효 관측 4초 정책
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0001: """Explicit road19 experiment: last valid static hypothesis, never current GT.
+0002: 
+0003: The four seconds is an observation criterion, NOT proof of zero object motion.
+0004: The original reachable-set policy remains a separate unchanged selection.
+0005: """
+0006: from math import isfinite,isclose
+0007: from .pedestrian_resume import PathDeparture,LossEvidence4s
+0008: 
+0009: POLICY='pedestrian_last_valid_4s_v1'
+0010: SETTINGS=dict(policy=POLICY,absence_s=4.,clear_confirmation_s=.5,
+0011:     visible_departure='CURRENT_OUTSIDE_NONCLOSING_WITH_LOST_TRACK_4S',
+0012:     released_departure='RETAIN_CLEARED_TRACKS_WHILE_CURRENT_PATH_OBSERVED',
+0013:     outside_reserve_m=2.,assumption='LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION',
+0014:     weak_candidates='EXCLUDE_UNLINKED_BELOW_0_5_KEEP_LINKED_PATH_RISK',
+0015:     map='Town02',road_id=19,lane_id=-1,default_enabled=False)
+0016: 
+0017: 
+0018: def validate_evidence(c,clock):
+0019:     e=c.loss_4s
+0020:     if (type(e) is not LossEvidence4s or e.policy not in (POLICY,'pedestrian_one_shot_yield_v1') or e.frame!=clock.frame or
+0021:         e.timestamp_s!=clock.timestamp_s or type(e.detector_fresh) is not bool or
+0022:         len(e.measurements)!=c.person_count or len(e.weak_regions)>512):raise ValueError('F01_4S_EVIDENCE_BINDING')
+0023:     for i,m in enumerate(e.measurements):
+0024:         if (m.index!=i or not isfinite(m.confidence) or not .5<=m.confidence<=1 or
+0025:             (m.depth_distance_m is not None and (not isfinite(m.depth_distance_m) or m.depth_distance_m<=0)) or
+0026:             (c.candidates[i].observed and m.depth_distance_m is None)):raise ValueError('F01_4S_MEASUREMENT')
+0027:     for w in e.weak_regions:
+0028:         if (not isfinite(w.confidence) or not 0<=w.confidence<.5 or type(w.raw_index) is not int or w.raw_index<0 or
+0029:             len(w.bbox_xyxy_px)!=4 or not all(isfinite(x) for x in w.bbox_xyxy_px) or
+0030:             w.status not in ('OUTSIDE_PATH_CONE','CURRENT_PATH_VOLUME_OBSERVED','UNOBSERVED_PATH_INTERSECTION','INVALID_BOX')):
+0031:             raise ValueError('F01_4S_WEAK_REGION')
+0032:         pair=(w.start_s_m,w.end_s_m)
+0033:         if w.status in ('CURRENT_PATH_VOLUME_OBSERVED','UNOBSERVED_PATH_INTERSECTION'):
+0034:             if any(v is None or not isfinite(v) for v in pair) or pair[0]>pair[1]:raise ValueError('F01_4S_WEAK_INTERVAL')
+0035:         elif any(v is not None for v in pair):raise ValueError('F01_4S_WEAK_UNKNOWN')
+0036: 
+0037: 
+0038: class LastValid4s(PathDeparture):
+0039:     def __init__(self):
+0040:         super().__init__()
+0041:         self.loss_since=None;self.absence_elapsed=0.;self.weak_unresolved_end=None
+0042:         self.last_observation=None;self.current_weak=[];self.assumed=[]
+0043:         self.filtered_weak=[];self.linked_weak=[];self.linked_pending={};self.lost_wait=[]
+0044:         self.released_tracks=set()
+0045: 
+0046:     def set_release(self, released):
+0047:         # Called only by the state owner after physical hold + clearance.
+0048:         # No new hypothesis inherits another candidate's release permission.
+0049:         if not released:self.released_tracks.clear()
+0050:         elif not self.released_tracks:
+0051:             self.released_tracks={t['id'] for t in self.tracks if not t['blocking']}
+0052: 
+0053:     def observe(self,c,now,progress,route_length,*,horizon_s=.35):
+0054:         from types import SimpleNamespace
+0055:         validate_evidence(c,SimpleNamespace(frame=c.depth.stamp.frame,timestamp_s=now))
+0056:         if c.loss_4s is None:raise ValueError('F01_4S_SELECTED_EVIDENCE_REQUIRED')
+0057:         e=c.loss_4s
+0058:         continuous=self.memory_clock is None or isclose(now-self.memory_clock,.05,abs_tol=1e-7)
+0059:         super().observe_memory(c,now,progress)
+0060:         self.memory_clear=False;self.assumed=[]
+0061:         # Historical entries are never deleted by elapsed time. Valid updates
+0062:         # use the existing spatial/bbox association; aliases remain explicit.
+0063:         for t in self.tracks:
+0064:             if t['present'] and not t['unknown']:
+0065:                 for v,m in zip(c.candidates,e.measurements):
+0066:                     if v.bbox_xyxy_px==t['bbox'] and v.observed:
+0067:                         t['last_valid_confidence']=m.confidence;t['last_valid_depth_m']=m.depth_distance_m
+0068:             t['position_semantics']='LAST_VALID_MEASUREMENT'
+0069:         valid_stream=continuous and e.detector_fresh and c.calibrated
+0070:         if not valid_stream or e.measurements:
+0071:             self.loss_since=None;self.absence_elapsed=0.
+0072:         elif self.loss_since is None:self.loss_since=now
+0073:         if self.loss_since is not None:self.absence_elapsed=now-self.loss_since
+0074:         self.last_observation=dict(frame=e.frame,timestamp_s=now,confident_person_count=len(e.measurements),
+0075:             detector_fresh=e.detector_fresh,depth_valid=c.calibrated)
+0076:         self.current_weak=[];self.filtered_weak=[];self.linked_weak=[];current_unresolved_ids=set()
+0077:         # Tracks are created only by the existing >= .5 person producer.
+0078:         # A possible association retains every plausible hypothesis; it never
+0079:         # overwrites the last valid measurement or asserts physical identity.
+0080:         for w in e.weak_regions:
+0081:             matches=[t['id'] for t in self.tracks if self.overlaps(w.bbox_xyxy_px,t['bbox']) or
+0082:                 (t['last'] is not None and self.overlaps(w.bbox_xyxy_px,t['last'].bbox_xyxy_px))]
+0083:             record=dict(raw_index=w.raw_index,confidence=w.confidence,bbox_xyxy_px=list(w.bbox_xyxy_px),
+0084:                         identity='UNKNOWN',possible_hypotheses=matches)
+0085:             if not matches:
+0086:                 self.filtered_weak.append(dict(record,reason='BELOW_0_5_UNLINKED_NEW_PERSON_NOT_ADOPTED'))
+0087:                 continue
+0088:             self.linked_weak.append(dict(record,reason='POSSIBLY_LINKED_TRUSTED_PERSON_RETAINED'))
+0089:             if w.status in ('UNOBSERVED_PATH_INTERSECTION','INVALID_BOX'):
+0090:                 self.current_weak.append(w)
+0091:                 current_unresolved_ids.update(matches)
+0092:                 end=route_length+2.45 if w.end_s_m is None else w.end_s_m
+0093:                 for track_id in matches:self.linked_pending[track_id]=max(self.linked_pending.get(track_id,end),end)
+0094:         # Only unresolved regions belonging to a previously adopted person
+0095:         # persist. No confidence filter disables the independent Depth cap.
+0096:         covered_end=progress+2.45+c.visible_distance_m
+0097:         # Owner supplies .35 + speed/2 (existing braking model). Passing the
+0098:         # old person's position never proves the new forward corridor clear.
+0099:         speed=max(0.,2.*(horizon_s-.35))
+0100:         required_prefix=max(6.,2.+.35*speed+.25*speed*speed)
+0101:         released_space_ok=not self.released_tracks or c.visible_distance_m>=required_prefix
+0102:         if valid_stream and not self.current_weak:
+0103:             self.linked_pending={k:end for k,end in self.linked_pending.items() if covered_end<end}
+0104:         blockers=[];lost_wait=[]
+0105:         for t in self.tracks:
+0106:             v=t['last']
+0107:             outside=v is not None and (v.lateral_min_m>=c.path_half_width_m+2. or v.lateral_max_m<=-c.path_half_width_m-2.)
+0108:             accepted=(outside and t['nonclosing'] and t['samples']>=2 and valid_stream and released_space_ok and
+0109:                       v.s_max_m+2.<=covered_end and not (t['present'] and t['unknown']))
+0110:             t['static_position_assumption_eligible']=bool(accepted)
+0111:             t['reachable_policy_blocking']=t['blocking']
+0112:             t['blocking']=not accepted
+0113:             # A subsequently reacquired, measured and safely departed same
+0114:             # hypothesis supersedes its older weak-only localization gap.
+0115:             # Never clear an independent track or a current unresolved region.
+0116:             if accepted and t['present'] and not t['unknown'] and t['id'] not in current_unresolved_ids:
+0117:                 self.linked_pending.pop(t['id'],None)
+0118:             if not accepted:blockers.append(t['id'])
+0119:             else:self.assumed.append(t['id'])
+0120:             # A visible safe person cannot erase another recently lost person.
+0121:             # Its absence is measured from the last reliable classification,
+0122:             # including a classification whose Depth localization was invalid.
+0123:             if not t['present'] and t['id'] not in self.released_tracks and now-t['last_seen_s']<4.-1e-7:
+0124:                 lost_wait.append(t['id'])
+0125:         self.weak_unresolved_end=max(self.linked_pending.values(),default=None)
+0126:         if not self.tracks:reason='NO_LAST_VALID_PERSON_POSITION'
+0127:         elif not valid_stream:reason='CURRENT_SENSOR_STREAM_INVALID'
+0128:         elif not released_space_ok:reason='CURRENT_PATH_BRAKING_SPACE_UNPROVEN'
+0129:         elif blockers:reason='LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN'
+0130:         elif self.weak_unresolved_end is not None:reason='LINKED_PERSON_PATH_REGION_UNPROVEN'
+0131:         elif self.unresolved_overflow:reason='HYPOTHESIS_CAPACITY_UNRESOLVED'
+0132:         elif e.measurements and lost_wait:reason='WAITING_LOST_TRACK_4S_WITH_VISIBLE_PERSON'
+0133:         elif e.measurements:reason='CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED'
+0134:         elif self.released_tracks and all(t['id'] in self.released_tracks for t in self.tracks):
+0135:             reason='RELEASED_TRACKS_LAST_SAFE_CURRENT_PATH_CONFIRMED'
+0136:         elif self.absence_elapsed<4.-1e-7:reason='WAITING_4S_SIMULATION_ABSENCE'
+0137:         else:reason='LAST_VALID_STATIC_4S_CURRENT_PATH_CONFIRMED'
+0138:         ready=reason in ('LAST_VALID_STATIC_4S_CURRENT_PATH_CONFIRMED',
+0139:                          'RELEASED_TRACKS_LAST_SAFE_CURRENT_PATH_CONFIRMED',
+0140:                          'CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED')
+0141:         self.lost_wait=lost_wait
+0142:         self.reason=reason;self.missing_blockers=blockers if not ready else []
+0143:         # Existing state owner must revoke a prior release for any new veto,
+0144:         # even if there is no high-confidence person on this frame.
+0145:         self.unresolved=() if ready else ((None,) if not blockers else ())
+0146:         self.memory_clear=ready
+0147:         return ready
+0148: 
+0149:     def diagnostics(self):
+0150:         from dataclasses import asdict
+0151:         d=super().diagnostics()
+0152:         d.update(policy=POLICY,assumption=SETTINGS['assumption'],loss_start_sim_s=self.loss_since,
+0153:             absence_elapsed_sim_s=self.absence_elapsed,required_absence_sim_s=4.,
+0154:             last_observation=self.last_observation,static_assumption_hypotheses=self.assumed,
+0155:             weak_unresolved_end_s_m=self.weak_unresolved_end,current_weak_blockers=[dict(asdict(w),bbox_xyxy_px=list(w.bbox_xyxy_px)) for w in self.current_weak],
+0156:             # Raw boxes already travel in clearance.loss_4s and are saved by
+0157:             # the producer. Do not duplicate them and per-row constant strings
+0158:             # in the bounded DDS reply. Every excluded confidence is retained.
+0159:             filtered_new_person_count=len(self.filtered_weak),
+0160:             filtered_new_person_reason='BELOW_0_5_UNLINKED_NEW_PERSON_NOT_ADOPTED',
+0161:             filtered_new_person_candidates=[{k:r[k] for k in ('raw_index','confidence')} for r in self.filtered_weak],
+0162:             candidate_identity='UNKNOWN_NOT_CLASSIFICATION_TRUTH',
+0163:             linked_low_confidence_candidates=[{k:r[k] for k in ('raw_index','confidence','possible_hypotheses')} for r in self.linked_weak],
+0164:             linked_pending_regions={str(k):v for k,v in self.linked_pending.items()},
+0165:             lost_track_absence_wait=self.lost_wait,
+0166:             released_track_ids=sorted(self.released_tracks),
+0167:             scope='EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE')
+0168:         return d

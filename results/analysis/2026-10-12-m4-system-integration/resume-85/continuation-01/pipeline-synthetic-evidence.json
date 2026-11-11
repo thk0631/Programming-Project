@@ -1,0 +1,929 @@
+[
+  {
+    "actual": "NOT_RUN",
+    "external": "ROS/CARLA/PHYSICAL_SUPERVISION_DOUBLES",
+    "rows": [
+      {
+        "frame": 202,
+        "detail": {
+          "state": "APPROACH",
+          "fault": null,
+          "reasons": [],
+          "collision_windows": [],
+          "unresolved_risk_tracks": [],
+          "cap_mps": 5.555555555555555,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.05,
+              "frame": 201,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.05,
+              "frame": 201,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 203,
+        "detail": {
+          "state": "APPROACH",
+          "fault": null,
+          "reasons": [],
+          "collision_windows": [],
+          "unresolved_risk_tracks": [],
+          "cap_mps": 5.555555555555555,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.1,
+              "frame": 202,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.1,
+              "frame": 202,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 204,
+        "detail": {
+          "state": "YIELD",
+          "fault": null,
+          "reasons": [
+            "SENSOR_COLLISION_WINDOW",
+            "RISK_EXIT_NOT_OBSERVED"
+          ],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": [
+                0.0,
+                8.0
+              ],
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": true
+            }
+          ],
+          "unresolved_risk_tracks": [
+            "bounded-sensor-object"
+          ],
+          "cap_mps": 0.0,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.15,
+              "frame": 203,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "SENSOR_COLLISION_WINDOW",
+              "RISK_EXIT_NOT_OBSERVED"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.15,
+              "frame": 203,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 205,
+        "detail": {
+          "state": "YIELD",
+          "fault": null,
+          "reasons": [
+            "SENSOR_COLLISION_WINDOW",
+            "RISK_EXIT_NOT_OBSERVED"
+          ],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": [
+                0.0,
+                8.0
+              ],
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": true
+            }
+          ],
+          "unresolved_risk_tracks": [
+            "bounded-sensor-object"
+          ],
+          "cap_mps": 0.0,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.200000000000001,
+              "frame": 204,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "SENSOR_COLLISION_WINDOW",
+              "RISK_EXIT_NOT_OBSERVED"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.200000000000001,
+              "frame": 204,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 206,
+        "detail": {
+          "state": "YIELD",
+          "fault": null,
+          "reasons": [
+            "CLEAR_HOLD"
+          ],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [
+            "bounded-sensor-object"
+          ],
+          "cap_mps": 0.0,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.25,
+              "frame": 205,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "CLEAR_HOLD"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.25,
+              "frame": 205,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 207,
+        "detail": {
+          "state": "YIELD",
+          "fault": null,
+          "reasons": [
+            "CLEAR_HOLD"
+          ],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [
+            "bounded-sensor-object"
+          ],
+          "cap_mps": 0.0,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.3,
+              "frame": 206,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "CLEAR_HOLD"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.3,
+              "frame": 206,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 208,
+        "detail": {
+          "state": "YIELD",
+          "fault": null,
+          "reasons": [
+            "CLEAR_HOLD"
+          ],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [
+            "bounded-sensor-object"
+          ],
+          "cap_mps": 0.0,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.35,
+              "frame": 207,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 0.0,
+            "stop_required": true,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit",
+              "CLEAR_HOLD"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.35,
+              "frame": 207,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 209,
+        "detail": {
+          "state": "RESUME",
+          "fault": null,
+          "reasons": [],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [],
+          "cap_mps": 5.555555555555555,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.4,
+              "frame": 208,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.4,
+              "frame": 208,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 210,
+        "detail": {
+          "state": "RESUME",
+          "fault": null,
+          "reasons": [],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [],
+          "cap_mps": 5.555555555555555,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.450000000000001,
+              "frame": 209,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.450000000000001,
+              "frame": 209,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 211,
+        "detail": {
+          "state": "RESUME",
+          "fault": null,
+          "reasons": [],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [],
+          "cap_mps": 5.555555555555555,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.5,
+              "frame": 210,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.5,
+              "frame": 210,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 212,
+        "detail": {
+          "state": "RESUME",
+          "fault": null,
+          "reasons": [],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [],
+          "cap_mps": 5.555555555555555,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.55,
+              "frame": 211,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.55,
+              "frame": 211,
+              "valid": true
+            }
+          }
+        }
+      },
+      {
+        "frame": 213,
+        "detail": {
+          "state": "RESUME",
+          "fault": null,
+          "reasons": [],
+          "collision_windows": [
+            {
+              "track_id": "bounded-sensor-object",
+              "npc_window_s": null,
+              "ego_window_s": [
+                5.90663763185417,
+                8.0
+              ],
+              "collision_possible": false
+            }
+          ],
+          "unresolved_risk_tracks": [],
+          "cap_mps": 5.555555555555555,
+          "actual_calibration_claim": false,
+          "global_clearance": false,
+          "base_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.600000000000001,
+              "frame": 212,
+              "valid": true
+            }
+          },
+          "constrained_target": {
+            "target": {
+              "x_m": 80.9812312558084,
+              "y_m": -236.89273106227338,
+              "z_m": 0.0
+            },
+            "speed_mps": 5.555555555555555,
+            "stop_required": false,
+            "behavior": "CRUISE",
+            "reasons": [
+              "cruise_limit"
+            ],
+            "stamp": {
+              "source": "derived",
+              "timestamp_s": 10.600000000000001,
+              "frame": 212,
+              "valid": true
+            }
+          }
+        }
+      }
+    ],
+    "step": {
+      "request-1": 1,
+      "request-2": 1,
+      "request-3": 1,
+      "request-4": 1,
+      "request-5": 1,
+      "request-6": 1,
+      "request-7": 1,
+      "request-8": 1,
+      "request-9": 1,
+      "request-10": 1,
+      "request-11": 1,
+      "request-12": 1
+    },
+    "consume": {
+      "request-1": 1,
+      "request-2": 1,
+      "request-3": 1,
+      "request-4": 1,
+      "request-5": 1,
+      "request-6": 1,
+      "request-7": 1,
+      "request-8": 1,
+      "request-9": 1,
+      "request-10": 1,
+      "request-11": 1,
+      "request-12": 1
+    },
+    "ack": [
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":1,\"frame\":201,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":1,\"frame\":201,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":1,\"frame\":201,\"request_id\":\"request-1\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":1,\"frame\":201,\"request_id\":\"request-1\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":1,\"frame\":201,\"request_id\":\"request-1\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":1,\"frame\":201,\"request_id\":\"request-1\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":2,\"frame\":202,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":2,\"frame\":202,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":2,\"frame\":202,\"request_id\":\"request-2\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":2,\"frame\":202,\"request_id\":\"request-2\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":2,\"frame\":202,\"request_id\":\"request-2\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":2,\"frame\":202,\"request_id\":\"request-2\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":3,\"frame\":203,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":3,\"frame\":203,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":3,\"frame\":203,\"request_id\":\"request-3\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":3,\"frame\":203,\"request_id\":\"request-3\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":3,\"frame\":203,\"request_id\":\"request-3\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":3,\"frame\":203,\"request_id\":\"request-3\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":4,\"frame\":204,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":4,\"frame\":204,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":4,\"frame\":204,\"request_id\":\"request-4\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":4,\"frame\":204,\"request_id\":\"request-4\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":4,\"frame\":204,\"request_id\":\"request-4\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":4,\"frame\":204,\"request_id\":\"request-4\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":5,\"frame\":205,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":5,\"frame\":205,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":5,\"frame\":205,\"request_id\":\"request-5\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":5,\"frame\":205,\"request_id\":\"request-5\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":5,\"frame\":205,\"request_id\":\"request-5\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":5,\"frame\":205,\"request_id\":\"request-5\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":6,\"frame\":206,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":6,\"frame\":206,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":6,\"frame\":206,\"request_id\":\"request-6\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":6,\"frame\":206,\"request_id\":\"request-6\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":6,\"frame\":206,\"request_id\":\"request-6\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":6,\"frame\":206,\"request_id\":\"request-6\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":7,\"frame\":207,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":7,\"frame\":207,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":7,\"frame\":207,\"request_id\":\"request-7\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":7,\"frame\":207,\"request_id\":\"request-7\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":7,\"frame\":207,\"request_id\":\"request-7\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":7,\"frame\":207,\"request_id\":\"request-7\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":8,\"frame\":208,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":8,\"frame\":208,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":8,\"frame\":208,\"request_id\":\"request-8\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":8,\"frame\":208,\"request_id\":\"request-8\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":8,\"frame\":208,\"request_id\":\"request-8\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":8,\"frame\":208,\"request_id\":\"request-8\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":9,\"frame\":209,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":9,\"frame\":209,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":9,\"frame\":209,\"request_id\":\"request-9\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":9,\"frame\":209,\"request_id\":\"request-9\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":9,\"frame\":209,\"request_id\":\"request-9\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":9,\"frame\":209,\"request_id\":\"request-9\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":10,\"frame\":210,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":10,\"frame\":210,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":10,\"frame\":210,\"request_id\":\"request-10\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":10,\"frame\":210,\"request_id\":\"request-10\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":10,\"frame\":210,\"request_id\":\"request-10\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":10,\"frame\":210,\"request_id\":\"request-10\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":11,\"frame\":211,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":11,\"frame\":211,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":11,\"frame\":211,\"request_id\":\"request-11\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":11,\"frame\":211,\"request_id\":\"request-11\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":11,\"frame\":211,\"request_id\":\"request-11\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":11,\"frame\":211,\"request_id\":\"request-11\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":12,\"frame\":212,\"request_id\":\"\",\"sender\":\"sr_owner\",\"stage\":\"PARK\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":12,\"frame\":212,\"request_id\":\"\",\"sender\":\"core\",\"stage\":\"ACK_PARK\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":12,\"frame\":212,\"request_id\":\"request-12\",\"sender\":\"sr_owner\",\"stage\":\"BEGIN\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":12,\"frame\":212,\"request_id\":\"request-12\",\"sender\":\"core\",\"stage\":\"ACK_BEGIN\",\"version\":\"sr_step_bound_v1\"}"
+      ],
+      [
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":12,\"frame\":212,\"request_id\":\"request-12\",\"sender\":\"sr_owner\",\"stage\":\"END\",\"version\":\"sr_step_bound_v1\"}",
+        "{\"binding\":{\"core_config_sha256\":\"c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957\",\"ego_id\":501,\"run_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"session_id\":\"m4sr-live3-4d517fe1803e40f0a4c744f5ba57e68d\",\"world_id\":910001},\"epoch\":12,\"frame\":212,\"request_id\":\"request-12\",\"sender\":\"core\",\"stage\":\"ACK_END\",\"version\":\"sr_step_bound_v1\"}"
+      ]
+    ]
+  }
+]

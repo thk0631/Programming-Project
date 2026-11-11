@@ -1,0 +1,16 @@
+test_runtime_release_uses_actual_journal_signature_green_wait_and_timeout (test_scenario_intersection.IntersectionTests.test_runtime_release_uses_actual_journal_signature_green_wait_and_timeout) ... ERROR
+
+======================================================================
+ERROR: test_runtime_release_uses_actual_journal_signature_green_wait_and_timeout (test_scenario_intersection.IntersectionTests.test_runtime_release_uses_actual_journal_signature_green_wait_and_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_intersection.py", line 85, in test_runtime_release_uses_actual_journal_signature_green_wait_and_timeout
+    f=env['release_crossing'];self.assertFalse(f(SimulationClock(1.,20)));self.assertEqual(0,state['parameter'])
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "production release_crossing", line 622, in release_crossing
+TypeError: LifecycleJournal.record() got multiple values for argument 'state'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (errors=1)

@@ -1,0 +1,41 @@
+test_startup (test_integrated_demo_flow.IntegrationTests.test_startup) ... ERROR
+
+======================================================================
+ERROR: test_startup (test_integrated_demo_flow.IntegrationTests.test_startup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 143, in test_startup
+    r=Rig('startup')
+      ^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 139, in __init__
+    super().__init__(session='offline-integrated-'+label,plan_wire='{}',plan_loader=lambda _:load_plan(ROOT,'offline-integrated-'+label))
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1d_sensor_flow.py", line 159, in __init__
+    self.session=create_prepared_endpoint_session(profile=self.plan.profile,root=ROOT,session_id=session,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_integrated_demo_flow.py", line 132, in factory
+    kw['world'].tick()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 447, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\tests\test_p1d_sensor_flow.py", line 141, in <lambda>
+    self.world=endpoint.PacedWorld(self.raw,self.out,NS(request=lambda fn:(fn(),{'test_double':True})),phase_contract=self.phase)
+                                                                           ^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 425, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 804, in before_tick
+    clock=self._world_clock()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 616, in _world_clock
+    if self.world is None or self.boundary is None:self.fail('MISSING_PHASE_OWNERS')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\?꾨줈洹몃옒諛랁봽濡쒖젥??Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 586, in fail
+    raise RuntimeError(reason)
+RuntimeError: MISSING_PHASE_OWNERS
+
+----------------------------------------------------------------------
+Ran 1 test in 0.206s
+
+FAILED (errors=1)

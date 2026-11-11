@@ -27,7 +27,7 @@ RuntimeError: ACTUATION_CLOCK_GAP
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume08.py", line 40, in test_final_boundary_forces_brake_and_rejects_ready_or_other_writer
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume08.py", line 40, in test_final_boundary_forces_brake_and_rejects_ready_or_other_writer
     with self.assertRaisesRegex(RuntimeError,'READBACK_VIOLATION'):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: "READBACK_VIOLATION" does not match "ACTUATION_CLOCK_GAP"

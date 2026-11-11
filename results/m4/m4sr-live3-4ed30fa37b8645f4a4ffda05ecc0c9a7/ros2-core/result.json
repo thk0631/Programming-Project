@@ -1,0 +1,408 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "actual": "LIVE_CORE",
+  "pid": 586,
+  "binding": {
+    "run_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+    "session_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+    "world_id": 8593303002402161950,
+    "ego_id": 112,
+    "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+  },
+  "cleanup": {
+    "guard": {
+      "status": "CLOSED",
+      "reason": "SESSION_CLOSED",
+      "fault_wall": 352.237081557
+    },
+    "io": {
+      "status": "PASS",
+      "errors": [],
+      "phase_discarded": {
+        "tx": 0,
+        "rx": 0
+      }
+    },
+    "core": {
+      "state": "CLOSED",
+      "reason": "SESSION_CLOSED",
+      "sensor_cleanup_errors": [],
+      "scenario_performance": "NOT_EVALUATED",
+      "world_vehicle_cleanup": "EXTERNAL_OWNER_MUST_CONFIRM",
+      "actuation_enabled": false
+    }
+  },
+  "context": {
+    "status": "PASS"
+  },
+  "step_counts": {
+    "request-1": 1,
+    "request-2": 1,
+    "request-3": 1
+  },
+  "events": [
+    {
+      "event": "startup_begin",
+      "local_s": 349.650864462,
+      "identity": {
+        "binding": {
+          "run_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+          "session_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+          "world_id": 8593303002402161950,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "role": "core",
+        "case_id": "NOT_SPECIFIED"
+      },
+      "start_s": 349.650840386,
+      "deadline_s": 357.650840386
+    },
+    {
+      "event": "startup_graph_snapshot",
+      "local_s": 349.651084008,
+      "query_start_s": 349.650940135,
+      "query_end_s": 349.650963229,
+      "expected_nodes": [
+        [
+          "scenario_core",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ],
+        [
+          "scenario_peer",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ]
+      ],
+      "expected_count": 2,
+      "raw_nodes": [
+        [
+          "scenario_core",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ],
+        [
+          "scenario_peer",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ]
+      ],
+      "normalized_nodes": [
+        [
+          "scenario_core",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ],
+        [
+          "scenario_peer",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ]
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicates": [],
+      "status": "READY",
+      "predicates": {
+        "query_valid": true,
+        "no_unexpected": true,
+        "no_duplicate": true,
+        "exact_nodes": true,
+        "connection_conflict": false,
+        "connections_complete": true
+      },
+      "query_error": null,
+      "scope": "entire participant-visible graph; no namespace filtering",
+      "connections": {
+        "subscriptions": 1,
+        "publishers": 1,
+        "phase_subscriptions": 1,
+        "phase_publishers": 1
+      },
+      "connections_observed_s": 349.650938061,
+      "identity": {
+        "binding": {
+          "run_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+          "session_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+          "world_id": 8593303002402161950,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "role": "core",
+        "case_id": "NOT_SPECIFIED"
+      },
+      "owned_children": null,
+      "startup_start_s": 349.650840386,
+      "deadline_s": 357.650840386,
+      "elapsed_s": 0.0001228429999855507,
+      "hello_sent": false,
+      "hello_received": false,
+      "ready_received": false,
+      "phase": "STARTUP"
+    },
+    {
+      "event": "receive",
+      "local_s": 349.666417834,
+      "wire": "{\"binding\":{\"core_config_sha256\":\"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\",\"ego_id\":112,\"run_id\":\"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\",\"session_id\":\"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\",\"world_id\":8593303002402161950},\"kind\":\"HELLO\",\"nonce\":\"c924c20b3c854d188b0d3e1a749dfbc9\",\"schema\":\"scenario.smoke.readiness.v1\"}",
+      "callback_s": 349.666405711
+    },
+    {
+      "event": "startup_probe_matched",
+      "local_s": 349.666782875,
+      "kind": "HELLO",
+      "received_s": 349.666405711
+    },
+    {
+      "event": "startup_ready_decision",
+      "local_s": 349.66678576,
+      "identity": {
+        "binding": {
+          "run_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+          "session_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+          "world_id": 8593303002402161950,
+          "ego_id": 112,
+          "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+        },
+        "role": "core",
+        "case_id": "NOT_SPECIFIED"
+      },
+      "graph": {
+        "query_start_s": 349.666690781,
+        "query_end_s": 349.666705148,
+        "expected_nodes": [
+          [
+            "scenario_core",
+            "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+          ],
+          [
+            "scenario_peer",
+            "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+          ]
+        ],
+        "expected_count": 2,
+        "raw_nodes": [
+          [
+            "scenario_core",
+            "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+          ],
+          [
+            "scenario_peer",
+            "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+          ]
+        ],
+        "normalized_nodes": [
+          [
+            "scenario_core",
+            "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+          ],
+          [
+            "scenario_peer",
+            "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+          ]
+        ],
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "status": "READY",
+        "predicates": {
+          "query_valid": true,
+          "no_unexpected": true,
+          "no_duplicate": true,
+          "exact_nodes": true,
+          "connection_conflict": false,
+          "connections_complete": true
+        },
+        "query_error": null,
+        "scope": "entire participant-visible graph; no namespace filtering",
+        "connections": {
+          "subscriptions": 1,
+          "publishers": 1,
+          "phase_subscriptions": 1,
+          "phase_publishers": 1
+        },
+        "connections_observed_s": 349.666688276,
+        "identity": {
+          "binding": {
+            "run_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+            "session_id": "m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7",
+            "world_id": 8593303002402161950,
+            "ego_id": 112,
+            "core_config_sha256": "8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3"
+          },
+          "role": "core",
+          "case_id": "NOT_SPECIFIED"
+        },
+        "owned_children": null,
+        "startup_start_s": 349.650840386,
+        "deadline_s": 357.650840386,
+        "elapsed_s": 0.015864761999978327,
+        "hello_sent": false,
+        "hello_received": false,
+        "ready_received": false,
+        "phase": "STARTUP"
+      },
+      "start_s": 349.650840386,
+      "deadline_s": 357.650840386,
+      "decision_s": 349.666784368,
+      "probe_matched": true
+    },
+    {
+      "event": "graph_verified",
+      "local_s": 349.666787404,
+      "nodes": [
+        [
+          "scenario_core",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ],
+        [
+          "scenario_peer",
+          "/m4_scenario/s_77b180b393ca84789b015fe22c4e8fc1dd8bda49211f617d02af1c01df39c5bc"
+        ]
+      ]
+    },
+    {
+      "event": "graph_ready",
+      "local_s": 349.666788315,
+      "role": "core"
+    },
+    {
+      "event": "ready_reply_queued",
+      "local_s": 349.666808053,
+      "role": "core"
+    },
+    {
+      "event": "publish_start",
+      "local_s": 349.671617164,
+      "wire": "{\"binding\":{\"core_config_sha256\":\"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\",\"ego_id\":112,\"run_id\":\"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\",\"session_id\":\"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\",\"world_id\":8593303002402161950},\"kind\":\"READY\",\"nonce\":\"c924c20b3c854d188b0d3e1a749dfbc9\",\"schema\":\"scenario.smoke.readiness.v1\"}"
+    },
+    {
+      "event": "publish_end",
+      "local_s": 349.671713867,
+      "wire": "{\"binding\":{\"core_config_sha256\":\"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\",\"ego_id\":112,\"run_id\":\"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\",\"session_id\":\"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\",\"world_id\":8593303002402161950},\"kind\":\"READY\",\"nonce\":\"c924c20b3c854d188b0d3e1a749dfbc9\",\"schema\":\"scenario.smoke.readiness.v1\"}"
+    },
+    {
+      "event": "publish_return",
+      "local_start_s": 349.671616122,
+      "local_duration_s": 9.919799998669987e-05
+    },
+    {
+      "event": "receive",
+      "local_s": 351.573468652,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"request\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-1\", \"clock\": {\"timestamp_s\": 265.6830359324813, \"frame\": 114260}, \"estimate\": {\"status\": \"READY\", \"ego\": {\"position\": {\"x_m\": 136.50137329008368, \"y_m\": -105.44943237304688, \"z_m\": 0.2151060849428177}, \"speed_mps\": 0.0, \"yaw_rad\": 3.140912671877315, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"origins\": [{\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, {\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}]}, \"selection\": {\"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.01815873379173, \"relative_speed_mps\": 3.3297812933597015e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, \"evidence\": {\"origins\": [{\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}], \"coverage_valid\": true, \"invalid_reason\": null}, \"candidate_index\": 0, \"bbox\": [587.3455200195312, 384.0384216308594, 691.4554443359375, 467.7071228027344], \"diagnostics\": {\"reason\": null, \"confidence\": 0.8763708472251892, \"supporting_point_count\": 37, \"velocity_supporting_point_count\": 37, \"ambiguity_present\": true, \"eligible_candidate_count\": 2, \"route_rejected_indices\": [], \"measurement_age_s\": 0.0, \"minimum_support\": 6, \"support_rejected\": [{\"candidate_index\": 15, \"supporting_point_count\": 1}, {\"candidate_index\": 20, \"supporting_point_count\": 2}, {\"candidate_index\": 25, \"supporting_point_count\": 3}, {\"candidate_index\": 30, \"supporting_point_count\": 1}]}}}}",
+      "callback_s": 351.573460887
+    },
+    {
+      "event": "process_once_enter",
+      "local_s": 351.573716812
+    },
+    {
+      "event": "compute_start",
+      "local_s": 351.573734726,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"request\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-1\", \"clock\": {\"timestamp_s\": 265.6830359324813, \"frame\": 114260}, \"estimate\": {\"status\": \"READY\", \"ego\": {\"position\": {\"x_m\": 136.50137329008368, \"y_m\": -105.44943237304688, \"z_m\": 0.2151060849428177}, \"speed_mps\": 0.0, \"yaw_rad\": 3.140912671877315, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"origins\": [{\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, {\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}]}, \"selection\": {\"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.01815873379173, \"relative_speed_mps\": 3.3297812933597015e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, \"evidence\": {\"origins\": [{\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}], \"coverage_valid\": true, \"invalid_reason\": null}, \"candidate_index\": 0, \"bbox\": [587.3455200195312, 384.0384216308594, 691.4554443359375, 467.7071228027344], \"diagnostics\": {\"reason\": null, \"confidence\": 0.8763708472251892, \"supporting_point_count\": 37, \"velocity_supporting_point_count\": 37, \"ambiguity_present\": true, \"eligible_candidate_count\": 2, \"route_rejected_indices\": [], \"measurement_age_s\": 0.0, \"minimum_support\": 6, \"support_rejected\": [{\"candidate_index\": 15, \"supporting_point_count\": 1}, {\"candidate_index\": 20, \"supporting_point_count\": 2}, {\"candidate_index\": 25, \"supporting_point_count\": 3}, {\"candidate_index\": 30, \"supporting_point_count\": 1}]}}}}",
+      "received_s": 351.573460887
+    },
+    {
+      "event": "compute_end",
+      "local_s": 351.576538108,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-1\", \"clock\": {\"timestamp_s\": 265.6830359324813, \"frame\": 114260}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.01815873379173, \"relative_speed_mps\": 3.3297812933597015e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, \"observation_age_s\": 0.05000000074505806, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 351.57458646, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_start",
+      "local_s": 351.578689062,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-1\", \"clock\": {\"timestamp_s\": 265.6830359324813, \"frame\": 114260}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.01815873379173, \"relative_speed_mps\": 3.3297812933597015e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, \"observation_age_s\": 0.05000000074505806, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 351.57458646, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_end",
+      "local_s": 351.578783881,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-1\", \"clock\": {\"timestamp_s\": 265.6830359324813, \"frame\": 114260}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.01815873379173, \"relative_speed_mps\": 3.3297812933597015e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.63303593173623, \"frame\": 114259, \"valid\": true}}, \"observation_age_s\": 0.05000000074505806, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 351.57458646, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_return",
+      "local_start_s": 351.57868833,
+      "local_duration_s": 9.691400003930539e-05
+    },
+    {
+      "event": "receive",
+      "local_s": 351.851512156,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"request\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-2\", \"clock\": {\"timestamp_s\": 265.73303593322635, \"frame\": 114261}, \"estimate\": {\"status\": \"READY\", \"ego\": {\"position\": {\"x_m\": 136.50137329008368, \"y_m\": -105.44943237304688, \"z_m\": 0.2151060849428177}, \"speed_mps\": 0.0, \"yaw_rad\": 3.140912671877315, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"origins\": [{\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, {\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}]}, \"selection\": {\"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"evidence\": {\"origins\": [{\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}], \"coverage_valid\": true, \"invalid_reason\": null}, \"candidate_index\": 0, \"bbox\": [587.3411865234375, 384.3548583984375, 691.424072265625, 467.5874328613281], \"diagnostics\": {\"reason\": null, \"confidence\": 0.8760882616043091, \"supporting_point_count\": 39, \"velocity_supporting_point_count\": 39, \"ambiguity_present\": true, \"eligible_candidate_count\": 4, \"route_rejected_indices\": [], \"measurement_age_s\": 0.0, \"minimum_support\": 6, \"support_rejected\": [{\"candidate_index\": 10, \"supporting_point_count\": 1}, {\"candidate_index\": 16, \"supporting_point_count\": 1}]}}}}",
+      "callback_s": 351.851501867
+    },
+    {
+      "event": "process_once_enter",
+      "local_s": 351.852166235
+    },
+    {
+      "event": "compute_start",
+      "local_s": 351.852187686,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"request\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-2\", \"clock\": {\"timestamp_s\": 265.73303593322635, \"frame\": 114261}, \"estimate\": {\"status\": \"READY\", \"ego\": {\"position\": {\"x_m\": 136.50137329008368, \"y_m\": -105.44943237304688, \"z_m\": 0.2151060849428177}, \"speed_mps\": 0.0, \"yaw_rad\": 3.140912671877315, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"origins\": [{\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.6830359324813, \"frame\": 114260, \"valid\": true}}, {\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}]}, \"selection\": {\"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"evidence\": {\"origins\": [{\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}], \"coverage_valid\": true, \"invalid_reason\": null}, \"candidate_index\": 0, \"bbox\": [587.3411865234375, 384.3548583984375, 691.424072265625, 467.5874328613281], \"diagnostics\": {\"reason\": null, \"confidence\": 0.8760882616043091, \"supporting_point_count\": 39, \"velocity_supporting_point_count\": 39, \"ambiguity_present\": true, \"eligible_candidate_count\": 4, \"route_rejected_indices\": [], \"measurement_age_s\": 0.0, \"minimum_support\": 6, \"support_rejected\": [{\"candidate_index\": 10, \"supporting_point_count\": 1}, {\"candidate_index\": 16, \"supporting_point_count\": 1}]}}}}",
+      "received_s": 351.851501867
+    },
+    {
+      "event": "compute_end",
+      "local_s": 351.855264044,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-2\", \"clock\": {\"timestamp_s\": 265.73303593322635, \"frame\": 114261}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_age_s\": 0.0, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 351.853137986, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_start",
+      "local_s": 351.856797969,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-2\", \"clock\": {\"timestamp_s\": 265.73303593322635, \"frame\": 114261}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_age_s\": 0.0, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 351.853137986, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_end",
+      "local_s": 351.856900123,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-2\", \"clock\": {\"timestamp_s\": 265.73303593322635, \"frame\": 114261}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_age_s\": 0.0, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 351.853137986, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_return",
+      "local_start_s": 351.856797148,
+      "local_duration_s": 0.00010423700001638281
+    },
+    {
+      "event": "receive",
+      "local_s": 352.001773676,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"request\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-3\", \"clock\": {\"timestamp_s\": 265.7830359339714, \"frame\": 114262}, \"estimate\": {\"status\": \"READY\", \"ego\": {\"position\": {\"x_m\": 136.50137329008368, \"y_m\": -105.44943237304688, \"z_m\": 0.2151060849428177}, \"speed_mps\": 0.0, \"yaw_rad\": 3.140912671877315, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"origins\": [{\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}]}, \"selection\": {\"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"evidence\": {\"origins\": [{\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}], \"coverage_valid\": true, \"invalid_reason\": null}, \"candidate_index\": 0, \"bbox\": [587.3411865234375, 384.3548583984375, 691.424072265625, 467.5874328613281], \"diagnostics\": {\"reason\": null, \"confidence\": 0.8760882616043091, \"supporting_point_count\": 39, \"velocity_supporting_point_count\": 39, \"ambiguity_present\": true, \"eligible_candidate_count\": 4, \"route_rejected_indices\": [], \"measurement_age_s\": 0.0, \"minimum_support\": 6, \"support_rejected\": [{\"candidate_index\": 10, \"supporting_point_count\": 1}, {\"candidate_index\": 16, \"supporting_point_count\": 1}]}}}}",
+      "callback_s": 352.001764439
+    },
+    {
+      "event": "process_once_enter",
+      "local_s": 352.00202878
+    },
+    {
+      "event": "compute_start",
+      "local_s": 352.002046623,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"request\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-3\", \"clock\": {\"timestamp_s\": 265.7830359339714, \"frame\": 114262}, \"estimate\": {\"status\": \"READY\", \"ego\": {\"position\": {\"x_m\": 136.50137329008368, \"y_m\": -105.44943237304688, \"z_m\": 0.2151060849428177}, \"speed_mps\": 0.0, \"yaw_rad\": 3.140912671877315, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"origins\": [{\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"117\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, {\"sensor_id\": \"118\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}]}, \"selection\": {\"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"evidence\": {\"origins\": [{\"sensor_id\": \"119\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, {\"sensor_id\": \"120\", \"stamp\": {\"source\": \"sensor\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}], \"coverage_valid\": true, \"invalid_reason\": null}, \"candidate_index\": 0, \"bbox\": [587.3411865234375, 384.3548583984375, 691.424072265625, 467.5874328613281], \"diagnostics\": {\"reason\": null, \"confidence\": 0.8760882616043091, \"supporting_point_count\": 39, \"velocity_supporting_point_count\": 39, \"ambiguity_present\": true, \"eligible_candidate_count\": 4, \"route_rejected_indices\": [], \"measurement_age_s\": 0.0, \"minimum_support\": 6, \"support_rejected\": [{\"candidate_index\": 10, \"supporting_point_count\": 1}, {\"candidate_index\": 16, \"supporting_point_count\": 1}]}}}}",
+      "received_s": 352.001764439
+    },
+    {
+      "event": "compute_end",
+      "local_s": 352.004838037,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-3\", \"clock\": {\"timestamp_s\": 265.7830359339714, \"frame\": 114262}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_age_s\": 0.05000000074505806, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 352.00283156, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_start",
+      "local_s": 352.00704063,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-3\", \"clock\": {\"timestamp_s\": 265.7830359339714, \"frame\": 114262}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_age_s\": 0.05000000074505806, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 352.00283156, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_end",
+      "local_s": 352.007122605,
+      "wire": "{\"schema\": \"autonomy.scenario.v1\", \"coordinates\": \"project_right_handed_m_rad_left_positive_steer\", \"kind\": \"reply\", \"payload\": {\"binding\": {\"run_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"session_id\": \"m4sr-live3-4ed30fa37b8645f4a4ffda05ecc0c9a7\", \"world_id\": 8593303002402161950, \"ego_id\": 112, \"core_config_sha256\": \"8e65e1ddcf595c757324d6c5cfbc2c7c62031e9d491969f3149cba0f5d54cfa3\"}, \"request_id\": \"request-3\", \"clock\": {\"timestamp_s\": 265.7830359339714, \"frame\": 114262}, \"valid\": true, \"command\": {\"steer\": 1.1305131280261318e-06, \"throttle\": 1.0, \"brake\": 0.0, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"detail\": {\"behavior\": \"CRUISE\", \"target\": {\"target\": {\"x_m\": 132.50137421220913, \"y_m\": -105.44671630921925, \"z_m\": 0.0}, \"speed_mps\": 2.7777777777777777, \"stop_required\": false, \"behavior\": \"CRUISE\", \"reasons\": [\"cruise_limit\", \"lead_gap_limit\"], \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.7830359339714, \"frame\": 114262, \"valid\": true}}, \"observation_status\": \"VALID_LEAD\", \"observation\": {\"exists\": true, \"on_route\": true, \"gap_m\": 10.013372433049538, \"relative_speed_mps\": -2.298103936482221e-06, \"stamp\": {\"source\": \"derived\", \"timestamp_s\": 265.73303593322635, \"frame\": 114261, \"valid\": true}}, \"observation_age_s\": 0.05000000074505806, \"abort_reason\": null, \"controller_input_origin\": \"SENSOR_ONLY\", \"signal_mode\": \"DISABLED_BY_SCENARIO\", \"freshness_bound_s\": 0.25, \"observation_validation_started_monotonic_s\": 352.00283156, \"state\": \"RUNNING\", \"applied\": false, \"actuation_enabled\": false, \"command_is_proposal\": true}}}"
+    },
+    {
+      "event": "publish_return",
+      "local_start_s": 352.007039828,
+      "local_duration_s": 8.405899995977961e-05
+    }
+  ],
+  "source_checkpoints": [
+    {
+      "stage": "BEFORE_READY",
+      "start_s": 348.318010829,
+      "status": "PASS",
+      "end_s": 349.633821121
+    },
+    {
+      "stage": "AFTER_RESOURCE_CLOSE",
+      "start_s": 352.242800721,
+      "status": "PASS",
+      "end_s": 353.543893578
+    }
+  ],
+  "stop_lf": true
+}

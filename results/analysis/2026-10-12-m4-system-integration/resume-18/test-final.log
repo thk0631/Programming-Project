@@ -87,7 +87,7 @@ test_world_reload_or_actor_loss (test_scenario_hook.HookTests.test_world_reload_
 FAIL: test_late_collision_cannot_be_hidden_by_successful_brake_readback (test_scenario_resume18.Resume18Tests.test_late_collision_cannot_be_hidden_by_successful_brake_readback)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 169, in test_late_collision_cannot_be_hidden_by_successful_brake_readback
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_resume18.py", line 169, in test_late_collision_cannot_be_hidden_by_successful_brake_readback
     self.assertIn('COLLISION',loop.termination.result['error'])
 AssertionError: 'COLLISION' not found in 'SAFETY_ABORT:TimeoutError:WORKER_RESPONSE_TIMEOUT'
 

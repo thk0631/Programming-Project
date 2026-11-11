@@ -1,0 +1,41 @@
+{
+  "status": "F01_RESUME20_ADMIN_APPLY_BLOCKED_BEFORE_DRIVING",
+  "run_id": "m4sr-live3-3db62883c45648fe85a06abddd62f009",
+  "observed_local_time": "2026-11-10 08:15 KST",
+  "first_observed_failure": "Administrator Apply process exit 1; exact exception not captured",
+  "admin_process_started": 25872,
+  "admin_exit": 1,
+  "session_called": false,
+  "runtime_result_exists": false,
+  "diagnostics_record_directory_exists": false,
+  "restore_exit": null,
+  "restored_readback_exists": false,
+  "firewall_before_after_identical": true,
+  "wer_app_key_present": false,
+  "holder_exited": true,
+  "holder_exit": 0,
+  "distro_state_at_final_record": "Running",
+  "port_records": [
+    {
+      "LocalPort": 2000,
+      "RemotePort": 0,
+      "OwningProcess": 22784,
+      "State": null
+    },
+    {
+      "LocalPort": 2000,
+      "RemotePort": 443,
+      "OwningProcess": 22784,
+      "State": 1
+    }
+  ],
+  "port_record_semantics": "Any TCP connection with local or remote port 2000-2002; not verified CARLA ownership",
+  "candidate_not_confirmed": "Assert-NoCarla rejects any such TCP connection. A connection was recorded after Apply failed, but the admin-time snapshot and exception are absent.",
+  "drive_result": "NOT_RUN_OR_NOT_VERIFIED_NO_SESSION_INVOCATION",
+  "restore_verdict": "RESTORE_NOT_RUN; recorded firewall unchanged/WER absent, not RESTORED_READBACK_PASS",
+  "execution_budget": "CLOSED_CONSUMED_NO_RETRY",
+  "new_run_created": false,
+  "code_changes": false,
+  "tests_repeated": false,
+  "minimum_followup": "Capture administrator errors before record-directory creation and retain protocol/state/local+remote address/process identity at guard time; do not kill PID based on port number or relax actual listener checks."
+}

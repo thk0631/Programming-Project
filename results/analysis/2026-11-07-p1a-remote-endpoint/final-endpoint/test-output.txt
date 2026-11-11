@@ -1,0 +1,42 @@
+test_config_route_hash_map_coordinates_scope_tamper (test_scenario_prepared_endpoint.BindingTests.test_config_route_hash_map_coordinates_scope_tamper) ... ok
+test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer (test_scenario_prepared_endpoint.BindingTests.test_explicit_profile_pins_source_slice_geometry_no_controller_on_peer) ... ok
+test_offline_xosc_uses_prepared_poses_without_changing_original (test_scenario_prepared_endpoint.BindingTests.test_offline_xosc_uses_prepared_poses_without_changing_original) ... ok
+test_sensor_factory_binds_existing_lease_without_early_creation (test_scenario_prepared_endpoint.BindingTests.test_sensor_factory_binds_existing_lease_without_early_creation) ... ok
+test_cleanup_error_vetoes_terminal_candidate_without_repeated_stop (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_cleanup_error_vetoes_terminal_candidate_without_repeated_stop) ... ok
+test_deferred_cleanup_failure_vetoes_endpoint (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_deferred_cleanup_failure_vetoes_endpoint) ... ok
+test_duplicate_and_gap_frame_never_credit_endpoint (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_and_gap_frame_never_credit_endpoint) ... ok
+test_duplicate_same_frame_stops_without_second_core_step (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_duplicate_same_frame_stops_without_second_core_step) ... ok
+test_either_speed_and_sensor_gt_position_mismatch_never_complete (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_either_speed_and_sensor_gt_position_mismatch_never_complete) ... ok
+test_endpoint_cap_precedes_free_twenty_request (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_cap_precedes_free_twenty_request) ... ERROR
+test_endpoint_command_api_return_does_not_credit_hold (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_command_api_return_does_not_credit_hold) ... ok
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ok
+test_forced_final_brake_is_not_endpoint_success (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_forced_final_brake_is_not_endpoint_success) ... ok
+test_foreign_actual_world_and_legacy_approval_cannot_enable_profile (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_foreign_actual_world_and_legacy_approval_cannot_enable_profile) ... ok
+test_late_native_return_preserves_p0_then_one_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_native_return_preserves_p0_then_one_owner_brake) ... ok
+test_late_reply_no_consume_or_normal_apply (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_late_reply_no_consume_or_normal_apply) ... ok
+test_legacy_sensor_read_with_constructor_default_driving_scope (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_legacy_sensor_read_with_constructor_default_driving_scope) ... ok
+test_missing_clock_or_illegal_lead_is_rejected_by_endpoint_codec (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_missing_clock_or_illegal_lead_is_rejected_by_endpoint_codec) ... ok
+test_post_codec_progress_forgery_is_rejected_before_actuation (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_post_codec_progress_forgery_is_rejected_before_actuation) ... ok
+test_readback_mismatch_no_success_and_owner_brake (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_readback_mismatch_no_success_and_owner_brake) ... ok
+test_stale_or_missing_sensor_clock_blocks_without_step (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stale_or_missing_sensor_clock_blocks_without_step) ... ok
+test_stationary_actor_loss_or_unexpected_signal_remains_veto (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_stationary_actor_loss_or_unexpected_signal_remains_veto) ... ok
+test_twenty_request_single_core_proposal_apply_readback_and_acks (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_twenty_request_single_core_proposal_apply_readback_and_acks) ... ok
+test_unexpected_traffic_signal_veto_even_in_endpoint_scope (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_unexpected_traffic_signal_veto_even_in_endpoint_scope) ... ok
+test_wrong_route_binding_rejected_before_controller (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_wrong_route_binding_rejected_before_controller) ... ok
+
+======================================================================
+ERROR: test_endpoint_cap_precedes_free_twenty_request (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_cap_precedes_free_twenty_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 242, in test_endpoint_cap_precedes_free_twenty_request
+    self.assertGreater(value,0.);self.assertLess(value,20/3.6)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 1267, in assertGreater
+    if not a > b:
+           ^^^^^
+TypeError: '>' not supported between instances of 'NoneType' and 'float'
+
+----------------------------------------------------------------------
+Ran 25 tests in 6.189s
+
+FAILED (errors=1)

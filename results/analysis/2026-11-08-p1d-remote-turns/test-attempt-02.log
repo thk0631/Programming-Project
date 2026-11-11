@@ -1,0 +1,61 @@
+test_body_lane_unknown_and_corridor_veto (test_scenario_turns.TurnsTests.test_body_lane_unknown_and_corridor_veto) ... ok
+test_both_saved_routes_through_remote_curve_steer_endpoint_readback (test_scenario_turns.TurnsTests.test_both_saved_routes_through_remote_curve_steer_endpoint_readback) ... ok
+test_route_direction_discontinuity_lane_and_pose_rejected (test_scenario_turns.TurnsTests.test_route_direction_discontinuity_lane_and_pose_rejected) ... ok
+test_sensor_factory_uses_exact_turn_route_and_no_actual_enable (test_scenario_turns.TurnsTests.test_sensor_factory_uses_exact_turn_route_and_no_actual_enable) ... ok
+test_signal_unknown_and_missing_readback_never_endpoint_success (test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success) ... FAIL
+test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) ... 
+  test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='LEFT') ... FAIL
+  test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='RIGHT') ... FAIL
+test_wrong_binding_schema_and_reply_steer_cannot_be_consumed (test_scenario_turns.TurnsTests.test_wrong_binding_schema_and_reply_steer_cannot_be_consumed) ... ok
+test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup (test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup) ... ok
+test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint (test_scenario_signal.ConnectedTests.test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint) ... ok
+
+======================================================================
+FAIL: test_signal_unknown_and_missing_readback_never_endpoint_success (test_scenario_turns.TurnsTests.test_signal_unknown_and_missing_readback_never_endpoint_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 225, in test_signal_unknown_and_missing_readback_never_endpoint_success
+    rig=TurnRig(signals=True);r=rig.r
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 106, in __init__
+    try:old.Rig.__init__(self.r)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 116, in __init__
+    if self.loop.termination.request:raise AssertionError(self.loop.termination.request)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reason': "SAFETY_ABORT:TypeError:'<=' not supported between instances of 'float' and 'Projection'", 'clock': {'timestamp_s': 1.05, 'frame': 21}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+======================================================================
+FAIL: test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='LEFT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 154, in test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit
+    rig=TurnRig(direction,signals=True);r=rig.r;sp=rig.plan.signal_plan
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 106, in __init__
+    try:old.Rig.__init__(self.r)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 116, in __init__
+    if self.loop.termination.request:raise AssertionError(self.loop.termination.request)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reason': "SAFETY_ABORT:TypeError:'<=' not supported between instances of 'float' and 'Projection'", 'clock': {'timestamp_s': 1.05, 'frame': 21}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+======================================================================
+FAIL: test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit (test_scenario_turns.TurnsTests.test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit) (direction='RIGHT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 154, in test_turns_rgb_green_does_not_remove_curve_or_endpoint_limit
+    rig=TurnRig(direction,signals=True);r=rig.r;sp=rig.plan.signal_plan
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_turns.py", line 106, in __init__
+    try:old.Rig.__init__(self.r)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 116, in __init__
+    if self.loop.termination.request:raise AssertionError(self.loop.termination.request)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'reason': "SAFETY_ABORT:TypeError:'<=' not supported between instances of 'float' and 'Projection'", 'clock': {'timestamp_s': 1.05, 'frame': 21}, 'follow_active_start': None, 'elapsed_follow_s': None}
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.633s
+
+FAILED (failures=3)

@@ -1,0 +1,159 @@
+{
+  "pid": 309,
+  "parent_pid": 308,
+  "started_utc": "2026-11-07T12:37:23.129486+00:00",
+  "proc_start_ticks": "554",
+  "boot_id": "3e50782c-38cb-416a-8ffd-9db8c21c42bd",
+  "distribution": "Ubuntu-22.04",
+  "max_lifetime_s": 1800,
+  "status": "COLLECTED_HOLDING",
+  "observed_utc": "2026-11-07T12:37:23.139643+00:00",
+  "addresses": [
+    {
+      "ifindex": 1,
+      "ifname": "lo",
+      "flags": [
+        "LOOPBACK",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 65536,
+      "qdisc": "noqueue",
+      "operstate": "UNKNOWN",
+      "group": "default",
+      "txqlen": 1000,
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "127.0.0.1",
+          "prefixlen": 8,
+          "scope": "host",
+          "label": "lo",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        },
+        {
+          "family": "inet",
+          "local": "10.255.255.254",
+          "prefixlen": 32,
+          "broadcast": "10.255.255.254",
+          "scope": "global",
+          "label": "lo",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    },
+    {
+      "ifindex": 2,
+      "ifname": "eth0",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "mq",
+      "operstate": "UP",
+      "group": "default",
+      "txqlen": 1000,
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "172.29.86.81",
+          "prefixlen": 20,
+          "broadcast": "172.29.95.255",
+          "scope": "global",
+          "label": "eth0",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "dst": "default",
+      "gateway": "172.29.80.1",
+      "dev": "eth0",
+      "protocol": "kernel",
+      "flags": []
+    },
+    {
+      "dst": "172.29.80.0/20",
+      "dev": "eth0",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "172.29.86.81",
+      "flags": []
+    }
+  ],
+  "host_route": [
+    {
+      "dst": "172.29.80.1",
+      "dev": "eth0",
+      "prefsrc": "172.29.86.81",
+      "flags": [],
+      "uid": 1000,
+      "cache": []
+    }
+  ],
+  "networking_mode": "nat",
+  "commands": [
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "address",
+        "show"
+      ],
+      "start_utc": "2026-11-07T12:37:23.129708+00:00",
+      "exit_code": 0,
+      "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet\",\"local\":\"10.255.255.254\",\"prefixlen\":32,\"broadcast\":\"10.255.255.254\",\"scope\":\"global\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"172.29.86.81\",\"prefixlen\":20,\"broadcast\":\"172.29.95.255\",\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": "",
+      "end_utc": "2026-11-07T12:37:23.135888+00:00"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show"
+      ],
+      "start_utc": "2026-11-07T12:37:23.135902+00:00",
+      "exit_code": 0,
+      "stdout": "[{\"dst\":\"default\",\"gateway\":\"172.29.80.1\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"flags\":[]},{\"dst\":\"172.29.80.0/20\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"172.29.86.81\",\"flags\":[]}]\n",
+      "stderr": "",
+      "end_utc": "2026-11-07T12:37:23.137326+00:00"
+    },
+    {
+      "argv": [
+        "wslinfo",
+        "--networking-mode"
+      ],
+      "start_utc": "2026-11-07T12:37:23.137335+00:00",
+      "exit_code": 0,
+      "stdout": "nat\n",
+      "stderr": "",
+      "end_utc": "2026-11-07T12:37:23.138166+00:00"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "get",
+        "172.29.80.1"
+      ],
+      "start_utc": "2026-11-07T12:37:23.138214+00:00",
+      "exit_code": 0,
+      "stdout": "[{\"dst\":\"172.29.80.1\",\"dev\":\"eth0\",\"prefsrc\":\"172.29.86.81\",\"flags\":[],\"uid\":1000,\"cache\":[]}]\n",
+      "stderr": "",
+      "end_utc": "2026-11-07T12:37:23.139633+00:00"
+    }
+  ]
+}

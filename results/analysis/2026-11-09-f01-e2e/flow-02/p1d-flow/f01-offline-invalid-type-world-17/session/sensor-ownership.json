@@ -1,0 +1,308 @@
+{
+  "session_id": "f01-offline-invalid-type",
+  "ego_id": 112,
+  "world_id": 17,
+  "sensors": [
+    {
+      "kind": "gnss",
+      "id": 119,
+      "parent_id": 112,
+      "attributes": {
+        "sensor_tick": "0.0",
+        "noise_seed": "2042",
+        "noise_lat_bias": "0.0",
+        "noise_lat_stddev": "0.0",
+        "noise_lon_bias": "0.0",
+        "noise_lon_stddev": "0.0",
+        "noise_alt_bias": "0.0",
+        "noise_alt_stddev": "0.0"
+      },
+      "mount_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "runtime_binding": {
+        "identity": {
+          "session_id": "f01-offline-invalid-type",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "f01-offline-invalid-type",
+            "session_id": "f01-offline-invalid-type",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "2fd4c217953a28b3f2f1466518bc4805f962fa56fbae6472e059c350f6c92062"
+          }
+        },
+        "kind": "gnss",
+        "actor_id": 119,
+        "sensor_type": "sensor.other.gnss",
+        "front_config": null
+      }
+    },
+    {
+      "kind": "imu",
+      "id": 120,
+      "parent_id": 112,
+      "attributes": {
+        "sensor_tick": "0.0",
+        "noise_seed": "2042",
+        "noise_accel_stddev_x": "0.0",
+        "noise_gyro_stddev_x": "0.0",
+        "noise_gyro_bias_x": "0.0",
+        "noise_accel_stddev_y": "0.0",
+        "noise_gyro_stddev_y": "0.0",
+        "noise_gyro_bias_y": "0.0",
+        "noise_accel_stddev_z": "0.0",
+        "noise_gyro_stddev_z": "0.0",
+        "noise_gyro_bias_z": "0.0"
+      },
+      "mount_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "runtime_binding": {
+        "identity": {
+          "session_id": "f01-offline-invalid-type",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "f01-offline-invalid-type",
+            "session_id": "f01-offline-invalid-type",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "2fd4c217953a28b3f2f1466518bc4805f962fa56fbae6472e059c350f6c92062"
+          }
+        },
+        "kind": "imu",
+        "actor_id": 120,
+        "sensor_type": "sensor.other.imu",
+        "front_config": null
+      }
+    },
+    {
+      "kind": "rgb",
+      "id": 121,
+      "parent_id": 112,
+      "attributes": {
+        "image_size_x": "1280",
+        "image_size_y": "720",
+        "fov": "90",
+        "sensor_tick": "0",
+        "lens_k": "0",
+        "lens_kcube": "0"
+      },
+      "mount_xyz": [
+        1.5,
+        0.0,
+        2.0
+      ],
+      "session_camera_binding": {
+        "session_id": "f01-offline-invalid-type",
+        "world_id": 17,
+        "ego_id": 112,
+        "plan_sha256": "6fea80d104836ae032fc7036adf8b88216eee48a665797a92450be3de5cf0369",
+        "logical_ego_reference": "f01-offline-invalid-type-hero",
+        "actual_sensor_id": 121,
+        "actual_parent_id": 112,
+        "packet_config": {
+          "reference": "f01-offline-invalid-type-camera",
+          "sensor_id": "f01-offline-invalid-type-rgb",
+          "sensor_type": "sensor.camera.rgb",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              1.5,
+              0.0,
+              2.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "width": 1280,
+            "height": 720,
+            "horizontal_fov_deg": 90.0
+          }
+        },
+        "static_camera_sha256": "79521492bea979fd6940d417f010aae0359a43e8993f4a3251ac12a2b0f427f1"
+      },
+      "packet_config": {
+        "reference": "f01-offline-invalid-type-camera",
+        "sensor_id": "f01-offline-invalid-type-rgb",
+        "sensor_type": "sensor.camera.rgb",
+        "parent_ego_reference": "112",
+        "mounting": {
+          "translation_m": [
+            1.5,
+            0.0,
+            2.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested_sensor_tick_s": 0.0,
+        "spec": {
+          "width": 1280,
+          "height": 720,
+          "horizontal_fov_deg": 90.0
+        }
+      },
+      "runtime_binding": {
+        "identity": {
+          "session_id": "f01-offline-invalid-type",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "f01-offline-invalid-type",
+            "session_id": "f01-offline-invalid-type",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "2fd4c217953a28b3f2f1466518bc4805f962fa56fbae6472e059c350f6c92062"
+          }
+        },
+        "kind": "rgb",
+        "actor_id": 121,
+        "sensor_type": "sensor.camera.rgb",
+        "front_config": {
+          "reference": "f01-offline-invalid-type-camera",
+          "sensor_id": "f01-offline-invalid-type-rgb",
+          "sensor_type": "sensor.camera.rgb",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              1.5,
+              0.0,
+              2.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "width": 1280,
+            "height": 720,
+            "horizontal_fov_deg": 90.0
+          }
+        }
+      }
+    },
+    {
+      "kind": "radar",
+      "id": 122,
+      "parent_id": 112,
+      "attributes": {
+        "horizontal_fov": "30",
+        "vertical_fov": "10",
+        "range": "60",
+        "points_per_second": "1500",
+        "sensor_tick": "0"
+      },
+      "mount_xyz": [
+        2.54,
+        0.0,
+        0.8
+      ],
+      "packet_config": {
+        "reference": "f01-offline-invalid-type-radar-122",
+        "sensor_id": "122",
+        "sensor_type": "sensor.other.radar",
+        "parent_ego_reference": "112",
+        "mounting": {
+          "translation_m": [
+            2.54,
+            0.0,
+            0.8
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested_sensor_tick_s": 0.0,
+        "spec": {
+          "horizontal_fov_deg": 30.0,
+          "vertical_fov_deg": 10.0,
+          "range_m": 60.0,
+          "points_per_second": 1500
+        }
+      },
+      "runtime_binding": {
+        "identity": {
+          "session_id": "f01-offline-invalid-type",
+          "world_id": 17,
+          "ego_id": 112,
+          "scenario_binding": {
+            "run_id": "f01-offline-invalid-type",
+            "session_id": "f01-offline-invalid-type",
+            "world_id": 17,
+            "ego_id": 112,
+            "core_config_sha256": "2fd4c217953a28b3f2f1466518bc4805f962fa56fbae6472e059c350f6c92062"
+          }
+        },
+        "kind": "radar",
+        "actor_id": 122,
+        "sensor_type": "sensor.other.radar",
+        "front_config": {
+          "reference": "f01-offline-invalid-type-radar-122",
+          "sensor_id": "122",
+          "sensor_type": "sensor.other.radar",
+          "parent_ego_reference": "112",
+          "mounting": {
+            "translation_m": [
+              2.54,
+              0.0,
+              0.8
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "requested_sensor_tick_s": 0.0,
+          "spec": {
+            "horizontal_fov_deg": 30.0,
+            "vertical_fov_deg": 10.0,
+            "range_m": 60.0,
+            "points_per_second": 1500
+          }
+        }
+      }
+    }
+  ],
+  "signal_runtime_binding": {
+    "session_id": "f01-offline-invalid-type",
+    "world_id": 17,
+    "ego_id": 112,
+    "plan_sha256": "6fea80d104836ae032fc7036adf8b88216eee48a665797a92450be3de5cf0369",
+    "logical_ego_reference": "f01-offline-invalid-type-hero",
+    "association_record_capacity": 2401
+  },
+  "sensor_identity": {
+    "session_id": "f01-offline-invalid-type",
+    "world_id": 17,
+    "ego_id": 112,
+    "scenario_binding": {
+      "run_id": "f01-offline-invalid-type",
+      "session_id": "f01-offline-invalid-type",
+      "world_id": 17,
+      "ego_id": 112,
+      "core_config_sha256": "2fd4c217953a28b3f2f1466518bc4805f962fa56fbae6472e059c350f6c92062"
+    }
+  },
+  "tick_owner": "scenario_runner"
+}

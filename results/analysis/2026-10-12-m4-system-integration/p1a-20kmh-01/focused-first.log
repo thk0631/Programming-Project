@@ -1,0 +1,61 @@
+test_actual_runtime_binding_20_with_owned_external_ports (test_scenario_endpoint_20kmh.ProfileTests.test_actual_runtime_binding_20_with_owned_external_ports) ... ok
+test_official_xosc_copy_and_map_checks (test_scenario_endpoint_20kmh.ProfileTests.test_official_xosc_copy_and_map_checks) ... ok
+test_sealed_actual_core_loader_binds_new_profile_hash (test_scenario_endpoint_20kmh.ProfileTests.test_sealed_actual_core_loader_binds_new_profile_hash) ... ok
+test_separate_route_config_and_exact_speed_authority (test_scenario_endpoint_20kmh.ProfileTests.test_separate_route_config_and_exact_speed_authority) ... ok
+test_22_not_failure_25_caution_not_abort (test_scenario_endpoint_20kmh.RemoteChainTests.test_22_not_failure_25_caution_not_abort) ... FAIL
+test_full_remote_start_cruise_endpoint_apply_readback_and_ack (test_scenario_endpoint_20kmh.RemoteChainTests.test_full_remote_start_cruise_endpoint_apply_readback_and_ack) ... ERROR
+test_late_response_keeps_point_two_abort_no_consume (test_scenario_endpoint_20kmh.RemoteChainTests.test_late_response_keeps_point_two_abort_no_consume) ... ok
+test_measurement_gap_does_not_create_hold (test_scenario_endpoint_20kmh.RemoteChainTests.test_measurement_gap_does_not_create_hold) ... ERROR
+test_stale_sensor_no_step_and_missing_brake_no_apply (test_scenario_endpoint_20kmh.RemoteChainTests.test_stale_sensor_no_step_and_missing_brake_no_apply) ... ok
+test_single_remote_controller_normal_endpoint_and_stop_readback (test_scenario_endpoint_live_entry.LiveBoundaryTests.test_single_remote_controller_normal_endpoint_and_stop_readback) ... ok
+test_gt_speed_limit_preserves_brake_and_no_normal_apply (test_scenario_endpoint_live_entry.LiveBoundaryTests.test_gt_speed_limit_preserves_brake_and_no_normal_apply) ... ok
+test_exact_authority_and_old_scopes (test_scenario_endpoint_live_entry.EntryTests.test_exact_authority_and_old_scopes) ... ok
+
+======================================================================
+ERROR: test_full_remote_start_cruise_endpoint_apply_readback_and_ack (test_scenario_endpoint_20kmh.RemoteChainTests.test_full_remote_start_cruise_endpoint_apply_readback_and_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_endpoint_20kmh.py", line 115, in test_full_remote_start_cruise_endpoint_apply_readback_and_ack
+    self.assertLess(r.core.endpoint.core.follow.controller.previous_target,20/3.6)
+  File "C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 1255, in assertLess
+    if not a < b:
+           ^^^^^
+TypeError: '<' not supported between instances of 'NoneType' and 'float'
+
+======================================================================
+ERROR: test_measurement_gap_does_not_create_hold (test_scenario_endpoint_20kmh.RemoteChainTests.test_measurement_gap_does_not_create_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_endpoint_20kmh.py", line 149, in test_measurement_gap_does_not_create_hold
+    for _ in range(61):r.cycle()
+                       ^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 128, in cycle
+    self.world.tick()
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 438, in tick
+    frame,row=self._pacer.request(issued)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_prepared_endpoint.py", line 71, in <lambda>
+    pacer=NS(request=lambda fn:(fn(),{'test_double':True}))
+                                ^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_runtime.py", line 416, in issued
+    phase.before_tick(self)
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 25, in guarded
+    try:return method(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\adapters\scenario_phase.py", line 723, in before_tick
+    raise RuntimeError('NO_SINGLE_BRAKE_TICK_PERMIT')
+RuntimeError: NO_SINGLE_BRAKE_TICK_PERMIT
+
+======================================================================
+FAIL: test_22_not_failure_25_caution_not_abort (test_scenario_endpoint_20kmh.RemoteChainTests.test_22_not_failure_25_caution_not_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_endpoint_20kmh.py", line 128, in test_22_not_failure_25_caution_not_abort
+    r.position(2.,speed/3.6);r.cycle();self.assertFalse(r.pg.fault.is_set())
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.549s
+
+FAILED (failures=1, errors=2)

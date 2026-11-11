@@ -1,0 +1,96 @@
+test_mismatched_frame_and_calibration_never_fabricated (test_scenario_local_restart.DepthTests.test_mismatched_frame_and_calibration_never_fabricated) ... ERROR
+test_obstacle_occlusion_invalid_maxrange_never_clear (test_scenario_local_restart.DepthTests.test_obstacle_occlusion_invalid_maxrange_never_clear) ... ERROR
+test_packed_bytes_units_edges_and_rotation (test_scenario_local_restart.DepthTests.test_packed_bytes_units_edges_and_rotation) ... ERROR
+test_codec_endpoint_real_controller_one_step_release_once_stop (test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop) ... ERROR
+test_fault_boundary_and_malformed_proof_do_not_resume (test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume) ... ERROR
+test_production_xosc_writer_retains_original_and_adds_park (test_scenario_local_restart.LocalCoreTests.test_production_xosc_writer_retains_original_and_adds_park) ... ok
+test_red_unknown_missing_cells_current_risk_block_release (test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release) ... ERROR
+
+======================================================================
+ERROR: test_mismatched_frame_and_calibration_never_fabricated (test_scenario_local_restart.DepthTests.test_mismatched_frame_and_calibration_never_fabricated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 35, in setUp
+    def setUp(self):self.p=DepthCorridor(load(ROOT),{'readback_verified':True})
+                                         ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_local_restart.py", line 27, in load
+    raise ValueError('RESTART_FIXED_CONTRACT')
+ValueError: RESTART_FIXED_CONTRACT
+
+======================================================================
+ERROR: test_obstacle_occlusion_invalid_maxrange_never_clear (test_scenario_local_restart.DepthTests.test_obstacle_occlusion_invalid_maxrange_never_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 35, in setUp
+    def setUp(self):self.p=DepthCorridor(load(ROOT),{'readback_verified':True})
+                                         ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_local_restart.py", line 27, in load
+    raise ValueError('RESTART_FIXED_CONTRACT')
+ValueError: RESTART_FIXED_CONTRACT
+
+======================================================================
+ERROR: test_packed_bytes_units_edges_and_rotation (test_scenario_local_restart.DepthTests.test_packed_bytes_units_edges_and_rotation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 35, in setUp
+    def setUp(self):self.p=DepthCorridor(load(ROOT),{'readback_verified':True})
+                                         ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_local_restart.py", line 27, in load
+    raise ValueError('RESTART_FIXED_CONTRACT')
+ValueError: RESTART_FIXED_CONTRACT
+
+======================================================================
+ERROR: test_codec_endpoint_real_controller_one_step_release_once_stop (test_scenario_local_restart.LocalCoreTests.test_codec_endpoint_real_controller_one_step_release_once_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 76, in test_codec_endpoint_real_controller_one_step_release_once_stop
+    e=self.endpoint(request5());last=None;states=[];release=None
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 73, in endpoint
+    core=load_stationary_lead_bridge(ROOT,profile=PROFILE,requested_speed_mps=.6,conflict_config=load_profile_config(ROOT,PROFILE))
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_conflict.py", line 193, in load_profile_config
+    config['approach']=load(root);config['local_restart']=True
+                       ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_local_restart.py", line 27, in load
+    raise ValueError('RESTART_FIXED_CONTRACT')
+ValueError: RESTART_FIXED_CONTRACT
+
+======================================================================
+ERROR: test_fault_boundary_and_malformed_proof_do_not_resume (test_scenario_local_restart.LocalCoreTests.test_fault_boundary_and_malformed_proof_do_not_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 100, in test_fault_boundary_and_malformed_proof_do_not_resume
+    e=self.endpoint(request5());q=request5(progress=12.)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 73, in endpoint
+    core=load_stationary_lead_bridge(ROOT,profile=PROFILE,requested_speed_mps=.6,conflict_config=load_profile_config(ROOT,PROFILE))
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_conflict.py", line 193, in load_profile_config
+    config['approach']=load(root);config['local_restart']=True
+                       ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_local_restart.py", line 27, in load
+    raise ValueError('RESTART_FIXED_CONTRACT')
+ValueError: RESTART_FIXED_CONTRACT
+
+======================================================================
+ERROR: test_red_unknown_missing_cells_current_risk_block_release (test_scenario_local_restart.LocalCoreTests.test_red_unknown_missing_cells_current_risk_block_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 92, in test_red_unknown_missing_cells_current_risk_block_release
+    e=self.endpoint(request5());last=None
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_scenario_local_restart.py", line 73, in endpoint
+    core=load_stationary_lead_bridge(ROOT,profile=PROFILE,requested_speed_mps=.6,conflict_config=load_profile_config(ROOT,PROFILE))
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_conflict.py", line 193, in load_profile_config
+    config['approach']=load(root);config['local_restart']=True
+                       ^^^^^^^^^^
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\src\autonomy\scenario_local_restart.py", line 27, in load
+    raise ValueError('RESTART_FIXED_CONTRACT')
+ValueError: RESTART_FIXED_CONTRACT
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.044s
+
+FAILED (errors=6)

@@ -1,0 +1,206 @@
+{
+  "road19": {
+    "normal": 554,
+    "controller": 554,
+    "raw_files": 1108,
+    "old_first_release": null,
+    "new_first_release": 116839,
+    "released_frames": 294,
+    "measured_intrusion_holds": 61,
+    "unknown_holds": 1,
+    "transitions": [
+      {
+        "frame": 116839,
+        "released": true,
+        "reason": "ALL_CANDIDATES_OUTSIDE_NONAPPROACHING"
+      }
+    ],
+    "current_policy_sha256": "0dcd7e98940ad585fbc9c14e932a15bfe93b4b53f39e74649703eaa38c0958dd",
+    "requested_frames_processed": [
+      116792,
+      117132
+    ],
+    "frame_117133": "NEXT_FRAME_READBACK_ONLY; no new RGB/Depth/person request in saved observations",
+    "116792": {
+      "candidates": [
+        {
+          "index": 0,
+          "s_min_m": 42.797287934289194,
+          "s_max_m": 44.89741337603829,
+          "lateral_min_m": 4.385722188373563,
+          "lateral_max_m": 6.076995336702023,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            453.41998291015625,
+            376.86968994140625,
+            471.4590148925781,
+            429.5078430175781
+          ]
+        }
+      ],
+      "path_half_width_m": 1.5,
+      "new_released": false,
+      "target_mps": 0.0,
+      "trend": "PATH_UNLOCALIZED_CANDIDATE_LOST",
+      "depth_visible_m": 27.8,
+      "clearance_since": null,
+      "time_s": 276.3697264827788
+    },
+    "116832": {
+      "candidates": [
+        {
+          "index": 0,
+          "s_min_m": 42.80079931350865,
+          "s_max_m": 44.90094498105798,
+          "lateral_min_m": 6.738882023527592,
+          "lateral_max_m": 8.573875766822804,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            371.4373779296875,
+            382.9970397949219,
+            388.67059326171875,
+            423.97381591796875
+          ]
+        },
+        {
+          "index": 1,
+          "s_min_m": 44.66738289447437,
+          "s_max_m": 46.767528928481454,
+          "lateral_min_m": 8.83358644593722,
+          "lateral_max_m": 10.671184166556268,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            332.03741455078125,
+            392.58721923828125,
+            345.19525146484375,
+            419.3968505859375
+          ]
+        }
+      ],
+      "path_half_width_m": 1.5,
+      "new_released": false,
+      "target_mps": 0.0,
+      "trend": "ALL_CANDIDATES_OUTSIDE_NONAPPROACHING",
+      "depth_visible_m": 27.8,
+      "clearance_since": 278.21972651034594,
+      "time_s": 278.3697265125811
+    },
+    "116839": {
+      "candidates": [
+        {
+          "index": 0,
+          "s_min_m": 42.84365840696529,
+          "s_max_m": 44.94382519214197,
+          "lateral_min_m": 6.9192586713558315,
+          "lateral_max_m": 8.904310159083382,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            361.1965637207031,
+            372.4361877441406,
+            382.92767333984375,
+            423.1531066894531
+          ]
+        },
+        {
+          "index": 1,
+          "s_min_m": 44.67003866167083,
+          "s_max_m": 46.77019187281089,
+          "lateral_min_m": 8.800834592396578,
+          "lateral_max_m": 10.689431621215993,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            331.52886962890625,
+            392.5834655761719,
+            346.27960205078125,
+            419.4356994628906
+          ]
+        }
+      ],
+      "path_half_width_m": 1.5,
+      "new_released": true,
+      "target_mps": 0.05,
+      "trend": "ALL_CANDIDATES_OUTSIDE_NONAPPROACHING",
+      "depth_visible_m": 27.8,
+      "clearance_since": 278.21972651034594,
+      "time_s": 278.7197265177965
+    },
+    "117132": {
+      "candidates": [
+        {
+          "index": 0,
+          "s_min_m": 42.809929422654534,
+          "s_max_m": 44.91007522549276,
+          "lateral_min_m": 7.02647738768488,
+          "lateral_max_m": 8.862432467454767,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            362.0889892578125,
+            376.8670959472656,
+            378.679443359375,
+            424.7823486328125
+          ]
+        },
+        {
+          "index": 1,
+          "s_min_m": 44.67476485128485,
+          "s_max_m": 46.774915554818456,
+          "lateral_min_m": 8.795762879639126,
+          "lateral_max_m": 10.666541345657356,
+          "observed": true,
+          "reason": "RGB_FULL_BOX_DEPTH_ENVELOPE",
+          "bbox_xyxy_px": [
+            332.28302001953125,
+            392.6353454589844,
+            346.5106201171875,
+            419.9271240234375
+          ]
+        }
+      ],
+      "path_half_width_m": 1.5,
+      "new_released": true,
+      "target_mps": 5.555555555555555,
+      "trend": "ALL_CANDIDATES_OUTSIDE_NONAPPROACHING",
+      "depth_visible_m": 27.8,
+      "clearance_since": 278.21972651034594,
+      "time_s": 293.3697267360985
+    }
+  },
+  "road12": {
+    "normal": 547,
+    "controller": 547,
+    "raw_files": 1094,
+    "old_first_release": 110026,
+    "new_first_release": 109943,
+    "released_frames": 20,
+    "measured_intrusion_holds": 75,
+    "unknown_holds": 27,
+    "transitions": [
+      {
+        "frame": 109943,
+        "released": true,
+        "reason": "ALL_CANDIDATES_OUTSIDE_NONAPPROACHING"
+      },
+      {
+        "frame": 109963,
+        "released": false,
+        "reason": "PATH_POSITION_UNKNOWN"
+      }
+    ],
+    "current_policy_sha256": "0dcd7e98940ad585fbc9c14e932a15bfe93b4b53f39e74649703eaa38c0958dd"
+  },
+  "final_producer_raw_sample": {
+    "frames": [
+      116829,
+      116841
+    ],
+    "status": "MATCHES_CACHED_PROJECTION_AND_RAW_BOXES"
+  },
+  "scope": "Saved inputs, strict codec, independent core and Controller; no new actual trajectory, SR or DDS timing claim",
+  "status": "PASS"
+}

@@ -1,0 +1,15 @@
+test_generated_source_provenance_tamper_rejected (test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected) ... FAIL
+
+======================================================================
+FAIL: test_generated_source_provenance_tamper_rejected (test_generated_route_final.RealGeneratedTests.test_generated_source_provenance_tamper_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex\tests\test_generated_route_final.py", line 90, in test_generated_source_provenance_tamper_rejected
+    with self.assertRaisesRegex(ValueError,'GENERATOR_SOURCE'):r.verify(d)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.810s
+
+FAILED (failures=1)

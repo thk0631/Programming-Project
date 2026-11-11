@@ -1,0 +1,136 @@
+{
+  "events": [
+    {
+      "event": "BRAKE_AUTHORIZED",
+      "stage": "STARTUP",
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "local_s": 321.811847571,
+      "deadline": null,
+      "pid": 495,
+      "thread_id": 138876899385344,
+      "clock_domain": "PROCESS_MONOTONIC",
+      "binding": {
+        "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "world_id": 2780782632185908796,
+        "ego_id": 112,
+        "core_config_sha256": "c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957"
+      },
+      "owner": "SR_OWNER",
+      "expected_next_frame": null
+    },
+    {
+      "event": "LOCAL_ABORT_AUTHORITY_REVOKED",
+      "stage": "STARTUP",
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "local_s": 321.811847571,
+      "deadline": null,
+      "pid": 495,
+      "thread_id": 138876899385344,
+      "clock_domain": "PROCESS_MONOTONIC",
+      "binding": {
+        "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "world_id": 2780782632185908796,
+        "ego_id": 112,
+        "core_config_sha256": "c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957"
+      },
+      "owner": "SR_OWNER",
+      "expected_next_frame": null,
+      "abort": {
+        "binding": {
+          "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+          "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+          "world_id": 2780782632185908796,
+          "ego_id": 112,
+          "core_config_sha256": "c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957"
+        },
+        "epoch": 0,
+        "frame": null,
+        "request_id": "",
+        "abort_s": 323.667560182,
+        "deadline": 323.867560182,
+        "reason": "ARM_FAILURE:INTERSECTION_INITIAL_PLACEMENT_INVALID",
+        "status": "WAIT_BRAKE",
+        "error": null,
+        "clock": null,
+        "command": null,
+        "api_returned": false,
+        "tick_used": false,
+        "readback": null
+      }
+    },
+    {
+      "event": "BRAKE_AUTHORIZED",
+      "stage": "STARTUP",
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "local_s": 323.668390377,
+      "deadline": null,
+      "pid": 495,
+      "thread_id": 138876899385344,
+      "clock_domain": "PROCESS_MONOTONIC",
+      "binding": {
+        "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "world_id": 2780782632185908796,
+        "ego_id": 112,
+        "core_config_sha256": "c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957"
+      },
+      "owner": "SR_OWNER",
+      "expected_next_frame": null
+    },
+    {
+      "event": "BRAKE_API_RETURNED",
+      "stage": "STARTUP",
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "local_s": 323.668390377,
+      "deadline": null,
+      "pid": 495,
+      "thread_id": 138876899385344,
+      "clock_domain": "PROCESS_MONOTONIC",
+      "binding": {
+        "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "world_id": 2780782632185908796,
+        "ego_id": 112,
+        "core_config_sha256": "c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957"
+      },
+      "owner": "SR_OWNER",
+      "expected_next_frame": null,
+      "observed_s": 323.668447736
+    },
+    {
+      "event": "BRAKE_CONFIRMATION_FAILED",
+      "stage": "STARTUP",
+      "epoch": 0,
+      "frame": null,
+      "request_id": "",
+      "local_s": 323.668455841,
+      "deadline": null,
+      "pid": 495,
+      "thread_id": 138876899385344,
+      "clock_domain": "PROCESS_MONOTONIC",
+      "binding": {
+        "run_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "session_id": "m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a",
+        "world_id": 2780782632185908796,
+        "ego_id": 112,
+        "core_config_sha256": "c2c252e39a5c385c963a2e414113280ff6ef1f47138151d09ab947e643f56957"
+      },
+      "owner": "SR_OWNER",
+      "expected_next_frame": null,
+      "error": "INITIALIZATION_NO_CONFIRMATION_TICK"
+    }
+  ],
+  "abort": {},
+  "normal_cycles": "NOT_RUN",
+  "cross_process_clocks_not_subtracted": true
+}

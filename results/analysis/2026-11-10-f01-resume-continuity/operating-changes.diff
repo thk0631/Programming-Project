@@ -1,0 +1,281 @@
+--- config/scenarios/pedestrian_last_valid_4s_v1.json (preserved)
++++ config/scenarios/pedestrian_last_valid_4s_v1.json
+@@ -9,5 +9,6 @@
+   "map": "Town02",
+   "road_id": 19,
+   "lane_id": -1,
+-  "default_enabled": false
++  "default_enabled": false,
++  "released_departure": "RETAIN_CLEARED_TRACKS_WHILE_CURRENT_PATH_OBSERVED"
+ }
+--- scripts/invoke_m4_scenario_session.ps1 (preserved)
++++ scripts/invoke_m4_scenario_session.ps1
+@@ -18,6 +18,11 @@
+  return '/mnt/'+$Matches[1].ToLowerInvariant()+'/'+$Matches[2].Replace('\','/')
+ }
+ function Assert-Live3Approval($a) {
++ if($a.PSObject.Properties.Name -contains 'normal_cycle_deadline_mode'){
++  $mode=$a.normal_cycle_deadline_mode
++  if($mode -isnot [string] -or $mode -cnotin @('strict','diagnostic_only') -or
++     ($mode -ceq 'diagnostic_only' -and ($a.phase_brake_profile -cne 'remote_pedestrian_resume20_v1' -or $a.PSObject.Properties.Name -notcontains 'observation_policy'))){throw 'F01_DEBUG_CYCLE_MODE_SCOPE'}
++ }
+  if($a.phase_brake_profile -ceq 'remote_pedestrian_resume20_v1' -and $a.PSObject.Properties.Name -notcontains 'observation_policy'){throw 'F01_RESUME_REQUIRES_DEBUG_OPT_IN'}
+  if($a.PSObject.Properties.Name -contains 'observation_policy'){
+   $o=$a.observation_policy
+--- src/autonomy/adapters/scenario_live3_authority.py (preserved)
++++ src/autonomy/adapters/scenario_live3_authority.py
+@@ -95,6 +95,12 @@
+         if sha(Path(root)/name)!=digest:raise ValueError('LIVE3_SOURCE_CHANGED:'+name)
+ 
+ def validate(approval,root=None):
++    mode=approval.get('normal_cycle_deadline_mode','strict')
++    if mode not in ('strict','diagnostic_only'):raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
++    if mode=='diagnostic_only':
++        from .scenario_observation import selected
++        if approval.get('phase_brake_profile')!='remote_pedestrian_resume20_v1' or not selected(approval):
++            raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
+     from .scenario_observation import selected
+     selected(approval)
+     if approval.get('phase_brake_profile') not in LIVE_PROFILES:raise ValueError('LIVE3_EXACT_SCOPE_REQUIRED')
+--- src/autonomy/adapters/scenario_phase.py (preserved)
++++ src/autonomy/adapters/scenario_phase.py
+@@ -74,7 +74,7 @@
+     """
+     time_contract=CONTRACT
+ 
+-    def __init__(self, monotonic, *, offline_only=False, test_authority=None, live_authority=None, diagnostic_profile=None):
++    def __init__(self, monotonic, *, offline_only=False, test_authority=None, live_authority=None, diagnostic_profile=None, normal_cycle_deadline_mode='strict'):
+         self.phase_live_authority=live_authority
+         self.phase_test_authority=test_authority
+         if offline_only is not True:
+@@ -93,6 +93,28 @@
+         self.deadline=None
+         self.deadline_kind=None
+         self.session_deadline=None
++        mode=(live_authority.approval.get('normal_cycle_deadline_mode','strict')
++              if live_authority else normal_cycle_deadline_mode)
++        if (mode not in ('strict','diagnostic_only') or
++                (mode!='strict' and (profile!='remote_pedestrian_resume20_v1' or test_authority is not None)) or
++                (live_authority is not None and normal_cycle_deadline_mode!='strict')):
++            raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
++        if mode=='diagnostic_only' and live_authority:
++            from .scenario_observation import selected
++            if not selected(live_authority.approval):raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
++        self.normal_cycle_deadline_mode=mode
++        self.cycle_started=None;self.cycle_warned=False;self.ack_deadline=None
++        self.cycle_warnings=[]
++
++    def begin_cycle_locked(self,now):
++        self.cycle_started=now;self.cycle_warned=False
++        self.deadline=now+self.cycle_budget_s;self.deadline_kind='CYCLE'
++
++    def wait_deadline(self):
++        if self.deadline_kind=='CYCLE' and self.normal_cycle_deadline_mode=='diagnostic_only':
++            # Finite stalled-operation watchdog, separate from the 200ms warning.
++            return min(self.cycle_started+2.,self.ack_deadline or math.inf)
++        return self.deadline
+ 
+     @property
+     def cycle_budget_s(self):return self._cycle_budget_s
+@@ -147,7 +169,19 @@
+             self._trip('INVALID_MONOTONIC_CLOCK', self.last_wall)
+         else:
+             self.last_wall=now
+-            if self.deadline is not None and now > self.deadline:
++            diagnostic=self.deadline_kind=='CYCLE' and self.normal_cycle_deadline_mode=='diagnostic_only'
++            if diagnostic and now>self.deadline and not self.cycle_warned:
++                self.cycle_warned=True
++                evidence=dict(event='CYCLE_DEADLINE_WARNING',epoch=getattr(p,'epoch',None),
++                    frame=getattr(p,'frame',None),stage=getattr(p,'stage',None),
++                    local_s=now,elapsed_wall_s=now-self.cycle_started,threshold_s=self.cycle_budget_s)
++                self.cycle_warnings.append(evidence)
++                if isinstance(p,PhaseContract):p._event('CYCLE_DEADLINE_WARNING',elapsed_wall_s=now-self.cycle_started)
++            if diagnostic and now>self.cycle_started+2.:
++                self._trip('CYCLE_IO_STALL_TIMEOUT',now)
++            elif self.ack_deadline is not None and now>self.ack_deadline:
++                self._trip('PHASE_ACK_TIMEOUT',now)
++            elif not diagnostic and self.deadline is not None and now > self.deadline:
+                 self._trip(self.deadline_kind+'_DEADLINE', now)
+                 self.fault_deadline=self.deadline
+             elif self.pending is not None and now-self.pending > self.cycle_budget_s:
+@@ -212,7 +246,7 @@
+                     if (self.stage != 'PREPARE' or (r.epoch,r.frame)!=(self.epoch,self.frame) or not r.request_id):
+                         raise RuntimeError('PHASE_BEGIN_ORDER')
+                     self.stage='REQUEST';self.request_id=r.request_id
+-                    self.guard.deadline=now+self.guard.cycle_budget_s;self.guard.deadline_kind='CYCLE'
++                    self.guard.begin_cycle_locked(now)
+                 elif r.stage == 'END':
+                     if (self.stage != 'REQUEST' or (r.epoch,r.frame,r.request_id) !=
+                             (self.epoch,self.frame,self.request_id)):
+@@ -265,7 +299,7 @@
+     def check(self):return self.phase.check_live()
+     def remaining(self):
+         now=self.check()
+-        return max(0.,self.phase.guard.deadline-now)
++        return max(0.,self.phase.guard.wait_deadline()-now)
+     def get(self, queue, deadline, monotonic):
+         while True:
+             self.check()
+@@ -540,7 +574,10 @@
+         self.events.append(dict(event=event,stage=self.stage,epoch=self.epoch,frame=self.frame,
+             request_id=self.request_id,local_s=self.guard.last_wall,deadline=self.guard.deadline,
+             pid=os.getpid(),thread_id=get_ident(),clock_domain='PROCESS_MONOTONIC',binding=asdict(self.binding),
+-            owner='SR_OWNER',expected_next_frame=None if self.frame is None else self.frame+1,**kw))
++            owner='SR_OWNER',expected_next_frame=None if self.frame is None else self.frame+1,
++            cycle_elapsed_wall_s=(self.guard.last_wall-self.guard.cycle_started
++                if self.guard.deadline_kind=='CYCLE' and self.guard.cycle_started is not None else None),
++            normal_cycle_deadline_mode=self.guard.normal_cycle_deadline_mode,**kw))
+ 
+     def fail(self,reason):
+         self.guard.abort(reason)
+@@ -603,6 +640,8 @@
+         request=self._message(stage)
+         with self.guard.lock:
+             self.guard._check();self.ack_expected=request
++            if self.guard.normal_cycle_deadline_mode=='diagnostic_only':
++                self.guard.ack_deadline=self.guard.last_wall+.2
+         response=self.link.exchange(phase_wire(request),self.wait)
+         self.accept_ack(response)
+ 
+@@ -616,6 +655,7 @@
+                         r.request_id,'ACK_'+r.stage,'core') or key in self.ack_used):
+                     raise RuntimeError('PHASE_ACK_MISMATCH_OR_DUPLICATE')
+                 self.ack_used.add(key);self.ack_expected=None;self._event(ack.stage)
++                self.guard.ack_deadline=None
+         except Exception as exc:self.fail(str(exc))
+ 
+     @latched_transition
+@@ -655,7 +695,7 @@
+             if self.stage!='PREPARE' or self.ack_expected is not None or clock!=self.clock:
+                 raise RuntimeError('PHASE_REQUEST_ORDER')
+             self.request_id=request_id;self.stage='REQUEST'
+-            self.guard.deadline=now+self.guard.cycle_budget_s;self.guard.deadline_kind='CYCLE'
++            self.guard.begin_cycle_locked(now)
+             self._event('REQUEST_STARTED')
+         self._roundtrip('BEGIN')  # budget already running before codec, queue, ACK
+ 
+@@ -675,6 +715,10 @@
+             if self.closed or self.apply_inflight is not None:raise RuntimeError('COMMAND_OWNER_CLOSED_OR_IN_FLIGHT')
+             if normal:
+                 self.guard._check()
++                if (self.guard.normal_cycle_deadline_mode=='diagnostic_only' and
++                        (self.peer is None or self.peer.tracker.sent_wall is None or
++                         self.guard.last_wall-self.peer.tracker.sent_wall>.2)):
++                    raise RuntimeError('STALE_COMMAND_BEFORE_APPLY')
+                 diagnostic=self.diagnostic_apply
+                 matched=(diagnostic is not None and diagnostic==(self.epoch,self.request_id,clock,self.command,command))
+                 if self.stage!='PROPOSAL' or clock!=self.clock or live!=clock or (command!=self.command and not matched):
+--- src/autonomy/pedestrian_last_valid_4s.py (preserved)
++++ src/autonomy/pedestrian_last_valid_4s.py
+@@ -9,6 +9,7 @@
+ POLICY='pedestrian_last_valid_4s_v1'
+ SETTINGS=dict(policy=POLICY,absence_s=4.,clear_confirmation_s=.5,
+     visible_departure='CURRENT_OUTSIDE_NONCLOSING_WITH_LOST_TRACK_4S',
++    released_departure='RETAIN_CLEARED_TRACKS_WHILE_CURRENT_PATH_OBSERVED',
+     outside_reserve_m=2.,assumption='LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION',
+     weak_candidates='EXCLUDE_UNLINKED_BELOW_0_5_KEEP_LINKED_PATH_RISK',
+     map='Town02',road_id=19,lane_id=-1,default_enabled=False)
+@@ -40,6 +41,14 @@
+         self.loss_since=None;self.absence_elapsed=0.;self.weak_unresolved_end=None
+         self.last_observation=None;self.current_weak=[];self.assumed=[]
+         self.filtered_weak=[];self.linked_weak=[];self.linked_pending={};self.lost_wait=[]
++        self.released_tracks=set()
++
++    def set_release(self, released):
++        # Called only by the state owner after physical hold + clearance.
++        # No new hypothesis inherits another candidate's release permission.
++        if not released:self.released_tracks.clear()
++        elif not self.released_tracks:
++            self.released_tracks={t['id'] for t in self.tracks if not t['blocking']}
+ 
+     def observe(self,c,now,progress,route_length,*,horizon_s=.35):
+         from types import SimpleNamespace
+@@ -85,13 +94,18 @@
+         # Only unresolved regions belonging to a previously adopted person
+         # persist. No confidence filter disables the independent Depth cap.
+         covered_end=progress+2.45+c.visible_distance_m
++        # Owner supplies .35 + speed/2 (existing braking model). Passing the
++        # old person's position never proves the new forward corridor clear.
++        speed=max(0.,2.*(horizon_s-.35))
++        required_prefix=max(6.,2.+.35*speed+.25*speed*speed)
++        released_space_ok=not self.released_tracks or c.visible_distance_m>=required_prefix
+         if valid_stream and not self.current_weak:
+             self.linked_pending={k:end for k,end in self.linked_pending.items() if covered_end<end}
+         blockers=[];lost_wait=[]
+         for t in self.tracks:
+             v=t['last']
+             outside=v is not None and (v.lateral_min_m>=c.path_half_width_m+2. or v.lateral_max_m<=-c.path_half_width_m-2.)
+-            accepted=(outside and t['nonclosing'] and t['samples']>=2 and valid_stream and
++            accepted=(outside and t['nonclosing'] and t['samples']>=2 and valid_stream and released_space_ok and
+                       v.s_max_m+2.<=covered_end and not (t['present'] and t['unknown']))
+             t['static_position_assumption_eligible']=bool(accepted)
+             t['reachable_policy_blocking']=t['blocking']
+@@ -106,19 +120,23 @@
+             # A visible safe person cannot erase another recently lost person.
+             # Its absence is measured from the last reliable classification,
+             # including a classification whose Depth localization was invalid.
+-            if not t['present'] and now-t['last_seen_s']<4.-1e-7:
++            if not t['present'] and t['id'] not in self.released_tracks and now-t['last_seen_s']<4.-1e-7:
+                 lost_wait.append(t['id'])
+         self.weak_unresolved_end=max(self.linked_pending.values(),default=None)
+         if not self.tracks:reason='NO_LAST_VALID_PERSON_POSITION'
+         elif not valid_stream:reason='CURRENT_SENSOR_STREAM_INVALID'
++        elif not released_space_ok:reason='CURRENT_PATH_BRAKING_SPACE_UNPROVEN'
+         elif blockers:reason='LAST_VALID_POSITION_OR_PATH_SPACE_UNPROVEN'
+         elif self.weak_unresolved_end is not None:reason='LINKED_PERSON_PATH_REGION_UNPROVEN'
+         elif self.unresolved_overflow:reason='HYPOTHESIS_CAPACITY_UNRESOLVED'
+         elif e.measurements and lost_wait:reason='WAITING_LOST_TRACK_4S_WITH_VISIBLE_PERSON'
+         elif e.measurements:reason='CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED'
++        elif self.released_tracks and all(t['id'] in self.released_tracks for t in self.tracks):
++            reason='RELEASED_TRACKS_LAST_SAFE_CURRENT_PATH_CONFIRMED'
+         elif self.absence_elapsed<4.-1e-7:reason='WAITING_4S_SIMULATION_ABSENCE'
+         else:reason='LAST_VALID_STATIC_4S_CURRENT_PATH_CONFIRMED'
+         ready=reason in ('LAST_VALID_STATIC_4S_CURRENT_PATH_CONFIRMED',
++                         'RELEASED_TRACKS_LAST_SAFE_CURRENT_PATH_CONFIRMED',
+                          'CURRENT_PERSONS_OUTSIDE_NONCLOSING_PATH_CONFIRMED')
+         self.lost_wait=lost_wait
+         self.reason=reason;self.missing_blockers=blockers if not ready else []
+@@ -145,5 +163,6 @@
+             linked_low_confidence_candidates=[{k:r[k] for k in ('raw_index','confidence','possible_hypotheses')} for r in self.linked_weak],
+             linked_pending_regions={str(k):v for k,v in self.linked_pending.items()},
+             lost_track_absence_wait=self.lost_wait,
++            released_track_ids=sorted(self.released_tracks),
+             scope='EXPERIMENTAL_STATIC_LAST_VALID_POSITION_PLUS_CURRENT_PATH_SENSOR_EVIDENCE')
+         return d
+--- src/autonomy/pedestrian_resume.py (preserved)
++++ src/autonomy/pedestrian_resume.py
+@@ -401,6 +401,7 @@
+ 
+     def constrain(self, base, ego, packet, clock, clearance):
+         p=self.prepared;c=p.config['f01'];now=clock.timestamp_s
++        was_released=self.released
+         try:
+             validate_packet(packet,self.binding,clock,config=c)
+             validate_clearance(clearance,self.binding,packet,clock,p.binding.route_sha256)
+@@ -441,6 +442,9 @@
+                 # block every clearance observation below.
+                 self.departure.previous=tuple(v for v in clearance.candidates if v.observed)
+                 self.departure.anchor=();self.departure.since=None
++            if was_released and not self.released:
++                self.stopped_since=None
++                if hasattr(self.departure,'set_release'):self.departure.set_release(False)
+             if not self.released and self.risk_seen:
+                 if ego.speed_mps<=.2:
+                     if self.stopped_since is None:self.stopped_since=now
+@@ -469,6 +473,8 @@
+                 limit=self.cap
+                 if s>p.config['crossing_s_m']+3.:self.state='ROUTE_CRUISE'
+             if self.fault:limit=0.;self.state='FAULT_HOLD'
++            if self.fault:self.released=False
++            if hasattr(self.departure,'set_release'):self.departure.set_release(self.released)
+             reason=('pedestrian_resume_fault_hold' if self.fault else 'pedestrian_sensor_clear_resume' if self.released
+                     else 'pedestrian_yield_hold' if self.risk_seen else 'pedestrian_observed_approach')
+             speed=min(base.speed_mps,limit)
+@@ -480,6 +486,7 @@
+             return target
+         except (ValueError,TypeError,AttributeError):
+             self.fault='INVALID_CONTRACT';self.released=False;self.state='FAULT_HOLD'
++            if hasattr(self.departure,'set_release'):self.departure.set_release(False)
+             raise
+ 
+ 

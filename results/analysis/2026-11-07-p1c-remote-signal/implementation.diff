@@ -1,0 +1,1062 @@
+--- before/src/autonomy/ros2_contract.py
++++ src/autonomy/ros2_contract.py
+@@ -326,8 +326,20 @@
+     endpoint: EndpointRouteBinding
+ 
+ 
++from .scenario_signal import SignalInput, SCHEMA as SIGNAL_SCHEMA, validate_input as validate_signal_input
++@dataclass(frozen=True)
++class ScenarioSignalRequest(ScenarioRequest):
++    selection: LeadSelection | None
++    endpoint: EndpointRouteBinding | None
++    signals: SignalInput
++
++
++def is_endpoint_request(request):
++    return type(request) is ScenarioEndpointRequest or (type(request) is ScenarioSignalRequest and request.endpoint is not None)
++
++
+ def _scenario_request(request):
+-    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest,ScenarioEndpointRequest) else ScenarioRequest
++    cls = type(request) if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest,ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest) else ScenarioRequest
+     value = _scenario_value(request, cls, wire=False)
+     _scenario_binding(value.binding)
+     _scenario_text(value.request_id)
+@@ -352,7 +364,13 @@
+             or origins[3].stamp.timestamp_s != ego.stamp.timestamp_s
+             or not isclose(origins[2].stamp.timestamp_s-origins[0].stamp.timestamp_s,.05,rel_tol=0,abs_tol=1e-7)):
+         raise ValueError('invalid ego lineage time')
+-    if cls is ScenarioEndpointRequest:
++    if cls is ScenarioSignalRequest:
++        validate_signal_input(value.signals,clock)
++        if value.endpoint is not None:
++            validate_endpoint_binding(value.endpoint,value.binding)
++            if value.selection is not None:raise ValueError('SIGNAL_ENDPOINT_LEAD_SCOPE')
++        else:_scenario_selection(value.selection,clock)
++    elif cls is ScenarioEndpointRequest:
+         validate_endpoint_binding(value.endpoint,value.binding)
+     elif cls is ScenarioDrivingRequest:
+         validate_observation(value.driving,clock)
+@@ -396,7 +414,9 @@
+             'abort_reason','controller_input_origin','signal_mode','freshness_bound_s',
+             'observation_validation_started_monotonic_s'}
+         if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest):expected.add('conflict_constraint')
+-        endpoint=type(request) is ScenarioEndpointRequest
++        signal=type(request) is ScenarioSignalRequest
++        if signal:expected.add('route_signal')
++        endpoint=is_endpoint_request(request)
+         if endpoint:expected.add('prepared_route')
+         driving=type(request) is ScenarioDrivingRequest
+         if driving:expected.add('intersection_driving')
+@@ -409,8 +429,11 @@
+                     p['binding']!=_scenario_plain(request.endpoint) or type(p['segment']) is not int or p['segment']<0 or
+                     not all(core.finite(p[k]) for k in ('progress_m','remaining_m','route_length_m')) or
+                     p['route_length_m']<=0 or not isclose(p['progress_m']+p['remaining_m'],p['route_length_m'],abs_tol=1e-7) or
+-                    target.speed_mps>20/3.6 or (target.stop_required and 'endpoint_limit' not in target.reasons)):
++                    target.speed_mps>20/3.6 or (target.stop_required and 'endpoint_limit' not in target.reasons and not (signal and any(r in target.reasons for r in ('signal_stop_limit','signal_unverified_hold'))))):
+                 raise ValueError('ENDPOINT_REPLY_PROOF')
++        if signal:
++            from .scenario_signal import check_signal_reply
++            check_signal_reply(d['route_signal'],target,request.signals,request.clock)
+         if driving:
+             proof=d['intersection_driving']
+             required={'state','fault','reasons','collision_windows','unresolved_risk_tracks','cap_mps',
+@@ -465,7 +488,7 @@
+         if (observation != (request.selection.observation if request.selection is not None else None)
+                 or d['observation_status'] != ('VALID_ENDPOINT' if endpoint else 'VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if moving else 'VALID_LEAD')
+                 or d['abort_reason'] is not None or d['controller_input_origin'] != 'SENSOR_ONLY'
+-                or d['signal_mode'] != ('RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO') or type(d['freshness_bound_s']) not in (int,float)
++                or d['signal_mode'] != ('RGB_ROUTE_SIGNAL_V1' if signal else 'RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO') or type(d['freshness_bound_s']) not in (int,float)
+                 or d['freshness_bound_s'] != .25 or d['behavior'] != target.behavior.value
+                 or target.behavior is core.Behavior.EMERGENCY_STOP):
+             raise ValueError('core result/input contract mismatch')
+@@ -518,6 +541,7 @@
+ 
+ 
+ def scenario_schema(request):
++    if type(request) is ScenarioSignalRequest:return SIGNAL_SCHEMA
+     if type(request) is ScenarioEndpointRequest:return ENDPOINT_SCHEMA
+     if type(request) is ScenarioDrivingRequest:return DRIVING_SCHEMA
+     return LOCAL_RESTART_SCHEMA if type(request) is ScenarioLocalRestartRequest else APPROACH_SCHEMA if type(request) is ScenarioApproachRequest else MOVING_SCHEMA if type(request) is ScenarioMovingRequest else CONFLICT_SCHEMA if type(request) is ScenarioConflictRequest else SCENARIO_SCHEMA
+@@ -543,7 +567,7 @@
+     envelope=json.loads(text,object_pairs_hook=_unique)
+     if type(envelope) is not dict:raise ValueError('invalid scenario envelope')
+     schema=envelope.get('schema')
+-    cls={ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
++    cls={SIGNAL_SCHEMA:ScenarioSignalRequest,ENDPOINT_SCHEMA:ScenarioEndpointRequest,DRIVING_SCHEMA:ScenarioDrivingRequest,LOCAL_RESTART_SCHEMA:ScenarioLocalRestartRequest,APPROACH_SCHEMA:ScenarioApproachRequest,MOVING_SCHEMA:ScenarioMovingRequest,CONFLICT_SCHEMA:ScenarioConflictRequest,SCENARIO_SCHEMA:ScenarioRequest}.get(schema)
+     if cls is None:raise ValueError('UNKNOWN_SCENARIO_SCHEMA')
+     value=_scenario_request(_scenario_decode(text,cls,'request',schema))
+     if value.binding != expected_binding:
+--- before/src/autonomy/m3_follow.py
++++ src/autonomy/m3_follow.py
+@@ -71,7 +71,7 @@
+         self.abort_reason = None
+         self.world = None
+ 
+-    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None, driving_observation=None, prepared_route=None):
++    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None, driving_observation=None, prepared_route=None, signal_owner=None, signals=None):
+         if type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED):
+             raise TypeError('Only sensor-derived EgoState is accepted')
+         if type(selection) not in (LeadSelection, type(None)):
+@@ -82,6 +82,13 @@
+         stop_only=stop_only_packet is not None
+         driving=driving_observation is not None
+         endpoint=prepared_route is not None
++        if signal_owner is not None:
++            from .scenario_signal import RemoteRouteSignals, validate_input
++            if type(signal_owner) is not RemoteRouteSignals or signal_owner.plan.route is not self.route or stop_only or driving:
++                raise ValueError('SIGNAL_FOLLOW_SCOPE')
++            validate_input(signals,clock)
++            if signals.plan_sha256!=signal_owner.plan.sha256:raise ValueError('SIGNAL_PLAN_MISMATCH')
++        elif signals is not None:raise ValueError('SIGNAL_OPT_IN_REQUIRED')
+         if endpoint:
+             from .scenario_endpoint import PreparedEndpoint
+             if type(prepared_route) is not PreparedEndpoint or prepared_route.route is not self.route or selection is not None or stop_only or driving or target_constraint is not None:
+@@ -125,7 +132,10 @@
+             lead=selection.observation if selection is not None else None
+             self.world=WorldState(ego,None if stop_only else lead,signal,route,ego.stamp)
+             behavior=replace(self.behavior_config,lead_enabled=False) if endpoint or stop_only or (driving and lead is None) else self.behavior_config
+-            target=endpoint_target(decide(self.world,behavior),self.route.length-projection.s)
++            if signal_owner is not None:
++                self.world,target=signal_owner.target(self.world,behavior,signals.measurement,clock)
++            else:target=decide(self.world,behavior)
++            target=endpoint_target(target,self.route.length-projection.s)
+             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
+             if target_constraint is not None:target=target_constraint(target)
+             if driving:
+@@ -142,6 +152,7 @@
+             **({'prepared_route':proof} if endpoint else {}),
+             observation=asdict(selection.observation) if selection else None,
+             observation_age_s=age,abort_reason=self.abort_reason,
+-            controller_input_origin='SENSOR_ONLY',signal_mode='RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO',
++            controller_input_origin='SENSOR_ONLY',signal_mode='RGB_ROUTE_SIGNAL_V1' if signal_owner is not None else 'RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO',
++            **({'route_signal':signal_owner.detail} if signal_owner is not None else {}),
+             freshness_bound_s=TIMING.max_age_s,
+             observation_validation_started_monotonic_s=validation_started)
+--- before/src/autonomy/adapters/scenario_bridge.py
++++ src/autonomy/adapters/scenario_bridge.py
+@@ -80,11 +80,15 @@
+             raise ValueError('Unsupported ownership, timing or live actuation')
+ 
+ 
+-def load_prepared_endpoint_bridge(project_root, *, profile, live=False):
++def load_prepared_endpoint_bridge(project_root, *, profile, live=False, signal_plan=None):
+     from ..scenario_endpoint import load_prepared_endpoint
+     prepared=load_prepared_endpoint(project_root,profile=profile,live=live)
++    if signal_plan is not None:
++        from dataclasses import replace
++        if live or signal_plan.route.points!=prepared.route.points:raise ValueError('SIGNAL_OFFLINE_ENDPOINT_BINDING')
++        prepared=replace(prepared,route=signal_plan.route)
+     return ScenarioCoreBridge(prepared.route,wheelbase_m=prepared.config['wheelbase_m'],
+-        max_steer_rad=prepared.config['max_steer_rad'],requested_speed_mps=prepared.config['requested_speed_mps'],prepared_route=prepared)
++        max_steer_rad=prepared.config['max_steer_rad'],requested_speed_mps=prepared.config['requested_speed_mps'],prepared_route=prepared,signal_plan=signal_plan)
+ 
+ 
+ class ScenarioCoreBridge:
+@@ -96,7 +100,7 @@
+     """
+     def __init__(self, route, *, wheelbase_m, max_steer_rad,
+                  ownership=ScenarioOwnership(), requested_speed_mps=None, conflict_config=None,
+-                 driving_constraint=None, prepared_route=None):
++                 driving_constraint=None, prepared_route=None, signal_plan=None):
+         ownership.validate()
+         self.ownership = ownership
+         self._geometry = (wheelbase_m, max_steer_rad)
+@@ -113,6 +117,15 @@
+                 or prepared_route.route is not route or conflict_config is not None or driving_constraint is not None
+                 or requested_speed_mps!=prepared_route.config['requested_speed_mps']):raise ValueError('ENDPOINT_CORE_SCOPE')
+         self.prepared_route=prepared_route
++        self.signal_owner=None
++        if signal_plan is not None:
++            from ..scenario_signal import RemoteRouteSignals
++            if signal_plan.route.points!=route.points or conflict_config is not None or driving_constraint is not None:
++                raise ValueError('SIGNAL_CORE_SCOPE')
++            # Bind to the same prepared polyline object used by the one Controller.
++            if signal_plan.route is not route:
++                raise ValueError('SIGNAL_CORE_ROUTE_OBJECT')
++            self.signal_owner=RemoteRouteSignals(signal_plan)
+         self.driving_constraint = driving_constraint
+         if requested_speed_mps is not None:
+             if (not finite(requested_speed_mps) or requested_speed_mps <= 0
+@@ -159,7 +172,7 @@
+                 {'state': self.state, 'reason': self.reason, 'applied': False,
+                  'actuation_enabled': False, 'command_is_proposal': True})
+ 
+-    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None, driving=None, endpoint=None):
++    def observe(self, estimate, selection, clock, *, admission=None, conflicts=None, local=None, driving=None, endpoint=None, signals=None):
+         # Optional transport gate precedes last_clock, FOLLOW and Controller mutation.
+         if admission is not None:admission.enter_core()
+         if self.state == 'CLOSED':
+@@ -176,6 +189,7 @@
+         if type(estimate) is not EgoEstimate or estimate.status != 'READY':
+             return self._stop('EGO_NOT_READY', clock)
+         try:
++            if (self.signal_owner is None)!=(signals is None):raise ValueError('SIGNAL_CORE_OPT_IN')
+             if (self.prepared_route is None)!=(endpoint is None):raise ValueError('ENDPOINT_FEATURE_SCOPE')
+             if self.prepared_route is not None and (endpoint!=self.prepared_route.binding or selection is not None):
+                 raise ValueError('ENDPOINT_ROUTE_OR_LEAD_SCOPE')
+@@ -199,11 +213,11 @@
+                 from ..scenario_continuity import validate_stop_inputs
+                 validate_stop_inputs(conflicts,selection,clock,estimate=estimate,config=self.conflict_constraint.config)
+                 stop_only=conflicts
+-            return self._observe_ready(estimate, selection, clock, admission=admission,target_constraint=constraint,stop_only_packet=stop_only,driving=driving)
++            return self._observe_ready(estimate, selection, clock, admission=admission,target_constraint=constraint,stop_only_packet=stop_only,driving=driving,signals=signals)
+         except (AttributeError, TypeError, ValueError, OverflowError):
+             return self._stop('MALFORMED_SENSOR_INPUT', clock)
+ 
+-    def _observe_ready(self, estimate, selection, clock, *, admission=None,target_constraint=None,stop_only_packet=None,driving=None):
++    def _observe_ready(self, estimate, selection, clock, *, admission=None,target_constraint=None,stop_only_packet=None,driving=None,signals=None):
+         ego = estimate.ego
+         if (type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED)
+                 or not ego.stamp.fresh(clock.timestamp_s, 0., clock.frame)
+@@ -227,7 +241,10 @@
+                                     .05,rel_tol=0,abs_tol=1e-7)):
+             return self._stop('INVALID_EGO_LINEAGE', clock)
+         try:
+-            if self.prepared_route is not None:
++            if self.signal_owner is not None:
++                command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route,
++                    signal_owner=self.signal_owner,signals=signals)
++            elif self.prepared_route is not None:
+                 command,detail=self.follow.step(ego,selection,clock,admission=admission,prepared_route=self.prepared_route)
+             elif target_constraint is not None:
+                 command, detail = self.follow.step(ego,selection,clock,admission=admission,target_constraint=target_constraint,
+--- before/src/autonomy/adapters/scenario_backend.py
++++ src/autonomy/adapters/scenario_backend.py
+@@ -224,12 +224,16 @@
+             if self.state != 'RUNNING':
+                 raise RuntimeError('ENDPOINT_NOT_RUNNING_OR_REENTRANT')
+             request = decode_scenario_request(wire, self.binding)
+-            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest
++            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,is_endpoint_request
+             prepared=getattr(self.core,'prepared_route',None)
+-            if (type(request) is ScenarioEndpointRequest)!=(prepared is not None):raise ValueError('ENDPOINT_CORE_SCOPE_MISMATCH')
++            if is_endpoint_request(request)!=(prepared is not None):raise ValueError('ENDPOINT_CORE_SCOPE_MISMATCH')
+             if prepared is not None and request.endpoint!=prepared.binding:raise ValueError('ENDPOINT_CORE_ROUTE_MISMATCH')
+             if (type(request) is ScenarioDrivingRequest)!=(getattr(self.core,'driving_constraint',None) is not None):
+                 raise ValueError('DRIVING_CORE_SCOPE_MISMATCH')
++            if (type(request) is ScenarioSignalRequest)!=(getattr(self.core,'signal_owner',None) is not None):
++                raise ValueError('SIGNAL_CORE_SCOPE_MISMATCH')
++            if type(request) is ScenarioSignalRequest and request.signals.plan_sha256!=self.core.signal_owner.plan.sha256:
++                raise ValueError('SIGNAL_CORE_PLAN_MISMATCH')
+             if self.guard is not None:admission = self.guard.admission(request, self.step_counts)
+             self.sequence.claim(request)  # Before ANY controller state mutation.
+             from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest
+@@ -242,7 +246,8 @@
+             options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest) else {}
+             if type(request) is ScenarioLocalRestartRequest:options['local']=request.local
+             if type(request) is ScenarioDrivingRequest:options['driving']=request.driving
+-            if type(request) is ScenarioEndpointRequest:options['endpoint']=request.endpoint
++            if is_endpoint_request(request):options['endpoint']=request.endpoint
++            if type(request) is ScenarioSignalRequest:options['signals']=request.signals
+             if admission is None:
+                 self.step_counts[request.request_id] = 1
+                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
+--- before/src/autonomy/adapters/scenario_dds.py
++++ src/autonomy/adapters/scenario_dds.py
+@@ -327,7 +327,7 @@
+ Actual peer is deliberately rejected by ScenarioSession in this phase. Owned
+ process hooks are supplied by the future approved test supervisor.
+ """
+-    def __init__(self, binding, io, worker, *, time_contract='legacy'):
++    def __init__(self, binding, io, worker, *, time_contract='legacy', signal_plan=None):
+         if io.role!='peer' or io.binding!=binding or worker.session_id!=binding.session_id:
+             raise ValueError('DDS_PEER_BINDING_MISMATCH')
+         self.binding,self.io,self.worker=binding,io,worker
+@@ -347,6 +347,13 @@
+         self.tracker=RequestTracker(binding,monotonic=self.guard.monotonic,consume_guard=self.guard)
+         self.ready=False;self.closed=False;self.serial=0;self.busy=Lock()
+         self.roundtrips=[]
++        self.signal_plan=signal_plan
++        self.signal_verifier=None
++        if signal_plan is not None:
++            from ..scenario_signal import RemoteRouteSignals
++            if not self.offline_only or any(getattr(self.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority')):
++                raise ValueError('SIGNAL_ACTUAL_NOT_ENABLED')
++            self.signal_verifier=RemoteRouteSignals(signal_plan)
+ 
+     @property
+     def state(self):
+@@ -376,7 +383,7 @@
+         try:self.guard.check();self.worker.check();return self.tracker.poll()
+         except Exception as exc:self.abort(str(exc));raise
+ 
+-    def observe(self, estimate, selection, clock, *, conflicts=None, local=None, driving=None, endpoint=None):
++    def observe(self, estimate, selection, clock, *, conflicts=None, local=None, driving=None, endpoint=None, signals=None):
+         if not self.busy.acquire(blocking=False):
+             self.guard.abort('PEER_REENTRANT');raise RuntimeError('PEER_REENTRANT')
+         self.ready=False
+@@ -398,6 +405,15 @@
+                 from ..ros2_contract import with_conflicts
+                 request=with_conflicts(request,conflicts,local=local,approach=getattr(self.guard,'phase_live_authority',None) is not None and
+                     self.guard.phase_live_authority.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1')
++            if (self.signal_verifier is None)!=(signals is None):raise ValueError('SIGNAL_PEER_OPT_IN')
++            if signals is not None:
++                from ..ros2_contract import ScenarioSignalRequest
++                from ..scenario_signal import validate_input
++                if conflicts is not None or local is not None or driving is not None:raise ValueError('SIGNAL_REQUEST_SCOPE')
++                validate_input(signals,clock)
++                if signals.plan_sha256!=self.signal_plan.sha256:raise ValueError('SIGNAL_PEER_PLAN_MISMATCH')
++                request=ScenarioSignalRequest(self.binding,request.request_id,clock,estimate,selection,endpoint,signals)
++                self.signal_verifier.observe(estimate.ego,signals.measurement,clock)
+             self.io.record('request_created',request_id=request.request_id,frame=clock.frame)
+             wire=self.tracker.submit(request)
+             # Include codec/queue time, not only time after publication begins.
+@@ -415,6 +431,10 @@
+                     wire,received=incoming
+                     self.io.record('validation_start',request_id=request.request_id)
+                     self.tracker.receive(wire)
++                    if self.signal_verifier is not None:
++                        from ..ros2_contract import _scenario_plain
++                        if self.tracker.reply.detail['route_signal']!=_scenario_plain(self.signal_verifier.detail):
++                            raise ValueError('SIGNAL_REMOTE_STATE_MISMATCH')
+                     if self.io.take() is not None:raise RuntimeError('DUPLICATE_REPLY')
+                     self.poll();reply=self.tracker.consume();self.guard.check()
+                     self.io.record('consumed',request_id=reply.request_id)
+--- before/src/autonomy/adapters/scenario_session.py
++++ src/autonomy/adapters/scenario_session.py
+@@ -26,7 +26,7 @@
+                  requested_speed_mps=None, lead_ready_timeout_s=2., brake_only=False,
+                  diagnostic_complete=None, follow_complete=None, weather_gate=None,
+                  backend='direct', offline_backend_factory=None, time_contract='legacy', phase_contract=None,
+-                 phase_brake_profile=None, moving_start=None, prepared_route=None):
++                 phase_brake_profile=None, moving_start=None, prepared_route=None, signal_plan=None):
+         # This separate diagnostic is selectable only with explicit external API doubles.
+         # The production launcher has no activation capability in resume52.
+         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
+@@ -36,6 +36,13 @@
+         if self.endpoint!=(prepared_route is not None) or (self.endpoint and type(prepared_route) is not PreparedEndpoint):
+             raise ValueError('ENDPOINT_SESSION_SCOPE')
+         self.prepared_route=prepared_route
++        self.signal_plan=signal_plan
++        if signal_plan is not None:
++            from ..scenario_signal import PreparedSignalPlan
++            from ..scenario_endpoint import require_offline
++            require_offline(world,phase_contract)
++            if (type(signal_plan) is not PreparedSignalPlan or not self.endpoint or
++                    signal_plan.route.points!=prepared_route.route.points):raise ValueError('SIGNAL_SESSION_SCOPE')
+         if self.endpoint:
+             prepared_route.verify(world,phase_contract.binding)
+             if requested_speed_mps!=prepared_route.config['requested_speed_mps']:raise ValueError('ENDPOINT_REQUESTED_SPEED')
+@@ -251,6 +258,8 @@
+         if phase:phase._event('SENSOR_CREATION_RETURN',observed_s=phase.guard.monotonic())
+         if self.session.endpoint and getattr(self.lease,'endpoint_binding',None)!=self.session.prepared_route.binding:
+             raise ValueError('ENDPOINT_SENSOR_ROUTE_BINDING')
++        if self.session.signal_plan is not None and getattr(self.lease,'signal_plan',None) is not self.session.signal_plan:
++            raise ValueError('SIGNAL_SENSOR_PLAN_BINDING')
+         self.gate=ReadinessGate(self.session.root/'config/m2_entry_gates_v1.json',self.lease.start_clock)
+         if self.session.phase_enabled:self.session.phase_contract.check_live()
+ 
+@@ -345,6 +354,7 @@
+                 self.session.weather_gate.check('BEFORE_FOLLOW_ACTIVE' if self.normal_start is None else 'BEFORE_NORMAL_COMMAND')
+             if self.session.local_restart and ready:self.boundary.local_permission=self.lease.local_permission
+             if self.session.driving and ready:self.boundary.driving_observation=self.lease.driving_observation
++            if self.session.signal_plan is not None and ready:self.boundary.signal_input=self.lease.signal_input
+             application=self.boundary.step(command,estimate,selection,clock,detail,ready=ready,
+                 **({'conflicts':self.lease.front.conflict_packet} if ready and self.session.moving_crossing else {}))
+         row={'session_id':self.session.session_id,'ego_id':self.actor.id,
+@@ -462,7 +472,8 @@
+             if self.bridge.state=='CREATED':self.bridge.start()
+             if self.session.endpoint:
+                 if selection is not None:raise ValueError('ENDPOINT_SENSOR_SCOPE_MISMATCH')
+-                command,detail=self.bridge.observe(estimate,None,clock,endpoint=self.session.prepared_route.binding)
++                command,detail=self.bridge.observe(estimate,None,clock,endpoint=self.session.prepared_route.binding,
++                    **({'signals':self.lease.signal_input} if self.session.signal_plan is not None else {}))
+             elif self.session.driving:
+                 observation=self.lease.driving_observation
+                 if observation is None:raise RuntimeError('DRIVING_OBSERVATION_MISSING')
+--- before/src/autonomy/adapters/scenario_sensors.py
++++ src/autonomy/adapters/scenario_sensors.py
+@@ -117,9 +117,15 @@
+     Construction is a future live operation. Offline tests inject CARLA-shaped
+     doubles; this module never constructs a Client or calls world.tick().
+     """
+-    def __init__(self, world, ego, folder, *, carla_api, project_root, session_id, backend, prepared_route=None):
++    def __init__(self, world, ego, folder, *, carla_api, project_root, session_id, backend, prepared_route=None, signal_plan=None):
+         from ..scenario_endpoint import require_scope
+         self.endpoint_binding=prepared_route.binding if prepared_route is not None else None
++        self.signal_plan=signal_plan;self.signal_input=None;self.signal_producer=None
++        if signal_plan is not None:
++            from ..scenario_endpoint import require_offline
++            require_offline(world,getattr(world,'phase_contract',None))
++            if prepared_route is None or signal_plan.route.points!=prepared_route.route.points:
++                raise ValueError('SIGNAL_SENSOR_ROUTE_SCOPE')
+         if prepared_route is not None:
+             phase=getattr(world,'phase_contract',None)
+             require_scope(world,phase,prepared_route);prepared_route.verify(world,phase.binding)
+@@ -168,6 +174,10 @@
+                    load_stationary_lead_layout(project_root,getattr(getattr(world,'phase_contract',None),'guard',None).profile)[1] if getattr(world,'phase_brake_mode',False)
+                    else load_stationary_lead_bridge(project_root).follow.route)
+             self.front=FrontPipeline(session_id,configs,backend,route,corners)
++            if signal_plan is not None:
++                from ..scenario_signal import RouteSignalProducer
++                if configs[0]!=signal_plan.camera:raise ValueError('SIGNAL_ACTUAL_CAMERA_BINDING')
++                self.signal_producer=RouteSignalProducer(signal_plan)
+             from ..scenario_conflict import PROFILE as CONFLICT_PROFILE,load_config
+             phase=getattr(world,'phase_contract',None)
+             if phase is not None and phase.guard.profile in (CONFLICT_PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+@@ -384,6 +394,11 @@
+             selection,detail=self.front.update(packets['rgb'],packets['radar'],estimate,clock,
+                 **({'phase_wait':phase_wait} if phase_wait else {}))
+             row['producer']=detail
++            if getattr(self,'signal_producer',None) is not None:
++                from ..scenario_signal import SignalInput,PROFILE as SIGNAL_PROFILE
++                self.signal_input=SignalInput(SIGNAL_PROFILE,self.signal_plan.sha256,
++                    self.signal_producer.observe(packets['rgb'],estimate,clock))
++                row['route_signal']=asdict(self.signal_input)
+             if self.driving and estimate.status=='READY':
+                 from .intersection_path_observations import RouteDepthProducer
+                 if self.driving_path is None:
+--- before/src/autonomy/adapters/scenario_endpoint_runtime.py
++++ src/autonomy/adapters/scenario_endpoint_runtime.py
+@@ -14,11 +14,13 @@
+ 
+ 
+ class EndpointActuation(ScenarioActuation):
+-    def __init__(self,world,ego,stationary_actor,prepared,output,**kwargs):
++    def __init__(self,world,ego,stationary_actor,prepared,output,signal_plan=None,**kwargs):
+         phase=kwargs.get('phase_contract')
+         require_scope(world,phase,prepared);prepared.verify(world,phase.binding)
+         self.prepared_route=prepared
+-        self.endpoint_completion=EndpointCompletion(prepared.route,.5,0)
++        self.signal_plan=signal_plan;self.signal_input=None
++        if signal_plan is not None:require_offline(world,phase)
++        self.endpoint_completion=EndpointCompletion(prepared.route,.5,len(signal_plan.geometry) if signal_plan is not None else 0)
+         self.endpoint_pending=None;self.endpoint_rows=[];self.endpoint_terminal=None
+         self.pre_drive_brake_confirmed=False;self.endpoint_motion=[]
+         super().__init__(world,ego,stationary_actor,prepared.route,output,
+@@ -47,6 +49,11 @@
+         from ..ros2_contract import ScenarioEndpointRequest,scenario_reply_from_core
+         request=ScenarioEndpointRequest(self.phase_contract.binding,self.phase_contract.request_id,
+             clock,estimate,selection,self.prepared_route.binding)
++        if self.signal_plan is not None:
++            from ..ros2_contract import ScenarioSignalRequest
++            if self.signal_input is None or self.signal_input.plan_sha256!=self.signal_plan.sha256:
++                raise ValueError('SIGNAL_APPLY_BINDING')
++            request=ScenarioSignalRequest(request.binding,request.request_id,clock,estimate,selection,request.endpoint,self.signal_input)
+         core_detail={k:v for k,v in detail.items() if k not in ('sensors','ego_estimate')}
+         scenario_reply_from_core(request,proposal,core_detail)
+         check_reply(core_detail['prepared_route'],self.phase_contract.binding,self.prepared_route,estimate.ego)
+@@ -76,7 +83,7 @@
+             proof=detail['prepared_route']
+             self.endpoint_pending=dict(ego=estimate.ego,truth=self.endpoint_truth,clock=clock,
+                 margin=self.endpoint_gt['sample']['lane_margin_m'],
+-                row=dict(remaining_m=proof['remaining_m'],retired_signals=0,abort=self.abort_reason,
++                row=dict(remaining_m=proof['remaining_m'],retired_signals=detail['route_signal']['retired'] if self.signal_plan is not None else 0,abort=self.abort_reason,
+                     mode='ENDPOINT' if 'endpoint_limit' in detail['target']['reasons'] else 'APPROACH',
+                     binding=['endpoint'] if 'endpoint_limit' in detail['target']['reasons'] else [],
+                     target=detail['target'],command=asdict(proposal),attempted=True,
+@@ -184,24 +191,29 @@
+         raise ValueError('ENDPOINT_STATIONARY_ACTOR_REQUIRED')
+ 
+ 
+-def prepared_endpoint_sensors(*,profile,root,session_id,carla_api,backend):
++def prepared_endpoint_sensors(*,profile,root,session_id,carla_api,backend,signal_plan=None):
+     """Bind the existing sensor adapter; creation remains with ScenarioSession."""
+     from .scenario_sensors import BorrowedSensorLease
+     p=load_prepared_endpoint(root,profile=profile)
+     def sensors(world,ego,folder):
+         return BorrowedSensorLease(world,ego,folder,carla_api=carla_api,
+-            project_root=root,session_id=session_id,backend=backend,prepared_route=p)
++            project_root=root,session_id=session_id,backend=backend,prepared_route=p,
++            **({'signal_plan':signal_plan} if signal_plan is not None else {}))
+     sensors.endpoint_binding=p.binding
++    if signal_plan is not None:sensors.signal_plan=signal_plan
+     return sensors
+ 
+ 
+ def create_prepared_endpoint_session(*,profile,root,session_id,world,current_world,ego,stationary_actor,
+-        output,sensor_factory,peer,phase,carla_api,exclusive_writer_check,stop_scenario):
++        output,sensor_factory,peer,phase,carla_api,exclusive_writer_check,stop_scenario,signal_plan=None):
+     """Single opt-in SR registration seam; no spawn, Client, worker, or tick here."""
+     from .scenario_session import ScenarioSession
+     from .scenario_dds import ScenarioDdsPeer
+     p=load_prepared_endpoint(root,profile=profile)
+     require_offline(world,phase);p.verify(world,phase.binding)
++    if signal_plan is not None and (signal_plan.route.points!=p.route.points or
++            getattr(sensor_factory,'signal_plan',None) is not signal_plan or peer.signal_plan is not signal_plan):
++        raise ValueError('SIGNAL_RUNTIME_BINDING')
+     if (type(peer) is not ScenarioDdsPeer or peer.binding!=phase.binding or peer.phase_contract is not phase
+             or session_id!=phase.binding.session_id or ego.id!=phase.binding.ego_id
+             or getattr(sensor_factory,'endpoint_binding',None)!=p.binding):
+@@ -211,7 +223,7 @@
+     criteria=ActuationCriteria(1.,2.5,4.5,2.,True,2.,1000.)
+     def boundary(w,a,folder,validate):
+         result=EndpointActuation(w,a,stationary_actor,p,folder/'endpoint',carla_api=carla_api,
+-            session_id=session_id,validate_session=lambda actor:validate(),exclusive_writer_check=exclusive_writer_check,
++            session_id=session_id,validate_session=lambda actor:validate(),exclusive_writer_check=exclusive_writer_check,signal_plan=signal_plan,
+             criteria=criteria,enabled=True,phase_contract=phase)
+         try:result.arm(session_id)
+         except BaseException:
+@@ -222,4 +234,4 @@
+         expected_ego_id=ego.id,live_boundary_factory=boundary,actuation_approved=True,
+         requested_speed_mps=20/3.6,follow_complete=stop_scenario,backend='offline_remote',
+         offline_backend_factory=lambda *a:peer,time_contract='sr_step_bound_v1',phase_contract=phase,
+-        phase_brake_profile=PROFILE,prepared_route=p)
++        phase_brake_profile=PROFILE,prepared_route=p,signal_plan=signal_plan)
+--- /dev/null
++++ src/autonomy/scenario_signal.py
+@@ -0,0 +1,287 @@
++"""P1C opt-in RGB route-signal contract. No CARLA, DDS or second Controller.
++
++Static geometry is a route association, never evidence of a signal's color.
++The existing M3 reader and RouteSignals own color/GREEN2 semantics. P1C is
++offline-selectable only; no actual launcher/authority is granted here.
++"""
++from dataclasses import asdict, dataclass, replace
++import hashlib
++import json
++from math import cos, sin, isclose
++from pathlib import Path
++
++from .behavior import decide
++from .m3_follow import follow_stamp_fresh
++from .m3_signal import ColorPolicy, SignalRegion, observe_signal, projected_roi
++from .m3_signal_shadow import camera_points
++from .m3_urban import RouteSignals, SignalBoundary
++from .m3_urban_ego import project_static
++from .m3_raw import FrontSensorConfig, RgbSpec
++from .sensor_contract import MeasurementOrigin
++from .types import Behavior, EgoState, Point, Signal, Source, Stamp, TrafficSignalObservation, finite
++
++PROFILE = 'remote_route_signal_v1'
++SCHEMA = 'autonomy.scenario.route_signal.v1'
++
++
++def digest(value):
++    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
++        allow_nan=False).encode()).hexdigest()
++
++
++@dataclass(frozen=True)
++class SignalGeometry:
++    identity: str
++    road_id: int
++    lane_id: int
++    activate_s: float
++    stop_s: float
++    # CARLA static coordinates, converted using SENSOR ego pose by M3.
++    lamp_world_points: tuple[tuple[float, ...], ...]
++    stop_world: tuple[float, ...]
++
++
++@dataclass(frozen=True)
++class RouteSignalMeasurement:
++    plan_sha256: str
++    identity: str
++    road_id: int
++    lane_id: int
++    roi: tuple[int, ...] | None
++    camera_sha256: str
++    origin: MeasurementOrigin
++    pose: EgoState
++    observation: TrafficSignalObservation
++    coverage_valid: bool
++    reason: str
++
++
++@dataclass(frozen=True)
++class SignalInput:
++    profile: str
++    plan_sha256: str
++    measurement: RouteSignalMeasurement | None
++
++
++def validate_input(value, clock):
++    if (type(value) is not SignalInput or value.profile != PROFILE
++            or len(value.plan_sha256) != 64 or any(c not in '0123456789abcdef' for c in value.plan_sha256)
++            or value.measurement is not None and value.measurement.plan_sha256 != value.plan_sha256):
++        raise ValueError('SIGNAL_FEATURE_BINDING')
++    validate_measurement(value.measurement, clock)
++
++
++class PreparedSignalPlan:
++    """Explicit static route/ROI binding shared by peer and core at construction.
++
++    Use the existing M3 bind_geometry result (including its road/lane and
++    stop projection checks), plus prepared route points. Historical actor IDs
++    are deliberately not used. Actual map readback remains a future prerequisite.
++    """
++    def __init__(self, *, profile, route, route_points, bindings, camera, policy, front_m):
++        if (profile != PROFILE or type(camera) is not FrontSensorConfig
++                or type(camera.spec) is not RgbSpec or camera.mounting.rotation_deg != (0., 0., 0.)
++                or type(policy) is not ColorPolicy or not finite(front_m) or front_m <= 0
++                or len(route_points) != len(route.points)):
++            raise ValueError('SIGNAL_EXPLICIT_PLAN_REQUIRED')
++        self.route, self.camera, self.policy, self.front_m = route, camera, policy, front_m
++        self.lanes = tuple((p['road_id'], p['lane_id']) for p in route_points)
++        if any(type(v) is not int for lane in self.lanes for v in lane):
++            raise ValueError('SIGNAL_ROUTE_LANES')
++        if tuple(Point(p['x_m'], p['y_m'], p['z_m']) for p in route_points) != route.points:
++            raise ValueError('SIGNAL_ROUTE_POINTS')
++        self.geometry = tuple(SignalGeometry(str(b['identity']), b['target']['road'], b['target']['lane'],
++            b['activate_s'], b['stop_s'], tuple(tuple(p) for p in b['target']['lamp_world_points']),
++            tuple(b['target']['stop_world'])) for b in bindings)
++        RouteSignals(self.boundaries())  # Existing activation/order/identity validation.
++        for g in self.geometry:
++            if (len(g.stop_world) != 3 or len(g.lamp_world_points) < 2
++                    or any(len(p) != 3 or not all(map(finite, p)) for p in g.lamp_world_points)
++                    or not all(map(finite, g.stop_world)) or not 0 <= g.activate_s < g.stop_s < route.length):
++                raise ValueError('SIGNAL_STATIC_GEOMETRY')
++            p = project_static(route, Point(g.stop_world[0], -g.stop_world[1], g.stop_world[2]))
++            if (p.distance > .15 or not isclose(p.s, g.stop_s, abs_tol=.15)
++                    or self.lanes[p.segment] != (g.road_id, g.lane_id)):
++                raise ValueError('SIGNAL_STOP_LANE_BINDING')
++        self.camera_sha256 = digest(asdict(camera))
++        self.sha256 = digest(dict(profile=profile, route=[asdict(p) for p in route.points], lanes=self.lanes,
++            geometry=[asdict(g) for g in self.geometry], camera=asdict(camera), front_m=front_m,
++            policy=asdict(policy)))
++
++    def boundaries(self):
++        return [SignalBoundary(g.identity, g.activate_s, g.stop_s) for g in self.geometry]
++
++    def front(self, ego):
++        p = Point(ego.position.x_m + self.front_m*cos(ego.yaw_rad),
++                  ego.position.y_m + self.front_m*sin(ego.yaw_rad), ego.position.z_m)
++        return project_static(self.route, p)
++
++    def roi(self, geometry, ego):
++        return projected_roi(camera_points(geometry.lamp_world_points, ego,
++            self.camera.mounting.translation_m), self.camera.spec)
++
++
++def prepare_m3_signal_plan(root, document, current_static_bindings, camera, front_m, *, profile):
++    """Reuse M3's verified static association; caller supplies records, no RPC.
++
++    Supplying saved records is an offline geometry check only. Actual setup must
++    acquire new static records and bind the session camera, under a new approval.
++    """
++    from .m3_urban_ego import bind_geometry, route_from
++    root = Path(root)
++    c = json.loads((root/'config/scenarios/remote_route_signal_v1.json').read_bytes())
++    if (profile != PROFILE or c['profile'] != profile or c['schema'] != SCHEMA
++            or c['default_enabled'] is not False or c['actual_enabled'] is not False
++            or c['green_distinct_frames'] != 2 or c['source_age_s'] != .25
++            or c['color_policy'] != 'config/m3_signal_hsv_temporary.json'):
++        raise ValueError('SIGNAL_PROFILE_CONFIG')
++    h = json.loads((root/c['color_policy']).read_bytes())
++    policy = ColorPolicy(tuple((Signal(k.lower()), *v) for k,v in h['hue_bands'].items()),
++        h['min_saturation'],h['min_value'],h['minimum_pixels'],h['minimum_fraction'])
++    reference = json.loads((root/'config/m3_urban_signal_reference.json').read_bytes())['signals']
++    return PreparedSignalPlan(profile=profile,route=route_from(document),route_points=document['route'],
++        bindings=bind_geometry(document,reference,current_static_bindings),camera=camera,policy=policy,front_m=front_m)
++
++
++def validate_measurement(value, clock):
++    """Transport/source integrity. Invalid coverage remains UNKNOWN, never GREEN.
++
++    Stale/future/GT data is a contract fault, not a recoverable green sample.
++    Missing/out-of-view/ambiguous CURRENT observations can only produce hold.
++    """
++    if value is None:
++        return
++    if type(value) is not RouteSignalMeasurement:
++        raise ValueError('SIGNAL_MEASUREMENT_TYPE')
++    o, p, s = value.observation, value.pose, value.origin.stamp
++    if (any(len(h) != 64 or any(c not in '0123456789abcdef' for c in h)
++            for h in (value.plan_sha256, value.camera_sha256))
++            or not value.identity or not value.origin.sensor_id or not value.reason
++            or type(value.road_id) is not int or type(value.lane_id) is not int
++            or s.source is not Source.SENSOR or not follow_stamp_fresh(s, clock)
++            or p.stamp.source not in (Source.SENSOR, Source.DERIVED) or not follow_stamp_fresh(p.stamp, clock)
++            or not p.position.valid() or not finite(p.speed_mps) or p.speed_mps < 0 or not finite(p.yaw_rad)
++            or (s.frame, s.timestamp_s) != (p.stamp.frame, p.stamp.timestamp_s)
++            or (s.frame, s.timestamp_s) != (o.stamp.frame, o.stamp.timestamp_s)
++            or o.stamp.source is not Source.DERIVED or o.relevant is not True
++            or not isinstance(o.state, Signal) or not finite(o.stop_line_distance_m)
++            or type(value.coverage_valid) is not bool
++            or (not value.coverage_valid or not o.stamp.valid) and o.state is not Signal.UNKNOWN):
++        raise ValueError('SIGNAL_SOURCE_TIME_CONTRACT')
++    if value.roi is not None and (len(value.roi) != 4 or any(type(v) is not int for v in value.roi)):
++        raise ValueError('SIGNAL_ROI_TYPE')
++
++
++class RouteSignalProducer:
++    """Called from the existing sensor lease after the same RGB/pose collection."""
++    def __init__(self, plan):
++        if type(plan) is not PreparedSignalPlan:
++            raise ValueError('SIGNAL_PLAN_REQUIRED')
++        self.plan = plan
++
++    def observe(self, rgb, estimate, clock):
++        if estimate.status != 'READY' or estimate.ego is None:
++            return None
++        ego = estimate.ego
++        if (rgb.stamp.frame, rgb.stamp.timestamp_s) != (ego.stamp.frame, ego.stamp.timestamp_s):
++            raise ValueError('SIGNAL_RGB_POSE_MISMATCH')
++        front = self.plan.front(ego)
++        # Choose at stop boundary too; the core exclusively owns retirement.
++        g = next((g for g in self.plan.geometry if g.activate_s <= front.s <= g.stop_s+.5), None)
++        if g is None:
++            return None
++        roi = self.plan.roi(g, ego)
++        result = observe_signal(rgb, self.plan.camera,
++            SignalRegion(True, True, roi, g.stop_s-front.s, rgb.stamp.frame, rgb.stamp.timestamp_s),
++            clock, self.plan.policy, max_age_s=.25)
++        sample = RouteSignalMeasurement(self.plan.sha256, g.identity, g.road_id, g.lane_id, roi,
++            self.plan.camera_sha256, result.evidence.origins[0], ego, result.observation,
++            result.evidence.coverage_valid, result.reason)
++        validate_measurement(sample, clock)
++        return sample
++
++
++class RemoteRouteSignals:
++    """One session's GREEN2 state. No Controller and no actuation methods."""
++    def __init__(self, plan):
++        if type(plan) is not PreparedSignalPlan:
++            raise ValueError('SIGNAL_PLAN_REQUIRED')
++        self.plan = plan
++        self.manager = RouteSignals(plan.boundaries())
++        self.detail = None
++
++    def observe(self, ego, sample, clock):
++        validate_measurement(sample, clock)
++        front = self.plan.front(ego)
++        index = self.manager.index
++        g = self.plan.geometry[index] if index < len(self.plan.geometry) else None
++        active = g is not None and front.s >= g.activate_s
++        obs = None
++        if active and sample is not None:
++            if (sample.plan_sha256 != self.plan.sha256 or sample.camera_sha256 != self.plan.camera_sha256
++                    or sample.origin.sensor_id != self.plan.camera.sensor_id
++                    or sample.identity != g.identity or (sample.road_id, sample.lane_id) != (g.road_id, g.lane_id)
++                    or sample.pose.stamp.frame == clock.frame and sample.pose != ego
++                    or self.plan.lanes[front.segment] != (g.road_id, g.lane_id)
++                    or sample.roi != self.plan.roi(g, sample.pose)
++                    or not isclose(sample.observation.stop_line_distance_m,
++                        g.stop_s-self.plan.front(sample.pose).s, abs_tol=1e-6)):
++                raise ValueError('SIGNAL_ACTIVE_BINDING_MISMATCH')
++            obs = sample.observation
++            # Duplicate content must not contradict a previously observed RGB frame.
++            if getattr(self, 'last_origin', None) == sample.origin and getattr(self, 'last_sample', None) != sample:
++                raise ValueError('SIGNAL_SAME_FRAME_CONTENT_CHANGED')
++            self.last_origin, self.last_sample = sample.origin, sample
++        effective = self.manager.observe(front.s, sample.identity if sample else None, obs, clock)
++        if active and front.s > g.stop_s and self.manager.index == index:
++            raise ValueError('SIGNAL_BOUNDARY_CROSSED_WITHOUT_PERMISSION')
++        hold = effective.relevant and (not effective.stamp.valid or effective.state is Signal.UNKNOWN)
++        self.detail = dict(profile=PROFILE, plan_sha256=self.plan.sha256,
++            active_identity=g.identity if active else None, front_s=front.s,
++            effective=asdict(effective), green_count=self.manager.green_count,
++            retired=self.manager.index, hold=hold,
++            measurement_frame=sample.origin.stamp.frame if sample else None)
++        return effective, hold
++
++    def target(self, world, behavior, sample, clock):
++        signal, hold = self.observe(world.ego, sample, clock)
++        sensed = replace(world, signal=signal)
++        if hold:
++            # Valid normal signal wait, not a fault reset. Evaluate other constraints
++            # first, then impose a stricter zero cap; NEVER relabel UNKNOWN as GREEN.
++            base = decide(replace(world, signal=TrafficSignalObservation(False, Signal.UNKNOWN, None,
++                Stamp(Source.DERIVED, clock.timestamp_s, clock.frame, True))), behavior)
++            target = replace(base, speed_mps=0., stop_required=True,
++                behavior=base.behavior if base.behavior is Behavior.EMERGENCY_STOP else Behavior.STOP_SIGNAL,
++                reasons=base.reasons+('signal_unverified_hold',))
++        else:
++            target = decide(sensed, behavior)
++        return sensed, target
++
++
++def check_signal_reply(proof, target, signals, clock):
++    """Strict version-specific proof. Peer also checks its own GREEN2 state."""
++    validate_input(signals, clock)
++    fields = {'profile','plan_sha256','active_identity','front_s','effective',
++              'green_count','retired','hold','measurement_frame'}
++    if (type(proof) is not dict or set(proof) != fields or proof['profile'] != PROFILE
++            or proof['plan_sha256'] != signals.plan_sha256 or not finite(proof['front_s'])
++            or type(proof['green_count']) is not int or proof['green_count'] < 0
++            or type(proof['retired']) is not int or proof['retired'] < 0 or type(proof['hold']) is not bool
++            or proof['measurement_frame'] != (signals.measurement.origin.stamp.frame if signals.measurement else None)):
++        raise ValueError('SIGNAL_REPLY_PROOF')
++    from .ros2_contract import _scenario_value
++    effective = _scenario_value(proof['effective'], TrafficSignalObservation, wire=True)
++    if proof['hold'] != (effective.relevant and (not effective.stamp.valid or effective.state is Signal.UNKNOWN)):
++        raise ValueError('SIGNAL_REPLY_HOLD')
++    if proof['hold'] and (target.speed_mps != 0 or not target.stop_required or 'signal_unverified_hold' not in target.reasons):
++        raise ValueError('SIGNAL_HOLD_ACCELERATION')
++    if effective.relevant and effective.state is Signal.GREEN and proof['green_count'] < 2:
++        raise ValueError('SIGNAL_GREEN2_REQUIRED')
++    if effective.relevant and effective.state in (Signal.RED, Signal.YELLOW):
++        from math import sqrt
++        from .behavior import BehaviorConfig
++        b = BehaviorConfig()
++        cap = sqrt(2*b.deceleration_mps2*max(0., effective.stop_line_distance_m-b.signal_buffer_m))
++        if target.speed_mps > cap or 'signal_stop_limit' not in target.reasons:
++            raise ValueError('SIGNAL_STOP_CAP_VIOLATION')
+--- /dev/null
++++ config/scenarios/remote_route_signal_v1.json
+@@ -0,0 +1,15 @@
++{
++  "profile": "remote_route_signal_v1",
++  "schema": "autonomy.scenario.route_signal.v1",
++  "default_enabled": false,
++  "actual_enabled": false,
++  "signal_reader": "autonomy.m3_signal.observe_signal",
++  "signal_state_owner": "autonomy.m3_urban.RouteSignals",
++  "color_policy": "config/m3_signal_hsv_temporary.json",
++  "green_distinct_frames": 2,
++  "source_age_s": 0.25,
++  "route_association": "PreparedSignalPlan: verified static road/lane/stop/lamp geometry; no GT color",
++  "endpoint_session": "create_prepared_endpoint_session(signal_plan=...) explicit offline injection",
++  "controller_owner": "existing ScenarioCoreBridge.SensorFollowControl.Controller",
++  "future_actual_requirements": "new route-specific map/camera binding and independent actual approval; no launcher dispatch in P1C"
++}
+--- /dev/null
++++ tests/test_scenario_signal.py
+@@ -0,0 +1,255 @@
++"""P1C real production functions, synthetic RGB/Bus/World; actual NOT_RUN."""
++from dataclasses import asdict, replace
++import hashlib
++import json
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++from types import SimpleNamespace as NS
++
++from autonomy.scenario_signal import (PROFILE, SCHEMA, PreparedSignalPlan,
++    RouteSignalProducer, RemoteRouteSignals, SignalInput)
++from autonomy.scenario_endpoint import PROFILE as ENDPOINT, load_prepared_endpoint
++from autonomy.m3_raw import FrontSensorConfig, SensorMount, RgbSpec, FrontRgbPacket, FrontRadarPacket
++from autonomy.m3_signal import ColorPolicy
++from autonomy.types import Signal, Source, Stamp, Point
++from autonomy.sensor_contract import SimulationClock
++from autonomy.ros2_contract import (ScenarioSignalRequest, ScenarioRequest, ScenarioEndpointRequest,
++    encode_scenario_request, decode_scenario_request, decode_scenario_reply, ScenarioBinding)
++from autonomy.adapters.scenario_bridge import ScenarioCoreBridge
++from autonomy.adapters.scenario_backend import ScenarioCoreEndpoint
++import test_scenario_prepared_endpoint as old
++import test_ros2_scenario_contract as codec_fixture
++
++ROOT=Path(__file__).resolve().parents[1]
++
++
++def make_plan(*,stop_s=4.4,identity='synthetic-light',activate=0.):
++    p=load_prepared_endpoint(ROOT,profile=ENDPOINT)
++    doc=json.loads((ROOT/'config/m1_route.json').read_bytes())['route'][:21]
++    camera=FrontSensorConfig('offline-rgb','camera','sensor.camera.rgb','3',
++        SensorMount((1.5,0.,2.),(0.,0.,0.)),0.,RgbSpec(128,72,90.))
++    h=json.loads((ROOT/'config/m3_signal_hsv_temporary.json').read_bytes())
++    policy=ColorPolicy(tuple((Signal(k.lower()),*v) for k,v in h['hue_bands'].items()),
++        h['min_saturation'],h['min_value'],h['minimum_pixels'],h['minimum_fraction'])
++    stop=p.route.at(stop_s);lamp=p.route.at(stop_s+6.)
++    binding=dict(identity=identity,activate_s=activate,stop_s=stop_s,target=dict(road=12,lane=-1,
++        stop_world=[stop.x_m,-stop.y_m,0.],lamp_world_points=[
++            [lamp.x_m+dx,-lamp.y_m+dy,z] for dx in (-.2,.2) for dy in (-.3,.3) for z in (2.8,4.)]))
++    return PreparedSignalPlan(profile=PROFILE,route=p.route,route_points=doc,bindings=[binding],
++        camera=camera,policy=policy,front_m=2.45)
++
++
++def inputs(plan,frame=100,progress=0.,speed=0.,gap=80.):
++    req=codec_fixture.request(frame,speed)
++    e,l,c=req.estimate,req.selection,req.clock
++    l=replace(l,observation=replace(l.observation,gap_m=gap))
++    e=replace(e,ego=replace(e.ego,position=plan.route.at(progress),yaw_rad=load_prepared_endpoint(ROOT,profile=ENDPOINT).start['yaw_rad']))
++    return e,l,c
++
++
++def measurement(plan,estimate,clock,state=Signal.RED):
++    rgb=plan.camera;ego=estimate.ego;roi=plan.roi(plan.geometry[0],ego)
++    data=bytearray(rgb.spec.width*rgb.spec.height*4)
++    pixel={Signal.RED:bytes((0,0,255,255)),Signal.GREEN:bytes((0,255,0,255)),
++        Signal.YELLOW:bytes((0,255,255,255)),Signal.UNKNOWN:bytes((0,0,0,255))}[state]
++    if roi:
++        for y in range(roi[1],roi[3]):
++            for x in range(roi[0],roi[2]):data[4*(y*rgb.spec.width+x):4*(y*rgb.spec.width+x)+4]=pixel
++    packet=FrontRgbPacket(rgb.sensor_id,rgb.reference,replace(ego.stamp,source=Source.SENSOR),0.,
++        rgb.spec.width,rgb.spec.height,rgb.spec.horizontal_fov_deg,'BGRA8',bytes(data))
++    return RouteSignalProducer(plan).observe(packet,estimate,clock)
++
++
++def signal_input(plan,sample):return SignalInput(PROFILE,plan.sha256,sample)
++
++
++class SignalRig:
++    def __init__(self):
++        self.plan=make_plan();self.color=Signal.RED;self.override=None
++        real_bridge=old.load_prepared_endpoint_bridge;real_peer=old.ScenarioDdsPeer
++        real_session=old.create_prepared_endpoint_session
++        def session(**kw):
++            factory=kw['sensor_factory'];factory.signal_plan=self.plan
++            lease=factory(None,None,None);lease.signal_plan=self.plan;lease.signal_input=None
++            original_read=lease.read
++            def read(clock,**opts):
++                e,l,d=original_read(clock,**opts)
++                if e.status=='READY':
++                    sample=measurement(self.plan,e,clock,self.color)
++                    if self.override is not None:sample=self.override(sample)
++                    lease.signal_input=signal_input(self.plan,sample)
++                return e,l,d
++            lease.read=read
++            return real_session(**kw,signal_plan=self.plan)
++        with patch.object(old,'load_prepared_endpoint_bridge',lambda *a,**kw:real_bridge(*a,**kw,signal_plan=self.plan)),\
++             patch.object(old,'ScenarioDdsPeer',lambda *a,**kw:real_peer(*a,**kw,signal_plan=self.plan)),\
++             patch.object(old,'create_prepared_endpoint_session',session):
++            self.r=old.Rig()
++
++    def close(self):self.r.close()
++
++
++class ConnectedTests(unittest.TestCase):
++    def test_rgb_red_green2_to_single_core_apply_readback_ack_and_not_endpoint(self):
++        rig=SignalRig();r=rig.r
++        try:
++            calls=[];original=r.core.endpoint.core.follow.controller.step
++            def counted(*a,**kw):calls.append(1);return original(*a,**kw)
++            r.core.endpoint.core.follow.controller.step=counted
++            r.position(0.)
++            red=r.cycle();self.assertEqual((0.,1.),(red.throttle,red.brake))
++            self.assertFalse(r.boundary.normal_stop_candidate())
++            rig.color=Signal.GREEN
++            first=r.cycle();self.assertEqual((0.,1.),(first.throttle,first.brake))
++            second=r.cycle();self.assertGreater(second.throttle,0.)
++            self.assertEqual((3,3,9),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
++            self.assertEqual(3,len(calls))
++            self.assertEqual([1]*3,list(r.core.endpoint.step_counts.values()))
++            self.assertEqual(r.core.endpoint.step_counts,r.peer.tracker.consumed)
++            self.assertEqual(Signal.GREEN,r.core.endpoint.core.follow.world.signal.state)
++            self.assertEqual(2,r.core.endpoint.core.signal_owner.manager.green_count)
++            self.assertIsNone(r.pg.reason);self.assertFalse(r.pg.fault.is_set())
++            with self.assertRaises(RuntimeError):r.peer.tracker.consume()
++        finally:rig.close()
++        self.assertTrue(r.lease.closed);self.assertEqual(1,r.worker_stops)
++
++    def test_bad_lane_aborts_before_step_and_blocks_automatic_resume(self):
++        rig=SignalRig();r=rig.r
++        try:
++            rig.override=lambda sample:replace(sample,lane_id=1)
++            r.position(0.);command=r.loop.step()
++            self.assertEqual((0.,1.),(command.throttle,command.brake))
++            self.assertTrue(r.pg.fault.is_set());self.assertEqual({},r.core.endpoint.step_counts)
++            self.assertEqual(0,r.boundary.normal_requests)
++            before=len(r.peer.tracker.consumed);rig.override=None;rig.color=Signal.GREEN
++            r.loop.step();self.assertEqual(before,len(r.peer.tracker.consumed))
++        finally:rig.close()
++
++    def test_no_readback_is_not_apply_completion(self):
++        rig=SignalRig();r=rig.r
++        try:
++            r.position(0.);r.loop.step()
++            self.assertEqual((1,0),(r.boundary.normal_requests,r.boundary.normal_confirmations))
++            self.assertFalse(r.boundary.normal_stop_candidate());self.assertEqual(2,len(r.phase.link.records))
++        finally:rig.close()
++
++
++class ContractTests(unittest.TestCase):
++    def test_retirement_endpoint_cap_and_red_crossing_rejection(self):
++        p=make_plan();prepared=replace(load_prepared_endpoint(ROOT,profile=ENDPOINT),route=p.route)
++        b=ScenarioBinding('offline-signal','offline-signal',17,3,prepared.binding.config_sha256)
++        core=ScenarioCoreBridge(p.route,wheelbase_m=2.8,max_steer_rad=.7,prepared_route=prepared,
++            requested_speed_mps=20/3.6,signal_plan=p)
++        ep=ScenarioCoreEndpoint(b,core);ep.start()
++        try:
++            # Synthetic sensor positions, not dynamics; no tick is added.
++            for frame,progress in enumerate((0.,0.,2.05,10.,20.,30.,39.8),100):
++                e,_,c=inputs(p,frame,progress)
++                s=measurement(p,e,c,Signal.GREEN)
++                req=ScenarioSignalRequest(b,str(frame),c,e,None,prepared.binding,signal_input(p,s))
++                reply=decode_scenario_reply(ep.handle(encode_scenario_request(req)),req)
++            self.assertEqual(1,core.signal_owner.manager.index)
++            self.assertEqual(0.,reply.detail['target']['speed_mps'])
++            self.assertIn('endpoint_limit',reply.detail['target']['reasons'])
++            self.assertEqual((0.,1.),(reply.command.throttle,reply.command.brake))
++        finally:ep.close()
++        e,_,c=inputs(p,progress=2.05)
++        with self.assertRaises(ValueError):RemoteRouteSignals(p).observe(e.ego,measurement(p,e,c,Signal.RED),c)
++
++    def test_existing_m3_static_geometry_loads_without_rpc_or_historical_actor_ownership(self):
++        from autonomy.scenario_signal import prepare_m3_signal_plan
++        doc=json.loads((ROOT/'config/m3_urban_town02_candidate.json').read_bytes())
++        refs=json.loads((ROOT/'config/m3_urban_signal_reference.json').read_bytes())['signals']
++        # Static reference comparison only; no claim that this is current map readback.
++        records=[dict(r,actor_id=100+i,group_ids=[100+i]) for i,r in enumerate(refs)]
++        p=prepare_m3_signal_plan(ROOT,doc,records,make_plan().camera,2.45,profile=PROFILE)
++        self.assertEqual(['467','461'],[g.identity for g in p.geometry])
++        self.assertEqual([(5,1),(8,1)],[(g.road_id,g.lane_id) for g in p.geometry])
++        with self.assertRaises(ValueError):prepare_m3_signal_plan(ROOT,doc,records,p.camera,2.45,profile=ENDPOINT)
++
++    def test_production_sensor_read_invokes_rgb_producer(self):
++        from autonomy.adapters.scenario_sensors import BorrowedSensorLease
++        import tempfile,io,queue
++        p=make_plan();e,_,c=inputs(p)
++        camera=p.camera;roi=p.roi(p.geometry[0],e.ego)
++        payload=bytearray(camera.spec.width*camera.spec.height*4)
++        for y in range(roi[1],roi[3]):
++            for x in range(roi[0],roi[2]):payload[4*(y*camera.spec.width+x):4*(y*camera.spec.width+x)+4]=bytes((0,0,255,255))
++        rgb=FrontRgbPacket(camera.sensor_id,camera.reference,replace(e.ego.stamp,source=Source.SENSOR),0.,
++            camera.spec.width,camera.spec.height,90.,'BGRA8',bytes(payload))
++        lease=BorrowedSensorLease.__new__(BorrowedSensorLease)
++        lease.closed=False;lease.owned=[];lease.callback_error=None;lease.front_queue=queue.Queue()
++        lease.front_queue.put(('rgb',rgb));lease.front_queue.put(('radar',FrontRadarPacket('radar','radar-ref',rgb.stamp,0.,())))
++        lease.tap=NS(collect=lambda *a,**kw:(None,None,{'collector_violation':False}))
++        lease.provider=NS(update=lambda *a:e);lease.start_clock=SimulationClock(c.timestamp_s-.05,c.frame-1)
++        lease.front=NS(update=lambda *a,**kw:(None,{'detection':{'status':'SUCCESS'}}))
++        lease.callbacks={};lease.depth_enabled=False;lease.driving=False;lease.endpoint_binding=object()
++        lease.signal_plan=p;lease.signal_producer=RouteSignalProducer(p);lease.stream=io.StringIO()
++        with tempfile.TemporaryDirectory() as f:
++            lease.folder=Path(f);(lease.folder/'rgb').mkdir()
++            got,_,_=lease.read(c)
++            self.assertEqual(e,got);self.assertEqual(Signal.RED,lease.signal_input.measurement.observation.state)
++            row=json.loads(lease.stream.getvalue());self.assertEqual(c.frame,row['route_signal']['measurement']['origin']['stamp']['frame'])
++
++    def test_duplicate_green_unknown_missing_and_new_green2(self):
++        p=make_plan();owner=RemoteRouteSignals(p)
++        e,_,c=inputs(p);red=measurement(p,e,c)
++        self.assertEqual(Signal.RED,owner.observe(e.ego,red,c)[0].state)
++        e,_,c=inputs(p,101);green=measurement(p,e,c,Signal.GREEN)
++        self.assertTrue(owner.observe(e.ego,green,c)[1])
++        e2,_,c2=inputs(p,102)
++        self.assertTrue(owner.observe(e2.ego,green,c2)[1]);self.assertEqual(1,owner.manager.green_count)
++        unknown=measurement(p,e2,c2,Signal.UNKNOWN)
++        self.assertTrue(owner.observe(e2.ego,unknown,c2)[1]);self.assertEqual(0,owner.manager.green_count)
++        e,_,c=inputs(p,103);self.assertTrue(owner.observe(e.ego,None,c)[1])
++        for frame,hold in [(104,True),(105,False)]:
++            e,_,c=inputs(p,frame);self.assertEqual(hold,owner.observe(e.ego,measurement(p,e,c,Signal.GREEN),c)[1])
++
++    def test_stale_gt_wrong_identity_roi_plan_and_lane_rejected(self):
++        p=make_plan();e,_,c=inputs(p);s=measurement(p,e,c,Signal.GREEN)
++        for change in ({'identity':'other'},{'lane_id':1},{'road_id':8},{'roi':(0,0,2,2)},
++                       {'camera_sha256':'0'*64},{'plan_sha256':'0'*64},
++                       {'origin':replace(s.origin,stamp=replace(s.origin.stamp,source=Source.GROUND_TRUTH))}):
++            with self.subTest(change=change),self.assertRaises(ValueError):
++                RemoteRouteSignals(p).observe(e.ego,replace(s,**change),c)
++        with self.assertRaises(ValueError):RemoteRouteSignals(p).observe(e.ego,s,SimulationClock(c.timestamp_s+.3,c.frame+6))
++
++    def test_yellow_invalid_coverage_no_acceleration_and_no_active_road(self):
++        from autonomy.behavior import BehaviorConfig
++        from autonomy.types import WorldState,RouteProgress,TrafficSignalObservation
++        p=make_plan();e,l,c=inputs(p)
++        w=WorldState(e.ego,l.observation,TrafficSignalObservation(False,Signal.UNKNOWN,None,e.ego.stamp),
++            RouteProgress(p.route.at(8),.1,False,e.ego.stamp),e.ego.stamp)
++        for state in (Signal.YELLOW,Signal.UNKNOWN):
++            owner=RemoteRouteSignals(p);_,target=owner.target(w,BehaviorConfig(),measurement(p,e,c,state),c)
++            self.assertEqual(0.,target.speed_mps)
++        s=measurement(p,e,c,Signal.UNKNOWN);s=replace(s,coverage_valid=False,observation=replace(s.observation,stamp=replace(s.observation.stamp,valid=False)))
++        self.assertTrue(RemoteRouteSignals(p).observe(e.ego,s,c)[1])
++        p2=make_plan(stop_s=25.,activate=10.);e,_,c=inputs(p2,progress=0.)
++        self.assertFalse(RemoteRouteSignals(p2).observe(e.ego,None,c)[0].relevant)
++
++    def test_version_strict_opt_in_endpoint_and_lead_minimum(self):
++        p=make_plan();prepared=replace(load_prepared_endpoint(ROOT,profile=ENDPOINT),route=p.route)
++        b=ScenarioBinding('offline-signal','offline-signal',17,3,prepared.binding.config_sha256)
++        core=ScenarioCoreBridge(p.route,wheelbase_m=2.8,max_steer_rad=.7,signal_plan=p,requested_speed_mps=20/3.6)
++        ep=ScenarioCoreEndpoint(b,core);ep.start()
++        for frame in (100,101):
++            e,l,c=inputs(p,frame,gap=3.)
++            req=ScenarioSignalRequest(b,str(frame),c,e,l,None,signal_input(p,measurement(p,e,c,Signal.GREEN)))
++            wire=encode_scenario_request(req);self.assertEqual(SCHEMA,json.loads(wire)['schema'])
++            self.assertEqual(req,decode_scenario_request(wire,b))
++            reply=decode_scenario_reply(ep.handle(wire),req)
++            self.assertEqual(0.,reply.detail['target']['speed_mps']);self.assertEqual(1.,reply.command.brake)
++            self.assertIn('lead_gap_limit',reply.detail['target']['reasons'])
++        ep.close()
++        e,l,c=inputs(p);req=ScenarioSignalRequest(b,'x',c,e,None,prepared.binding,signal_input(p,measurement(p,e,c)))
++        wire=json.loads(encode_scenario_request(req));wire['schema']='autonomy.scenario.prepared_endpoint.v1'
++        with self.assertRaises(ValueError):decode_scenario_request(json.dumps(wire),b)
++        legacy=ScenarioCoreBridge(p.route,wheelbase_m=2.8,max_steer_rad=.7,prepared_route=prepared,requested_speed_mps=20/3.6)
++        ep=ScenarioCoreEndpoint(b,legacy);ep.start()
++        with self.assertRaises(ValueError):ep.handle(encode_scenario_request(req))
++        self.assertEqual({},ep.step_counts);ep.close()
++
++
++if __name__=='__main__':unittest.main()

@@ -1,0 +1,604 @@
+--- before/src/autonomy/adapters/scenario_signal_trial.py
++++ current/src/autonomy/adapters/scenario_signal_trial.py
+@@ -28,45 +28,171 @@
+     return dict(world_id=world.id,map=roadmap.name,route=proof,signal=record,role='STATIC_BINDING_NOT_COLOR')
+ 
+ class SignalEnvironment:
+-    """Existing M3 freeze/state/restore pattern, owned before first mutation."""
++    """Group state owner; setters and cached-snapshot verification are separate.
++
++    CARLA 0.9.16 TrafficLight.freeze calls FreezeAllTrafficLights. Group-only
++    authority must never call it. Until group-local holding is available this
++    owner accepts only an already frozen group, without changing frozen flags.
++    No method advances or waits for the World.
++    """
+     def __init__(self,world,api,proof,record):
+         self.world,self.api,self.proof,self.record=world,api,proof,record
+         self.saved=[];self.closed=False;self.green=False;self.restore_result=None
++        self.red_ready=False;self.pending=None;self.changed=False;self.sequence=0
++        self.restore_requested=False;self.restore_errors=[]
++        self.unavailable=None
++
++    def _record(self,event,**row):
++        self.sequence+=1
++        self.record(dict(event=event,sequence=self.sequence,world_id=self.proof['world_id'],
++            group_ids=self.proof['signal']['group_ids'],**row))
++
++    def _snapshot(self):
++        if self.unavailable:raise RuntimeError(self.unavailable)
++        if self.world.id!=self.proof['world_id']:raise ValueError('P1C_ENV_WORLD_CHANGED')
++        snap=self.world.get_snapshot()
++        if snap.id!=self.proof['world_id']:raise ValueError('P1C_SNAPSHOT_WORLD_CHANGED')
++        if not math.isfinite(snap.timestamp.elapsed_seconds):raise ValueError('P1C_SNAPSHOT_TIME_INVALID')
++        return snap
++
++    def _sample(self):
++        """Bracket cached getters with snapshots; never label mixed frames fresh."""
++        if self.unavailable:raise RuntimeError(self.unavailable)
++        values=[];actors=[];states={}
++        ids=self.proof['signal']['group_ids']
++        if not ids or len(set(ids))!=len(ids) or self.proof['signal']['actor_id'] not in ids:
++            raise ValueError('P1C_SIGNAL_GROUP')
++        for actor_id in ids:
++            a=self.world.get_actor(actor_id)
++            if a is None or a.id!=actor_id or a.type_id!='traffic.traffic_light':
++                raise ValueError('P1C_SIGNAL_ACTOR:'+str(actor_id))
++            if sorted(x.id for x in a.get_group_traffic_lights())!=sorted(ids):
++                raise ValueError('P1C_SIGNAL_GROUP:'+str(actor_id))
++            actors.append(a)
++        snap=self._snapshot()
++        for a in actors:
++            if snap.find(a.id) is None:raise ValueError('P1C_SIGNAL_ACTOR:'+str(a.id))
++            states[a.id]=a.get_state()
++            value=dict(id=a.id,state=str(states[a.id]),frozen=a.is_frozen(),
++                red=a.get_red_time(),yellow=a.get_yellow_time(),green=a.get_green_time())
++            values.append(value)
++        after=self._snapshot()
++        sample=dict(snapshot_frame=snap.frame,simulation_timestamp=snap.timestamp.elapsed_seconds,
++            end_frame=after.frame,coherent=snap.frame==after.frame,values=values)
++        self._record('SIGNAL_ENV_OBSERVATION',**sample)
++        if not sample['coherent']:raise ValueError('P1C_MIXED_SNAPSHOT')
++        if any(type(v['frozen']) is not bool or any(not math.isfinite(v[k]) or v[k]<0
++                for k in ('red','yellow','green')) for v in values):raise ValueError('P1C_SIGNAL_VALUE_INVALID')
++        self._observed_states=states
++        return sample
++
++    def _set(self,actor,field,value,*,restore=False):
++        if self.unavailable:raise RuntimeError(self.unavailable)
++        prefix='SIGNAL_ENV_RESTORE_SET' if restore else 'SIGNAL_ENV_SET'
++        detail=dict(actor_id=actor.id,field=field,expected=str(value) if field=='state' else value)
++        self._record(prefix+'_REQUEST',**detail)
++        try:
++            getattr(actor,'set_state' if field=='state' else 'set_'+field+'_time')(value)
++        except Exception as exc:
++            text=type(exc).__name__+':'+str(exc)
++            if isinstance(exc,(TimeoutError,ConnectionError)) or any(s in text.lower() for s in ('time-out','timed out','connection refused')):
++                self.unavailable='SIGNAL_NATIVE_CALL_NOT_VERIFIED:'+text
++            self._record(prefix+'_ERROR',error=text,native_progress_unknown=bool(self.unavailable),**detail)
++            raise
++        self._record(prefix+'_RETURNED',**detail)
++
++    def _request(self,kind,expected):
++        # Use the frame after the setter returns, conservatively requiring a
++        # later snapshot. A successful RPC return alone is never readback PASS.
++        snap=self._snapshot()
++        self.pending=dict(kind=kind,frame=snap.frame,expected=expected)
++        self._record('SIGNAL_ENV_'+kind+'_REQUEST_RETURNED',snapshot_frame=snap.frame,
++            simulation_timestamp=snap.timestamp.elapsed_seconds,expected=expected)
++
++    def _confirm(self,kind):
++        if not self.pending or self.pending['kind']!=kind:raise ValueError('P1C_SIGNAL_PENDING_OWNER')
++        sample=self._sample();pending=self.pending
++        fresh=sample['snapshot_frame']>pending['frame']
++        mismatches=[]
++        for expected,observed in zip(pending['expected'],sample['values']):
++            for field in ('id','state','frozen','red','yellow','green'):
++                if expected[field]!=observed[field]:
++                    mismatches.append(dict(actor_id=expected['id'],field=field,
++                        expected=expected[field],observed=observed[field]))
++        self._record('SIGNAL_ENV_'+kind+'_READBACK',request_frame=pending['frame'],
++            fresh=fresh,mismatches=mismatches,**sample)
++        if not fresh:return False  # stale values are neither application success nor mismatch proof
++        if mismatches:raise ValueError('P1C_'+kind+'_APPLY_READBACK')
++        self.pending=None
++        return True
+ 
+     def arm(self):
+         if self.saved:raise ValueError('P1C_ENV_ALREADY_ARMED')
+-        if self.world.id!=self.proof['world_id']:raise ValueError('P1C_ENV_WORLD_CHANGED')
+-        actors=[self.world.get_actor(i) for i in self.proof['signal']['group_ids']]
+-        if not actors or any(a is None for a in actors):raise ValueError('P1C_SIGNAL_GROUP')
+-        for a in actors:
+-            self.saved.append((a,a.get_state(),a.is_frozen(),a.get_red_time(),a.get_yellow_time(),a.get_green_time()))
+-        self.record(dict(event='SIGNAL_ENV_BEFORE',world_id=self.world.id,values=self.values()))
+-        for a,*_ in self.saved:a.freeze(True);a.set_state(self.api.TrafficLightState.Red)
+-        if any(not a.is_frozen() or a.get_state()!=self.api.TrafficLightState.Red for a,*_ in self.saved):raise ValueError('P1C_RED_APPLY_READBACK')
+-        self.record(dict(event='SIGNAL_ENV_RED_READBACK',values=self.values(),color_input='NOT_SENT_TO_CONTROLLER'))
+-
+-    def values(self):
+-        return [dict(id=a.id,state=str(a.get_state()),frozen=a.is_frozen(),red=a.get_red_time(),yellow=a.get_yellow_time(),green=a.get_green_time()) for a,*_ in self.saved]
++        sample=self._sample()
++        self.saved=sample['values'];self.initial_states=dict(self._observed_states)
++        self._record('SIGNAL_ENV_BEFORE',**sample)
++        if any(not v['frozen'] for v in self.saved):
++            self._record('SIGNAL_ENV_SCOPE_BLOCKED',reason='CARLA_0916_FREEZE_IS_GLOBAL',mutation_count=0)
++            raise ValueError('P1C_GROUP_FREEZE_NOT_SUPPORTED')
++        for v in self.saved:
++            self.changed=True  # includes an uncertain setter return; cleanup cannot claim no mutation
++            self._set(self.world.get_actor(v['id']),'state',self.api.TrafficLightState.Red)
++        self._request('RED',[dict(v,state=str(self.api.TrafficLightState.Red)) for v in self.saved])
++
++    def confirm_red(self):
++        self.red_ready=self._confirm('RED')
++        self.require_red_ready()
++
++    def require_red_ready(self):
++        if self.closed or not self.red_ready:raise ValueError('P1C_RED_NOT_VERIFIED')
+ 
+     def release(self,clock):
+-        if self.closed or not self.saved or self.world.id!=self.proof['world_id']:raise ValueError('P1C_SIGNAL_RELEASE_OWNER')
+-        if self.green:return
+-        a=next(a for a,*_ in self.saved if a.id==self.proof['signal']['actor_id'])
+-        a.set_state(self.api.TrafficLightState.Green)
+-        if a.get_state()!=self.api.TrafficLightState.Green:raise ValueError('P1C_GREEN_APPLY_READBACK')
+-        self.green=True;self.record(dict(event='SIGNAL_ENV_GREEN_READBACK',clock=asdict(clock),values=self.values(),color_input='RGB_STILL_REQUIRED'))
++        self.require_red_ready();self._snapshot()
++        if self.green or self.pending:raise ValueError('P1C_SIGNAL_RELEASE_OWNER')
++        a=self.world.get_actor(self.proof['signal']['actor_id'])
++        self._set(a,'state',self.api.TrafficLightState.Green)
++        self._request('GREEN',[dict(v,state=str(self.api.TrafficLightState.Green if v['id']==a.id
++            else self.api.TrafficLightState.Red)) for v in self.saved])
++
++    def confirm_green(self,clock):
++        if self.pending and self.pending['kind']=='GREEN':
++            self.green=self._confirm('GREEN')
++            if not self.green:raise ValueError('P1C_GREEN_NOT_VERIFIED')
++            self._record('SIGNAL_ENV_GREEN_CONFIRMED',clock=asdict(clock),color_input='RGB_STILL_REQUIRED')
+ 
+     def close(self):
+         if self.closed:return self.restore_result
+-        self.closed=True;errors=[]
+-        for a,state,frozen,r,y,g in self.saved:
++        self.closed=True;self.pending=None
++        self.restore_result=dict(status='RESTORE_NOT_VERIFIED',errors=self.restore_errors,restored_ids=[])
++        if not self.changed:
++            self.restore_result.update(status='NOT_REQUIRED',reason='NO_MUTATION_BY_THIS_OWNER')
++            self._record('SIGNAL_ENV_RESTORE',**self.restore_result)
++            return self.restore_result
++        try:
++            self._sample()  # validate World/actors/group before any restore writes
++            for v in self.saved:
++                a=self.world.get_actor(v['id'])
++                for field in ('red','yellow','green','state'):
++                    value=self.initial_states[v['id']] if field=='state' else v[field]
++                    self._set(a,field,value,restore=True)
++                # frozen was never written; verify it, do not call global freeze.
++            self._request('RESTORE',self.saved);self.restore_requested=True
++        except Exception as exc:
++            self.restore_errors.append(type(exc).__name__+':'+str(exc))
++            self._record('SIGNAL_ENV_RESTORE',**self.restore_result)
++        return self.restore_result
++
++    def confirm_restore(self):
++        if not self.closed:raise ValueError('P1C_RESTORE_NOT_REQUESTED')
++        if self.restore_requested:
++            self.restore_requested=False  # one final readback, never a retry loop
+             try:
+-                if self.world.id!=self.proof['world_id']:raise ValueError('WORLD_CHANGED')
+-                a.set_red_time(r);a.set_yellow_time(y);a.set_green_time(g);a.set_state(state);a.freeze(frozen)
+-                if (a.get_state(),a.is_frozen(),a.get_red_time(),a.get_yellow_time(),a.get_green_time())!=(state,frozen,r,y,g):raise ValueError('READBACK_MISMATCH')
+-            except Exception as e:errors.append(str(e))
+-        self.restore_result=dict(status='PASS' if not errors else 'FAIL',errors=errors,restored_ids=[x[0].id for x in self.saved])
+-        self.record(dict(event='SIGNAL_ENV_RESTORED',**self.restore_result));return self.restore_result
++                if not self._confirm('RESTORE'):raise ValueError('RESTORE_SNAPSHOT_NOT_ADVANCED')
++                self.restore_result.update(status='PASS',restored_ids=[v['id'] for v in self.saved])
++            except Exception as exc:
++                self.restore_errors.append(type(exc).__name__+':'+str(exc))
++            self._record('SIGNAL_ENV_RESTORED',**self.restore_result)
++        return self.restore_result
+ 
+ class SignalTrialActuation(EndpointActuation):
+     def __init__(self,*args,signal_environment=None,**kwargs):
+@@ -77,6 +203,14 @@
+         self.signal_supervision_plan=supervision(self.phase_contract.guard.phase_live_authority.root,self.prepared_route,self.signal_plan)
+ 
+     def step(self,proposal,estimate,selection,clock,detail,**kwargs):
++        self.signal_environment.require_red_ready()
++        if self.signal_environment.pending:
++            # release() was requested during this frame's previous-command
++            # confirmation. Keep braking for the existing next SR tick; never
++            # permit positive actuation while GREEN readback is still pending.
++            if (self.signal_environment.pending['kind']!='GREEN' or proposal is None
++                    or proposal.throttle!=0 or proposal.brake<=0):
++                raise ValueError('P1C_SIGNAL_APPLY_NOT_VERIFIED')
+         result=super().step(proposal,estimate,selection,clock,detail,**kwargs)
+         if result['normal_sensor_control']:
+             sample=self.signal_input.measurement;proof=detail['route_signal']
+@@ -89,6 +223,9 @@
+ 
+     def confirm_previous(self,clock):
+         pending=self.signal_pending;confirmed=super().confirm_previous(clock)
++        # This callback runs on the next existing SR frame, before a new command.
++        # Environment GREEN is only a readiness check; core still requires RGB GREEN2.
++        self.signal_environment.confirm_green(clock)
+         if confirmed and pending is not None and confirmed['reason'].startswith('NORMAL_SENSOR_'):
+             self.signal_pending=None;g=self.signal_plan.geometry[0];x=pending
+             x.update(readback=confirmed,phase_complete=self.phase_contract.stage=='COMPLETE')
+--- before/src/autonomy/adapters/scenario_runtime.py
++++ current/src/autonomy/adapters/scenario_runtime.py
+@@ -538,8 +538,28 @@
+                     initial_world_id=self.initial_world_id,world_id=current.id,map_raw=current.get_map().name)
+                 if self.initial_world_id is None or current.id!=self.initial_world_id:
+                     raise ValueError('UNEXPECTED_WORLD_RELOAD_BEFORE_SCENARIO')
++            self.signal_plan=None;self.signal_environment=None;self.endpoint_prepared=None
++            if self.approval.get('phase_brake_profile')=='remote_route_signal_live10_v1':
++                from ..scenario_endpoint import load_prepared_endpoint
++                from ..scenario_signal_trial import signal_plan
++                from .scenario_signal_trial import verify_map as verify_signal_map,SignalEnvironment
++                self.endpoint_prepared=load_prepared_endpoint(self.root,profile=self.approval['phase_brake_profile'],live=True)
++                self.signal_plan=signal_plan(self.root,self.approval['run_id'])
++                signal_world=self.client.get_world()
++                proof=self.lifecycle.call('P1C_STATIC_MAP_SIGNAL_BINDING',lambda:verify_signal_map(signal_world,carla_api,self.endpoint_prepared,self.root))
++                write('signal-binding-before-actors.json',proof)
++                write('endpoint-map-before-actors.json',proof)
++                def signal_record(row):
++                    with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
++                self.signal_environment=SignalEnvironment(signal_world,carla_api,proof,signal_record)
++                self.lifecycle.call('P1C_ENVIRONMENT_RED_REQUEST',self.signal_environment.arm)
++            # The official SR method below already owns the initial World tick.
++            # P1C requests RED before it; no extra tick/wait is introduced.
+             valid=super()._load_and_wait_for_world(town,ego_vehicles)
+             if not valid:return False
++            if self.signal_environment is not None:
++                if self.world.id!=self.signal_environment.proof['world_id']:raise ValueError('P1C_ENV_WORLD_CHANGED')
++                self.lifecycle.call('P1C_ENVIRONMENT_RED_READBACK',self.signal_environment.confirm_red)
+             if same_world_session(self.approval):
+                 record_world_boundary(self.client,self.lifecycle,'WORLD_B_SR_INITIALIZED',
+                     expected_id=self.initial_world_id,expected_map='Town02')
+@@ -561,23 +581,10 @@
+                 self.moving_lead_plan=load_moving_lead(self.root,live=True)
+                 proof=self.lifecycle.call('MOVING_LEAD_MAP_BINDING',lambda:verify_live_map(self.world,carla_api,self.moving_lead_plan))
+                 write('moving-lead-map-before-actors.json',proof)
+-            self.signal_plan=None;self.signal_environment=None
+-            self.endpoint_prepared=None
+-            if self.approval.get('phase_brake_profile') in ('remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1'):
++            if self.approval.get('phase_brake_profile') in ('remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1'):
+                 from ..scenario_endpoint import load_prepared_endpoint,verify_map
+                 self.endpoint_prepared=load_prepared_endpoint(self.root,profile=self.approval['phase_brake_profile'],live=True)
+-                if self.approval['phase_brake_profile']=='remote_route_signal_live10_v1':
+-                    from .scenario_signal_trial import verify_map as verify_signal_map,SignalEnvironment
+-                    from ..scenario_signal_trial import signal_plan
+-                    self.signal_plan=signal_plan(self.root,self.approval['run_id'])
+-                    proof=self.lifecycle.call('P1C_STATIC_MAP_SIGNAL_BINDING',lambda:verify_signal_map(self.world,carla_api,self.endpoint_prepared,self.root))
+-                    write('signal-binding-before-actors.json',proof)
+-                    def signal_record(row):
+-                        with (self.output/'signal-environment.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row)+'\n')
+-                    self.signal_environment=SignalEnvironment(self.world,carla_api,proof,signal_record)
+-                    self.lifecycle.call('P1C_ENVIRONMENT_RED',self.signal_environment.arm)
+-                else:
+-                    proof=self.lifecycle.call('ENDPOINT_ACTUAL_MAP_BINDING',lambda:verify_map(self.world,carla_api,self.endpoint_prepared))
++                proof=self.lifecycle.call('ENDPOINT_ACTUAL_MAP_BINDING',lambda:verify_map(self.world,carla_api,self.endpoint_prepared))
+                 write('endpoint-map-before-actors.json',proof)
+             self.runtime_parser=True
+             if self.approval.get('phase_brake_profile')=='intersection_driving_v1':
+@@ -611,6 +618,9 @@
+             return True
+ 
+         def _prepare_ego_vehicles(self, vehicles):
++            if self.approval.get('phase_brake_profile')=='remote_route_signal_live10_v1':
++                if self.signal_environment is None:raise ValueError('P1C_RED_NOT_VERIFIED')
++                self.signal_environment.require_red_ready()
+             super()._prepare_ego_vehicles(vehicles)
+             if len(self.ego_vehicles)!=1:raise RuntimeError('EXACTLY_ONE_SR_EGO_REQUIRED')
+             actor=self.ego_vehicles[0]
+@@ -909,9 +919,10 @@
+             signal_environment=getattr(runner,'signal_environment',None)
+             if signal_environment is not None:
+                 try:
+-                    result['signal_environment_restore']=runner.lifecycle.call('P1C_SIGNAL_RESTORE',signal_environment.close)
++                    signal_environment.unavailable=signal_environment.unavailable or next(
++                        (e for e in runner.cleanup_errors if 'time-out' in e.lower() or 'timed out' in e.lower()),None)
++                    result['signal_environment_restore']=runner.lifecycle.call('P1C_SIGNAL_RESTORE_REQUEST',signal_environment.close)
+                     write('signal-environment-restored.json',result['signal_environment_restore'])
+-                    if result['signal_environment_restore']['status']!='PASS':result['errors'].append('P1C_SIGNAL_RESTORE_FAILED')
+                 except BaseException as exc:result['errors'].append('P1C_SIGNAL_RESTORE:'+str(exc))
+             restore=restore_world(runner.client,before,old_values,write,runner.lifecycle,
+                 lambda:SessionObserver(client_factory=lambda h,p:runner.client).snapshot(approval['host'],port=approval['port'],rpc_timeout_s=10.),
+@@ -919,7 +930,20 @@
+                 cleanup_progress=runner.cleanup_progress,
+                 initial_actor_identity=initial_actor_identity,
+                 expected_world_id=runner.initial_world_id if approval.get('initial_map_profile')=='M4Town02' else None,
+-                unavailable_reason=next((e for e in runner.cleanup_errors if 'time-out' in e.lower() or 'timed out' in e.lower()),None))
++                unavailable_reason=(getattr(signal_environment,'unavailable',None) or
++                    next((e for e in runner.cleanup_errors if 'time-out' in e.lower() or 'timed out' in e.lower()),None)))
++            # Official SR cleanup released sync ownership. Existing World
++            # restoration/readback can observe later asynchronous snapshots.
++            # A non-advancing snapshot remains NOT_VERIFIED, without extra ticks.
++            if signal_environment is not None:
++                try:
++                    if restore['status']=='RESTORE_NOT_VERIFIED_SERVER_UNAVAILABLE':
++                        signal_environment.unavailable=restore.get('error') or restore['status']
++                    result['signal_environment_restore']=runner.lifecycle.call('P1C_SIGNAL_RESTORE_READBACK',signal_environment.confirm_restore)
++                    write('signal-environment-restored.json',result['signal_environment_restore'])
++                    if result['signal_environment_restore']['status'] not in ('PASS','NOT_REQUIRED'):
++                        result['errors'].append('P1C_SIGNAL_RESTORE_FAILED')
++                except BaseException as exc:result['errors'].append('P1C_SIGNAL_RESTORE_READBACK:'+str(exc))
+             result['remaining_actors']=restore.get('remaining_actors',{'unknown':[1]})
+             result['all_new_actor_cleanup']=restore['all_new_actor_cleanup']
+             if result['all_new_actor_cleanup']['status']!='PASS':
+--- before/tests/test_scenario_signal_live_entry.py
++++ current/tests/test_scenario_signal_live_entry.py
+@@ -84,7 +84,7 @@
+         with tempfile.TemporaryDirectory() as d:
+             runner.root=ROOT;runner.output=Path(d);runner.approval=a;runner.world=world;runner.backend=object()
+             runner.brake_only=False;runner.phase_diagnostic=True;runner.endpoint_prepared=p;runner.moving_lead_plan=None
+-            runner.signal_plan=s;runner.signal_environment=object();runner.weather_gate=None;runner.manager=NS(stop_scenario=lambda:None)
++            runner.signal_plan=s;runner.signal_environment=NS(require_red_ready=lambda:None);runner.weather_gate=None;runner.manager=NS(stop_scenario=lambda:None)
+             runner.lifecycle=NS(record=lambda *a,**kw:None,call=lambda name,fn:fn())
+             def session(*args,**kw):captured.update(args=args,kw=kw);return NS()
+             runner.phase_runtime=NS(bind=lambda *a,**kw:None,profile=PROFILE,child=NS(phase=phase),initial_ticks=NS(phase=None),session_options=lambda:{},create_session=session)
+@@ -109,28 +109,21 @@
+             etree.XMLSchema(etree.parse(str(schema))).assertValid(etree.parse(str(path)))
+ 
+     def test_environment_owned_snapshot_restore_and_no_ticks(self):
+-        class Lamp:
+-            id=44
+-            def __init__(self):self.state='Y';self.frozen=False;self.times=[4.,2.,8.]
+-            def get_state(self):return self.state
+-            def set_state(self,x):self.state=x
+-            def is_frozen(self):return self.frozen
+-            def freeze(self,x):self.frozen=x
+-            def get_red_time(self):return self.times[0]
+-            def get_yellow_time(self):return self.times[1]
+-            def get_green_time(self):return self.times[2]
+-            def set_red_time(self,x):self.times[0]=x
+-            def set_yellow_time(self,x):self.times[1]=x
+-            def set_green_time(self,x):self.times[2]=x
+-        a=Lamp();rows=[];world=NS(id=17,get_actor=lambda _:a)
+-        env=SignalEnvironment(world,NS(TrafficLightState=NS(Red='R',Green='G')),
+-            dict(world_id=17,signal=dict(group_ids=[44],actor_id=44)),rows.append)
+-        env.arm();self.assertEqual(('R',True),(a.state,a.frozen));env.release(SimulationClock(2.,40))
+-        self.assertEqual('G',a.state);self.assertEqual('PASS',env.close()['status'])
+-        self.assertEqual(('Y',False,[4.,2.,8.]),(a.state,a.frozen,a.times));self.assertIs(env.close(),env.restore_result)
+-        self.assertEqual(4,len(rows))
+-        env2=SignalEnvironment(world,env.api,env.proof,lambda x:None);env2.arm();world.id=18
+-        self.assertEqual('FAIL',env2.close()['status'])
++        world,env,rows=signal_environment_fixture()
++        initial=[dict(a.data) for a in world.actors.values()]
++        env.arm();self.assertFalse(env.red_ready);self.assertEqual(0,world.ticks)
++        with self.assertRaisesRegex(ValueError,'P1C_RED_NOT_VERIFIED'):env.confirm_red()
++        stale=rows[-1];self.assertFalse(stale['fresh']);self.assertTrue(stale['mismatches'])
++        world.advance_from_owner();env.confirm_red();self.assertTrue(env.red_ready)
++        env.release(SimulationClock(1.05,21));self.assertFalse(env.green)
++        world.advance_from_owner();env.confirm_green(SimulationClock(1.1,22));self.assertTrue(env.green)
++        self.assertEqual('RESTORE_NOT_VERIFIED',env.close()['status'])
++        calls=len(world.writes);self.assertIs(env.close(),env.restore_result)
++        # Only the external owner advances the double; the environment has no tick API.
++        world.advance_from_owner();self.assertEqual('PASS',env.confirm_restore()['status'])
++        self.assertEqual(initial,[a.data for a in world.actors.values()])
++        self.assertEqual(calls,len(world.writes));self.assertEqual(3,world.ticks)
++        self.assertEqual([8,9,10],env.restore_result['restored_ids'])
+ 
+     def test_missing_red_sequence_never_counts_endpoint_complete(self):
+         b=SignalTrialActuation.__new__(SignalTrialActuation)
+@@ -143,7 +136,7 @@
+         b=SignalTrialActuation.__new__(SignalTrialActuation)
+         b.signal_plan=signal_plan(ROOT,'fixture');b.signal_rows=[];b.red_start=None
+         b.red_stopped=False;b.green_frames=set();b.signal_restarted=False
+-        releases=[];b.signal_environment=NS(release=releases.append)
++        releases=[];b.signal_environment=NS(release=releases.append,confirm_green=lambda _:None)
+         b.phase_contract=NS(stage='COMPLETE');b._record=lambda _:None
+         def row(t,state='red',green=0,speed=0.,throttle=0.,frame=100):
+             return dict(clock=dict(timestamp_s=t,frame=frame),effective=dict(state=state),
+@@ -200,4 +193,211 @@
+                 RemoteRouteSignals(p).observe(e.ego,replace(green,**change),c)
+         with self.assertRaises(ValueError):RemoteRouteSignals(p).observe(e.ego,green,SimulationClock(c.timestamp_s+.3,c.frame+6))
+ 
++class CachedSignalWorld:
++    """CARLA-like getters keep old snapshot values until an external SR tick."""
++    id=17
++    def __init__(self):
++        self.frame=20;self.ticks=0;self.writes=[];self.queued=[];self.sr_owner=False
++        world=self
++        class Lamp:
++            type_id='traffic.traffic_light'
++            def __init__(self,i):
++                self.id=i;self.data=dict(state='Yellow' if i==10 else 'Red',frozen=True,
++                    red=float(i),yellow=3.,green=10.)
++            def get_group_traffic_lights(self):return list(world.actors.values())
++            def get_state(self):return self.data['state']
++            def is_frozen(self):return self.data['frozen']
++            def get_red_time(self):return self.data['red']
++            def get_yellow_time(self):return self.data['yellow']
++            def get_green_time(self):return self.data['green']
++            def put(self,key,value):world.writes.append((self.id,key,value));world.queued.append((self,key,value))
++            def set_state(self,v):self.put('state',v)
++            def set_red_time(self,v):self.put('red',v)
++            def set_yellow_time(self,v):self.put('yellow',v)
++            def set_green_time(self,v):self.put('green',v)
++            def freeze(self,v):raise AssertionError('global freeze forbidden')
++        self.actors={i:Lamp(i) for i in (8,9,10)}
++        self.settings=NS(synchronous_mode=True,fixed_delta_seconds=.05)
++    def get_actor(self,i):return self.actors.get(i)
++    def get_snapshot(self):
++        return NS(id=self.id,frame=self.frame,timestamp=NS(elapsed_seconds=self.frame*.05),find=self.get_actor)
++    def get_map(self):return NS(name='Town02')
++    def get_settings(self):return self.settings
++    def apply_settings(self,s):self.settings=s
++    def tick(self):
++        if not self.sr_owner:raise AssertionError('not the official SR tick owner')
++        self.ticks+=1;self.frame+=1
++        for a,k,v in self.queued:a.data[k]=v
++        self.queued=[]
++        return self.frame
++    def advance_from_owner(self):
++        self.sr_owner=True
++        try:return self.tick()
++        finally:self.sr_owner=False
++
++def signal_environment_fixture():
++    w=CachedSignalWorld();rows=[]
++    env=SignalEnvironment(w,NS(TrafficLightState=NS(Red='Red',Green='Green')),
++        dict(world_id=17,signal=dict(group_ids=[8,9,10],actor_id=10)),rows.append)
++    return w,env,rows
++
++class ReadbackTests(unittest.TestCase):
++    def test_green_pending_keeps_existing_brake_cycle_not_extra_tick_or_positive_apply(self):
++        w,env,rows=signal_environment_fixture();env.arm();w.advance_from_owner();env.confirm_red()
++        env.release(SimulationClock(1.05,21))
++        b=SignalTrialActuation.__new__(SignalTrialActuation);b.signal_environment=env
++        with patch('autonomy.adapters.scenario_endpoint_runtime.EndpointActuation.step',return_value={'normal_sensor_control':False}) as step:
++            b.step(NS(throttle=0.,brake=1.),None,None,SimulationClock(1.05,21),None)
++            self.assertEqual(1,step.call_count);self.assertEqual(1,w.ticks)
++            with self.assertRaisesRegex(ValueError,'P1C_SIGNAL_APPLY_NOT_VERIFIED'):
++                b.step(NS(throttle=.1,brake=0.),None,None,SimulationClock(1.05,21),None)
++            self.assertEqual(1,step.call_count)
++            with self.assertRaisesRegex(ValueError,'P1C_GREEN_NOT_VERIFIED'):env.confirm_green(SimulationClock(1.05,21))
++            w.advance_from_owner();env.confirm_green(SimulationClock(1.1,22))
++            self.assertTrue(env.green)
++
++    def test_group_only_authority_never_calls_global_freeze(self):
++        w,env,rows=signal_environment_fixture()
++        for a in w.actors.values():a.data['frozen']=False
++        with self.assertRaisesRegex(ValueError,'P1C_GROUP_FREEZE_NOT_SUPPORTED'):env.arm()
++        self.assertEqual([],w.writes);self.assertEqual(0,w.ticks)
++        with self.assertRaisesRegex(ValueError,'P1C_RED_NOT_VERIFIED'):env.require_red_ready()
++        self.assertEqual('NOT_REQUIRED',env.close()['status'])
++        self.assertTrue(any(r['event']=='SIGNAL_ENV_SCOPE_BLOCKED' for r in rows))
++
++    def test_red_fresh_mismatch_and_identity_fail_closed(self):
++        for field,value in (('state','Green'),('frozen',False),('red',100.)):
++            with self.subTest(field=field):
++                w,env,rows=signal_environment_fixture();env.arm();w.advance_from_owner()
++                w.actors[9].data[field]=value
++                with self.assertRaisesRegex(ValueError,'P1C_RED_APPLY_READBACK'):env.confirm_red()
++                failure=rows[-1];self.assertTrue(failure['fresh'])
++                self.assertIn(dict(actor_id=9,field=field,expected=env.saved[1][field] if field!='state' else 'Red',observed=value),failure['mismatches'])
++                self.assertFalse(env.red_ready)
++        for mutation in ('world','group','actor','time'):
++            with self.subTest(mutation=mutation):
++                w,env,rows=signal_environment_fixture();env.arm();w.advance_from_owner()
++                if mutation=='world':w.id=18
++                elif mutation=='group':w.actors[8].get_group_traffic_lights=lambda:[]
++                elif mutation=='actor':w.actors.pop(9)
++                else:w.frame=float('nan')
++                with self.assertRaises(ValueError):env.confirm_red()
++                self.assertFalse(env.red_ready)
++
++    def test_restore_stale_one_actor_mismatch_and_exception_not_pass(self):
++        for mode in ('stale','state','frozen','green','exception'):
++            with self.subTest(mode=mode):
++                w,env,rows=signal_environment_fixture();env.arm();w.advance_from_owner();env.confirm_red()
++                if mode=='exception':w.actors[9].set_red_time=lambda _:(_ for _ in ()).throw(TimeoutError('setter pending unknown'))
++                env.close();writes=len(w.writes)
++                if mode not in ('stale','exception'):
++                    w.advance_from_owner();w.actors[9].data[mode]='Green' if mode=='state' else False if mode=='frozen' else 101.
++                result=env.confirm_restore();self.assertEqual('RESTORE_NOT_VERIFIED',result['status'])
++                self.assertTrue(result['errors']);self.assertEqual([],result['restored_ids'])
++                self.assertIs(result,env.close());self.assertIs(result,env.confirm_restore());self.assertEqual(writes,len(w.writes))
++                if mode not in ('stale','exception'):
++                    evidence=next(r for r in rows if r['event']=='SIGNAL_ENV_RESTORE_READBACK')
++                    self.assertEqual(9,evidence['mismatches'][0]['actor_id']);self.assertEqual(mode,evidence['mismatches'][0]['field'])
++
++    def test_uncertain_native_setter_has_no_followup_signal_calls(self):
++        w,env,rows=signal_environment_fixture()
++        w.actors[9].set_state=lambda _:(_ for _ in ()).throw(TimeoutError('setter progress unknown'))
++        with self.assertRaises(TimeoutError):env.arm()
++        writes=len(w.writes);self.assertTrue(env.unavailable)
++        # A failed native call must not trigger further queries/writes here.
++        w.get_actor=lambda _:(_ for _ in ()).throw(AssertionError('unexpected native query'))
++        self.assertEqual('RESTORE_NOT_VERIFIED',env.close()['status'])
++        self.assertIs(env.confirm_restore(),env.restore_result);self.assertEqual(writes,len(w.writes))
++        error=next(r for r in rows if r['event']=='SIGNAL_ENV_SET_ERROR')
++        self.assertEqual(9,error['actor_id']);self.assertEqual('state',error['field'])
++        self.assertTrue(error['native_progress_unknown'])
++
++    def test_actual_finally_orders_request_world_restore_and_signal_readback(self):
++        import ast,inspect
++        import autonomy.adapters.scenario_runtime as runtime
++        tree=ast.parse(inspect.getsource(runtime.execute))
++        owner=next(n for n in ast.walk(tree) if isinstance(n,ast.If) and isinstance(n.test,ast.Name) and n.test.id=='runner')
++        def assigns(n,name):
++            return isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets)
++        start=next(i for i,n in enumerate(owner.body) if assigns(n,'signal_environment'))
++        end=next(i for i,n in enumerate(owner.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Subscript)
++            and isinstance(t.slice,ast.Constant) and t.slice.value=='remaining_actors' for t in n.targets))
++        code=compile(ast.Module(body=owner.body[start:end],type_ignores=[]),'actual execute finally boundary','exec')
++        for mode in ('fresh','stale','server_unavailable','cleanup_timeout'):
++            with self.subTest(mode=mode):
++                w,env,rows=signal_environment_fixture();env.arm();w.advance_from_owner();env.confirm_red()
++                events=[];result={'errors':[]};writes={}
++                runner=NS(signal_environment=env,client=object(),initial_world_id=17,cleanup_progress=None,
++                    cleanup_errors=['native timed out'] if mode=='cleanup_timeout' else [],
++                    lifecycle=NS(call=lambda name,fn:(events.append(name),fn())[1]))
++                if mode=='cleanup_timeout':w.get_actor=lambda _:(_ for _ in ()).throw(AssertionError('query after cleanup timeout'))
++                def restore(*args,**kw):
++                    events.append('EXISTING_WORLD_RESTORE')
++                    if mode=='fresh':w.advance_from_owner()
++                    if mode in ('server_unavailable','cleanup_timeout'):
++                        w.get_actor=lambda _:(_ for _ in ()).throw(AssertionError('query after server unavailable'))
++                        return dict(status='RESTORE_NOT_VERIFIED_SERVER_UNAVAILABLE',error='server unavailable')
++                    return dict(status='RESTORE_VERIFIED')
++                ns=dict(runner=runner,result=result,restore_world=restore,before={'map':'Town02'},old_values=object(),
++                    write=lambda name,value:writes.update({name:value}),initial_actor_identity=None,approval=approval())
++                exec(code,ns)
++                self.assertEqual(['P1C_SIGNAL_RESTORE_REQUEST','EXISTING_WORLD_RESTORE','P1C_SIGNAL_RESTORE_READBACK'],events)
++                status=result['signal_environment_restore']['status']
++                self.assertEqual('PASS' if mode=='fresh' else 'RESTORE_NOT_VERIFIED',status)
++                self.assertEqual([] if mode=='fresh' else ['P1C_SIGNAL_RESTORE_FAILED'],result['errors'])
++                self.assertEqual(status,writes['signal-environment-restored.json']['status'])
++
++    def test_no_signal_validation_means_no_ego_or_control(self):
++        spawned=[]
++        class Base:
++            def _prepare_ego_vehicles(self,vehicles):spawned.append(1)
++        cls=runner_type(Base,NS(),NS(),NS())
++        runner=cls.__new__(cls);runner.approval=approval()
++        _,env,_=signal_environment_fixture();runner.signal_environment=env
++        with self.assertRaisesRegex(ValueError,'P1C_RED_NOT_VERIFIED'):runner._prepare_ego_vehicles([])
++        self.assertEqual([],spawned)
++        boundary=SignalTrialActuation.__new__(SignalTrialActuation);boundary.signal_environment=env
++        with patch('autonomy.adapters.scenario_endpoint_runtime.EndpointActuation.step') as step:
++            with self.assertRaisesRegex(ValueError,'P1C_RED_NOT_VERIFIED'):boundary.step(None,None,None,None,None)
++            step.assert_not_called()
++
++    def test_runtime_arm_before_existing_official_sr_tick_and_confirm_before_spawn(self):
++        import ast
++        from contextlib import ExitStack
++        import autonomy.adapters.scenario_runtime as runtime
++        # Reuse the unmodified official method, without importing/running SR.
++        source=ROOT/'results/dependencies/scenario_runner-v0.9.16/scenario_runner.py'
++        tree=ast.parse(source.read_text(encoding='utf8'))
++        method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_load_and_wait_for_world')
++        w,_,_=signal_environment_fixture()
++        provider=NS(set_client=lambda c:None,set_world=lambda v:None,is_sync_mode=lambda:True,get_map=w.get_map)
++        ns=dict(CarlaDataProvider=provider)
++        exec(compile(ast.Module(body=[method],type_ignores=[]),str(source),'exec'),ns)
++        Base=type('OfficialBase',(),{'_load_and_wait_for_world':ns[method.name]})
++        cls=runner_type(Base,provider,NS(),NS(__file__='offline-only'),weather_behavior_type=object)
++        runner=cls.__new__(cls);runner.client=NS(get_world=lambda:w)
++        runner.approval=approval();runner.root=ROOT;runner.initial_world_id=17
++        runner.phase_diagnostic=False;runner.brake_only=False;runner.weather_gate=object()
++        runner._args=NS(reloadWorld=False,waitForEgo=False,sync=True,frameRate=20.)
++        runner._shutdown_requested=False
++        events=[];runner.lifecycle=NS(record=lambda *a,**k:None,call=lambda label,fn:(events.append(label),fn())[1])
++        proof=dict(world_id=17,signal=dict(group_ids=[8,9,10],actor_id=10))
++        def paced(world,*args,**kw):
++            return NS(bind_weather_owner=lambda *a:None)
++        with tempfile.TemporaryDirectory() as d,ExitStack() as stack:
++            runner.output=Path(d)
++            stack.enter_context(patch.object(runtime,'record_session_phase'))
++            stack.enter_context(patch.object(runtime,'record_world_boundary'))
++            stack.enter_context(patch.object(runtime,'PacedWorld',side_effect=paced))
++            stack.enter_context(patch('autonomy.adapters.scenario_signal_trial.verify_map',return_value=proof))
++            # This is the official method's sole tick, not an environment-created tick.
++            w.sr_owner=True
++            api=NS(TrafficLightState=NS(Red='Red',Green='Green'),__file__='offline-only')
++            cls=runner_type(Base,provider,NS(),api,weather_behavior_type=object)
++            runner.__class__=cls
++            self.assertTrue(runner._load_and_wait_for_world('Town02'))
++            self.assertEqual(1,w.ticks);self.assertTrue(runner.signal_environment.red_ready)
++            self.assertLess(events.index('P1C_ENVIRONMENT_RED_REQUEST'),events.index('P1C_ENVIRONMENT_RED_READBACK'))
++            self.assertIs(runner.signal_environment.world,w)
++
+ if __name__=='__main__':unittest.main()

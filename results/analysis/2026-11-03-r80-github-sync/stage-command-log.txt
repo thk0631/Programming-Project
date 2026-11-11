@@ -1,0 +1,1061 @@
+git branch --show-current
+exit=0
+git rev-parse HEAD
+exit=0
+git diff --cached --name-only
+exit=0
+git add -- AGENTS.md CHATGPT_HANDOFF_V2.md NEXT_ACTIONS.md PROJECT.md README.md STATUS.md config/scenarios/m4_conflict_stop_diagnostic.json config/scenarios/m4_moving_crossing.json docs/DECISIONS.md docs/DEVELOPMENT_LOG.md docs/GIT_HANDOFF_REVIEW.md docs/M4_SYSTEM_INTEGRATION_2026-10-12.md experiments/m3_conflict_tracking/README.md experiments/m3_conflict_tracking/producer.py experiments/m3_conflict_tracking/test_producer.py experiments/m3_crossing_yield/README.md experiments/m3_crossing_yield/crossing_yield.py experiments/m3_crossing_yield/offline-demo.json experiments/m3_crossing_yield/test_crossing_yield.py scripts/check_m4_scenario_dds.py scripts/evaluate_m5_results.py scripts/invoke_m3_pi_preparation.ps1 scripts/invoke_m4_live3_preparation.ps1 scripts/invoke_m4_scenario_dds.ps1 scripts/invoke_m4_scenario_session.ps1 scripts/m3_pi_window.ps1 scripts/m4_dds_entry.ps1 scripts/m4_dds_startup.py scripts/m4_live3_delivery.py scripts/m4_phase_c7.py scripts/m4_phase_dds_suite.py scripts/m4_phase_replay.py scripts/m4_phase_test_world.py scripts/m4_readonly_rpc_probe.py scripts/m4_rpc_preparation.ps1 scripts/m4_scenario_b.py scripts/m4_scenario_c.py scripts/m4_scenario_c_batch.py scripts/m4_scenario_dds_bootstrap.bash scripts/observe_m3_pi_preparation.ps1 scripts/run_m4_live3_core.py scripts/run_m4_scenario.py scripts/run_m4_scenario_dds_environment.py src/autonomy/adapters/conflict_observations.py src/autonomy/adapters/m2_control_adapter.py src/autonomy/adapters/scenario_actuation.py src/autonomy/adapters/scenario_backend.py src/autonomy/adapters/scenario_bridge.py src/autonomy/adapters/scenario_crossing_scene.py src/autonomy/adapters/scenario_dds.py src/autonomy/adapters/scenario_detector_process.py src/autonomy/adapters/scenario_diagnostic.py src/autonomy/adapters/scenario_live3_authority.py src/autonomy/adapters/scenario_live3_process.py src/autonomy/adapters/scenario_live3_runtime.py src/autonomy/adapters/scenario_phase.py src/autonomy/adapters/scenario_phase_dds.py src/autonomy/adapters/scenario_phase_runtime.py src/autonomy/adapters/scenario_phase_test_authority.py src/autonomy/adapters/scenario_ros2_node.py src/autonomy/adapters/scenario_runtime.py src/autonomy/adapters/scenario_sensors.py src/autonomy/adapters/scenario_session.py src/autonomy/adapters/scenario_termination.py src/autonomy/crossing_yield.py src/autonomy/evaluation.py src/autonomy/m3_conflict_core.py src/autonomy/m3_follow.py src/autonomy/ros2_contract.py src/autonomy/scenario_conflict.py src/autonomy/scenario_continuity.py tests/check_m4_c_batch_entry.ps1 tests/check_m4_c_entry.ps1 tests/check_m4_launcher_preflight.ps1 tests/check_m4_live3_delivery.ps1 tests/check_m4_live3_entry.ps1 tests/check_m4_r69_preparation.ps1 tests/check_m4_r70_rpc.ps1 tests/check_m4_r71_window.ps1 tests/check_m4_r73_notification.ps1 tests/check_m4_r73_world_id.ps1 tests/check_m4_r74_context.ps1 tests/check_m4_r74_pipeline.ps1 tests/check_m4_r74_pipeline.py tests/check_m4_remaining_entry.ps1 tests/test_conflict_feature_support.py tests/test_m3_conflict_core.py tests/test_m3_conflict_observations.py tests/test_m3_pi_preparation.ps1 tests/test_m4_live3_delivery.py tests/test_m4_live3_delivery_budget.py tests/test_m4_r70_probe.py tests/test_m4_uac_notification.py tests/test_m5_evaluation.py tests/test_scenario_brake_confirmation.py tests/test_scenario_c01_actual_driver.py tests/test_scenario_c_batch.py tests/test_scenario_conflict_stop.py tests/test_scenario_consume_commit.py tests/test_scenario_crossing_recovery.py tests/test_scenario_dds_c.py tests/test_scenario_dds_environment.py tests/test_scenario_functional_live3.py tests/test_scenario_functional_v2.py tests/test_scenario_live3_execution.py tests/test_scenario_live3_runtime.py tests/test_scenario_moving_crossing.py tests/test_scenario_phase.py tests/test_scenario_phase_actual_test.py tests/test_scenario_phase_brake.py tests/test_scenario_phase_c7.py tests/test_scenario_phase_dds.py tests/test_scenario_phase_end.py tests/test_scenario_phase_replay.py tests/test_scenario_remote_follow.py tests/test_scenario_runtime.py tests/test_scenario_source_checkpoint.py tests/test_scenario_startup_graph.py
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CHATGPT_HANDOFF_V2.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'NEXT_ACTIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PROJECT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'STATUS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DECISIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/DEVELOPMENT_LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/GIT_HANDOFF_REVIEW.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/M4_SYSTEM_INTEGRATION_2026-10-12.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/check_m4_scenario_dds.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/invoke_m3_pi_preparation.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/invoke_m4_scenario_dds.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/invoke_m4_scenario_session.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m3_pi_window.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_dds_entry.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_scenario_dds_bootstrap.bash', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/observe_m3_pi_preparation.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_m4_scenario.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_m4_scenario_dds_environment.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/m2_control_adapter.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_actuation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_backend.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_bridge.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_dds.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_ros2_node.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_sensors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_session.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_termination.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/evaluation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/m3_follow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/ros2_contract.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m3_pi_preparation.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'config/scenarios/m4_conflict_stop_diagnostic.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'config/scenarios/m4_moving_crossing.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'experiments/m3_conflict_tracking/producer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'experiments/m3_conflict_tracking/test_producer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'experiments/m3_crossing_yield/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'experiments/m3_crossing_yield/crossing_yield.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'experiments/m3_crossing_yield/test_crossing_yield.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/evaluate_m5_results.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/invoke_m4_live3_preparation.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_dds_startup.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_live3_delivery.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_phase_c7.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_phase_dds_suite.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_phase_replay.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_phase_test_world.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_readonly_rpc_probe.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/m4_rpc_preparation.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_m4_live3_core.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/conflict_observations.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_crossing_scene.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_diagnostic.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_live3_authority.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_live3_process.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_live3_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_phase.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_phase_dds.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_phase_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/adapters/scenario_phase_test_authority.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/crossing_yield.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/m3_conflict_core.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/scenario_conflict.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/autonomy/scenario_continuity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_c_batch_entry.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_c_entry.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_launcher_preflight.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_live3_delivery.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_live3_entry.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r69_preparation.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r70_rpc.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r71_window.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r73_notification.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r73_world_id.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r74_context.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r74_pipeline.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_r74_pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/check_m4_remaining_entry.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_conflict_feature_support.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m3_conflict_core.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m3_conflict_observations.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m4_live3_delivery.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m4_live3_delivery_budget.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m4_r70_probe.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m4_uac_notification.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_m5_evaluation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_brake_confirmation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_c01_actual_driver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_c_batch.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_conflict_stop.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_consume_commit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_dds_c.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_dds_environment.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_live3_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_moving_crossing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_phase.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_phase_actual_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_phase_c7.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_phase_dds.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_phase_end.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_phase_replay.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_remote_follow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_source_checkpoint.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_scenario_startup_graph.py', LF will be replaced by CRLF the next time Git touches it
+exit=0
+git ls-files --stage -- AGENTS.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 59a50147bd4b1415e9d30fb6c7506e553d78c80d AGENTS.md
+exit=0
+git show :AGENTS.md
+exit=0
+git ls-files --stage -- CHATGPT_HANDOFF_V2.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 02d38f5651d3fcbfce479cf73fb074fd299e7e3d CHATGPT_HANDOFF_V2.md
+exit=0
+git show :CHATGPT_HANDOFF_V2.md
+exit=0
+git ls-files --stage -- NEXT_ACTIONS.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 47938197fd0bd54531d10f5323fc260efa8cf87c NEXT_ACTIONS.md
+exit=0
+git show :NEXT_ACTIONS.md
+exit=0
+git ls-files --stage -- PROJECT.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 206dc0fae5bfac0e645966a968f846f8f89cd30b PROJECT.md
+exit=0
+git show :PROJECT.md
+exit=0
+git ls-files --stage -- README.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 a4a8ce2412e0a51003d0b20af477f0395b00f8d2 README.md
+exit=0
+git show :README.md
+exit=0
+git ls-files --stage -- STATUS.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 28a5c5c52b93d7134999a03fb980bcc30f99d4ee STATUS.md
+exit=0
+git show :STATUS.md
+exit=0
+git ls-files --stage -- config/scenarios/m4_conflict_stop_diagnostic.json
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 7700b341bf0d67cbe7ab4eefbebae6e3e2aad587 config/scenarios/m4_conflict_stop_diagnostic.json
+exit=0
+git show :config/scenarios/m4_conflict_stop_diagnostic.json
+exit=0
+git ls-files --stage -- config/scenarios/m4_moving_crossing.json
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 5704a9d0d626105a0db03cce9c717f4fe8771811 config/scenarios/m4_moving_crossing.json
+exit=0
+git show :config/scenarios/m4_moving_crossing.json
+exit=0
+git ls-files --stage -- docs/DECISIONS.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 f02cbfd764f31b249a9fce90fffee05d39bf4045 docs/DECISIONS.md
+exit=0
+git show :docs/DECISIONS.md
+exit=0
+git ls-files --stage -- docs/DEVELOPMENT_LOG.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 2d14649eee158bd1c141802aeaa230bf03d9d804 docs/DEVELOPMENT_LOG.md
+exit=0
+git show :docs/DEVELOPMENT_LOG.md
+exit=0
+git ls-files --stage -- docs/GIT_HANDOFF_REVIEW.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 2c5d99f8b6ebc03fad57d6f9b9f7196aa4e24797 docs/GIT_HANDOFF_REVIEW.md
+exit=0
+git show :docs/GIT_HANDOFF_REVIEW.md
+exit=0
+git ls-files --stage -- docs/M4_SYSTEM_INTEGRATION_2026-10-12.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 8be282172475546ad5767ebcee0e2a49a3a67865 docs/M4_SYSTEM_INTEGRATION_2026-10-12.md
+exit=0
+git show :docs/M4_SYSTEM_INTEGRATION_2026-10-12.md
+exit=0
+git ls-files --stage -- experiments/m3_conflict_tracking/README.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 cad9859d90ca6c5782acbcc943aac91837240ca0 experiments/m3_conflict_tracking/README.md
+exit=0
+git show :experiments/m3_conflict_tracking/README.md
+exit=0
+git ls-files --stage -- experiments/m3_conflict_tracking/producer.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 0cad2fce3b8293f7b4b5cf44db84bbb47234fa77 experiments/m3_conflict_tracking/producer.py
+exit=0
+git show :experiments/m3_conflict_tracking/producer.py
+exit=0
+git ls-files --stage -- experiments/m3_conflict_tracking/test_producer.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 73758547dbe26f4760af44b898b9f37ea0b9e12e experiments/m3_conflict_tracking/test_producer.py
+exit=0
+git show :experiments/m3_conflict_tracking/test_producer.py
+exit=0
+git ls-files --stage -- experiments/m3_crossing_yield/README.md
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 6f51ff43d3a1b94f4bf74c09e185b58ce8319de8 experiments/m3_crossing_yield/README.md
+exit=0
+git show :experiments/m3_crossing_yield/README.md
+exit=0
+git ls-files --stage -- experiments/m3_crossing_yield/crossing_yield.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 413a5f8a172cb8826b302c9f024d60fcf36aecb7 experiments/m3_crossing_yield/crossing_yield.py
+exit=0
+git show :experiments/m3_crossing_yield/crossing_yield.py
+exit=0
+git ls-files --stage -- experiments/m3_crossing_yield/offline-demo.json
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 778d1a26ca1fd4e44a6c2b5bd525459d8131884b experiments/m3_crossing_yield/offline-demo.json
+exit=0
+git show :experiments/m3_crossing_yield/offline-demo.json
+exit=0
+git ls-files --stage -- experiments/m3_crossing_yield/test_crossing_yield.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 988fa50741d9f647af6d9c1f14e53370f4cb9741 experiments/m3_crossing_yield/test_crossing_yield.py
+exit=0
+git show :experiments/m3_crossing_yield/test_crossing_yield.py
+exit=0
+git ls-files --stage -- scripts/check_m4_scenario_dds.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 2fde295b457b1e17af8e442952af02cce49836db scripts/check_m4_scenario_dds.py
+exit=0
+git show :scripts/check_m4_scenario_dds.py
+exit=0
+git ls-files --stage -- scripts/evaluate_m5_results.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 c2c982d9d22e69e41b872cdb339639715739441a scripts/evaluate_m5_results.py
+exit=0
+git show :scripts/evaluate_m5_results.py
+exit=0
+git ls-files --stage -- scripts/invoke_m3_pi_preparation.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 86ba10ec016fee6e2a82f2c02378cc9d9a46691a scripts/invoke_m3_pi_preparation.ps1
+exit=0
+git show :scripts/invoke_m3_pi_preparation.ps1
+exit=0
+git ls-files --stage -- scripts/invoke_m4_live3_preparation.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 f987b872c745881b55774964e97fe7b8e8be8f7a scripts/invoke_m4_live3_preparation.ps1
+exit=0
+git show :scripts/invoke_m4_live3_preparation.ps1
+exit=0
+git ls-files --stage -- scripts/invoke_m4_scenario_dds.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 5afa2d80ee996f52075066fbceb520e0f8b9bf43 scripts/invoke_m4_scenario_dds.ps1
+exit=0
+git show :scripts/invoke_m4_scenario_dds.ps1
+exit=0
+git ls-files --stage -- scripts/invoke_m4_scenario_session.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 25b5c48158e13fc18b63bb578a911672c2a7f822 scripts/invoke_m4_scenario_session.ps1
+exit=0
+git show :scripts/invoke_m4_scenario_session.ps1
+exit=0
+git ls-files --stage -- scripts/m3_pi_window.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 a651e41472c3fdcb2e6ff5f2520b91d78185ef52 scripts/m3_pi_window.ps1
+exit=0
+git show :scripts/m3_pi_window.ps1
+exit=0
+git ls-files --stage -- scripts/m4_dds_entry.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 c8454275b1253002056e502ceb8499654b516795 scripts/m4_dds_entry.ps1
+exit=0
+git show :scripts/m4_dds_entry.ps1
+exit=0
+git ls-files --stage -- scripts/m4_dds_startup.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 88df865536ff2bf97abf087e4acc43974f49f052 scripts/m4_dds_startup.py
+exit=0
+git show :scripts/m4_dds_startup.py
+exit=0
+git ls-files --stage -- scripts/m4_live3_delivery.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 180459e541f2d2baf327fab424a2e932da6eeb93 scripts/m4_live3_delivery.py
+exit=0
+git show :scripts/m4_live3_delivery.py
+exit=0
+git ls-files --stage -- scripts/m4_phase_c7.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 66be26bb91c8efae5e67d0134ca731939f665e51 scripts/m4_phase_c7.py
+exit=0
+git show :scripts/m4_phase_c7.py
+exit=0
+git ls-files --stage -- scripts/m4_phase_dds_suite.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 6c70c3b3ec3cebb5456b9e66407a23cb4d2ad6ff scripts/m4_phase_dds_suite.py
+exit=0
+git show :scripts/m4_phase_dds_suite.py
+exit=0
+git ls-files --stage -- scripts/m4_phase_replay.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 b3d72ac5d39096387b3b928f60c324bf5131f51e scripts/m4_phase_replay.py
+exit=0
+git show :scripts/m4_phase_replay.py
+exit=0
+git ls-files --stage -- scripts/m4_phase_test_world.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 4afc3556bfc563caaca5d02961f6a509abe3da90 scripts/m4_phase_test_world.py
+exit=0
+git show :scripts/m4_phase_test_world.py
+exit=0
+git ls-files --stage -- scripts/m4_readonly_rpc_probe.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 99da443318eda6d65ba30f2c503a5844e8d3b6d2 scripts/m4_readonly_rpc_probe.py
+exit=0
+git show :scripts/m4_readonly_rpc_probe.py
+exit=0
+git ls-files --stage -- scripts/m4_rpc_preparation.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 1988f78b6641bc791272c02d91ee0df140099482 scripts/m4_rpc_preparation.ps1
+exit=0
+git show :scripts/m4_rpc_preparation.ps1
+exit=0
+git ls-files --stage -- scripts/m4_scenario_b.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e8ea840022f613ff176b877e41aea18a98af19a1 scripts/m4_scenario_b.py
+exit=0
+git show :scripts/m4_scenario_b.py
+exit=0
+git ls-files --stage -- scripts/m4_scenario_c.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 51adde7f04cb27e3fc90b63aa7d755253476e94f scripts/m4_scenario_c.py
+exit=0
+git show :scripts/m4_scenario_c.py
+exit=0
+git ls-files --stage -- scripts/m4_scenario_c_batch.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 0a84d8b4414a9e28c37015f2c04bac8973bfc113 scripts/m4_scenario_c_batch.py
+exit=0
+git show :scripts/m4_scenario_c_batch.py
+exit=0
+git ls-files --stage -- scripts/m4_scenario_dds_bootstrap.bash
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 c07796f5de2227062f152e60b94c2c94d6242680 scripts/m4_scenario_dds_bootstrap.bash
+exit=0
+git show :scripts/m4_scenario_dds_bootstrap.bash
+exit=0
+git ls-files --stage -- scripts/observe_m3_pi_preparation.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 d8e9d3749b961b6209d3d3a48575c0dbf148a4b8 scripts/observe_m3_pi_preparation.ps1
+exit=0
+git show :scripts/observe_m3_pi_preparation.ps1
+exit=0
+git ls-files --stage -- scripts/run_m4_live3_core.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 d775f47e52da7769600803dfe0656e3dc715aa7e scripts/run_m4_live3_core.py
+exit=0
+git show :scripts/run_m4_live3_core.py
+exit=0
+git ls-files --stage -- scripts/run_m4_scenario.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 9a3900bc0a035324c9b5b139c81412f20bf6d88d scripts/run_m4_scenario.py
+exit=0
+git show :scripts/run_m4_scenario.py
+exit=0
+git ls-files --stage -- scripts/run_m4_scenario_dds_environment.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 5aebba8b21f4d0a5447bbd0997b645418429c753 scripts/run_m4_scenario_dds_environment.py
+exit=0
+git show :scripts/run_m4_scenario_dds_environment.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/conflict_observations.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 9566f9198b709c8774384af8fc60aebd793d3706 src/autonomy/adapters/conflict_observations.py
+exit=0
+git show :src/autonomy/adapters/conflict_observations.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/m2_control_adapter.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 7aa3ac51843c2c616eea4e6990d00affdbfa62fc src/autonomy/adapters/m2_control_adapter.py
+exit=0
+git show :src/autonomy/adapters/m2_control_adapter.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_actuation.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 60e8e6f931e759b80254de7ee76d856a7e1d471f src/autonomy/adapters/scenario_actuation.py
+exit=0
+git show :src/autonomy/adapters/scenario_actuation.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_backend.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 32a74994c02aeb70636619597a5c85963febac13 src/autonomy/adapters/scenario_backend.py
+exit=0
+git show :src/autonomy/adapters/scenario_backend.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_bridge.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e70d66327c91a38719e43f8d713abc9bcf5af4a0 src/autonomy/adapters/scenario_bridge.py
+exit=0
+git show :src/autonomy/adapters/scenario_bridge.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_crossing_scene.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 79eb920ee10c0bc86c65c8fc6cab33738ae216b4 src/autonomy/adapters/scenario_crossing_scene.py
+exit=0
+git show :src/autonomy/adapters/scenario_crossing_scene.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_dds.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 59dff8a261b308124213bc64ff26637879b86bed src/autonomy/adapters/scenario_dds.py
+exit=0
+git show :src/autonomy/adapters/scenario_dds.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_detector_process.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 3efccc2dd31974d38bf4bb9195a02d35adeda1be src/autonomy/adapters/scenario_detector_process.py
+exit=0
+git show :src/autonomy/adapters/scenario_detector_process.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_diagnostic.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 c14092d073b39797578e7d9bef4a5f832064f652 src/autonomy/adapters/scenario_diagnostic.py
+exit=0
+git show :src/autonomy/adapters/scenario_diagnostic.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_live3_authority.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 abf7a1aeae1f8fbb91d59004fcf0c9c1f1c64cd5 src/autonomy/adapters/scenario_live3_authority.py
+exit=0
+git show :src/autonomy/adapters/scenario_live3_authority.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_live3_process.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 440c6ab26bf64250265aac24a2c96a9ec9bef94a src/autonomy/adapters/scenario_live3_process.py
+exit=0
+git show :src/autonomy/adapters/scenario_live3_process.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_live3_runtime.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 2f2bc7f859bdcfa8a44995f760d41a58e2afcd1b src/autonomy/adapters/scenario_live3_runtime.py
+exit=0
+git show :src/autonomy/adapters/scenario_live3_runtime.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_phase.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 4b19c7624cf9461c58672c836445b5e80e0216f7 src/autonomy/adapters/scenario_phase.py
+exit=0
+git show :src/autonomy/adapters/scenario_phase.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_phase_dds.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 35372dfda6bf507d530b18b55b3813bfed63bbfd src/autonomy/adapters/scenario_phase_dds.py
+exit=0
+git show :src/autonomy/adapters/scenario_phase_dds.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_phase_runtime.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 096c5db6041be79e9969f9cd2ce474fcc451f308 src/autonomy/adapters/scenario_phase_runtime.py
+exit=0
+git show :src/autonomy/adapters/scenario_phase_runtime.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_phase_test_authority.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 3d610b505e47a52e41e31a2bd5136f436b2aed14 src/autonomy/adapters/scenario_phase_test_authority.py
+exit=0
+git show :src/autonomy/adapters/scenario_phase_test_authority.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_ros2_node.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 4df9883db5488115a57b86dd9a74e69532f45d96 src/autonomy/adapters/scenario_ros2_node.py
+exit=0
+git show :src/autonomy/adapters/scenario_ros2_node.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_runtime.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 3b5942b69a855c89d8b8315857085748229fb118 src/autonomy/adapters/scenario_runtime.py
+exit=0
+git show :src/autonomy/adapters/scenario_runtime.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_sensors.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 359257c4a968c459f881f92a084eb650d54d32f7 src/autonomy/adapters/scenario_sensors.py
+exit=0
+git show :src/autonomy/adapters/scenario_sensors.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_session.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 c7e901dcb055c6962a7f6c02f85f15458c38a144 src/autonomy/adapters/scenario_session.py
+exit=0
+git show :src/autonomy/adapters/scenario_session.py
+exit=0
+git ls-files --stage -- src/autonomy/adapters/scenario_termination.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 623c65e22ccc2505091a792322cad60134fce378 src/autonomy/adapters/scenario_termination.py
+exit=0
+git show :src/autonomy/adapters/scenario_termination.py
+exit=0
+git ls-files --stage -- src/autonomy/crossing_yield.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 86e4a06c1b6bdab2bcc4ac7cbaae0bbc33028a35 src/autonomy/crossing_yield.py
+exit=0
+git show :src/autonomy/crossing_yield.py
+exit=0
+git ls-files --stage -- src/autonomy/evaluation.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 b2b8b12744367d7ba65d42bc6efabd133575700d src/autonomy/evaluation.py
+exit=0
+git show :src/autonomy/evaluation.py
+exit=0
+git ls-files --stage -- src/autonomy/m3_conflict_core.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 c4d5fa74c10934c9214dc42bd57df23d7e087735 src/autonomy/m3_conflict_core.py
+exit=0
+git show :src/autonomy/m3_conflict_core.py
+exit=0
+git ls-files --stage -- src/autonomy/m3_follow.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 f1409bc887ec607f80c949f38bc60d620d720fa1 src/autonomy/m3_follow.py
+exit=0
+git show :src/autonomy/m3_follow.py
+exit=0
+git ls-files --stage -- src/autonomy/ros2_contract.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 4fbe62bd2170e655393fbf355e12d4505aad4595 src/autonomy/ros2_contract.py
+exit=0
+git show :src/autonomy/ros2_contract.py
+exit=0
+git ls-files --stage -- src/autonomy/scenario_conflict.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 b4270eed61127a053582aefe83ee3d3eb587243e src/autonomy/scenario_conflict.py
+exit=0
+git show :src/autonomy/scenario_conflict.py
+exit=0
+git ls-files --stage -- src/autonomy/scenario_continuity.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 3514014f935deb7674c40246b23e9542599ec2a4 src/autonomy/scenario_continuity.py
+exit=0
+git show :src/autonomy/scenario_continuity.py
+exit=0
+git ls-files --stage -- tests/check_m4_c_batch_entry.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 55b2c2e432ec18ca63590be9d56e6bc90df55793 tests/check_m4_c_batch_entry.ps1
+exit=0
+git show :tests/check_m4_c_batch_entry.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_c_entry.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 8df814da02d4e86dbfe97d13414cd342a5cb4657 tests/check_m4_c_entry.ps1
+exit=0
+git show :tests/check_m4_c_entry.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_launcher_preflight.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 cb0d57a026721aa95ea90836d4dce582c3e100a4 tests/check_m4_launcher_preflight.ps1
+exit=0
+git show :tests/check_m4_launcher_preflight.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_live3_delivery.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 0cc719e34c06f4aa33a575ca8760e1e3667f2759 tests/check_m4_live3_delivery.ps1
+exit=0
+git show :tests/check_m4_live3_delivery.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_live3_entry.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e41cbe9ad2fd9af75494b5b5787066e566975a9e tests/check_m4_live3_entry.ps1
+exit=0
+git show :tests/check_m4_live3_entry.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r69_preparation.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e34bb19a89a2687332d4c0fc5c90374bf6ad3f29 tests/check_m4_r69_preparation.ps1
+exit=0
+git show :tests/check_m4_r69_preparation.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r70_rpc.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 7da0aed2567de708476420d0d2679f0efdaa4f23 tests/check_m4_r70_rpc.ps1
+exit=0
+git show :tests/check_m4_r70_rpc.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r71_window.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 d299a50e298241e3a93c1fd157d0f4cac6a7cb29 tests/check_m4_r71_window.ps1
+exit=0
+git show :tests/check_m4_r71_window.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r73_notification.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 ec0b169fce475498eeaa030a80ef553246d2b996 tests/check_m4_r73_notification.ps1
+exit=0
+git show :tests/check_m4_r73_notification.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r73_world_id.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 134be77c814adf06fe5e43174b4adef887db6605 tests/check_m4_r73_world_id.ps1
+exit=0
+git show :tests/check_m4_r73_world_id.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r74_context.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 d35401e27ab6296cfabb8188a80525f9b3ccb766 tests/check_m4_r74_context.ps1
+exit=0
+git show :tests/check_m4_r74_context.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r74_pipeline.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 7ade5fa3edb8b71b2f94226d233f663b1bad7257 tests/check_m4_r74_pipeline.ps1
+exit=0
+git show :tests/check_m4_r74_pipeline.ps1
+exit=0
+git ls-files --stage -- tests/check_m4_r74_pipeline.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 11af238d72fea2b7c1146529e4d6db396afcf99e tests/check_m4_r74_pipeline.py
+exit=0
+git show :tests/check_m4_r74_pipeline.py
+exit=0
+git ls-files --stage -- tests/check_m4_remaining_entry.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 ed6fbe3958f89396f3bd6009743505e73c3663fe tests/check_m4_remaining_entry.ps1
+exit=0
+git show :tests/check_m4_remaining_entry.ps1
+exit=0
+git ls-files --stage -- tests/test_conflict_feature_support.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 88efb54e3003483f3ed3b0420e9fc204ea257ed2 tests/test_conflict_feature_support.py
+exit=0
+git show :tests/test_conflict_feature_support.py
+exit=0
+git ls-files --stage -- tests/test_m3_conflict_core.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e53681b04a0bec38fa2186f411c4f2d40897ba74 tests/test_m3_conflict_core.py
+exit=0
+git show :tests/test_m3_conflict_core.py
+exit=0
+git ls-files --stage -- tests/test_m3_conflict_observations.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 4ad20c1db6afedfffd9dcd31e61ffb3c5c296159 tests/test_m3_conflict_observations.py
+exit=0
+git show :tests/test_m3_conflict_observations.py
+exit=0
+git ls-files --stage -- tests/test_m3_pi_preparation.ps1
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 8eece28a4e133897e80905736a05328f6d8ab062 tests/test_m3_pi_preparation.ps1
+exit=0
+git show :tests/test_m3_pi_preparation.ps1
+exit=0
+git ls-files --stage -- tests/test_m4_live3_delivery.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 36ee53865d96a93287629fb7d9fd3a80298b16fc tests/test_m4_live3_delivery.py
+exit=0
+git show :tests/test_m4_live3_delivery.py
+exit=0
+git ls-files --stage -- tests/test_m4_live3_delivery_budget.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 a3eeeeaad80deaa725d1115e20130ab1696fb6e2 tests/test_m4_live3_delivery_budget.py
+exit=0
+git show :tests/test_m4_live3_delivery_budget.py
+exit=0
+git ls-files --stage -- tests/test_m4_r70_probe.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 532683c2d257812ccfa4947b93ec12e147d281e4 tests/test_m4_r70_probe.py
+exit=0
+git show :tests/test_m4_r70_probe.py
+exit=0
+git ls-files --stage -- tests/test_m4_uac_notification.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e8277599ef16abb234c0fc9034dd4954dc252980 tests/test_m4_uac_notification.py
+exit=0
+git show :tests/test_m4_uac_notification.py
+exit=0
+git ls-files --stage -- tests/test_m5_evaluation.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 d8a35424e7aa95ca5b95969652810c7d6c9d5e88 tests/test_m5_evaluation.py
+exit=0
+git show :tests/test_m5_evaluation.py
+exit=0
+git ls-files --stage -- tests/test_scenario_brake_confirmation.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 5fe9c5ac64a13e20a26322eccd40207650205e58 tests/test_scenario_brake_confirmation.py
+exit=0
+git show :tests/test_scenario_brake_confirmation.py
+exit=0
+git ls-files --stage -- tests/test_scenario_c01_actual_driver.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 91a5b41a24aedbe1eaa3df4f408696077cf681d6 tests/test_scenario_c01_actual_driver.py
+exit=0
+git show :tests/test_scenario_c01_actual_driver.py
+exit=0
+git ls-files --stage -- tests/test_scenario_c_batch.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 61a2f2d34365e5b94d323dd68752bcfb4eda6130 tests/test_scenario_c_batch.py
+exit=0
+git show :tests/test_scenario_c_batch.py
+exit=0
+git ls-files --stage -- tests/test_scenario_conflict_stop.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 478f290d374258b5f067ce8787a6554e1821408a tests/test_scenario_conflict_stop.py
+exit=0
+git show :tests/test_scenario_conflict_stop.py
+exit=0
+git ls-files --stage -- tests/test_scenario_consume_commit.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e2b6e5685a6173c98628cefdcf6c66bbe2d94335 tests/test_scenario_consume_commit.py
+exit=0
+git show :tests/test_scenario_consume_commit.py
+exit=0
+git ls-files --stage -- tests/test_scenario_crossing_recovery.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 cae880cfd000c071e553ee9f7d84ec684ec6dd2f tests/test_scenario_crossing_recovery.py
+exit=0
+git show :tests/test_scenario_crossing_recovery.py
+exit=0
+git ls-files --stage -- tests/test_scenario_dds_c.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 6ac7ee305fe22e130293b8eb27914c42a4bc7362 tests/test_scenario_dds_c.py
+exit=0
+git show :tests/test_scenario_dds_c.py
+exit=0
+git ls-files --stage -- tests/test_scenario_dds_environment.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 b3c04d74f78dca4dd5c23d21ae7247ff82ea5b61 tests/test_scenario_dds_environment.py
+exit=0
+git show :tests/test_scenario_dds_environment.py
+exit=0
+git ls-files --stage -- tests/test_scenario_functional_live3.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 efc83ca72dfcfde3b1d0433b27280d7c2aa8cfd6 tests/test_scenario_functional_live3.py
+exit=0
+git show :tests/test_scenario_functional_live3.py
+exit=0
+git ls-files --stage -- tests/test_scenario_functional_v2.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 8e877bf5dc10103d080d59d6bd837b8a894391d3 tests/test_scenario_functional_v2.py
+exit=0
+git show :tests/test_scenario_functional_v2.py
+exit=0
+git ls-files --stage -- tests/test_scenario_live3_execution.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 ee0e41c0eaab1ff8ec29343aec93d65511362f17 tests/test_scenario_live3_execution.py
+exit=0
+git show :tests/test_scenario_live3_execution.py
+exit=0
+git ls-files --stage -- tests/test_scenario_live3_runtime.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 3457248b92ef1628e3a04c22075407fbc29745b4 tests/test_scenario_live3_runtime.py
+exit=0
+git show :tests/test_scenario_live3_runtime.py
+exit=0
+git ls-files --stage -- tests/test_scenario_moving_crossing.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 cbd13f7133bbf50ca1b693366b21e367474a7312 tests/test_scenario_moving_crossing.py
+exit=0
+git show :tests/test_scenario_moving_crossing.py
+exit=0
+git ls-files --stage -- tests/test_scenario_phase.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 b42ee332d49ac57afa598971103bdfe444cd63eb tests/test_scenario_phase.py
+exit=0
+git show :tests/test_scenario_phase.py
+exit=0
+git ls-files --stage -- tests/test_scenario_phase_actual_test.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 962ba2513f9d98e2c82a91b198868efca7829606 tests/test_scenario_phase_actual_test.py
+exit=0
+git show :tests/test_scenario_phase_actual_test.py
+exit=0
+git ls-files --stage -- tests/test_scenario_phase_brake.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 b3b1c9896db9cedaabee9b2fce3eab14ed8ca480 tests/test_scenario_phase_brake.py
+exit=0
+git show :tests/test_scenario_phase_brake.py
+exit=0
+git ls-files --stage -- tests/test_scenario_phase_c7.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e48f22b715eb5a432e9919c2c425ca224b925325 tests/test_scenario_phase_c7.py
+exit=0
+git show :tests/test_scenario_phase_c7.py
+exit=0
+git ls-files --stage -- tests/test_scenario_phase_dds.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 beeda4e109193f57a24fe1190f730f0366d06c1c tests/test_scenario_phase_dds.py
+exit=0
+git show :tests/test_scenario_phase_dds.py
+exit=0
+git ls-files --stage -- tests/test_scenario_phase_end.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 fce5c1fbbca2cacfa6430fd8c0f056a6dcf82488 tests/test_scenario_phase_end.py
+exit=0
+git show :tests/test_scenario_phase_end.py
+exit=0
+git ls-files --stage -- tests/test_scenario_phase_replay.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 53a0e40c1461ab99f3bc8b11287520ceb001764d tests/test_scenario_phase_replay.py
+exit=0
+git show :tests/test_scenario_phase_replay.py
+exit=0
+git ls-files --stage -- tests/test_scenario_remote_follow.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 e4447e51576fc792b85a1bf3305fc9469e49befb tests/test_scenario_remote_follow.py
+exit=0
+git show :tests/test_scenario_remote_follow.py
+exit=0
+git ls-files --stage -- tests/test_scenario_runtime.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 4e4285195ded0980d8aef34f5ee2d6d34c282f83 tests/test_scenario_runtime.py
+exit=0
+git show :tests/test_scenario_runtime.py
+exit=0
+git ls-files --stage -- tests/test_scenario_source_checkpoint.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 12fae78951b999e0e50fcd4213ce5b57b7245f7e tests/test_scenario_source_checkpoint.py
+exit=0
+git show :tests/test_scenario_source_checkpoint.py
+exit=0
+git ls-files --stage -- tests/test_scenario_startup_graph.py
+exit=0
+git hash-object -w --stdin
+exit=0
+git update-index --cacheinfo 100644 2ba10eff20f21500a1cd86cf1c0521c7a5bdf4b9 tests/test_scenario_startup_graph.py
+exit=0
+git show :tests/test_scenario_startup_graph.py
+exit=0
+git diff --cached --name-only -z
+exit=0

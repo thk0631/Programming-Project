@@ -1,0 +1,50 @@
+{
+  "Stdout": "{\"status\": \"PASS\", \"run_id\": \"m4sr-live3-3872de9e2f694931a9c1821e842e9f4a\", \"host\": \"172.29.80.1\", \"port\": 2000, \"client_version\": \"0.9.16\", \"server_version\": \"0.9.16\", \"world_id\": 11674020107778476178, \"map_raw\": \"Carla/Maps/Town02\", \"mutation_calls\": [], \"python\": \"/home/USER/.venvs/m4-scenario-runner-0916/bin/python\", \"pid\": 485, \"cwd\": \"/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/\\ud504\\ub85c\\uadf8\\ub798\\ubc0d\\ud504\\ub85c\\uc81d\\ud2b8-Codex/Codex\", \"argv\": [\"/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/\\ud504\\ub85c\\uadf8\\ub798\\ubc0d\\ud504\\ub85c\\uc81d\\ud2b8-Codex/Codex/scripts/m4_readonly_rpc_probe.py\", \"--run-id\", \"m4sr-live3-3872de9e2f694931a9c1821e842e9f4a\", \"--host\", \"172.29.80.1\", \"--port\", \"2000\"], \"elapsed_s\": 0.07784990199996855}\n",
+  "ExitCode": 0,
+  "Arguments": [
+    "-d",
+    "Ubuntu-22.04",
+    "--exec",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "12s",
+    "/home/USER/.venvs/m4-scenario-runner-0916/bin/python",
+    "-u",
+    "-B",
+    "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/scripts/m4_readonly_rpc_probe.py",
+    "--run-id",
+    "m4sr-live3-3872de9e2f694931a9c1821e842e9f4a",
+    "--host",
+    "172.29.80.1",
+    "--port",
+    "2000"
+  ],
+  "Pid": 30812,
+  "Stderr": "",
+  "Reply": {
+    "status": "PASS",
+    "run_id": "m4sr-live3-3872de9e2f694931a9c1821e842e9f4a",
+    "host": "172.29.80.1",
+    "port": 2000,
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "world_id": 11674020107778476178,
+    "map_raw": "Carla/Maps/Town02",
+    "mutation_calls": [],
+    "python": "/home/USER/.venvs/m4-scenario-runner-0916/bin/python",
+    "pid": 485,
+    "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
+    "argv": [
+      "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/scripts/m4_readonly_rpc_probe.py",
+      "--run-id",
+      "m4sr-live3-3872de9e2f694931a9c1821e842e9f4a",
+      "--host",
+      "172.29.80.1",
+      "--port",
+      "2000"
+    ],
+    "elapsed_s": 0.07784990199996855
+  },
+  "Closed": true
+}

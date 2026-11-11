@@ -60,14 +60,14 @@
     },
     "invocation": {
       "command": [
-        "/home/taeho/.venvs/m3-perception-rfdetr/bin/python",
+        "/home/USER/.venvs/m3-perception-rfdetr/bin/python",
         "-B",
         "-u",
         "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/scripts/scenario_detector_worker.py",
         "--session-id",
         "m4sr-20261013-brake-only-08",
         "--weights",
-        "/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth"
+        "/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth"
       ],
       "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
       "session_id": "m4sr-20261013-brake-only-08",
@@ -167,14 +167,14 @@
     },
     "invocation": {
       "command": [
-        "/home/taeho/.venvs/m3-perception-rfdetr/bin/python",
+        "/home/USER/.venvs/m3-perception-rfdetr/bin/python",
         "-B",
         "-u",
         "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/scripts/scenario_detector_worker.py",
         "--session-id",
         "m4sr-20261013-town02-brake-only-12",
         "--weights",
-        "/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth"
+        "/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth"
       ],
       "cwd": "/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex",
       "session_id": "m4sr-20261013-town02-brake-only-12",
@@ -244,7 +244,7 @@
     "timeline": {
       "worker_spawn_utc": null,
       "ready_utc": null,
-      "worker_stderr_verbatim": "[2026-10-13 21:09:07] [INFO] rf-detr - File /home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth already exists with correct MD5 hash.\n[2026-10-13 21:09:07] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n[2026-10-13 21:09:07] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n[2026-10-13 21:09:09] [INFO] rf-detr - File /home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth already exists with correct MD5 hash.\n/home/taeho/.venvs/m3-perception-rfdetr/lib/python3.10/site-packages/supervision/annotators/core.py:12: UserWarning: OpenCV (`opencv-python`) is not installed; supervision is using its pure NumPy fallback backend instead. Some operations may be slower or behave slightly differently. Install `opencv-python` for full performance and compatibility.\n  from supervision import _cv2 as cv2\n[2026-10-13 21:09:13] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. For full GPU throughput (e.g. ~8x on T4 via FP16 Tensor Cores), call model.inference(dtype=torch.float16).\n",
+      "worker_stderr_verbatim": "[2026-10-13 21:09:07] [INFO] rf-detr - File /home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth already exists with correct MD5 hash.\n[2026-10-13 21:09:07] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n[2026-10-13 21:09:07] [WARNING] rf-detr - Using patch size 16 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.\n[2026-10-13 21:09:09] [INFO] rf-detr - File /home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth already exists with correct MD5 hash.\n/home/USER/.venvs/m3-perception-rfdetr/lib/python3.10/site-packages/supervision/annotators/core.py:12: UserWarning: OpenCV (`opencv-python`) is not installed; supervision is using its pure NumPy fallback backend instead. Some operations may be slower or behave slightly differently. Install `opencv-python` for full performance and compatibility.\n  from supervision import _cv2 as cv2\n[2026-10-13 21:09:13] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. For full GPU throughput (e.g. ~8x on T4 via FP16 Tensor Cores), call model.inference(dtype=torch.float16).\n",
       "live_request_frame": 118851,
       "live_request_id": {
         "value": 1,

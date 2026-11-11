@@ -1,0 +1,223 @@
+{
+  "status": "P1E_REMOTE_MOVING_LEAD_OFFLINE_CONNECTED",
+  "actual": "NOT_RUN",
+  "git": {
+    "head": "e905c75dc44f44325c549273e84308286c946217",
+    "branch": "main",
+    "index_sha256": "15107b02914ef129d04f269adacee9536c46e4a8d1180a9e58a500fe8463d0d9"
+  },
+  "index_and_head_preserved": true,
+  "existing_git_status_records_preserved": true,
+  "active_document_old_bodies_preserved": true,
+  "protected": [
+    {
+      "path": "src/autonomy/controller.py",
+      "sha256": "f41ba0bf294ed8e2d3bd14940306f43605f8f33ff8275deee9aede612fdb3e36",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/behavior.py",
+      "sha256": "51222cad0a67c256d52507d3f4c07fdfdef02cfadb19ae0a870b2a68d290394f",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/m3_follow.py",
+      "sha256": "d9589c858007ee959f0ee85baecca603ffbcd9f8ba9a3f996ecceccc4938a442",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/m3_sensor_lead.py",
+      "sha256": "7e5a152ea0ca5f43198d31a38035eca8d668542f7b320e4facc70f9c15d71818",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/ros2_contract.py",
+      "sha256": "1635aac548c93b2f5beed3727ad7155b943e56482355134c9b6edd66eba24e29",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/scenario_turns.py",
+      "sha256": "477be4bbbf4d150537e3ef1baafee28a41dc3d1b03a7fed99687b8809e2fa7b9",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/scenario_signal.py",
+      "sha256": "e0dd7ce419c2c888123300150c5ea825fbfa0d92daf03411c1cdef931d137899",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_phase.py",
+      "sha256": "e56cfe71e84eca7db056d95a96dbae40a224f16e5532d063b31548abb5ac2dcd",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_runtime.py",
+      "sha256": "fa472c25e9e0d3810c1dc4b8f365248f20e81ec87128f1c74205c22d3e3b27e2",
+      "unchanged": true
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_live3_authority.py",
+      "sha256": "3af985319f50f1427cb2539149084c0bb3dad9cede108c0f46950a2d91d77b79",
+      "unchanged": true
+    }
+  ],
+  "changed": [
+    {
+      "path": "src/autonomy/adapters/scenario_bridge.py",
+      "before_sha256": "66f76ec6a88f4f2f687922ce54559b772bc1ecf3f75801a3d6d40ea839d98a1e",
+      "after_sha256": "249f641a1f2dcb2529b1b02a3070feebf02e2f08811b7044b0d7fa28cfc3034c",
+      "size": 19691
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_backend.py",
+      "before_sha256": "db7ba01f2c6e296f7b2970880fdc10d89716deaa5d205f07be495f2197889315",
+      "after_sha256": "51330ae5b44d087cce3206d7f1760e9801ff9b8ce0b72c9f29279a5443149f02",
+      "size": 17377
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_dds.py",
+      "before_sha256": "06a629a86deba495021f9f18ebc6d6e9f4edfefb3e69a5a24e724fbca39f759f",
+      "after_sha256": "90dc3f1439a6a33e751fa6c889119984dbd14acdb3faf7d295479f761df58213",
+      "size": 30781
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_session.py",
+      "before_sha256": "94ad2c2e34be8716e4b50db252a0ed020a178f28ff09a6ed6b99a9ba746492be",
+      "after_sha256": "624707ac907c88d4eac5eded17dea1539637591628bb0bd49c4c90ff77151607",
+      "size": 41999
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_actuation.py",
+      "before_sha256": "15e1f4d5bb3b1e7ab62a0a1b740e81d46f8637e8c8354802dcd134d1134c03ee",
+      "after_sha256": "6a1037fbabb9157de41709421c86b5c8ee057995bfe3d0b6c4a9fc7542603456",
+      "size": 50207
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_diagnostic.py",
+      "before_sha256": "86e92190684ddd463a4ea72336fa9fc378a6c4a0cf564835902d448515a94a89",
+      "after_sha256": "3bb07ec4dc614f153ab6d2bbdc05ae74b13c362f9d04538ac627c80b6e6f89c5",
+      "size": 3529
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_sensors.py",
+      "before_sha256": "59e3165679d6e7d5163235a81009f65c56edc058f3b4710a045df01b682a5344",
+      "after_sha256": "86d7127da2ca7e51956c77aab94168cccf8a11e60d68cf1d4d343046192d5bae",
+      "size": 34997
+    },
+    {
+      "path": "CHATGPT_HANDOFF_V2.md",
+      "before_sha256": "531ff9a29576887a93724ae214d8e241f42eff797888ec9f1bdc79f57530f931",
+      "after_sha256": "219fda198c80506dce2663f919306b16258cb9637b2b927f63700de0f163a480",
+      "size": 376973
+    },
+    {
+      "path": "STATUS.md",
+      "before_sha256": "78b2cd400f610abbcd16150699db21a79aeab68f42f7c31c6bfee0cf2ccbf9be",
+      "after_sha256": "481efa5db3c9a78dd8db284890da0570838b43f28b815c99f248ae8bd83b816c",
+      "size": 513625
+    },
+    {
+      "path": "NEXT_ACTIONS.md",
+      "before_sha256": "2c2f83ba188fbcdb1e6d73d688a326025b625687bb125559b701224e376e9401",
+      "after_sha256": "a526123285664c1a5cb96851ee026c647e69366bb6b3bfd9d365b9821a0bb153",
+      "size": 469439
+    },
+    {
+      "path": "docs/DEVELOPMENT_LOG.md",
+      "before_sha256": "1ed331f12670186e06f24d2b89bd8602a6987ad91bb4fe99f2d8537157f0210b",
+      "after_sha256": "da4975cf36f0497c2cf118c0e462a81ca397d2011575def4c1339382f07db9e1",
+      "size": 561850
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "before_sha256": "2007c7c66157070b04dfe66ad396d8aff1711d47cb41d1da34014b0614a615b9",
+      "after_sha256": "2f44ff07a72cbbdee9ebead08db92a736992fc756b94d924665e389a85b1f3bb",
+      "size": 376094
+    },
+    {
+      "path": "src/autonomy/scenario_moving_lead.py",
+      "before": "ABSENT",
+      "after_sha256": "d69b9ec651b7bf86e44f80f14a79401c0510f221404f461d3fef0002fb90b7c0",
+      "size": 4858
+    },
+    {
+      "path": "src/autonomy/adapters/scenario_moving_lead_runtime.py",
+      "before": "ABSENT",
+      "after_sha256": "ab6274d776efd650aca5f248c002699f92afdc675ae267d017537b27ebcab463",
+      "size": 7984
+    },
+    {
+      "path": "config/scenarios/remote_straight_moving_lead_v1.json",
+      "before": "ABSENT",
+      "after_sha256": "7bc4f5ebf052fd6944bde6e775219324cffcfa191ef4f2010a11464f6244d4b1",
+      "size": 484
+    },
+    {
+      "path": "tests/test_scenario_moving_lead.py",
+      "before": "ABSENT",
+      "after_sha256": "cf6069e4d359871cdfce254f7e11d3a40a261471c4ac777a46ed2e3e78bf1753",
+      "size": 16285
+    }
+  ],
+  "tests": {
+    "invocations": 9,
+    "total": 30,
+    "unique": 11,
+    "duplicate": 19,
+    "latest": {
+      "test_scenario_moving_lead.MovingTests.test_late_reply_is_not_consumed_and_aborts": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_moving_slower_stop_fresh_departure_single_core_readback_ack": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_plan_and_actual_scope_no_creation_on_sensor_factory": {
+        "result": "ok",
+        "log": "tests-09.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_producer_negative_classes_support_source_and_distinguish_absence": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_reused_relabelled_regressed_origins_never_release_stop": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_sensor_loss_fault_latches_no_reacceleration": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_red_unknown_green2_and_endpoint_remain_stricter_than_departure": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_duplicate_request_frame_does_not_step_twice": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_moving_lead.MovingTests.test_scene_copy_keeps_sr_owner_start_latch_and_finite_session": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_remote_follow.RemoteFollowTests.test_remote_proposal_next_frame_single_core_no_three_cycle_stop": {
+        "result": "ok",
+        "log": "tests-08.log"
+      },
+      "test_scenario_prepared_endpoint.ConnectedEndpointTests.test_endpoint_hold_both_origins_then_normal_terminal_and_cleanup": {
+        "result": "ok",
+        "log": "tests-08.log"
+      }
+    }
+  },
+  "execution": {
+    "CARLA": 0,
+    "WSL": 0,
+    "ROS2_DDS_participants": 0,
+    "UAC": 0,
+    "actual_runs": 0,
+    "actual_approvals": 0,
+    "git_mutations": 0
+  }
+}

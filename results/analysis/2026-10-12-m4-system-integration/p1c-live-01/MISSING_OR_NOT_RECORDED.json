@@ -1,0 +1,27 @@
+[
+  {
+    "item": "RGB/Radar/GNSS/IMU frame originals",
+    "status": "NOT_CREATED",
+    "reason": "failed before vehicle/sensor creation"
+  },
+  {
+    "item": "DDS request/reply/step/consume/apply/readback/ACK/timing",
+    "status": "NOT_CREATED",
+    "reason": "core/Context not started"
+  },
+  {
+    "item": "Signal apply/restore rejected readback values and measurement frames",
+    "status": "NOT_RECORDED",
+    "reason": "code raised/recorded generic mismatch without actual per-field values; cannot reconstruct"
+  },
+  {
+    "item": "Signal restore after fresh update",
+    "status": "NOT_VERIFIED",
+    "reason": "only immediate comparison exists; server exited0; no re-execution"
+  },
+  {
+    "item": "Crash dump",
+    "status": "NONE_REPORTED",
+    "reason": "configured directory inventory empty; server exit0"
+  }
+]

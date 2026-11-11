@@ -1,0 +1,62 @@
+SOURCE: src/autonomy/adapters/scenario_dds.py
+SOURCE_SHA256: acfd46f92b910fbfd1f941e00b88999d85898d06669adbe5c0566083dfb5cac7
+SOURCE_LINES: 600
+SELECTED_LINES: 20-22,199-246
+PURPOSE: session namespace/실제 노드/QoS
+VERSION: current 366-source integration; not live10 source snapshot
+FORMAT: read-only numbered excerpts; not an executable or approval
+
+0020: def scenario_namespace(binding):
+0021:     value=json.dumps(asdict(binding),sort_keys=True,separators=(',',':'),allow_nan=False)
+0022:     return '/m4_scenario/s_'+hashlib.sha256(value.encode()).hexdigest()
+
+[... selected range ...]
+
+0199: class ScenarioRosIO:
+0200:     """Bounded rclpy I/O owned by one dedicated executor thread.
+0201: 
+0202: publish may block in middleware; it never runs on the tracker/watchdog thread.
+0203: Shutdown does not destroy a node concurrently with a stuck publish/callback.
+0204: """
+0205:     def __init__(self, binding, role, guard, *, api, context, use_sim_time=False, api_double=False):
+0206:         if role not in ('peer','core'):raise ValueError('UNKNOWN_SCENARIO_ROS_ROLE')
+0207:         if getattr(guard,'time_contract','legacy')!='legacy' and api_double is not True:
+0208:             from .scenario_live3_authority import require_guard
+0209:             require_guard(guard,binding,role)
+0210:         self.binding,self.role,self.guard=binding,role,guard
+0211:         self.offline_only=api_double
+0212:         self.namespace=scenario_namespace(binding)
+0213:         self.tx=Queue(maxsize=1);self.rx=Queue(maxsize=1)
+0214:         self.stop=Event();self.thread=None;self.started=False;self.closed=False
+0215:         self.String=api.String;self.events=[];self.trace=False
+0216:         self.phase=None
+0217:         self.node=api.Node('scenario_'+role,namespace=self.namespace,context=context,
+0218:             use_global_arguments=False,parameter_overrides=[api.Parameter('use_sim_time',value=use_sim_time)])
+0219:         self.executor=api.SingleThreadedExecutor(context=context)
+0220:         self.pub_topic='request' if role=='peer' else 'reply'
+0221:         self.sub_topic='reply' if role=='peer' else 'request'
+0222:         try:
+0223:             qos=api.QoSProfile(history=api.HistoryPolicy.KEEP_LAST,depth=1,
+0224:                 reliability=api.ReliabilityPolicy.RELIABLE,durability=api.DurabilityPolicy.VOLATILE)
+0225:             self.publisher=self.node.create_publisher(api.String,self.pub_topic,qos)
+0226:             self.subscription=self.node.create_subscription(api.String,self.sub_topic,self.receive,qos)
+0227:             if getattr(guard,'time_contract','legacy')=='sr_step_bound_v1':
+0228:                 from .scenario_phase_dds import PhaseChannels
+0229:                 self.phase=PhaseChannels(self,api,qos)
+0230:             self.executor.add_node(self.node)
+0231:         except BaseException:
+0232:             self.node.destroy_node();raise
+0233: 
+0234:     def record(self, event, **fields):
+0235:         # Optional bounded-test diagnostics: memory only, no disk or parsing in callbacks.
+0236:         if self.trace:self.events.append(dict(event=event,local_s=self.guard.monotonic(),**fields))
+0237: 
+0238:     def receive(self, msg):
+0239:         # No core.step, ROS publish, synchronous response wait or tracker mutation.
+0240:         try:
+0241:             at=self.guard.check()
+0242:             if self.closed:raise RuntimeError('IO_CLOSED')
+0243:             if type(msg.data) is not str or len(msg.data)>65536:raise ValueError('INVALID_WIRE')
+0244:             self.rx.put_nowait((msg.data,at))
+0245:             self.record('receive',wire=msg.data,callback_s=at)
+0246:         except Full:self.guard.abort('RECEIVE_QUEUE_OVERFLOW')
