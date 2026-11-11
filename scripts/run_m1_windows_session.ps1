@@ -85,7 +85,7 @@ function Get-M1ServerEvidence([string]$Path) {
 }
 function Get-M1WorkerArguments($Before,[string]$Root,[string]$Receipt,[string]$BeforePath) {
     return @('-d','Ubuntu-22.04','-u','taeho','--cd',(ConvertTo-M1WslPath $Root),
-        '--exec','/home/taeho/.venvs/carla-project/bin/python','-B','-X','utf8',
+        '--exec','/home/USER/.venvs/carla-project/bin/python','-B','-X','utf8',
         (ConvertTo-M1WslPath (Join-Path $Root 'scripts/run_m1_session.py')),
         '--host',$Before.host,'--output',$Before.worker_output,'--kind','normal',
         '--server-record',(ConvertTo-M1WslPath $Receipt),

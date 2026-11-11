@@ -26,19 +26,61 @@ class ScenarioSession:
                  requested_speed_mps=None, lead_ready_timeout_s=2., brake_only=False,
                  diagnostic_complete=None, follow_complete=None, weather_gate=None,
                  backend='direct', offline_backend_factory=None, time_contract='legacy', phase_contract=None,
-                 phase_brake_profile=None, moving_start=None):
+                 phase_brake_profile=None, moving_start=None, prepared_route=None, signal_plan=None, turn_plan=None, moving_lead_plan=None):
         # This separate diagnostic is selectable only with explicit external API doubles.
         # The production launcher has no activation capability in resume52.
         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
+        from ..scenario_endpoint import PROFILES as ENDPOINT_PROFILES,PreparedEndpoint
+        self.endpoint=phase_brake_profile in ENDPOINT_PROFILES
+        if self.endpoint!=(prepared_route is not None) or (self.endpoint and type(prepared_route) is not PreparedEndpoint):
+            raise ValueError('ENDPOINT_SESSION_SCOPE')
+        self.moving_lead_plan=moving_lead_plan
+        from ..scenario_moving_lead import PROFILE as MOVING_PROFILE,MovingLeadPlan
+        if (phase_brake_profile==MOVING_PROFILE)!=(moving_lead_plan is not None):raise ValueError('MOVING_LEAD_SESSION_OPT_IN')
+        if moving_lead_plan is not None:
+            from ..scenario_moving_lead import require_scope
+            require_scope(world,phase_contract,moving_lead_plan)
+            if type(moving_lead_plan) is not MovingLeadPlan or moving_lead_plan.signal_plan is not signal_plan:
+                raise ValueError('MOVING_LEAD_SESSION_PLAN')
+            moving_lead_plan.verify_binding(phase_contract.binding)
+            if requested_speed_mps!=moving_lead_plan.config['requested_speed_mps']:raise ValueError('MOVING_LEAD_REQUESTED_SPEED')
+        self.prepared_route=prepared_route
+        self.signal_plan=signal_plan
+        self.turn_plan=turn_plan
+        if bool(prepared_route is not None and prepared_route.config.get('turn_profile'))!=(turn_plan is not None):
+            raise ValueError('TURN_SESSION_OPT_IN_REQUIRED')
+        if turn_plan is not None:
+            from ..scenario_endpoint import require_offline
+            from ..scenario_integrated import selected,require_world
+            if selected(prepared_route):require_world(world,phase_contract,turn_plan)
+            else:require_offline(world,phase_contract)
+            if turn_plan.prepared is not prepared_route or turn_plan.signal_plan is not signal_plan:
+                raise ValueError('TURN_SESSION_BINDING')
+            turn_plan.verify_integrity()
+        if signal_plan is not None:
+            from ..scenario_signal import PreparedSignalPlan
+            from ..scenario_signal_trial import require_plan
+            require_plan(world,phase_contract,prepared_route,signal_plan)
+            if (type(signal_plan) is not PreparedSignalPlan or (not self.endpoint and moving_lead_plan is None) or
+                    signal_plan.route.points!=(prepared_route or moving_lead_plan).route.points):raise ValueError('SIGNAL_SESSION_SCOPE')
+        if self.endpoint:
+            prepared_route.verify(world,phase_contract.binding)
+            if requested_speed_mps!=prepared_route.config['requested_speed_mps']:raise ValueError('ENDPOINT_REQUESTED_SPEED')
         self.phase_enabled=phase_brake_profile is not None
+        from ..scenario_moving_lead import PROFILE as MOVING_PROFILE
+        self.moving_lead=phase_brake_profile==MOVING_PROFILE
         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
-        self.moving_crossing=phase_brake_profile=='moving_crossing_stop_v1'
+        self.driving=phase_brake_profile=='intersection_driving_v1'
+        self.local_restart=phase_brake_profile=='intersection_local_depth_restart_v1'
+        self.approach_yield=phase_brake_profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+        self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield or self.driving
+        self.moving_crossing=self.driving or phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
-        self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
+        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop and not self.moving_lead
         if self.phase_enabled:
             from .scenario_diagnostic import require_offline_profile
-            require_offline_profile(phase_brake_profile,world,phase_contract)
+            require_offline_profile(phase_brake_profile,world,phase_contract,moving_lead_plan=moving_lead_plan)
             if brake_only or backend!='offline_remote' or time_contract!='sr_step_bound_v1':
                 raise ValueError('PHASE_BRAKE_ONLY_SELECTION_CONFLICT')
         if time_contract not in ('legacy','sr_step_bound_v1'):
@@ -52,8 +94,8 @@ class ScenarioSession:
                     phase_contract.binding.session_id!=session_id or brake_only or live_boundary_factory is None):
                 raise ValueError('OFFLINE_PHASE_SESSION_DEPENDENCIES_REQUIRED')
         self.moving_start=moving_start
-        if self.moving_crossing and not callable(moving_start):raise ValueError('OFFICIAL_SR_MOVEMENT_GATE_REQUIRED')
-        if not self.moving_crossing and moving_start is not None:raise ValueError('MOVEMENT_PROFILE_REQUIRED')
+        if (self.moving_crossing or self.moving_lead) and not callable(moving_start):raise ValueError('OFFICIAL_SR_MOVEMENT_GATE_REQUIRED')
+        if not self.moving_crossing and not self.moving_lead and moving_start is not None:raise ValueError('MOVEMENT_PROFILE_REQUIRED')
         self.phase_contract=phase_contract
         if backend not in ('direct', 'offline_remote'):
             raise ValueError('UNREGISTERED_SCENARIO_BACKEND')
@@ -157,11 +199,38 @@ class ProposalLoop:
         self.lease=None;self.boundary=None;self.closed=False;self.last_clock=None;self.last_command=None
         self.normal_start=None
         self.termination=(ConflictStopTermination(session.follow_complete,self._termination_record,session.phase_contract,
-            require_continuity=session.moving_crossing)
+            require_continuity=session.moving_crossing,intersection=session.intersection,
+            motion_evaluation=(lambda:self.boundary.crossing_motion_summary()) if session.moving_crossing else None)
             if session.conflict_stop else BrakeDiagnosticTermination(session.follow_complete,self._termination_record,
                               session.phase_contract) if session.phase_brake_only else
             FollowTermination(session.follow_complete,self._termination_record)
             if session.live_boundary_factory and not session.brake_only else None)
+        if session.approach_yield:
+            from .scenario_termination import ApproachTermination
+            self.termination=ApproachTermination(session.follow_complete,self._termination_record,session.phase_contract,
+                motion_evaluation=lambda:self.boundary.crossing_motion_summary(),
+                approach_evaluation=lambda:__import__('autonomy.adapters.scenario_approach_scene',fromlist=['evaluate']).evaluate(
+                    self.boundary.approach_rows,self.boundary.approach_confirmed_frames))
+        if session.local_restart:
+            from .scenario_restart_scene import RestartTermination
+            self.termination=RestartTermination(session.follow_complete,self._termination_record,session.phase_contract,
+                motion_evaluation=lambda:self.boundary.crossing_motion_summary(),
+                boundary=lambda:self.boundary)
+        self.cruise_release=None
+        if session.driving:
+            from ..scenario_driving import CruiseRelease,load
+            from .scenario_driving_scene import DrivingTermination
+            self.cruise_release=CruiseRelease(load(session.root))
+            self.termination=DrivingTermination(session.follow_complete,self._termination_record,session.phase_contract,
+                lambda:self.boundary,lambda:self.cruise_release)
+        if session.endpoint:
+            from .scenario_endpoint_runtime import EndpointTermination
+            self.termination=EndpointTermination(session.follow_complete,self._termination_record,session.phase_contract,
+                lambda:self.boundary,session.prepared_route.config['window_s'])
+        if session.moving_lead and session.moving_lead_plan.config['actual_enabled']:
+            from .scenario_moving_lead_runtime import MovingLeadTermination
+            self.termination=MovingLeadTermination(session.follow_complete,self._termination_record,session.phase_contract,
+                lambda:self.boundary,session.moving_lead_plan.config['window_s'])
         self.sensor_diagnostic=None
         self.phase_ready_clock=None
         try:
@@ -177,6 +246,8 @@ class ProposalLoop:
                 raise ValueError('REMOTE_FOLLOW_BOUNDARY_REQUIRED')
             if session.conflict_stop and not getattr(self.boundary,'conflict_stop',False):
                 raise ValueError('CONFLICT_STOP_BOUNDARY_REQUIRED')
+            if session.endpoint and getattr(self.boundary,'prepared_route',None)!=session.prepared_route:
+                raise ValueError('ENDPOINT_BOUNDARY_ROUTE_REQUIRED')
             if session.phase_contract:
                 session.phase_contract.owner_abort_callback=self._phase_tick_failed
                 session.phase_contract.failure_owner=self
@@ -212,6 +283,12 @@ class ProposalLoop:
         if phase:phase._event('SENSOR_CREATION_START',observed_s=phase.guard.monotonic())
         self.lease=self.session.factory(self.session.world,self.actor,self.session.output)
         if phase:phase._event('SENSOR_CREATION_RETURN',observed_s=phase.guard.monotonic())
+        if self.session.moving_lead and getattr(self.lease,'moving_lead_sha256',None)!=self.session.moving_lead_plan.sha256:
+            raise ValueError('MOVING_LEAD_SENSOR_BINDING')
+        if self.session.endpoint and getattr(self.lease,'endpoint_binding',None)!=self.session.prepared_route.binding:
+            raise ValueError('ENDPOINT_SENSOR_ROUTE_BINDING')
+        if self.session.signal_plan is not None and getattr(self.lease,'signal_plan',None) is not self.session.signal_plan:
+            raise ValueError('SIGNAL_SENSOR_PLAN_BINDING')
         self.gate=ReadinessGate(self.session.root/'config/m2_entry_gates_v1.json',self.lease.start_clock)
         if self.session.phase_enabled:self.session.phase_contract.check_live()
 
@@ -225,7 +302,10 @@ class ProposalLoop:
 
     def _begin_stop(self,reason,clock):
         if self.session.phase_contract:self.session.phase_contract._event('SR_OWNER_STOP_ENTRY',observed_s=self.session.phase_contract.guard.monotonic())
-        terminal=(self.session.phase_brake_only and reason=='DIAGNOSTIC_COMPLETE' or
+        terminal=(getattr(self.boundary,'debug_observe',None) and reason in ('DEBUG_OBSERVATION_COMPLETE','DEBUG_USER_STOP') or
+                  self.session.moving_lead and reason=='MOVING_LEAD_COMPLETE' or
+                  self.session.endpoint and reason in ('ENDPOINT_STOP_CANDIDATE','PEDESTRIAN_STOP_HELD') or
+                  self.session.phase_brake_only and reason=='DIAGNOSTIC_COMPLETE' or
                   self.session.remote_follow and reason=='NORMAL_STOP_CANDIDATE' or
                   self.session.conflict_stop and reason=='CONFLICT_STOP_COMPLETE')
         if terminal:self.session.phase_contract.terminal_stop(reason)
@@ -241,13 +321,15 @@ class ProposalLoop:
                     and pending['command']['throttle']==0. and pending['command']['brake']==1.
                     and self.boundary.abort_reason and (not phase or
                         (phase_brake and phase_brake['api_returned'] and phase_brake['clock']==asdict(clock)))):
-                prefix='FINALIZATION:' if reason in ('NORMAL_STOP_CANDIDATE','DIAGNOSTIC_COMPLETE','CONFLICT_STOP_COMPLETE') else ''
+                prefix='FINALIZATION:' if reason in ('DEBUG_OBSERVATION_COMPLETE','DEBUG_USER_STOP','PEDESTRIAN_STOP_HELD','MOVING_LEAD_COMPLETE','ENDPOINT_STOP_CANDIDATE','NORMAL_STOP_CANDIDATE','DIAGNOSTIC_COMPLETE','CONFLICT_STOP_COMPLETE') else ''
                 self.boundary.emergency_stop(prefix+reason,clock)
         phase=self.session.phase_contract
         if phase:
             state=phase.confirmation()
             if state and state['status'] not in ('BRAKE_APPLIED','TICK_IN_FLIGHT','READBACK'):
                 self._phase_complete(False,state.get('error') or state['status'])
+        observe=getattr(self.boundary,'debug_observe',None)
+        if observe and observe.hold and not observe.ending:self._observe_hold(clock)
         return brake_candidate(clock)
 
     def _phase_complete(self,brake_confirmed,error=None):
@@ -257,6 +339,13 @@ class ProposalLoop:
         brake_confirmed=bool(state and state['status']=='CONFIRMED')
         if not brake_confirmed:phase.fail_confirmation(error or 'BRAKE_NOT_VERIFIED')
         result=self.termination.complete(brake_confirmed=brake_confirmed,error=error)
+        observe=getattr(self.boundary,'debug_observe',None)
+        if observe and observe.hold and not observe.ending and self.session.backend=='offline_remote':
+            # The normal control channel is permanently suspended. Stop its
+            # owned core now, after the priority brake/readback attempt, rather
+            # than leaving a pending remote cycle alive for the observation window.
+            try:observe.remote_cleanup=self.bridge.close('DEBUG_CONTROL_SUSPENDED')
+            except Exception as exc:observe.remote_cleanup={'errors':[str(exc)]}
         result['brake_confirmation']=phase.confirmation()
         result['meaning']='Command readback only; not physical stop or cleanup success'
         (self.session.output/'follow-termination.json').write_text(json.dumps(result,indent=2),encoding='utf8')
@@ -270,6 +359,8 @@ class ProposalLoop:
         if phase.inflight is None and phase.apply_inflight is None:
             try:clock=phase._world_clock()
             except Exception:pass  # No guessed replacement World or owner.
+        observe=getattr(self.boundary,'debug_observe',None)
+        if observe:observe.ending=True  # unknown native progress is not safe to tick again
         self.termination.begin_stop('SAFETY_ABORT:TICK:'+reason,clock)
         self.boundary.emergency_stop('TICK_FAILURE:'+reason,clock)
         self._phase_complete(False,reason)  # manager stop; its finally owns cleanup
@@ -281,6 +372,8 @@ class ProposalLoop:
             state=phase.confirmation()
             if not state or state['status'] not in ('READBACK','CONFIRMED'):
                 self._phase_complete(False,(state or {}).get('error') or 'BRAKE_READBACK_NOT_READY')
+                observe=getattr(self.boundary,'debug_observe',None)
+                if observe and observe.hold and not observe.ending:self._observe_hold(clock)
                 return brake_candidate(clock)
         try:
             confirmed=self.boundary.confirm_previous(clock)
@@ -288,13 +381,39 @@ class ProposalLoop:
                 and confirmed['actual']['throttle']==0. and confirmed['actual']['brake']==1.)
             error=None if ok else 'TERMINAL_BRAKE_NOT_CONFIRMED'
             if ok:error=self.boundary.check_terminal_safety(clock,
-                normal_stop=self.termination.request['reason']=='NORMAL_STOP_CANDIDATE')
+                normal_stop=self.termination.request['reason'] in ('NORMAL_STOP_CANDIDATE','ENDPOINT_STOP_CANDIDATE','PEDESTRIAN_STOP_HELD'))
             if phase:ok=ok and phase.confirmation()['status']=='CONFIRMED'
             result=(self._phase_complete if phase else self.termination.complete)(brake_confirmed=ok,
                 error=error)
         except Exception as exc:
             result=(self._phase_complete if phase else self.termination.complete)(brake_confirmed=False,error=str(exc))
         (self.session.output/'follow-termination.json').write_text(json.dumps(result,indent=2),encoding='utf8')
+        observe=getattr(self.boundary,'debug_observe',None)
+        if observe and observe.hold and not observe.ending:self._observe_hold(clock)
+        return brake_candidate(clock)
+
+    def _observe_hold(self,clock):
+        observe=self.boundary.debug_observe
+        try:
+            reason=observe.decision(clock);self.last_clock=clock;self.termination.last_clock=clock
+            control=self.actor.get_control()
+            actual={k:getattr(control,k) for k in ('throttle','brake','steer')}
+            if self.boundary._clock()!=clock:raise RuntimeError('OBSERVATION_READBACK_FRAME_CHANGED')
+            observed=actual['throttle']==0. and actual['brake']==1.
+            self.boundary._record(dict(event='DEBUG_BRAKED_OBSERVATION',clock=asdict(clock),actual=actual,full_brake_readback=observed))
+            if not observed:observe.violation('DEBUG_HELD_BRAKE_READBACK_MISMATCH',clock,actual)
+            try:
+                truth,gt=self.boundary._collect(clock)
+                self.boundary._supervise(gt,settling=not self.boundary.preparation.ready)
+            except Exception as exc:observe.violation('DEBUG_OBSERVATION_GEOMETRY_UNAVAILABLE',clock,dict(error=str(exc)))
+            observe.publish(clock,force=bool(reason))
+            if reason:
+                self.termination.request=dict(reason=reason,clock=asdict(clock),first_control_stop=observe.control_fault)
+                return self.termination.complete(brake_confirmed=observed and self.session.phase_contract.confirmation()['status']=='CONFIRMED',error=None if observed else 'HELD_BRAKE_NOT_CONFIRMED')
+            self.session.phase_contract.observe_braked(clock)
+        except Exception as exc:
+            observe.ending=True
+            self._phase_complete(False,'OBSERVATION_TECHNICALLY_UNAVAILABLE:'+str(exc))
         return brake_candidate(clock)
 
     def record(self, clock, command, detail, *, estimate=None, selection=None, ready=False):
@@ -303,6 +422,12 @@ class ProposalLoop:
         if self.boundary:
             if self.session.weather_gate and (ready or (command and command.throttle>0)):
                 self.session.weather_gate.check('BEFORE_FOLLOW_ACTIVE' if self.normal_start is None else 'BEFORE_NORMAL_COMMAND')
+            if self.session.local_restart and ready:self.boundary.local_permission=self.lease.local_permission
+            if self.session.driving and ready:self.boundary.driving_observation=self.lease.driving_observation
+            if self.session.signal_plan is not None and ready:self.boundary.signal_input=self.lease.signal_input
+            if self.session.endpoint and self.session.prepared_route.config.get('f01') and ready:
+                self.boundary.pedestrian_input=self.lease.front.conflict_packet
+                self.boundary.clearance_input=getattr(self.lease,'clearance_input',None)
             application=self.boundary.step(command,estimate,selection,clock,detail,ready=ready,
                 **({'conflicts':self.lease.front.conflict_packet} if ready and self.session.moving_crossing else {}))
         row={'session_id':self.session.session_id,'ego_id':self.actor.id,
@@ -323,6 +448,8 @@ class ProposalLoop:
             snapshot=self.session.current_world().get_snapshot()
             clock=SimulationClock(snapshot.timestamp.elapsed_seconds,snapshot.frame)
             if snapshot.find(self.actor.id) is None:raise RuntimeError('EGO_ABSENT_FROM_SNAPSHOT')
+            observe=getattr(self.boundary,'debug_observe',None)
+            if observe and observe.hold and not observe.ending:return self._observe_hold(clock)
             if self.termination:
                 if self.termination.request is not None:return self._finish_stop(clock)
                 phase=self.session.phase_contract
@@ -330,6 +457,7 @@ class ProposalLoop:
                     return self._begin_stop('SAFETY_ABORT:'+phase.guard.reason,clock)
                 pending=self.boundary.pending_control
                 if pending and pending['clock']!=asdict(clock):self.boundary.confirm_previous(clock)
+                if observe:observe.publish(clock)
                 reason=self.termination.decision(clock,normal_stop=self.boundary.normal_stop_candidate())
                 if reason:return self._begin_stop(reason,clock)
             if self.session.weather_gate and (self.session.weather_gate.applied or self.lease is not None):
@@ -365,7 +493,7 @@ class ProposalLoop:
                 if self.session.phase_enabled and phase.stage!='STARTUP':
                     raise RuntimeError('PHASE_READINESS_NOT_READY')
                 return self.record(clock,brake_candidate(clock),{'state':decision.state,'sensors':sensor_detail})
-            if self.session.moving_crossing:
+            if self.session.moving_crossing and not self.session.driving:
                 from ..scenario_continuity import validate_stop_inputs
                 validate_stop_inputs(self.lease.front.conflict_packet,selection,clock,
                     binding=phase.binding,estimate=estimate)
@@ -374,13 +502,15 @@ class ProposalLoop:
                 # the first remote request. SR ticks once and confirms brake
                 # before PREPARE reads the next, fresh sensor frame.
                 live=sensor_detail.get('live_inference',{})
-                lead_not_ready=(not self.session.moving_crossing and (lead_input_error(selection,clock)
+                lead_not_ready=(not self.session.endpoint and not self.session.moving_crossing and (lead_input_error(selection,clock)
                     or selection is None or not selection.observation.exists))
                 if (lead_not_ready or live.get('status')!='SUCCESS' or
                         live.get('frame')!=clock.frame or live.get('timestamp_s')!=clock.timestamp_s):
                     raise RuntimeError('PHASE_INITIAL_SENSOR_OR_LEAD_NOT_READY')
+                if self.session.intersection and not self.session.driving and self.session.moving_start(clock) is not True:
+                    return self.record(clock,brake_candidate(clock),{'state':'INTERSECTION_WAIT_GREEN','sensors':sensor_detail},estimate=estimate)
                 phase.check_live();phase.startup_ready();self.phase_ready_clock=clock
-                if self.session.moving_crossing:self.session.moving_start(clock)
+                if self.session.moving_crossing and not self.session.intersection:self.session.moving_start(clock)
                 return self.record(clock,brake_candidate(clock),
                     {'state':'PHASE_BOOTSTRAP_READY','sensors':sensor_detail,'ego_estimate':asdict(estimate)},
                     estimate=estimate,selection=selection)
@@ -403,26 +533,47 @@ class ProposalLoop:
                 elif clock.timestamp_s-self.lease.start_clock.timestamp_s>self.session.lead_ready_timeout_s:
                     raise RuntimeError('BRAKE_ONLY_LIVE_INFERENCE_TIMEOUT')
                 return command
-            if self.boundary and not self.session.moving_crossing and self.bridge.state=='CREATED' and selection is not None:
+            if self.boundary and not self.session.endpoint and not self.session.moving_crossing and self.bridge.state=='CREATED' and selection is not None:
                 input_error=lead_input_error(selection,clock)
                 if input_error:raise RuntimeError(input_error)
             # A stopped-lead trial may not accelerate on valid absence. Wait only
             # before the first core step, with full brake and the original ego
             # readiness gate intact. Once started, existing loss handling applies.
-            if self.boundary and not self.session.moving_crossing and self.bridge.state=='CREATED' and (
+            if self.boundary and not self.session.endpoint and not self.session.moving_crossing and self.bridge.state=='CREATED' and (
                     selection is None or not selection.observation.exists):
                 if clock.timestamp_s-self.lease.start_clock.timestamp_s > self.session.lead_ready_timeout_s:
                     raise RuntimeError('LEAD_PREPARATION_TIMEOUT')
                 return self.record(clock,brake_candidate(clock),
                     {'state':'WAITING_FOR_FIRST_LEAD','sensors':sensor_detail},estimate=estimate)
+            if self.session.moving_lead and (lead_input_error(selection,clock) or selection is None or not selection.observation.exists):
+                raise RuntimeError('READINESS_LOST_AFTER_START')
             if self.bridge.state=='CREATED':self.bridge.start()
-            if self.session.conflict_stop:
+            if self.session.endpoint:
+                from ..scenario_pedestrian import with_lead
+                if selection is not None and not with_lead(self.session.prepared_route):raise ValueError('ENDPOINT_SENSOR_SCOPE_MISMATCH')
+                command,detail=self.bridge.observe(estimate,selection,clock,endpoint=self.session.prepared_route.binding,
+                    **({'pedestrian':self.lease.front.conflict_packet} if self.session.prepared_route.config.get('f01') else {}),
+                    **({'clearance':self.lease.clearance_input} if getattr(self.lease,'resume20',False) else {}),
+                    **({'turns':self.session.turn_plan.binding} if self.session.turn_plan is not None else {}),
+                    **({'signals':self.lease.signal_input} if self.session.signal_plan is not None else {}))
+            elif self.session.driving:
+                observation=self.lease.driving_observation
+                if observation is None:raise RuntimeError('DRIVING_OBSERVATION_MISSING')
+                # The existing lead codec accepts only a positively selected
+                # on-route lead. None here stays unknown, never fabricated CLEAR.
+                if selection is not None and not selection.observation.exists:selection=None
+                command,detail=self.bridge.observe(estimate,selection,clock,driving=observation)
+                if self.cruise_release.observe(estimate,clock,observation):
+                    if self.session.moving_start(clock) is not True:raise RuntimeError('DRIVING_NPC_ACTION_NOT_RELEASED')
+            elif self.session.conflict_stop:
                 packet=self.lease.front.conflict_packet
                 if packet is None:raise RuntimeError('CONFLICT_EVIDENCE_MISSING')
-                command,detail=self.bridge.observe(estimate,selection,clock,conflicts=packet)
-            else:command,detail=self.bridge.observe(estimate,selection,clock)
+                command,detail=self.bridge.observe(estimate,selection,clock,conflicts=packet,
+                    **({'local':self.lease.local_permission} if self.session.local_restart else {}))
+            else:command,detail=self.bridge.observe(estimate,selection,clock,
+                **({'signals':self.lease.signal_input} if self.session.signal_plan is not None else {}))
             detail.update(sensors=sensor_detail,ego_estimate=asdict(estimate))
-            expected_observation='VALID_CONFLICT_STOP' if self.session.moving_crossing else 'VALID_LEAD'
+            expected_observation='VALID_ENDPOINT' if self.session.endpoint else 'VALID_DRIVING' if self.session.driving else 'VALID_CONFLICT_STOP' if self.session.moving_crossing else 'VALID_LEAD'
             if self.session.backend == 'direct':
                 ready=(detail.get('observation_status')=='VALID_LEAD'
                        and self.bridge.follow.world is not None and not self.bridge.follow.abort_reason)
@@ -434,6 +585,8 @@ class ProposalLoop:
             if ready and self.normal_start is None:
                 self.normal_start=clock
                 if self.termination:self.termination.activate(clock)
+                if self.session.moving_lead and self.session.moving_start(clock) is not True:
+                    raise RuntimeError('MOVING_LEAD_SR_ACTION_NOT_RELEASED')
             if detail['state']=='ABORTED':raise RuntimeError(detail['reason'])
             return command
         except BaseException as exc:
@@ -456,6 +609,7 @@ class ProposalLoop:
         if self.closed:return self.cleanup
         self.closed=True
         phase=self.session.phase_contract
+        if getattr(self.boundary,'debug_observe',None):self.boundary.debug_observe.ending=True
         if phase:
             # No confirmation tick from cleanup. Close the verdict first, keeping
             # native in-flight/NOT_CLOSED separate from sensor/worker teardown.
@@ -487,7 +641,8 @@ class ProposalLoop:
             try:remote_cleanup=self.bridge.close(reason)
             except Exception as exc:remote_cleanup={'errors':[str(exc)]}
         try:
-            cleanup=self.lease.close() if self.lease else {'errors':[],'status':'NOT_CREATED_BEFORE_PHYSICS_READY'}
+            cleanup=self.lease.close() if self.lease else {'errors':[],
+                'status':'NO_COMPLETED_SENSOR_LEASE; CHECK_DEFERRED_CONSTRUCTOR_RESOURCES'}
         except Exception as exc:cleanup={'errors':[str(exc)]}
         self.cleanup={'reason':reason,'sensors':cleanup,
                       'core':remote_cleanup if self.session.backend == 'offline_remote' else self.bridge.close(reason),
@@ -503,6 +658,12 @@ class ProposalLoop:
             try:(self.session.output/'phase-events.json').write_text(json.dumps(dict(events=phase.events,startup=phase.startup_metrics,first_response=phase.first_response),indent=2),encoding='utf8')
             except Exception as exc:self.cleanup['phase_errors'].append('PHASE_EVIDENCE:'+str(exc))
             self.cleanup['native_progress']=('NOT_VERIFIED' if phase.inflight or phase.apply_inflight else 'NO_CALL_IN_FLIGHT')
+        if self.session.endpoint and self.termination.result is not None:
+            failed=(cleanup.get('errors') or (remote_cleanup or {}).get('errors') or
+                    (boundary_cleanup or {}).get('errors') or self.cleanup.get('phase_errors') or
+                    any(item.get('errors') for item in self.cleanup.get('deferred_detector_cleanup',[])) or
+                    self.cleanup.get('native_progress')!='NO_CALL_IN_FLIGHT')
+            if failed:self.termination.complete(brake_confirmed=False,error='ENDPOINT_OWNED_CLEANUP_FAILED')
         try:
             (self.session.output/'cleanup.json').write_text(json.dumps(self.cleanup,indent=2),encoding='utf8')
         finally:

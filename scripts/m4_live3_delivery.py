@@ -51,7 +51,7 @@ def validate_bash(data):
 def deliver_helpers(template_dir, bash_source, destination, old_run, new_run, *, profile=PROFILE):
     """Simple copies are bytes; only three explicit generated files use UTF8/LF."""
     source, destination = Path(template_dir), Path(destination)
-    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
+    if profile not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1','remote_straight_moving_lead_v1'):
         raise ValueError('DELIVERY_PROFILE_INVALID')
     if not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', new_run) or new_run == old_run:
         raise ValueError('NEW_RUN_REQUIRED')
@@ -71,14 +71,34 @@ def deliver_helpers(template_dir, bash_source, destination, old_run, new_run, *,
                 if old_run not in text:
                     raise ValueError('TEMPLATE_RUN_BINDING_MISSING')
                 text = text.replace(old_run, new_run).replace(old_approval, new_approval)
+                if name=='invoke-admin.ps1':
+                    marker="'scripts/prepare_m4_diagnostics.ps1'"
+                    if text.count(marker)!=2:raise ValueError('DELIVERY_ADMIN_LOGGING_MARKER')
+                    text=text.replace(marker,"'scripts/invoke_m4_diagnostics_logged.ps1'")
+                if name=='run-once.ps1' and profile=='intersection_driving_v1':
+                    marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                    if text.count(marker)!=1:raise ValueError('DELIVERY_DRIVING_SCOPE_MARKER')
+                    text=text.replace(marker,"DrivingBudget=1;Mode='INTERSECTION_DRIVING'")
+                if name=='run-once.ps1' and profile=='remote_straight_moving_lead_v1':
+                    marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                    if text.count(marker)!=1:raise ValueError('DELIVERY_MOVING_LEAD_SCOPE_MARKER')
+                    text=text.replace(marker,"DrivingBudget=1;Mode='REMOTE_MOVING_LEAD_LIMITED'")
                 if name=='run-once.ps1' and profile=='remote_follow_limited_v1':
                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
                     if text.count(marker)!=1:raise ValueError('DELIVERY_EXECUTION_SCOPE_MARKER')
                     text=text.replace(marker,"DrivingBudget=1;Mode='REMOTE_FOLLOW_LIMITED'")
-                if name=='run-once.ps1' and profile in ('conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
+                if name=='run-once.ps1' and profile in ('remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1'):
+                    marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                    if text.count(marker)!=1:raise ValueError('DELIVERY_ENDPOINT_SCOPE_MARKER')
+                    text=text.replace(marker,"DrivingBudget=1;Mode='REMOTE_PREPARED_ENDPOINT'")
+                if name=='run-once.ps1' and profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1'):
+                    marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
+                    if text.count(marker)!=1:raise ValueError('DELIVERY_MODE_MARKER')
+                    text=text.replace(marker,"DrivingBudget=1;Mode='"+("INTERSECTION_LOCAL_DEPTH_RESTART" if profile=="intersection_local_depth_restart_v1" else "INTERSECTION_EGO_APPROACH_YIELD")+"'")
+                if name=='run-once.ps1' and profile in ('conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1'):
                     marker="DrivingBudget=0;Mode='PHASE_BRAKE_ONLY'"
                     if text.count(marker)!=1:raise ValueError('DELIVERY_EXECUTION_SCOPE_MARKER')
-                    text=text.replace(marker,"DrivingBudget=0;Mode='"+("MOVING_CROSSING_STOP" if profile=="moving_crossing_stop_v1" else "CONFLICT_STOP_DIAGNOSTIC")+"'")
+                    text=text.replace(marker,"DrivingBudget=0;Mode='"+("INTERSECTION_CROSSING_STOP" if profile=="intersection_crossing_stop_v1" else "MOVING_CROSSING_STOP" if profile=="moving_crossing_stop_v1" else "CONFLICT_STOP_DIAGNOSTIC")+"'")
             else:
                 anchor = "try:\n    from autonomy.adapters.scenario_live3_process import environment\n"
                 if text.count(anchor) != 1:
@@ -86,6 +106,10 @@ def deliver_helpers(template_dir, bash_source, destination, old_run, new_run, *,
                 text = text.replace(anchor, "try:\n    from m4_live3_delivery import verify_delivery\n"
                                     "    out['delivery_readback']=verify_delivery(Path(__file__).parent)\n"
                                     "    from autonomy.adapters.scenario_live3_process import environment\n")
+                if profile in ('intersection_local_depth_restart_v1','intersection_driving_v1','remote_pedestrian_resume20_v1'):
+                    marker="    out['live_environment']=environment(root,out['role'])\n"
+                    if text.count(marker)!=1:raise ValueError('DEPTH_PEER_IMPORT_ANCHOR')
+                    text=text.replace(marker,marker+"    if out['role']=='peer':\n        import numpy\n        from autonomy.adapters.restart_depth import DepthCorridor\n        out['depth_dependency']={'numpy':numpy.__version__,'path':numpy.__file__}\n")
             data, mode = text.encode('utf-8'), 'UTF8_NO_BOM_LF_GENERATED'
         staged.append((name, path, raw, data, mode))
     # Validate everything before writing any output; never replace an old helper.
@@ -137,7 +161,7 @@ def verify_delivery(folder):
     run = approval.get('run_id', '')
     if (not re.fullmatch(r'm4sr-live3-[0-9a-f]{32}', run) or manifest['run_id'] != run or
             approval.get('session_id') != run or approval.get('approval_id') != run.replace('m4sr-', 'm4-') or
-            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')):
+            approval.get('execution_authorized') is not True or approval.get('phase_brake_profile') not in (PROFILE,'phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1','remote_straight_moving_lead_v1')):
         raise ValueError('DELIVERY_APPROVAL_BINDING')
     expected_generator = approval['source_manifest'].get('scripts/m4_live3_delivery.py')
     if manifest['generator_sha256'] != expected_generator or digest(Path(__file__).read_bytes()) != expected_generator:

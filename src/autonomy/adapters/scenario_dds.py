@@ -327,7 +327,7 @@ class ScenarioDdsPeer:
 Actual peer is deliberately rejected by ScenarioSession in this phase. Owned
 process hooks are supplied by the future approved test supervisor.
 """
-    def __init__(self, binding, io, worker, *, time_contract='legacy'):
+    def __init__(self, binding, io, worker, *, time_contract='legacy', signal_plan=None, turn_plan=None, moving_lead_plan=None):
         if io.role!='peer' or io.binding!=binding or worker.session_id!=binding.session_id:
             raise ValueError('DDS_PEER_BINDING_MISMATCH')
         self.binding,self.io,self.worker=binding,io,worker
@@ -347,6 +347,43 @@ process hooks are supplied by the future approved test supervisor.
         self.tracker=RequestTracker(binding,monotonic=self.guard.monotonic,consume_guard=self.guard)
         self.ready=False;self.closed=False;self.serial=0;self.busy=Lock()
         self.roundtrips=[]
+        self.moving_lead_plan=moving_lead_plan
+        self.moving_lead_hold=None
+        if moving_lead_plan is not None:
+            from ..scenario_moving_lead import MovingLeadPlan,MovingLeadHold
+            if (type(moving_lead_plan) is not MovingLeadPlan or turn_plan is not None
+                    or moving_lead_plan.signal_plan is not signal_plan):
+                raise ValueError('MOVING_LEAD_PEER_SCOPE')
+            from ..scenario_moving_lead import require_authority
+            require_authority(moving_lead_plan,self.guard,binding,'peer')
+            self.moving_lead_hold=MovingLeadHold()
+        self.signal_plan=signal_plan
+        self.turn_plan=turn_plan
+        if turn_plan is not None:
+            from ..scenario_turns import PreparedTurnPlan,PreparedMapRoute
+            from ..scenario_integrated import selected,require_guard
+            if type(turn_plan) not in (PreparedTurnPlan,PreparedMapRoute) or turn_plan.signal_plan is not signal_plan:
+                raise ValueError('TURN_PEER_PLAN_SCOPE')
+            if selected(turn_plan.prepared):require_guard(turn_plan,self.guard,binding,'peer')
+            elif (not self.offline_only or turn_plan.prepared.binding.config_sha256!=binding.core_config_sha256
+                    or any(getattr(self.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))):
+                raise ValueError('TURN_OFFLINE_PEER_SCOPE')
+            turn_plan.verify_integrity()
+        self.signal_verifier=None
+        if signal_plan is not None:
+            from ..scenario_signal import RemoteRouteSignals
+            authority=getattr(self.guard,'phase_live_authority',None)
+            if authority is not None:
+                from .scenario_live3_authority import require
+                from ..scenario_signal_trial import PROFILE,signal_plan as expected_plan,load
+                require(authority,binding,'peer')
+                if (authority.approval['phase_brake_profile']!=PROFILE or self.guard.phase_test_authority is not None
+                        or binding.core_config_sha256!=load(authority.root).binding.config_sha256
+                        or signal_plan.sha256!=expected_plan(authority.root,binding.session_id).sha256):
+                    raise ValueError('SIGNAL_LIVE_PEER_BINDING')
+            elif not self.offline_only or self.guard.phase_test_authority is not None:
+                raise ValueError('SIGNAL_ACTUAL_NOT_ENABLED')
+            self.signal_verifier=RemoteRouteSignals(signal_plan)
 
     @property
     def state(self):
@@ -376,7 +413,7 @@ process hooks are supplied by the future approved test supervisor.
         try:self.guard.check();self.worker.check();return self.tracker.poll()
         except Exception as exc:self.abort(str(exc));raise
 
-    def observe(self, estimate, selection, clock, *, conflicts=None):
+    def observe(self, estimate, selection, clock, *, conflicts=None, local=None, driving=None, endpoint=None, signals=None, turns=None,pedestrian=None,clearance=None):
         if not self.busy.acquire(blocking=False):
             self.guard.abort('PEER_REENTRANT');raise RuntimeError('PEER_REENTRANT')
         self.ready=False
@@ -386,10 +423,58 @@ process hooks are supplied by the future approved test supervisor.
             self.serial+=1
             if self.phase_contract:self.phase_contract.begin_request('request-'+str(self.serial),clock)
             request=ScenarioRequest(self.binding,'request-'+str(self.serial),clock,estimate,selection)
+            if endpoint is not None:
+                from ..ros2_contract import ScenarioEndpointRequest
+                if conflicts is not None or local is not None or driving is not None:raise ValueError('ENDPOINT_REQUEST_SCOPE')
+                request=ScenarioEndpointRequest(self.binding,request.request_id,clock,estimate,selection,endpoint)
+            if driving is not None:
+                from ..ros2_contract import ScenarioDrivingRequest
+                if conflicts is not None or local is not None:raise ValueError('DRIVING_REQUEST_SCOPE')
+                request=ScenarioDrivingRequest(self.binding,request.request_id,clock,estimate,selection,driving)
             if conflicts is not None:
                 from ..ros2_contract import with_conflicts
-                request=with_conflicts(request,conflicts)
+                request=with_conflicts(request,conflicts,local=local,approach=getattr(self.guard,'phase_live_authority',None) is not None and
+                    self.guard.phase_live_authority.approval['phase_brake_profile']=='intersection_ego_approach_yield_v1')
+            if self.moving_lead_hold is not None:
+                if any(v is not None for v in (endpoint,conflicts,local,driving,turns)):
+                    raise ValueError('MOVING_LEAD_REQUEST_SCOPE')
+                self.moving_lead_hold.bind(estimate,selection,clock)
+            if (self.signal_verifier is None)!=(signals is None):raise ValueError('SIGNAL_PEER_OPT_IN')
+            if signals is not None:
+                from ..ros2_contract import ScenarioSignalRequest
+                from ..scenario_signal import validate_input
+                if conflicts is not None or local is not None or driving is not None:raise ValueError('SIGNAL_REQUEST_SCOPE')
+                validate_input(signals,clock)
+                if signals.plan_sha256!=self.signal_plan.sha256:raise ValueError('SIGNAL_PEER_PLAN_MISMATCH')
+                request=ScenarioSignalRequest(self.binding,request.request_id,clock,estimate,selection,endpoint,signals)
+                self.signal_verifier.observe(estimate.ego,signals.measurement,clock)
+            if (self.turn_plan is None)!=(turns is None):raise ValueError('TURN_PEER_OPT_IN')
+            if turns is not None:
+                from ..ros2_contract import ScenarioTurnRequest
+                from ..scenario_pedestrian import with_lead
+                if turns!=self.turn_plan.binding or endpoint!=self.turn_plan.prepared.binding or (selection is not None and not with_lead(self.turn_plan.prepared)):
+                    raise ValueError('TURN_PEER_PLAN_MISMATCH')
+                self.turn_plan.proof(estimate.ego,clock)
+                request=ScenarioTurnRequest(self.binding,request.request_id,clock,estimate,None,endpoint,signals,turns)
             self.io.record('request_created',request_id=request.request_id,frame=clock.frame)
+            if pedestrian is not None:
+                from ..ros2_contract import ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioTurnRequest
+                from ..scenario_pedestrian import with_lead
+                from ..ros2_contract import ScenarioEndpointRequest,ScenarioPedestrianEndpointRequest
+                from ..pedestrian_resume import PROFILE as RP
+                from ..scenario_integrated import selected
+                if self.turn_plan is not None and selected(self.turn_plan.prepared):
+                    from ..ros2_contract import ScenarioIntegratedRequest
+                    request=ScenarioIntegratedRequest(request.binding,request.request_id,clock,estimate,selection,endpoint,pedestrian,clearance,signals,turns)
+                elif type(request) is ScenarioEndpointRequest and request.endpoint.profile==RP:
+                    from ..ros2_contract import ScenarioPedestrianResumeRequest
+                    request=ScenarioPedestrianResumeRequest(request.binding,request.request_id,clock,estimate,selection,endpoint,pedestrian,clearance)
+                elif type(request) is ScenarioEndpointRequest and request.endpoint.profile=='remote_pedestrian_stop_live5_v1':
+                    request=ScenarioPedestrianEndpointRequest(request.binding,request.request_id,clock,estimate,selection,endpoint,pedestrian)
+                else:
+                    if type(request) is not ScenarioTurnRequest:raise ValueError('F01_PEER_SCOPE')
+                    cls=ScenarioPedestrianLeadRequest if with_lead(self.turn_plan.prepared) else ScenarioPedestrianRequest
+                    request=cls(request.binding,request.request_id,clock,estimate,selection,endpoint,signals,turns,pedestrian)
             wire=self.tracker.submit(request)
             # Include codec/queue time, not only time after publication begins.
             started=self.tracker.sent_wall
@@ -406,6 +491,16 @@ process hooks are supplied by the future approved test supervisor.
                     wire,received=incoming
                     self.io.record('validation_start',request_id=request.request_id)
                     self.tracker.receive(wire)
+                    if self.moving_lead_hold is not None and self.moving_lead_hold.holding:
+                        reply=self.tracker.reply
+                        if reply.detail['target']['speed_mps']!=0 or reply.command.throttle!=0:
+                            raise ValueError('MOVING_LEAD_HOLD_REPLY')
+                    if self.turn_plan is not None:
+                        self.turn_plan.check_reply(self.tracker.reply.detail,self.tracker.reply.command,estimate.ego,clock)
+                    if self.signal_verifier is not None:
+                        from ..ros2_contract import _scenario_plain
+                        if self.tracker.reply.detail['route_signal']!=_scenario_plain(self.signal_verifier.detail):
+                            raise ValueError('SIGNAL_REMOTE_STATE_MISMATCH')
                     if self.io.take() is not None:raise RuntimeError('DUPLICATE_REPLY')
                     self.poll();reply=self.tracker.consume();self.guard.check()
                     self.io.record('consumed',request_id=reply.request_id)
@@ -440,6 +535,12 @@ process hooks are supplied by the future approved test supervisor.
 class ScenarioDdsCore:
     """One endpoint and one core owner; computation is outside ROS callbacks."""
     def __init__(self, binding, core, io, *, time_contract='legacy'):
+        from ..scenario_integrated import selected,require_guard
+        if selected(getattr(core,'prepared_route',None)):
+            require_guard(core.turn_plan,io.guard,binding,'core')
+        elif getattr(core,'turn_plan',None) is not None and (not io.offline_only or
+                any(getattr(io.guard,k,None) is not None for k in ('phase_live_authority','phase_test_authority'))):
+            raise ValueError('TURN_ACTUAL_NOT_ENABLED')
         if io.role!='core' or io.binding!=binding:raise ValueError('DDS_CORE_BINDING_MISMATCH')
         if time_contract not in ('legacy','sr_step_bound_v1') or time_contract!=getattr(io.guard,'time_contract','legacy'):
             raise ValueError('EXPLICIT_TIME_CONTRACT_MISMATCH')

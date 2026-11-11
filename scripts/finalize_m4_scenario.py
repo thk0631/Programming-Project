@@ -23,7 +23,8 @@ def main():
     with (folder/'final-result.json').open('x',encoding='utf8') as stream:
         json.dump(result,stream,indent=2,allow_nan=False)
     print(json.dumps(result,indent=2))
-    return 0 if result['status']=='PASS' else 1
+    # A completed debug observation is not a formal functional PASS.
+    return 0 if result['status'] in ('PASS','DEBUG_OBSERVATION_COMPLETED','DEBUG_COMPLETED_WITH_VIOLATIONS') else 1
 
 
 if __name__=='__main__':raise SystemExit(main())

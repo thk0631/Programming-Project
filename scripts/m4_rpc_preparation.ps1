@@ -18,7 +18,7 @@ function Invoke-M4ReadOnlyRpcChild([string]$RunId,[string]$Root) {
  $info.CreateNoWindow=$true;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
  # GNU timeout owns this one read-only child; it never targets any other session.
  $argv=@('-d','Ubuntu-22.04','--exec','/usr/bin/timeout','--signal=TERM','--kill-after=2s','12s',
- '/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python','-u','-B',$wslPath,'--run-id',$RunId,'--host','172.29.80.1','--port','2000')
+ '/home/USER/.venvs/m4-scenario-runner-0916/bin/python','-u','-B',$wslPath,'--run-id',$RunId,'--host','172.29.80.1','--port','2000')
  foreach($arg in $argv){$info.ArgumentList.Add($arg)}
  $p=[Diagnostics.Process]::new();$p.StartInfo=$info
  if(-not $p.Start()){throw 'RPC_CHILD_START_FAILED'}

@@ -27,6 +27,7 @@ class Sensor:
     def __init__(self,sid,bp,parent):
         self.id,self.type_id,self.parent=sid,bp.name,parent
         self.attributes=dict(bp.attributes);self.is_alive=True;self.stopped=False
+    def get_world(self):return self.parent.get_world()
     def listen(self,callback):self.callback=callback
     def stop(self):self.stopped=True
     def destroy(self):self.is_alive=False;return True

@@ -1,0 +1,23 @@
+{
+  "schema": "town02_integrated_demo_candidate_v1",
+  "default_enabled": false,
+  "actual_enabled": false,
+  "status": "GEOMETRY_CANDIDATE_NOT_EXECUTION_AUTHORITY",
+  "map": "Town02",
+  "map_file": "results/analysis/2026-10-12-m4-system-integration/resume-82/package/_references/Town02.xodr",
+  "signal_stop_evidence": "results/m4/m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa/endpoint-map-before-actors.json",
+  "signal_stop_evidence_sha256": "11e7231b29ce847bb312e2942ec10214a39a1fa955336774fabc8880a7c6870e",
+  "start": [4, -1, 5.0],
+  "goal": [19, -1, 83.0],
+  "corridor": [[4, -1, -1], [232, -1, 188], [8, 1, -1], [92, 1, 76], [7, 1, -1], [351, 1, 349], [19, -1, -1]],
+  "target_kmh": 20.0,
+  "caution_kmh": 25.0,
+  "pedestrian_policy": "pedestrian_one_shot_yield_v1",
+  "pedestrian_crossing": [19, -1, 47.0],
+  "pedestrian_lateral_start_m": -3.5,
+  "pedestrian_lateral_end_m": 8.0,
+  "lead_candidate_road_lane": [7, 1],
+  "required_features": ["P1A", "P1B", "P1C", "P1D_LEFT", "P1D_RIGHT", "P1E", "F01"],
+  "requires_new_combined_controller_contract": true,
+  "no_automatic_actual_execution": true
+}

@@ -11,6 +11,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 CONFIG='config/scenarios/m4_moving_crossing.json'
+TARGET_CONTROLLER='srunner.scenariomanager.actorcontrols.vehicle_longitudinal_control'
 
 
 def load(root):
@@ -33,7 +34,20 @@ def configure_xosc(tree,root):
     pose=private.find('.//WorldPosition')
     for key,field in (('x','carla_x_m'),('y','carla_y_m'),('h','carla_yaw_rad')):pose.set(key,str(c[field]))
     if private.find('.//AbsoluteTargetSpeed').get('value')!='0':raise ValueError('TARGET_MUST_START_STOPPED')
+    # Default NpcVehicleControl creates a road-following LocalPlanner, which is
+    # not this perpendicular, straight crossing. SR owns this explicit official
+    # longitudinal controller; project perception/control never drives target.
+    if private.find('.//ControllerAction') is not None:raise ValueError('DUPLICATE_TARGET_CONTROLLER')
+    controller_action=ET.SubElement(ET.SubElement(private,'PrivateAction'),'ControllerAction')
+    controller=ET.SubElement(ET.SubElement(controller_action,'AssignControllerAction'),
+                             'Controller',name='CrossingStraightControl')
+    ET.SubElement(ET.SubElement(controller,'Properties'),'Property',name='module',value=TARGET_CONTROLLER)
+    overrides=ET.SubElement(controller_action,'OverrideControllerValueAction')
+    for name,field in (('Throttle','value'),('Brake','value'),('Clutch','value'),
+                       ('ParkingBrake','value'),('SteeringWheel','value'),('Gear','number')):
+        ET.SubElement(overrides,name,**{field:'0','active':'false'})
     event=tree.find('.//Story/Act/ManeuverGroup/Maneuver/Event')
+    event.set('name','CrossingMotion');event.find('Action').set('name','CrossingSpeed1mps')
     action=event.find('.//SpeedAction')
     action.find('SpeedActionDynamics').set('value','10000')
     action.find('SpeedActionTarget/AbsoluteTargetSpeed').set('value',str(c['target_speed_mps']))
@@ -85,7 +99,47 @@ def summary(rows,c):
     distinct={r['frame']:r for r in rows};ordered=[distinct[k] for k in sorted(distinct)]
     displacement=math.dist(ordered[0]['target_xyz_m'][:2],ordered[-1]['target_xyz_m'][:2]) if ordered else 0.
     maximum=max((r['target_speed_mps'] for r in ordered),default=0.)
+    first_motion=next((r for r in ordered if math.dist(ordered[0]['target_xyz_m'][:2],r['target_xyz_m'][:2])
+                       >=c['minimum_evaluation_displacement_m']),None) if ordered else None
     return dict(status='PASS' if len(ordered)>=3 and displacement>=c['minimum_evaluation_displacement_m']
         and maximum>0 and all(not safety_errors(r,c) for r in ordered) else 'NOT_PASSED',
         samples=ordered,displacement_m=displacement,max_target_speed_mps=maximum,
+        first_motion_frame=first_motion['frame'] if first_motion else None,
+        first_motion_timestamp_s=first_motion['timestamp_s'] if first_motion else None,
         role='INDEPENDENT_GT_EVALUATION_NOT_SENSOR_IDENTITY')
+
+
+def record_sr_motion(runner,provider,trees):
+    """Read actual SR tree/controller after its tick; no tick or command writer.
+
+    Only environment/evaluation evidence. Never sent to sensor packets or DDS.
+    """
+    world=runner.world;snapshot=world.get_snapshot()
+    registry=getattr(trees.blackboard.Blackboard(),'ActorsWithController',{})
+    targets=[a for a in runner.manager.other_actors if a.attributes.get('role_name')=='lead']
+    if len(targets)!=1:raise RuntimeError('CROSSING_TARGET_OWNER_NOT_UNIQUE')
+    actor=targets[0];wrapper=registry.get(actor.id);control=getattr(wrapper,'control_instance',None)
+    if control is not None and (type(control).__module__!=TARGET_CONTROLLER
+                              or getattr(control,'_actor',None).id!=actor.id):
+        raise RuntimeError('CROSSING_TARGET_CONTROLLER_OWNER_MISMATCH')
+    nodes=[]
+    for node in runner.manager.scenario_tree.iterate():
+        kind=type(node).__name__
+        if kind in ('CheckParameter','ChangeActorTargetSpeed','UpdateAllActorControls') or 'Crossing' in node.name:
+            target=getattr(node,'_actor',None)
+            nodes.append(dict(name=node.name,kind=kind,status=str(node.status),
+                actor_id=getattr(target,'id',None),parameter=getattr(node,'_parameter_ref',None),
+                target_speed_mps=getattr(node,'_target_speed',None),action_start_s=getattr(node,'_start_time',None)))
+    applied=actor.get_control();state=snapshot.find(actor.id)
+    velocity=state.get_velocity() if state else actor.get_velocity()
+    runner.lifecycle.record('SR_CROSSING_AFTER_TREE','OBSERVED',frame=snapshot.frame,
+        simulation_time_s=snapshot.timestamp.elapsed_seconds,world_id=world.id,actor_id=actor.id,
+        registry_owner=type(wrapper).__name__ if wrapper else None,
+        controller_module=type(control).__module__ if control else None,
+        target_speed_mps=getattr(control,'_target_speed',None),
+        last_speed_action_s=wrapper.get_last_longitudinal_command() if wrapper else None,
+        release_value=provider.get_osc_global_param_value('projectCrossingMove'),nodes=nodes,
+        actual_target_control={k:getattr(applied,k) for k in
+            ('throttle','brake','steer','hand_brake','reverse','manual_gear_shift','gear')},
+        velocity_world_mps=[velocity.x,velocity.y,velocity.z],
+        role='SR_ENVIRONMENT_ACTION_AND_INDEPENDENT_EVALUATION_ONLY')

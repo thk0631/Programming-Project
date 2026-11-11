@@ -59,10 +59,16 @@ class ConflictCore:
     """
     def __init__(self, route, *, features=ConflictFeatures(), crossing_zone=None,
                  pedestrian_zone=None, config=None, half_width_m=1., front_offset_m=2.5,
-                 controller=None):
+                 controller=None, pedestrian_stop_hold=None):
         if not finite(front_offset_m) or front_offset_m<=0:raise ValueError('vehicle front offset')
         self.route=route;self.features=features;self.front_offset_m=front_offset_m
         self.controller=controller if controller is not None else Controller()
+        if pedestrian_stop_hold is not None:
+            from .pedestrian_stop import PedestrianStopHold
+            if (type(pedestrian_stop_hold) is not PedestrianStopHold
+                    or pedestrian_stop_hold.route is not route or features.pedestrian):
+                raise ValueError('PEDESTRIAN_SINGLE_POLICY_OWNER')
+        self.pedestrian_stop_hold=pedestrian_stop_hold
         self.constraints={};self.entries={}
         for name,zone,cls in (('crossing',crossing_zone,CrossingYield),('pedestrian',pedestrian_zone,PedestrianYield)):
             if getattr(features,name):
@@ -70,7 +76,7 @@ class ConflictCore:
                 self.constraints[name]=cls(zone,config,enabled=True)
 
     def step(self, world, *, curve_cap_mps, remaining_m, request_mps=20/3.6,
-             crossing=None, pedestrian=None, dt=.05, ego_origins=()):
+             crossing=None, pedestrian=None, dt=.05, ego_origins=(), pedestrian_packet=None):
         target,caps,binding=constrained_target(world,curve_cap_mps,remaining_m,request_mps)
         decisions={}
         # Existing Route projection is sensor-Ego based, never actor GT.
@@ -82,5 +88,16 @@ class ConflictCore:
             decision=policy.evaluate(target,world.ego,observation,
                 entry-progress-self.front_offset_m,world.stamp.timestamp_s,world.stamp.frame,ego_origins=ego_origins)
             decisions[name]=decision;target=decision.target
+        if self.pedestrian_stop_hold is not None:
+            from .sensor_contract import SimulationClock
+            # Preserve SensorEgoProvider lineage; the packet may be stride2 old.
+            if pedestrian_packet is not None and pedestrian_packet.evidence[1].stamp.frame==world.stamp.frame:
+                if tuple(pedestrian_packet.evidence[1].origins[2:])!=ego_origins:
+                    self.pedestrian_stop_hold.held=True
+                    raise ValueError('PEDESTRIAN_EGO_LINEAGE_MISMATCH')
+            target=self.pedestrian_stop_hold.constrain(target,world.ego,pedestrian_packet,
+                SimulationClock(world.stamp.timestamp_s,world.stamp.frame))
+            decisions['pedestrian_stop']=self.pedestrian_stop_hold.detail
+        elif pedestrian_packet is not None:raise ValueError('PEDESTRIAN_OPT_IN_REQUIRED')
         command=self.controller.step(world.ego,target,dt)
         return target,command,decisions

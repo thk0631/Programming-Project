@@ -10,7 +10,7 @@ from .scenario_ros2_node import _assemble_phase_services
 
 
 def environment(root,role):
-    expected='/usr/bin/python3' if role=='core' else '/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python'
+    expected='/usr/bin/python3' if role=='core' else '/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
     if (sys.platform!='linux' or os.environ.get('WSL_DISTRO_NAME')!='Ubuntu-22.04' or
             sys.executable!=expected or Path.cwd()!=Path(root).resolve() or os.environ.get('ROS_DISTRO')!='humble'):
         raise RuntimeError('LIVE3_PYTHON_CWD_OR_HUMBLE_ENVIRONMENT')
@@ -61,7 +61,7 @@ def assemble_live_child(root,authority,*,worker=None,context=None,_test_api=None
     if role=='peer' and (worker is None or worker.session_id!=binding.session_id):raise ValueError('LIVE3_WORKER_BINDING')
     guard=PhaseGuard(authority.lease.clock,live_authority=authority)
     guard.bind_session_deadline(authority.lease.normal_until)
-    return _assemble_phase_services(root,binding,role,guard,requested_speed_mps=10/3.6,
+    return _assemble_phase_services(root,binding,role,guard,requested_speed_mps=authority.approval['requested_speed_kmh']/3.6,
         worker=worker,context=context,_test_api=_test_api)
 
 
@@ -132,9 +132,26 @@ def process_verified_once(child,checkpoint):
     return child.service.process_once()
 
 
+class StopInput:
+    """Poll the owned Linux stdin pipe; no blocked daemon at interpreter exit."""
+    def __init__(self,fd,*,read=os.read,ready=None):
+        import select
+        self.fd,self.read=fd,read
+        self.ready=ready or (lambda fd:bool(select.select([fd],[],[],0)[0]))
+        self.buffer=b'';self.confirmed=False
+
+    def poll(self):
+        if self.confirmed:return True
+        if not self.ready(self.fd):return False
+        chunk=self.read(self.fd,6)
+        self.buffer+=chunk
+        if self.buffer==b'STOP\n':self.confirmed=True;return True
+        if not chunk or not b'STOP\n'.startswith(self.buffer):raise RuntimeError('STOP_LF_NOT_CONFIRMED')
+        return False
+
+
 def run_core(root,folder,*,clock=time.monotonic,wait=time.sleep):
     """One owned core. stdin LF STOP is local lifecycle, never a ROS callback wait."""
-    from threading import Event,Thread
     root,folder=Path(root).resolve(),Path(folder).resolve();m=read(folder/'manifest.json')
     if not folder.is_relative_to(root/'results/m4'/m['binding']['run_id']):raise ValueError('LIVE3_CORE_FOLDER')
     if Path('/proc/'+str(m['parent_pid'])+'/stat').read_text().split()[21]!=m['parent_start_ticks']:
@@ -146,23 +163,19 @@ def run_core(root,folder,*,clock=time.monotonic,wait=time.sleep):
     lease=Lease.accept(anchor,read(folder/'lease-response.json'),m['nonce'],m['binding']['run_id'],m['approval_sha256'],clock)
     authority=claim_core(root,m,lease,folder,m['parent_pid']);context=child=None;assembly_cleanup=None
     checkpoint=None
-    stop=Event();result=dict(status='FAIL',errors=[],actual='LIVE_CORE',pid=os.getpid(),binding=m['binding'])
-    def read_stop():
-        if sys.stdin.buffer.readline()==b'STOP\n':stop.set()
-        else:stop.set();result['errors'].append('STOP_LF_NOT_CONFIRMED')
-    listener=Thread(target=read_stop,name='live3-core-stop',daemon=True)
+    stop=StopInput(sys.stdin.fileno());result=dict(status='FAIL',errors=[],actual='LIVE_CORE',pid=os.getpid(),binding=m['binding'])
     try:
         context=ContextOwner(root,'core');child=assemble_live_child(root,authority,context=context.context)
         from .scenario_live3_authority import SessionSourceCheckpoint
         checkpoint=SessionSourceCheckpoint(authority,clock=clock)
-        child.io.trace=True;child.service.start();listener.start()
+        child.io.trace=True;child.service.start()
         write_new(folder/'initialized.json',dict(pid=os.getpid(),binding=m['binding'],environment=context.environment))
         def startup_check():
             authority.check()
-            if stop.is_set():raise RuntimeError('LIVE3_STOP_DURING_STARTUP')
+            if stop.poll():raise RuntimeError('LIVE3_STOP_DURING_STARTUP')
         handshake(child,m['nonce'],'core',startup_check)
         write_new(folder/'ready.json',dict(pid=os.getpid(),binding=m['binding'],evidence='DDS_HELLO_READY'))
-        while not stop.is_set():
+        while not stop.poll():
             process_verified_once(child,checkpoint);wait(.001)
         child.guard.check();authority.check();result['status']='PASS'
     except BaseException as exc:
@@ -186,6 +199,6 @@ def run_core(root,folder,*,clock=time.monotonic,wait=time.sleep):
             try:checkpoint.audit()
             except Exception as exc:result['errors'].append('SOURCE_FINAL_AUDIT:'+str(exc))
             result['source_checkpoints']=checkpoint.events
-        result['stop_lf']=stop.is_set();result['status']='PASS' if result['status']=='PASS' and not result['errors'] else 'FAIL'
+        result['stop_lf']=stop.confirmed;result['status']='PASS' if result['status']=='PASS' and not result['errors'] else 'FAIL'
         authority.closed=True;write_new(folder/'result.json',result)
     return 0 if result['status']=='PASS' else 1

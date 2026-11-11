@@ -72,7 +72,7 @@ def main():
     packages=['ros-humble-rclpy','ros-humble-std-msgs','ros-humble-rmw-fastrtps-cpp','ros-humble-fastrtps']
     p=subprocess.run(['dpkg-query','-W','-f=${Package}\t${Version}\n',*packages],capture_output=True,text=True,timeout=10)
     env['packages']=dict(exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr)
-    for name,python in [('system','/usr/bin/python3'),('sr_venv','/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python')]:
+    for name,python in [('system','/usr/bin/python3'),('sr_venv','/home/USER/.venvs/m4-scenario-runner-0916/bin/python')]:
         if not Path(python).is_file():env['interpreters'][name]=dict(status='NOT_FOUND',python=python);continue
         command=[python,'-B',str(ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-33/phase2_probe.py')]
         try:

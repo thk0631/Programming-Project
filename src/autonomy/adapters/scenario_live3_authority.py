@@ -15,7 +15,13 @@ REMOTE_FOLLOW_SCOPE='REMOTE_FOLLOW_LIMITED'
 from ..scenario_conflict import PROFILE as CONFLICT_PROFILE, SCOPE as CONFLICT_SCOPE
 FUNCTIONAL_PROFILES=(FUNCTIONAL_PROFILE,FUNCTIONAL_V2_PROFILE)
 from ..scenario_continuity import PROFILE as MOVING_PROFILE,SCOPE as MOVING_SCOPE
-STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE)
+from ..scenario_intersection import PROFILE as INTERSECTION_PROFILE,SCOPE as INTERSECTION_SCOPE
+from ..scenario_approach import PROFILE as APPROACH_PROFILE,SCOPE as APPROACH_SCOPE,REQUESTED_KMH
+from ..scenario_local_restart import PROFILE as RESTART_PROFILE,SCOPE as RESTART_SCOPE
+from ..scenario_driving import PROFILE as DRIVING_PROFILE,SCOPE as DRIVING_SCOPE
+from ..scenario_endpoint import PROFILE as ENDPOINT_PROFILE,PROFILE_20 as ENDPOINT_PROFILE_20,PROFILES as ENDPOINT_PROFILES,SCOPE as ENDPOINT_SCOPE,LIVE_CYCLES
+from ..scenario_moving_lead import PROFILE as LEAD_PROFILE,SCOPE as LEAD_SCOPE,LIVE_CYCLES as LEAD_CYCLES
+STARTUP_PROFILES=(*FUNCTIONAL_PROFILES,REMOTE_FOLLOW_PROFILE,CONFLICT_PROFILE,MOVING_PROFILE,INTERSECTION_PROFILE,APPROACH_PROFILE,RESTART_PROFILE,DRIVING_PROFILE,*ENDPOINT_PROFILES,LEAD_PROFILE)
 LIVE_PROFILES=(PROFILE,*STARTUP_PROFILES)
 LIFETIME={'runtime_wall_s':600,'cleanup_reserve_s':20,'core_close_s':5,'startup_s':8}
 SCOPE={'scope':'PHASE_BRAKE_ONLY','phase_brake_profile':PROFILE,'initial_map_profile':'M4Town02',
@@ -27,7 +33,7 @@ CRITERIA={'approved':True,'initial_gap_min_m':9.5,'initial_gap_max_m':10.5,
     'approach_m':1.,'minimum_safe_gap_m':2.,'final_gap_min_m':2.5,'final_gap_max_m':4.5}
 _SEAL=object()
 
-def scope_for(profile):
+def scope_for(profile,integration=None):
     scope={**SCOPE,'phase_brake_profile':profile}
     if profile==REMOTE_FOLLOW_PROFILE:
         # 18 s / .05 s, including the first admitted frame. No retry or fallback.
@@ -35,7 +41,35 @@ def scope_for(profile):
             max_positive_throttle_applications=361,normal_driving_authorized=True,normal_cycles=361)
     if profile==CONFLICT_PROFILE:scope.update(scope=CONFLICT_SCOPE,normal_cycles=20)
     if profile==MOVING_PROFILE:scope.update(scope=MOVING_SCOPE,normal_cycles=40)
+    if profile==INTERSECTION_PROFILE:scope.update(scope=INTERSECTION_SCOPE,normal_cycles=600)
+    if profile==APPROACH_PROFILE:scope.update(scope=APPROACH_SCOPE,normal_cycles=600,max_driving_attempts=1,
+        max_positive_throttle_applications=600,normal_driving_authorized=True)
+    if profile==RESTART_PROFILE:scope.update(scope=RESTART_SCOPE,normal_cycles=1600,max_driving_attempts=1,
+        max_positive_throttle_applications=1600,normal_driving_authorized=True)
+    if profile==DRIVING_PROFILE:scope.update(scope=DRIVING_SCOPE,normal_cycles=1600,max_driving_attempts=1,
+        max_positive_throttle_applications=1600,normal_driving_authorized=True)
+    if profile in ENDPOINT_PROFILES:scope.update(scope=ENDPOINT_SCOPE,normal_cycles=LIVE_CYCLES,max_driving_attempts=1,
+        max_positive_throttle_applications=LIVE_CYCLES,normal_driving_authorized=True)
+    if profile==LEAD_PROFILE:scope.update(scope=LEAD_SCOPE,normal_cycles=LEAD_CYCLES,max_driving_attempts=1,
+        max_positive_throttle_applications=LEAD_CYCLES,normal_driving_authorized=True)
+    if profile=='remote_route_signal_live10_v1':
+        from ..scenario_signal_trial import PRE_EGO_GATE,PRE_EGO_TICKS,PRE_EGO_S,TOTAL_SIMULATION_S
+        scope.update(pre_ego_signal_gate=PRE_EGO_GATE,pre_ego_max_ticks=PRE_EGO_TICKS,
+                     pre_ego_simulation_s=PRE_EGO_S,total_simulation_s=TOTAL_SIMULATION_S)
+    if profile=='remote_pedestrian_stop_live5_v1':scope['speed_limit_kmh']=5
+    if profile=='remote_pedestrian_resume20_v1':
+        scope.update(traffic_vehicles=1,traffic_walkers=1,monitor_required=False,pedestrian_restart='SENSOR_CONFIRMED',
+            spectator_policy='EGO_FOLLOW_5HZ',speed_caution_kmh=25,depth_sensor_required=True)
+    if integration is not None:
+        from ..scenario_integrated import approval_selected
+        approval_selected(dict(integration=integration,phase_brake_profile=profile))
+        scope.update(integration=integration,normal_cycles=3601,max_positive_throttle_applications=3601,traffic_vehicles=2)
     return scope
+
+def criteria_for(profile):
+    # Endpoint success does not use gap. Retained real stationary actor is a safety veto only.
+    if profile=='remote_pedestrian_resume20_v1':return dict(approved=True,approach_m=1.,minimum_safe_gap_m=2.,initial_gap_min_m=None,initial_gap_max_m=None,final_gap_min_m=None,final_gap_max_m=None)
+    return {**CRITERIA,'initial_gap_min_m':2.,'initial_gap_max_m':1000.} if profile in ENDPOINT_PROFILES else dict(CRITERIA)
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
@@ -65,8 +99,16 @@ def verify_sources(root,manifest):
         if sha(Path(root)/name)!=digest:raise ValueError('LIVE3_SOURCE_CHANGED:'+name)
 
 def validate(approval,root=None):
+    mode=approval.get('normal_cycle_deadline_mode','strict')
+    if mode not in ('strict','diagnostic_only'):raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
+    if mode=='diagnostic_only':
+        from .scenario_observation import selected
+        if approval.get('phase_brake_profile')!='remote_pedestrian_resume20_v1' or not selected(approval):
+            raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
+    from .scenario_observation import selected
+    selected(approval)
     if approval.get('phase_brake_profile') not in LIVE_PROFILES:raise ValueError('LIVE3_EXACT_SCOPE_REQUIRED')
-    scope=scope_for(approval['phase_brake_profile'])
+    scope=scope_for(approval['phase_brake_profile'],approval.get('integration'))
     if any(type(approval.get(k)) is not type(v) or approval.get(k)!=v for k,v in scope.items()):
         raise ValueError('LIVE3_EXACT_SCOPE_REQUIRED')
     token=approval.get('approval_id','').removeprefix('m4-live3-')
@@ -75,8 +117,8 @@ def validate(approval,root=None):
         raise ValueError('LIVE3_FRESH_RUN_SESSION_REQUIRED')
     if (approval.get('execution_authorized') is not True or
             not re.fullmatch('[0-9a-f]{64}',approval.get('instruction_sha256','')) or
-            approval.get('live3_lifetime')!=LIFETIME or approval.get('requested_speed_kmh')!=10 or
-            approval.get('criteria')!=CRITERIA):
+            approval.get('live3_lifetime')!=LIFETIME or approval.get('requested_speed_kmh')!=(4 if approval['phase_brake_profile']=='remote_pedestrian_stop_live5_v1' else 20 if approval['phase_brake_profile'] in (DRIVING_PROFILE,ENDPOINT_PROFILE_20,'remote_pedestrian_resume20_v1') else REQUESTED_KMH if approval['phase_brake_profile'] in (APPROACH_PROFILE,RESTART_PROFILE) else 10) or
+            approval.get('criteria')!=criteria_for(approval['phase_brake_profile'])):
         raise ValueError('LIVE3_EXPLICIT_AUTHORITY_OR_LIFETIME_REQUIRED')
     if root is not None:verify_sources(root,approval.get('source_manifest'))
     return approval
@@ -245,14 +287,29 @@ def finalize_live3(runtime,supervisor):
     terminal=runtime.get('live3_termination') or {};after=supervisor.get('after') or {}
     sensor_worker=runtime.get('worker_cleanup') or {};core=c.get('core') or {}
     counts={'request-1':1,'request-2':1,'request-3':1}
-    moving=runtime.get('scope')==MOVING_SCOPE
-    conflict=runtime.get('scope') in (CONFLICT_SCOPE,MOVING_SCOPE)
-    if conflict:
+    driving=runtime.get('scope')==DRIVING_SCOPE
+    lead=runtime.get('scope')==LEAD_SCOPE
+    endpoint=runtime.get('scope')==ENDPOINT_SCOPE
+    selected_profile=(runtime.get('endpoint',{}).get('route_binding') or {}).get('profile')
+    resume=selected_profile=='remote_pedestrian_resume20_v1'
+    pedestrian=endpoint and selected_profile in ('remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1')
+    restart=runtime.get('scope')==RESTART_SCOPE
+    approach=runtime.get('scope')==APPROACH_SCOPE or restart
+    intersection=runtime.get('scope') in (INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
+    moving=runtime.get('scope') in (MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
+    conflict=runtime.get('scope') in (CONFLICT_SCOPE,MOVING_SCOPE,INTERSECTION_SCOPE,APPROACH_SCOPE,RESTART_SCOPE)
+    if endpoint:
         n=runtime.get('diagnostic_requests',0)
-        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 3<=n<=(40 if moving else 20) else {}
+        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 21<=n<=LIVE_CYCLES else {}
+    elif lead:
+        n=runtime.get('diagnostic_requests',0)
+        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 1<=n<=LEAD_CYCLES else {}
+    elif conflict or driving:
+        n=runtime.get('diagnostic_requests',0)
+        counts={f'request-{i}':1 for i in range(1,n+1)} if type(n) is int and 3<=n<=(1600 if restart or driving else 600 if intersection else 40 if moving else 20) else {}
     checks=dict(runtime_complete=runtime.get('status')=='RUNTIME_COMPLETED_PENDING_EXTERNAL_CLEANUP' and runtime.get('errors')==[],
         diagnostic_only=runtime.get('actual_driving')=='NOT_RUN' and runtime.get('ros2_in_control_path') is True,
-        terminal=terminal.get('status')==('CONFLICT_STOP_COMPLETE' if conflict else 'DIAGNOSTIC_COMPLETE') and terminal.get('brake_confirmed') is True,
+        terminal=terminal.get('status')==('PEDESTRIAN_STOP_HELD' if pedestrian else 'MOVING_LEAD_COMPLETE' if lead else 'ENDPOINT_STOP_CANDIDATE' if endpoint else 'DRIVING_COMPLETE' if driving else 'CONFLICT_STOP_COMPLETE' if conflict else 'DIAGNOSTIC_COMPLETE') and terminal.get('brake_confirmed') is True,
         cycles=bool(counts) and runtime.get('diagnostic_requests')==runtime.get('diagnostic_confirmations')==len(counts),
         step_consume_ack=remote.get('step_counts')==c.get('consumed')==counts and c.get('ack_count')==3*len(counts),
         core_closed=remote.get('status')=='PASS' and remote.get('stop_lf') is True and remote.get('errors')==[] and
@@ -269,7 +326,50 @@ def finalize_live3(runtime,supervisor):
         server_closed=supervisor.get('server_exit_code')==0 and supervisor.get('supervisor_exit_code')==0 and
             supervisor.get('server_identity_matched') is True and supervisor.get('forced_termination') is False,
         supervisor=supervisor.get('errors')==[],resources=after.get('processes')==[] and after.get('ports')==[])
+    if endpoint:
+        del checks['diagnostic_only']
+        proof=runtime.get('endpoint') or {}
+        checks.update(approved_motion_scope=runtime.get('actual_driving')=='EXERCISED' and runtime.get('ros2_in_control_path') is True,
+            endpoint_complete=proof.get('status')=='PASS' and (proof.get('last') or {}).get('complete') is True,
+            pre_drive_brake=proof.get('pre_drive_brake_confirmed') is True,
+            collision_cleanup=proof.get('collision_cleanup') is True,
+            actor_preparation=(runtime.get('actor_preparation') or {}).get('ready') is True,
+            project_sensors_clean=(runtime.get('diagnostic_cleanup') or {}).get('sensors',{}).get('errors')==[])
+        if pedestrian and not resume:
+            del checks['endpoint_complete']
+            trial=runtime.get('pedestrian_trial') or {}
+            checks['f01_risk_stop_hold_loss']=(trial.get('status')=='PASS' and trial.get('complete') is True
+                and all(trial.get(k) is True for k in ('pre_risk_motion','physical_speed_decrease','observation_loss_after_risk','one_second_stop'))
+                and (trial.get('new_risk') or {}).get('pre_motion') is True and trial.get('errors')==[])
+        if resume:
+            trial=runtime.get('pedestrian_trial') or {}
+            checks['f01_sensor_stop_resume_destination']=(trial.get('status')=='F01_RESUME_FUNCTIONAL_OBSERVED' and trial.get('complete') is True
+                and all(trial.get(k) is True for k in ('pre_risk_motion','physical_speed_decrease','one_second_stop','physical_restart','walker_far_side','destination_hold'))
+                and (trial.get('new_risk') or {}).get('pre_motion') is True and trial.get('errors')==[])
+        if (proof.get('route_binding') or {}).get('profile')=='remote_route_signal_live10_v1':
+            checks['red_stop_green2_restart']=(runtime.get('route_signal_trial') or {}).get('sequence_complete') is True
+            from ..scenario_signal_trial import natural_restore_not_needed
+            environment=runtime.get('signal_environment_restore') or {}
+            checks['signal_environment_restored']=(environment.get('status')=='PASS' or natural_restore_not_needed(environment))
+        if (proof.get('route_binding') or {}).get('profile')==ENDPOINT_PROFILE_20:
+            checks['target_20_cruise_hold']=(proof.get('speed_evidence') or {}).get('cruise_hold_pass') is True
+    if lead:
+        del checks['diagnostic_only']
+        proof=runtime.get('moving_lead') or {}
+        checks.update(approved_motion_scope=runtime.get('actual_driving')=='EXERCISED' and runtime.get('ros2_in_control_path') is True,
+            moving_lead_sequence=proof.get('status')=='PASS' and proof.get('complete') is True,
+            pre_drive_brake=proof.get('pre_drive_brake_confirmed') is True,collision_cleanup=proof.get('collision_cleanup') is True,
+            actor_preparation=(runtime.get('actor_preparation') or {}).get('ready') is True,
+            project_sensors_clean=(runtime.get('diagnostic_cleanup') or {}).get('sensors',{}).get('errors')==[])
+    if driving:
+        del checks['diagnostic_only']
+        checks['approved_motion_scope']=runtime.get('actual_driving')=='EXERCISED' and runtime.get('ros2_in_control_path') is True
+        checks['full_driving_sequence']=(runtime.get('driving') or {}).get('status')=='PASS'
+        checks['project_sensors_clean']=(runtime.get('diagnostic_cleanup') or {}).get('sensors',{}).get('errors')==[]
     if conflict:
+        if approach:
+            del checks['diagnostic_only']
+            checks['approved_motion_scope']=runtime.get('actual_driving')=='EXERCISED' and runtime.get('ros2_in_control_path') is True
         rows=list(terminal.get('confirmed_constraints',{}).values())
         risk=[r for r in rows if r.get('status')=='RISK' and r.get('new_measurement') is True and r.get('reused') is False]
         checks['three_new_risk_frames']=len({r['measurement_frame'] for r in risk})>=3
@@ -277,12 +377,30 @@ def finalize_live3(runtime,supervisor):
         checks['all_remote_targets_stop']=len(rows)==len(counts) and all(
             r.get('constrained_target',{}).get('stop_required') is True and
             r.get('constrained_target',{}).get('speed_mps')==0 for r in rows)
+        if approach:
+            del checks['all_remote_targets_stop']
+            checks['ego_moving_risk_stop']=runtime.get('ego_approach',{}).get('status')=='PASS'
+            if restart:checks['limited_restart']=runtime.get('local_restart',{}).get('status')=='PASS'
+            checks['all_risk_targets_stop']=bool(risk) and all(r.get('reason')=='CONFLICT_RISK_STOP' and
+                r.get('constrained_target',{}).get('speed_mps')==0 and r.get('constrained_target',{}).get('stop_required') is True for r in risk)
         if moving:
             from ..scenario_continuity import verified_risk_links
             checks['tentative_links']=len(verified_risk_links(rows))>=2
             checks['actual_target_motion']=runtime.get('crossing_motion',{}).get('status')=='PASS'
         checks['project_sensors_clean']=(runtime.get('diagnostic_cleanup') or {}).get('sensors',{}).get('errors')==[]
+    from .scenario_observation import selected
+    if pedestrian and 'debug_observation' in runtime:
+        observation=runtime['debug_observation']
+        selected(dict(phase_brake_profile=selected_profile,observation_policy=observation['policy']))
+        cleanup_keys=('detector_closed','core_closed','world_restored','actors_removed','runner_closed','server_closed','supervisor','resources','collision_cleanup','project_sensors_clean')
+        cleanup={k:checks[k] for k in cleanup_keys}
+        ended=terminal.get('reason') in ('DEBUG_OBSERVATION_COMPLETE','DEBUG_USER_STOP') and terminal.get('brake_confirmed') is True
+        return dict(run_id=runtime['run_id'],status=('DEBUG_COMPLETED_WITH_VIOLATIONS' if observation.get('violations') or observation.get('control_fault') else 'DEBUG_OBSERVATION_COMPLETED') if ended and all(cleanup.values()) else 'DEBUG_INCOMPLETE',
+            formal_pass=False,m4_complete=False,observation=observation,cleanup_checks=cleanup,
+            f01_functional_evidence=runtime.get('pedestrian_trial'),normal_request_checks={k:checks[k] for k in ('cycles','step_consume_ack')},
+            terminal=terminal,scope='F01_CARLA_DIAGNOSTIC_OBSERVATION_ONLY_NOT_FORMAL_TEST',ros2_in_control_path=True,
+            windows_restore='SEPARATE_READBACK_REQUIRED',wsl_restore='SEPARATE_FINAL_STATE_REQUIRED')
     return dict(run_id=runtime['run_id'],status='PASS' if all(v is True for v in checks.values()) else 'NOT_PASSED',
-        checks=checks,scope=('MOVING_CROSSING_STOP; tentative surface links only, no clearance or M4 completion' if moving else 'CONFLICT_STOP_DIAGNOSTIC; NOT clearance, moving avoidance or M4 completion' if conflict
+        checks=checks,scope=('F01_LOW_SPEED_PEDESTRIAN_STOP_HOLD; no restart or M4 completion' if pedestrian else 'P1E_LOW_SPEED_MOVING_LEAD; NOT 20kmh, signal integration or general Abort validation' if lead else ('P1A_TARGET_20_ENDPOINT; NOT other features or general Abort validation' if (runtime.get('endpoint',{}).get('route_binding') or {}).get('profile')==ENDPOINT_PROFILE_20 else 'P1C_LOW_SPEED_RGB_SIGNAL_ENDPOINT; NOT turns or general Abort validation' if (runtime.get('endpoint',{}).get('route_binding') or {}).get('profile')=='remote_route_signal_live10_v1' else 'P1A_LOW_SPEED_ENDPOINT; NOT 20kmh, other features or general Abort validation') if endpoint else 'R85_ISOLATED_INTERSECTION_DRIVING; not general traffic or 35kmh validation' if driving else 'BOUNDED_EGO_APPROACH_RISK_STOP; no restart, clearance or M4 completion' if approach else 'MOVING_CROSSING_STOP; tentative surface links only, no clearance or M4 completion' if moving else 'CONFLICT_STOP_DIAGNOSTIC; NOT clearance, moving avoidance or M4 completion' if conflict
                             else 'LIVE3_BRAKE_ONLY; NOT FOLLOW or M4 completion'),ros2_in_control_path=True,
         windows_restore='SEPARATE_READBACK_REQUIRED',wsl_restore='SEPARATE_FINAL_STATE_REQUIRED')

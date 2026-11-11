@@ -5,7 +5,7 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $shell=(Get-Process -Id $PID).Path
-$python='/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python'
+$python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
 $peer='172.29.86.81';$hostAddress='172.29.80.1'
 function New-Record([string]$Path,$Value) {
  $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($Value|ConvertTo-Json -Depth 30))
@@ -18,7 +18,21 @@ function Wsl-Path([string]$Path) {
  return '/mnt/'+$Matches[1].ToLowerInvariant()+'/'+$Matches[2].Replace('\','/')
 }
 function Assert-Live3Approval($a) {
- if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
+ if($a.PSObject.Properties.Name -contains 'normal_cycle_deadline_mode'){
+  $mode=$a.normal_cycle_deadline_mode
+  if($mode -isnot [string] -or $mode -cnotin @('strict','diagnostic_only') -or
+     ($mode -ceq 'diagnostic_only' -and ($a.phase_brake_profile -cne 'remote_pedestrian_resume20_v1' -or $a.PSObject.Properties.Name -notcontains 'observation_policy'))){throw 'F01_DEBUG_CYCLE_MODE_SCOPE'}
+ }
+ if($a.phase_brake_profile -ceq 'remote_pedestrian_resume20_v1' -and $a.PSObject.Properties.Name -notcontains 'observation_policy'){throw 'F01_RESUME_REQUIRES_DEBUG_OPT_IN'}
+ if($a.PSObject.Properties.Name -contains 'observation_policy'){
+  $o=$a.observation_policy
+  if($a.phase_brake_profile -cnotin @('remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1') -or @($o.PSObject.Properties).Count -ne 5 -or
+     $o.version -cne 'diagnostic_observe_v1' -or $o.window_s -isnot [double] -or $o.window_s -ne 60. -or
+     $o.preparation_s -isnot [double] -or $o.preparation_s -ne 5. -or
+     $o.violations -cne 'RECORD_CONTINUE' -or $o.user_stop -cne 'debug-stop.json'){throw 'EXACT_F01_OBSERVATION_POLICY_REQUIRED'}
+ }
+
+ if($a.phase_brake_profile -cnotin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1','remote_straight_moving_lead_v1')){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
  $fixed=@{scope='PHASE_BRAKE_ONLY';phase_brake_profile=$a.phase_brake_profile;initial_map_profile='M4Town02';
   max_server_starts=1;max_driving_attempts=0;max_positive_throttle_applications=0;normal_driving_authorized=$false;
   saved_rgb_warmup_iterations=0;same_world_required=$true;weather_gate_required=$true;max_map_loads=0;
@@ -29,6 +43,28 @@ function Assert-Live3Approval($a) {
  }
  if($a.phase_brake_profile -ceq 'conflict_stop_diagnostic_v1'){$fixed.scope='CONFLICT_STOP_DIAGNOSTIC';$fixed.normal_cycles=20}
  if($a.phase_brake_profile -ceq 'moving_crossing_stop_v1'){$fixed.scope='MOVING_CROSSING_STOP';$fixed.normal_cycles=40}
+ if($a.phase_brake_profile -ceq 'intersection_crossing_stop_v1'){$fixed.scope='INTERSECTION_CROSSING_STOP';$fixed.normal_cycles=600}
+ if($a.phase_brake_profile -ceq 'intersection_ego_approach_yield_v1'){$fixed.scope='INTERSECTION_EGO_APPROACH_YIELD';$fixed.normal_cycles=600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=600;$fixed.normal_driving_authorized=$true}
+ if($a.phase_brake_profile -ceq 'intersection_local_depth_restart_v1'){$fixed.scope='INTERSECTION_LOCAL_DEPTH_RESTART';$fixed.normal_cycles=1600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=1600;$fixed.normal_driving_authorized=$true}
+ if($a.phase_brake_profile -ceq 'intersection_driving_v1'){$fixed.scope='INTERSECTION_DRIVING';$fixed.normal_cycles=1600;$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=1600;$fixed.normal_driving_authorized=$true}
+ if($a.phase_brake_profile -ceq 'remote_straight_moving_lead_v1'){
+  $fixed.scope='REMOTE_MOVING_LEAD_LIMITED';$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=601
+  $fixed.normal_driving_authorized=$true;$fixed.normal_cycles=601
+ }
+ $expectedSpeed=if($a.phase_brake_profile -ceq 'remote_pedestrian_stop_live5_v1'){4}elseif($a.phase_brake_profile -cin @('intersection_driving_v1','remote_prepared_endpoint_20kmh_v1','remote_pedestrian_resume20_v1')){20}elseif($a.phase_brake_profile -cin @('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')){2.16}else{10}
+ if($a.phase_brake_profile -cin @('remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1')){
+  $fixed.scope='REMOTE_PREPARED_ENDPOINT';$fixed.max_driving_attempts=1;$fixed.max_positive_throttle_applications=1201
+  $fixed.normal_driving_authorized=$true;$fixed.normal_cycles=1201
+ }
+ if($a.phase_brake_profile -ceq 'remote_route_signal_live10_v1'){
+  $fixed.pre_ego_signal_gate='PRE_EGO_NATURAL_SIGNAL_PHASE_GATE';$fixed.pre_ego_max_ticks=911
+  $fixed.pre_ego_simulation_s=45.55;$fixed.total_simulation_s=120.0
+ }
+ if($a.phase_brake_profile -ceq 'remote_pedestrian_stop_live5_v1'){$fixed.speed_limit_kmh=5}
+ if($a.phase_brake_profile -ceq 'remote_pedestrian_resume20_v1'){
+  $fixed.traffic_vehicles=1;$fixed.traffic_walkers=1;$fixed.monitor_required=$false;$fixed.pedestrian_restart='SENSOR_CONFIRMED'
+  $fixed.spectator_policy='EGO_FOLLOW_5HZ';$fixed.speed_caution_kmh=25;$fixed.depth_sensor_required=$true
+ }
  foreach($k in $fixed.Keys){
   if($a.PSObject.Properties.Name -notcontains $k -or $null -eq $a.$k){throw 'LIVE3_EXACT_SCOPE_REQUIRED'}
   $v=$a.$k;$e=$fixed[$k];$type=if($e -is [int]){$v -is [int] -or $v -is [long]}else{$v.GetType() -eq $e.GetType()}
@@ -37,11 +73,13 @@ function Assert-Live3Approval($a) {
  if($a.approval_id -cnotmatch '^m4-live3-([0-9a-f]{32})$'){throw 'LIVE3_NEW_APPROVAL_REQUIRED'}
  $token=$Matches[1]
  if($a.run_id -cne ('m4sr-live3-'+$token) -or $a.session_id -cne $a.run_id -or
-    $a.instruction_sha256 -cnotmatch '^[0-9a-f]{64}$' -or $a.requested_speed_kmh -ne 10){throw 'LIVE3_RUN_SESSION_BINDING'}
+    $a.instruction_sha256 -cnotmatch '^[0-9a-f]{64}$' -or $a.requested_speed_kmh -ne $expectedSpeed){throw 'LIVE3_RUN_SESSION_BINDING'}
  $times=@{runtime_wall_s=600;cleanup_reserve_s=20;core_close_s=5;startup_s=8}
  if(@($a.live3_lifetime.PSObject.Properties).Count -ne 4){throw 'LIVE3_LIFETIME'}
  foreach($k in $times.Keys){if($a.live3_lifetime.$k -isnot [ValueType] -or $a.live3_lifetime.$k -is [bool] -or $a.live3_lifetime.$k -ne $times[$k]){throw 'LIVE3_LIFETIME'}}
  $criteria=@{approved=$true;initial_gap_min_m=9.5;initial_gap_max_m=10.5;approach_m=1.;minimum_safe_gap_m=2.;final_gap_min_m=2.5;final_gap_max_m=4.5}
+ if($a.phase_brake_profile -cin @('remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1')){$criteria.initial_gap_min_m=2.;$criteria.initial_gap_max_m=1000.}
+ if($a.phase_brake_profile -ceq 'remote_pedestrian_resume20_v1'){$criteria.initial_gap_min_m=$null;$criteria.initial_gap_max_m=$null;$criteria.final_gap_min_m=$null;$criteria.final_gap_max_m=$null}
  if(@($a.criteria.PSObject.Properties).Count -ne $criteria.Count){throw 'LIVE3_FIXED_CRITERIA_REQUIRED'}
  foreach($k in $criteria.Keys){if($a.criteria.$k -ne $criteria[$k]){throw 'LIVE3_FIXED_CRITERIA_REQUIRED'}}
  $paths=@(Get-ChildItem -LiteralPath (Join-Path $root 'src/autonomy') -Recurse -File -Filter '*.py')+
@@ -70,7 +108,7 @@ function Read-Approval {
  param([switch]$BeforeDiagnostics)
  if(-not $ApprovalPath){throw 'APPROVAL_PATH_REQUIRED'}
  $a=Get-Content -LiteralPath $ApprovalPath -Raw|ConvertFrom-Json -DateKind String
- $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'))
+ $live=($a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1','remote_straight_moving_lead_v1'))
  if($BeforeDiagnostics -and (-not $live -or $a.diagnostics_ready -isnot [bool] -or $a.diagnostics_ready)){
   throw 'LIVE3_PENDING_DIAGNOSTICS_REQUIRED'
  }
@@ -124,12 +162,16 @@ function Read-Approval {
  foreach($key in $numeric){
   if($a.criteria.PSObject.Properties.Name -notcontains $key){throw ('MISSING_TRIAL_CRITERION_'+$key)}
   $v=$a.criteria.$key
+  if($a.phase_brake_profile -ceq 'remote_pedestrian_resume20_v1' -and $key -in @('final_gap_min_m','final_gap_max_m','initial_gap_min_m','initial_gap_max_m')){
+   if($null -ne $v){throw 'SINGLE_EGO_MONITOR_GAP_MUST_BE_ABSENT'}
+   continue
+  }
   if($null -eq $v -or $v -is [bool] -or $v -is [string] -or $v -isnot [ValueType] -or
      -not [double]::IsFinite([double]$v) -or [double]$v -le 0){throw ('INVALID_TRIAL_CRITERION_'+$key)}
  }
  if(@($a.criteria.PSObject.Properties.Name|Where-Object {$_ -notin ($numeric+@('approved'))}).Count){throw 'UNKNOWN_TRIAL_CRITERION'}
- if($a.criteria.minimum_safe_gap_m -gt $a.criteria.final_gap_min_m -or $a.criteria.final_gap_min_m -gt $a.criteria.final_gap_max_m -or
-    $a.criteria.minimum_safe_gap_m -gt $a.criteria.initial_gap_min_m -or $a.criteria.initial_gap_min_m -gt $a.criteria.initial_gap_max_m){throw 'INCONSISTENT_GAP_CRITERIA'}
+ if($a.phase_brake_profile -cne 'remote_pedestrian_resume20_v1' -and ($a.criteria.minimum_safe_gap_m -gt $a.criteria.final_gap_min_m -or $a.criteria.final_gap_min_m -gt $a.criteria.final_gap_max_m -or
+    $a.criteria.minimum_safe_gap_m -gt $a.criteria.initial_gap_min_m -or $a.criteria.initial_gap_min_m -gt $a.criteria.initial_gap_max_m)){throw 'INCONSISTENT_GAP_CRITERIA'}
  return $a
 }
 function Get-M4LauncherPreflight([string]$MapProfile) {
@@ -303,7 +345,7 @@ if(-not $Execute){
  exit 0
 }
 $a=Read-Approval
-$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1')
+$live3=$a.PSObject.Properties.Name -contains 'phase_brake_profile' -and $a.phase_brake_profile -cin @('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1','remote_straight_moving_lead_v1')
 if($live3 -and -not $ServerWorker){
  . (Join-Path $root 'scripts/start_m1_town02.ps1')
  $preflight=Get-M4LauncherPreflight $a.initial_map_profile

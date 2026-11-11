@@ -175,7 +175,9 @@ class PhaseTests(unittest.TestCase):
             self.assertEqual('APPLIED',h.phase.stage)
             deadline=h.pg.deadline;h.world.tick();self.assertEqual('READBACK',h.phase.stage)
             h.boundary.confirm_previous(h.current())
-            self.assertEqual('COMPLETE',h.phase.stage);self.assertEqual(deadline,h.pg.deadline)
+            self.assertEqual('COMPLETE',h.phase.stage)
+            self.assertEqual('PREPARE',h.pg.deadline_kind)
+            self.assertAlmostEqual(h.clock()+2.,h.pg.deadline)
             rows.append(dict(frame=s['clock']['frame'],state_match=True,command_match=True,target_match=True,
                 request_s=h.peer.tracker.sent_wall,readback_s=h.clock(),deadline=deadline,
                 selection_frame=s['selection']['observation']['stamp']['frame']))

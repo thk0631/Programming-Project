@@ -19,16 +19,31 @@ SCHEMA = 'autonomy.scenario.conflict.v2'
 
 
 def core_files(profile=None):
+    if profile=='intersection_driving_v1':
+        from .scenario_driving import CONFIG,ROUTE
+        return ('config/scenarios/m4_town02_stationary_lead.json',CONFIG,ROUTE,'config/m3_signal_hsv_temporary.json')
+    if profile=='intersection_local_depth_restart_v1':
+        from .scenario_local_restart import CONFIG
+        return (*core_files('intersection_ego_approach_yield_v1'),CONFIG,'config/m3_signal_hsv_temporary.json','config/scenarios/m4_restart_observation.json')
     base=('config/scenarios/m4_town02_stationary_lead.json','config/m1_route.json')
+    if profile=='intersection_ego_approach_yield_v1':
+        from .scenario_approach import CONFIG,ROUTE
+        from .scenario_intersection import CONFLICT_CONFIG
+        return (*base,CONFIG,CONFLICT_CONFIG,ROUTE)
+    if profile=='intersection_crossing_stop_v1':
+        from .scenario_intersection import CONFIG,CONFLICT_CONFIG,ROUTE
+        return (*base,CONFIG,CONFLICT_CONFIG,ROUTE)
     if profile=='moving_crossing_stop_v1':return (*base,CONFIG_PATH,'config/scenarios/m4_moving_crossing.json')
     return (*base,CONFIG_PATH) if profile==PROFILE else base
 
 
-def load_config(root):
-    raw = (Path(root)/CONFIG_PATH).read_bytes()
+def load_config(root,profile=None):
+    from .scenario_intersection import PROFILE as IP,CONFLICT_CONFIG
+    selected=IP if profile==IP else PROFILE
+    raw = (Path(root)/(CONFLICT_CONFIG if profile==IP else CONFIG_PATH)).read_bytes()
     data = json.loads(raw)
     if (set(data) != {'profile','coordinates','zone','max_age_s','geometry_source'}
-            or data['profile'] != PROFILE or data['coordinates'] != 'project_world_xy_m'
+            or data['profile'] != selected or data['coordinates'] != 'project_world_xy_m'
             or data['max_age_s'] != .1 or data['geometry_source'] !=
                 'STATIC_SCENARIO_ROUTE_DESIGN_NOT_ACTOR_OBSERVATION'):
         raise ValueError('CONFLICT_CONFIG_CONTRACT')
@@ -175,9 +190,17 @@ def validate_packet(packet, binding, clock, *, config=None):
 
 
 def load_profile_config(root, profile):
-    if profile not in (PROFILE,'moving_crossing_stop_v1'):return None
-    config=load_config(root)
-    if profile=='moving_crossing_stop_v1':config['continuity_enabled']=True
+    if profile=='intersection_local_depth_restart_v1':
+        from .scenario_local_restart import load
+        config=load_profile_config(root,'intersection_ego_approach_yield_v1')
+        config['approach']=load(root);config['local_restart']=True
+        return config
+    if profile not in (PROFILE,'moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):return None
+    config=load_config(root,'intersection_crossing_stop_v1' if profile=='intersection_ego_approach_yield_v1' else profile)
+    if profile=='intersection_ego_approach_yield_v1':
+        from .scenario_approach import load
+        config['approach']=load(root)
+    if profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1'):config['continuity_enabled']=True
     return config
 
 

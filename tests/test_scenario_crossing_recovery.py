@@ -163,12 +163,21 @@ class NoLeadLivePathTests(unittest.TestCase):
             live.LivePathTests.setUp(self)
             try:
                 r=self.r
-                for _ in range(5):
+                # R81: sensor-only completion is insufficient. Independent
+                # synthetic motion may gate termination, never the DDS input.
+                origin=r.now()
+                r.boundary.crossing_motion_summary=lambda:dict(status='PASS',
+                    first_motion_frame=origin.frame,first_motion_timestamp_s=origin.timestamp_s)
+                count=0
+                while r.loop.termination.decision(r.now()) is None:
+                    self.assertLess(count,40)
                     c=r.loop.step();self.assertEqual((0,1),(c.throttle,c.brake));r.world.tick();r.boundary.confirm_previous(r.now())
+                    count+=1
                 result=r.finish_brake();self.assertEqual('CONFLICT_STOP_COMPLETE',result['status'])
-                self.assertEqual((5,5,15),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
+                self.assertGreaterEqual(count,6)
+                self.assertEqual((count,count,count*3),(r.boundary.normal_requests,r.boundary.normal_confirmations,len(r.phase.link.records)))
                 self.assertEqual(r.peer.tracker.consumed,r.core.service.endpoint.step_counts)
-                self.assertEqual(2,len(verified_risk_links(result['confirmed_constraints'].values())))
+                self.assertGreaterEqual(len(verified_risk_links(result['confirmed_constraints'].values())),2)
                 self.assertEqual(1,len(moves));self.assertTrue(all(c.throttle==0 and c.brake==1 for c in r.raw.ego.commands))
             finally:live.LivePathTests.tearDown(self)
 

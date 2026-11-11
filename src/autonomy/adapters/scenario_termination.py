@@ -93,10 +93,13 @@ class BrakeDiagnosticTermination(FollowTermination):
 
 class ConflictStopTermination(FollowTermination):
     """Three distinct new RISK measurements after END/readback, at most 20 calls."""
-    def __init__(self,stop_scenario,record,phase,*,require_continuity=False):
+    def __init__(self,stop_scenario,record,phase,*,require_continuity=False,motion_evaluation=None,intersection=False):
         super().__init__(stop_scenario,record)
         self.phase=phase;self.proposals={};self.confirmed={}
-        self.require_continuity=require_continuity;self.max_requests=40 if require_continuity else 20
+        if intersection and not require_continuity:raise ValueError("INTERSECTION_CONTINUITY_REQUIRED")
+        self.intersection=intersection
+        self.require_continuity=require_continuity;self.max_requests=600 if intersection else 40 if require_continuity else 20
+        self.motion_evaluation=motion_evaluation;self.motion_result=None
 
     def proposed(self,detail):
         c=detail['conflict_constraint']
@@ -113,7 +116,21 @@ class ConflictStopTermination(FollowTermination):
         constrained=any(v['status']=='RISK' and v['base_target']['speed_mps']>0 for v in self.confirmed.values())
         from ..scenario_continuity import verified_risk_links
         continuous=not self.require_continuity or len(verified_risk_links(self.confirmed.values()))>=2
-        if len(fresh)>=3 and constrained and continuous:return 'CONFLICT_STOP_COMPLETE'
+        moving_ok=True
+        if self.require_continuity:
+            # GT may only veto early test completion; never authorizes a control
+            # command or manufactures sensor risk/continuity/free-space evidence.
+            self.motion_result=self.motion_evaluation() if callable(self.motion_evaluation) else None
+            m=self.motion_result or {};first=m.get('junction_entry_frame') if self.intersection else m.get('first_motion_frame');time_s=m.get('first_motion_timestamp_s')
+            if self.intersection and self.start and clock.timestamp_s-self.start.timestamp_s>=40.:
+                return 'INTERSECTION_MOTION_WINDOW_EXPIRED'
+            after=[r for r in self.confirmed.values() if type(first) is int and r['measurement_frame']>=first]
+            after_fresh={r['measurement_frame'] for r in after if r['status']=='RISK'
+                         and r['new_measurement'] and not r['reused']}
+            moving_ok=(m.get('status')=='PASS' and type(time_s) in (int,float)
+                       and clock.timestamp_s-time_s>=.3 and len(after_fresh)>=3
+                       and len(verified_risk_links(after))>=2)
+        if len(fresh)>=3 and constrained and continuous and moving_ok:return 'CONFLICT_STOP_COMPLETE'
         if len(completed)>=self.max_requests:return 'CONFLICT_EVIDENCE_LIMIT_NOT_MET'
         return None
 
@@ -126,8 +143,30 @@ class ConflictStopTermination(FollowTermination):
         self.result={**self.request,'brake_confirmed':brake_confirmed,'error':error,
             'status':'CONFLICT_STOP_COMPLETE' if ok else 'NOT_PASSED',
             'confirmed_constraints':self.confirmed,'follow':'NOT_RUN',
+            **({'independent_motion_evaluation':self.motion_result} if self.require_continuity else {}),
             'meaning':('Moving surface tentative association to remote stop; no clearance or avoidance' if self.require_continuity
                        else 'Stopped surface RISK to remote stop only; no clearance or moving avoidance')}
         try:self.record({'event':'CONFLICT_STOP_TERMINATED',**self.result})
         finally:self.stop_scenario()
         return self.result
+
+
+class ApproachTermination(ConflictStopTermination):
+    """R83 completes only after physical movement, sensor-risk stop and NPC exit."""
+    def __init__(self,stop_scenario,record,phase,*,motion_evaluation,approach_evaluation):
+        super().__init__(stop_scenario,record,phase,require_continuity=True,
+                         motion_evaluation=motion_evaluation,intersection=True)
+        self.approach_evaluation=approach_evaluation;self.approach_result=None
+
+    def decision(self,clock,*,normal_stop=False):
+        reason=super().decision(clock,normal_stop=normal_stop)
+        self.approach_result=self.approach_evaluation()
+        if reason=='CONFLICT_STOP_COMPLETE' and self.approach_result.get('status')!='PASS':
+            return 'APPROACH_EVIDENCE_LIMIT_NOT_MET' if len(self.confirmed)>=600 else None
+        return reason
+
+    def complete(self,*,brake_confirmed,error=None):
+        result=super().complete(brake_confirmed=brake_confirmed,error=error)
+        result['ego_approach_evaluation']=self.approach_result
+        result['meaning']='Bounded upstream sensor-risk stop; no clearance or restart'
+        return result

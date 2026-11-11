@@ -13,7 +13,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('pi_session',ROOT/'scripts/m3_pi_session.py')
 session=importlib.util.module_from_spec(spec);spec.loader.exec_module(session)
-PWSH=Path('C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
+PWSH=Path('C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
 
 def dump(p,x):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x),encoding='utf-8')

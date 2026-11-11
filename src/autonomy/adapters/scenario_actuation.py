@@ -64,24 +64,35 @@ class ScenarioActuation:
         self.brake_only=brake_only
         from .scenario_live3_authority import REMOTE_FOLLOW_PROFILE
         from ..scenario_conflict import PROFILE as CONFLICT_PROFILE
+        from ..scenario_endpoint import PROFILES as ENDPOINT_PROFILES
+        self.endpoint=phase_brake_profile in ENDPOINT_PROFILES
+        if self.endpoint and not hasattr(self,'prepared_route'):raise ValueError('ENDPOINT_BOUNDARY_REQUIRED')
+        if phase_brake_profile=='remote_straight_moving_lead_v1' and not hasattr(self,'moving_lead_plan'):raise ValueError('MOVING_LEAD_BOUNDARY_REQUIRED')
+        from ..scenario_moving_lead import PROFILE as MOVING_PROFILE
+        self.moving_lead=phase_brake_profile==MOVING_PROFILE
         self.remote_follow=phase_brake_profile==REMOTE_FOLLOW_PROFILE
-        self.moving_crossing=phase_brake_profile=='moving_crossing_stop_v1'
+        self.driving=phase_brake_profile=='intersection_driving_v1'
+        self.local_restart=phase_brake_profile=='intersection_local_depth_restart_v1'
+        self.approach_yield=phase_brake_profile in ('intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
+        self.intersection=phase_brake_profile=='intersection_crossing_stop_v1' or self.approach_yield or self.driving
+        self.moving_crossing=self.driving or phase_brake_profile in ('moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1')
         self.conflict_stop=phase_brake_profile==CONFLICT_PROFILE or self.moving_crossing
         self.phase_enabled=phase_brake_profile is not None
-        self.phase_brake_only=self.phase_enabled and not self.remote_follow and not self.conflict_stop
+        self.phase_brake_only=self.phase_enabled and not self.endpoint and not self.remote_follow and not self.conflict_stop and not self.moving_lead
         if self.phase_enabled:
             from .scenario_diagnostic import require_offline_profile
-            require_offline_profile(phase_brake_profile,world,phase_contract)
+            require_offline_profile(phase_brake_profile,world,phase_contract,moving_lead_plan=getattr(self,'moving_lead_plan',None))
             if brake_only:raise ValueError('PHASE_BRAKE_ONLY_SELECTION_CONFLICT')
         if type(enabled) is not bool or not callable(validate_session) or not callable(exclusive_writer_check):
             raise ValueError('Explicit actuation gate and session/writer validators required')
-        if ego.id==lead.id or not session_id:
+        self.single_ego=phase_brake_profile=='remote_pedestrian_resume20_v1'
+        if (self.single_ego and lead is not None) or (not self.single_ego and (lead is None or ego.id==lead.id)) or not session_id:
             raise ValueError('Distinct borrowed ego/lead and explicit session required')
         self.world,self.ego,self.lead,self.route=world,ego,lead,route
         self.api,self.session_id=carla_api,session_id
         self.validate_session,self.writer_check=validate_session,exclusive_writer_check
         self.criteria,self.enabled=criteria,enabled
-        self.world_id,self.ego_id,self.lead_id=world.id,ego.id,lead.id
+        self.world_id,self.ego_id,self.lead_id=world.id,ego.id,lead.id if lead is not None else None
         self.phase_contract=phase_contract
         if phase_contract is not None:
             from .scenario_phase import PhaseContract
@@ -98,9 +109,20 @@ class ScenarioActuation:
         self.last_final_gap=None;self._start_clock=None;self._gt_hint=0;self._sensor_hint=0
         self.initial_gap_records=[];self.initial_preparation_checked=False
         self.crossing_rows=[];self.crossing_config=None
+        self.approach_rows=[];self.approach_confirmed_frames=set();self.approach_stop_latch=None
         if self.moving_crossing:
             from .scenario_crossing_scene import load
+            if self.intersection:from ..scenario_intersection import load
+            if self.approach_yield:from ..scenario_approach import load
+            if self.local_restart:from ..scenario_local_restart import load
+            if self.driving:from ..scenario_driving import load
             self.crossing_config=load(Path(__file__).resolve().parents[3])
+            if self.driving:
+                corners=lead.bounding_box.get_local_vertices()
+                diameter=max(math.hypot(a.x-b.x,a.y-b.y) for a in corners for b in corners)
+                if diameter>self.crossing_config['body_diameter_bound_m']:
+                    raise ValueError('STATIC_BODY_PRIOR_TOO_SMALL')
+                self.driving_last_stop_room=None;self.driving_green_entry=False
         self.preparation=preparation  # Mandatory in the live runner; optional for isolated actuator tests.
         self.output=Path(output);self.output.mkdir(parents=True,exist_ok=True)
         self.lifecycle=LifecycleJournal(self.output)
@@ -123,9 +145,9 @@ class ScenarioActuation:
     def _binding(self):
         self.validate_session(self.ego)
         if self.writer_check() is not True:raise RuntimeError('EXCLUSIVE_CONTROLLER_NOT_CONFIRMED')
-        if (self.world.id!=self.world_id or not self.ego.is_alive or not self.lead.is_alive
-                or self.ego.id!=self.ego_id or self.lead.id!=self.lead_id
-                or self.lead.get_world().id!=self.world_id):
+        if (self.world.id!=self.world_id or not self.ego.is_alive or self.ego.id!=self.ego_id
+                or self.ego.get_world().id!=self.world_id
+                or (not self.single_ego and (not self.lead.is_alive or self.lead.id!=self.lead_id or self.lead.get_world().id!=self.world_id))):
             raise RuntimeError('ACTUATOR_WORLD_OR_ACTOR_CHANGED')
         settings=self.world.get_settings()
         if not settings.synchronous_mode or not math.isclose(settings.fixed_delta_seconds,.05,abs_tol=1e-7):
@@ -134,18 +156,21 @@ class ScenarioActuation:
     def arm(self, session_id):
         if self.closed or self.armed or not self.enabled or session_id!=self.session_id:
             raise RuntimeError('ACTUATION_NOT_AUTHORIZED_FOR_SESSION')
-        self.criteria.validate();self._binding()
+        if self.single_ego:
+            from .scenario_live3_authority import criteria_for
+            if asdict(self.criteria)!=criteria_for('remote_pedestrian_resume20_v1'):raise ValueError('SINGLE_EGO_CRITERIA')
+        else:self.criteria.validate()
+        self._binding()
         self._start_clock=self._clock();self.armed=True
         self.evaluation=StationaryLeadEvaluation(approach_m=self.criteria.approach_m,
-            final_gap_m=self.criteria.final_gap_min_m,criteria_approved=True)
+            final_gap_m=self.criteria.final_gap_min_m,criteria_approved=True) if not self.single_ego else None
         try:
             # Before first sensor callback or waiting for a future SR tick.
             self._apply(brake_candidate(self._start_clock),self._start_clock,'PREPARATION_BRAKE')
             ego_snapshot,lead_snapshot=self._same_frame_actors(self._start_clock)
-            gap=M3DetectorAdapter.gap_gt_record(SimpleNamespace(_vehicle=self.ego,lead=self.lead),
-                ego_snapshot,lead_snapshot)
+            gap=self._actor_geometry(ego_snapshot,lead_snapshot)
             self._check_initial_gap(self._start_clock,gap,'ARM')
-            for owner,actor in (('ego',self.ego),('lead',self.lead)):
+            for owner,actor in ((('ego',self.ego),) if self.single_ego else (('ego',self.ego),('lead',self.lead))):
                 sensor=self.world.spawn_actor(self.world.get_blueprint_library().find('sensor.other.collision'),
                     self.api.Transform(),attach_to=actor)
                 self.collision_sensors.append(sensor)
@@ -168,12 +193,16 @@ class ScenarioActuation:
         except Exception as exc:item={'callback_error':type(exc).__name__}
         self.events.put(item)
 
+    def _body_geometry(self,plan,actor,state,road_map,clock,role):
+        from .scenario_turn_geometry import body_geometry
+        return body_geometry(plan,actor,state,road_map,self.api)
+
     def _collect(self,clock):
         ego,lead=self._same_frame_actors(clock)
         while True:
             try:self.collisions.append(self.events.get_nowait())
             except queue.Empty:break
-        if len(self.collision_sensors)!=2 or any(not s.is_alive or not listening(s) for s in self.collision_sensors):
+        if len(self.collision_sensors)!=(1 if self.single_ego else 2) or any(not s.is_alive or not listening(s) for s in self.collision_sensors):
             raise RuntimeError('COLLISION_SUBSCRIPTION_LOST')
         transform,velocity=ego.get_transform(),ego.get_velocity()
         point,yaw=internal_pose(transform.location.x,transform.location.y,transform.location.z,transform.rotation.yaw)
@@ -181,11 +210,20 @@ class ScenarioActuation:
         truth=EgoState(point,math.sqrt(velocity.x**2+velocity.y**2+velocity.z**2),yaw,
             Stamp(Source.GROUND_TRUTH,clock.timestamp_s,clock.frame,True))
         # Reuse the existing same-snapshot bumper support-plane implementation.
-        gap=M3DetectorAdapter.gap_gt_record(SimpleNamespace(_vehicle=self.ego,lead=self.lead),ego,lead)
+        gap=self._actor_geometry(ego,lead)
         road_map=self.world.get_map();margins=[];body_lanes=[]
-        for vertex in self.ego.bounding_box.get_world_vertices(transform):
+        turn_plan=getattr(self,'turn_plan',None) or getattr(self,'signal_supervision_plan',None)
+        if turn_plan is not None:
+            margin,body_lanes=self._body_geometry(turn_plan,self.ego,ego,road_map,clock,'ego')
+            margins=[margin]
+        if self.intersection:
+            from .scenario_intersection_scene import body
+            eb=body(self.ego,ego,self.crossing_config['ego_route'])
+            margins=[eb['margin_m']];body_lanes=[eb['route_lane']]
+        lane_binding=(self.prepared_route.config['road_id'],self.prepared_route.config['lane_id']) if getattr(self,'resume20',False) else (12,-1)
+        for vertex in (() if self.intersection or turn_plan is not None else self.ego.bounding_box.get_world_vertices(transform)):
             wp=road_map.get_waypoint(vertex,project_to_road=True,lane_type=self.api.LaneType.Driving)
-            if wp is None or wp.is_junction or (wp.road_id,wp.lane_id)!=(12,-1):
+            if wp is None or wp.is_junction or (wp.road_id,wp.lane_id)!=lane_binding:
                 margins.append(-999.);body_lanes.append(None);continue
             center=wp.transform.location;angle=math.radians(wp.transform.rotation.yaw)
             margins.append(wp.lane_width/2-abs(-math.sin(angle)*(vertex.x-center.x)+math.cos(angle)*(vertex.y-center.y)))
@@ -198,6 +236,16 @@ class ScenarioActuation:
         traffic={'other_vehicles':[a.id for a in actors.filter('vehicle.*') if a.id not in (self.ego_id,self.lead_id)],
                  'walkers':[a.id for a in actors.filter('walker.*')],
                  'relevant_signal':bool(self.ego.is_at_traffic_light())}
+        if turn_plan is not None and traffic['relevant_signal']:
+            from .scenario_turn_geometry import expected_signal
+            traffic['expected_prepared_turn_signal']=expected_signal(turn_plan,self.ego,truth)
+            if getattr(self,'signal_supervision_plan',None) is not None:
+                light=self.ego.get_traffic_light()
+                traffic['expected_prepared_turn_signal']=light is not None and str(light.get_opendrive_id())=='467'
+        if self.intersection and traffic['relevant_signal']:
+            light=self.ego.get_traffic_light()
+            known=self.world.get_traffic_light_from_opendrive_id(self.crossing_config['ego_signal_opendrive_id'])
+            traffic['expected_stationary_ego_signal']=(light is not None and known is not None and light.id==known.id and (truth.speed_mps<=.2 or self.approach_yield or self.driving))
         response=None
         if self.last_application and clock.frame>self.last_application['clock']['frame']:
             response={'observed_frame':clock.frame,'prior_application_frame':self.last_application['clock']['frame'],
@@ -211,13 +259,24 @@ class ScenarioActuation:
         preparation_geometry={}
         crossing_motion=None
         if self.moving_crossing:
-            from .scenario_crossing_scene import target_inside_road,motion_record
-            inside=target_inside_road(self.lead,lead,road_map,self.api,self.crossing_config)
-            crossing_motion=motion_record(clock,gap,inside)
+            if self.intersection:
+                from .scenario_intersection_scene import record
+                if self.approach_yield:from .scenario_approach_scene import record
+                if self.driving:from .scenario_driving_scene import record
+                crossing_motion=record(clock,self.world,self.ego,self.lead,ego,lead,self.crossing_config)
+            else:
+                from .scenario_crossing_scene import target_inside_road,motion_record
+                inside=target_inside_road(self.lead,lead,road_map,self.api,self.crossing_config)
+                crossing_motion=motion_record(clock,gap,inside)
             # Settling remains checked by ActorPreparation's unchanged 2s/1s gates.
             if not self.preparation or self.preparation.ready:self.crossing_rows.append(crossing_motion)
         if self.preparation and not self.preparation.ready:
-            for prefix,actor,state in (('ego',self.ego,ego),('lead',self.lead,lead)):
+            for prefix,actor,state in ((('ego',self.ego,ego),) if self.single_ego else (('ego',self.ego,ego),('lead',self.lead,lead))):
+                if turn_plan is not None:
+                    preparation_geometry[prefix]=self._body_geometry(turn_plan,actor,state,road_map,clock,prefix)[0]>=0
+                    continue
+                if self.intersection:
+                    preparation_geometry[prefix]=crossing_motion['ego' if prefix=='ego' else 'npc']['valid'];continue
                 if prefix=='lead' and self.moving_crossing:
                     preparation_geometry[prefix]=crossing_motion['target_inside_road'];continue
                 inside=True
@@ -225,7 +284,7 @@ class ScenarioActuation:
                     if not all(finite(v) for v in (vertex.x,vertex.y,vertex.z)):
                         inside=False;break
                     wp=road_map.get_waypoint(vertex,project_to_road=True,lane_type=self.api.LaneType.Driving)
-                    if wp is None or wp.is_junction or (wp.road_id,wp.lane_id)!=(12,-1):
+                    if wp is None or wp.is_junction or (wp.road_id,wp.lane_id)!=lane_binding:
                         inside=False;break
                     angle=math.radians(wp.transform.rotation.yaw);center=wp.transform.location
                     if abs(-math.sin(angle)*(vertex.x-center.x)+math.cos(angle)*(vertex.y-center.y))>wp.lane_width/2:
@@ -236,16 +295,37 @@ class ScenarioActuation:
                       'preparation_geometry':preparation_geometry,
                       'body_lanes':body_lanes,'prior_command_response':response}
 
+    def _actor_geometry(self,ego,lead):
+        if not self.single_ego:
+            return M3DetectorAdapter.gap_gt_record(SimpleNamespace(_vehicle=self.ego,lead=self.lead),ego,lead)
+        t=ego.get_transform();v=ego.get_velocity();r=t.rotation
+        return dict(scope='SINGLE_EGO_NO_MONITOR_GAP',ego_transform=dict(location_m=[t.location.x,t.location.y,t.location.z],
+            rotation_deg=[r.pitch,r.yaw,r.roll]),ego_gt_velocity_world_mps=[v.x,v.y,v.z],
+            ego_gt_speed_mps=math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z))
+
     def _same_frame_actors(self,clock):
         snapshot=self.world.get_snapshot()
         if (snapshot.frame!=clock.frame or
                 not math.isclose(snapshot.timestamp.elapsed_seconds,clock.timestamp_s,rel_tol=0,abs_tol=1e-8)):
             raise RuntimeError('GT_CONTROL_FRAME_TIME_MISMATCH')
-        ego=snapshot.find(self.ego_id);lead=snapshot.find(self.lead_id)
-        if ego is None or lead is None:raise RuntimeError('BORROWED_ACTOR_MISSING_FROM_SNAPSHOT')
+        ego=snapshot.find(self.ego_id);lead=None if self.single_ego else snapshot.find(self.lead_id)
+        if ego is None or (not self.single_ego and lead is None):raise RuntimeError('BORROWED_ACTOR_MISSING_FROM_SNAPSHOT')
         return ego,lead
 
     def _check_initial_gap(self,clock,gap,phase):
+        if self.intersection:
+            from .scenario_intersection_scene import record
+            if self.approach_yield:from .scenario_approach_scene import record
+            if self.driving:from .scenario_driving_scene import record
+            e,n=self._same_frame_actors(clock)
+            row=record(clock,self.world,self.ego,self.lead,e,n,self.crossing_config)
+            passed=(row['ego']['valid'] and row['npc']['valid'] and row['stage']=='APPROACH'
+                    and row['footprint_gap_m']>=self.crossing_config['minimum_footprint_gap_m'])
+            proof={'event':'INTERSECTION_INITIAL_PLACEMENT','phase':phase,'clock':asdict(clock),'passed':passed,'geometry':row,
+                   'role':'PLACEMENT_AND_SAFETY_ONLY_NOT_CORE_INPUT'}
+            self.initial_gap_records.append(proof);self._record(proof)
+            if not passed:raise RuntimeError('INTERSECTION_INITIAL_PLACEMENT_INVALID')
+            return
         actual=gap['longitudinal_gt_gap_m']
         passed=(finite(actual) and self.criteria.initial_gap_min_m<=actual<=self.criteria.initial_gap_max_m)
         record={'event':'INITIAL_GAP_CHECK','phase':phase,'clock':asdict(clock),
@@ -255,29 +335,50 @@ class ScenarioActuation:
         self.initial_gap_records.append(record);self._record(record)
         if not passed:raise RuntimeError('INITIAL_GT_GAP_OUT_OF_APPROVED_RANGE')
 
+    def _minimum_gap(self,gap):
+        return gap['longitudinal_gt_gap_m']
+
     def _supervise(self,gt,*,settling=False):
         sample,gap,traffic=gt['sample'],gt['gap'],gt['traffic']
         reasons=[]
         if gt['collisions']:reasons.append('COLLISION_OR_COLLISION_CALLBACK_ERROR')
         if (sample['lane_margin_m']<0 or abs(sample['cross_track_m'])>1
                 or not -.5<=sample['progress_m']<=self.route.length+1):reasons.append('BODY_OR_ROUTE_VIOLATION')
-        if traffic['other_vehicles'] or traffic['walkers'] or traffic['relevant_signal']:
+        if traffic['other_vehicles'] or traffic['walkers'] or (traffic['relevant_signal'] and
+                not (self.intersection and traffic.get('expected_stationary_ego_signal') is True)
+                and not ((getattr(self,'turn_plan',None) is not None or getattr(self,'signal_supervision_plan',None) is not None) and traffic.get('expected_prepared_turn_signal') is True)):
             reasons.append('UNEXPECTED_TRAFFIC_OR_SIGNAL')
-        if gap['longitudinal_gt_gap_m']<self.criteria.minimum_safe_gap_m:
+        if not self.single_ego and not self.intersection and self._minimum_gap(gap)<self.criteria.minimum_safe_gap_m:
             reasons.append('APPROVED_GT_MINIMUM_GAP_GUARD')
-        if not settling and not self.moving_crossing and gap['lead_gt_speed_mps']>.2:reasons.append('STATIONARY_LEAD_MOVED')
+        if self.intersection and gt['crossing_motion']['footprint_gap_m']<self.criteria.minimum_safe_gap_m:
+            reasons.append('APPROVED_GT_FOOTPRINT_MINIMUM_GAP_GUARD')
+        if not self.single_ego and not settling and not self.moving_crossing and not self.moving_lead and gap['lead_gt_speed_mps']>.2:reasons.append('STATIONARY_LEAD_MOVED')
         if self.moving_crossing and not settling:
             from .scenario_crossing_scene import safety_errors
+            if self.intersection:from .scenario_intersection_scene import safety_errors
+            if self.approach_yield:from .scenario_approach_scene import safety_errors
+            if self.driving:from .scenario_driving_scene import safety_errors
             reasons.extend(safety_errors(gt['crossing_motion'],self.crossing_config))
+            if self.driving:
+                r=gt['crossing_motion'];room=r['ego_stop_remaining_m']
+                if self.driving_last_stop_room is not None and self.driving_last_stop_room>0>=room:
+                    if r['ego_signal']!='Green':reasons.append('DRIVING_SIGNAL_ENTRY_VETO')
+                    else:self.driving_green_entry=True
+                if room<=0 and not self.driving_green_entry:reasons.append('DRIVING_UNVERIFIED_SIGNAL_ENTRY')
+                self.driving_last_stop_room=room
         if self.remote_follow and gap['ego_gt_speed_mps']>10/3.6:
             reasons.append('REMOTE_FOLLOW_GT_SPEED_LIMIT_10_KMH')
-        values=[sample['lane_margin_m'],sample['cross_track_m'],sample['progress_m'],
-                gap['longitudinal_gt_gap_m'],gap['ego_gt_speed_mps'],gap['lead_gt_speed_mps']]
+        values=[sample['lane_margin_m'],sample['cross_track_m'],sample['progress_m'],gap['ego_gt_speed_mps']]
+        if not self.single_ego:values += [gap['longitudinal_gt_gap_m'],self._minimum_gap(gap),gap['lead_gt_speed_mps']]
         if not all(finite(v) for v in values):reasons.append('NONFINITE_GT_SAFETY_RECORD')
         return reasons
 
     def crossing_motion_summary(self):
         from .scenario_crossing_scene import summary
+        if self.intersection:from .scenario_intersection_scene import summary
+        if self.approach_yield:from .scenario_approach_scene import summary
+        if self.local_restart:from .scenario_restart_scene import summary
+        if self.driving:from .scenario_driving_scene import summary
         return summary(self.crossing_rows,self.crossing_config)
 
     def _sensor_lead_valid(self,estimate,selection,clock,detail):
@@ -313,7 +414,7 @@ class ScenarioActuation:
             and 'lead_gap_limit' in (detail.get('target') or {}).get('reasons',()))
 
     def _apply(self,command,clock,reason):
-        if self.conflict_stop and (command.throttle,command.brake,command.steer)!=(0.,1.,0.):
+        if self.conflict_stop and not self.approach_yield and not self.driving and (command.throttle,command.brake,command.steer)!=(0.,1.,0.):
             raise RuntimeError('CONFLICT_STOP_POSITIVE_OR_NONSTOP_PROPOSAL')
         # Diagnostic-only final hardware/API boundary, including emergency calls.
         if self.brake_only:
@@ -386,7 +487,9 @@ class ScenarioActuation:
                 'expected':expected,'actual':actual,'flags':flags,'gear':control.gear,
                 'reason':pending['reason'],'matched':True}
             self._record(confirmed)
-            if pending['reason'].startswith('NORMAL_SENSOR_'):self.normal_confirmations+=1
+            if pending['reason'].startswith('NORMAL_SENSOR_'):
+                self.normal_confirmations+=1
+                if self.approach_yield:self.approach_confirmed_frames.add(sent['frame'])
             if pending['reason'].startswith('PHASE_DIAGNOSTIC:'):self.diagnostic_confirmations+=1
             if self.pending_sample is not None:self.evaluation.observe(self.pending_sample)
             self.pending_sample=None;self.pending_control=None;self.confirmed_control=confirmed
@@ -417,7 +520,7 @@ class ScenarioActuation:
         """Drain late collisions and reuse the existing GT veto on the final tick."""
         truth,gt=self._collect(clock)
         reasons=self._supervise(gt,settling=self.preparation is not None and not self.preparation.ready)
-        gap=gt['gap']['longitudinal_gt_gap_m']
+        gap=None if self.single_ego else gt['gap']['longitudinal_gt_gap_m']
         if normal_stop and (truth.speed_mps>.2 or
                 not self.criteria.final_gap_min_m<=gap<=self.criteria.final_gap_max_m):
             reasons.append('TERMINAL_NORMAL_STOP_NOT_HELD')
@@ -431,9 +534,20 @@ class ScenarioActuation:
         return None
 
     def _moving_stop_valid(self,estimate,selection,clock,detail,conflicts):
-        from ..ros2_contract import ScenarioMovingRequest,_scenario_request
+        if self.driving:
+            from ..ros2_contract import ScenarioDrivingRequest,_scenario_request
+            try:
+                _scenario_request(ScenarioDrivingRequest(self.phase_contract.binding,'actuation-check',clock,estimate,selection,self.driving_observation))
+            except (ValueError,TypeError,AttributeError):return False
+            return detail.get('state')=='RUNNING' and detail.get('observation_status')=='VALID_DRIVING' and detail.get('intersection_driving',{}).get('global_clearance') is False
+        from ..ros2_contract import ScenarioMovingRequest,ScenarioApproachRequest,_scenario_request
         try:
-            _scenario_request(ScenarioMovingRequest(self.phase_contract.binding,'actuation-check',clock,estimate,selection,conflicts))
+            cls=ScenarioApproachRequest if self.approach_yield else ScenarioMovingRequest
+            extra={}
+            if self.local_restart:
+                from ..ros2_contract import ScenarioLocalRestartRequest
+                cls=ScenarioLocalRestartRequest;extra['local']=self.local_permission
+            _scenario_request(cls(self.phase_contract.binding,'actuation-check',clock,estimate,selection,conflicts,**extra))
         except (ValueError,TypeError,AttributeError):return False
         return (detail.get('state')=='RUNNING' and detail.get('observation_status')=='VALID_CONFLICT_STOP'
             and detail.get('observation')==(asdict(selection.observation) if selection is not None else None)
@@ -475,9 +589,9 @@ class ScenarioActuation:
                 reasons+=self.preparation.observe(clock,gt['gap'],gt['preparation_geometry'])
                 self._record({'event':'ACTOR_PREPARATION','clock':asdict(clock),**self.preparation.summary(),
                               'gap':gt['gap'],'geometry':gt['preparation_geometry']})
-            valid_lead=self._sensor_lead_valid(estimate,selection,clock,detail) if ready else False
+            valid_lead=self._sensor_lead_valid(estimate,selection,clock,detail) if ready and not self.endpoint else False
             valid_follow=valid_lead and detail.get('behavior')=='FOLLOW'
-            valid_control=(self._moving_stop_valid(estimate,selection,clock,detail,conflicts) if ready and self.moving_crossing else valid_lead)
+            valid_control=(self._endpoint_valid(proposal,estimate,selection,clock,detail) if ready and self.endpoint else self._moving_stop_valid(estimate,selection,clock,detail,conflicts) if ready and self.moving_crossing else valid_lead)
             if ready and not valid_control:raise RuntimeError('NORMAL_SENSOR_FOLLOW_NOT_VALID')
             if not ready and self.started:raise RuntimeError('READINESS_LOST_AFTER_START')
             if (ready and (type(proposal) is not ControlCommand or proposal.stamp.source is not Source.DERIVED
@@ -486,8 +600,12 @@ class ScenarioActuation:
             if reasons:
                 self.supervisor_interventions.append({'clock':asdict(clock),'reasons':reasons})
                 self.abort_reason=self.abort_reason or 'GT_SUPERVISOR:'+','.join(reasons)
-            if (self.remote_follow or self.conflict_stop) and self.abort_reason:raise RuntimeError(self.abort_reason)
-            if self.conflict_stop and ready:
+            if (self.endpoint or self.remote_follow or self.conflict_stop or self.moving_lead) and self.abort_reason:raise RuntimeError(self.abort_reason)
+            if self.approach_yield and ready:
+                if self.local_restart:from .scenario_restart_scene import check_proposal
+                else:from .scenario_approach_scene import check_proposal
+                check_proposal(self,proposal,estimate,detail,gt)
+            if self.conflict_stop and not self.approach_yield and not self.driving and ready:
                 c=detail.get('conflict_constraint',{})
                 if (c.get('status') not in ('RISK','UNKNOWN') or not detail['target']['stop_required']
                         or detail['target']['speed_mps']!=0 or (proposal.throttle,proposal.brake,proposal.steer)!=(0.,1.,0.)):
@@ -507,8 +625,16 @@ class ScenarioActuation:
             applied=self._apply(final,clock,reason)
             normal=ready and valid_control and not self.abort_reason
             if normal:self.started=True
+            if normal and self.approach_yield:
+                c=detail['conflict_constraint']
+                self.approach_rows.append(dict(frame=clock.frame,timestamp_s=clock.timestamp_s,
+                    sensor_speed_mps=estimate.ego.speed_mps,gt_speed_mps=truth.speed_mps,
+                    gt_progress_m=gt['sample']['progress_m'],throttle=proposal.throttle,brake=proposal.brake,
+                    reason=c['reason'],stop_latch=c.get('approach',{}).get('stop_latch'),
+                    restart=c.get('restart'),
+                    fresh_risk=c['status']=='RISK' and c['new_measurement'] and not c['reused']))
             evaluation_sample=None
-            if self.started and not self.phase_brake_only and not self.conflict_stop:
+            if self.started and not self.endpoint and not self.phase_brake_only and not self.conflict_stop and not self.moving_lead:
                 ego=estimate.ego if type(estimate) is EgoEstimate else None
                 if ego is None:self.evaluation.errors.add('SENSOR_ESTIMATE_LOST')
                 else:
@@ -537,7 +663,7 @@ class ScenarioActuation:
                 'normal_sensor_control':bool(normal and not self.phase_brake_only),'tracked_lead_valid':bool(valid_lead),
                 'behavior':detail.get('behavior'),'abort_reason':self.abort_reason,
                 'evaluation':asdict(evaluation_sample) if evaluation_sample else None,
-                'stop_hold':self.evaluation.hold.summary(),'prior_command_response':gt['prior_command_response']}
+                'stop_hold':self.evaluation.hold.summary() if self.evaluation is not None else None,'prior_command_response':gt['prior_command_response']}
             self._record({'event':'CYCLE_COMPLETE',**result})
             return result
         except BaseException as exc:
@@ -558,7 +684,11 @@ class ScenarioActuation:
         if not self.armed or self.closed:return {'attempted':False,'api_returned':False,'reason':self.abort_reason}
         if self.phase_contract:
             terminal=(self.phase_contract.terminal and
-                      (self.phase_brake_only and reason=='FINALIZATION:DIAGNOSTIC_COMPLETE' or
+                      (getattr(self,'debug_observe',None) and reason in ('FINALIZATION:DEBUG_OBSERVATION_COMPLETE','FINALIZATION:DEBUG_USER_STOP') or
+                       self.moving_lead and reason=='FINALIZATION:MOVING_LEAD_COMPLETE' or
+                       self.endpoint and reason=='FINALIZATION:ENDPOINT_STOP_CANDIDATE' or
+                       self.endpoint and getattr(self,'pedestrian_complete',False) and reason=='FINALIZATION:PEDESTRIAN_STOP_HELD' or
+                       self.phase_brake_only and reason=='FINALIZATION:DIAGNOSTIC_COMPLETE' or
                        self.remote_follow and reason=='FINALIZATION:NORMAL_STOP_CANDIDATE' or
                        self.conflict_stop and reason=='FINALIZATION:CONFLICT_STOP_COMPLETE'))
             if not terminal:self.phase_contract.guard.abort(reason)

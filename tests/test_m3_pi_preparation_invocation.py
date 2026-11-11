@@ -9,7 +9,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path(os.environ['M3_INVOCATION_TEST_OUTPUT'])
-PWSH=Path('C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
+PWSH=Path('C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
 CHECKS=ROOT/'results/m3/m3pi-20261011-straight-baseline-01-checks'
 SERVER=ROOT/'results/m3/m3pi-20261011-straight-baseline-01-server'
 CALLER=ROOT/'scripts/invoke_m3_pi_preparation.ps1'

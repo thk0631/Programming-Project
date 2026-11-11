@@ -49,7 +49,7 @@ try {
     function Invoke-M1Worker([string[]]$Arguments,[string]$Output) {
         $script:calls++
         Assert-Test ($Arguments[0] -eq '-d' -and $Arguments[1] -eq 'Ubuntu-22.04') 'Distribution'
-        Assert-Test ($Arguments -contains '/home/taeho/.venvs/carla-project/bin/python') 'Python'
+        Assert-Test ($Arguments -contains '/home/USER/.venvs/carla-project/bin/python') 'Python'
         if ($script:scenario -eq 'throw') { throw 'Fake launch failure' }
         if ($script:scenario -eq 'missing') { return 0 }
         $before=Read-M1Json (Join-Path $Output 'windows-before.json')

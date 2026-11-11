@@ -34,7 +34,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--front',type=Path,default=ROOT/'results/m3/m3d2-20260927-stopped-lead-04/front')
-    parser.add_argument('--worker-python',default='/home/taeho/.venvs/m3-perception-rfdetr/bin/python')
+    parser.add_argument('--worker-python',default='/home/USER/.venvs/m3-perception-rfdetr/bin/python')
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
     inventory=list(map(json.loads,(args.front/'images/inventory.jsonl').read_text().splitlines()))

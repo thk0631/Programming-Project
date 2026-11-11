@@ -4,7 +4,7 @@ Consumes the existing detector result BEFORE its vehicle-only candidate filter,
 and the existing raw Radar packet. Projects supported reflections, not object
 centres or footprints. No CARLA objects, model call, GT, tick or actuation.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import cos, sin, isclose
 
 from ..crossing_yield import ConflictZone, CrossingObservation
@@ -27,6 +27,34 @@ class ConflictEvidence:
     occlusion: str = 'UNKNOWN'
     exit_status: str = 'NOT_PROVEN'
     free_space_source: str | None = None
+    normalization: dict = field(default_factory=dict)
+
+
+def normalize_surface_rows(rows):
+    """Bound surface evidence, not identities. Never infer clearance from pruning.
+
+    RGB-only candidates have no measured position and cannot support zone risk.
+    Keep them in detector diagnostics, not the surface wire. Radar association
+    already assigns every return once per feature, retaining multi-box provenance.
+    Exact duplicate measurements may be removed; overlapping boxes alone are
+    never sufficient to merge independent objects. Overflow is an explicit stop.
+    """
+    kept=[];excluded=[];seen=set()
+    for row in sorted(rows,key=lambda r:r['raw_detection_index']):
+        key=(row['raw_label'],tuple(row['bbox_xyxy_px']),tuple(row['radar_indices']),
+             tuple(tuple(p) for p in row['world_surface_points_m']),tuple(row['raw_radial_velocity_mps']))
+        reason=None
+        if not row['radar_indices']:reason='NO_POSITION_SUPPORT_UNKNOWN_NOT_CLEAR'
+        elif key in seen:reason='EXACT_DUPLICATE_SURFACE_MEASUREMENT'
+        if reason:excluded.append(dict(raw_detection_index=row['raw_detection_index'],reason=reason))
+        else:seen.add(key);kept.append(row)
+    count=len(kept);overflow=count>32
+    if overflow:
+        excluded.extend(dict(raw_detection_index=r['raw_detection_index'],reason='CAPACITY_STOP_NO_PARTIAL_CLEARANCE') for r in kept)
+        kept=[]
+    return kept,dict(raw_count=len(rows),supported_unique_count=count,output_count=len(kept),
+        overflow=overflow,excluded=excluded,identity_claim='NONE_FRAME_LOCAL_SURFACES_ONLY',
+        clearance='NOT_PROVEN')
 
 
 _ZERO_MOUNT = SensorMount((0., 0., 0.), (0., 0., 0.))
@@ -40,7 +68,9 @@ class ConflictObservationAdapter:
                'validated crossing vehicle and pedestrian identities')
 
     def __init__(self, camera=None, radar=None, *, zones=None, max_age_s=.1,
-                 geometry_evidence=None):
+                 geometry_evidence=None, bounded_wire=False):
+        if type(bounded_wire) is not bool:raise ValueError('CONFLICT_NORMALIZATION_SELECTION')
+        self.bounded_wire=bounded_wire
         self.last = None
         self.ego_sensor_ids = None
         self.last_evidence = {}
@@ -95,9 +125,12 @@ class ConflictObservationAdapter:
                 rows.append(dict(obj, zone_id=zone.identity, inside_point_indices=inside,
                     relation='SUPPORTED_RETURN_IN_ZONE' if inside else
                     'NO_SUPPORTED_RETURN_IN_ZONE_NOT_OBJECT_CLEAR'))
+            normalization={}
+            if self.bounded_wire:rows,normalization=normalize_surface_rows(rows)
             status = ('STALE' if error in ('STALE_INPUT', 'OBSERVATION_GAP') else 'INVALID') if error else (
                 'RISK' if any(r['inside_point_indices'] for r in rows) else 'UNKNOWN')
             reason = error or ('RGB_RADAR_RETURN_OVERLAPS_ZONE' if status == 'RISK' else 'CLEARANCE_NOT_PROVEN')
+            if not error and normalization.get('overflow'):reason='CONFLICT_CAPACITY_STOP'
             if status == 'RISK' and any(
                     r['radar_support_provenance'][i]['source'] == 'FEATURE_LEVEL_MULTI_BBOX'
                     for r in rows for i in r['inside_point_indices']):
@@ -110,7 +143,7 @@ class ConflictObservationAdapter:
                 (), False, False, None, 0.)
             result[feature] = observation
             self.last_evidence[feature] = ConflictEvidence(status, reason, observation,
-                tuple(rows), origins, 'DISCONTINUOUS' if error else continuity)
+                tuple(rows), origins, 'DISCONTINUOUS' if error else continuity,normalization=normalization)
         return result
 
     def _measure(self, detection, radar, estimate, clock):

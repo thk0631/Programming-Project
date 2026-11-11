@@ -425,3 +425,4 @@ class PhaseWireTests(unittest.TestCase):
     def test_explicit_selection_no_legacy_fallback(self):
         with self.assertRaisesRegex(ValueError,'EXPLICIT_PHASE_SELECTION_REQUIRED'):
             d.prepare_phase_child(ROOT,dict(binding=asdict(self.binding)),'core')
+

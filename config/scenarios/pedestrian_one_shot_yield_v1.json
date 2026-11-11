@@ -1,0 +1,11 @@
+{
+  "policy": "pedestrian_one_shot_yield_v1",
+  "base_policy": "pedestrian_last_valid_4s_v1",
+  "completion": "FIRST_SAFE_RESUME_APPLIED_NEXT_FRAME_READBACK_END_ACK",
+  "after_completion": "DISABLE_PERSON_YIELD_KEEP_DEPTH_AND_CONTRACT_PROTECTION",
+  "scope": "CARLA_SINGLE_CROSSING_NO_RETURN_EXPERIMENT",
+  "map": "Town02",
+  "road_id": 19,
+  "lane_id": -1,
+  "default_enabled": false
+}

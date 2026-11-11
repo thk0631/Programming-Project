@@ -1,0 +1,78 @@
+{
+  "profile": "remote_pedestrian_resume20_v1",
+  "default_enabled": false,
+  "actual_enabled": true,
+  "map": "Town02",
+  "coordinate_system": "project right-handed; CARLA y/yaw negated",
+  "dt_s": 0.05,
+  "road_id": 19,
+  "lane_id": -1,
+  "route_file": "config/routes/f01_road19_resume20_v1.json",
+  "route_sha256": "2526dd0eebfdb4f1b735fc5f3cec0f05966d8ece163e44a3b0901eddb6786151",
+  "map_sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d",
+  "wheelbase_m": 2.86046875,
+  "max_steer_rad": 1.2217303432379762,
+  "position_tolerance_m": 0.5,
+  "stop_speed_mps": 0.2,
+  "lead_sensor_scope": "DISABLED_CLOSED_PREPARED_SCENE_NOT_FREE_SPACE",
+  "owners": {
+    "world": "scenario_runner",
+    "vehicles": "scenario_runner",
+    "tick": "scenario_runner",
+    "sensors": "project_sensor_adapter"
+  },
+  "speed_caution_kmh": 25.0,
+  "cruise_band_kmh": [
+    19.0,
+    21.0
+  ],
+  "cruise_hold_s": 3.0,
+  "requested_speed_mps": 5.555555555555555,
+  "speed_limit_mps": 6.944444444444445,
+  "speed_limit_handling": "CAUTION_RECORD_ONLY",
+  "crossing_s_m": 44.0,
+  "lateral_start_m": -3.5,
+  "lateral_end_m": 8.0,
+  "far_side_clear_lateral_m": 6.3,
+  "walker_speed_mps": 1.2,
+  "trigger_distance_m": [
+    30.0,
+    34.0
+  ],
+  "trigger_speed_mps": [
+    4.5,
+    6.944444444444445
+  ],
+  "trigger_ttc_s": [
+    4.0,
+    7.6
+  ],
+  "minimum_actor_gap_m": 2.0,
+  "stop_hold_s": 1.0,
+  "window_s": 60.0,
+  "max_requests": 1201,
+  "pedestrian_model": "walker.pedestrian.0001",
+  "pedestrian_role": "f01_pedestrian",
+  "depth_width": 960,
+  "depth_height": 720,
+  "depth_fov": 135.0,
+  "depth_xyz": [
+    2.35,
+    0.0,
+    2.4
+  ],
+  "depth_rotation": [
+    -40.0,
+    0.0,
+    0.0
+  ],
+  "depth_range_m": 35.0,
+  "depth_sample_spacing_m": 0.15,
+  "depth_error_margin_m": 0.02,
+  "depth_body_headroom_m": 0.2,
+  "rgb_extent_margin_m": 0.4,
+  "clear_confirmation_s": 0.5,
+  "spectator_interval_s": 0.2,
+  "participation": "ONE_EGO_ONE_WALKER_NO_MONITOR",
+  "clearance": "RGB_BODY_ENVELOPE_AND_CURRENT_DEPTH_VOLUME"
+}

@@ -74,7 +74,7 @@ class PhaseGuard(SteadyGuard):
     """
     time_contract=CONTRACT
 
-    def __init__(self, monotonic, *, offline_only=False, test_authority=None, live_authority=None, diagnostic_profile=None):
+    def __init__(self, monotonic, *, offline_only=False, test_authority=None, live_authority=None, diagnostic_profile=None, normal_cycle_deadline_mode='strict'):
         self.phase_live_authority=live_authority
         self.phase_test_authority=test_authority
         if offline_only is not True:
@@ -93,6 +93,28 @@ class PhaseGuard(SteadyGuard):
         self.deadline=None
         self.deadline_kind=None
         self.session_deadline=None
+        mode=(live_authority.approval.get('normal_cycle_deadline_mode','strict')
+              if live_authority else normal_cycle_deadline_mode)
+        if (mode not in ('strict','diagnostic_only') or
+                (mode!='strict' and (profile!='remote_pedestrian_resume20_v1' or test_authority is not None)) or
+                (live_authority is not None and normal_cycle_deadline_mode!='strict')):
+            raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
+        if mode=='diagnostic_only' and live_authority:
+            from .scenario_observation import selected
+            if not selected(live_authority.approval):raise ValueError('F01_DEBUG_CYCLE_MODE_SCOPE')
+        self.normal_cycle_deadline_mode=mode
+        self.cycle_started=None;self.cycle_warned=False;self.ack_deadline=None
+        self.cycle_warnings=[]
+
+    def begin_cycle_locked(self,now):
+        self.cycle_started=now;self.cycle_warned=False
+        self.deadline=now+self.cycle_budget_s;self.deadline_kind='CYCLE'
+
+    def wait_deadline(self):
+        if self.deadline_kind=='CYCLE' and self.normal_cycle_deadline_mode=='diagnostic_only':
+            # Finite stalled-operation watchdog, separate from the 200ms warning.
+            return min(self.cycle_started+2.,self.ack_deadline or math.inf)
+        return self.deadline
 
     @property
     def cycle_budget_s(self):return self._cycle_budget_s
@@ -147,7 +169,19 @@ class PhaseGuard(SteadyGuard):
             self._trip('INVALID_MONOTONIC_CLOCK', self.last_wall)
         else:
             self.last_wall=now
-            if self.deadline is not None and now > self.deadline:
+            diagnostic=self.deadline_kind=='CYCLE' and self.normal_cycle_deadline_mode=='diagnostic_only'
+            if diagnostic and now>self.deadline and not self.cycle_warned:
+                self.cycle_warned=True
+                evidence=dict(event='CYCLE_DEADLINE_WARNING',epoch=getattr(p,'epoch',None),
+                    frame=getattr(p,'frame',None),stage=getattr(p,'stage',None),
+                    local_s=now,elapsed_wall_s=now-self.cycle_started,threshold_s=self.cycle_budget_s)
+                self.cycle_warnings.append(evidence)
+                if isinstance(p,PhaseContract):p._event('CYCLE_DEADLINE_WARNING',elapsed_wall_s=now-self.cycle_started)
+            if diagnostic and now>self.cycle_started+2.:
+                self._trip('CYCLE_IO_STALL_TIMEOUT',now)
+            elif self.ack_deadline is not None and now>self.ack_deadline:
+                self._trip('PHASE_ACK_TIMEOUT',now)
+            elif not diagnostic and self.deadline is not None and now > self.deadline:
                 self._trip(self.deadline_kind+'_DEADLINE', now)
                 self.fault_deadline=self.deadline
             elif self.pending is not None and now-self.pending > self.cycle_budget_s:
@@ -189,6 +223,7 @@ class RemotePhase:
         self.binding,self.guard=binding,guard
         self.epoch=0;self.frame=None;self.request_id='';self.stage='STARTUP'
         guard.phase_owner=self
+        self.end_confirmed_callback=None
 
     def validate_request_locked(self, request):
         if (self.stage != 'REQUEST' or request.binding != self.binding or
@@ -212,7 +247,7 @@ class RemotePhase:
                     if (self.stage != 'PREPARE' or (r.epoch,r.frame)!=(self.epoch,self.frame) or not r.request_id):
                         raise RuntimeError('PHASE_BEGIN_ORDER')
                     self.stage='REQUEST';self.request_id=r.request_id
-                    self.guard.deadline=now+self.guard.cycle_budget_s;self.guard.deadline_kind='CYCLE'
+                    self.guard.begin_cycle_locked(now)
                 elif r.stage == 'END':
                     if (self.stage != 'REQUEST' or (r.epoch,r.frame,r.request_id) !=
                             (self.epoch,self.frame,self.request_id)):
@@ -240,6 +275,7 @@ class RemotePhase:
                 raise RuntimeError('END_ACK_COMPLETION_MISMATCH')
             if self.guard.session_deadline is None:raise RuntimeError('CORE_SESSION_BOUND_REQUIRED')
             self.stage='COMPLETE'
+            if self.end_confirmed_callback is not None:self.end_confirmed_callback(record)
             self.guard.deadline=None;self.guard.deadline_kind=None
 
 
@@ -265,7 +301,7 @@ class PhaseWait:
     def check(self):return self.phase.check_live()
     def remaining(self):
         now=self.check()
-        return max(0.,self.phase.guard.deadline-now)
+        return max(0.,self.phase.guard.wait_deadline()-now)
     def get(self, queue, deadline, monotonic):
         while True:
             self.check()
@@ -403,13 +439,18 @@ class PhaseContract:
         """Normal diagnostic end: no fabricated Abort, no repeated recovery budget."""
         self._owner()
         with self.guard.lock:
-            if reason!='DIAGNOSTIC_COMPLETE' and not (reason=='NORMAL_STOP_CANDIDATE' and
+            debug=bool(getattr(self.boundary,'debug_observe',None) and reason in ('DEBUG_OBSERVATION_COMPLETE','DEBUG_USER_STOP'))
+            if not debug and reason!='DIAGNOSTIC_COMPLETE' and not (reason=='NORMAL_STOP_CANDIDATE' and
                     getattr(self.boundary,'remote_follow',False)) and not (
-                    reason=='CONFLICT_STOP_COMPLETE' and getattr(self.boundary,'conflict_stop',False)):
+                    reason=='CONFLICT_STOP_COMPLETE' and getattr(self.boundary,'conflict_stop',False)) and not (
+                    reason=='ENDPOINT_STOP_CANDIDATE' and getattr(self.boundary,'endpoint',False)) and not (
+                    reason=='MOVING_LEAD_COMPLETE' and getattr(self.boundary,'moving_lead',False)) and not (
+                    reason=='PEDESTRIAN_STOP_HELD' and getattr(self.boundary,'endpoint',False)
+                    and getattr(self.boundary,'pedestrian_complete',False)):
                 raise RuntimeError('TERMINAL_SCOPE_MISMATCH')
             if self.terminal:return
             now=self.guard._check()
-            if self.stage!='COMPLETE' or self.inflight or self.apply_inflight or self.brake:
+            if (self.stage!='COMPLETE' and not (debug and self.stage=='STARTUP')) or self.inflight or self.apply_inflight or self.brake:
                 raise RuntimeError('TERMINAL_STOP_ORDER')
             self.terminal=True
             self.abort_locked(now,reason)
@@ -488,6 +529,9 @@ class PhaseContract:
 
     def tick_timeout(self,args,kwargs):
         """CARLA per-call frame-wait argument only; NOT the tick-cue RPC timeout."""
+        if self.inflight and self.inflight[2]=='OBSERVATION':
+            self._observation_check()
+            return (),{'seconds':.2}
         if not self.inflight or self.inflight[2]!='BRAKE':return args,kwargs
         with self.guard.lock:
             remaining=max(0.,self.brake['deadline']-self._brake_check_locked())
@@ -506,7 +550,8 @@ class PhaseContract:
     def tick_call_start(self):
         with self.guard.lock:
             if self.inflight is None or self.tick_native_started:raise RuntimeError('TICK_NATIVE_CALL_ORDER')
-            if self.inflight[2]=='BRAKE':self._brake_check_locked()
+            if self.inflight[2]=='OBSERVATION':self._observation_check()
+            elif self.inflight[2]=='BRAKE':self._brake_check_locked()
             else:self.guard._check()
             self.tick_native_started=True;self._event('TICK_NATIVE_CALL_ENTERED')
 
@@ -531,7 +576,10 @@ class PhaseContract:
         self.events.append(dict(event=event,stage=self.stage,epoch=self.epoch,frame=self.frame,
             request_id=self.request_id,local_s=self.guard.last_wall,deadline=self.guard.deadline,
             pid=os.getpid(),thread_id=get_ident(),clock_domain='PROCESS_MONOTONIC',binding=asdict(self.binding),
-            owner='SR_OWNER',expected_next_frame=None if self.frame is None else self.frame+1,**kw))
+            owner='SR_OWNER',expected_next_frame=None if self.frame is None else self.frame+1,
+            cycle_elapsed_wall_s=(self.guard.last_wall-self.guard.cycle_started
+                if self.guard.deadline_kind=='CYCLE' and self.guard.cycle_started is not None else None),
+            normal_cycle_deadline_mode=self.guard.normal_cycle_deadline_mode,**kw))
 
     def fail(self,reason):
         self.guard.abort(reason)
@@ -594,6 +642,8 @@ class PhaseContract:
         request=self._message(stage)
         with self.guard.lock:
             self.guard._check();self.ack_expected=request
+            if self.guard.normal_cycle_deadline_mode=='diagnostic_only':
+                self.guard.ack_deadline=self.guard.last_wall+.2
         response=self.link.exchange(phase_wire(request),self.wait)
         self.accept_ack(response)
 
@@ -607,6 +657,7 @@ class PhaseContract:
                         r.request_id,'ACK_'+r.stage,'core') or key in self.ack_used):
                     raise RuntimeError('PHASE_ACK_MISMATCH_OR_DUPLICATE')
                 self.ack_used.add(key);self.ack_expected=None;self._event(ack.stage)
+                self.guard.ack_deadline=None
         except Exception as exc:self.fail(str(exc))
 
     @latched_transition
@@ -621,8 +672,12 @@ class PhaseContract:
                 raise RuntimeError('PREPARE_EVIDENCE_OR_REENTRY')
             # Receipt/readback eligibility first; the live proof query itself is
             # part of the same 2s, not an uncovered pre-PREPARE blocking wait.
+            completed=self.stage=='COMPLETE'
             self.stage='PREPARE_VERIFY'
-            self.guard.deadline=self.startup_deadline if self.epoch==0 and self.startup_deadline is not None else now+2.
+            # Completed-cycle bookkeeping already belongs to the next bounded
+            # PREPARE. Do not renew that budget when entering prepare().
+            if not completed:
+                self.guard.deadline=self.startup_deadline if self.epoch==0 and self.startup_deadline is not None else now+2.
             self.guard.deadline_kind='PREPARE'
             self._event('PREPARE_BUDGET_STARTED')
         live=self._world_clock()
@@ -642,7 +697,7 @@ class PhaseContract:
             if self.stage!='PREPARE' or self.ack_expected is not None or clock!=self.clock:
                 raise RuntimeError('PHASE_REQUEST_ORDER')
             self.request_id=request_id;self.stage='REQUEST'
-            self.guard.deadline=now+self.guard.cycle_budget_s;self.guard.deadline_kind='CYCLE'
+            self.guard.begin_cycle_locked(now)
             self._event('REQUEST_STARTED')
         self._roundtrip('BEGIN')  # budget already running before codec, queue, ACK
 
@@ -662,18 +717,29 @@ class PhaseContract:
             if self.closed or self.apply_inflight is not None:raise RuntimeError('COMMAND_OWNER_CLOSED_OR_IN_FLIGHT')
             if normal:
                 self.guard._check()
+                if (self.guard.normal_cycle_deadline_mode=='diagnostic_only' and
+                        (self.peer is None or self.peer.tracker.sent_wall is None or
+                         self.guard.last_wall-self.peer.tracker.sent_wall>.2)):
+                    raise RuntimeError('STALE_COMMAND_BEFORE_APPLY')
                 diagnostic=self.diagnostic_apply
                 matched=(diagnostic is not None and diagnostic==(self.epoch,self.request_id,clock,self.command,command))
                 if self.stage!='PROPOSAL' or clock!=self.clock or live!=clock or (command!=self.command and not matched):
                     raise RuntimeError('PHASE_APPLY_PERMIT')
                 if getattr(self.boundary,'phase_brake_only',False) and not matched:
                     raise RuntimeError('DIAGNOSTIC_OVERRIDE_REQUIRED')
+                if getattr(self.boundary,'endpoint',False) and (matched or self.guard.cycle_budget_s!=.2 or
+                        self.epoch>int(self.boundary.prepared_route.config['window_s']/.05)+1 or command!=self.command):
+                    raise RuntimeError('ENDPOINT_APPLY_PERMIT')
                 if getattr(self.boundary,'remote_follow',False) and (
                         matched or self.guard.cycle_budget_s!=.2 or self.epoch>361 or command!=self.command):
                     raise RuntimeError('REMOTE_FOLLOW_APPLY_PERMIT')
+                if getattr(self.boundary,'moving_lead',False) and (
+                        matched or self.guard.cycle_budget_s!=.2 or
+                        self.epoch>int(self.boundary.moving_lead_plan.config['window_s']/.05)+1 or command!=self.command):
+                    raise RuntimeError('MOVING_LEAD_APPLY_PERMIT')
                 if getattr(self.boundary,'conflict_stop',False) and (
-                        matched or self.guard.cycle_budget_s!=.2 or self.epoch>(40 if getattr(self.boundary,'moving_crossing',False) else 20) or
-                        command!=self.command or (command.throttle,command.brake,command.steer)!=(0.,1.,0.)):
+                        matched or self.guard.cycle_budget_s!=.2 or self.epoch>(1600 if getattr(self.boundary,'local_restart',False) or getattr(self.boundary,'driving',False) else 600 if getattr(self.boundary,'intersection',False) else 40 if getattr(self.boundary,'moving_crossing',False) else 20) or
+                        command!=self.command or (not getattr(self.boundary,'approach_yield',False) and not getattr(self.boundary,'driving',False) and (command.throttle,command.brake,command.steer)!=(0.,1.,0.))):
                     raise RuntimeError('CONFLICT_STOP_APPLY_PERMIT')
                 self.stage='APPLY_IN_FLIGHT';self._event('APPLY_AUTHORIZED')
             else:
@@ -701,9 +767,37 @@ class PhaseContract:
                 self._brake_check_locked()
                 self.brake['status']='BRAKE_APPLIED';self.recovery='BRAKE_APPLIED'
 
+    def _observation_check(self):
+        o=getattr(self.boundary,'debug_observe',None)
+        if not o or not o.hold or o.ending or self.closed:raise RuntimeError('OBSERVATION_SCOPE_CLOSED')
+        authority=self.guard.phase_live_authority
+        if authority is None:raise RuntimeError('OBSERVATION_AUTHORITY_REQUIRED')
+        authority.lease.check()
+        if self.guard.monotonic()>self.observation_deadline:raise RuntimeError('OBSERVATION_TICK_DEADLINE')
+
+    def observe_braked(self,clock):
+        # Sole SR owner, after the original Abort decision. Never resets its
+        # .2s budget, normal admission, peer state, command or ACK sequence.
+        self._owner()
+        o=getattr(self.boundary,'debug_observe',None)
+        last=self.boundary.last_application
+        if (not o or not o.hold or self.inflight or self.apply_inflight or not self.brake or
+                self.brake['status'] not in ('CONFIRMED','NOT_VERIFIED') or not last or not last['api_returned'] or
+                last['command']['throttle']!=0. or last['command']['brake']!=1.):
+            raise RuntimeError('OBSERVATION_NO_COMPLETED_BRAKE_ATTEMPT')
+        self.observation_deadline=self.guard.monotonic()+.2
+        self._observation_check()
+        if self._world_clock()!=clock:raise RuntimeError('OBSERVATION_WORLD_FRAME')
+        self.observation_permit=clock
+
     @latched_transition
     def before_tick(self,port):
         self._owner()
+        if getattr(self,'observation_permit',None) is not None:
+            self._observation_check();clock=self._world_clock()
+            if port is not self.world or clock!=self.observation_permit or self.inflight or self.apply_inflight:raise RuntimeError('OBSERVATION_TICK_PERMIT')
+            self.observation_permit=None;self.inflight=(self.epoch,clock,'OBSERVATION');self.tick_native_started=False
+            self._event('OBSERVATION_TICK_AUTHORIZED');return
         with self.guard.lock:
             if self.guard.fault.is_set() or self.terminal:self._brake_check_locked()
             else:self.guard._check()
@@ -731,7 +825,7 @@ class PhaseContract:
                     preparation=getattr(self.boundary,'preparation',None)
                     category=('ACTOR_PREPARATION' if preparation is not None and not preparation.ready
                               else 'SENSOR_PREPARATION')
-                    if self.diagnostic_bootstrap_ticks[category]>=40:
+                    if self.diagnostic_bootstrap_ticks[category]>=(102 if category=='ACTOR_PREPARATION' and getattr(self.boundary,'debug_observe',None) else 40):
                         raise RuntimeError('DIAGNOSTIC_BOOTSTRAP_TICK_BUDGET:'+category)
                     self.diagnostic_bootstrap_ticks[category]+=1
                     self._event('DIAGNOSTIC_BOOTSTRAP_TICK',category=category,
@@ -746,6 +840,27 @@ class PhaseContract:
     @latched_transition
     def tick_returned(self,port,frame):
         with self.guard.lock:
+            if self.inflight and self.inflight[2]=='NORMAL' and not self.guard.fault.is_set():
+                try:self.guard._check()
+                except RuntimeError:
+                    # A native return can be known without a verified World snapshot.
+                    # Check the local deadline before starting a new settings RPC.
+                    sent=self.inflight
+                    if port is self.world and self.tick_native_started and frame==sent[1].frame+1:
+                        self.inflight=None;self.tick_native_started=False
+                        self.stage='ABORT_RETURNED'
+                        self._event('LATE_NORMAL_RETURN_SNAPSHOT_NOT_VERIFIED',
+                                    observed_s=self.guard.monotonic(),returned_frame=frame)
+                        return
+                    raise
+            if self.inflight and self.inflight[2]=='NORMAL' and self.guard.fault.is_set():
+                try:self._brake_check_locked()
+                except RuntimeError:
+                    # Native has returned; an expired Abort cannot be verified
+                    # by starting a fresh blocking settings RPC. No new tick.
+                    self.inflight=None;self.tick_native_started=False
+                    self._event('LATE_NORMAL_RETURN_SNAPSHOT_NOT_VERIFIED',observed_s=self.guard.monotonic(),returned_frame=frame)
+                    raise
             if self.inflight and self.inflight[2]=='BRAKE':
                 self._event('BRAKE_TICK_RETURN_OBSERVED',observed_s=self.guard.monotonic(),returned_frame=frame)
                 try:self._brake_check_locked()
@@ -764,6 +879,10 @@ class PhaseContract:
             self.inflight=None;self.tick_native_started=False
             self.tick_receipt=dict(frame=frame,epoch=sent[0],kind=sent[2])
             self._event('TICK_RETURNED',returned_frame=frame)
+            if sent[2]=='OBSERVATION':
+                self._observation_check()
+                self.boundary.debug_observe.observation_ticks+=1
+                return
             if sent[2]=='BRAKE':
                 self._brake_check_locked();self.brake['status']='READBACK';self.recovery='READBACK'
                 return
@@ -809,6 +928,13 @@ class PhaseContract:
             self._roundtrip('END')  # no unbudgeted PARK/ACK gap after consume
             with self.guard.lock:
                 self.guard._check();self.stage='COMPLETE';self._event('CYCLE_COMPLETE')
+                # END ACK + next-frame readback finished under CYCLE's .2s.
+                # Retire only that completed lease, atomically. The existing
+                # next PREPARE 2s includes evaluation/logging before prepare();
+                # no idle gap, new tick permission, or control authority.
+                self.guard.deadline=self.guard.last_wall+2.
+                self.guard.deadline_kind='PREPARE'
+                self._event('NEXT_PREPARE_BUDGET_STARTED')
 
     def close(self):
         with self.guard.lock:

@@ -5,7 +5,8 @@ param(
  [Parameter(Mandatory)][string]$RecordDirectory,
  [Parameter(Mandatory)][ValidatePattern('^m4sr-[a-z0-9-]+$')][string]$RunId,
  [string]$ApprovalId,
- [switch]$UserApproved
+ [switch]$UserApproved,
+ [switch]$ValidateRecordPathOnly
 )
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
@@ -19,6 +20,12 @@ $ruleNames=@(
  'UDP Query User{E6216C22-3922-4B70-80C0-2B8255CE17A0}D:\carla\0.9.16\carlaue4\binaries\win64\carlaue4-win64-shipping.exe'
 )
 
+function Assert-M4RecordPath([string]$Path,[string]$ProjectRoot) {
+ $allowed=[IO.Path]::GetFullPath((Join-Path $ProjectRoot 'results/analysis/2026-10-12-m4-system-integration'))+[IO.Path]::DirectorySeparatorChar
+ $candidate=[IO.Path]::GetFullPath($Path)
+ if(-not ($candidate+[IO.Path]::DirectorySeparatorChar).StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)){throw 'RECORD_PATH_OUTSIDE_THIS_TASK'}
+ return $candidate
+}
 function Write-NewRecord([string]$Name,$Value) {
  $file=Join-Path $script:recordPath $Name
  $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($Value|ConvertTo-Json -Depth 15))
@@ -73,6 +80,7 @@ function Set-ScopedRules {
 }
 function Restore-SavedSettings($Before) {
  # Also callable after a partial Apply or a terminated administrator process.
+ Set-M4DiagnosticStage 'RESTORE_GUARD' $true
  Assert-NoCarla
  if($Before.TaskId -cne $taskId -or $Before.AppKey -cne $appKey -or $Before.AppKeyWasPresent -ne $false -or
     $Before.DumpFolder -cne $dumpFolder -or @($Before.RulesBefore).Count -ne 2){throw 'BACKUP_IDENTITY_MISMATCH'}
@@ -96,6 +104,7 @@ function Restore-SavedSettings($Before) {
   }
  }
  # Restore all address/port filters, verify, then restore DeferToUser last.
+ Set-M4DiagnosticStage 'RESTORE_SETTINGS' $true
  foreach($name in $ruleNames){
   $rule=Get-NetFirewallRule -PolicyStore PersistentStore -Name $name
   $rule|Get-NetFirewallAddressFilter|Set-NetFirewallAddressFilter -LocalAddress Any -RemoteAddress Any|Out-Null
@@ -113,13 +122,56 @@ function Restore-SavedSettings($Before) {
  })
  if(Test-Path -LiteralPath $appKey){Remove-Item -LiteralPath $appKey -ErrorAction Stop}
  if(Test-Path -LiteralPath $appKey){throw 'WER_RESTORE_READBACK_MISMATCH'}
+ Set-M4DiagnosticStage 'RESTORE_COMPLETE' $true
  return @{TaskId=$taskId;ApprovalId=$ApprovalId;Status='RESTORED_ORIGINAL_STATE';UTC=[DateTimeOffset]::UtcNow.ToString('o');
   Rules=$restored;ActiveRules=@(foreach($name in $ruleNames){Get-RuleRecord $name 'ActiveStore'});
   AppKeyPresent=$false;DumpFolderPreserved=(Test-Path -LiteralPath $dumpFolder)}
 }
 function Assert-NoCarla {
- if(@(Get-CimInstance Win32_Process -Filter "Name LIKE '%Carla%' OR Name LIKE 'CrashReport%'" -ErrorAction Stop).Count){throw 'CARLA_OR_CRASH_REPORT_PROCESS_PRESENT'}
- if(@(Get-NetTCPConnection -ErrorAction Stop|Where-Object {$_.LocalPort -in 2000,2001,2002 -or $_.RemotePort -in 2000,2001,2002}).Count){throw 'CARLA_PORT_PRESENT'}
+ $processes=@(Get-CimInstance Win32_Process -Filter "Name LIKE '%Carla%' OR Name LIKE 'CrashReport%'" -ErrorAction Stop)
+ $tcp=@(Get-NetTCPConnection -ErrorAction Stop|Where-Object {$_.LocalPort -in 2000,2001,2002 -or $_.RemotePort -in 2000,2001,2002})
+ $udp=@(Get-NetUDPEndpoint -ErrorAction Stop|Where-Object {$_.LocalPort -in 2000,2001,2002})
+ $ports=@(foreach($t in $tcp){
+  $state=[string]$t.State
+  $reason=Get-M4PortDisposition 'TCP' $t.LocalPort $t.RemotePort $state
+  [ordered]@{Protocol='TCP';LocalAddress=$t.LocalAddress;LocalPort=$t.LocalPort;RemoteAddress=$t.RemoteAddress;RemotePort=$t.RemotePort;
+   State=$state;OwningProcess=$t.OwningProcess;Disposition=$reason}
+ };foreach($u in $udp){
+  [ordered]@{Protocol='UDP';LocalAddress=$u.LocalAddress;LocalPort=$u.LocalPort;RemoteAddress=$null;RemotePort=$null;
+   State='BOUND';OwningProcess=$u.OwningProcess;Disposition='LOCAL_UDP_BOUND'}
+ })
+ # Identity is diagnostic only; a failed owner lookup must not turn a veto into permission.
+ $owners=@(foreach($ownerId in @($ports|ForEach-Object OwningProcess|Sort-Object -Unique)){
+  try{
+   $p=Get-CimInstance Win32_Process -Filter "ProcessId=$ownerId" -ErrorAction Stop
+   if($null -eq $p){@{ProcessId=$ownerId;Status='NOT_PRESENT_AT_IDENTITY_QUERY'};continue}
+   $owner=Invoke-CimMethod -InputObject $p -MethodName GetOwner -ErrorAction Stop
+   @{ProcessId=$p.ProcessId;Name=$p.Name;ExecutablePath=$p.ExecutablePath;CommandLine=$p.CommandLine;CreationDate=$p.CreationDate;
+    OwnerDomain=$owner.Domain;OwnerUser=$owner.User;OwnerReturnValue=$owner.ReturnValue}
+  }catch{@{ProcessId=$ownerId;Status='IDENTITY_UNAVAILABLE';Error=$_.ToString()}}
+ })
+ if(Get-Command Write-M4AdminEvent -CommandType Function -ErrorAction SilentlyContinue){
+  Write-M4AdminEvent 'PROCESS_PORT_SNAPSHOT' @{UTC=[DateTimeOffset]::UtcNow.ToString('o');Ports=$ports;Owners=$owners;
+   CarlaProcesses=@($processes|Select-Object ProcessId,Name,ExecutablePath,CreationDate)}
+ }
+ if($processes.Count){throw 'CARLA_OR_CRASH_REPORT_PROCESS_PRESENT'}
+ if(@($ports|Where-Object {$_.Disposition -notin @('REMOTE_PORT_ONLY','CLOSED_NO_LOCAL_BINDING')}).Count){throw 'LOCAL_CARLA_PORT_UNAVAILABLE'}
+}
+function Get-M4PortDisposition([string]$Protocol,[int]$LocalPort,[int]$RemotePort,[string]$State) {
+ # CARLA binds locally. A remote peer's port number is not a local reservation.
+ if($LocalPort -notin 2000,2001,2002){return 'REMOTE_PORT_ONLY'}
+ if($Protocol -ceq 'UDP'){return 'LOCAL_UDP_BOUND'}
+ if($State -ceq 'Closed'){return 'CLOSED_NO_LOCAL_BINDING'}
+ if($State -ceq 'Listen'){return 'LOCAL_TCP_LISTENER'}
+ if($State -ceq 'Bound'){return 'LOCAL_TCP_BOUND'}
+ # Established/outbound, TIME_WAIT and unrecognized states are not claimed to
+ # be CARLA servers; their local bind/reuse safety is not proven. Keep the veto.
+ return 'LOCAL_TCP_BINDING_OR_REUSE_UNPROVEN'
+}
+function Set-M4DiagnosticStage([string]$Name,[bool]$MutationStarted=$false) {
+ if(Get-Command Write-M4AdminEvent -CommandType Function -ErrorAction SilentlyContinue){
+  Write-M4AdminEvent 'STAGE' @{Name=$Name;MutationStarted=$MutationStarted}
+ }
 }
 function Assert-Network {
  $addresses=@(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop|Where-Object {$_.InterfaceAlias -like '*WSL*' -and $_.IPAddress -eq $hostAddress -and $_.PrefixLength -eq 20})
@@ -137,8 +189,11 @@ function Assert-Administrator {
  if(-not $UserApproved -or [string]::IsNullOrWhiteSpace($ApprovalId)){throw 'NEW_USER_APPROVAL_REQUIRED'}
 }
 function Get-Plan {
+ Set-M4DiagnosticStage 'PLAN_PROCESS_PORT_GUARD'
  Assert-NoCarla
+ Set-M4DiagnosticStage 'NETWORK_VERIFY'
  Assert-Network
+ Set-M4DiagnosticStage 'WER_FIREWALL_BASELINE_VERIFY'
  if(Test-Path -LiteralPath $appKey){throw 'APP_WER_KEY_ALREADY_EXISTS_REPLAN_REQUIRED'}
  $rules=@(foreach($name in $ruleNames){
   $r=Get-RuleRecord $name;Assert-OriginalRule $r
@@ -156,31 +211,40 @@ function Get-Plan {
   DumpGuarantee=$false;DumpFolderWriteProbe='NOT_RUN';ServerStarts=0;ClientCalls=0}
 }
 
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+if($ValidateRecordPathOnly) {
+ $validated=Assert-M4RecordPath $RecordDirectory $root
+ @{Status='RECORD_PATH_VALID';RecordDirectory=$validated;Actual='NOT_RUN'}|ConvertTo-Json
+ exit 0
+}
 if($Action -eq 'Plan') {
  Get-Plan|ConvertTo-Json -Depth 15
  exit 0
 }
+Set-M4DiagnosticStage 'ADMINISTRATOR_CHECK'
 Assert-Administrator
+Set-M4DiagnosticStage 'PRE_CHANGE_PROCESS_PORT_GUARD'
 Assert-NoCarla
-$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$allowed=[IO.Path]::GetFullPath((Join-Path $root 'results/analysis/2026-10-12-m4-system-integration'))+[IO.Path]::DirectorySeparatorChar
-$script:recordPath=[IO.Path]::GetFullPath($RecordDirectory)
-if(-not ($script:recordPath+[IO.Path]::DirectorySeparatorChar).StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)){throw 'RECORD_PATH_OUTSIDE_THIS_TASK'}
+$script:recordPath=Assert-M4RecordPath $RecordDirectory $root
 
 if($Action -eq 'Apply') {
  $plan=Get-Plan
  if(Test-Path -LiteralPath $recordPath){throw 'NEW_RECORD_DIRECTORY_REQUIRED'}
  if(Test-Path -LiteralPath $dumpFolder){throw 'NEW_DUMP_DIRECTORY_REQUIRED'}
+ Set-M4DiagnosticStage 'BACKUP_CREATE'
  New-Item -ItemType Directory -Path $recordPath -ErrorAction Stop|Out-Null
  Write-NewRecord 'before.json' $plan
  Write-NewRecord 'approval.json' @{ApprovalId=$ApprovalId;UTC=[DateTimeOffset]::UtcNow.ToString('o');Action=$Action}
  $applied=$false
  try {
+  Set-M4DiagnosticStage 'MUTATION_BEGIN' $true
   # The only external filesystem change is this fresh dump folder; no ACL edits.
   New-Item -ItemType Directory -Path $dumpFolder -ErrorAction Stop|Out-Null
   $probe=Join-Path $dumpFolder 'write-check.txt'
   [IO.File]::WriteAllText($probe,'Approved M4 dump destination write check.',[Text.UTF8Encoding]::new($false))
+  Set-M4DiagnosticStage 'FIREWALL_APPLY' $true
   $after=@(Set-ScopedRules)
+  Set-M4DiagnosticStage 'WER_APPLY' $true
   New-Item -Path $appKey -ErrorAction Stop|Out-Null
   New-ItemProperty -LiteralPath $appKey -Name DumpFolder -Value $dumpFolder -PropertyType ExpandString -ErrorAction Stop|Out-Null
   New-ItemProperty -LiteralPath $appKey -Name DumpType -Value 1 -PropertyType DWord -ErrorAction Stop|Out-Null
@@ -193,13 +257,20 @@ if($Action -eq 'Apply') {
    ActiveRules=@(foreach($name in $ruleNames){Get-ConsistentRule $name});
    WER=(Get-ItemProperty -LiteralPath $appKey|Select-Object DumpFolder,DumpType,DumpCount);DumpACL=(Get-Acl -LiteralPath $dumpFolder).AccessToString}
   $applied=$true
+  Set-M4DiagnosticStage 'APPLY_COMPLETE' $true
  } catch {
-  Write-NewRecord 'apply-error.json' @{Status='PARTIAL_OR_FAILED';Error=$_.Exception.Message;RestoreRequired=$true;UTC=[DateTimeOffset]::UtcNow.ToString('o')}
-  throw
+  $firstApplyError=$_
+  if(Get-Command Write-M4AdminFailure -CommandType Function -ErrorAction SilentlyContinue){Write-M4AdminFailure $firstApplyError}
+  try{Write-NewRecord 'apply-error.json' @{Status='PARTIAL_OR_FAILED';Error=$firstApplyError.Exception.Message;RestoreRequired=$true;UTC=[DateTimeOffset]::UtcNow.ToString('o')}}catch{}
+  throw $firstApplyError
  } finally {
   if(-not $applied){
    try{Write-NewRecord 'apply-rollback.json' (Restore-SavedSettings $plan)}
-   catch{Write-NewRecord 'apply-rollback-error.json' @{Error=$_.Exception.Message;Status='RESTORE_NOT_CONFIRMED';UTC=[DateTimeOffset]::UtcNow.ToString('o')}}
+   catch{
+    $restoreError=$_
+    if(Get-Command Write-M4AdminEvent -CommandType Function -ErrorAction SilentlyContinue){Write-M4AdminEvent 'RESTORE_ERROR' @{Error=$restoreError.ToString()}}
+    try{Write-NewRecord 'apply-rollback-error.json' @{Error=$restoreError.Exception.Message;Status='RESTORE_NOT_CONFIRMED';UTC=[DateTimeOffset]::UtcNow.ToString('o')}}catch{}
+   }
   }
  }
  exit 0

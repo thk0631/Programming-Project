@@ -88,8 +88,8 @@ class ScenarioDetectorProcess:
     metadata = METADATA
 
     def __init__(self, project_root, session_id, output_dir, *,
-                 python_executable='/home/WSL_USER/.venvs/m3-perception-rfdetr/bin/python',
-                 weights='/home/WSL_USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth',
+                 python_executable='/home/USER/.venvs/m3-perception-rfdetr/bin/python',
+                 weights='/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth',
                  startup_timeout_s=90., response_timeout_s=2.):
         if (not isinstance(session_id, str) or not session_id.strip()
                 or not 0 < startup_timeout_s <= 180 or not 0 < response_timeout_s <= 10):

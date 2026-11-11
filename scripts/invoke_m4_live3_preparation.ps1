@@ -62,6 +62,13 @@ function Invoke-Live3PreparationGate {
  if($entryExit -ne 0 -or $proof.CanStart -isnot [bool] -or -not $proof.CanStart){throw $proof.Code}
  $approved=Get-Content -LiteralPath $pending -Raw|ConvertFrom-Json -DateKind String
  if($proof.RunId -cne $approved.run_id -or $proof.ApprovalId -cne $approved.approval_id){throw 'PREFLIGHT_APPROVAL_BINDING'}
+ # Use the administrator consumer's exact path policy before claiming a delivery or starting WSL.
+ $pathText=& $shell -NoProfile -File (Join-Path $root 'scripts/prepare_m4_diagnostics.ps1') -Action Apply -RecordDirectory (Join-Path $out 'diagnostics-settings') -RunId $approved.run_id -ValidateRecordPathOnly 2>&1
+ $pathExit=$LASTEXITCODE
+ Record 'diagnostics-path-preflight.json' @{ExitCode=$pathExit;Text=($pathText|Out-String);UTC=[DateTimeOffset]::UtcNow.ToString('o');Actual='NOT_RUN'}
+ if($pathExit -ne 0){throw 'DIAGNOSTICS_RECORD_PATH_INVALID'}
+ $pathProof=($pathText|Out-String)|ConvertFrom-Json -ErrorAction Stop
+ if($pathProof.Status -cne 'RECORD_PATH_VALID' -or $pathProof.RecordDirectory -ine [IO.Path]::GetFullPath((Join-Path $out 'diagnostics-settings'))){throw 'DIAGNOSTICS_RECORD_PATH_PROOF_INVALID'}
  return $approved
 }
 function Assert-Live3Delivery([switch]$Claim) {

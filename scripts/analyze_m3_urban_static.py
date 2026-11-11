@@ -16,7 +16,7 @@ from autonomy.m3_urban_measurement import world_point,unique_projection
 from autonomy.m3_gap import percentile
 from autonomy.route import Route
 
-WEIGHTS='/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth'
+WEIGHTS='/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth'
 SHA='d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d'
 IDENTITY=SensorMount((0.,0.,0.),(0.,0.,0.))
 

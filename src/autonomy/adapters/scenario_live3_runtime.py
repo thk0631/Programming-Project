@@ -201,11 +201,20 @@ class ActualLive3Runtime(Live3PhaseRuntime):
     def bind(self,session_id,world,ego,*,requested_speed_mps):
         if self.used:raise RuntimeError('PHASE_RUNTIME_ALREADY_BOUND')
         self.used=True;self.verify_sources()
-        if session_id!=self.run_id or requested_speed_mps!=10/3.6:raise ValueError('LIVE3_RUNTIME_REQUEST')
+        if session_id!=self.run_id or requested_speed_mps!=self.owner.approval['requested_speed_kmh']/3.6:raise ValueError('LIVE3_RUNTIME_REQUEST')
         files={name:self.source_manifest[name] for name in
             core_files(self.profile)}
         digest=hashlib.sha256(json.dumps(dict(files=files,requested_speed_mps=requested_speed_mps),
             sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+        if self.profile in ('remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1'):
+            from ..scenario_endpoint import load_prepared_endpoint
+            from ..scenario_integrated import prepared_from_approval
+            prepared=prepared_from_approval(self.root,self.owner.approval)
+            if requested_speed_mps!=prepared.config['requested_speed_mps']:raise ValueError('ENDPOINT_LIVE_SPEED_BINDING')
+            digest=prepared.binding.config_sha256
+        if self.profile=='remote_straight_moving_lead_v1':
+            from ..scenario_moving_lead import load_moving_lead
+            digest=load_moving_lead(self.root,live=True).sha256
         self.binding=ScenarioBinding(self.run_id,session_id,world.id,ego.id,digest)
         authority=self.owner.bind(self.binding,world)
         try:

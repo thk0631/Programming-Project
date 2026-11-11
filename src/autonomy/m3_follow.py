@@ -71,7 +71,7 @@ class SensorFollowControl:
         self.abort_reason = None
         self.world = None
 
-    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None):
+    def step(self, ego, selection, clock, *, admission=None, target_constraint=None, stop_only_packet=None, driving_observation=None, prepared_route=None, signal_owner=None, signals=None, turn_plan=None):
         if type(ego) is not EgoState or ego.stamp.source not in (Source.SENSOR, Source.DERIVED):
             raise TypeError('Only sensor-derived EgoState is accepted')
         if type(selection) not in (LeadSelection, type(None)):
@@ -80,7 +80,58 @@ class SensorFollowControl:
         reason=None;age=None
         validation_started=monotonic()  # Diagnostic only; simulation age remains authoritative.
         stop_only=stop_only_packet is not None
-        if stop_only:
+        driving=driving_observation is not None
+        endpoint=prepared_route is not None
+        from .scenario_pedestrian import with_lead
+        combined=with_lead(prepared_route)
+        if combined:
+            from .scenario_moving_lead import MovingLeadHold
+            if type(getattr(target_constraint,'lead_owner',None)) is not MovingLeadHold:
+                raise ValueError('F01_LEAD_OWNER_REQUIRED')
+        if turn_plan is not None:
+            from .scenario_turns import PreparedTurnPlan,PreparedMapRoute
+            if type(turn_plan) not in (PreparedTurnPlan,PreparedMapRoute) or turn_plan.prepared is not prepared_route:
+                raise ValueError('TURN_FOLLOW_SCOPE')
+            self.hint=turn_plan.proof(ego,clock)['segment']
+        if signal_owner is not None:
+            from .scenario_signal import RemoteRouteSignals, validate_input
+            if type(signal_owner) is not RemoteRouteSignals or signal_owner.plan.route is not self.route or stop_only or driving:
+                raise ValueError('SIGNAL_FOLLOW_SCOPE')
+            validate_input(signals,clock)
+            if signals.plan_sha256!=signal_owner.plan.sha256:raise ValueError('SIGNAL_PLAN_MISMATCH')
+        elif signals is not None:raise ValueError('SIGNAL_OPT_IN_REQUIRED')
+        if endpoint:
+            from .scenario_endpoint import PreparedEndpoint
+            from .pedestrian_stop import PedestrianStopHold
+            from .pedestrian_resume import PedestrianObservedResume,PROFILE as RESUME_PROFILE
+            expected_owner=PedestrianObservedResume if prepared_route.binding.profile==RESUME_PROFILE else PedestrianStopHold
+            if prepared_route.binding.profile==RESUME_PROFILE and prepared_route.config.get('resume_policy')=='pedestrian_one_shot_yield_v1':
+                from .pedestrian_one_shot import OneShotYield
+                expected_owner=OneShotYield
+            from .scenario_integrated import selected
+            if selected(prepared_route):
+                from .integrated_pedestrian_stage import IntegratedPedestrianStage
+                expected_owner=IntegratedPedestrianStage
+            if type(prepared_route) is not PreparedEndpoint or prepared_route.route is not self.route or (selection is not None and not combined) or stop_only or driving or (target_constraint is not None and type(getattr(target_constraint,'f01_owner',None)) is not expected_owner):
+                raise ValueError('ENDPOINT_FOLLOW_SCOPE')
+            proof=prepared_route.proof(ego,self.hint)
+            age=0.
+            if combined:
+                from .scenario_integrated import selected,validate_lead_scope
+                active=validate_lead_scope(prepared_route,ego,selection) if selected(prepared_route) else True
+                if active:
+                    reason=lead_input_error(selection,clock)
+                    age=clock.timestamp_s-selection.observation.stamp.timestamp_s
+        elif driving:
+            from .intersection_driving import validate_observation, IntersectionDrivingConstraint
+            validate_observation(driving_observation,clock)
+            if stop_only or type(getattr(target_constraint,'driving_owner',None)) is not IntersectionDrivingConstraint:
+                raise ValueError('DRIVING_OWNER_REQUIRED')
+            # Absence of an on-route lead is not fabricated free-space. The
+            # independent driving evidence controls permission in this profile.
+            if selection is not None and selection.observation.exists:reason=lead_input_error(selection,clock)
+            age=clock.timestamp_s-driving_observation.crossing.stamp.timestamp_s
+        elif stop_only:
             from .scenario_continuity import validate_stop_inputs
             if not callable(target_constraint):raise ValueError('STOP_ONLY_CONSTRAINT_REQUIRED')
             validate_stop_inputs(stop_only_packet,selection,clock)
@@ -88,7 +139,7 @@ class SensorFollowControl:
         else:
             reason=lead_input_error(selection,clock)
             if selection is not None:age=clock.timestamp_s-selection.observation.stamp.timestamp_s
-        waiting=not stop_only and selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
+        waiting=not endpoint and not driving and not stop_only and selection is None and not self.seen and clock.timestamp_s-self.started<=TIMING.max_age_s
         if self.abort_reason or reason:
             if not waiting and not self.abort_reason:self.abort_reason=reason
             target=MotionTarget(None,0.,True,Behavior.EMERGENCY_STOP,
@@ -105,18 +156,32 @@ class SensorFollowControl:
             signal=TrafficSignalObservation(False,Signal.UNKNOWN,None,ego.stamp)
             # Explicit route-only base in v3; None is a scope declaration, not a
             # fabricated clear/absent-lead sensor observation. Constraint must stop.
-            self.world=WorldState(ego,None if stop_only else selection.observation,signal,route,ego.stamp)
-            behavior=replace(self.behavior_config,lead_enabled=False) if stop_only else self.behavior_config
-            target=endpoint_target(decide(self.world,behavior),self.route.length-projection.s)
+            lead=selection.observation if selection is not None else None
+            self.world=WorldState(ego,None if stop_only else lead,signal,route,ego.stamp)
+            behavior=replace(self.behavior_config,lead_enabled=False) if (endpoint and (not combined or lead is None)) or stop_only or (driving and lead is None) else self.behavior_config
+            if signal_owner is not None:
+                self.world,target=signal_owner.target(self.world,behavior,signals.measurement,clock)
+            else:target=decide(self.world,behavior)
+            target=endpoint_target(target,self.route.length-projection.s)
+            if turn_plan is not None:target,turn_proof=turn_plan.constrain(self.world,target,clock)
             if target.behavior is Behavior.EMERGENCY_STOP:self.abort_reason='BEHAVIOR_INVALID_INPUT'
             if target_constraint is not None:target=target_constraint(target)
-            if stop_only and (not target.stop_required or target.speed_mps!=0):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
+            if driving:
+                from .intersection_driving import allow_target
+                if not allow_target(target_constraint,target):raise ValueError('DRIVING_TARGET_REQUIRED')
+            if stop_only and (not target.stop_required or target.speed_mps!=0):
+                from .scenario_approach import allow_target
+                from .scenario_local_restart import allow_target as allow_local_target
+                if not (allow_target(target_constraint,target) or allow_local_target(target_constraint,target)):raise ValueError('STOP_ONLY_TARGET_REQUIRED')
             if admission is not None:admission.enter_step()
             command=self.controller.step(ego,target,.05)
         return command,dict(behavior=target.behavior.value,target=asdict(target),
-            observation_status='VALID_CONFLICT_STOP' if stop_only else 'WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
+            observation_status='VALID_ENDPOINT' if endpoint else 'VALID_DRIVING' if driving else 'VALID_CONFLICT_STOP' if stop_only else 'WAITING' if waiting else 'INVALID' if reason else 'VALID_LEAD' if selection.observation.exists else 'VALID_ABSENCE',
+            **({'prepared_route':proof} if endpoint else {}),
+            **({'prepared_turn':turn_proof} if turn_plan is not None else {}),
             observation=asdict(selection.observation) if selection else None,
             observation_age_s=age,abort_reason=self.abort_reason,
-            controller_input_origin='SENSOR_ONLY',signal_mode='DISABLED_BY_SCENARIO',
+            controller_input_origin='SENSOR_ONLY',signal_mode='RGB_ROUTE_SIGNAL_V1' if signal_owner is not None else 'RGB_DRIVING_CONSTRAINT' if driving else 'DISABLED_BY_SCENARIO',
+            **({'route_signal':signal_owner.detail} if signal_owner is not None else {}),
             freshness_bound_s=TIMING.max_age_s,
             observation_validation_started_monotonic_s=validation_started)

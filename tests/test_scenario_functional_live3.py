@@ -162,3 +162,4 @@ class FunctionalTests(unittest.TestCase):
         self.r=functional();PhaseBrakeTests.test_late_readback(self)
     def test_native_unknown(self):
         self.r=functional();PhaseBrakeTests.test_tick_timeout_no_retry(self)
+

@@ -23,7 +23,7 @@ from m4_live3_delivery import (deliver_helpers, write_preparation_metadata,
 from autonomy.adapters.scenario_live3_authority import source_paths, sha, write_new
 from autonomy.adapters import scenario_runtime
 
-PWSH = Path('C:/Users/WINDOWS_USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
+PWSH = Path('C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')
 R73 = ROOT/'results/analysis/2026-10-12-m4-system-integration/resume-73'
 RUNS = ('m4sr-live3-12455ac5c84b4f479c706096dad93bb5',
         'm4sr-live3-459060134e8440b1b9df1ec3a20f19f8')
@@ -75,7 +75,7 @@ def validate_python_boundary(root, folder, approval):
     assert v[7::2]==['--python','--script','--project-root','--output','--approval','--entry-session','--setup','--mode']
     wsl=lambda p: '/mnt/'+str(p)[0].lower()+str(p)[2:].replace(chr(92),'/')
     assert v[6]==wsl(root/'scripts/m4_scenario_dds_bootstrap.bash')
-    assert v[8]=='/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python'
+    assert v[8]=='/home/USER/.venvs/m4-scenario-runner-0916/bin/python'
     assert v[10]==wsl(root/'scripts/run_m4_scenario.py')
     assert v[12]==wsl(root) and v[14]==wsl(root/'results/m4'/approval['run_id'])
     assert v[16]==wsl(folder/'approval.json') and v[18]==approval['run_id']

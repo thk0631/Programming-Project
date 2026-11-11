@@ -1,0 +1,14 @@
+{
+  "policy": "pedestrian_last_valid_4s_v1",
+  "absence_s": 4.0,
+  "visible_departure": "CURRENT_OUTSIDE_NONCLOSING_WITH_LOST_TRACK_4S",
+  "clear_confirmation_s": 0.5,
+  "outside_reserve_m": 2.0,
+  "assumption": "LAST_VALID_STATIC_POSITION_EXPERIMENT_NOT_OBSERVED_CURRENT_POSITION",
+  "weak_candidates": "EXCLUDE_UNLINKED_BELOW_0_5_KEEP_LINKED_PATH_RISK",
+  "map": "Town02",
+  "road_id": 19,
+  "lane_id": -1,
+  "default_enabled": false,
+  "released_departure": "RETAIN_CLEARED_TRACKS_WHILE_CURRENT_PATH_OBSERVED"
+}

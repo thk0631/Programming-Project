@@ -36,7 +36,7 @@ class EndpointCompletion:
         self.hold = StopDuration(1.)
         self.last = None
 
-    def observe(self, ego, truth, clock, row, margin, *, startup):
+    def observe(self, ego, truth, clock, row, margin, *, startup, diagnostic=False):
         for name, state, sources in (
                 ('SENSOR', ego, (Source.SENSOR, Source.DERIVED)),
                 ('GT', truth, (Source.GROUND_TRUTH,))):
@@ -46,7 +46,7 @@ class EndpointCompletion:
                     or not state.position.valid() or not finite(state.speed_mps)
                     or state.speed_mps < 0):
                 raise ValueError('ENDPOINT_EVALUATION_INVALID_' + name)
-        if not finite(margin) or margin < 0:
+        if not finite(margin) or (margin < 0 and not diagnostic):
             raise ValueError('ENDPOINT_EVALUATION_INVALID_CORRIDOR')
         remaining = row['remaining_m']
         if not finite(remaining):
@@ -69,7 +69,7 @@ class EndpointCompletion:
                 and not math.isclose(clock.timestamp_s-self.hold.last_timestamp, .05, rel_tol=0, abs_tol=1e-6)):
             self.hold.reset()
         complete = self.hold.update(clock.timestamp_s, clock.frame,
-                                    bool(normal_stop and applied and signals_passed and position_ok and stopped))
+                                    bool(normal_stop and applied and signals_passed and position_ok and stopped and margin>=0))
         self.last = dict(scope='EVALUATION_ONLY_NO_CONTROL_FEEDBACK',
             sensor_remaining_m=remaining, gt_remaining_m=gt_remaining,
             sensor_endpoint_distance_m=sensor_distance, gt_endpoint_distance_m=gt_distance,

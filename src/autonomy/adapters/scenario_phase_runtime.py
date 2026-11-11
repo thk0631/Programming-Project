@@ -7,6 +7,7 @@ from dataclasses import asdict
 import hashlib,json
 from pathlib import Path
 from threading import get_ident
+from contextlib import contextmanager
 
 from .scenario_diagnostic import PROFILE,require_offline_profile
 from .scenario_ros2_node import assemble_phase_child
@@ -18,17 +19,40 @@ class InitializationTicks:
     """SR initialization tick/cue accounting; delegates once, never adds a tick."""
     def __init__(self):
         self.owner=get_ident();self.events=[];self.count=0;self.inflight=False;self.phase=None
+        self.pre_ego=None;self.pre_ego_used=False
+
+    @contextmanager
+    def natural_signal_scope(self,profile,max_ticks,check):
+        from ..scenario_signal_trial import PROFILE,PRE_EGO_TICKS
+        if (profile!=PROFILE or type(max_ticks) is not int or max_ticks!=PRE_EGO_TICKS
+                or get_ident()!=self.owner or self.inflight or self.phase is not None
+                or self.pre_ego_used or not callable(check)):
+            raise RuntimeError('PRE_EGO_TICK_SCOPE_INVALID')
+        check();self.pre_ego_used=True
+        scope={'used':0,'limit':max_ticks,'check':check};self.pre_ego=scope
+        self.events.append({'kind':'PRE_EGO_SIGNAL','event':'START','limit':max_ticks})
+        try:yield scope
+        finally:
+            self.events.append({'kind':'PRE_EGO_SIGNAL','event':'CLOSE','ticks':scope['used'],
+                                'native_progress_unknown':self.inflight})
+            self.pre_ego=None  # inflight remains poisoned after an uncertain call
 
     def call(self,kind,fn):
         if get_ident()!=self.owner or self.inflight:raise RuntimeError('INITIAL_TICK_OWNER_OR_INFLIGHT')
         if self.phase is not None:
             if kind!='WORLD_TICK' or self.phase.inflight is None:
                 self.phase.guard.abort('OUT_OF_PHASE_TICK_CUE');raise RuntimeError('OUT_OF_PHASE_TICK_CUE')
+        elif self.pre_ego is not None:
+            if kind!='WORLD_TICK' or self.pre_ego['used']>=self.pre_ego['limit']:
+                raise RuntimeError('PRE_EGO_TICK_BUDGET')
+            self.pre_ego['check']()
         elif self.count>=8:raise RuntimeError('INITIAL_TICK_BUDGET')
         self.inflight=True;self.events.append({'kind':kind,'event':'START'})
         try:
             result=fn();self.events.append({'kind':kind,'event':'RETURN'})
-            if self.phase is None:self.count+=1
+            if self.pre_ego is not None:
+                self.pre_ego['used']+=1;self.pre_ego['check']()
+            elif self.phase is None:self.count+=1
             self.inflight=False;return result
         except BaseException:
             self.events.append({'kind':kind,'event':'FAIL_PROGRESS_UNKNOWN'})

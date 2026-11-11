@@ -10,7 +10,7 @@ readonly entry_python=$2 entry_script=$4 entry_root=$6 entry_output=$8
 readonly entry_approval=${10} entry_session=${12} entry_setup=${14} entry_mode=${16}
 if [[ $entry_mode == approved-live3 ]]; then
     [[ $entry_session =~ ^m4sr-live3-[0-9a-f]{32}$ &&
-       $entry_python == /home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python &&
+       $entry_python == /home/USER/.venvs/m4-scenario-runner-0916/bin/python &&
        $entry_setup == /opt/ros/humble/setup.bash &&
        $entry_script == "$entry_root/scripts/run_m4_scenario.py" &&
        $entry_output == "$entry_root/results/m4/$entry_session" ]] || exit 64

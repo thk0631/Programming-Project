@@ -39,7 +39,7 @@ class EnvironmentClockGateTests(unittest.TestCase):
             return 'ID=ubuntu\nVERSION_ID=22.04' if path.as_posix()=='/etc/os-release' else real_read(path,*a,**kw)
         def is_file(path):
             if path.as_posix()=='/usr/bin/python3':return True
-            if path.as_posix()=='/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python':return False
+            if path.as_posix()=='/home/USER/.venvs/m4-scenario-runner-0916/bin/python':return False
             return real_file(path)
         with tempfile.TemporaryDirectory(prefix='r56-env-',dir=ROOT/'results') as tmp:
             out=Path(tmp)

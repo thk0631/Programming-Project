@@ -7,7 +7,34 @@ PROFILE='phase_brake_only_offline_v1'
 MODE='PHASE_BRAKE_ONLY'
 
 
-def require_offline_profile(profile,world,phase):
+def require_offline_profile(profile,world,phase,*,moving_lead_plan=None):
+    from ..scenario_moving_lead import PROFILE as MOVING_PROFILE
+    if moving_lead_plan is not None and profile!=MOVING_PROFILE:
+        raise ValueError('MOVING_LEAD_PROFILE_PLAN_MISMATCH')
+    if profile==MOVING_PROFILE:
+        from ..scenario_moving_lead import require_scope,load_moving_lead,MovingLeadPlan
+        from ..scenario_signal import PreparedSignalPlan
+        from pathlib import Path
+        authority=getattr(phase.guard,'phase_live_authority',None)
+        root=authority.root if authority else Path(__file__).resolve().parents[3]
+        if moving_lead_plan is None:
+            plan=load_moving_lead(root,live=authority is not None)
+        else:
+            plan=moving_lead_plan
+            if (type(plan) is not MovingLeadPlan or plan.signal_plan is not None
+                    and type(plan.signal_plan) is not PreparedSignalPlan):
+                raise ValueError('MOVING_LEAD_SELECTED_PLAN')
+            if plan.signal_plan is not None:plan.signal_plan.verify_integrity()
+            # Carry the selected composition through both session and actuator.
+            # Revalidate its canonical config; never drop the signal-plan hash.
+            expected=load_moving_lead(root,signal_plan=plan.signal_plan,live=authority is not None)
+            if (plan.sha256!=expected.sha256 or plan.config!=expected.config
+                    or plan.layout!=expected.layout or plan.route.points!=expected.route.points):
+                raise ValueError('MOVING_LEAD_SELECTED_PLAN')
+        require_scope(world,phase,plan);return
+    from ..scenario_endpoint import PROFILES as ENDPOINT_PROFILES,require_scope
+    if profile in ENDPOINT_PROFILES:
+        require_scope(world,phase);return
     from .scenario_live3_runtime import LIVE_PROFILES,require_live3_double
     if profile in LIVE_PROFILES:
         authority=getattr(getattr(phase,'guard',None),'phase_live_authority',None)
@@ -44,7 +71,7 @@ def require_offline_profile(profile,world,phase):
 
 def reject_actual_diagnostic(approval):
     """Called before imports/actors/processes; a saved test receipt cannot open it."""
-    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1'):
+    if approval.get('phase_brake_profile') in ('phase_brake_only_live3_v1','phase_brake_only_live3_functional_v1','phase_brake_only_live3_functional_v2','remote_follow_limited_v1','conflict_stop_diagnostic_v1','moving_crossing_stop_v1','intersection_crossing_stop_v1','intersection_ego_approach_yield_v1','intersection_local_depth_restart_v1','intersection_driving_v1','remote_prepared_endpoint_v1','remote_prepared_endpoint_20kmh_v1','remote_route_signal_live10_v1','remote_pedestrian_stop_live5_v1','remote_pedestrian_resume20_v1','remote_straight_moving_lead_v1'):
         from .scenario_live3_authority import validate
         try:validate(approval)
         except ValueError as exc:raise ValueError('PHASE_BRAKE_ONLY_ACTUAL_DISABLED:'+str(exc)) from exc

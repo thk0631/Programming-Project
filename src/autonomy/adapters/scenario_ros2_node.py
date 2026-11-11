@@ -37,13 +37,39 @@ def load_scenario_dds_core(root, binding, io, *, requested_speed_mps):
     from ..scenario_conflict import core_files,load_config,PROFILE,load_profile_config
     authority=getattr(io.guard,'phase_live_authority',None)
     profile=authority.approval['phase_brake_profile'] if authority else getattr(io.guard,'profile',None)
+    from ..scenario_endpoint import PROFILES as ENDPOINT_PROFILES
+    from ..scenario_integrated import approval_selected,load_plan
+    if authority is not None and approval_selected(authority.approval):
+        from .scenario_bridge import create_prepared_turn_bridge
+        plan=load_plan(root,binding.session_id,live=True)
+        if requested_speed_mps!=plan.prepared.config['requested_speed_mps']:raise ValueError('INTEGRATED_CORE_SPEED')
+        return ScenarioDdsCore(binding,create_prepared_turn_bridge(plan),io,time_contract='sr_step_bound_v1')
+    if profile in ENDPOINT_PROFILES:
+        from .scenario_bridge import load_prepared_endpoint_bridge
+        options={}
+        if profile=='remote_route_signal_live10_v1':
+            from ..scenario_signal_trial import signal_plan
+            options['signal_plan']=signal_plan(root,binding.session_id)
+        bridge=load_prepared_endpoint_bridge(root,profile=profile,live=True,**options)
+        if requested_speed_mps!=bridge.prepared_route.config['requested_speed_mps'] or binding.core_config_sha256!=bridge.prepared_route.binding.config_sha256:
+            raise ValueError('ENDPOINT_LIVE_CORE_BINDING')
+        if authority is None:raise ValueError('ENDPOINT_LIVE_CORE_AUTHORITY')
+        from .scenario_live3_authority import require
+        require(authority,binding,'core')
+        return ScenarioDdsCore(binding,bridge,io,time_contract='sr_step_bound_v1')
+    if profile=='remote_straight_moving_lead_v1':
+        from ..scenario_moving_lead import load_moving_lead,create_moving_lead_bridge,require_authority
+        plan=load_moving_lead(root,live=True)
+        require_authority(plan,io.guard,binding,'core')
+        if requested_speed_mps!=plan.config['requested_speed_mps']:raise ValueError('MOVING_LEAD_LIVE_CORE_SPEED')
+        return ScenarioDdsCore(binding,create_moving_lead_bridge(plan),io,time_contract='sr_step_bound_v1')
     files={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in
            core_files(profile)}
     payload=dict(files=files,requested_speed_mps=requested_speed_mps)
     digest=hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     if binding.core_config_sha256!=digest:raise ValueError('SCENARIO_CORE_CONFIG_HASH_MISMATCH')
     return ScenarioDdsCore(binding,load_stationary_lead_bridge(root,requested_speed_mps=requested_speed_mps,
-                           conflict_config=load_profile_config(root,profile)),io,
+                           conflict_config=load_profile_config(root,profile),profile=profile),io,
                            time_contract=getattr(io.guard,'time_contract','legacy'))
 
 
@@ -90,7 +116,19 @@ def _assemble_phase_services(root,binding,role,guard,*,requested_speed_mps,worke
         if role=='peer':
             link=DdsPhaseLink(io)
             phase=PhaseContract(binding,guard,link,offline_only=_test_api is not None)
-            service=ScenarioDdsPeer(binding,io,worker,time_contract=CONTRACT)
+            authority=getattr(guard,'phase_live_authority',None)
+            options={}
+            if authority is not None and authority.approval['phase_brake_profile']=='remote_straight_moving_lead_v1':
+                from ..scenario_moving_lead import load_moving_lead
+                options['moving_lead_plan']=load_moving_lead(root,live=True)
+            if authority is not None and authority.approval['phase_brake_profile']=='remote_route_signal_live10_v1':
+                from ..scenario_signal_trial import signal_plan
+                options['signal_plan']=signal_plan(root,binding.session_id)
+            from ..scenario_integrated import approval_selected,load_plan
+            if authority is not None and approval_selected(authority.approval):
+                plan=load_plan(root,binding.session_id,live=True)
+                options.update(turn_plan=plan,signal_plan=plan.signal_plan)
+            service=ScenarioDdsPeer(binding,io,worker,time_contract=CONTRACT,**options)
         else:service=load_scenario_dds_core(root,binding,io,requested_speed_mps=requested_speed_mps)
         return SimpleNamespace(io=io,guard=guard,phase=phase,service=service,
             time_contract=CONTRACT,actual=('NOT_RUN' if _test_api is not None else

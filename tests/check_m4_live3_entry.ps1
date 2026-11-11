@@ -23,7 +23,7 @@ Check 'wrong_lifetime_rejected' {$b=$a|ConvertTo-Json -Depth 30|ConvertFrom-Json
 Check 'wrong_session_rejected' {$b=$a|ConvertTo-Json -Depth 30|ConvertFrom-Json;$b.session_id='other';Reject {Assert-Live3Approval $b}}
 Check 'unicode_space_path' {$got=Wsl-Path 'C:\테스트 폴더\프로젝트\scripts\run_m4_scenario.py';if($got -cne '/mnt/c/테스트 폴더/프로젝트/scripts/run_m4_scenario.py'){throw 'PATH_CHANGED'}}
 Check 'production_dispatch_argv_with_recording_process_port' {
- $python='/home/WSL_USER/.venvs/m4-scenario-runner-0916/bin/python';$raw=Join-Path $root ('results/m4/'+$a.run_id)
+ $python='/home/USER/.venvs/m4-scenario-runner-0916/bin/python';$raw=Join-Path $root ('results/m4/'+$a.run_id)
  function Start-Owned([string]$Name,[string]$Executable,[string[]]$Arguments){return @{Name=$Name;Executable=$Executable;Arguments=$Arguments}}
  $call=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.CommandAst] -and
   $n.GetCommandName() -ceq 'Start-Owned' -and $n.Extent.Text.Contains('approved-live3')},$true))

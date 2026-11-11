@@ -175,6 +175,15 @@ Serialized single-owner handle() calls are required. No actuator handle is held.
         if (type(core) is not ScenarioCoreBridge or core.state != 'CREATED'
                 or core in _owned_cores):
             raise ValueError('SINGLE_FRESH_SCENARIO_CORE_REQUIRED')
+        prepared=getattr(core,'prepared_route',None)
+        if prepared is not None:
+            from ..scenario_endpoint import validate_binding
+            validate_binding(prepared.binding,binding)
+        moving=getattr(core,'moving_lead_plan',None)
+        if moving is not None:
+            from ..scenario_moving_lead import require_authority
+            if guard is None:raise ValueError('MOVING_LEAD_GUARD_REQUIRED')
+            require_authority(moving,guard,binding,'core')
         _owned_cores.add(core)
         self.binding, self.core = binding, core
         self.guard = guard
@@ -183,6 +192,19 @@ Serialized single-owner handle() calls are required. No actuator handle is held.
         self.reason = None
         self.step_counts = {}
         self._step_lock = Lock()
+        self.one_shot_pending=None
+        if prepared is not None and prepared.config.get('resume_policy')=='pedestrian_one_shot_yield_v1':
+            from .scenario_phase import RemotePhase
+            if guard is None or type(guard.phase_owner) is not RemotePhase:
+                raise ValueError('F01_ONE_SHOT_REMOTE_PHASE_REQUIRED')
+            if guard.phase_owner.end_confirmed_callback is not None:raise ValueError('F01_ONE_SHOT_DUPLICATE_OWNER')
+            guard.phase_owner.end_confirmed_callback=self._confirm_one_shot_end
+
+    def _confirm_one_shot_end(self,record):
+        if self.one_shot_pending is None:raise ValueError('F01_ONE_SHOT_NO_PENDING_REPLY')
+        request,reply=self.one_shot_pending
+        self.core.pedestrian_owner.confirm_resume_end(record,request,reply)
+        self.one_shot_pending=None
 
     @property
     def state(self):
@@ -220,10 +242,37 @@ Serialized single-owner handle() calls are required. No actuator handle is held.
             if self.state != 'RUNNING':
                 raise RuntimeError('ENDPOINT_NOT_RUNNING_OR_REENTRANT')
             request = decode_scenario_request(wire, self.binding)
+            from ..ros2_contract import ScenarioDrivingRequest,ScenarioEndpointRequest,ScenarioSignalRequest,ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioPedestrianEndpointRequest,ScenarioPedestrianResumeRequest,ScenarioIntegratedRequest,is_endpoint_request,is_signal_request
+            prepared=getattr(self.core,'prepared_route',None)
+            if is_endpoint_request(request)!=(prepared is not None):raise ValueError('ENDPOINT_CORE_SCOPE_MISMATCH')
+            if prepared is not None and request.endpoint!=prepared.binding:raise ValueError('ENDPOINT_CORE_ROUTE_MISMATCH')
+            if (type(request) is ScenarioDrivingRequest)!=(getattr(self.core,'driving_constraint',None) is not None):
+                raise ValueError('DRIVING_CORE_SCOPE_MISMATCH')
+            if (type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioIntegratedRequest))!=(getattr(self.core,'turn_plan',None) is not None):
+                raise ValueError('TURN_CORE_SCOPE_MISMATCH')
+            if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioIntegratedRequest) and request.turns!=self.core.turn_plan.binding:
+                raise ValueError('TURN_CORE_PLAN_MISMATCH')
+            if is_signal_request(request)!=(getattr(self.core,'signal_owner',None) is not None):
+                raise ValueError('SIGNAL_CORE_SCOPE_MISMATCH')
+            if is_signal_request(request) and request.signals.plan_sha256!=self.core.signal_owner.plan.sha256:
+                raise ValueError('SIGNAL_CORE_PLAN_MISMATCH')
             if self.guard is not None:admission = self.guard.admission(request, self.step_counts)
             self.sequence.claim(request)  # Before ANY controller state mutation.
-            from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest
-            options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest) else {}
+            from ..ros2_contract import ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest
+            from ..scenario_approach import ApproachConstraint
+            if (type(request) is ScenarioApproachRequest)!=(type(self.core.conflict_constraint) is ApproachConstraint):
+                raise ValueError('APPROACH_CORE_SCOPE_MISMATCH')
+            from ..scenario_local_restart import LocalRestartConstraint
+            if (type(request) is ScenarioLocalRestartRequest)!=(type(self.core.conflict_constraint) is LocalRestartConstraint):
+                raise ValueError('LOCAL_CORE_SCOPE_MISMATCH')
+            options={'conflicts':request.conflicts} if type(request) in (ScenarioConflictRequest,ScenarioMovingRequest,ScenarioApproachRequest,ScenarioLocalRestartRequest) else {}
+            if type(request) is ScenarioLocalRestartRequest:options['local']=request.local
+            if type(request) is ScenarioDrivingRequest:options['driving']=request.driving
+            if type(request) in (ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioPedestrianEndpointRequest,ScenarioPedestrianResumeRequest,ScenarioIntegratedRequest):options['pedestrian']=request.pedestrian
+            if type(request) in (ScenarioPedestrianResumeRequest,ScenarioIntegratedRequest):options['clearance']=request.clearance
+            if is_endpoint_request(request):options['endpoint']=request.endpoint
+            if is_signal_request(request):options['signals']=request.signals
+            if type(request) in (ScenarioTurnRequest,ScenarioPedestrianRequest,ScenarioPedestrianLeadRequest,ScenarioIntegratedRequest):options['turns']=request.turns
             if admission is None:
                 self.step_counts[request.request_id] = 1
                 command, detail = self.core.observe(request.estimate, request.selection, request.clock,**options)
@@ -235,6 +284,9 @@ Serialized single-owner handle() calls are required. No actuator handle is held.
                 raise RuntimeError(self.reason or 'ENDPOINT_ABORTED_DURING_STEP')
             reply = scenario_reply_from_core(request, command, detail)
             result = encode_scenario_reply(reply, request)
+            if hasattr(self.core.pedestrian_owner,'confirm_resume_end') and reply.valid:
+                if self.one_shot_pending is not None:raise ValueError('F01_ONE_SHOT_UNCONFIRMED_PREVIOUS')
+                self.one_shot_pending=(request,reply)
             if not reply.valid:
                 self._abort(detail.get('reason') or 'INVALID_CORE_REPLY')
             return result
