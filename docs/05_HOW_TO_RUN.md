@@ -38,14 +38,14 @@
 기존 데스크톱 Windows PowerShell에서 사용하는 실행기:
 
 ```powershell
-& 'C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 scripts/run_tests.py
+& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 scripts/run_tests.py
 $LASTEXITCODE
 ```
 
 기존 데스크톱 WSL 환경에서 같은 suite를 실행하는 호출:
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 scripts/run_tests.py
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 scripts/run_tests.py
 $LASTEXITCODE
 ```
 
@@ -68,7 +68,7 @@ $LASTEXITCODE
 아래는 성공한 C3 +0.5m의 **과거 실행 명령**이다. 이미 존재하는 결과 경로이므로 그대로 재실행하지 않는다. 새 주행은 승인과 준비 확인 후 새 output으로만 수행한다.
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/m2c3-20260917-N0-offset-plus05 --offset 0.5
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/m2c3-20260917-N0-offset-plus05 --offset 0.5
 ```
 
 CLI는 `--host`, `--output`, `--offset`(0,+0.5,−0.5; 기본0)을 받는다. 현재 N0·20km/h·capture=true는 내부 고정 조건이며 별도 `--noise N1`, `--capture`, `--speed` 인자를 만들거나 있다고 가정하면 안 된다. −0.5m는 `--offset -0.5`로 실제 검증했다.

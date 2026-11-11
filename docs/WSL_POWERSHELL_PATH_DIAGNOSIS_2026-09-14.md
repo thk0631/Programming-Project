@@ -15,7 +15,7 @@
 | wsl --exec powershell.exe ... | exit1, execvpe(powershell.exe) failed: No such file or directory |
 | wsl --exec /mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe ... | exit0, 고정 문자열 정상 출력 |
 | wsl --exec /bin/sh -c 내 command -v 및 powershell.exe 실행 | exit0, 경로 발견 및 고정 문자열 정상 출력 |
-| 기존 /home/taeho/.venvs/carla-project/bin/python의 subprocess.run(['powershell.exe', ...]) | 외부/내부 exit0, shutil.which가 실제 경로 반환, 고정 문자열 정상 출력 |
+| 기존 /home/USER/.venvs/carla-project/bin/python의 subprocess.run(['powershell.exe', ...]) | 외부/내부 exit0, shutil.which가 실제 경로 반환, 고정 문자열 정상 출력 |
 
 이 결과는 호출 진입 방식에 따른 실행 파일 탐색 차이를 보여준다. WSL 내부의 정확한 PATH 구성/토큰/exec 구현 원리까지 추적해 확정한 것은 아니다. 전체 환경변수/레지스트리/디스크 검색은 하지 않았다. PowerShell 파일 누락이나 WSL 연동 전체 고장으로 설명할 수 없는 증거가 확보됐다.
 

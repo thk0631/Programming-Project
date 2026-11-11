@@ -98,7 +98,7 @@ rounding-only3개는 angle0/depth60.00001m의 velocity3종이다. newly invalid�
 
 모든 exit0, 이번 최초 실패0. 신규 tests에는 actual tuple의 validator/bridge/collector 통과, tuple/frame/time 보존, 같은 ray endpoint 초과·negative·NaN/Inf·invalid angle/type 거부, float32 경계, A/B 동등성, 전체 packet 거부와 offending diagnostics, sensor/config identity 보존을 포함한다. 관련 기존307개 PASS. 전체 suite는 기존631+신규23=654이며 Windows/WSL 수집·실행 수가 같다.
 
-실행 명령: Windows는 source/tests PYTHONPATH에서 `python -m unittest <module> -v` 및 `python scripts/run_tests.py`; WSL은 기존 `/home/taeho/.venvs/carla-project/bin/python scripts/run_tests.py`. CARLA package 설치·서버·API 실행 없음.
+실행 명령: Windows는 source/tests PYTHONPATH에서 `python -m unittest <module> -v` 및 `python scripts/run_tests.py`; WSL은 기존 `/home/USER/.venvs/carla-project/bin/python scripts/run_tests.py`. CARLA package 설치·서버·API 실행 없음.
 
 ## 역사·증거·다음 단계
 

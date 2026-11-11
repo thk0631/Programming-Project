@@ -2,7 +2,7 @@
   "status": "BLOCKED",
   "N1": "NOT_RUN",
   "exit_code": 1,
-  "output": "Get-Process: C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\run_m1_windows_session.ps1:56\r\nLine |\r\n  56 |      $process = Get-Process -Id $ServerPid -ErrorAction Stop\r\n     |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Cannot find a process with the process identifier 2008.\r\n",
+  "output": "Get-Process: C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\run_m1_windows_session.ps1:56\r\nLine |\r\n  56 |      $process = Get-Process -Id $ServerPid -ErrorAction Stop\r\n     |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Cannot find a process with the process identifier 2008.\r\n",
   "expected_pid": 2008,
   "receipt": "results/m1/n1-reopen-20260914-01/server/server-started.json",
   "checks_completed": [

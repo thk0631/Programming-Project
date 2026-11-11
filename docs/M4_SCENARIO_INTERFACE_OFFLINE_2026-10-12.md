@@ -10,8 +10,8 @@
 - 고정 커밋: `94ff3b8af752bad2b9d464ad5105868906aa34c0`.
 - 분리된 소스: `results/dependencies/scenario_runner-v0.9.16/` (상위 저장소 ignored; shallow tag checkout). 소스만 받았으며 패키지는 설치하지 않았다.
 - Windows `D:/CARLA/client-check/Scripts/python.exe`: CARLA Python API0.9.16 존재. py-trees/xmlschema/numpy/networkx/Shapely/ephem/lxml 없음.
-- WSL Ubuntu22.04 Python3.10.12: 알려진 `/opt`, `/home/taeho`, `.venvs` 및 프로젝트 경로에서 기존 ScenarioRunner 설치/소스를 찾지 못했다. 전역 디스크 검색은 하지 않았다. 시스템 Python에 lxml이 있어 XSD 검사에 사용했다.
-- 기존 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`: carla0.9.16, numpy2.2.6, networkx3.4.2. py-trees/xmlschema/Shapely/ephem 없음. `opencv-python` 배포판명은 없음(다른 OpenCV 배포판 유무를 이 결과만으로 단정하지 않음).
+- WSL Ubuntu22.04 Python3.10.12: 알려진 `/opt`, `/home/USER `.venvs` 및 프로젝트 경로에서 기존 ScenarioRunner 설치/소스를 찾지 못했다. 전역 디스크 검색은 하지 않았다. 시스템 Python에 lxml이 있어 XSD 검사에 사용했다.
+- 기존 `/home/USER/.venvs/m3-perception-rfdetr/bin/python`: carla0.9.16, numpy2.2.6, networkx3.4.2. py-trees/xmlschema/Shapely/ephem 없음. `opencv-python` 배포판명은 없음(다른 OpenCV 배포판 유무를 이 결과만으로 단정하지 않음).
 - 공식 requirements: py-trees0.8.3, numpy1.24.4, networkx3.4.2, Shapely2.1.1, xmlschema1.0.18, opencv-python4.7.0.72, antlr4 runtime4.10 및 psutil/ephem/tabulate/matplotlib/six/simple-watchdog-timer/graphviz.
 
 **기존 인지 환경에 requirements를 일괄 설치하면 NumPy가 강등된다. 설치하지 않았다.** 다음 환경안은 별도 WSL Python3.10 가상환경 + CARLA API0.9.16 및 동일 CARLA PythonAPI의 agents 경로이다. Windows0.9.16 서버와 연결할 host는 다음 승인 실행에서 재확인한다(과거 IP 고정 재사용 금지). 인지 worker의 기존 환경과 ScenarioRunner 환경 간 자료 전달도 아직 확인해야 한다. 격리 환경 설치·import 호환성·서버 접속은 별도 범위이며 현재 READY가 아니다. ROS2 환경/Windows Python을 수정하지 않았다.

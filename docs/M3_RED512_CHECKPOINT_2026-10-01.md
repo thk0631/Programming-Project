@@ -33,14 +33,14 @@ default384/명시512 CLI→adapter→backend, warmup10과 normal의 같은 shape
 
 ## 512 재개 명령과 외부 환경
 
-기존 WSL Ubuntu-22.04 perception Python3.10.12 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`, CARLA0.9.16, RF-DETR1.10.1, torch2.10.0+cu128, RTX4060Ti. 외부 weights `/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. Windows 신호 단독 환경만으로 통합 실행이 보장되지 않는다. 새 설치/다운로드 없음.
+기존 WSL Ubuntu-22.04 perception Python3.10.12 `/home/USER/.venvs/m3-perception-rfdetr/bin/python`, CARLA0.9.16, RF-DETR1.10.1, torch2.10.0+cu128, RTX4060Ti. 외부 weights `/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. Windows 신호 단독 환경만으로 통합 실행이 보장되지 않는다. 새 설치/다운로드 없음.
 
 공용 기본384·모델생성384·요청512·실제 forward `[1,3,512,512]` FP32를 구분한다. **`--detector-input 512`가 필요하다.** 동일 RFDETRNano 생성 후 공식 predict shape만 변경하며 RGB1280×720/원영상 bbox좌표/HSV ROI는 유지한다. raw .05 / association .10 / support6 / P10 / eligible median / inclusive freshness .25 / distinct fresh GREEN2, nominal10Hz latest-frame 유지. 제어 route는 `config/m3_combined_road15_route.json`, 인지 route는 `config/m3_combined_red_perception_route.json`; target/HSV는 scenario의 versioned 참조를 사용한다.
 
 아래는 [실제 invocation](evidence/m3_red512_2026-09-30/invocation.json)의 재개 형식이며 **다음 actual 승인이나 자동 실행 지시가 아니다**. 새 출력 디렉터리와 현재 WSL→Windows host를 재확인해야 한다. 과거 gateway/IP/PID/actor ID를 고정값으로 재사용하지 않는다.
 
 ```bash
-PYTHONPATH=src /home/taeho/.venvs/m3-perception-rfdetr/bin/python -B scripts/run_m3_combined_red.py results/m3/<NEW_RUN_ID> --host <CURRENT_WINDOWS_HOST> --weights /home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_red_scenario.json --detector-input 512
+PYTHONPATH=src /home/USER/.venvs/m3-perception-rfdetr/bin/python -B scripts/run_m3_combined_red.py results/m3/<NEW_RUN_ID> --host <CURRENT_WINDOWS_HOST> --weights /home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_red_scenario.json --detector-input 512
 ```
 
 기존 [launcher·baseline·종료 절차](M3_COMBINED_CHECKPOINT_2026-09-30.md)를 따른다. 기본 `scripts/start_m1_town02.ps1`, renderer override없음/RHI UNVERIFIED RECORD_ONLY, dynamic spectator-follow ON, no-catch-up, 자연신호 mutation0. 종료는 runner drain/cleanup/독립post 후 소유권·경로·UTC생성시각을 확인한 정상 WM_CLOSE와 launcher exit receipt/ports 확인까지 별도 수행한다. 실제 당시 `-checks/close.ps1` 및 그 로컬 `scripts/run_m1_windows_session.ps1` identity helper는 과거 로컬 운영 자료이며 이번 runtime 의존성이 아니다. 이를 새 자동 종료 스크립트로 배포하거나 과거 강제종료 승인을 재사용하지 않는다.

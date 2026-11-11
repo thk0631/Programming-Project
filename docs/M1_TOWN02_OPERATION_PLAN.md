@@ -6,7 +6,7 @@
 
 기존 crash 자료의 PID33056이 C 서버와 일치한다. CrashContext.runtime-xml에는 EXCEPTION_ACCESS_VIOLATION 0x0000000000000000, 작업 스레드 TaskGraphThreadNP 1이 기록되어 있다. D0에서 읽은 UE4Minidump.dmp 내부 시각은 2026-09-14 18:52:06 KST, 예외 코드는 0xc0000005다. C 주행 종료18:51:58 이후, 복원 timeout 기록18:52:34 이전의 서버 crash다. 단순 연결 대기만의 문제가 아니다.
 
-원본: C:/Users/thk0631/AppData/Local/CarlaUE4/Saved/Crashes/UE4CC-Windows-153992ED49E118E0B9060CB4765FDA6D_0000/. XML SHA256: 973dd3e86b64eb61b9abf2e336c459ce4aeaFC11462370da0d1b3b9794e6c8d6 (대소문자 무관). dump SHA256: e7caae84bc523b4cfc7b0f48d41f58d19a8416775fef17d5351792fb2d1b193a. 원본 dump/XML은 프로젝트에 복사하지 않는다.
+원본: C:/Users/USER/AppData/Local/CarlaUE4/Saved/Crashes/UE4CC-Windows-153992ED49E118E0B9060CB4765FDA6D_0000/. XML SHA256: 973dd3e86b64eb61b9abf2e336c459ce4aeaFC11462370da0d1b3b9794e6c8d6 (대소문자 무관). dump SHA256: e7caae84bc523b4cfc7b0f48d41f58d19a8416775fef17d5351792fb2d1b193a. 원본 dump/XML은 프로젝트에 복사하지 않는다.
 
 Windows 이벤트18:45~19:00 조회에서 해당 경고·오류 및 Application1000/1001/1002 기록을 찾지 못한 것은 D0 조회 결과다. 이번 계획 작성에서는 이벤트를 재조회하지 않았다. XML의 PID/오류와 C 결과 JSON은 다시 읽어 대조했다. 함수명 없는 스택과 호출 단계 기록의 한계 때문에 정확한 실패 API·근본 원인은 여전히 미확인이다. bIsOOM=0과 사용량0 필드로 메모리 부족을 확정하거나 배제하지 않는다.
 

@@ -18,7 +18,7 @@ Town02/CARLA0.9.16,기존90.008581m 거의 직선 Route,20km/h,GNSS+IMU,N0(no-no
 - `m2c3-20260917-N0-offset-minus05`: +0.5m 사후 평가 PASS 및 상태복원 확인 후 1회 PASS/exit0
 - 총2회,재시도0. 이후 추가 CARLA 시험0. N1/N2/fault/Ctrl+C/곡선/Notion0.
 
-실제 명령은 기존 WSL 진입점 `scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/<위 run ID> --offset 0.5` 및 `--offset -0.5`다. Ubuntu-22.04/taeho,Python `/home/taeho/.venvs/carla-project/bin/python`,port2000. 전체 명령 기록은 audit console/이번 작업 기록과 연결된다.
+실제 명령은 기존 WSL 진입점 `scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/<위 run ID> --offset 0.5` 및 `--offset -0.5`다. Ubuntu-22.04/taeho,Python `/home/USER/.venvs/carla-project/bin/python`,port2000. 전체 명령 기록은 audit console/이번 작업 기록과 연결된다.
 
 Route 중심점은 그대로 두고 기존 adapter의 `(x - sin(yaw)*offset, y + cos(yaw)*offset)` 프로젝트 좌표 법선 이동을 사용했다. CARLA y 변환과 기준 yaw는 기존 구현 그대로다. Route 재생성/이동,estimator snap,GT 초기정답 주입은 없다.
 

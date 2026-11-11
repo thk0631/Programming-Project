@@ -4,7 +4,7 @@
 
 ## 1. 현재 기준과 최신 사용자 지침
 
-- 실제 작업 위치: `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. ZIP의 `project/`는 비교용 사본, bundle은 과거 Git 이력, 로컬 `results/`는 원본 증거다. 추출 덮어쓰기·재초기화하지 않았다.
+- 실제 작업 위치: `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. ZIP의 `project/`는 비교용 사본, bundle은 과거 Git 이력, 로컬 `results/`는 원본 증거다. 추출 덮어쓰기·재초기화하지 않았다.
 - main / HEAD / local main / 로컬 origin/main: `8f9914a86d1f831563b457260b7f434609dbcb03`. source checkpoint `4613276a88ec9794520aaa08860a603aaa9d2f43`, validation 문서 checkpoint `6468719b17422f3c27cc511a8636a1cff6305159`를 구분한다.
 - 시작 시 staged 0, tracked modified 8, untracked 개별 파일 87. 95개 모두 ZIP `project/`와 원바이트가 같았다. 이 집합에서는 인계 이후 새 변경·출처 불명 변경이 발견되지 않았다. 과거 자료도 섞여 있으므로 95개 전체를 다음 구현에 일괄 포함하지 않는다. 진행 중 Git 작업/lock 흔적 없음.
 - modified 8: `STATUS.md`, `NEXT_ACTIONS.md`, `docs/DAILY_PROGRESS_2026-09-15.md`, `docs/DECISIONS.md`, `docs/DEVELOPMENT_LOG.md`, `scripts/start_m1_town02.ps1`, `src/autonomy/adapters/m3_signal_adapter.py`, `tests/test_m1_launcher.ps1`.

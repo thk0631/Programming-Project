@@ -48,13 +48,13 @@ N1 당시 production32파일 및 직접 진입점 테스트 SHA256이 실행 전
 ## 재현 명령과 증거
 
 ```powershell
-& 'C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -NonInteractive -File scripts/start_m1_town02.ps1 -Mode Start -InstallRoot 'D:/CARLA/0.9.16' -OutputDirectory 'results/m1/final-20260915-N2-retry1-server'
+& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -NonInteractive -File scripts/start_m1_town02.ps1 -Mode Start -InstallRoot 'D:/CARLA/0.9.16' -OutputDirectory 'results/m1/final-20260915-N2-retry1-server'
 ```
 
 그 뒤 기존 WSL Python에서 SessionObserver.snapshot('172.29.80.1')을 prepare_town02 기본값 false로 호출해 아래 initial.json에 저장했다. 이 최초 읽기가 정상인 것을 확인한 다음에만 아래 명령을1회 실행했다.
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m1_direct_recovery.py --host 172.29.80.1 --output results/m1/final-20260915-N2-retry1 --kind normal --offset 0 --capture true
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m1_direct_recovery.py --host 172.29.80.1 --output results/m1/final-20260915-N2-retry1 --kind normal --offset 0 --capture true
 ```
 
 - `results/m1/final-20260915-N2-retry1-initial.json`: 지도 로드 전 최초 상태와 읽기 이벤트.

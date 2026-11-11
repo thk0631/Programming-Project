@@ -114,7 +114,7 @@ Controller는 수정하지 않고 N0 로그430개 상태에 ±.05m 위치, ±.15
 
 **최종 판단 CONDITIONAL:** N0/N1에서 2D baseline을 명시적으로 구현·회귀 검증하고 READY/invalid/abort를 강제하는 M2-C 진입점 설계를 먼저 검토한다. 이후 승인된 제한 폐루프에서만 성능을 확인한다. N2는 현 estimator로 NO-GO. 이번 작업에서 M2-C를 자동 실행하지 않는다.
 
-실행 CLI는 기존 `scripts/run_m2_shadow.py`에 profile/seed/dataset/offset/freeze 인자만 추가했다. WSL Ubuntu-22.04, `/home/taeho/.venvs/carla-project/bin/python`, Windows CARLA0.9.16 `172.29.80.1:2000`, Town02. 새 서버 관리 계층이나 설치·Notion 변경 없음. Python3.10/3.12 전체228/228와 신규12개 통과; 실제 실행 exit0. N2의 성능FAIL은 분석결과이며 CLI 수집 종료코드와 혼동하지 않는다.
+실행 CLI는 기존 `scripts/run_m2_shadow.py`에 profile/seed/dataset/offset/freeze 인자만 추가했다. WSL Ubuntu-22.04, `/home/USER/.venvs/carla-project/bin/python`, Windows CARLA0.9.16 `172.29.80.1:2000`, Town02. 새 서버 관리 계층이나 설치·Notion 변경 없음. Python3.10/3.12 전체228/228와 신규12개 통과; 실제 실행 exit0. N2의 성능FAIL은 분석결과이며 CLI 수집 종료코드와 혼동하지 않는다.
 
 개별 재분석(새 output만 허용): `scripts/analyze_m2_robustness.py --input <run-folder> --output <new-analysis-folder> --frozen config/m2_entry_gates_v1.json`. 이번 holdout 재판정은 추가 수행하지 않았다. 민감도/오류주입은 `scripts/m2_b2_offline_checks.py --input results/m2/m2b-20260916-shadow-01 --output <new-offline-folder>`이며 CARLA에 접속하지 않는다.
 

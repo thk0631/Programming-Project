@@ -71,7 +71,7 @@ GPU장치손실·드라이버충돌·메모리부족·DLL로드실패를직접�
 - **68 PASS, FAIL/ERROR/SKIP0, exit0**. 준비관찰에직접관련된기존66+신규2이며프로젝트전체회귀아니다. 합성오류를의도적으로검사한stderr출력은테스트실패가아니다. 실제OS프로세스수집/서버/Client/RPC를테스트에서실행하지않았다.
 
 ```powershell
-& 'C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File tests/test_m3_pi_preparation.ps1 -OutputDirectory results/analysis/2026-10-12-lane-server-diagnosis/offline-preparation-tests
+& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File tests/test_m3_pi_preparation.ps1 -OutputDirectory results/analysis/2026-10-12-lane-server-diagnosis/offline-preparation-tests
 ```
 
 이수정은**진단자료보강**이지충돌해결패치가아니다. Radar/차선변경/Controller/센서배치/지도/판정기준은변경하지않았다. 과거29PASS와별도의PI역사해시1FAIL기록도그대로다.

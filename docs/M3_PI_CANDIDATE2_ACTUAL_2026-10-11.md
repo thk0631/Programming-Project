@@ -90,7 +90,7 @@ Candidate 2 PI 내부값은 **실제 `integral_trace` 기록**이다. 새563개 
 
 ## 6. 실행 근거·보존
 
-프로젝트 루트는 `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`.
+프로젝트 루트는 `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`.
 
 - [Baseline 원본](../results/m3/m3pi-20261011-candidate2-baseline-01/result.json), [Candidate 2 원본](../results/m3/m3pi-20261011-candidate2-candidate-01/result.json). 같은폴더의control.jsonl/sensor-states.jsonl/front/images 및 callbacks·packets에 실제 시각·frame과 원본을 보존했다. 창 표시 영수증은 화면 표시 확인 자료이며 녹화 영상은 아니다.
 - [불변 평가기 출력](../results/m3/m3pi-20261011-candidate2-pair-01-checks/comparison.json), 각 `-checks/diagnostics.json` 및 `diagnostic-timeline.json`에 추가진단과 출처 구분을 저장했다.

@@ -60,7 +60,7 @@ Town02, 기존 약90m 거의 직선 경로, 목표20km/h, 초기 횡편차+0.5m,
 ## 재현 및 증거
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m1_direct_recovery.py --host 172.29.80.1 --output results/m1/final-20260915-offset-plus05 --kind offset --offset 0.5 --capture true
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m1_direct_recovery.py --host 172.29.80.1 --output results/m1/final-20260915-offset-plus05 --kind offset --offset 0.5 --capture true
 ```
 
 - `results/m1/final-20260915-offset-plus05-initial.json`: 실행 전 읽기 관측.

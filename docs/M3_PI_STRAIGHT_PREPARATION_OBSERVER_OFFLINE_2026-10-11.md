@@ -63,7 +63,7 @@ Live/Replay가 공유하는 Invoke-M3PreparationObservation을 저장 startup �
 
 ## 5. 오프라인 검증 결과와 실행 명령
 
-실행 디렉터리는 프로젝트 루트, PowerShell은 기존 `C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe`, Python은 기존 `D:/CARLA/client-check/Scripts/python.exe`다. 설치는 하지 않았다.
+실행 디렉터리는 프로젝트 루트, PowerShell은 기존 `C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe`, Python은 기존 `D:/CARLA/client-check/Scripts/python.exe`다. 설치는 하지 않았다.
 
 ```powershell
 pwsh -NoProfile -File tests/test_m3_pi_preparation.ps1 -OutputDirectory results/analysis/2026-10-11-pi-preparation-observer-offline/tests-final

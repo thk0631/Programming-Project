@@ -7,7 +7,7 @@
 작업 폴더에서 기존 실행기를 호출했다.
 
 ```powershell
-& 'C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -S scripts/run_tests.py
+& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -S scripts/run_tests.py
 ```
 
 실제 출력: `Ran 34 tests in 0.233s`, `OK`. 명령 종료 코드0. Windows 번들 Python에서 실행했으며 WSL Python/CARLA 주행 검증으로 표현하지 않는다. 새 테스트를 작성하거나 실행기를 바꾸지 않았다. 기존 테스트의 임시 파일 및 하위 Python 실행은 기존 시험 동작이다.

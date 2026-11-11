@@ -4,7 +4,7 @@
 
 ## 확인 근거와 범위
 같은 대화의 직전 읽기 전용 실측: Ryzen 5 7500F, RTX 4060 Ti (8188 MiB), RAM 16 GiB x2, Windows 11 Pro 빌드26200, NVIDIA591.86, C: 여유28.37 GiB, D: 여유166.27 GiB, NVMe SSD2개. 가상화 활성/하이퍼바이저 감지. WSL status exit50, list/version exit1로 미설치 응답. 현재 사용자 배포판 등록 키 없음. 이번 계획에서 하드웨어 재조회하지 않음.
-현재 프로젝트: C:\Users\thk0631\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex
+현재 프로젝트: C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex
 Git main/no commits, 신규 파일 untracked. 기존 코드/문서 및 M0 증거 보존. 아래 경로는 제안이며 만들지 않았다.
 
 ## 설치 위치 제안

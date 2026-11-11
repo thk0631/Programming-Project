@@ -21,7 +21,7 @@ exit $observerExit
 
 이전 CLI 검사는 `pwsh -NoProfile -File <observer> -Mode Replay ...`였다. 이번 재현은 전자에 대해 저장된 상위 명령 본문을 그대로 읽어 안전한 새 출력·저장 입력 경로와 Replay 모드만 치환하고 `pwsh -Command`로 실행했다. 후자는 기존 `-NoProfile -File` 인자 형태를 유지했다. 새 옵션을 추가한 뒤 과거와 같다고 표현하지 않는다.
 
-이번 도구 셸에서 관측한 실행파일은 `C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe`, 버전은 7.6.5다. 현재 도구 셸은 -Command이고 -NoProfile이 없는 것을 확인해 상위 재현에 그대로 사용했다. 과거 실제 실패 기록에는 외부 셸의 버전/프로세스 인자 전체가 없으므로 그 당시 Profile 상태까지 동일했다고 소급 확정하지 않는다. 재현마다 실제 argv/cwd/PID/선별 PowerShell 환경과 새 출력 목록을 남겼다.
+이번 도구 셸에서 관측한 실행파일은 `C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe`, 버전은 7.6.5다. 현재 도구 셸은 -Command이고 -NoProfile이 없는 것을 확인해 상위 재현에 그대로 사용했다. 과거 실제 실패 기록에는 외부 셸의 버전/프로세스 인자 전체가 없으므로 그 당시 Profile 상태까지 동일했다고 소급 확정하지 않는다. 재현마다 실제 argv/cwd/PID/선별 PowerShell 환경과 새 출력 목록을 남겼다.
 
 ## 2. 함수 선언·참조·스코프 분석
 

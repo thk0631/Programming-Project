@@ -21,8 +21,8 @@ B3B0 후보 선택 Markdown 4개만 선별하여 `9e939361c2600a5ec62b5c5f68dcb4
 | 항목 | 실제 값 |
 |---|---|
 | OS / Python | WSL Ubuntu 22.04.5 / Python 3.10.12 |
-| 전용 venv | `/home/taeho/.venvs/m3-perception-rfdetr` |
-| 기존 runtime | `/home/taeho/.venvs/carla-project`, 설치 전후 `pip freeze --all` 동일 |
+| 전용 venv | `/home/USER/.venvs/m3-perception-rfdetr` |
+| 기존 runtime | `/home/USER/.venvs/carla-project`, 설치 전후 `pip freeze --all` 동일 |
 | RF-DETR | `rfdetr==1.10.1`, selected Nano only |
 | torch / torchvision | `2.10.0+cu128 / 0.25.0+cu128` |
 | CUDA runtime / cuDNN | PyTorch bundled CUDA 12.8 / cuDNN 9.10.2 |
@@ -42,7 +42,7 @@ Training extras(lightning/PEFT 등), TensorRT, ONNX, fallback model 설치 없�
 
 - filename: `rf-detr-nano.pth`
 - [공식 다운로드](https://storage.googleapis.com/rfdetr/nano_coco/checkpoint_best_regular.pth)
-- 저장: `/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth`
+- 저장: `/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth`
 - bytes: **366,287,238** (약349.319 MiB)
 - SHA256: `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`
 - 공식 MD5: `fb6504cce7fbdc783f7a46991f07639f`, 실제 일치.

@@ -56,7 +56,7 @@ evidence FAIL + restoration PASS인 경우에도 outer는 FAIL이다. 원래 주
 
 ## 오프라인 시험 결과
 
-실행 환경: 기존 Ubuntu-22.04 / taeho / /home/taeho/.venvs/carla-project/bin/python,
+실행 환경: 기존 Ubuntu-22.04 / taeho / /home/USER/.venvs/carla-project/bin/python,
 Python3.10.12. -B -X utf8, sys.path에 src/tests 지정, unittest 사용.
 기본 제한 권한의 최초 WSL 접근은 Wsl/Service/E_ACCESSDENIED(exit1)로 Python 시험 시작 전에 차단됐다.
 설정 변경 없이 허용된 실행 권한으로 동일 신규 시험을 실행했다. 서비스 capacity 차단이나 테스트 실패는 없었다.

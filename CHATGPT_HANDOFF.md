@@ -1,3 +1,19 @@
+## 2026-11-11 KST — 기능 개발 중단·실제 성과 확정
+
+**FUNCTIONAL_DEVELOPMENT_PAUSED / F01_FUNCTIONAL_SUCCESS_LIVE10 / M4_INCOMPLETE.**
+
+사용자 지시에 따라 현 개발 단계를 종료한다. 새 명시적 요청 전 기능 추가·정책 변경·최적화·실제시험·반복 검사를 시작하지 않는다. 아래 과거 READY/실행 명령/다음 단계는 당시 이력이며 현재 승인이 아니다.
+
+live-10 `m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa`: road19 20km/h 접근, 보행자 감속·1초 정지,109631 RESUME/109632 적용·readback·ACK 완료, 이후 보행자 HOLD0,79.750851m 목적지·109985 연속1초 정지 **실제 기능 성공**. 최고22.185067km/h·25이상0. 원본 `DEBUG_INCOMPLETE / formal_pass=false`는 그대로 유지한다.
+
+선택 정책 `pedestrian_one_shot_yield_v1`은 첫 정상 재출발 뒤 새 사람/재진입을 포함한 보행자 전용 정지를 비활성화하는 **단일 횡단 실험**이다. 독립 Depth·freshness·DDS/ACK·readback·Abort·목적지 제동은 유지하지만 일반 보행자 안전성 PASS가 아니다.
+
+종점 이후110023 `STALE_COMMAND_BEFORE_APPLY`와 worker `EXIT_TIMEOUT`/`DDS_CLEANUP_NOT_CONFIRMED`는 각각 **DEFERRED_POST_DESTINATION_CONTROL_ISSUE / DEFERRED_CLEANUP_VERIFICATION_ISSUE**. Actor/World·CARLA·Windows 방화벽/WER 원복은 확인됐고 마지막WSL Running은 누수 확정도 전체 정리 PASS도 아니다. 이번에는 수정하지 않았다.
+
+최신 [상세 인수인계](docs/PROJECT_HANDOFF_2026-11-11.md)와 [보존 색인](results/handoff/2026-11-11-functional-development-paused/README.md)을 먼저 읽는다. 운영359소스/설정·Git index·실측 원본을 유지하며 기존 문서는 아래 원문 그대로 보존한다. 모든 과거 실행 명령은 재사용 금지. 다음 실제시험이 새로 요청되면 당시 worker/DDS/포트/Windows 상태부터 새로 확인한다.
+
+---
+
 # 2026-10-11 최신 — 직선 PI 추종오차 분석·차기 정책 설계 완료
 
 저장 baseline-05/candidate-05의1,119개 명령(stamp 포함)을 기존 Controller로 차이0 재현했다. 직접 기록과 재구성 P/I를 구분한다. 최초 해제4.50초에는 이미 GT21.278332km/h였다. I1.800760 해제로 PI가 동일 입력의+.195756(throttle)에서−.128381(brake)로 바뀐다. 이후 재축적·재해제8.65/12.60초가 확인됐다. 의미 있는 전환5회 전체를 분석했으며4.95초 throttle.002003의 strict전환은 기존.01기준에서 제외되는 이유도 남겼다.
@@ -350,7 +366,7 @@ peak 최종target은20km/h였다. 당시 재구성 P−0.308511707보다 I기여
 
 # 2026-10-10 최신 인계 — Endpoint 오프라인 구현 완료 / actual 승인 전
 
-- 현재 실제 저장소는 `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. 시작 main/HEAD/local main/origin 추적참조는 `8f9914a86d1f831563b457260b7f434609dbcb03`, modified9/untracked88/staged0/lock0. 실제 GitHub main은 NOT_VERIFIED 유지하며 이번에 재조회하지 않았다. 작업 전392개 관련 파일 해시와 runner 원본 사본을 저장했다.
+- 현재 실제 저장소는 `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. 시작 main/HEAD/local main/origin 추적참조는 `8f9914a86d1f831563b457260b7f434609dbcb03`, modified9/untracked88/staged0/lock0. 실제 GitHub main은 NOT_VERIFIED 유지하며 이번에 재조회하지 않았다. 작업 전392개 관련 파일 해시와 runner 원본 사본을 저장했다.
 - 사용자가 동일29개 재검사와 Endpoint 오프라인 구현을 이번 대화에서 승인했다. 프로젝트 내부 격리 temp를 검사 프로세스에서만 지정해 **28PASS/0FAIL/0ERROR/1SKIP(exit0)**. 이전ERROR12 전부 이번에는 통과했고 기존 결과를 덮어쓰지 않았다. 과거 sandbox temp 경로는 현재 조회되지 않아 정확한 ACL 원인은 미확정이다. 시스템 권한·전역 환경변수·OneDrive 설정 변경0.
 - 기능 변경은 `run_m3_urban_ego.py:execute`, 신규 `m3_urban_completion.py`, 신규 `m3_urban_ego_endpoint.json`, 신규 `test_m3_urban_endpoint.py`다. 기존 config·모든 기존 테스트·GNSS/IMU/WorldState/ROI/HSV/activation/freshness/GREEN2/Controller/속도제약/adapter cleanup은 보존했다.
 - 기존 설정의 B-stop은 원래 판정과 endpoint fallback까지 유지한다. 새 Endpoint는 명시적 모드이며 B RED 정지는 관측 기록일 뿐 성공이 아니다. A/B 통과, 정상ENDPOINT 제동, 센서와평가GT 각각의 평면거리/경로잔여거리≤0.5m, 속도≤0.2m/s ≥1s 연속, 정상 명령 적용과 차체검사를 요구한다. GT는 평가 전용이며 target/command로 되돌리지 않는다.
@@ -366,7 +382,7 @@ peak 최종target은20km/h였다. 당시 재구성 P−0.308511707보다 I기여
 
 # 2026-10-10 최신 인계 — 재개 점검과 로드맵 제안 / 구현 승인 대기
 
-- 실제 작업 경로: `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. ZIP project/나 bundle로 덮어쓰지 않았다. main/HEAD/local main/로컬 origin/main은 `8f9914a86d1f831563b457260b7f434609dbcb03`. source checkpoint4613276a…와 validation 문서6468719b…를 구분한다. staged0,진행 중 Git작업/lock0. 현재 remote main은 `ls-remote` 이름조회 오류(exit1)로 NOT_VERIFIED다.
+- 실제 작업 경로: `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`. ZIP project/나 bundle로 덮어쓰지 않았다. main/HEAD/local main/로컬 origin/main은 `8f9914a86d1f831563b457260b7f434609dbcb03`. source checkpoint4613276a…와 validation 문서6468719b…를 구분한다. staged0,진행 중 Git작업/lock0. 현재 remote main은 `ls-remote` 이름조회 오류(exit1)로 NOT_VERIFIED다.
 - 시작 modified8/untracked87,95개 전부ZIP project/와 원바이트 동일. 시작 집합에 인계 후 새 변경/출처 불명 변경 없음. 과거·관련·진단 자료를 일괄 stage하지 않았다. source checkpoint→HEAD는 문서11개 변경. 선택한60개 실행·설정·테스트·launcher는 actual manifest와 같고 현재 기능파일도 보존한다. 이후 이번 점검 문서와 감사결과만 추가/누적한다.
 - 기존 성공: M0/M1/M2 정의 범위 완료,직선lead 제한 통합,signal/Combined 제한actual,공식 `m3urban-20261002-ego-only-02` LIMITED ACTUAL PASS. Urban은 lead OFF로 A RED12.10s→GREEN2→yaw90.371193°→B RED1.000000015s,collision/controlINVALID/ABORT0,명령825/825/825,server exit0/포트해제다. 원본01 FAIL과02 result의PASS_PENDING_SERVER_EXIT를 그대로 두고 별도assessment/serverreceipt를 함께 읽는다. 10/3은DEMO/VIDEO_CAPTURE_REPRODUCTION이며 OBS저장/화질 미확인이다.
 - 현재 한계: endpoint NOT_EXERCISED,요청20 대비GT max22.040094km/h overshoot OPEN,B UNKNOWN8cycle/SAFETY_STOP,curve lead RESEARCH/PAUSED,M3전체/M4/M5 미완료,30/35km/h·다중seed/날씨/교통 미검증. PI이지PID가 아니며GT는 평가·로그·별도안전감독용이다.
@@ -817,7 +833,7 @@ gap 개선4/악화159/동일1, lateral 개선63/악화101/동일0, 각각 미평
 
 ## 검사·비용·보존
 
-기존 WSL `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`에서 `python -m unittest tests.test_m3_oracle_width -v`: **4 PASS, exit0**. 직선 width 영향, 회전/부호, 오래된 면 미사용과 현재 두 면 요구, invalid width 및 실제 JSON 저장/재로딩을 검사했다. 대조 script 실행도 exit0. 전체 tracker replay, surface fitting, RF-DETR 추론은 실행하지 않았다.
+기존 WSL `/home/USER/.venvs/m3-perception-rfdetr/bin/python`에서 `python -m unittest tests.test_m3_oracle_width -v`: **4 PASS, exit0**. 직선 width 영향, 회전/부호, 오래된 면 미사용과 현재 두 면 요구, invalid width 및 실제 JSON 저장/재로딩을 검사했다. 대조 script 실행도 exit0. 전체 tracker replay, surface fitting, RF-DETR 추론은 실행하지 않았다.
 
 200행 계산 루프0.059134s, records JSON 저장0.013866s. 입력 읽기/초기화 및 기존 detector·surface·state 생성 비용을 포함한 전체 인지 지연이 아니다. 기존 상태 갱신 평균72.2ms/최대280.3ms는 detector/surface fitting 제외 비용이며 그대로 남는다. 기존 surface 최대약259ms와 최적화 미완료 한계도 유지한다.
 
@@ -1011,7 +1027,7 @@ Nano402회 forward [1,3,512,512]/float32 확인. 입력384기본/모델생성384
 - 파생 영상 `analysis/temporal-front-1399.jpg`, `analysis/temporal-left-1639.jpg`, `analysis/temporal-left-1797.jpg`를 직접 시각 확인했다. 차량이 실제 보인다는 시각평가를 자동 rear식별과 혼동하지 않았다.
 - `temporal-analysis/{baseline,tracking}.jsonl`, `evaluation-6dof.json`, `assessment.json`, `scenes.json`, `timeline.png`.
 - `...-checks/{source-manifest,geometry,os-preflight,server-close}.json`, tests.log/track-tests.log/analysis.log/replay.log. `...-server/server-observation.json` exit0 원본.
-- WSL `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`, 기존 Nano weights SHA d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d. 결과폴더는 exclusive create이므로 같은 명령 재실행 금지. 다음 actual 승인으로 이 문서의 명령/계획을 재사용하지 않는다.
+- WSL `/home/USER/.venvs/m3-perception-rfdetr/bin/python`, 기존 Nano weights SHA d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d. 결과폴더는 exclusive create이므로 같은 명령 재실행 금지. 다음 actual 승인으로 이 문서의 명령/계획을 재사용하지 않는다.
 
 
 ---
@@ -1338,9 +1354,9 @@ surface clearance=P10(반사점 path s−sensor ego 앞범퍼중심 path s). rea
 
 참조는 명목gap 대신 저장된 각frame ego/lead yaw·position·평가bbox location/extent로 앞/뒷범퍼중심을 만들고 같은 route projection으로 계산했다. straight7.300002 / entry11.386998 / middle7.382165 / difficult19.999985 / exit7.300001m. pitch/roll 미저장으로 exact6DoF 오차는 미정량. Radar hit actor나 정확한mesh 반사면 정답도 없다. 따라서17개포함이 일반적 안전bound 증명이 아니다.
 
-기존 WSL Ubuntu-22.04 /home/taeho/.venvs/m3-perception-rfdetr/bin/python에서 최종 **29/29 PASS**(신규15+기존측정14),exit0. 최초신규12검사와 중복합산하지 않는다. corridor밖배경/안쪽먼배경/작은가까운+큰먼점군/두차체/side-only/support5·6/identity·frame·좌표·branch/길이로설명불가/독립L자s=30+y/해석적원교차/후보중첩/가까운별도support5/누락속도/실제exclusive JSON writer·재로딩/default불변을 검사했다. 합성입력은 역산기와별개 직교좌표로 작성했다. 실제인지성능 PASS가 아니다.
+기존 WSL Ubuntu-22.04 /home/USER/.venvs/m3-perception-rfdetr/bin/python에서 최종 **29/29 PASS**(신규15+기존측정14),exit0. 최초신규12검사와 중복합산하지 않는다. corridor밖배경/안쪽먼배경/작은가까운+큰먼점군/두차체/side-only/support5·6/identity·frame·좌표·branch/길이로설명불가/독립L자s=30+y/해석적원교차/후보중첩/가까운별도support5/누락속도/실제exclusive JSON writer·재로딩/default불변을 검사했다. 합성입력은 역산기와별개 직교좌표로 작성했다. 실제인지성능 PASS가 아니다.
 
-첫 replay 실행은 Python경로 /home/tae 오타로 실행전exit1. /home/taeho 기존환경으로 바로잡았으며 renderer/data 실패아님. 최종replay exit0. 문서생성 첫 시도도 Windows 기본문자셋의 TABLE 읽기오류로 쓰기전 중단되어 UTF-8 명시로 수정했다. 실제결과/모델재추론과 무관하다. 원본실행manifest13파일 불변확인. 전체suite/영상재추론/새sweep/대용량재해시 없음.
+첫 replay 실행은 Python경로 /home/USER 오타로 실행전exit1. /home/USER 기존환경으로 바로잡았으며 renderer/data 실패아님. 최종replay exit0. 문서생성 첫 시도도 Windows 기본문자셋의 TABLE 읽기오류로 쓰기전 중단되어 UTF-8 명시로 수정했다. 실제결과/모델재추론과 무관하다. 원본실행manifest13파일 불변확인. 전체suite/영상재추론/새sweep/대용량재해시 없음.
 
 ## 결정과 다음 한 작업
 
@@ -1641,10 +1657,10 @@ RED01: GREEN2후6s, source10419→control10420 fresh valid absence에서 ABORT. 
 
 ## 실행 환경·재개 위치·로컬 의존성
 
-실행법: `docs/M3_RED512_CHECKPOINT_2026-10-01.md`. 기존WSL Ubuntu22.04 Python3.10.12 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`; 외부CARLA0.9.16/RF-DETR1.10.1/torch2.10.0+cu128/RTX4060Ti. weights `/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d.
+실행법: `docs/M3_RED512_CHECKPOINT_2026-10-01.md`. 기존WSL Ubuntu22.04 Python3.10.12 `/home/USER/.venvs/m3-perception-rfdetr/bin/python`; 외부CARLA0.9.16/RF-DETR1.10.1/torch2.10.0+cu128/RTX4060Ti. weights `/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d.
 
 재개 형식(새실행승인 아님):
-`PYTHONPATH=src /home/taeho/.venvs/m3-perception-rfdetr/bin/python -B scripts/run_m3_combined_red.py results/m3/<NEW_RUN_ID> --host <CURRENT_WINDOWS_HOST> --weights /home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_red_scenario.json --detector-input 512`
+`PYTHONPATH=src /home/USER/.venvs/m3-perception-rfdetr/bin/python -B scripts/run_m3_combined_red.py results/m3/<NEW_RUN_ID> --host <CURRENT_WINDOWS_HOST> --weights /home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_red_scenario.json --detector-input 512`
 
 제어route config/m3_combined_road15_route.json, 인지route config/m3_combined_red_perception_route.json. .05/.10/support6/P10/median/.25inclusive/GREEN2/nominal10Hz/latestframe 그대로. 기본launcher/rendereroverride0/dynamicfollowON/no-catch-up/신호mutation0. Host/PID/actor/output은새세션값으로확인. 준비분석script는로컬XODR와과거GREEN/signal결과가필요하지만runtime은이를import하지않음. 과거resolution분석replay에는로컬raw가필요.
 
@@ -1668,7 +1684,7 @@ Run `m3combined-20260930-red-moving-lead-512-01`. Fresh server/actual **1회**, 
 - **기본384/모델생성384/이번요청512/실제적용[1,3,512,512]·float32를 구분.** 같은 RFDETRNano(resolution=384), predict(shape=(512,512)), batch1 FP32 eager. 공용default384는shape인자를생략해기존동작유지. RGB1280×720/HSV·ROI그대로, bbox재scale0, 새CUDA동기화0. 기존predict후synchronize는유지; 새forward검사는tensor shape/dtype와counter만기록하고target_sizes GPU→CPU복사를하지않음.
 - `src/autonomy/m3_detector_input.py`: 명시적384/512 및실제forward검사. `m3_detector_adapter.py`: 동일backend/warmup 경로로override전달, model_record입력provenance. `m3_combined_red_adapter.py`: run별값전달. `scripts/run_m3_combined_red.py`: `--detector-input 512` → 실제adapter연결. results분석스크립트import0. 기존controller/localization/behavior/estimator변경0.
 - WSL Ubuntu-22.04 기존perception venv/RF-DETR1.10.1/torch2.10.0+cu128/동일weights. 서버CARLA0.9.16 기본launcher·renderer override0, RHI UNVERIFIED RECORD_ONLY. Natural signal mutation0, dynamic spectator-followON, no-catch-up, nominal10Hz/latest-frame, confidence.05/.10/support6/P10/median/controlfreshness inclusive.25/GREENdistinct2 유지. Shadowhistory max_age3.2는기존값이며실제제어freshness를대체하지않음.
-- 실행명령 원본: checks/invocation.json. `scripts/run_m3_combined_red.py <NEW_OUTPUT> --host <현재gateway> --weights /home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_red_scenario.json --detector-input 512`. **재개명령은설명용이며새actual승인이아님.**
+- 실행명령 원본: checks/invocation.json. `scripts/run_m3_combined_red.py <NEW_OUTPUT> --host <현재gateway> --weights /home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_red_scenario.json --detector-input 512`. **재개명령은설명용이며새actual승인이아님.**
 
 ## 실행 전 핵심 검사
 
@@ -1726,7 +1742,7 @@ Windows·실제WSL환경 **관련고유52/52 각각PASS**, 두환경합쳐104고
 
 ## 실행 방식과 provenance
 - main `471bf103610304c0f7cc41d445372a1e00e27396` + 기존 미커밋 소스. 이 작업의 production/config/test 변경0. 분석 코드·테스트·산출물은 `results/m3/resolution-comparison-20260930/`에 별도 보존.
-- WSL Ubuntu-22.04 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`, RF-DETR1.10.1, torch2.10.0+cu128, RTX4060Ti. Nano 동일 weights SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 두 프로세스에서 각각 hash 확인. batch1/FP32/eager; 모델 순차 실행; 새 설치/다운로드/학습 없음. 네트워크 socket.connect 금지 audithook.
+- WSL Ubuntu-22.04 `/home/USER/.venvs/m3-perception-rfdetr/bin/python`, RF-DETR1.10.1, torch2.10.0+cu128, RTX4060Ti. Nano 동일 weights SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 두 프로세스에서 각각 hash 확인. batch1/FP32/eager; 모델 순차 실행; 새 설치/다운로드/학습 없음. 네트워크 socket.connect 금지 audithook.
 - 같은 RFDETRNano(resolution=384) 구성에서 공식 predict(shape=(384,384)) 또는 (512,512)만 변경. 원본1280×720 BGRA→기존RGB 변환→공식 전처리; 384 결과를 512로 키우지 않음. forward 직전 모든91회/해상도에 [1,3,384,384] 또는 [1,3,512,512], FP32 assertion 통과. postprocess target_sizes는 [720,1280]; 출력 bbox 재스케일 없음.
 - 설치 detr.py predict: shape 정의2359–2362, shape 검사2446, 원size기록2561–2562, resize2605–2608, postprocess target2665. `installed-predict.txt` 참조. dinov2_with_windowed_attn.py356–414의 공식 위치인코딩 bicubic 보간(FP32/align_corners=False) 및455 호출 재사용. weights.py622–624의 공식 checkpoint load와 보간 사용; 사용자 측 state-dict 제거/구조 수정/재초기화 없음. 같은 기본384 model construction이며 입력shape만 차이. 일반 초기backbone 안내를 새 weights 교체로 해석하지 않음.
 - source/config/data/weights 대응은 provenance.json 및 사전 고정 plan.json. FOLLOW/B4G config/m1_route.json hash는 두 과거 plan과 일치. GREEN은 combined road15 route, core는 원 bundle에 저장된 실제 perception route 그대로. GT는 replay 입력에 넣지 않음.
@@ -1900,7 +1916,7 @@ RGB 저장 receipt를 metadata write보다 먼저 기록한다. metadata 초과/
 
 ## 오프라인 검증
 
-신규 tests/test_m3_lead_loss_evidence.py **13개** 포함, 고유 ID 기준 관련 **Windows208/208 PASS, 기존 WSL perception환경208/208 PASS**. 같은 집합을416개로 합산하지 않는다. 로그·ID·실행 스크립트는 `results/m3/red-lead-loss-diagnostics-20260930/`의 windows-regression.txt, wsl-regression.txt, 각 test-inventory.json, run_tests.py. Windows D:/CARLA/client-check/Scripts/python.exe, WSL Ubuntu-22.04 /home/taeho/.venvs/m3-perception-rfdetr/bin/python. 실제 모델이 아닌 명시적 backend 대역이다. 전체 suite/새설치 없음.
+신규 tests/test_m3_lead_loss_evidence.py **13개** 포함, 고유 ID 기준 관련 **Windows208/208 PASS, 기존 WSL perception환경208/208 PASS**. 같은 집합을416개로 합산하지 않는다. 로그·ID·실행 스크립트는 `results/m3/red-lead-loss-diagnostics-20260930/`의 windows-regression.txt, wsl-regression.txt, 각 test-inventory.json, run_tests.py. Windows D:/CARLA/client-check/Scripts/python.exe, WSL Ubuntu-22.04 /home/USER/.venvs/m3-perception-rfdetr/bin/python. 실제 모델이 아닌 명시적 backend 대역이다. 전체 suite/새설치 없음.
 
 확인 경계:
 1. trace ON/OFF 동일 selected/exists/on_route/gap/속도/source/예외 및 Route.project 호출 횟수. short-circuit 뒤 NOT_EVALUATED.
@@ -1987,7 +2003,7 @@ Collision조회정상0, detector drainPASS(worker_aliveFalse), sensor finalizati
 
 ## 보존과 다음 결정
 
-원본result/statusFAIL및raw불변. 기존성공/실패삭제0, 실제실패후runtime소스수정0. Commit/push/Notion0, staged0. Handoff는로컬만갱신. 테스트·환경·manifest·assessment·종료receipt는 `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01-checks/`, raw는 `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01/`.
+원본result/statusFAIL및raw불변. 기존성공/실패삭제0, 실제실패후runtime소스수정0. Commit/push/Notion0, staged0. Handoff는로컬만갱신. 테스트·환경·manifest·assessment·종료receipt는 `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01-checks/`, raw는 `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01/`.
 
 **다음 행동 하나:** critical lead-loss frame10419의 후보별 탈락근거가 누락된 범위를 확인하고, 진단기록만 최소 보완할지 승인받는다. Support/freshness/route/HSV tuning이나다음actual은자동수행하지 않는다. 이번결과만으로단일순간absence를허용하도록정책을완화하지 않는다.
 
@@ -2159,7 +2175,7 @@ Run `m3combined-20260930-lead-signal-02`, fresh actual/server session **정확�
 
 ## 동일조건 준비와 provenance
 
-기존 WSL Ubuntu-22.04 Python3.10.12 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`, CARLA0.9.16, RF-DETR1.10.1/384/FP32 eager, torch2.10.0+cu128, torchvision.25.0+cu128, CUDAavailable. 기존weight SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 설치/다운로드/환경변경0. 바로전combined01과같은환경이며더이전신호단독Windows3.12.14와는다르다.
+기존 WSL Ubuntu-22.04 Python3.10.12 `/home/USER/.venvs/m3-perception-rfdetr/bin/python`, CARLA0.9.16, RF-DETR1.10.1/384/FP32 eager, torch2.10.0+cu128, torchvision.25.0+cu128, CUDAavailable. 기존weight SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 설치/다운로드/환경변경0. 바로전combined01과같은환경이며더이전신호단독Windows3.12.14와는다르다.
 
 Source/config203 SHA256을실행전에고정하고종료후203/203확인. `config/m3_combined_road15_{route,scenario}.json`, static target/HSV는원본과byte동일. Road15/lane1, initialgap8m, egocap2m/s, lead1m/s×2.5s, max120simseconds. 기존geometry/JSONreload/fullgate근거유지, runtimegate도통과. B2B/Natural singleRGB/listen/soleconsumer, nominal10Hz/same-frameRadar, confidence.10/raw.05/support6/P10/eligiblemedian, inclusive.25s와GREENdistinct2 모두동일. Natural signal mutations0, GT는소유권·평가·안전감독만. No-catch-up/dynamicfollowON, 기본launcher/renderer override없음/RHI UNVERIFIED RECORD_ONLY.
 
@@ -2243,7 +2259,7 @@ FrontFINISHED/failurenull/quiescent/activecallbacks0/queued0/occupied0/reservedb
 
 HEAD `6589a31f27644ee75eea5732bd1a9fa83ba8440e`, uncommitted source202 SHA256을 실행 전에 고정, 실행 후202/202 동일. Manifest `results/m3/m3combined-20260929-lead-signal-01-checks/source-manifest.json`. config/route/target/HSV hash도 포함.
 
-이번 client는 기존 설치 WSL Ubuntu-22.04 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python` Python3.10.12, CARLA0.9.16, RF-DETR1.10.1, torch2.10.0+cu128, torchvision.25.0+cu128, CUDA available. 신호단독 성공의 WindowsPython3.12.14와 **다르다**. 새 설치/다운로드0. Weight `/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d` 확인. Host gateway172.29.80.1. 기본launcher/renderer override없음, RHI UNVERIFIED/RECORD_ONLY, dynamic follow ON, no-catch-up, natural signal mutations0.
+이번 client는 기존 설치 WSL Ubuntu-22.04 `/home/USER/.venvs/m3-perception-rfdetr/bin/python` Python3.10.12, CARLA0.9.16, RF-DETR1.10.1, torch2.10.0+cu128, torchvision.25.0+cu128, CUDA available. 신호단독 성공의 WindowsPython3.12.14와 **다르다**. 새 설치/다운로드0. Weight `/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d` 확인. Host gateway172.29.80.1. 기본launcher/renderer override없음, RHI UNVERIFIED/RECORD_ONLY, dynamic follow ON, no-catch-up, natural signal mutations0.
 
 Road15/lane1의 새 canonical route JSON 생성→reload→local XODR full gate PASS. 실제 정적 MKZ 차체길이4.892381668m 기반 initial bumper gap8m, lead1m/s×2.5s 사전고정. 정적 앞차 정지선여유6.670880m→명목4.170880m, ego 예상최종여유12.063262m. Ego cap2m/s, max120simulation seconds. 기존 signal endpoint가 앞차 정상정지를 대신하지 않도록 여유 확보. 101예상ego poses에서 ROI in bounds, 정적 lead roof 위 lamp sightline 계산; 실제 이동구간 occlusion은 미검증. Geometry 근거 `...-checks/geometry.json`.
 
@@ -3644,7 +3660,7 @@ Request: preserve original signal Shadow FAIL, distinguish first RPC failure fro
 
 **Case B: server-side Unreal RenderThread crash evidence FOUND. Exact initiating cause remains unresolved; concrete harness bug NOT_CONFIRMED.** This supersedes the previous report's limited search/no-artifact statement, without rewriting its historical result. No HSV/ROI conclusion: GNSS/IMU/RGB creation not reached.
 
-Crash artifact directory: `C:/Users/thk0631/AppData/Local/CarlaUE4/Saved/Crashes/UE4CC-Windows-86DD379D41014EF0AE0DFBAB59866008_0000/`.
+Crash artifact directory: `C:/Users/USER/AppData/Local/CarlaUE4/Saved/Crashes/UE4CC-Windows-86DD379D41014EF0AE0DFBAB59866008_0000/`.
 - CrashContext.runtime-xml 36,029 bytes, mtime00:21:52.9810232 KST; embedded ProcessId14900, SecondsSinceStart322, CrashType Crash, UE4 4.26.2-0, ErrorMessage `Unhandled Exception: EXCEPTION_ACCESS_VIOLATION 0x0000000000000000`. IsAssert/IsEnsure false.
 - Thread list explicitly marks **RenderThread 3 / thread11196 / IsCrashed=true**; GameThread19732 and RHIThread7796 are not marked crashed.
 - UE4Minidump.dmp 591,929 bytes, mtime00:21:53.1582969; binary header timestamp00:21:53 KST. Exception stream independently thread11196,code0xC0000005,address0x0,parameters(8,0). No symbols/debugger installed; raw module offsets do not identify source function. Do not assert spectator caused it.
@@ -3662,7 +3678,7 @@ Timeline KST:
 8. Supervisor observed exit3 at00:22:15.1899289 (~22s after dump); NOT exact crash instant. Result finish00:22:44.911497 after post snapshot30s timeout. Process/port0 later is not cleanupPASS.
 
 Differential vs known-good D2 run04 (only pre-failure differences):
-A client: current existing WindowsPython3.12.14 MSC1944 AMD64/64bit,carla0.9.16,cp312-cp312-win_amd64,import D:/CARLA/client-check/Lib/site-packages/carla/__init__.py. D2 plan/result records WSLPython3.10.12 /home/taeho/.venvs/m3-perception-rfdetr/bin/python,carla0.9.16. Windows environment is not inherently unproven: docs/D1_1A_RESULT.md documents actual Town02 Windows MKZ2020 140ticks acceleration/stop/settings restore PASS in same environment; not equivalent signal/render scenario, not M3 perception verification. Current environment check was import/metadata only, no client/API.
+A client: current existing WindowsPython3.12.14 MSC1944 AMD64/64bit,carla0.9.16,cp312-cp312-win_amd64,import D:/CARLA/client-check/Lib/site-packages/carla/__init__.py. D2 plan/result records WSLPython3.10.12 /home/USER/.venvs/m3-perception-rfdetr/bin/python,carla0.9.16. Windows environment is not inherently unproven: docs/D1_1A_RESULT.md documents actual Town02 Windows MKZ2020 140ticks acceleration/stop/settings restore PASS in same environment; not equivalent signal/render scenario, not M3 perception verification. Current environment check was import/metadata only, no client/API.
 B location: signalstart world(92.082756,191.594452,0.5),road5/lane-1,yaw0.026263deg vs D2spawn(136.501373,105.449432,0.5),yaw-179.961029deg. Scene/view differs; no collision/spawn failure evidence.
 C signals: current group freeze before sync/prepare is new; D2 no group freeze. Save queries and freeze only; RED command inside collection loop after prepare never reached. Signal close state/timing restore setters are AFTER first failure. freeze isn't proved causal; exact group unavailable.
 D adapters: SignalShadowAdapter.prepare:42–43→M2ControlAdapter.prepare:61–62→CarlaAdapter.prepare:52–105. Current subclass adds no settings/view before base call; setup_signal is runner-level before prepare. D2 M3DetectorAdapter→M3FrontAdapter.prepare:118–120→sameM2→samebase. Both captureFalse. Front lead spawn and detector frontend occur AFTER base, so excluded from pre-failure differential.

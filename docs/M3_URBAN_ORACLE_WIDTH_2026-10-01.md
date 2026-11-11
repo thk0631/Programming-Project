@@ -56,7 +56,7 @@ gap 개선4/악화159/동일1, lateral 개선63/악화101/동일0, 각각 미평
 
 ## 검사·비용·보존
 
-기존 WSL `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`에서 `python -m unittest tests.test_m3_oracle_width -v`: **4 PASS, exit0**. 직선 width 영향, 회전/부호, 오래된 면 미사용과 현재 두 면 요구, invalid width 및 실제 JSON 저장/재로딩을 검사했다. 대조 script 실행도 exit0. 전체 tracker replay, surface fitting, RF-DETR 추론은 실행하지 않았다.
+기존 WSL `/home/USER/.venvs/m3-perception-rfdetr/bin/python`에서 `python -m unittest tests.test_m3_oracle_width -v`: **4 PASS, exit0**. 직선 width 영향, 회전/부호, 오래된 면 미사용과 현재 두 면 요구, invalid width 및 실제 JSON 저장/재로딩을 검사했다. 대조 script 실행도 exit0. 전체 tracker replay, surface fitting, RF-DETR 추론은 실행하지 않았다.
 
 200행 계산 루프0.059134s, records JSON 저장0.013866s. 입력 읽기/초기화 및 기존 detector·surface·state 생성 비용을 포함한 전체 인지 지연이 아니다. 기존 상태 갱신 평균72.2ms/최대280.3ms는 detector/surface fitting 제외 비용이며 그대로 남는다. 기존 surface 최대약259ms와 최적화 미완료 한계도 유지한다.
 

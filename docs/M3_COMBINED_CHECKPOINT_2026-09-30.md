@@ -21,7 +21,7 @@ M2 COMPLETE, 앞차 LIMITED FIRST INTEGRATION COMPLETE, 신호 단독 LIMITED AC
 
 ## 환경과 재개 명령 위치
 
-오프라인핵심검사는표준Python과저장소만사용한다. Actual은외부Windows CARLA0.9.16와기존WSL perception Python3.10.12(`/home/taeho/.venvs/m3-perception-rfdetr/bin/python`), RF-DETR1.10.1/CUDA 및외부weight가필요하다. 신호단독Windows3.12.14만으로통합실행을보장하지않는다. Weight SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 새설치/다운로드는하지않았다.
+오프라인핵심검사는표준Python과저장소만사용한다. Actual은외부Windows CARLA0.9.16와기존WSL perception Python3.10.12(`/home/USER/.venvs/m3-perception-rfdetr/bin/python`), RF-DETR1.10.1/CUDA 및외부weight가필요하다. 신호단독Windows3.12.14만으로통합실행을보장하지않는다. Weight SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 새설치/다운로드는하지않았다.
 
 다음은 **기존 GREEN 성공구성**의 실제명령 형식이다. 오늘 실행하지 않으며 RED대안용 명령으로 오인하지 않는다. 새runID/폴더와현재WSL→Windowshost를정하고 process/ports0 → canonical freshserver → 독립snapshot → 필요시Town02load1회 → async/null/rendered/actor0 확인이먼저다. Unexpectedbaseline 자동repair금지. launcher renderer override없음, dynamicfollowON/no-catch-up/RHIrecordonly.
 
@@ -32,7 +32,7 @@ M2 COMPLETE, 앞차 LIMITED FIRST INTEGRATION COMPLETE, 신호 단독 LIMITED AC
 저장소루트의기존WSL환경에서(아래HOST는현재gateway재확인):
 
 ```bash
-PYTHONPATH=src /home/taeho/.venvs/m3-perception-rfdetr/bin/python -B -u scripts/run_m3_combined.py results/m3/<NEW_RUN_ID> --host <WINDOWS_HOST> --weights /home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_road15_scenario.json
+PYTHONPATH=src /home/USER/.venvs/m3-perception-rfdetr/bin/python -B -u scripts/run_m3_combined.py results/m3/<NEW_RUN_ID> --host <WINDOWS_HOST> --weights /home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth --scenario config/m3_combined_road15_scenario.json
 ```
 
 종료시runner의drain/cleanup/post와별도launcher신원확인정상종료/ports확인을완료해야한다. 기존서버PID7556 exit0/ports해제receipt확인완료. 새서버강제종료권한없음. 다음REDactual은메모의범위/기하문제해결과별도승인필요.

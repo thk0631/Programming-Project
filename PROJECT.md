@@ -1,3 +1,384 @@
+## 2026-11-11 KST — 기능 개발 중단·실제 성과 확정
+
+**FUNCTIONAL_DEVELOPMENT_PAUSED / F01_FUNCTIONAL_SUCCESS_LIVE10 / M4_INCOMPLETE.**
+
+사용자 지시에 따라 현 개발 단계를 종료한다. 새 명시적 요청 전 기능 추가·정책 변경·최적화·실제시험·반복 검사를 시작하지 않는다. 아래 과거 READY/실행 명령/다음 단계는 당시 이력이며 현재 승인이 아니다.
+
+live-10 `m4sr-live3-5b1c9b723ec24c6cada6bf5afe6340aa`: road19 20km/h 접근, 보행자 감속·1초 정지,109631 RESUME/109632 적용·readback·ACK 완료, 이후 보행자 HOLD0,79.750851m 목적지·109985 연속1초 정지 **실제 기능 성공**. 최고22.185067km/h·25이상0. 원본 `DEBUG_INCOMPLETE / formal_pass=false`는 그대로 유지한다.
+
+선택 정책 `pedestrian_one_shot_yield_v1`은 첫 정상 재출발 뒤 새 사람/재진입을 포함한 보행자 전용 정지를 비활성화하는 **단일 횡단 실험**이다. 독립 Depth·freshness·DDS/ACK·readback·Abort·목적지 제동은 유지하지만 일반 보행자 안전성 PASS가 아니다.
+
+종점 이후110023 `STALE_COMMAND_BEFORE_APPLY`와 worker `EXIT_TIMEOUT`/`DDS_CLEANUP_NOT_CONFIRMED`는 각각 **DEFERRED_POST_DESTINATION_CONTROL_ISSUE / DEFERRED_CLEANUP_VERIFICATION_ISSUE**. Actor/World·CARLA·Windows 방화벽/WER 원복은 확인됐고 마지막WSL Running은 누수 확정도 전체 정리 PASS도 아니다. 이번에는 수정하지 않았다.
+
+최신 [상세 인수인계](docs/PROJECT_HANDOFF_2026-11-11.md)와 [보존 색인](results/handoff/2026-11-11-functional-development-paused/README.md)을 먼저 읽는다. 운영359소스/설정·Git index·실측 원본을 유지하며 기존 문서는 아래 원문 그대로 보존한다. 모든 과거 실행 명령은 재사용 금지. 다음 실제시험이 새로 요청되면 당시 worker/DDS/포트/Windows 상태부터 새로 확인한다.
+
+---
+
+## 2026-11-09 F01 목표4·상한5 — 실행 전 권한 차단
+
+**F01_TARGET4_LIMIT5_OFFLINE_PASS / ENTRY_PERMISSION_BLOCKED / ACTUAL_NOT_RUN / M4_INCOMPLETE.** 이번 직접 실행 지시에 따라 F01 자유주행 목표4km/h와 sensor/GT 감독 상한5km/h를 분리했다. 전역20km/h·기존 Controller/PI·안전기한·NPC1m trigger/통로는 유지했다. 영향 검사 고유 Python3+PowerShell3=6개 최종PASS, 공식 합성 정상/Controller/apply/readback 각70·ACK210. 기존14개 전체/복합 전체 회귀는 반복하지 않았다. 초기 부분편집 fixture ERROR2 원본 보존·해당2개 재검증 완료.
+
+새 Run `m4sr-live3-2fe1b6429fde46b5ada14a7852fe4ff5`, source346·helper6·직접 지시 원문 해시/유효 승인으로 정식 준비1회 호출. 19:58 KST Launcher `GetActiveTcpListeners` 접근 거부로 `LAUNCHER_PREFLIGHT_QUERY_FAILED` exit1. 읽기 전용 포트 조회의 정식 권한 상승 요청도 도구 정책 `sandbox_approval=false`로 자동 거절됐다. **WSL/UAC/CARLA/SR/DDS·실제 위험/제동/정지 모두0·NOT_RUN**, claim/실행 소진0, 실제 변경0·원복NOT_NEEDED(외부 현재 상태 독립확인 아님). 재시도0·우회0이며 이 준비 시도는 종료한다.
+
+8파일 최소 수정, 시작581소스 중573동일. Git HEAD/index·기존 미커밋과 원본 보존. 실제 센서/물리/DDS 검증과 전체 M4 미완료 유지. 현재 차단은 사용자 일반 승인 부족이 아니라 정식 필수 조회가 금지된 도구 권한이다. 권한이 허용되는 환경의 새 후속 지시 전까지 실제시험·기존 준비 재사용·다른 기능을 자동 시작하지 않는다.
+
+[최종 결과·변경 범위·오류 원본·실제 단계별 구분](results/analysis/2026-11-09-f01-target4-actual/README.md). 아래 과거 기록은 원문 그대로 보존한다.
+
+---
+
+## 2026-11-09 F01 실제 5km/h 단일시험 진입 준비
+
+**F01_LOW_SPEED_ENTRY_OFFLINE_READY / ACTUAL_NOT_RUN / M4_INCOMPLETE.** 기존 P1A/P1E Launcher·SR Actor/센서·독립 peer/core·ScenarioCoreBridge·단일 Controller·readback/원복을 재사용한다. 기본 비활성 `remote_pedestrian_stop_live5_v1`과 명시 `autonomy.scenario.pedestrian_endpoint.v1`을 추가해 기존 F01 정책·`PEDESTRIAN_STOP_HELD`를 실제 진입 경로에 연결했다. 구 F01/P1E/복합 계약은 유지한다.
+
+저장 Town02 road12의 기존 P1A 직선, Ego+보행자1+기존 정적 monitor 구성이다. Ego1m 이동 뒤 SR NPC가 도로 내부 lateral4→0→4m를 이동한다. 5km/h 명목 정지 여유2.119512m·RGB/Radar 수평 시야 계산 PASS이며 실제 가림/검출/물리 제동은 미검증이다. GT는 배치/감독/독립 평가 전용이다.
+
+고유 Python11 + PowerShell3 = **14개 최종 PASS**. Python21실행(17PASS/2FAIL/2ERROR), 최초 지도·XSD·종료평가·SR times 누락 실패 원본 보존·수정 완료. 새 공식 진입 흐름 정상/Controller/apply/readback **각70·ACK210**, 전진→신규 위험→감속/1초정지→소실 후 유지→정상 종료 제동·센서/worker 정리 PASS(외부 입력/World/Bus/운동 합성). 기존 F0127/ACK81·F01+P1E38/ACK114·신호우선 복합70/ACK210·P1A/P1E 공식 첫 요청 및 종료 평가 영향 회귀 PASS. 실제 SR 전체 import/Actor 제거/World 원복·CARLA 물리 및 DDS 성능은 실제 확인 필요다.
+
+시작576소스 중562동일·14수정, 신규5. 기존 정책/Controller/0.2초/guard0.05초·Git HEAD/index 보존. 실제 CARLA/WSL/ROS DDS/UAC·새 실행 승인/소진 영수증/actual Run·Git add/commit/push0. 실행은 **새 직접 승인과 당시 gate 통과 전 차단**한다. 다음 후보는 5km/h·보행자1·시도1·서버1·재시도0의 F01 단일 실제시험이며 자동 시작하지 않는다. 전체 M4 및 LEFT s5/RIGHT465/R85/35kmh/20kmh 정속 결손·보류 유지.
+
+[준비 구성·변경 파일·검사 원본·실제 잔여조건·승인 후보 범위](results/analysis/2026-11-09-f01-live-entry/README.md). 아래 과거 기록은 작성 당시 원문으로 보존한다.
+
+---
+
+## 2026-11-09 P1C + P1E + F01 공식 오프라인 종단 완료
+
+**P1C_P1E_F01_OFFICIAL_E2E_OFFLINE_PASS / ACTUAL_NOT_RUN / M4_INCOMPLETE.** 기존 `autonomy.scenario.pedestrian_moving_lead.v1`의 signals/selection/pedestrian 및 명시 F01+moving_lead 선택을 재사용하여 세 기능의 동일 요청·ScenarioCoreBridge·단일 Controller 연결을 검증했다. 새 계약/정책/Controller는 추가하지 않았다. 운영 1파일에서 신호·선행차·보행자 근거/유지 상태와 최종 목표를 구분하는 진단 기록을 추가하고 다음 frame readback/END ACK 이후에만 완료 기록한다.
+
+공식 센서 생성→콜백→운영 관측→strict codec·독립 peer/core→단일 Controller→SR apply/readback·END ACK→정지 유지·정상 종료 제동/정리: 신호 우선 **70주기/ACK210**, 보행자 위험 후 신호 **71주기/ACK213**. 합계 정상 요청/Controller/apply/readback **각141·ACK423**, 세션별 Controller 1개. GREEN2에서 lead 감속/정지/fresh 재출발, 이동 lead에도 RED 1초 정지, UNKNOWN/GREEN1 정지, GREEN2 후 lead 정지 유지, 이후 fresh lead 재출발을 확인했다. F01 이후 RED→GREEN2·lead 재출발·person 소실/UNKNOWN에도 정지 유지, 합성 속도 정지 1초·최종 제동 확인까지 1.10초다.
+
+고유 **15개 최종 PASS**, 18회 실행(15 PASS·초기 검사 표현 FAIL2/API 실패 기대 ERROR1 원본 보존). F01 단독27/ACK81·P1E 단독214/ACK642·기존 복합38/ACK114 동일 PASS, P1C 공식 부모 결속/첫 요청/정리 2세션 영향 회귀 PASS. 신호/센서 결속·stale/중복/혼합·DDS 소실/지연·readback·소유권 차단 확인. 적용 API 예외는 전달 불명으로 **NOT_VERIFIED**를 유지하고 재시도/tick/재출발을 차단했으며 제동 성공으로 세지 않는다.
+
+시작 운영/설정/검사/스크립트575개 중574개 동일·운영1변경·검사1신규. 기존 정책/Controller/codec/기한0.2초/guard0.05초·차체/충돌/2m·직선 lead 범위·Git HEAD/index/staged 보존. 외부 World/Actor·Bus·검출·센서/궤적은 합성이므로 실제 인식·물리 제동·DDS 성능 PASS가 아니다. 실제 자원 실행/실제시험 준비/승인/Run·Git add/commit/push0. LEFT s5 BLOCKED·RIGHT465 결손·R85/35kmh 보류·전체 M4 미완료 유지.
+
+[적용 범위·A/B/C/D/E·검사/실패 원본·남은 결손](results/analysis/2026-11-09-p1c-p1e-f01/README.md). 이번 복합 기능 작업을 종료하며 다른 기능이나 실제시험 준비를 자동 시작하지 않는다. 아래 기록은 작성 당시 원문 그대로 보존한다.
+
+---
+
+## 2026-11-09 F01 + P1E 복합 대응 공식 오프라인 완료
+
+**F01_P1E_COMBINED_OFFICIAL_E2E_OFFLINE_PASS / ACTUAL_NOT_RUN / M4_INCOMPLETE.** 기존 공식 센서·차량/person 관측을 같은 `autonomy.scenario.pedestrian_moving_lead.v1` 요청에 연결했다. 명시 `f01.lead_policy=moving_lead_hold_v1`에서 기존 선행차 거리/상대속도·MovingLeadHold 뒤 PedestrianStopHold를 적용하고, 기존 단일 Controller만 요청당1회 실행한다. 구 F01/P1E 계약과 직선 거리 의미·곡선 차단, 신호/곡률/목적지·안전기한은 보존한다.
+
+복합 공식 생성→콜백→독립 peer/core·strict codec→단일 Controller→SR apply/readback·END ACK→정지 유지·정상 종료 제동/정리 **각38·ACK114**. 선행차만 있을 때 감속·정지·fresh 재출발, 움직이는 Ego에서 person 위험 target0, F01 후 선행차의 두 번째 재출발/관측 소실/UNKNOWN에도 정지 유지를 확인했다. 합성 속도 정지1초, 최종 제동 확인까지1.10초. 고유10 최종PASS(15회 실행·초기 연결 FAIL3 원본 보존). F01 단독27/ACK81·P1E 단독214/ACK642 동일 PASS, P1D 좌/우 공식 첫 요청 영향 회귀 PASS.
+
+World/Actor·Bus·검출 backend·센서/궤적은 합성이며 실제 인식 정확도·CARLA 물리 감속·DDS 성능 PASS가 아니다. 기존 정책/Controller·Phase/기한·미커밋 작업·Git index 보존. 실제 CARLA/WSL/DDS/UAC·실제시험 준비/승인/Run·Git add/commit/push0. 원래 LEFT s5 BLOCKED·RIGHT465 결손·R85/35kmh 보류·전체 M4 미완료 유지.
+
+[운영 연결·A/B/C/D 검증·회귀·실패 원본·한계](results/analysis/2026-11-09-f01-p1e-combined/README.md). 이번 복합 기능 작업을 종료하며 다른 기능을 자동 시작하지 않는다. 아래 기록은 작성 당시 원문 그대로 보존한다.
+
+---
+
+## 2026-11-09 F01 공식 오프라인 종단 연결 완료
+
+**F01_OFFICIAL_E2E_OFFLINE_PASS / ACTUAL_NOT_RUN / M4_INCOMPLETE.** 기존 `PedestrianStopHold`를 새 명시 선택 `pedestrian_stop_hold_v1` 및 wire `autonomy.scenario.pedestrian_stop.v1`로 연결했다. 공식 GNSS/IMU/RGB/Radar factory·콜백·person/Radar 관측→strict codec·독립 peer/core→ScenarioCoreBridge·단일 Controller→SR 적용·다음 frame readback/END ACK→관측 소실 후 정지 유지→최종 제동·소유 센서 정리를 한 흐름으로 검증했다. 정상27/Controller27/적용27/readback27·ACK81, 단일 Controller1개, 합성 정지 관측~최종 확인1.10초. 자동 재출발 없음.
+
+고유11 최종PASS(14회 실행·초기 종료 연결 FAIL1 원본 보존). F01 종료 사유를 Abort로 처리하던 공통 경계 연결을 수정했다. 영향 회귀는 P1A 전체420/ACK1260, P1C 센서 결속, P1D 좌/우·P1E 공식 첫 요청, 구 conflict codec이며 전수 반복하지 않았다. 기존 정책/Controller와 미커밋 작업·Git index 보존, 정상/Abort0.2초·guard0.05초·충돌/차체/2m 불변. 실제 자원·실제시험 준비/Run/승인·Git add/commit/push0.
+
+World/Actor·Bus·검출 backend·궤적·센서 입력은 합성이므로 실제 인식 정확도/물리 감속/DDS 성능 PASS가 아니다. 공식 F01과 이동 선행차의 동시 원격 결합은 남아 있다. 원래 LEFT s5 BLOCKED·RIGHT465 관측 부족·R85/35kmh 보류·전체 M4 미완료 유지.
+
+[적용 계약·운영 호출·검증 원본·남은 결손](results/analysis/2026-11-09-f01-e2e/README.md). 다음 단일 후보는 **기존 이동 선행차 제약과 F01의 공통 원격 결합 오프라인 개발**이며 이번에 자동 시작하지 않는다. 아래 기록은 작성 당시 원문으로 보존한다.
+
+---
+
+## 2026-11-09 최신 결과 — 자동 생성 경로의 저장 근거 결속
+
+**GENERATED_ROUTE_BINDING_PARTIAL_WITH_GAPS / ACTUAL_NOT_RUN.** 저장 Town02·과거 실제 467/461 정지 waypoint·램프·카메라/차체 기록을 공통 계약에 연결했다. 별도 명시 LEFT(road5 s63→road8 s18) 공식 센서→독립 peer/core→단일 Controller→종점·정리 414주기/ACK1242, 종점0.20m 앞/1초 PASS. 과거 raw RGB4개 재처리, 두 신호 GREEN2 분리·차체8점·2m·잘못된 결속/readback 차단, 고유13 최종PASS(17회 실행). 실제 자원·새 actual 준비·과거 Run 실행·Git index 변경0.
+
+원래 LEFT 종점의 monitor 배치와 RIGHT 신호465 관측 결손은 UNBOUND로 차단한다. STRAIGHT는 정적 결속·독립 계획 복원까지이며 전체 주행 흐름 완료로 세지 않는다. 현재 Actor/센서 재결속·실제 연속 RGB/가림·도색 정지선 실측은 미검증이다. P1A/P1E 완료판·기존 P1C/P1D·과거 실패/보류와 안전기한을 보존한다. 전체 M4 미완료다.
+
+[단일 결과·검증 범위·원본·남은 결손](results/analysis/2026-11-09-generated-route-binding/README.md). 
+
+아래는 작성 시점별 과거 원문이며 소급 변경하지 않는다.
+
+---
+
+## 2026-11-09 최종 오프라인 결과·개발 종료
+
+**AUTO_ROUTE_GRP_E2E_OFFLINE_PASS_AND_SHARED_GAPS_REVIEWED / ACTUAL_NOT_RUN.** 실제 저장지도 GRP 직진/좌/우 생성·생성 LEFT489/ACK1467·P1A420/ACK1260·P1E214/ACK642 오프라인 종단 완료, 고유18 최종PASS. 실제 자원·새 실제시험 준비·Git변경0, 오늘 종료. 최신 미커밋만 기준이며 이전 실패/보류 원본 유지. [최신 인계](CHATGPT_HANDOFF_V2.md)와 [단일 결과](results/analysis/2026-11-09-final-offline/README.md)를 먼저 읽는다.
+
+---
+
+## 2026-11-09 최신 범위 — 공통 지도 경로 계약
+
+**AUTO_ROUTE_PARTIAL_WITH_GAPS / ACTUAL_NOT_RUN.** 최신 P1D 미커밋 판본에 저장 지도 경로 어댑터와 별도 공통 경로 profile/schema를 연결했다. 명시 통로 재표본화→공식 센서→독립 JSON peer/core→기존 단일 Controller→종점·정리는489요청/ACK1467·종점앞0.20m/1초 PASS. 이 경로는 자동 탐색 결과가 아니다. 실제 GlobalRoutePlanner는 Windows NetworkX 누락으로 import에서 차단되어 자동 생성 직진/좌/우·생성 결과 E2E는 미완료다. 고유23 PASS+환경 차단1 ERROR(34회 실행), 기존 P1D LEFT506/RIGHT303·P1C759 전체 및 P1A/P1E 부분 영향회귀 PASS. 과거 실패·이번 초기 오류 보존, 실제 자원/새 실제시험 준비/과거 Run 재사용/Git index 변경0. [구현·미완료 경계](results/analysis/2026-11-09-auto-route/README.md). 전체 M4 및 자동 경로 생성 완료로 확대하지 않는다.
+
+---
+
+## 2026-11-09 최신 범위
+
+P1D 양방향 공식 센서 생성부터 목적지 종료·정리까지 공통 계약 적용과 오프라인 검증을 완료했다. **P1D_COMMON_CONTRACT_E2E_OFFLINE_PASS / ACTUAL_NOT_RUN**, 고유28 PASS. 전체 M4·모든 기능 통합 완료가 아니다. [수정·적용 범위·남은 결손](results/analysis/2026-11-09-p1d-contract-e2e/README.md). 다음 미완성 기능도 기존 ROS2/ScenarioRunner/Controller·공통 계약을 이어받으며 실제 실행/준비는 이번 범위 밖이다.
+
+---
+
+## 2026-11-08 최신 범위
+
+공통 계약 표준화와 운영 코드 오프라인 검증을 완료했다. **고유68 PASS / ACTUAL_NOT_RUN**, 전체 M4 미완료. [정확한 변경·현재 근거·다음 작업](results/analysis/2026-11-08-standardization/README.md). 아래의 과거 HANDOFF_ONLY 및 실제시험 계획은 현재 실행 지시가 아니다.
+
+---
+
+## 2026-11-08 최신 사용자 결정 — P1C 보류·보존 / 새 Codex 인계
+
+**P1C_PAUSED_PRESERVED / HANDOFF_ONLY.** 사용자는 현재 개발 중인 P1C를 버리지 않고 보류하며 새 Codex 대화로 개발 문맥을 인계하도록 지시했다. 아래 과거의 “새 단일시험 승인 요청/진행”은 자동 후속 지시가 아니다. 이번 요청은 개발·검사·실제시험 승인이 아니며 전체 프로젝트 폐기/롤백도 아니다.
+
+현재 P1C 센서 결속·생성→종료 연결 수정은 고유29개 오프라인 최종PASS, 합성759주기/ACK2277이며 수정판 actual은 NOT_RUN이다. 새 준비 Run `m4sr-live3-50afc51e339f4cb1974e2eb7016f3480`과 helper·소스337 manifest는 미승인 초안 그대로 보존한다. 승인 필드 변경·claim·실행·과거 승인 재사용 금지. 향후 P1C 재개/새 실제시험은 새 사용자 지시와 당시 조건 대조가 필요하다.
+
+P1A10/P1E 과거actual PASS, P1A20 정속유지 미달, P1C 과거 실패·신호복원FAIL, P1D actual 미완료, R85 교차차량/35kmh/보행자 보류, 목표20kmh 및 M4 미완료를 유지한다. 현재 미커밋 소스·설정·테스트를 기준으로 하며 HEAD/과거 ZIP으로 덮어쓰지 않는다.
+
+이번 작업은 문서 누적·원본 수집·표준 ZIP 및 무결성 확인만 한다. 운영 코드/설정/테스트 변경·프로젝트 검사/재생·CARLA/WSL/DDS/UAC·Git index/commit/push·외부 업로드는 수행하지 않는다. 새 시작점: [2026-11-08 인계](docs/PROJECT_HANDOFF_2026-11-08.md), 전달 폴더 `results/handoff/2026-11-08-codex-transition/`. 아래 기존 본문은 보존한다.
+
+---
+
+## 2026-11-08 P1C 센서 결속·전체 흐름 오프라인 검증 / 새 승인 대기
+
+**P1C_SENSOR_BINDING_AND_FLOW_OFFLINE_VERIFIED / ACTUAL_NOT_RUN.** 실제 부모·World/session/중복 검사를 유지하며 논리 RGB 계획→실제 Ego 부모 매핑을 수정했다. 생성자 이후 연결검사에서 자연GREEN 전에 소진되는 association 기록256개 한도를 확인해 P1C에만 기존1201요청 예산의 유한 기록 용량을 연결했다. 첫 실제 센서 원격제동 명령의 다음frame readback/END ACK 후에만 가속을 허용한다. Controller/codec/phase·0.2초/guard0.05초 불변.
+
+현재29m P1C의 공식 sensor/session/actuation 생성자, 콜백·GNSS/IMU·RGB HSV·Radar, 독립 JSON peer/core·codec·단일Controller, 소비/apply/readback/ACK, RED1초·GREEN2·재출발·목적지1초 종료를 한 대역 흐름으로 통과: 정상각759·ACK2277·종점앞0.20m. **합성 World/센서/모델/Bus/시계이며 실제 주행·DDS 지연 PASS가 아니다.** 집중 고유29개 최종PASS(39회 실행; 초기 ERROR8/FAIL2 원본 보존). 337운영중5수정·332동일, 기존 성공·실패/미커밋·Git HEAD/index 보존.
+
+새 Run `m4sr-live3-50afc51e339f4cb1974e2eb7016f3480`의 helper6·source337·공식 승인소비/경로검사 준비 완료. 승인초안false, claim/WSL/UAC/CARLA/DDS0. 다음은 자연신호10km/h 단일시험의 **새 직접 승인**이며 이전 Run/승인 재사용 금지. [수정·전체흐름·제한·정확한 승인범위](./results/analysis/2026-11-08-p1c-sensor-flow-fix/README.md). P1A/P1E 과거성공·P1A20정속미달·P1C실패·P1D실제미완료·R85/35/보행자보류·M4미완료 유지.
+
+---
+
+## 2026-11-08 P1C 자연 신호 실제 — 차체 통과 / RGB–Radar 부모 결속 차단
+
+**P1C_NATURAL_RED_BODY_PASS_SENSOR_BINDING_BLOCKED.** Run `m4sr-live3-818f0a8904964965a2dee17af95b6c7a`. 자연RED55tick/2.750000041sim초·RPC/ClearNoon·두Actor차체8꼭짓점/안정화PASS. RGB plan부모session-hero와Radar actual부모112 불일치로 `FrontShadowCollector` 생성중 안전중단. 센서4개생성·Abort callback각1, RGB판정/추론0;DDS HELLO→READY만PASS, 정상step/consume/apply/readback/ACK0·주행/GREEN2/종점NOT_RUN. Abort명령 다음frame확인8.703093ms PASS(물리제동성능 아님). SR/peerexit1·core/worker/서버/holderexit0, 신규Actor0/초기111보존·동일World설정/날씨/view복원PASS. 신호변경0/복원NOT_NEEDED, UACApply1/Restore1exit0·독립Windows원복PASS·최종WSLStopped·잔존0. 실제1/재시도0·337소스보존·운영변경/검사반복/Git변경0·승인소진. 다음은P1C 계획/실제센서 부모식별 연결의 최소수정; 새실제시험 별도승인. [원본·판정·근거](results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-03/README.md). 과거실패·P1A/P1E성공·P1D미완료·R85보류·M4미완료 유지.
+
+---
+
+## 2026-11-08 P1C 자연 신호 실제 — RED 확보 PASS / 주행 전 차로 검사 차단
+
+**P1C_NATURAL_PHASE_ACQUIRED_DRIVING_BLOCKED.** Run `m4sr-live3-0cf2c84881aa4f2b8dd9595c5392970a`. 자연RED 112tick/5.600000083sim초 확보·다음frame확인PASS, 신호변경0/복원NOT_NEEDED. 차량2대 생성 후 첫 준비 `_collect→body_geometry`에서 `TURN_BODY_LANE_NOT_APPROVED`; 실패 waypoint/꼭짓점 미기록으로 세부원인UNKNOWN. 실제RGB·GREEN2·주행·재출발·종점·원격step/consume/정상apply/readback/ACK 모두0·NOT_RUN. Abort full-brake 다음frame확인18.162143ms PASS(물리정지 검증 아님). SR/peerexit1·core미생성;인지worker추론0/exit0·서버/holderexit0. 신규Actor0/초기111보존·동일World/settings/weather/view복원PASS. UACApply1/Restore1exit0·방화벽/WER독립원복PASS·Ubuntu최종Stopped·잔존0. 실제시험1/재시도0·337소스보존·운영변경/검사반복/Git변경0·승인소진. 다음은 P1C 승인차로와 실제차체 waypoint 결속의 최소 수정; 이번 실행을 반복하지 않는다. [원본·판정·증거](results/analysis/2026-10-12-m4-system-integration/p1c-natural-live-02/final/README.md). 과거실패와P1A/P1E성공·P1D미완료·R85보류·M4미완료 유지.
+
+---
+
+## 2026-11-08 P1C 실제시험 — 신호 환경 확인 실패 / 주행 미실행
+
+**P1C_ACTUAL_ENVIRONMENT_BLOCKED.** Run `m4sr-live3-d8166738b3094779908ad7b9252b8999`. Town02 RPC·정적신호467결속PASS 후 차량생성 전 `P1C_RED_APPLY_READBACK`. 신호그룹복원도 READBACK_MISMATCH3건으로 **FAIL**, 값/관측frame미기록으로 근본원인UNKNOWN. 주행/RGB신호/GREEN2/종점·DDS/Controller/apply/readback 모두NOT_RUN(0회). 기존SR/peer호스트exit1·core0·인지worker모델로드만/추론0/exit0. World/settings/weather/view복원PASS·신규Actor0/초기111보존·서버exit0·포트/소유프로세스0. UACApply1/Restore1exit0·방화벽/WER독립복원PASS·holderexit0·후속UbuntuStopped. 신호복원FAIL은 유지하며 추가실행/검사/운영변경/Git변경0,337소스보존. 승인소진·재시도금지. 다음은 signal환경 적용/원복 readback 시점의 최소 수정; 별도요청 전 실행하지 않는다. [원본과 판정](results/analysis/2026-10-12-m4-system-integration/p1c-live-01/README.md). P1A/P1E 과거성공·P1D실제미완료·R85보류·M4미완료 유지.
+
+---
+
+## 2026-11-08 P1E 저속 이동 선행차 실제 PASS
+
+**P1E_LOW_SPEED_ACTUAL_PASS.** Run `m4sr-live3-28e911310ecc43df8e6ed46887614f33`에서 RGB/Radar 선행차 이동→감속→정지→신규 관측 재출발과 Ego 대응을 실제 확인했다. Ego 총 진행12.162524m·최고9.081973km/h, 최소범퍼간격3.277470m. 양 차량/센서속도≤0.2m/s 정지1.050초·간격3.277~3.294m 후 신규 선행차 이동관측으로 재가속·1.018761m 재접근했다. DDS/단일 Controller.step/consume/apply/다음frame readback 각각264, ACK792. 정상13.20simulation초, CYCLE 평균73.630ms·최대98.044ms, RTT 평균13.810ms·최대29.476ms,0.2초 위반0·Abort0.
+
+정상종료 full-brake API/다음frame 확인37.414ms(중간 물리정지와 종료명령 확인은 별개). 신규 Actor잔존0·초기111 Actor ID보존·동일World14720325590152526775·지도load0·settings/weather/view 복원PASS. SR/peer/core/인지worker/서버/holder exit0, 강제종료0. UAC Apply1/Restore1 exit0·방화벽양Store/WER 독립원복PASS, holder STOP LF 후 즉시Running/후속UbuntuStopped 구분. 실제시험1·재시도0·실행중 운영변경0·334소스해시 일치·Git변경0. 이번 actual에서 기존 검사를 재실행하지 않았다.
+
+20km/h 이동선행차·신호통합·반복평가·비상Abort 실제검증으로 확대하지 않는다. P1A 기존 판정·P1C/D actual NOT_RUN·R85보류·M4전체미완료 및 과거실패 원본을 유지한다. [상세 원본과 판정](results/analysis/2026-10-12-m4-system-integration/p1e-live-01/README.md). 승인 소진: 이 Run 재사용 금지. 새 기능/실제시험은 새 지시 범위로만 진행한다.
+
+---
+
+## 2026-11-07 P1A 20km/h 실제 — 도달·목적지 정지 PASS / 속도 유지 미달
+
+**P1A_20KMH_ACTUAL_PARTIAL_CRUISE_HOLD_NOT_PASSED.** Run `m4sr-live3-69555df531f64ad49b4ed20abd43bf57`에서실제59.752554m·최고GT22.150947km/h,목적지0.247444m앞두속도0연속1초정지. step/consume/apply/다음frame각326·ACK978,CYCLE최대93.943ms·기한위반0·Abort0. 목표20은206요청/10.25sim초유지되나실제속도17.288~22.147km/h변동(가속2초이후),19~21대역최장0.200초로사전3초유지미달.22.x자체FAIL/Abort아님·25주의0. 최초미충족은정상종료후성능평가이며원본FAILED_OR_INCOMPLETE/peerexit1유지.
+
+신규Actor0·World/settings/weather/viewRPC복원PASS,core/인지worker/서버/holderexit0,강제종료0,UACApply1/Restore1exit0·독립원복PASS,최종UbuntuStopped. 실행중소스변경0·324해시일치·자동재시도0·Git/P1B/기타기능0. 기존10km/hPASS와R85보류원본보존. 다음은저장326요청으로20목표에서속도변동원인을최소오프라인확인;새실제시험은별도승인. [전체수치·원본·판정·ZIP](results/analysis/2026-10-12-m4-system-integration/p1a-20kmh-01/README.md). 아래과거본문보존.
+
+---
+
+## 2026-11-07 P1A 20km/h 전용 시험 준비 — 새 승인 대기
+
+**P1A_20KMH_READY_AWAITING_APPROVAL / actual NOT_RUN.** 기존저속PASS경로를 재사용해 전용 `remote_prepared_endpoint_20kmh_v1`을 연결했다. 같은Town02 road12/lane−1 목적지를40→60m 연장, 기존monitor위치보존(새종점뒤20m). 목표20km/h·19~21대역3초유지별도평가·25이상주의기록,22.x단독FAIL/Abort금지. 기존10km/h프로필·Controller·phase/.2/.2/.05·정지/복구계약불변. 고유집중18PASS; 최초대역3오류원본보존후fixture만교정. 기존30전체반복0. 새Run `m4sr-live3-69555df531f64ad49b4ed20abd43bf57`의helper6·소스324최종준비,읽기전용Launcher/Windows초기값PASS·UbuntuStopped. WSL/CARLA/DDS/UAC0,새실제승인/소진0. 다음은별도승인후20km/h목적지주행단일1회,자동재시도0. [변경·거리·검사·실행범위](results/analysis/2026-10-12-m4-system-integration/p1a-20kmh-01/README.md). 기존저속actualPASS와과거본문은보존한다.
+
+---
+
+## 2026-11-07 P1A 실제 저속 목적지 주행 PASS
+
+**P1A_ACTUAL_LOW_SPEED_PASS.** 새 Run `m4sr-live3-3872de9e2f694931a9c1821e842e9f4a`에서 원격 DDS/Controller로 실제39.751466m 주행, 최고GT9.868978km/h, 종점오차0.248535m·센서/GT속도0 연속1초를 확인했다. step/consume/apply/다음frame readback 각367, ACK1101, .2초 기한위반0·Abort0. Actor 신규0·동일World/settings/weather/view 복원, SR/core/worker/서버exit0, 최종WSLStopped. 최초 Restore취소 원본을 보존하고 사용자의 추가 원복전용 승인1회로 exit0/독립원복PASS를 확인했다. 실제시험1·재시도0, 운영변경0·기존30검사 반복0·Git변경0.
+
+이번 성공은 **10km/h 직선 목적지 주행에 한정**한다. 20km/h·다른 네 기능·비상Abort 일반검증은 미완료이며 추가 실행은 별도 지시/승인이 필요하다. [원본·수치·복구 이력·증거](results/analysis/2026-10-12-m4-system-integration/p1a-low-speed-02/README.md). 아래 이전 본문은 보존한다.
+
+---
+
+## 2026-11-07 P1A 첫 저속 실행 연결 및 준비 차단
+
+**P1A_ACTUAL_PARTIAL_OR_FAILED.** 신규 opt-in 실제 연결·집중23 PASS/XSD PASS 후 새 승인 Run `m4sr-live3-c13423a0ab36413ebf73b3bc2e729468`으로 WSL1·UAC Apply1을 수행했다. Apply 자식 exit1로 CARLA/SR/DDS/주행0·NOT_RUN. 진단 폴더가 기존 허용 루트 밖인 계약 위반을 확인했고(실제 자식 stderr 미기록), 허용정책은 유지한 채 같은 검사를 WSL/claim/UAC 전에 호출하도록 사후 최소 수정2파일·집중7 PASS. 재시도0. 방화벽 양 Store 전후동일·WER없음, Restore불필요/미실행, holder exit0·최종UbuntuStopped. 실제 P0 Abort 검증 및20km/h는 미완료다.
+
+다음은 **기존 진단 허용 루트 내부의 새 준비 폴더·새 manifest/Run/승인으로 P1A 저속 단일시험**이다. P1B 우선 지시보다 최신 사용자 실제주행 우선 지시를 따른다. 기존 기본 경로·과거 성공/실패·R85 보류·Git 이력/index를 보존했다. [변경·원본·집중검사·실행 및 정리 결과](results/analysis/2026-11-07-p1a-live-entry/README.md). 아래 본문은 이전 원문이다.
+
+---
+
+## 2026-11-07 P1A — 기본 비활성 원격 경로·목적지 정지 연결
+
+**P1A_REMOTE_ENDPOINT_OFFLINE_CONNECTED / actual NOT_RUN.** 명시적 `remote_prepared_endpoint_v1`에서 기존 Route·endpoint_target·EndpointCompletion·단일 Controller를 원격 codec/core → SR sole apply → 다음 frame readback/END ACK → 목적지 종료로 연결했다. 실제 정지 monitor Actor의 소유권·충돌·최소gap 감독은 유지하며 gap을 endpoint 성공으로 쓰지 않는다. 새 profile은 기본 및 actual 비활성, 실제 승인 허용목록은 미확장이다.
+
+최종 신규 집중25/25 PASS, 관련 기존 회귀85개 PASS. 기존 R84 `__new__` 대역의 driving 필드 누락1개는 변경 전후 동일 ERROR로 보존했고 생성자 기본값을 제공한 동등 검사는 PASS했다. 전체 오류 이력을 모두 PASS로 바꾸지 않는다. 대역 정상25요청/step/consume/apply/readback·ACK75·종점21표본/연속1초를 확인했으며 실제 DDS/센서/주행 성공이 아니다.
+
+시작 운영536개(기존535+P0검사1) 중11개 수정·525개 바이트 유지, 신규4개. P0 tick_returned 함수와 PacedWorld.tick 바이트 동일, phase 파일에는 endpoint 정상 종료 사유만 추가했다. 기존 P0 68검사·163/threaded 재생을 반복하지 않았다. native tick 지연 원인 UNKNOWN·실제 Abort 제동 NOT_VERIFIED, 20km/h 실제 달성 NOT_RUN을 유지한다.
+
+다음 단일 작업은 **P1B TARGET_20_V2 평가 정책의 별도 오프라인 구현**이다. 이번에는 ≥25km/h caution/22.x 정책, 다른 기능, actual 승인·Run 영수증을 만들지 않았다. R85 교차차량/35확장 보류 및 보행자 제외를 유지한다. 실제 CARLA/RPC/ROS2/DDS/WSL/UAC·Git add/commit/push 0회. 기존 V1·P0 증거·과거 성공/실패·미커밋 작업은 보존한다.
+
+상세: [P1A 구현·검사·잔여 조건](results/analysis/2026-11-07-p1a-remote-endpoint/README.md). 아래 이전 본문은 원문 그대로 보존한다.
+
+---
+
+## 2026-11-07 P0 tick 반환 순서 최소 수정 — 오프라인 완료
+
+**P0_TICK_RETURN_OFFLINE_FIXED.** 사용자 제공 후보와 현재 기준 소스 해시가 일치하여 `PhaseContract.tick_returned`에 동기 기한 검사 13줄만 삽입했다. guard가 아직 fault를 표시하지 않아도 기한 초과 NORMAL 반환은 World 조회 전에 차단한다. 유효한 native 반환은 미검증 snapshot으로 기록하고 기존 소유자 제동 경로로 반환한다. 정상/Abort 0.2초, guard 0.05초, strict `>`, 단일 tick 및 재개 금지는 유지한다.
+
+적용 전 후보 6개는 3 PASS/3 FAIL로 결함 재현, 적용 후 집중 고유 **68/68 PASS**(신규 P0 7·기존 관련 61). 기존 운영 535개 중 1개 수정·534개 원문 유지, 신규 검사 1파일. 실제 CARLA/ROS2/DDS/WSL/UAC·새 Run/승인·Git add/commit/push 0회다. native RPC 지연 원인은 UNKNOWN, 실제 Abort 제동은 NOT_VERIFIED, 수정판 actual은 NOT_RUN이다. 과거 실패/성공과 인계 ZIP을 보존한다.
+
+최신 사용자 지시에 따라 다음 단계는 **보행자를 제외한 5개 기능의 원격 통합 개발**이며 이번에는 시작하지 않았다. 과거 F01 보행자 우선 추천보다 이 결정이 우선한다. 최종 목표20km/h·R85 교차차량/35확장 보류는 유지하며 이번 P0 수정으로 전역 속도 정책을 변경하지 않았다.
+
+상세: [P0 적용·검증·잔여 문제](results/analysis/2026-11-07-p0-tick-return-patch/README.md). 아래 과거 본문은 원문 그대로 보존한다.
+
+---
+
+## 2026-11-06 F01–F06 현행판 Phase 0 — 안전 경계 공백 확인
+
+**PHASE0_BLOCKED_WITH_GAPS.** 현행 운영 파일535개는 인계판과 동일. 기존 집중 검사114/114 PASS. 별도 tick 반환 순서 대역4사례 중3개 기대 충족,1개에서 P0 공백 확인: CYCLE 기한이 지났어도 guard가 아직 fault를 표시하지 않았으면 `PhaseContract.tick_returned`가 기한 검사 전에 World 조회 경계에 진입한다. native RPC 실제 지연 원인은 UNKNOWN, 실제 Abort 제동은 NOT_VERIFIED다. 운영 코드·설정·테스트 원문 수정0.
+
+새 전역 속도 정책은 목표20km/h,22.x 일시 초과 자체는 FAIL/주의 아님,≥25km/h SPEED_CAUTION 및 원인 분석이며 자동FAIL/Abort 아님. 신호·보행자·lead·곡률·종점·고장 대응의 더 낮은 제약은 유지한다. 구판21 기준과 과거FAIL 원본은 보존한다. R85 교차차량/35확장은 보류하고 공유 소스는 유지한다.
+
+이번 첨부 요청은 기존 문서 인계 이후의 안전한 오프라인 검사만 추가 승인했다. CARLA/WSL/ROS2/DDS/UAC 실제 실행0, 새Run/승인 영수증0, Git 이력/index/branch 변경0. 다음 권장 작업은 **scenario_phase.py:PhaseContract.tick_returned의 동기 기한 확인 순서 최소 수정과 관련 대역 회귀**다. F01 person 귀속 연결은 그 다음이며, 이번에는 어느 수정도 실행하지 않았다.
+
+상세 보고: [현재판 감사](results/analysis/2026-11-06-f01-f06-phase0/01_CURRENT_WORKTREE_AUDIT.md), [F01–F06 연결](results/analysis/2026-11-06-f01-f06-phase0/02_F01_F06_EVIDENCE_MATRIX.md), [새 속도 정책 설계](results/analysis/2026-11-06-f01-f06-phase0/03_SPEED_POLICY_20KMH_V2.md), [다음 최소 수정안](results/analysis/2026-11-06-f01-f06-phase0/04_PRIORITIZED_PATCH_PLAN.md). 아래 과거 본문·판정과 인계 ZIP은 그대로 보존한다.
+
+---
+
+## 2026-11-06 최신 결정 — R85만 보류 / 전체 프로젝트 개발 계속
+
+**R85 교차차량 개발은 보류·보존하고, 다른 기능 개발은 계속한다. 최종 목표속도는20km/h, 35km/h 확대는 보류한다.** 아래 과거의 전체 PAUSED·교차차량부터 재개·최종35km/h 지시보다 이번 사용자 결정이 우선한다. 공유 소스 삭제·전체 rollback은 하지 않는다.
+
+현재 작업은 읽기 전용 조사·문서·원본 복사·인계 패키징만이다. 기능 수정·프로젝트 검사/재생·CARLA/WSL/DDS/UAC·Git 변경·업로드0. 이후 실제 실행에는 새 명시적 승인이 필요하며 과거 예산을 재사용하지 않는다. [전체 프로젝트 인계](docs/PROJECT_HANDOFF_2026-11-06.md)를 새 채팅 시작점으로 사용한다. 다음 추천은 기존 person 생산기·DDS·원격 정지를 재사용한 **단일 보행자 정지 전용 시나리오·판정 연결**의 오프라인 개발이다. 이번에는 해당 개발을 실행하지 않았다. 과거 성공/실패와 당시 판본·본문은 아래에 그대로 보존한다.
+
+---
+
+## 2026-11-06 재개 앵커 — 개발 PAUSED
+
+현재 **개발 PAUSED**. [중단 시점 재개 기록](docs/PROJECT_RESUME_2026-11-06.md)와 [HANDOFF V2](CHATGPT_HANDOFF_V2.md)를 최신 시작점으로 사용한다. c06 Gate2 차단/actual0, 활성 직선20km/h·회전2m/s,35km/h 보류. 과거 본문과 Git·미커밋 이력을 보존한다.
+
+## 2026-11-06 R85 continuation-06 — Depth 후보 적용·최적화 / 회전 시야 Gate2 차단
+
+**R85_C06_IMPLEMENTED_GATE2_BLOCKED_ACTUAL_NOT_RUN**. 실제시험 **0/2회**, 20km/h/양보/재가속/좌회전 actual NOT_RUN. R85 1920×1440·−56.5°·HFOV120·xyz(2.35,0,3.2) 및30m조회 연결, 필요한 픽셀만3D변환하는 최적화. 저장실제3프레임0/0/4.5m와 request269 목표2.889459m/s·throttle1 유지; 합성12.7m에서는20km/h목표. 동일Windows 합성입력 CPU중앙209.724→111.184ms(−46.99%), PREPARE부분이며CYCLE성능실측아님.
+
+**실행 전 새 차단 근거:** 실제 경로의 s72/75/80/85m에서 승인된 카메라의 가까운 점유체적이 왼쪽 시야 밖. s75 지면480/480이나체적96/5040이시야밖→연속0m. 이상적평면 계산이며 실제주행실패로 소급하지 않음. 높이만3.7m인 미적용대안은 점검위치에서초기12.3m/회전최저8.3m이나 별도센서변경범위확정과추가기하검증필요. 운영높이는3.2m유지, UNKNOWN·안전기준완화0.
+
+운영4파일변경/기존319중315해시동일, 고유82최종PASS(총보고85시도, 최초환경/fixture오류3보존). R84·phase·Controller·원본보존, .2/.2/.05와2s/600s/20s/80sim/1600유지. 1.231811초원인UNKNOWN·actualAbort미검증유지. WSL/CARLA/DDS/UAC/추론/적용0, 새Run·승인소진0, 원복NOT_RUN(변경0), Git/Notion0. **35km/h개발은 최신사용자지시로보류**, A/B기타필수기능유지. M4 INCOMPLETE. 상세 `results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-06/README.md` 및 `assessment.json`; 오프라인증거 `REVIEW.zip`(actual패키지아님).
+
+## 2026-11-04 — 활성 완료 일정
+
+현재 목표는 **11월 20일 필수 기능 구현·실제 연결 동결, 11월 30일 평가·시연·보고서 포함 완료**다. 최종 35km/h 및 A/B 필수 범위는 유지한다. 상세는 [활성 완료 계획](docs/NOV2026_DELIVERY_PLAN.md), 작업 방식은 [개발 운영 기준](docs/DEVELOPMENT_WORKFLOW_NOV2026.md)을 따른다. 아래 과거 일정·결과는 원문 보존이며, 오늘은 문서 전환만 수행했다.
+
+---
+
+## 2026-11-04 R85 continuation-02 — 실제 단일시험, 원격479주기 완료·주행0
+
+**R85_ACTUAL_NOT_PASSED_479_CYCLES_CYCLE_DEADLINE**. 사용자 지정 기존 junction76 좌회전 유지. Run `m4sr-live3-b350938b39074e1b9993b04701de7d69`: step/consume/apply480, readback/END ACK479, phaseACK1439. 이전 SignalEstimate/DDS와 경로초기hint 연결은 actual 통과. Ego이동0m·최고0km/h·양의throttle0;20km/h·정속·위험양보·재가속·통과 NOT_RUN,35actual NOT_RUN. RGB RED268/GREEN200/YELLOW12; 녹색에서도 유효차체 track0·occluded=true로 공간조건 정지. 전역CLEAR로 바꾸지 않음.
+
+request480/frame117303 apply 후 tick+반환검증1.231811초로 CYCLE_DEADLINE. native호출/후속binding RPC의 분리원인은UNKNOWN(일부 phase local_s는guard시각). Abort확인 BRAKE_CONFIRMATION_TIMEOUT/NOT_VERIFIED, core/runtimeexit1 FAIL 유지. worker/serverexit0, 신규Actor0·잔존process/port0·World/Windows원복PASS, holderexit0·후속UbuntuStopped. 정상요청→consume 최대18.786ms, 완료주기 최대90.722ms. 기한완화·추가실행없음. 오늘1회예산소진.
+
+이번 운영수정4파일(정적초기경로hint와R85 RGB대기), 실행전12관련PASS+5리허설분기, 종료후 실제wire3재생+Abort2PASS. 실행후운영수정0. V1/기존본문/과거원본/미커밋보존·Git/Notion0·M4 INCOMPLETE. 상세 `results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-02/README.md`, 범주ZIP과BUNDLE_INDEX는동일폴더delivery. 다음은가림/경로관측근거및tick반환지연분리의최소보완이며추가실제승인은없다.
+
+## 2026-11-04 R85 continuation-01 — 구현·실제2회, 정상 주행0 / 사후 신호 계약 수정
+
+**R85_IMPLEMENTED_ACTUAL_NOT_PASSED_POST_REPAIR_OFFLINE_PASS**. 긴 접근로 junction76(Ego road11→99→7, 직진NPC road7→93→8), 별도 driving DDS·단일 원격 Controller·전체차체 경로구간 관측·정속 후 NPC 시작·양보/복귀/전체통과 판정을 연결했다. R83/R84 원본과 기존 프로필은 보존한다.
+
+trial01 `m4sr-live3-d4b09cb142814f8ba64c31f0ba64af2a`: 실제 지도PASS, 경로가 차량 중심에서 시작해 뒤 모서리 margin−0.619m로 ARM 차단. 실제 도로3m를 뒤쪽에 추가하고 생성위치·안전검사 유지, 관련6PASS. trial02 `m4sr-live3-17ddf64de48e418da429303a1242a7aa`: 실제 배치margin1.082m·안정화·ClearNoon·센서PASS, DDS HELLO/READY 및 PARK/BEGIN ACK2. 첫 정상 요청의 SignalEstimate/TrafficSignalObservation 타입 불일치로 송신 전 Abort. **정상 step/consume/apply/readback0, 양의throttle0, 완료주기0, Abort확인13.196ms**. normal_frames29는 준비제동이지 정상주행이 아니다. RGB 실제RED, 근거리 지면보정2/3프레임, bounded track0.20km/h·양보·재가속·통과NOT_RUN,35actualNOT_RUN.
+
+두 실행 모두 runtimeexit1 실패를 유지; worker/serverexit0, trial02 coreexit0(계산0). 신규Actor0·World/Windows원복PASS·holderexit0·후속UbuntuStopped. 실제2회 예산소진·추가실행0. 종료 후 실제신호 `.observation`과 origin 연결 최소수정, 저장오류 재현·관련5PASS; 해당수정 actualNOT_RUN. 초기57고유+신규4=고유61 판본별 집중검증. source/시간기한/oldraw/이력보존, Git/Notion변경없음. M4 INCOMPLETE. 상세 `results/analysis/2026-10-12-m4-system-integration/resume-85/continuation-01/README.md`, 범주별 ZIP·BUNDLE_INDEX는 같은폴더 delivery. 다음은 새승인20km/h 단일검증이며 기존승인 재사용금지.
+
+## 2026-11-03 R85 — 부분 구현, 고속 실제시험 NOT_RUN
+
+**R85_PARTIAL_IMPLEMENTATION_ACTUAL_BLOCKED**. 20–35km/h의 완성/실제 PASS 아님. 속도별 정지거리·관측거리 기반 속도제한, 도달시간 구간의 충돌 가능성·양보/해제 후보, 기존 ScenarioCoreBridge의 명시적 선택 경로 및 단일 Controller.step 연결, 측정 depth 경로 전방 연속공간 생산기, RGB/Radar 표면 이동 진단을 추가했다. 기존 direct/R84/DDS v5·PI·시간기한·실행 권한 경로는 유지한다. R85 DDS codec/실제 SR 연결은 미구현이며 활성화하지 않았다.
+
+R84 저장 depth12프레임 재생: 신규3프레임 보정 후10개에서 앞범퍼 기준 연속4.5m 확인. 이전2m지역보다 늘었지만 고속 주행 근거는 아니다. 표면36측정/4속도추정/차체이탈증명0, 반복측정192개는 신규로 재사용하지 않았다. M3 실제20km/h 도달거리18.2246m, 최고22.1656km/h, 전제동 시작 최고0.2412km/h → 고속 제동거리 실측 근거 없음. 감속도2/3/4m/s²를 **가정**한 정지거리20km/h=11.62/8.76/7.34m,35km/h=29.62/21.25/17.06m. 실제 제동 성능값 아님.
+
+신규19 + 기존 영향회귀(상속 중복3 제외28) = 고유 구현47개 최종PASS(시험ID50개). 첫 환경검사2오류 및 재생 중복입력 오류 원본 보존; 기존 import 경로만 바로잡아 해당2개 PASS. 실제 CARLA/WSL/DDS/UAC/추론/주행0, 새 Run/승인소진 영수증0. 센서 장거리 공간·차체 이탈/신원, 고속 제동·속도상한, junction76을 포함하는 접근 연장 및 R85 DDS/SR 연결이 남아 있다. R84 실제성공·첫실패·COMPLETE→PARK OPEN·R83원본·V1 보존. 상세 resume-85/README.md.
+
+## 2026-11-03 R84 continuation-05 — 실제 제한 재출발·재정지 PASS
+
+**R84_LIMITED_UPSTREAM_RESTART_ACTUAL_PASS**. 첫 Run `m4sr-live3-c706cc96f62e4a0484037a6d3c24cb49`는 실제120도 보정/600셀·위험정지 후 RGB 배경 적색7픽셀 혼입→UNKNOWN→FINAL_HOLD, 재출발0.004623m 실패. 이후 epoch979 COMPLETE 후 다음PARK 전 CYCLE_DEADLINE·Abort23.340ms, 원본 보존. 원복 뒤 R84 신호등 두 면 공통 투영 내부로 샘플링 제한(임계값/안전정책 유지), 저장 실제 오류 재현·수정 및 집중6PASS.
+두 번째 새 Run `m4sr-live3-df2e388dc09e429a937ce0e2b0fa3a40`: 실제depth120도·3프레임보정·600/600공간→Ego접근1.501m에서 신규센서RISK 원격정지→실제RGB녹색 신규3프레임/지역공간→한번재출발 **0.503540m**→FINAL_HOLD **1.000000s**. step/consume/apply/readback **383/383/383/383**, ACK1149. 정상cycle최대 **132.360ms**, 위반0·CYCLE_DEADLINE0. 최고속도전체 2.642km/h, 재출발 0.367m/s. 최종앞범퍼 정지선여유8.964m·설계경계7.964m, 교차로진입없음. NPC junction통과PASS. peer/core/worker/server exit0, Actor신규0·동일World/settings/weather/view복원·Windows독립readbackPASS, holder0·후속UbuntuStopped. 실제2회·자동재시도0·추가실행없음. R83/과거실패/V1이력보존. M4전체완료로 확대하지 않음. 상세 `results/analysis/2026-10-12-m4-system-integration/resume-84/continuation-05/README.md`.
+
+## 2026-11-03 — R83 continuation-01: 실제 Ego 접근→센서 위험→원격 양보 정지 PASS
+
+**R83_EGO_APPROACH_YIELD_PASS**. 새 Run `m4sr-live3-168e5806ed0641079afca30ee6a69456`, 실제1회·재시도0. **Ego 실제 전진1.532181m, 최고2.642472km/h(상한5), 양의 정상 적용83회; NPC25.242058m·최고9.963350km/h(상한10), junction188 전체차체 출구이탈 PASS.** 기존 R75/R78/R82 성공 및 앞선 R83 사전검사 NOT_PASSED는 보존한다.
+
+**경계 원인·수정:** 이전 설계는 신호 기둥 위치를 사용해 실제 stop-waypoint보다6.442724m 하류였다. 기존 M3 저장 실제 조사(`signals-static.json`, Town02 0.9.16)의 road8/lane−1, XODR s16.7959918976·좌표(45.851856,210.793854)를 재사용. 이번 actual에서 신호466의 해당 차로·정지참조를 재조회해 XY오차0m, s오차1.78e−14m로 일치 확인했다. 옛 route 좌표로 old design15.858708668 < actual stop9.415985143 비교는 FALSE; 검사를 제거하지 않고 실제 배치를 수정했다. Ego는 같은 road8/−1에서 s10.38→3.38(7m 상류), 새 중심(45.853020,224.209839). 새 route 원점s.379999/좌표(45.853279,227.209839), 앞범퍼+센서여유progress5.700000, no-go15.415985 < actual stop16.415985 < junction28.000000. no-go는 실제 stop참조1m 상류. 초기 유효room9.715985m, 기존 설계 제동예산6.3m 유지·접근허용3.415985m. 기둥좌표·XODR도로s·route progress·차체앞끝을 구분했다.
+
+**위험→정상 원격제동 인과:** `request-84 / frame116585 / sim270.508991294s`에서 신규 실제 RGB/Radar RISK, Ego GT0.545559m/s·센서0.530094m/s, NPC2.409082m/s. remote base0.6→target0·CONFLICT_RISK_STOP·원본 throttle0/brake1 → 동일한 CARLA 정상적용 → 다음frame116586 readback 일치. 그 다음frame에서 센서/GT≤.2m/s, 정지유지7.850000s·재출발0. 정지후 실제 앞끝route6.973266, 실제 stop참조여유9.442719m/no-go여유8.442719m/junction여유21.026734m. 위험발생시 **Ego 신호Red**였지만 이전부터 검증된 정지선 상류 접근만 허용했고 경계를 넘지 않았다. 원격 정지의 최초 latch는 CONFLICT_RISK_STOP이며 고정경계/적색신호/full-brake override를 RISK 성공으로 바꾸지 않았다. Ego junction진입0·신호경계위반0·충돌0.
+
+**센서·통신:** GNSS/IMU/RGB/Radar callback 각246, 원본 RGB244개 해시 검증. 첫 실제추론1.506763s. 신규 RISK52프레임, 보수적인 센서 표면연속성2쌍(객체ID 확정 아님). 정상 request/Controller.step/consume/apply/다음frame readback **242/242**, ACK726. 원격proposal와 실제 적용값 전수일치·요청당step/consume1, source·4-origin·clock/binding 보존. UNKNOWN138은 CLEAR로 바꾸지 않음. GT는 배치/안전/독립평가 전용. NPC Green진입frame116525→충돌구역116602→road5/−1 전체차체이탈116743; 정상관측11.5simulation초.
+
+**시간·종료:** cycle평균80.401261ms, 최대122.823808ms, .2초위반0·CYCLE_DEADLINE0. 정상 종료 제동35.604798ms; fault Abort 실제는 NOT_RUN으로 구분. 요청간격과 cycle는 별도이며 wall-clock20Hz PASS 아님. WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1, 실제재시도0. runtime/core/worker/server/supervisor/holder/Apply/Restore 모두exit0·강제종료0, Context/IO 정리PASS. 동일World `14506341407422389608`, map load/reload0, ClearNoon14필드 적용·유지 및 초기settings/weather/view복원PASS. 초기/최종Actor111·신규0, 기존Actor보존. Windows 두규칙 Persistent/Active4/4 및 WER 초기부재 복원PASS. holder LF STOP exit0→즉시Running→독립Stopped, 소유프로세스/포트0.
+
+**변경·검증:** 운영4파일(접근config/route, scenario_approach.load, scenario_approach_scene 실제 stop참조 검증·기록), 관련테스트2파일. 집중8개 첫실행PASS, 공식XSD PASS, 실제 SR parser PASS. 최초 오프라인 Map lane-validity tuple 접근 오류는 geometry-01.log에 보존하고 tuple index로 수정; 실제 실행/모델 변경 아님. 304source·22test·6helper 실행사본과 원본613파일 보존, 실행전후 hash동일·사후 운영수정0. Git commit/push·Notion·설치0, HEAD/기존미커밋/V1/과거V2본문 보존.
+
+**한계:** 고정 교차로·저속·한 시도에서 접근→센서RISK정지만 제한 PASS. 제동거리 상한/실차안전, 자유공간/CLEAR, 객체ID, 자동재출발·Ego교차로통과·보행자/차선변경·M3/M5전체평가는 미검증. 6.3m는 이전 FOLLOW 감속 근거에 여유를 더한 설계예산이지 검증된 비상제동거리 보장이 아님. 이번 RISK→최종정지 이동0.004745m는 이 저속시뮬레이션의 샘플 기반 관측이며 일반성 주장 금지. **M4 INCOMPLETE**. 승인소진; 추가실행/R84 시작하지 않는다.
+
+근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/continuation-01/`의 FINAL_ASSESSMENT.json, boundary-comparison-offline.json, BOUNDARY_AND_CAUSALITY.md, ego-risk-stop-timeline.jsonl, sensor-risk-to-control.jsonl, npc-trajectory.jsonl, analysis-01/cycle-timing.json, preservation.json, package/INTEGRITY.json.
+
+---
+
+## 2026-11-03 — R83: 접근→위험 정지 구현, 실제 정지 경계 사전검사 차단
+
+**R83_EGO_APPROACH_YIELD_NOT_PASSED / SAFETY_PRECHECK_BLOCKED_BEFORE_ACTORS**. 새 Run `m4sr-live3-20637a813efa4889b254b36de4bdf238` 단1회, 재시도0. **Ego/NPC 생성0, 실제 전진거리·최고속도 NOT_RUN, 양의 적용0, 정상 request/Controller.step/consume/apply/readback/ACK 각0, 신규 RISK·연속성0, NPC 통과·이동중 원격정지 NOT_RUN**. R82의 성공을 이번 결과로 세지 않는다.
+
+**구현:** 명시적 `intersection_ego_approach_yield_v1`/v4 codec에서만 road8/−1 상류12m 배치·2.16km/h 목표(5km/h 상한)·검증된 교차로 진입전 구역 접근을 허용. UNKNOWN은 그대로이며 CLEAR/자유공간을 주장하지 않는다. 원격 단일 ScenarioCoreBridge의 신선한 RISK→target0/full-brake→정지 latch/재출발 차단과 정상 positive apply/readback, 독립 실제 차체·신호·경계 veto 연결. 기존 R75/v1·R78/v2·R82/v3 정차 scope와 .2초cycle/.2초Abort/.05초guard·단일tick 유지. R83 성공평가는 이동≥1m, 이동중 첫 정지원인 RISK, 정지≥1초, NPC 전체차체 출구이탈·신규위험/연속성·원복 모두 요구한다. 경계제동 후 RISK를 성공으로 바꾸지 않는다.
+
+**설계 한계:** 6.3m는 R75 정상FOLLOW 감속 5.466827878m(2.364780104m/s에서 감속, 양의 throttle 포함)에 센서/주기/Abort/guard 여유를 더한 보수적 설계 예산이며 실측 비상 full-brake 최대제동거리 보장이 아니다. no-go progress15.858708668m는 지도 신호 위치/기하 junction보다1m 앞의 설계 경계, 실제 정지선으로 부르지 않는다. 실제 신호 stop-waypoint가 더 하류인지 필수 확인하도록 했다.
+
+**실제 첫 차단:** RPC Town02/version0.9.16 PASS, World `17765585281450421339` 유지. 공식 SR의 지도/경로 확인 이후 `verify_stop_boundary`에서 `APPROACH_DESIGN_BOUNDARY_NOT_UPSTREAM_OF_ACTUAL_SIGNAL_STOP` 발생, Actor 생성·센서·DDS 개시 전 차단. 신호 Actor 조회는 성공했으나 **road8/−1 stop waypoint 없음인지, 실제 progress보다 설계경계가 하류였는지는 UNKNOWN**(실행본이 반환값 미보존). 이는 시간초과·인지실패가 아니다. WeatherGate 전 중단이므로 ClearNoon 적용/유지 NOT_VERIFIED; 복원PASS와 구분. 센서추론0, 인지모델 worker 초기화만1.
+
+**검사/사후 보완:** 실행 전 Python 고유20개 최종PASS(9호출의 최초FAIL/ERROR 원본 보존), 공식 PowerShell함수9PASS, 공식XSD PASS; 실제 SR parser 완료 NOT_COMPLETED. 종료 후에만 stop-waypoint 전체 반환값·차로선택·투영거리·실패분기·lifecycle 기록을 추가, 관련3PASS(신규2). 경계/안전조건은 완화하지 않음. **실행 당시304source+21test+6helper**와 사후2source+1test 변경을 분리; 실제 재시험0.
+
+**종료·원복:** WSL/CARLA/SR runtime/인지worker/Apply/Restore 각1. peer Context/core자식0, 정상제어0, CYCLE/Abort 실측 NOT_RUN. Runtime exit1 실패와 자원원복은 별개. 서버·인지worker·holder·Apply·Restore exit0, 강제종료0. 동일World, load/reload0, settings/weather/view 복원PASS, 초기/최종Actor111개 동일·신규0. Windows Persistent/Active4/4 및 WER 초기부재 원복PASS. holder STOP LF exit0, 즉시Running→독립Stopped, 관련프로세스/포트0. 승인소진, 추가실행금지.
+
+기존 V1·V2본문·R75/R78/R80/R81/R82 actual·실패원본·미커밋과 HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0. **M4 INCOMPLETE**, 원격 접근→정지 실제 성공 미확인. 다음 핵심은 신호466의 실제 stop-waypoint/road8 연결과 안전한 상류 no-go 위치 확정이며, 미기록값 추정·보호우회·자동 재시험 금지.
+
+근거: `results/analysis/2026-10-12-m4-system-integration/resume-83/`의 FINAL_ASSESSMENT.json, FIRST_ERROR.json, actual-timeline.json, test-summary.json, implementation-preactual.diff, implementation-postactual.diff, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. actual 원본315파일과 실행/사후 소스판본을 통합ZIP으로 구분 제공한다.
+
+---
+
+## 2026-11-03 — R82 continuation-01: 실제 교차로 전체 통과·센서 위험→원격 정지 제한 actual PASS
+
+**INTERSECTION_CROSSING_REMOTE_STOP_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-0c842c46f8b143a084f90d36ba054801`, 실제 단1회·자동재시도0. 기존 Town02 junction188, NPC road4/lane−1→connection199/lane−1→road5/lane−1, Ego road8/lane−1 정차 배치를 유지했다. 기존 R82 사후 `signal=proof` 기록 수정과 실제 callback+LifecycleJournal 1PASS를 재사용했다. 현재 운영소스300개·테스트19개가 사후 manifest와 동일하여 **운영변경0·시험 재실행0**. 새 승인·Run/helper6·실행소스 사본으로 실행; 이전 실패나 승인예산은 재사용하지 않았다.
+
+**이동 실측:** NPC 수평이동 최종 **25.242058m**, 최고 **9.963350km/h**(상한10). frame111756 Green·잔여8.3500005초에서 기록/정수해제 성공→공식 SR SpeedAction RUNNING→실제 throttle/속도→0.1m 이동111770→Green junction 진입 **111780**→충돌구역 **111857**→전체차체 출구차로 road5/−1 이탈 **111998**. 이탈 때 rear_s25.581707m > exit_s24.500001m+1m. 종료 판정시 이동25.034279m·이동관측11.4simulation초, 정리 전 최종25.242058m·11.5초. GT는 경로/배치/안전/독립이동평가 전용이며 센서 RISK나 remote 입력을 합성하지 않았다. Ego 수평이동0m, 최소 bbox간격10.274041m, 충돌0.
+
+**센서→원격 정지:** GNSS/IMU/RGB/Radar callback 각 **246**, raw RGB **244**프레임(손실없는 BGRA/zlib 해시 전수일치), 첫 실제추론 **1.492854초**. 신규 실제 RISK **45프레임**(111860~111946 짝수 및111950), 원격에서 이전 받은 센서와 재검증한 tentative 표면 연속성 **12쌍**, 모두 junction진입 이후. UNKNOWN152개 요청과 측정재사용121개 요청은 별도이며 재사용을 신규 RISK로 세지 않았다. 정상 request/Controller.step/consume/CARLA apply/다음frame readback **각242/242**, ACK **726**, 요청당step·소비 각1, binding/4-origin/source/time/validity 보존. 위험시 base2.777777778→target0, reason **CONFLICT_RISK_STOP**, remote 원본 throttle0/brake1 proposal과 실제 적용/readback 일치. Ego 최종양의throttle0. 강제 full-brake 덮어쓰기만으로 성공 판정하지 않았다.
+
+**시간:** BEGIN→END ACK 평균 **80.569552ms**, 최대 **109.139912ms**, .2초위반0·CYCLE_DEADLINE0. 요청생성→consume 최대39.197082ms, DDS publish→reply 최대19.833121ms, core계산 최대18.324293ms. 요청간격 평균251.101760ms/최대377.241510ms,241간격 중122개 .2초초과는 별도이며 wall-clock20Hz PASS 아님. 정상 종료 제동 API→기존SRtick→readback **35.621530ms**. fault Abort 실제시험은 **NOT_RUN**이며 정상종료제동과 혼동하지 않는다. 기본 .2초/.2초/.05초, 단일tick/actuation 및 시간상한 불변.
+
+**종료·원복:** WSL/CARLA/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/인지worker/server/supervisor/holder/Apply/Restore exit0, Context/IO 정리PASS·강제종료0. 동일World **10886531918679658616**, map load/reload0, settings/weather/view복원PASS, 초기/최종Actor111개·신규잔존0. Windows 두규칙 Persistent/Active4/4 및 앱별WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행전/후 source300개·test19개·helper6 불변; 순간적인 변경후복구 탐지 보장 아님. 최초 제한환경 읽기전용CIM 조회불가1은 보존하고 권한허용 읽기전용 조회로 확인했으며 UAC/실제시험 추가시도 없음.
+
+**한계/다음:** 고정교차로·정차Ego에서 NPC 독립이동→센서 위험·보수적 표면연속성→원격정지까지 한 번 PASS. 객체ID/속도/이탈 자유공간, Ego 접근·양보후재출발·이동중제동거리·보행자actual·범용성·M3/M5전체평가는 미검증. R75/R78/R80/R81 성공과 이전 R82 NOT_PASSED를 보존한다. **M4 INCOMPLETE**. R83의 접근/양보/재출발로 자동 확대하지 않는다. 다음 단일 논의는 별도 지시에서 Ego 접근→정지까지만의 범위와 자유공간/재출발 차단을 정하는 것이다. 이번 작업은 종료하며 Git commit/push·Notion·신규설치0.
+
+근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/continuation-01/`의 FINAL_ASSESSMENT.json, npc-trajectory.jsonl, scenario-action-evidence.jsonl, sensor-risk-to-control.jsonl, continuity-evidence.json, analysis-01/cycle-timing.json, source-freeze-after-actual.json, preservation.json, package/INTEGRITY.json. 실행원본612파일과 실행소스·helper·사용테스트를 통합ZIP으로 제공한다.
+
+---
+
+## 2026-11-03 — 재개82: 실제 교차로 구성·준비 확인, 출발 전 기록 오류로 actual NOT_PASSED
+
+**ACTUAL_NOT_PASSED_PRESTART_RECORDING_EXCEPTION**. Run `m4sr-live3-914627acdbaf4fa69bcbd0190ef37497` 단1회. 실제 Town02 **junction188**의 NPC **road4/lane−1 → junction connection199/lane−1 → road5/lane−1**, Ego **road8/lane−1** 접근/정지와 잠재경로236/lane−1→road4/lane+1를 정적 XODR 및 실제 Map API로 확인했다. 실제 full-bbox 합법 배치·초기간격15.274832m·ActorPreparation PASS, 신규 RGB/IMU/GNSS/Radar callback 각3개, 저장RGB2장, 최초 실제추론1.543301초, ROS2 HELLO/READY PASS. **표적 수평이동0m, junction 진입/통과/이탈 NOT_RUN, 신규RISK0·유효연속성0, 정상 request/Controller.step/consume/apply/readback/ACK 각각0**. 초기 crossing/pedestrian UNKNOWN을 자유공간이나 성공으로 바꾸지 않았다.
+
+직접원인 **CONFIRMED**: frame115043에서 `scenario_runtime.py:release_crossing`의 신호 관측 딕셔너리를 `LifecycleJournal.record(stage,state,**data)`에 `**proof`로 전달해 신호의 `state`와 위치 인자 `OBSERVED`가 충돌. 정확한 오류는 `TypeError:LifecycleJournal.record() got multiple values for argument 'state'`. 신호는 Green·남은8.4초였으나 기록이 parameter release보다 먼저 예외를 내어 release0 유지, SR SpeedAction INVALID/미시작, target speed0/제동 유지. 원격 코어는 준비됐지만 정상 계산에 진입하지 않았다. 별도 안전중단 제동 API→기존 SRtick→다음frame readback **13.986218ms PASS**. 정상 .2초주기 PASS는 **NOT_RUN**이며 CYCLE_DEADLINE 재발 판정의 근거로 사용하지 않는다.
+
+종료 후에만 `signal=proof` 중첩 필드로 한 줄 수정했다. 실제 nested callback의 AST와 **진짜 LifecycleJournal**를 함께 실행하는 집중 검사에서 수정전 동일 TypeError 재현 FAIL→수정후 녹색해제/적색대기/40초 대기중단 PASS. 사후 수정은 **OFFLINE_ONLY**, 실제 재시도0. 실행 전 고유20 Python검사 PASS(최초 map-end 실패 보존), 공식 XSD 및 실제 parser PASS, 새 PowerShell 승인/source/600요청 계약 확인. 통신·Controller·인지·v3계약/.2초/guard.05초 불변. R75/R78/R80/R81 실제 성공은 소급 확대하거나 재시험하지 않음.
+
+실제 WSL/서버/SR/peer/core/인지worker/UAC Apply·Restore 각1. runtime exit1은 실패 그대로 보존; core/인지worker/서버/holder/Apply/Restore exit0, Context/IO 정상, 강제종료0. 동일 World **5841354781114192194**, map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존Actor 보존, Windows Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스/포트0. 실행 중 source300개 변경0; 실행후 운영수정1파일과 회귀테스트1파일을 별도 판본/manifest/diff로 보존. V1·과거V2·실패원본·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존. Git commit/push·Notion·설치0.
+
+**M4 INCOMPLETE**. 교차로 합법 배치/초기 센서와 복원은 실측했지만 이동 중 위험→원격정지/전체진입이탈은 이번에 미실행. Ego 접근·양보후출발·보행자·자유공간·M3/M5전체성능도 완료 아님. 다음 단일 작업은 **수정된 신호기록 콜백을 사용하는 동일 R82 교차로 단일시험을 새 승인으로 실행**하는 것. 기존 Run/예산 재사용 금지; R83 기능 구현 없음.
+
+근거: `results/analysis/2026-10-12-m4-system-integration/resume-82/`의 FIRST_ERROR.json, FINAL_ASSESSMENT.json, npc-trajectory.jsonl, sensor-risk-to-control.jsonl, implementation-execution.diff, implementation-postactual.diff, preservation.json 및 package/INTEGRITY.json.
+
+---
+
+## 2026-11-03 — 재개81: 이동 교차표적 → 센서 위험 → 원격 정지 제한 actual PASS
+
+**MOVING_CROSSING_LIMITED_ACTUAL_PASS**. 새 Run `m4sr-live3-5745cedcc4544274bd533f31939cbb78` 단1회. 교차표적 **0.632851m 이동·최고5.900869km/h**(상한10), 원격 Controller.step/consume/CARLA full-brake apply/다음frame readback **각19/19**, ACK **57**. 신규 RISK **9개**, 원격 검증 tentative 표면연결 **9쌍**. 최소이동0.1m 확인 frame115453 이후에도 신규RISK **3개(115453/55/57)**·양끝이 이동확인 이후인 연결 **2쌍**, 관측0.300000초를 확보한 뒤 종료했다. Ego 양의 최종throttle0·충돌0. R75 원격 FOLLOW·R78 정지위험 성공은 보존하며 재실행하지 않았다. R79/R80의 이동0m NOT_PASSED는 소급 변경하지 않는다.
+
+이동 실행사본에 공식 SR `VehicleLongitudinalControl`을 명시해 기존 직각 직선기하와 target 제어책임을 일치시켰다. 공식SR/원본XOSC/기존 Ego Controller·v3센서/연속성/시간계약은 불변. 실제 tree 이후 읽기 전용 Action/target command 기록50개: int1해제115439 → `CheckParameter SUCCESS`와 `ChangeActorTargetSpeed RUNNING`115440 → target throttle1 readback115441 → 수평0.1m확인115453. ActorControl 단일소유, 추가tick/target명령 writer0. R80에는 실제Action/target명령 로그가 없으므로 과거0m의 직접원인은 **UNKNOWN**을 유지한다. 확인된 구성 불일치와 이동을 요구하지 않는 조기종료 결함을 수정한 R81 경로가 실제 동작함을 입증했다.
+
+정상주기 BEGIN→END ACK 평균101.777ms/최대155.168ms, .2초위반0·CYCLE_DEADLINE0. 요청→consume최대85.294ms, DDS publish→reply최대25.045ms, core계산최대21.903ms. 요청간격 평균266.129/최대359.732ms(18간격 중.2초초과15)는 별도이며 wall-clock20Hz PASS가 아니다. 정상 종료제동 API·SRtick·readback32.756ms. fault Abort actual은 NOT_RUN. 표적1m/s 설정에 대한 실제 최고1.63913m/s는 상한내였으나 정밀 목표속도추종 검증으로 표현하지 않는다.
+
+WSL/서버/SR/peer/core/인지worker/Apply/Restore 각1·재시도0. runtime/core/worker/서버/holder/UAC Apply·Restore exit0, Context/IO 정상정리·강제종료0. Town02 동일 World2804439743460949759·map load/reload0, settings/weather/view 복원PASS, 신규Actor0·기존111개 보존. Windows 두 규칙 Persistent/Active4/4·WER 초기부재 복원PASS. holder직후Running→독립조회Stopped, 관련프로세스·포트0. 준비 관측의 enum/null은 기존 제한 안에서 공식 RPC가 통과했으며 새 준비수정/자동재시도 없음.
+
+운영변경4파일 `scenario_crossing_scene.py`, `scenario_runtime.py`, `scenario_session.py`, `scenario_termination.py`; 테스트 신규1/수정1. 집중 **고유12 PASS**, 구R79 integration fixture 부적합 오류 및 최초검사/집계오류 원본은 보존하고 PASS로 바꾸지 않았다. 공식 XSD terminating검증과 실제 runtime parser PASS. 실행소스295·테스트18·helper6 사본/해시 및 actual454파일 보존, 실행후 운영변경0. V1·과거V2본문·기존미커밋·HEAD `e905c75dc44f44325c549273e84308286c946217` 보존, Git commit/push·Notion·설치0.
+
+**검증 한계:** Ego 정차 상태에서 움직이는 표적의 센서 위험/보수적 표면 대응→원격정지 기능만 PASS. 객체ID/물체속도/이탈·자유공간·자동재출발, Ego 이동중회피/제동거리, 보행자actual, M3/M5전체성능은 미완료. GT는 배치·안전·독립이동/종료평가에만 사용하고 정상센서/원격코어에 주입하지 않음. **M4 INCOMPLETE**. 다음 작업은 기존 위험정지 경로를 재사용한 보행자 관측 producer의 실제 연결 범위를 좁혀 구현·검증하는 것; 추가actual은 별도승인.
+
+근거: `results/analysis/2026-10-12-m4-system-integration/resume-81/`의 FINAL_ASSESSMENT.json, scenario-action-evidence.json, actual-feature-provenance.json, analysis-01/cycle-timing.json, implementation-final.diff, preservation.json, package/INTEGRITY.json.
+
+---
+
 ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
 
 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.

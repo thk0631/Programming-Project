@@ -10,7 +10,7 @@
 
 ## 시작 기준과 임시폴더 재검사
 
-실제 저장소 `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`에서 시작했다. HEAD/main/로컬 origin/main은 `8f9914a86d1f831563b457260b7f434609dbcb03`, modified9/untracked88/staged0/lock0. 현재 GitHub main은 여전히 NOT_VERIFIED이며 이번에 다시 조회하지 않았다.
+실제 저장소 `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex`에서 시작했다. HEAD/main/로컬 origin/main은 `8f9914a86d1f831563b457260b7f434609dbcb03`, modified9/untracked88/staged0/lock0. 현재 GitHub main은 여전히 NOT_VERIFIED이며 이번에 다시 조회하지 않았다.
 
 작업 전 392개 기존 파일의 SHA256을 기록했다. source/config/tests/scripts, 기존 미커밋 파일, 이전 재개 감사 결과, 선택한 과거 actual의 작은 result/config/assessment/manifest/invocation/server receipt가 대상이다. 전체 raw·영상·모델을 다시 해시하지 않았다. runner 작업 전 사본도 감사 폴더에 보존했다.
 

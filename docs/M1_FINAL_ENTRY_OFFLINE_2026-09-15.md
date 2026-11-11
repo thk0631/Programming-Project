@@ -16,7 +16,7 @@
 기존 WSL Ubuntu-22.04/사용자 taeho/Python3.10 환경에서 실행했다. WSL 기동은 했지만 CARLA 서버 조회·시작·API 연결은 하지 않았다.
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 -c "import sys,unittest; sys.path[:0]=['src','tests']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_m1_direct_recovery','test_m1_session.Town02PreparationTests','test_m1_runner','test_m1_cli','test_m1']); result=unittest.TextTestRunner(verbosity=1).run(suite); sys.exit(not result.wasSuccessful())"
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 -c "import sys,unittest; sys.path[:0]=['src','tests']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_m1_direct_recovery','test_m1_session.Town02PreparationTests','test_m1_runner','test_m1_cli','test_m1']); result=unittest.TextTestRunner(verbosity=1).run(suite); sys.exit(not result.wasSuccessful())"
 ```
 
 結果: Ran 66 tests in 8.210s; FAILED(errors=1); exit1。65개 성공/1개 오류이며 전체 PASS가 아니다. 새 관련 테스트는19개, 기존 Town02 준비9개 및 runner/CLI/제어·평가 관련 시험을 포함한다. 실제 CARLA 대역 시험이며 주행 성능 증거가 아니다.

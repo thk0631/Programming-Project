@@ -26,7 +26,7 @@ Run `m3combined-20260930-lead-signal-02`, fresh actual/server session **정확�
 
 ## 동일조건 준비와 provenance
 
-기존 WSL Ubuntu-22.04 Python3.10.12 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`, CARLA0.9.16, RF-DETR1.10.1/384/FP32 eager, torch2.10.0+cu128, torchvision.25.0+cu128, CUDAavailable. 기존weight SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 설치/다운로드/환경변경0. 바로전combined01과같은환경이며더이전신호단독Windows3.12.14와는다르다.
+기존 WSL Ubuntu-22.04 Python3.10.12 `/home/USER/.venvs/m3-perception-rfdetr/bin/python`, CARLA0.9.16, RF-DETR1.10.1/384/FP32 eager, torch2.10.0+cu128, torchvision.25.0+cu128, CUDAavailable. 기존weight SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 설치/다운로드/환경변경0. 바로전combined01과같은환경이며더이전신호단독Windows3.12.14와는다르다.
 
 Source/config203 SHA256을실행전에고정하고종료후203/203확인. `config/m3_combined_road15_{route,scenario}.json`, static target/HSV는원본과byte동일. Road15/lane1, initialgap8m, egocap2m/s, lead1m/s×2.5s, max120simseconds. 기존geometry/JSONreload/fullgate근거유지, runtimegate도통과. B2B/Natural singleRGB/listen/soleconsumer, nominal10Hz/same-frameRadar, confidence.10/raw.05/support6/P10/eligiblemedian, inclusive.25s와GREENdistinct2 모두동일. Natural signal mutations0, GT는소유권·평가·안전감독만. No-catch-up/dynamicfollowON, 기본launcher/renderer override없음/RHI UNVERIFIED RECORD_ONLY.
 

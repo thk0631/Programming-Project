@@ -10,7 +10,7 @@
 ## 실행 위치와 권한
 
 실제 Windows 호스트의 로컬 폴더:
-`C:\Users\thk06\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex`
+`C:\Users\USER\OneDrive\Desktop\2026-2-2\프로그래밍프로젝트-Codex\Codex`
 
 이 폴더를 그대로 루트로 사용한다. carla-autonomy 하위 폴더를 추가하지 않았다. 파일 생성/재읽기 및 터미널 실행을 실제 확인했다. OneDrive 폴더지만 동기화/백업 완료 여부는 확인하지 않았다.
 Codex 명령은 같은 PC의 제한된 샌드박스 계정에서 실행된다. 원격 클라우드 프로젝트가 아니다. CIM(Windows 시스템 정보 조회)은 최초 접근 거부 후 승인된 읽기 전용 조회로 호스트 정보를 확인했다. 일반 터미널 PATH(명령을 찾는 경로)와 Codex 번들 실행기를 구분한다.
@@ -31,10 +31,10 @@ Codex 명령은 같은 PC의 제한된 샌드박스 계정에서 실행된다. �
 | Git | 번들 2.53.0.windows.3 | 일반 PATH 및 Program Files 기본 위치에서는 발견 못함 |
 
 Python 실행기:
-`C:\Users\thk06\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`
+`C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`
 
 Git 실행기:
-`C:\Users\thk06\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd\git.exe`
+`C:\Users\USER\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd\git.exe`
 
 둘 다 M0에서 실제 실행했다. 번들 경로는 앱 업데이트 시 바뀔 수 있다. M0 핵심 코드 요구는 Python>=3.10이며 실행 검증은 3.12.14 하나뿐이다. CARLA Python 호환성까지 의미하지 않는다. 프로젝트 패키지를 pip로 설치하지 않고 src에서 직접 실행한다.
 

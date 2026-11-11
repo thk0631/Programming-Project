@@ -60,6 +60,6 @@ Collision조회정상0, detector drainPASS(worker_aliveFalse), sensor finalizati
 
 ## 보존과 다음 결정
 
-원본result/statusFAIL및raw불변. 기존성공/실패삭제0, 실제실패후runtime소스수정0. Commit/push/Notion0, staged0. Handoff는로컬만갱신. 테스트·환경·manifest·assessment·종료receipt는 `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01-checks/`, raw는 `C:/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01/`.
+원본result/statusFAIL및raw불변. 기존성공/실패삭제0, 실제실패후runtime소스수정0. Commit/push/Notion0, staged0. Handoff는로컬만갱신. 테스트·환경·manifest·assessment·종료receipt는 `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01-checks/`, raw는 `C:/Users/USER/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex/results/m3/m3combined-20260930-red-moving-lead-01/`.
 
 **다음 행동 하나:** critical lead-loss frame10419의 후보별 탈락근거가 누락된 범위를 확인하고, 진단기록만 최소 보완할지 승인받는다. Support/freshness/route/HSV tuning이나다음actual은자동수행하지 않는다. 이번결과만으로단일순간absence를허용하도록정책을완화하지 않는다.

@@ -5,7 +5,7 @@
 사용자 승인에 따라 기존 PowerShell 7의 새 프로세스와 기존 WSL Python만 사용했다. 서버 프로세스/포트 조회, CARLA import/API 접속, N1, 설치, 설정 변경, 코드 수정, commit/push는 하지 않았다. 기록 문서만 갱신했다.
 
 - 새 PowerShell 7.6.5: -NoProfile -NonInteractive -Command로 실행, 종료 코드 0. 유효 정책 RemoteSigned. Windows 관리 스크립트 파일을 dot-source(함수만 로딩)하는 데 성공, 구문 오류 0. 관리 함수/Run 진입은 실행하지 않음.
-- 기존 Ubuntu 22.04.5 LTS, 사용자 taeho, Python 3.10.12. 인터프리터 /home/taeho/.venvs/carla-project/bin/python.
+- 기존 Ubuntu 22.04.5 LTS, 사용자 taeho, Python 3.10.12. 인터프리터 /home/USER/.venvs/carla-project/bin/python.
 - 관리 스크립트의 Get-M1WorkerArguments가 만든 배포판/사용자/작업 경로/Python/옵션 접두부를 사용하고, N1 진입점 대신 읽기 전용 Python -c 진단을 전달했다. 실제 Invoke-M1Worker의 로그 리다이렉션 및 -Run 전체 경로는 미검증.
 - 한글·공백, 작업/출력/기록 경로, 실행 ID, 호스트, 셸 특수문자 리터럴: 전달 검사 모두 통과, WSL 종료 코드 0.
 - CARLA 배포 패키지 메타데이터 0.9.16 확인. carla 모듈은 import하지 않음.

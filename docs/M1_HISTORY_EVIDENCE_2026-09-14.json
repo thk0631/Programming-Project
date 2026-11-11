@@ -12,8 +12,8 @@
     {
       "type": "commandExecution",
       "id": "exec-1b8dfd6e-79df-4b75-8204-f438aac14273",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/taeho/.venvs/carla-project/bin/python scripts/run_m1.py --host 172.29.80.1 --output results/m1/dev-20kph-01 --capture'",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/USER/.venvs/carla-project/bin/python scripts/run_m1.py --host 172.29.80.1 --output results/m1/dev-20kph-01 --capture'",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "failed",
       "exitCode": 1,
       "durationMs": 42207,
@@ -25,13 +25,13 @@
     {
       "type": "commandExecution",
       "id": "exec-e14dca8a-c762-4c0c-8582-629f0798b76a",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'D:/CARLA/client-check/Scripts/python.exe' scripts/inspect_m1_route.py\"",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'D:/CARLA/client-check/Scripts/python.exe' scripts/inspect_m1_route.py\"",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "failed",
       "exitCode": 1,
       "durationMs": 5064,
       "output": {
-        "text": "INFO:  Found the required file in cache!  Carla/Maps/Nav/Town10HD_Opt.bin \nINFO:  Found the required file in cache!  Carla/Maps/Nav/Town02.bin \nTraceback (most recent call last):\r\n  File \"C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\���α׷���������Ʈ-Codex\\Codex\\scripts\\inspect_m1_route.py\", line 59, in <module>\r\n    result = inspect_adapter()\r\n             ^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\���α׷���������Ʈ-Codex\\Codex\\scripts\\inspect_m1_route.py\", line 50, in inspect_adapter\r\n    world = client.load_world(original_map)\r\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Map 'Carla/Maps/Town10HD_Opt' not found\r\n",
+        "text": "INFO:  Found the required file in cache!  Carla/Maps/Nav/Town10HD_Opt.bin \nINFO:  Found the required file in cache!  Carla/Maps/Nav/Town02.bin \nTraceback (most recent call last):\r\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\���α׷���������Ʈ-Codex\\Codex\\scripts\\inspect_m1_route.py\", line 59, in <module>\r\n    result = inspect_adapter()\r\n             ^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\���α׷���������Ʈ-Codex\\Codex\\scripts\\inspect_m1_route.py\", line 50, in inspect_adapter\r\n    world = client.load_world(original_map)\r\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Map 'Carla/Maps/Town10HD_Opt' not found\r\n",
         "truncated": false
       }
     },
@@ -41,7 +41,7 @@
       "status": "completed",
       "changes": [
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\inspect_m1_route.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\inspect_m1_route.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -59,7 +59,7 @@
       "status": "completed",
       "changes": [
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\inspect_m1_route.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\inspect_m1_route.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -74,8 +74,8 @@
     {
       "type": "commandExecution",
       "id": "exec-fae1d82e-8a82-42fe-baea-4db0d32d85a3",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -X utf8 -S scripts/run_tests.py\"",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -X utf8 -S scripts/run_tests.py\"",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "completed",
       "exitCode": 0,
       "durationMs": 1002,
@@ -87,8 +87,8 @@
     {
       "type": "commandExecution",
       "id": "exec-d1e3fe05-8beb-4408-927a-914dee8a6e16",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/taeho/.venvs/carla-project/bin/python scripts/run_m1.py --host 172.29.80.1 --output results/m1/dev-10kph-01 --speed-kmh 10'",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/USER/.venvs/carla-project/bin/python scripts/run_m1.py --host 172.29.80.1 --output results/m1/dev-10kph-01 --speed-kmh 10'",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "failed",
       "exitCode": 1,
       "durationMs": 47442,
@@ -103,7 +103,7 @@
       "status": "completed",
       "changes": [
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\adapters\\m1_adapter.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\adapters\\m1_adapter.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -114,7 +114,7 @@
           }
         },
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\test_m1.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\test_m1.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -129,8 +129,8 @@
     {
       "type": "commandExecution",
       "id": "exec-dcd02618-f9df-4513-888e-9e4c7d33844d",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"wsl -d Ubuntu-22.04 --exec /home/taeho/.venvs/carla-project/bin/python -c \\\"import carla; c=carla.Client('172.29.80.1',2000); c.set_timeout(10); w=c.get_world(); s=w.get_settings(); print('vehicles',len(w.get_actors().filter('vehicle.*')),'sensors',len(w.get_actors().filter('sensor.*')),'sync',s.synchronous_mode,'dt',s.fixed_delta_seconds)\\\"\n& 'C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -X utf8 -S scripts/run_tests.py\"",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"wsl -d Ubuntu-22.04 --exec /home/USER/.venvs/carla-project/bin/python -c \\\"import carla; c=carla.Client('172.29.80.1',2000); c.set_timeout(10); w=c.get_world(); s=w.get_settings(); print('vehicles',len(w.get_actors().filter('vehicle.*')),'sensors',len(w.get_actors().filter('sensor.*')),'sync',s.synchronous_mode,'dt',s.fixed_delta_seconds)\\\"\n& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -X utf8 -S scripts/run_tests.py\"",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "completed",
       "exitCode": 0,
       "durationMs": 3556,
@@ -145,7 +145,7 @@
       "status": "completed",
       "changes": [
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\adapters\\m1_adapter.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\adapters\\m1_adapter.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -156,7 +156,7 @@
           }
         },
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\controller.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\controller.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -171,8 +171,8 @@
     {
       "type": "commandExecution",
       "id": "exec-223720bd-8dba-4ff5-b057-f4a68c6d438c",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/taeho/.venvs/carla-project/bin/python scripts/run_m1.py --host 172.29.80.1 --output results/m1/dev-20kph-02'",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/USER/.venvs/carla-project/bin/python scripts/run_m1.py --host 172.29.80.1 --output results/m1/dev-20kph-02'",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "completed",
       "exitCode": 0,
       "durationMs": 29852,
@@ -187,7 +187,7 @@
       "status": "completed",
       "changes": [
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\run_m1.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\scripts\\run_m1.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -198,7 +198,7 @@
           }
         },
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\runner.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\src\\autonomy\\runner.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -209,7 +209,7 @@
           }
         },
         {
-          "path": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\test_m1.py",
+          "path": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex\\tests\\test_m1.py",
           "kind": {
             "type": "update",
             "move_path": null
@@ -224,8 +224,8 @@
     {
       "type": "commandExecution",
       "id": "exec-6eeb6ead-b2ed-4cd7-97e1-9aabc07dac98",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/taeho/.venvs/carla-project/bin/python scripts/check_m1_collision.py'",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'wsl -d Ubuntu-22.04 --exec /home/USER/.venvs/carla-project/bin/python scripts/check_m1_collision.py'",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "completed",
       "exitCode": 0,
       "durationMs": 9166,
@@ -237,8 +237,8 @@
     {
       "type": "commandExecution",
       "id": "exec-f35faea3-af25-4d32-9c72-2e904bf3899b",
-      "command": "\"C:\\\\Users\\\\thk0631\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$server = Start-Process -FilePath '\"'D:/CARLA/0.9.16/CarlaUE4/Binaries/Win64/CarlaUE4-Win64-Shipping.exe' -ArgumentList '-windowed -ResX=1280 -ResY=720 -quality-level=Low -nosound -carla-rpc-port=2000 -NoSplash' -PassThru\n\\\"CARLA_PID=\"'$($server.Id)\"\n$server.WaitForExit()\n\"CARLA_EXIT=$($server.ExitCode)\"'",
-      "cwd": "C:\\Users\\thk0631\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
+      "command": "\"C:\\\\Users\\\\USER\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$server = Start-Process -FilePath '\"'D:/CARLA/0.9.16/CarlaUE4/Binaries/Win64/CarlaUE4-Win64-Shipping.exe' -ArgumentList '-windowed -ResX=1280 -ResY=720 -quality-level=Low -nosound -carla-rpc-port=2000 -NoSplash' -PassThru\n\\\"CARLA_PID=\"'$($server.Id)\"\n$server.WaitForExit()\n\"CARLA_EXIT=$($server.ExitCode)\"'",
+      "cwd": "C:\\Users\\USER\\OneDrive\\Desktop\\2026-2-2\\프로그래밍프로젝트-Codex\\Codex",
       "status": "completed",
       "exitCode": 0,
       "durationMs": 745017,

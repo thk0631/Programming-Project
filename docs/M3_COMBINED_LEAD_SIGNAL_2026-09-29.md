@@ -26,7 +26,7 @@
 
 HEAD `6589a31f27644ee75eea5732bd1a9fa83ba8440e`, uncommitted source202 SHA256을 실행 전에 고정, 실행 후202/202 동일. Manifest `results/m3/m3combined-20260929-lead-signal-01-checks/source-manifest.json`. config/route/target/HSV hash도 포함.
 
-이번 client는 기존 설치 WSL Ubuntu-22.04 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python` Python3.10.12, CARLA0.9.16, RF-DETR1.10.1, torch2.10.0+cu128, torchvision.25.0+cu128, CUDA available. 신호단독 성공의 WindowsPython3.12.14와 **다르다**. 새 설치/다운로드0. Weight `/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d` 확인. Host gateway172.29.80.1. 기본launcher/renderer override없음, RHI UNVERIFIED/RECORD_ONLY, dynamic follow ON, no-catch-up, natural signal mutations0.
+이번 client는 기존 설치 WSL Ubuntu-22.04 `/home/USER/.venvs/m3-perception-rfdetr/bin/python` Python3.10.12, CARLA0.9.16, RF-DETR1.10.1, torch2.10.0+cu128, torchvision.25.0+cu128, CUDA available. 신호단독 성공의 WindowsPython3.12.14와 **다르다**. 새 설치/다운로드0. Weight `/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth`, SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d` 확인. Host gateway172.29.80.1. 기본launcher/renderer override없음, RHI UNVERIFIED/RECORD_ONLY, dynamic follow ON, no-catch-up, natural signal mutations0.
 
 Road15/lane1의 새 canonical route JSON 생성→reload→local XODR full gate PASS. 실제 정적 MKZ 차체길이4.892381668m 기반 initial bumper gap8m, lead1m/s×2.5s 사전고정. 정적 앞차 정지선여유6.670880m→명목4.170880m, ego 예상최종여유12.063262m. Ego cap2m/s, max120simulation seconds. 기존 signal endpoint가 앞차 정상정지를 대신하지 않도록 여유 확보. 101예상ego poses에서 ROI in bounds, 정적 lead roof 위 lamp sightline 계산; 실제 이동구간 occlusion은 미검증. Geometry 근거 `...-checks/geometry.json`.
 

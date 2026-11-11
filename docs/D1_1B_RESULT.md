@@ -7,7 +7,7 @@
 - MSI258,985,984bytes / SHA256 a3505a50f4cc585551d11d9de824ba4375448d7a68f2e71d3fb315fa986fc754.
 - Ubuntu360,684,292bytes / SHA2564499c4fe257f2fc83145b429ce211a0a43fd590e70d6261ede616210947d9f8f.
 - 두 SHA256 공식 기록 일치. MSI Authenticode Valid 및 Microsoft Corporation 서명 확인.
-- 기존 .wslconfig 부재 재확인 후 C:\Users\thk0631\.wslconfig 생성. [wsl2], swap=4GB, swapFile=D:\\WSL\\swap.vhdx. 저장 내용 재읽기 확인. 스왑 파일은 아직 생성되지 않았으며 실제 적용 검증은 재부팅 후 WSL 최초 실행에서 확인한다.
+- 기존 .wslconfig 부재 재확인 후 C:\Users\USER\.wslconfig 생성. [wsl2], swap=4GB, swapFile=D:\\WSL\\swap.vhdx. 저장 내용 재읽기 확인. 스왑 파일은 아직 생성되지 않았으며 실제 적용 검증은 재부팅 후 WSL 최초 실행에서 확인한다.
 - scripts/install_1b_windows.ps1 작성 및 PowerShell 구문 검사 PASS. 파일 SHA256 f6f2adcda10a9d602d86d59bf9b5ca45edee4d1974cbd7976f0d778def0403e1.
 - 현재 토큰 ADMIN=False이므로 Start-Process -Verb RunAs -WindowStyle Hidden으로 승인된 관리자 설치 실행. 관리자 helper PID17620.
 - msiexec /i D:\WSL\downloads\wsl.2.7.13.0.x64.msi /qn /norestart REBOOT=ReallySuppress /L*v D:\WSL\downloads\1b-msi.log → exit0.
@@ -35,7 +35,7 @@ D:\WSL\Ubuntu-22.04 및 D:\WSL\swap.vhdx는 아직 없음. Ubuntu 설치를 C:�
 Ubuntu 이미지 공식 SHA256 재일치, 대상 부재 확인 후 wsl --install --from-file D:\WSL\downloads\ubuntu-22.04.5-wsl-amd64.wsl --location D:\WSL\Ubuntu-22.04 --name Ubuntu-22.04 --version 2 --no-launch 실행 exit0. Lxss BasePath D:\WSL\Ubuntu-22.04, Version2 확인. Ubuntu22.04.5 x86_64, Python3.10.12.
 apt-get update 목록47.7MB. apt-get --assume-no --no-install-recommends install python3-venv python3-pip에서 다운로드11.2MB/추가10.1MB, 신규6·필수 Python 의존성 갱신5·삭제0·138개 미갱신 확인. assume-no exit1은 의도된 중단. 예산 확인 후 -y로 같은 패키지 설치 exit0. 전체 업그레이드 없음. 최초 dpkg-query 미설치 패키지 exit1은 설치 전 상태이다.
 python3 3.10.12/pip22.0.2/venv·ensurepip import PASS, dpkg --audit 출력 없음. D:\WSL\swap.vhdx 존재 및 Linux swapon SIZE4294967296bytes(4GiB) 활성. 동적 스왑 VHDX 파일 Length37,748,736bytes는 논리용량4GiB와 다르다. Ubuntu ext4.vhdx 측정 당시1,790,967,808bytes. C:63.705/D:133.481GiB(사용자 venv 생성 전).
-사용자 선택 taeho 수신 후 adduser --disabled-password --gecos 빈값 및 기본 WSL 일반 그룹 adm,cdrom,sudo,dip,plugdev 추가. wsl --manage Ubuntu-22.04 --set-default-user taeho 성공. 실제 기본 whoami taeho. /home/taeho/.venvs/carla-project를 해당 계정으로 생성, Python3.10.12/pip22.0.2/pip check PASS(exit0), 소유권 taeho:taeho.
+사용자 선택 taeho 수신 후 adduser --disabled-password --gecos 빈값 및 기본 WSL 일반 그룹 adm,cdrom,sudo,dip,plugdev 추가. wsl --manage Ubuntu-22.04 --set-default-user taeho 성공. 실제 기본 whoami taeho. /home/USER/.venvs/carla-project를 해당 계정으로 생성, Python3.10.12/pip22.0.2/pip check PASS(exit0), 소유권 taeho:taeho.
 passwd taeho만 실행하는 로컬 대화형 창 PID25384를 열었다. 비밀번호 수집/로그/해시 조회 없음. 최초 상태 조회 L(잠김)로 아직 로컬 입력 대기, 후속 P 확인 전 전체 완료로 표시하지 않는다.
 로컬 문서 기록 명령에서 따옴표 구문 오류(exit1)가 한 번 발생했고 해당 명령은 실행되지 않았다. here-string으로 수정하여 기록. 설치 실패와 구분한다.
 1C/CARLA/ROS2/SR/방화벽·미러 네트워크/전체 프로젝트 복제 미실행. 본체 src/tests/config 수정 없음. 일반 계정 환경 검증은 수행했으며 프로젝트 unittest/CARLA는 NOT_RUN.

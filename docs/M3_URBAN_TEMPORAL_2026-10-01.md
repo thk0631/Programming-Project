@@ -77,4 +77,4 @@ Nano402회 forward [1,3,512,512]/float32 확인. 입력384기본/모델생성384
 - 파생 영상 `analysis/temporal-front-1399.jpg`, `analysis/temporal-left-1639.jpg`, `analysis/temporal-left-1797.jpg`를 직접 시각 확인했다. 차량이 실제 보인다는 시각평가를 자동 rear식별과 혼동하지 않았다.
 - `temporal-analysis/{baseline,tracking}.jsonl`, `evaluation-6dof.json`, `assessment.json`, `scenes.json`, `timeline.png`.
 - `...-checks/{source-manifest,geometry,os-preflight,server-close}.json`, tests.log/track-tests.log/analysis.log/replay.log. `...-server/server-observation.json` exit0 원본.
-- WSL `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`, 기존 Nano weights SHA d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d. 결과폴더는 exclusive create이므로 같은 명령 재실행 금지. 다음 actual 승인으로 이 문서의 명령/계획을 재사용하지 않는다.
+- WSL `/home/USER/.venvs/m3-perception-rfdetr/bin/python`, 기존 Nano weights SHA d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d. 결과폴더는 exclusive create이므로 같은 명령 재실행 금지. 다음 actual 승인으로 이 문서의 명령/계획을 재사용하지 않는다.

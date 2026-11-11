@@ -14,7 +14,7 @@
 아래 명령은 Windows 프로젝트 루트에서 실행했다. WSL 작업 경로를 고정했다.
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 -c "import sys,unittest; sys.path[:0]=['src','tests']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_m1_direct_recovery','test_m1_session.Town02PreparationTests']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())"
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 -c "import sys,unittest; sys.path[:0]=['src','tests']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_m1_direct_recovery','test_m1_session.Town02PreparationTests']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())"
 ```
 
 17 tests, 1.672s, OK, exit0. 실제 CARLA를 호출하지 않는 단위/대역 시험이며 관련 최소 범위만 실행했다. 이미 Town02일 때 reload0, Town10일 때 load1, load 실패 차단, 새 지도 확인 후 settings/weather/spectator 기준 저장 순서를 포함한다.
@@ -22,13 +22,13 @@ wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/202
 CARLA 프로세스 및 2000~2002 포트 점유를 한 번 읽어 확인한 결과 모두 없었다. 기존 고정 스크립트로 서버를 한 번 시작했다(새 관리 코드 없음).
 
 ```powershell
-& 'C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -NonInteractive -File scripts/start_m1_town02.ps1 -Mode Start -InstallRoot 'D:/CARLA/0.9.16' -OutputDirectory 'results/m1/direct-recovery-20260914-01-server'
+& 'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -NonInteractive -File scripts/start_m1_town02.ps1 -Mode Start -InstallRoot 'D:/CARLA/0.9.16' -OutputDirectory 'results/m1/direct-recovery-20260914-01-server'
 ```
 
 서버PID19024. 감독 프로세스는 서버 종료 대기 상태이며 정상 종료 코드를 주장하지 않는다. 시작 기록은 별도 서버 디렉터리의 server-started.json에 있다.
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m1_direct_recovery.py --host 172.29.80.1 --output results/m1/direct-recovery-20260914-01
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m1_direct_recovery.py --host 172.29.80.1 --output results/m1/direct-recovery-20260914-01
 ```
 
 복구 진입점 실행 정확히1회, 정상 주행1회, exit0, PASS. 추가 시험/재시도/즉석 수정 없음.

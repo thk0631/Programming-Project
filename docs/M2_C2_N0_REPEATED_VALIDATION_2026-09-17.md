@@ -27,8 +27,8 @@ CARLA0.9.16, Town02, 기존90.008581m 거의 직선 Route,20km/h,offset0,다른 
 명령은 각 새 output별로 독립 실행했다:
 
 ```powershell
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/m2c2-20260917-N0-R2
-wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/taeho/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/m2c2-20260917-N0-R3
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/m2c2-20260917-N0-R2
+wsl.exe -d Ubuntu-22.04 -u taeho --cd '/mnt/c/Users/thk0631/OneDrive/Desktop/2026-2-2/프로그래밍프로젝트-Codex/Codex' --exec /home/USER/.venvs/carla-project/bin/python -B -X utf8 scripts/run_m2_closed_loop.py --host 172.29.80.1 --output results/m2/m2c2-20260917-N0-R3
 ```
 
 R2 최상위 저장 및 독립 사후 평가가 끝나고 PASS한 뒤에만 R3 준비 검사·실행을 수행했다. runtime enum FIRST_RUN_PASS는 그대로 보존하고 각 offline assessment의 RETRY_PASS를 이 C2 표의 PASS로 표시한다.

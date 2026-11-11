@@ -162,7 +162,7 @@ D:/CARLA/client-check/Scripts/python.exe -B .../test_offline_02.py      exit 0 (
 bundled Python -B .../plot_comparison.py                              최초 exit 1, 축 수정 후 exit 0
 ```
 
-`.../`는 위 작업 폴더다. bundled Python은 이미 설치된 `C:/Users/thk0631/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`다. 결과 생성은 기존 경로를 덮어쓰지 않는 방식이므로 재검사는 새 감사 폴더를 사용한다.
+`.../`는 위 작업 폴더다. bundled Python은 이미 설치된 `C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`다. 결과 생성은 기존 경로를 덮어쓰지 않는 방식이므로 재검사는 새 감사 폴더를 사용한다.
 
 시작 HEAD **8f9914a86d1f831563b457260b7f434609dbcb03**, modified10/untracked94/staged0/lock0. 실제 GitHub main은 **NOT_VERIFIED**. 시작890파일의 SHA256과 Git 상태를 [before.json](../results/analysis/2026-10-10-pi-integral-release-offline/before.json)에, Controller/기존 수정 runner/상태문서 원바이트는 originals/에 저장했다. 변경은 기존 기능2파일, 새 설정/테스트/보고서, 상태·인계·개발일지·결정 문서 누적으로 제한한다. 기존 모든 테스트와 성공 설정, FAIL 포함 실제 원본, 이전 overshoot 분석 산출물을 보존했다.
 

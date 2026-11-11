@@ -71,9 +71,9 @@ surface clearance=P10(반사점 path s−sensor ego 앞범퍼중심 path s). rea
 
 참조는 명목gap 대신 저장된 각frame ego/lead yaw·position·평가bbox location/extent로 앞/뒷범퍼중심을 만들고 같은 route projection으로 계산했다. straight7.300002 / entry11.386998 / middle7.382165 / difficult19.999985 / exit7.300001m. pitch/roll 미저장으로 exact6DoF 오차는 미정량. Radar hit actor나 정확한mesh 반사면 정답도 없다. 따라서17개포함이 일반적 안전bound 증명이 아니다.
 
-기존 WSL Ubuntu-22.04 /home/taeho/.venvs/m3-perception-rfdetr/bin/python에서 최종 **29/29 PASS**(신규15+기존측정14),exit0. 최초신규12검사와 중복합산하지 않는다. corridor밖배경/안쪽먼배경/작은가까운+큰먼점군/두차체/side-only/support5·6/identity·frame·좌표·branch/길이로설명불가/독립L자s=30+y/해석적원교차/후보중첩/가까운별도support5/누락속도/실제exclusive JSON writer·재로딩/default불변을 검사했다. 합성입력은 역산기와별개 직교좌표로 작성했다. 실제인지성능 PASS가 아니다.
+기존 WSL Ubuntu-22.04 /home/USER/.venvs/m3-perception-rfdetr/bin/python에서 최종 **29/29 PASS**(신규15+기존측정14),exit0. 최초신규12검사와 중복합산하지 않는다. corridor밖배경/안쪽먼배경/작은가까운+큰먼점군/두차체/side-only/support5·6/identity·frame·좌표·branch/길이로설명불가/독립L자s=30+y/해석적원교차/후보중첩/가까운별도support5/누락속도/실제exclusive JSON writer·재로딩/default불변을 검사했다. 합성입력은 역산기와별개 직교좌표로 작성했다. 실제인지성능 PASS가 아니다.
 
-첫 replay 실행은 Python경로 /home/tae 오타로 실행전exit1. /home/taeho 기존환경으로 바로잡았으며 renderer/data 실패아님. 최종replay exit0. 문서생성 첫 시도도 Windows 기본문자셋의 TABLE 읽기오류로 쓰기전 중단되어 UTF-8 명시로 수정했다. 실제결과/모델재추론과 무관하다. 원본실행manifest13파일 불변확인. 전체suite/영상재추론/새sweep/대용량재해시 없음.
+첫 replay 실행은 Python경로 /home/USER 오타로 실행전exit1. /home/USER 기존환경으로 바로잡았으며 renderer/data 실패아님. 최종replay exit0. 문서생성 첫 시도도 Windows 기본문자셋의 TABLE 읽기오류로 쓰기전 중단되어 UTF-8 명시로 수정했다. 실제결과/모델재추론과 무관하다. 원본실행manifest13파일 불변확인. 전체suite/영상재추론/새sweep/대용량재해시 없음.
 
 ## 결정과 다음 한 작업
 

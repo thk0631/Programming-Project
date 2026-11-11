@@ -52,9 +52,9 @@ GitHub clone은 현재 소스·설정·테스트·문서 및 선별한 작은 �
 
 1. 공식 ScenarioRunner: `https://github.com/carla-simulator/scenario_runner.git`, tag `v0.9.16`, commit `94ff3b8af752bad2b9d464ad5105868906aa34c0`. 현재 `results/dependencies/scenario_runner-v0.9.16` clean, 소스441파일/41,370,764bytes(.git 제외) 모두 시작 manifest에 해시 기록. 별도 clone을 이 정확한 commit에 맞추고 로컬 수정 없는지 확인한 뒤 사용한다. master로 대체하지 않는다.
 2. Windows CARLA `D:/CARLA/0.9.16`(0.9.16), Python `D:/CARLA/client-check`; 파일 수·바이트 및 대표 executable/config 해시는 external-windows.json. 설치본은 업로드 안 함. M4Town02 INI는 프로젝트 scripts와 관련 작은 실행 근거에서 복원하고 기본 설치본을 임의 수정하지 않는다.
-3. WSL Ubuntu22.04 Python3.10: `/home/taeho/.venvs/m4-scenario-runner-0916`, 별도 인지 환경 `/home/taeho/.venvs/m3-perception-rfdetr`, ROS2 `/opt/ros/humble`. external-wsl.json에 파일 수·바이트·대표 해시. 환경 전체 hash/원격 사본은 검증하지 않았다.
+3. WSL Ubuntu22.04 Python3.10: `/home/USER/.venvs/m4-scenario-runner-0916`, 별도 인지 환경 `/home/USER/.venvs/m3-perception-rfdetr`, ROS2 `/opt/ros/humble`. external-wsl.json에 파일 수·바이트·대표 해시. 환경 전체 hash/원격 사본은 검증하지 않았다.
 4. SR 격리 설치의 실제 requirements/패키지 버전/설치 근거는 `docs/M4_SCENARIO_HOOK_OFFLINE_2026-10-12.md`와 연결된 `results/analysis/2026-10-12-m4-scenario-hook/`에 있다. ROS2는 `docs/M4_ROS2_DDS_ACTUAL_2026-10-12.md`와 근거를 따른다. SR numpy1.24.4와 인지 환경을 섞지 않는다. 환경 복원/설치는 이번 작업에서 실행하지 않았으며 별도 승인 필요.
-5. RF-DETR weight `/home/taeho/.cache/m3-perception-rfdetr/rf-detr-nano.pth`: SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 로컬만 확인, GitHub에는 없음.
+5. RF-DETR weight `/home/USER/.cache/m3-perception-rfdetr/rf-detr-nano.pth`: SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 로컬만 확인, GitHub에는 없음.
 6. 원본 raw는 manifest의 프로젝트 상대경로 그대로 별도 보존 자료에서 복구 후 hash를 비교해야 한다. 승인된 외부 저장 대상이 없어 새 raw 원격 사본을 만들지 않았다. 재개22 config가 읽는 M3 두 result.json은 Git에 포함했다.
 
 ## 유지하는 개발 판정과 다음 작업

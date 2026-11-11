@@ -4,7 +4,7 @@
 
 ## 승인과 변경
 
-사용자의 “그럼 이제 슬슬 1C 시작하자”에 따라 기존 1C 계획을 실행했다. D:에 위치한 Ubuntu22.04의 `/home/taeho/.venvs/carla-project`에 `carla==0.9.16` Linux cp310 wheel(다운로드 표시34.2MB)을 pip로 설치(exit0). 별도 wheel 해시 검증은 이번 설치에서 수행하지 않았다. pip check 정상. 방화벽·네트워크·드라이버·WSL 설정 변경이나 ROS2/SR 설치는 하지 않았다.
+사용자의 “그럼 이제 슬슬 1C 시작하자”에 따라 기존 1C 계획을 실행했다. D:에 위치한 Ubuntu22.04의 `/home/USER/.venvs/carla-project`에 `carla==0.9.16` Linux cp310 wheel(다운로드 표시34.2MB)을 pip로 설치(exit0). 별도 wheel 해시 검증은 이번 설치에서 수행하지 않았다. pip check 정상. 방화벽·네트워크·드라이버·WSL 설정 변경이나 ROS2/SR 설치는 하지 않았다.
 
 시작 Git HEAD `f1c04a3d41a29e921aa58fe8ad0b6f8b8009a835`, 이전 시각자료 방침의 미커밋 문서를 보존했다. 이번 진단 스크립트는 해당 커밋 이후 로컬 변경이다. commit/push 없음.
 

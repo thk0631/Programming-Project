@@ -4,7 +4,7 @@
 
 ## 실행 방식과 provenance
 - main `471bf103610304c0f7cc41d445372a1e00e27396` + 기존 미커밋 소스. 이 작업의 production/config/test 변경0. 분석 코드·테스트·산출물은 `results/m3/resolution-comparison-20260930/`에 별도 보존.
-- WSL Ubuntu-22.04 `/home/taeho/.venvs/m3-perception-rfdetr/bin/python`, RF-DETR1.10.1, torch2.10.0+cu128, RTX4060Ti. Nano 동일 weights SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 두 프로세스에서 각각 hash 확인. batch1/FP32/eager; 모델 순차 실행; 새 설치/다운로드/학습 없음. 네트워크 socket.connect 금지 audithook.
+- WSL Ubuntu-22.04 `/home/USER/.venvs/m3-perception-rfdetr/bin/python`, RF-DETR1.10.1, torch2.10.0+cu128, RTX4060Ti. Nano 동일 weights SHA256 `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`. 두 프로세스에서 각각 hash 확인. batch1/FP32/eager; 모델 순차 실행; 새 설치/다운로드/학습 없음. 네트워크 socket.connect 금지 audithook.
 - 같은 RFDETRNano(resolution=384) 구성에서 공식 predict(shape=(384,384)) 또는 (512,512)만 변경. 원본1280×720 BGRA→기존RGB 변환→공식 전처리; 384 결과를 512로 키우지 않음. forward 직전 모든91회/해상도에 [1,3,384,384] 또는 [1,3,512,512], FP32 assertion 통과. postprocess target_sizes는 [720,1280]; 출력 bbox 재스케일 없음.
 - 설치 detr.py predict: shape 정의2359–2362, shape 검사2446, 원size기록2561–2562, resize2605–2608, postprocess target2665. `installed-predict.txt` 참조. dinov2_with_windowed_attn.py356–414의 공식 위치인코딩 bicubic 보간(FP32/align_corners=False) 및455 호출 재사용. weights.py622–624의 공식 checkpoint load와 보간 사용; 사용자 측 state-dict 제거/구조 수정/재초기화 없음. 같은 기본384 model construction이며 입력shape만 차이. 일반 초기backbone 안내를 새 weights 교체로 해석하지 않음.
 - source/config/data/weights 대응은 provenance.json 및 사전 고정 plan.json. FOLLOW/B4G config/m1_route.json hash는 두 과거 plan과 일치. GREEN은 combined road15 route, core는 원 bundle에 저장된 실제 perception route 그대로. GT는 replay 입력에 넣지 않음.

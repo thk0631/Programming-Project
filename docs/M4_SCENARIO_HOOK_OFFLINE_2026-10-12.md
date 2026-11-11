@@ -5,12 +5,12 @@
 ## 1. 환경 준비 결과
 
 - 공식 소스 `results/dependencies/scenario_runner-v0.9.16/`, 태그 `v0.9.16`, 커밋 `94ff3b8af752bad2b9d464ad5105868906aa34c0` 유지. 원본 수정 없음.
-- 새 환경 **WSL Ubuntu22.04.5 / Python3.10.12 / `/home/taeho/.venvs/m4-scenario-runner-0916`**. 기존 인터프리터로 생성했으며 시스템 Python 신규 설치 없음.
+- 새 환경 **WSL Ubuntu22.04.5 / Python3.10.12 / `/home/USER/.venvs/m4-scenario-runner-0916`**. 기존 인터프리터로 생성했으며 시스템 Python 신규 설치 없음.
 - 공식 requirements의 Python3용 항목 + CARLA0.9.16 + packaging을 새 환경에만 설치했다. py-trees0.8.3, numpy1.24.4, xmlschema1.0.18, opencv-python4.7.0.72 등을 포함한 25개 패키지와 venv 초기 pip/setuptools가 있다. 새 venv의 pip만22.0.2→24.3.1로 변경했다. 최초 `--dry-run` 미지원 오류와 수정 기록을 보존했다.
 - venv 파일 크기 합계 **577,157,888 bytes**(심볼릭 링크 제외, 다운로드량과 다름). 큰 ML 모델/Torch/CUDA 설치 없음. 패키지 전체 버전·선정 requirements·모의 설치·설치 로그는 아래 근거 폴더에 있다.
 - Linux CARLA wheel은 **CPython3.10 / manylinux_2_31_x86_64**이다. Windows wheel을 복사하지 않았다. CARLA의 Python `agents` 소스는 기존 `/mnt/d/CARLA/0.9.16/PythonAPI/carla`를 읽기 전용 PYTHONPATH로 참조했다.
 - `carla`, `numpy`, `cv2`, `xmlschema`, 공식 `ActorControl`, `OpenScenarioConfiguration`, `scenario_runner` import 및 `pip check` PASS. Client 생성 없이 import만 확인했다.
-- Windows `D:/CARLA/client-check`, WSL ROS2 `/opt/ros/humble`, 기존 `/home/taeho/.venvs/m3-perception-rfdetr`에는 설치하지 않았다. apt/전역 pip/쉘 시작 파일/레지스트리 변경 없음.
+- Windows `D:/CARLA/client-check`, WSL ROS2 `/opt/ros/humble`, 기존 `/home/USER/.venvs/m3-perception-rfdetr`에는 설치하지 않았다. apt/전역 pip/쉘 시작 파일/레지스트리 변경 없음.
 
 기존 M3 인지 환경은 numpy2.2.6이고 SR 요구는1.24.4다. **기존 환경 강등이나 ML 의존성 통합을 하지 않았다.** 같은 프로세스에서 두 스택이 반드시 불가능하다고 확정한 것은 아니며, 이번에는 호환성 탐색을 확대하지 않고 격리를 선택했다. 최소 분리안은 기존 M3 Python에서 RF-DETR worker를 실행하고, SR 쪽은 기존 `DetectorBackend.detect(PreparedImage) → DetectionBatch` 계약만 사용하는 것이다. 요청에는 session/sensor ID/frame/simulation timestamp/원본 RGB와 메타데이터, 응답에는 같은 origin/모델 metadata/검출 결과를 보존한다. 한 요청씩 처리하고 wall-time timeout·원본 시각 검사·worker 종료 확인이 필요하다. **이 프로세스 간 전달 및 실제 추론은 아직 구현·검증되지 않았다.** 이번 Backend는 주입 경계까지이며 모델 성공을 주장하지 않는다.
 
@@ -76,7 +76,7 @@
 # Windows, 실행 프로세스 PYTHONPATH=src;tests, tempfile.tempdir는 근거 폴더/tmp
 D:/CARLA/client-check/Scripts/python.exe -X utf8 -B -m unittest -v test_scenario_hook test_scenario_bridge test_m3_follow.FollowTests test_m1 test_behavior
 # WSL 새 venv, CARLA Client를 금지한 공식 hook 대역 검사
-wsl -d Ubuntu-22.04 -- /home/taeho/.venvs/m4-scenario-runner-0916/bin/python -B scripts/check_m4_scenario_hook.py
+wsl -d Ubuntu-22.04 -- /home/USER/.venvs/m4-scenario-runner-0916/bin/python -B scripts/check_m4_scenario_hook.py
 ```
 
 최종 공식 hook 재검사는 `official-final/official-hook.json`과 `official-hook-commands.jsonl`에 분리 보존했다. `before.json`/`preservation.json`에서 HEAD와 작업 전 파일 해시를 대조한다. V1 원문, 이전 보고서와 actual 원본, 기존 M3/M4 미커밋 작업은 유지한다. commit/push/Notion 변경 없음.

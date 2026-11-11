@@ -44,7 +44,7 @@ retry01의 실제 timestamp 규모에서 허용치는 7.438494264988549e-15초�
 | 3 | Windows Python 3.12.14 전체 | 322/322 PASS | 0 |
 | 4 | WSL Ubuntu 22.04 / Python 3.10.12 전체 | collection 322, 322/322 PASS | 0 |
 
-명령은 `PYTHONPATH=src;tests` (Windows) 아래 `python -B -X utf8 -m unittest test_m2_stop_duration test_validation_semantics -v`, `... test_m2_recovery test_m2_closed_loop -v`, `... discover -s tests -v` 순서다. WSL은 기존 Ubuntu-22.04/taeho, `/home/taeho/.venvs/carla-project/bin/python`에서 동일 discover를 실행했다. 로그는 results/m2/m2c1-stop-duration-20260917-01/*-tests.log.
+명령은 `PYTHONPATH=src;tests` (Windows) 아래 `python -B -X utf8 -m unittest test_m2_stop_duration test_validation_semantics -v`, `... test_m2_recovery test_m2_closed_loop -v`, `... discover -s tests -v` 순서다. WSL은 기존 Ubuntu-22.04/taeho, `/home/USER/.venvs/carla-project/bin/python`에서 동일 discover를 실행했다. 로그는 results/m2/m2c1-stop-duration-20260917-01/*-tests.log.
 
 20샘플이면 종료하지 않고 21번째 유효 정지 샘플에서 종료한다. 속도 이탈 후 다시 1초 필요, irregular timestamp는 sample 수가 아닌 elapsed 사용, GT speed/time 변경에도 sensor 제어 명령·종료 시점 동일, sensor state 변경과 GT 재평가 독립, INVALID 시 stale hold 제거를 검증했다. projection hint/예산 실패/partial logs/cleanup/restoration/최상위 JSON 저장 중 interrupt 회귀도 유지됐다.
 
