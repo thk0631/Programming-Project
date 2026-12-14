@@ -1,5 +1,15 @@
 ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
 
+## CARLA · ROS 2 RViz 자율주행
+
+[차량 기능 및 실행 방법](CARLA-ROS2-DataAcquisition/README.md)에는 보행자 제동, 좌·우회전, 신호 판독, 차선변경과 목적지 정차를 정리했습니다. 이 저장소를 복제한 뒤 아래 디렉터리에서 안내에 따라 실행하세요.
+
+```bash
+git clone https://github.com/thk0631/Programming-Project.git
+cd Programming-Project/CARLA-ROS2-DataAcquisition
+```
+
+
 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
 
 | 기준점 | 실제 검증 결과 | 한계 |
