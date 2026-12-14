@@ -1,14 +1,22 @@
+# Programming Project · CARLA 자율주행
+
+팀의 최신 시연은 **RViz에서 직접 지정한 출발지와 목적지 사이를 자차 센서로 주행하는 프로젝트**입니다. CARLA 소스는 `CARLA-ROS2-DataAcquisition/`에 있습니다. [차량 기능 및 실행 가이드](CARLA-ROS2-DataAcquisition/README.md)
+
+| 주행 상황 | 확인할 수 있는 동작 |
+|---|---|
+| 교차로 | RGB로 빨간불·정지선·좌회전 화살표를 확인하고, 무신호 우회전에서는 실제 합류 차로와 왼쪽 시야를 확인합니다. |
+| 차선변경 | 목표 차로 앞뒤 간격과 뒤차의 접근 속도를 보고 합류합니다. 위험해지면 차로를 유지하거나 여유를 확인한 뒤 복귀합니다. |
+| 보행자와 목적지 | 차도 쪽으로 접근하는 보행자를 감지해 감속·제동하고, 통과 후 다시 출발해 지정한 목적지에 정차합니다. |
+
+**최근 시연 결과 · 2026-12-15**
+Town05 삼거리에서 회전 전 우깜 점등, 약 12km/h 우회전, 이후 보행자 정지와 재출발을 확인했습니다. 목적지 오차는 0.23m, 최종 속도는 0.00km/h, 접촉은 0회였습니다.
+
+[실습실 설치 및 실행](CARLA-ROS2-DataAcquisition/README.md#실습실에서-실행하기) · [센서와 판단 방식](CARLA-ROS2-DataAcquisition/README.md#차량은-무엇을-보고-판단하나요) · [검증 결과](CARLA-ROS2-DataAcquisition/README.md#검증-결과)
+
+<details>
+<summary>기존 DDS·ScenarioRunner 프로젝트와 R80까지의 개발 기록</summary>
+
 ## 2026-11-03 — R80까지 GitHub 동기화 기준 / M4 전체 INCOMPLETE
-
-## CARLA · ROS 2 RViz 자율주행
-
-[차량 기능 및 실행 방법](CARLA-ROS2-DataAcquisition/README.md)에는 보행자 제동, 좌·우회전, 신호 판독, 차선변경과 목적지 정차를 정리했습니다. 이 저장소를 복제한 뒤 아래 디렉터리에서 안내에 따라 실행하세요.
-
-```bash
-git clone https://github.com/thk0631/Programming-Project.git
-cd Programming-Project/CARLA-ROS2-DataAcquisition
-```
-
 
 현재 구현은 CARLA 센서→ROS2 DDS→원격 ScenarioCoreBridge/Controller→ScenarioRunner 단일 차량명령 적용·다음 frame 확인까지 연결한다. 교차차량·보행자 판단/관측 계약 및 M5 분류·집계 코드도 포함하지만 실제 미검증 기능을 완료로 세지 않는다.
 
@@ -164,3 +172,5 @@ flowchart LR
 - [C6 센서 손실 안전중단](docs/M2_C6_SENSOR_LOSS_2026-09-21.md) — 의도한 ABORT와 실제 안전정지
 
 GitHub에는 경량 문서·요약을 보존하고 전체 PNG/raw 로그는 로컬 증거로 관리합니다. 당장 실행할 필요는 없으며, 필요할 때 [실행 안내](docs/05_HOW_TO_RUN.md)를 참고하세요.
+
+</details>
