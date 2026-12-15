@@ -1,5 +1,9 @@
 # CARLA · ROS 2 센서 기반 자율주행
 
+**[Sketch Town 지도와 스테이션·랜딩 실행 방법](SKETCH_TOWN.md)**
+
+아래는 기존 Town05 RViz 주행 절차입니다.
+
 RViz에서 출발지와 목적지를 지정하면 자차가 경로에 맞춰 차로를 선택하고, 보행자·차량·신호에 대응하며 목적지에 정차합니다. 실습실 시연 환경은 **Ubuntu 24.04 x86-64, ROS 2 Jazzy, Python 3.12, CARLA 0.9.16, Town05_Opt**입니다.
 
 ## 주행 기능
@@ -29,7 +33,7 @@ CARLA는 도로와 신호를 표시하고 주변 차량·보행자를 배치합�
 git clone https://github.com/thk0631/Programming-Project.git
 cd Programming-Project/CARLA-ROS2-DataAcquisition
 bash tools/setup.sh
-bash tools/start_lane_course.sh
+CARLA_TOWN=Town05_Opt bash tools/start_lane_course.sh
 ```
 
 첫 터미널에 `All objects spawned`가 표시되면 그대로 열어 두고, 두 번째 터미널에서 복제한 저장소의 같은 디렉터리로 이동합니다.

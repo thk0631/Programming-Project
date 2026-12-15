@@ -1,6 +1,14 @@
 # Programming Project · CARLA 자율주행
 
-팀의 최신 시연은 **RViz에서 직접 지정한 출발지와 목적지 사이를 자차 센서로 주행하는 프로젝트**입니다. CARLA 소스는 `CARLA-ROS2-DataAcquisition/`에 있습니다. [차량 기능 및 실행 가이드](CARLA-ROS2-DataAcquisition/README.md)
+## Sketch Town 차량 순환 시연
+
+[설치부터 실행까지](CARLA-ROS2-DataAcquisition/SKETCH_TOWN.md) · [도로 지도](CARLA-ROS2-DataAcquisition/maps) · [시연 코드](CARLA-ROS2-DataAcquisition/tools/preview_alpha_visit.py)
+
+작전차량중대에서 출발한 차량이 두 이글루에서 승하차한 뒤 중대로 복귀합니다. 스테이션과 랜딩 모드를 선택할 수 있습니다. 알파 2 → 델타 3 코스는 북단으로 가서 남단으로 돌아오며 각 정차 지점에서 약 3초 동안 비상등을 켭니다.
+
+## Town05 센서 기반 자율주행
+
+기존 RViz 시연은 **RViz에서 직접 지정한 출발지와 목적지 사이를 자차 센서로 주행하는 프로젝트**입니다. CARLA 소스는 `CARLA-ROS2-DataAcquisition/`에 있습니다. [차량 기능 및 실행 가이드](CARLA-ROS2-DataAcquisition/README.md)
 
 | 주행 상황 | 확인할 수 있는 동작 |
 |---|---|
@@ -8,7 +16,7 @@
 | 차선변경 | 목표 차로 앞뒤 간격과 뒤차의 접근 속도를 보고 합류합니다. 위험해지면 차로를 유지하거나 여유를 확인한 뒤 복귀합니다. |
 | 보행자와 목적지 | 차도 쪽으로 접근하는 보행자를 감지해 감속·제동하고, 통과 후 다시 출발해 지정한 목적지에 정차합니다. |
 
-**최근 시연 결과 · 2026-12-15**
+**Town05 시연 결과 · 2026-12-15**
 Town05 삼거리에서 회전 전 우깜 점등, 약 12km/h 우회전, 이후 보행자 정지와 재출발을 확인했습니다. 목적지 오차는 0.23m, 최종 속도는 0.00km/h, 접촉은 0회였습니다.
 
 [실습실 설치 및 실행](CARLA-ROS2-DataAcquisition/README.md#실습실에서-실행하기) · [센서와 판단 방식](CARLA-ROS2-DataAcquisition/README.md#차량은-무엇을-보고-판단하나요) · [검증 결과](CARLA-ROS2-DataAcquisition/README.md#검증-결과)
