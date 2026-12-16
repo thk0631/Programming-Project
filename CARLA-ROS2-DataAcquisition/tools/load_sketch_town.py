@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 import carla
+from sketch_ground import ensure_ground
 
 
 def main():
@@ -17,6 +18,7 @@ def main():
         vertex_distance=1.0, wall_height=0.0, additional_width=0.0, smooth_junctions=True
     )
     world = client.generate_opendrive_world(path.read_text(encoding="utf-8"), params)
+    ensure_ground(world)
     print(f"Loaded {path.name} on {world.get_map().name}")
 
 

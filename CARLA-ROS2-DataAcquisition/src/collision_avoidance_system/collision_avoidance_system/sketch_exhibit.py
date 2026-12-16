@@ -5,6 +5,8 @@ import carla
 
 
 EXHIBIT_SCALE = 1.05
+LENGTH_SCALE = .90 * EXHIBIT_SCALE
+FRONT_WHEEL_X = 4.3
 
 
 def draw_ground_cover(debug, lifetime):
@@ -27,7 +29,7 @@ def draw_exhibit(debug, lifetime, *, center_x=-16.0, center_y=-26.0,
     cos_heading, sin_heading = math.cos(heading), math.sin(heading)
 
     def point(x, y, z):
-        length = .90*x*EXHIBIT_SCALE
+        length = x*LENGTH_SCALE
         span = .79*y*EXHIBIT_SCALE
         return carla.Location(center_x + length*cos_heading - span*sin_heading,
                               center_y + length*sin_heading + span*cos_heading,
@@ -65,7 +67,7 @@ def draw_exhibit(debug, lifetime, *, center_x=-16.0, center_y=-26.0,
         x = 1.1 + i*.2
         height = .9*math.sin(math.pi*i/20)
         stroke((x,-.52,2.61+height), (x,.52,2.61+height), .29, glass if 6 <= i <= 15 else graphite)
-    for x,y in [(4.3,0),(-2.6,1.35),(-2.6,-1.35)]:
+    for x,y in [(FRONT_WHEEL_X,0),(-2.6,1.35),(-2.6,-1.35)]:
         stroke((x,y,.46), (x,y,1.8), .18, graphite)
         stroke((x,y-.21,.42), (x,y+.21,.42), .84, graphite)
 

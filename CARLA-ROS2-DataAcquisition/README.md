@@ -1,5 +1,7 @@
 # CARLA · ROS 2 센서 기반 자율주행
 
+**[Docker 설치와 시연 안내](DOCKER_KO.md)** · [메일 첨부용 ZIP 다운로드](https://raw.githubusercontent.com/thk0631/Programming-Project/sketch-town-docker/CARLA-ROS2-DataAcquisition/SketchTown-Docker.zip)
+
 **[Sketch Town 지도와 스테이션·랜딩 실행 방법](SKETCH_TOWN.md)**
 
 아래는 기존 Town05 RViz 주행 절차입니다.

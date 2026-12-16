@@ -12,6 +12,8 @@ import cv2
 
 from preview_sketch_grass import grass_image
 from sketch_hangar import approach_camera, shade_hangar
+from sketch_pavement import Pavement
+from sketch_traffic import wheel_path
 from collision_avoidance_system.sketch_plaza import Plaza
 from collision_avoidance_system.sketch_hangars import placements, draw_layout, parking_stops
 
@@ -22,6 +24,8 @@ def c_straight(town):
     road = ET.fromstring(town.to_opendrive()).find("road[@name='C1']")
     length = float(road.get('length'))
     def position(s):
+        # The exact end belongs to the next road in OpenDRIVE.
+        s = min(s,length-.001)
         a, b = [town.get_waypoint_xodr(int(road.get('id')), k, s).transform.location
                 for k in (-1, 1)]
         return np.array([a.x+b.x, a.y+b.y]) / 2
@@ -93,6 +97,14 @@ def f_parking(town):
     return position, total, depth, width
 
 
+def taxi_pavement(position,length):
+    # This preview uses its own arc and a two-metre heading baseline.
+    samples = np.linspace(0,length,math.ceil(length*5)+1)
+    centres = np.array([position(s) for s in samples])
+    directions = np.array([position(min(length,s+2))-position(max(0,s-2)) for s in samples])
+    return Pavement([wheel_path(centres,directions)])
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group()
@@ -113,6 +125,7 @@ def main():
         position, length, depth, width = f_parking(town)
     else:
         position, length = c_straight(town)
+    pavement = taxi_pavement(position,length)
     bp = world.get_blueprint_library().find('sensor.camera.rgb')
     for key, value in [('image_size_x', '800'), ('image_size_y', '480'), ('sensor_tick', '.08')]:
         bp.set_attribute(key, value)
@@ -178,6 +191,7 @@ def main():
                                                      carla.Rotation(pitch=-90, yaw=-90)))
             pixels = np.frombuffer(frame.raw_data, np.uint8).reshape(480, 800, 4)
             rgb = cv2.cvtColor(pixels, cv2.COLOR_BGRA2RGB)
+            pavement.render(rgb,frame)
             mask = cv2.inRange(rgb, (0, 126, 0), (49, 255, 49))
             if cv2.countNonZero(mask):
                 texture = grass_image(800, 480, frame.fov, frame.transform)

@@ -1,0 +1,52 @@
+name: sketch-town
+
+x-client: &client
+  image: sketch-town-shuttle:0.9.16
+  pull_policy: never
+  platform: linux/amd64
+  user: "${SKETCH_UID:-1000}:${SKETCH_GID:-1000}"
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  carla:
+    profiles: [managed]
+    image: carlasim/carla:0.9.16
+    platform: linux/amd64
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "${SKETCH_GPU:-0}"
+      NVIDIA_DRIVER_CAPABILITIES: all
+    command: ["bash", "CarlaUE4.sh", "/Game/Carla/Maps/Town01", "-RenderOffScreen", "-quality-level=Low", "-nosound", "-ResX=640", "-ResY=360"]
+    ports:
+      - "127.0.0.1:2000-2002:2000-2002"
+    init: true
+    stop_grace_period: 20s
+    shm_size: 1gb
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  shuttle:
+    <<: *client
+    build: .
+    # Both a native CARLA and the published server use localhost:2000.
+    network_mode: host
+    environment:
+      DISPLAY: "${DISPLAY:-}"
+      XAUTHORITY: /tmp/.sketch-xauth
+      SDL_VIDEO_X11_NOMITSHM: "1"
+    volumes:
+      - ./.lab:/app/.lab
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - "${SKETCH_XAUTH:-/dev/null}:/tmp/.sketch-xauth:ro"
+
+  check:
+    <<: *client
+    profiles: [test]
+    network_mode: none
+    environment:
+      SDL_VIDEODRIVER: dummy
+    command: ["test"]

@@ -7,6 +7,8 @@ import xml.etree.ElementTree as ET
 
 import carla
 
+from .sketch_markings import arrow_paint
+
 
 class Plaza:
     def __init__(self, town):
@@ -17,6 +19,11 @@ class Plaza:
         # Pre-rendered UnGungseo lettering: 평화를 원하는자 전쟁을 준비하라
         self.sign = cv2.imread(str(Path(__file__).with_name('plaza_sign.png')), 0)
         self.middle = float(road.get('length'))/2
+        self.arrows = []
+        forward = self.departure().get_forward_vector()
+        for distance in (10.,20.,30.):
+            center = self.point(self.middle-distance,-1.75,0.)
+            self.arrows.extend(arrow_paint(center,forward))
 
     def point(self, u, v, z):
         c, s = math.cos(self.angle), math.sin(self.angle)
@@ -78,10 +85,8 @@ class Plaza:
         for v in (-3.5,0.):
             line((-4,v,.035), (4,v,.035), .09, white)
         line((4,-3.5,.035), (4,0.,.035), .09, white)
-        for u in (-10,-20,-30):
-            line((u+2,-1.75,.035), (u-2,-1.75,.035), .14, white)
-            for sign in (-1,1):
-                line((u-2,-1.75,.035), (u-.6,-1.75+sign*.85,.035), .14, white)
+        for a,b,width,color in self.arrows:
+            debug.draw_line(a,b,width,color,lifetime,True)
 
     def render_sign(self, rgb, frame):
         """Resolve fine strokes at preview resolution using the captured camera pose."""

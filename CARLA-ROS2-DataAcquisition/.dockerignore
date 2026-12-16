@@ -1,0 +1,16 @@
+# Allow only the standalone demo. Exclude history, workspaces, trials and videos.
+**
+!docker/requirements.txt
+!docker/entrypoint.py
+!docker/test_entrypoint.py
+!maps/sketch_town_wide.xodr
+!tools/preview_alpha_visit.py
+!tools/preview_sketch_grass.py
+!tools/preview_sketch_taxi.py
+!tools/load_sketch_town.py
+!tools/sketch_*.py
+!tools/check_sketch_*.py
+!src/collision_avoidance_system/collision_avoidance_system/__init__.py
+!src/collision_avoidance_system/collision_avoidance_system/sketch_*.py
+!src/collision_avoidance_system/collision_avoidance_system/plaza_sign.png
+!src/collision_avoidance_system/collision_avoidance_system/signal_face.png

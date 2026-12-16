@@ -1,9 +1,11 @@
-"""Show a fixed Sketch Town camera with procedural grass on its green ground."""
+"""Show the Sketch Town ground with a lightweight, world-aligned grass texture."""
 from collections import deque
 import math
 import time
 import argparse
 from sketch_hangar import shade_hangar
+from sketch_ground import GROUND_Z, ensure_ground
+from sketch_pavement import Pavement
 from collision_avoidance_system.sketch_markings import SketchMarkings
 from collision_avoidance_system.sketch_plaza import Plaza
 from collision_avoidance_system.sketch_hangars import placements, draw_layout, AREA_NAMES, named_hangars
@@ -24,32 +26,23 @@ def grass_tile():
     for size, weight in ((16, .50), (64, .26), (240, .16), (512, .08)):
         layer = rng.random((size, size), dtype=np.float32)
         noise += weight * cv2.resize(layer, (512, 512), interpolation=cv2.INTER_LINEAR)
-    low = np.array([24, 46, 29])
-    high = np.array([78, 126, 98])
+    low = np.array([49, 70, 36])
+    high = np.array([130, 155, 87])
     return np.uint8(low + noise[:, :, None] * (high - low))
 
 
-@lru_cache(maxsize=2)
-def ground_offsets(width, height, fov, z, pitch, yaw, roll):
-    pose = carla.Transform(carla.Location(z=z), carla.Rotation(pitch, yaw, roll))
-
-    y, x = np.indices((height, width), dtype=np.float32)
-    focal = width / (2 * math.tan(math.radians(fov / 2)))
-    camera_rays = np.stack((np.ones_like(x), (x - width / 2) / focal,
-                            -(y - height / 2) / focal))
-    rotation = np.asarray(pose.get_matrix(), dtype=np.float32)[:3, :3]
-    rays = np.einsum('ij,jhw->ihw', rotation, camera_rays)
-    distance = (pose.location.z + 3.25) / np.maximum(-rays[2], .001)
-    return rays[0] * distance, rays[1] * distance
-
-
 def grass_image(width, height, fov, pose):
-    """Keep grass anchored to the ground as the camera moves."""
-    r = pose.rotation
-    dx, dy = ground_offsets(width, height, fov, pose.location.z, r.pitch, r.yaw, r.roll)
-    return cv2.remap(grass_tile(), (dx + pose.location.x) * 10,
-                     (dy + pose.location.y) * 10, cv2.INTER_LINEAR,
-                     borderMode=cv2.BORDER_WRAP)
+    """Project the cached tile onto the physical plane in one OpenCV pass."""
+    focal = width / (2 * math.tan(math.radians(fov / 2)))
+    # Each image ray is proportional to (focal, u - cx, cy - v).
+    rays = np.array([[0,0,focal], [1,0,-width/2], [0,-1,height/2]])
+    rotation = np.asarray(pose.get_matrix())[:3,:3]
+    p = pose.location
+    h = p.z - GROUND_Z
+    plane = np.array([[10*h,0,-10*p.x], [0,10*h,-10*p.y], [0,0,-1]])
+    return cv2.warpPerspective(grass_tile(), plane @ rotation @ rays, (width,height),
+                               flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                               borderMode=cv2.BORDER_WRAP)
 
 
 def main():
@@ -64,12 +57,14 @@ def main():
     world = client.get_world()
     if 'sketch_town' not in world.get_map().to_opendrive():
         raise SystemExit('Load Sketch Town first.')
+    ensure_ground(world)
 
     width, height, fov = 800, 600, 90
     pose = carla.Transform(carla.Location(-105, 30, 94), carla.Rotation(pitch=-42, yaw=-28))
     plaza = Plaza(world.get_map())
     markings = SketchMarkings(world.get_map())
     layout = tuple(placements(world.get_map()))
+    pavement = Pavement.overview(layout)
     views = {
         'H': carla.Transform(carla.Location(383, -65, 25), carla.Rotation(pitch=-24, yaw=-10)),
         'A': carla.Transform(carla.Location(-231, -21, 29), carla.Rotation(pitch=-22, yaw=180)),
@@ -138,6 +133,7 @@ def main():
                 blue, green, red = image[:, :, :3].transpose(2, 0, 1)
                 ground = (green > 125) & (blue < 50) & (red < 50)
                 rgb = cv2.cvtColor(image, cv2.COLOR_BGRA2RGB)
+                pavement.render(rgb,frame)
                 if args.overview and pose != overview_pose:
                     # The lit green lens can also satisfy the terrain colour key.
                     inverse = np.asarray(frame.transform.get_inverse_matrix())

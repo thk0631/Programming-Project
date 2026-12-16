@@ -4,7 +4,7 @@ import random
 
 import numpy as np
 
-from collision_avoidance_system.sketch_exhibit import draw_exhibit
+from collision_avoidance_system.sketch_exhibit import draw_exhibit, FRONT_WHEEL_X, LENGTH_SCALE
 
 
 def rounded_path(points):
@@ -24,6 +24,32 @@ def rounded_path(points):
                             for v in path.T])
 
 
+def taxi_path(home, alpha, slot, station):
+    """Static taxi geometry, shared by the background and map previews."""
+    x = 52 if alpha else -7
+    points = [(x,-49-25*slot),(x,-21)]
+    if alpha:
+        points.append((203,-21))
+        if home[0]<180:
+            points.append((203,home[1]))
+    else:
+        points += [(-242,-21),(-270,home[1])]
+    track = rounded_path(points+[home])
+    return track[::-1] if station else track
+
+
+HEADING_STEP = 4
+
+
+def wheel_path(path, directions=None):
+    """Ground contact of the front wheel using the exhibit's actual heading."""
+    if directions is None:
+        i = np.arange(len(path))
+        directions = path[np.minimum(i+HEADING_STEP,len(path)-1)] - path[np.maximum(i-HEADING_STEP,0)]
+    unit = directions / np.linalg.norm(directions,axis=1,keepdims=True)
+    return path + (FRONT_WHEEL_X * LENGTH_SCALE) * unit
+
+
 def overlaps(center, yaw, other, angle):
     # Conservative plan-view rectangles, used only by the replay auditor.
     def axes(a):
@@ -35,16 +61,30 @@ def overlaps(center, yaw, other, angle):
 
 
 class Traffic:
-    def __init__(self, labels, seed, mode="landing", selected=()):
+    def __init__(self, labels, seed, mode="landing", selected=(), solids=None, tour=False, requested="auto"):
+        self.seed = seed
+        self.requested = requested
+        self.kind = 'crossing'
+        self.movements = {}
+        self.observed_motion = set()
+        self.actual = set()
+        self.selected = tuple(selected)
+        self.solids = solids
+        self.tour = tour
         self.rng = random.Random(seed)
         self.tracks = {}
         self.events = {}
+        self.scenario = None
+        self.inbound_leg = None
+        self.transit = None
+        self.crossings = []
+        self.slow_leg = None
+        self.announced = set()
         self.last_draw = {}
         self.contacts = set()
-        self.crossing_end = 0.
+        self.crossing_gate = None
         self.station = mode == "station"
         self.fixed = set(selected) if self.station else set()
-        self.parked = dict.fromkeys(self.fixed, 0.)
         if not self.fixed.issubset(labels):
             raise ValueError("Unknown hangar")
         for group in ('알파','델타'):
@@ -52,47 +92,110 @@ class Traffic:
             self.rng.shuffle(order)
             if self.station:
                 order.sort(key=lambda k: k in self.fixed)
+            else:
+                order.sort(key=lambda k: k not in self.selected)
             alpha = group=='알파'
-            x = 52 if alpha else -7
             start = self.rng.uniform(0,3)
             for rank, key in enumerate(order):
                 home = labels[key]
                 slot = 3-rank if self.station else rank
-                y = -49-25*slot
-                points = [(x,y),(x,-21)]
-                if alpha:
-                    points += [(203,-21)]
-                    if home[0]<180:
-                        points.append((203,home[1]))
-                else:
-                    points += [(-242,-21),(-270,home[1])]
-                track = rounded_path(points+[home])
-                if self.station:
-                    track = track[::-1]
-                if key in self.fixed:
+                track = taxi_path(home,alpha,slot,self.station)
+                if key in self.fixed or (not self.station and key not in self.selected):
                     self.tracks[key] = (track, None)
                     continue
                 self.tracks[key] = (track, start)
-                if alpha:
-                    junction = np.argmin(np.linalg.norm(track-[203,-21],axis=1))
-                    self.crossing_end = max(self.crossing_end,start+junction/35+4)
                 if self.station:
                     start += self.rng.uniform(6,10)
                 else:
                     start += self.rng.uniform(1.3,2.5) if self.rng.random()<.65 else self.rng.uniform(4,8)
-        print('seed',seed,'shared crossing window ends',round(self.crossing_end,1),flush=True)
+        if tour and self.station:
+            self.tracks = {k:(path,None) for k,(path,_) in self.tracks.items()}
+        print('seed',seed,flush=True)
 
-    def update(self, debug, now, position, yaw):
+    def stage_arrivals(self, delayed):
+        """Put delayed arrivals behind the regular queue, ahead of unused slots."""
+        group = delayed[0].split()[0]
+        keys = [key for key in self.tracks if key.startswith(group)]
+        early = [key for key in keys if key in self.selected and key not in delayed]
+        idle = [key for key in keys if key not in self.selected and key not in delayed]
+        for slot,key in enumerate([*early,*delayed,*idle]):
+            path,start = self.tracks[key]
+            self.tracks[key] = taxi_path(path[-1],group=='알파',slot,False),start
+
+    def stage_transit(self,side):
+        """Enter from the A1/A4 access road and leave along C2, clear of stands."""
+        self.transit = 'E12' if side<0 else 'E23'
+        path = rounded_path([(203.,-21.+100.*side),(203.,-21.),(52.,-21.)])
+        self.tracks[self.transit] = path,None
+        return self.transit
+
+    def reserve(self,key,trigger,rate):
+        self.scenario = key,trigger,rate
+
+    def rebind(self,outer):
+        """A waiting detour on an earlier visit shifts all later road indices."""
+        if self.inbound_leg is not None:
+            key,_,rate = self.scenario
+            if key not in self.announced:
+                self.reserve(key,outer[self.inbound_leg][1],rate)
+
+    def start_delta_section(self,advance_encounter=True):
+        """Initialise the shortened demo's background, independent of sensing."""
         for key,(path,start) in self.tracks.items():
-            idx = 0 if start is None else min(len(path)-1,max(0,int((now-start)*35)))
+            if start is not None:
+                self.tracks[key] = path,-float(len(path))
+        # A full taxi from staging takes longer than the entire section.
+        # Start the queue mid-trip so the crossing occurs in the entry bend.
+        if advance_encounter and self.movements:
+            first = next(iter(self.movements.values()))
+            elapsed = first.gate/first.rate-30.
+            for key in self.movements:
+                self.tracks[key] = self.tracks[key][0],-elapsed
+                self.announced.add(key)
+
+    def update(self, debug, now, position, yaw, progress=0, served=()):
+        if self.movements:
+            for key,m in self.movements.items():
+                trigger = self.scenario[1] if m.trigger is None else m.trigger
+                if (progress>=trigger and key not in self.announced and
+                        (key not in self.fixed or key in served)):
+                    self.tracks[key] = self.tracks[key][0],now
+                    self.announced.add(key)
+                    print('Audit dispatch',key,round(now,2),flush=True)
+        elif self.tour and self.scenario is not None:
+            chosen,trigger,rate = self.scenario
+            if progress>=trigger and chosen not in self.announced and (chosen not in self.fixed or chosen in served):
+                self.tracks[chosen] = self.tracks[chosen][0],now
+        for key,(path,start) in self.tracks.items():
+            # This model has no reserved stand. Keep the inbound taxiway
+            # clear while the regular arrivals pass through it.
+            if key==self.transit and start is None:
+                continue
+            if self.tour and self.station and start is not None and now>=start and key not in self.announced:
+                self.announced.add(key)
+                print('Audit dispatch',key,round(now,2),flush=True)
+            rate = 50 if not self.station and self.movements else 35
+            if self.station and self.scenario:
+                rate = self.scenario[2]
+            idx = 0 if start is None else min(len(path)-1,max(0,int((now-start)*rate)))
+            if key in self.movements and start is not None:
+                m = self.movements[key]
+                idx = min(len(path)-1,m.index(now-start))
+                if idx>0 and key not in self.observed_motion:
+                    self.observed_motion.add(key)
+                    print('Actual movement',key,round(now,2),flush=True)
+            gate = self.movements[key].gate if key in self.movements else self.crossing_gate
+            if gate is not None and idx>=gate and key not in self.actual:
+                self.actual.add(key)
+                print('Actual gate',key,round(now,2),flush=True)
             if start is not None and idx==len(path)-1 and key not in self.events:
                 self.events[key] = now
-                if not self.station:
-                    self.parked[key] = now
                 print(key,'D' if self.station else 'HOME',round(now,1),flush=True)
-            delta = path[min(idx+4,len(path)-1)]-path[max(0,idx-4)]
+            delta = path[min(idx+HEADING_STEP,len(path)-1)]-path[max(0,idx-HEADING_STEP)]
             angle = math.atan2(delta[1],delta[0])
             center = path[idx]
+            if self.solids:
+                self.solids.place(key,center,angle,idx>0 and (idx<len(path)-1 or self.events.get(key)==now))
             if np.linalg.norm(center-position)<14 and overlaps(position,yaw,center,angle):
                 self.contacts.add(key)
             if debug is None or np.linalg.norm(center-position)>150:
@@ -102,4 +205,5 @@ class Traffic:
                 continue
             self.last_draw[key] = now
             draw_exhibit(debug,.22 if moving else .91,center_x=center[0],center_y=center[1],heading=angle)
-        return self.parked
+        if self.solids:
+            self.solids.flush()

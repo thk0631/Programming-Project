@@ -2,9 +2,11 @@
 
 ## Sketch Town 차량 순환 시연
 
+**[Docker 설치와 시연 안내](CARLA-ROS2-DataAcquisition/DOCKER_KO.md)** · [메일 첨부용 ZIP 다운로드](https://raw.githubusercontent.com/thk0631/Programming-Project/sketch-town-docker/CARLA-ROS2-DataAcquisition/SketchTown-Docker.zip)
+
 [설치부터 실행까지](CARLA-ROS2-DataAcquisition/SKETCH_TOWN.md) · [도로 지도](CARLA-ROS2-DataAcquisition/maps) · [시연 코드](CARLA-ROS2-DataAcquisition/tools/preview_alpha_visit.py)
 
-작전차량중대에서 출발한 차량이 두 이글루에서 승하차한 뒤 중대로 복귀합니다. 스테이션과 랜딩 모드를 선택할 수 있습니다. 알파 2 → 델타 3 코스는 북단으로 가서 남단으로 돌아오며 각 정차 지점에서 약 3초 동안 비상등을 켭니다.
+작전차량중대에서 출발한 차량이 지정한 이글루 1~8곳에서 승하차한 뒤 중대로 복귀합니다. 스테이션과 랜딩 모드를 선택할 수 있습니다. 알파 2 → 델타 3 코스는 북단으로 가서 남단으로 돌아오며 각 정차 지점에서 약 3초 동안 비상등을 켭니다.
 
 ## Town05 센서 기반 자율주행
 

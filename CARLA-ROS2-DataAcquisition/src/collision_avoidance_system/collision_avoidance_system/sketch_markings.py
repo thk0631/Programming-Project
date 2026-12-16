@@ -7,15 +7,103 @@ import numpy as np
 from pathlib import Path
 
 
+def arrow_paint(origin, forward, *, prohibited=False):
+    """Flat, filled arrows, with a white X facing drivers entering the wrong way."""
+    scale = 1.45 if prohibited else 1.
+    if prohibited:
+        forward = -1. * forward
+    right = carla.Vector3D(-forward.y,forward.x,0.)
+    white = carla.Color(2,2,2)
+    # CARLA strokes have height as well as width. Overlap narrow strips
+    # instead of raising a single half-metre-thick beam above the roadway.
+    stroke = .07
+
+    def point(s, d):
+        p = origin + forward*(s*scale) + right*(d*scale)
+        return carla.Location(p.x,p.y,p.z+.005)
+
+    # A 50 cm shaft and a solid, swept head, enlarged on the wide exits.
+    head_shift = .30 if prohibited else 0.
+    for d in np.linspace(-1.,1.,2*round(18*scale)+1):
+        tip = head_shift+2.6-2.18*abs(d)
+        if abs(d)>=.25:
+            start = head_shift+.93-.63*abs(d)
+        elif prohibited:
+            # Leave a narrow band of bare pavement around the white X.
+            gap = .52+abs(d)
+            yield point(-2.8,d), point(-1.-gap,d), stroke, white
+            start = -1.+gap
+        else:
+            start = -2.6
+        yield point(start,d), point(tip,d), stroke, white
+    if prohibited:
+        for sign in (-1,1):
+            for d in np.linspace(-.15,.15,15):
+                yield point(-2.+d,sign*(-1.-d)), point(d,sign*(1.-d)), stroke, white
+
+
+class FodShaker:
+    """Visual grate on the outbound lane of the wide G entrance."""
+    half_length = 3.
+    half_width = 1.8
+    pitch = .375
+
+    def __init__(self, waypoint):
+        self.pose = waypoint.transform
+        p = self.pose.location
+        f = self.pose.get_forward_vector()
+        self.center = np.array([p.x, p.y])
+        self.forward = np.array([f.x, f.y])
+
+    def lines(self):
+        pose = self.pose
+        def point(s, d, z):
+            p = pose.location + pose.get_forward_vector()*s + pose.get_right_vector()*d
+            return carla.Location(p.x, p.y, p.z+z)
+
+        dark, steel, yellow = carla.Color(0,0,0), carla.Color(1,1,1), carla.Color(5,3,0)
+        a, b = self.half_length, self.half_width
+        # Recessed bed, longitudinal supports and transverse steel bars.
+        for s in np.arange(-a+.06, a, .12):
+            yield point(s,-b,.01), point(s,b,.01), .14, dark
+        for d in np.linspace(-b,b,9):
+            yield point(-a,d,.085), point(a,d,.085), .06, steel
+        for s in np.arange(-a, a+.01, self.pitch):
+            yield point(s,-b,.10), point(s,b,.10), .11, steel
+        for d in (-b,b):
+            yield point(-a,d,.12), point(a,d,.12), .16, yellow
+
+    def bounce(self, pos, yaw, speed):
+        """Preview pixels only. Approximate the Charger's axles 3 m apart."""
+        if speed < .1 or abs(pos[0]-self.center[0]) > 6:
+            return 0.
+        heading = np.array([np.cos(yaw),np.sin(yaw)])
+        offset = 0.
+        for axle in (-1.5,1.5):
+            delta = pos-self.center+axle*heading
+            s = delta @ self.forward
+            d = delta @ (-self.forward[1],self.forward[0])
+            if abs(s) <= self.half_length and abs(d) < self.half_width:
+                offset += .8*np.sin(2*np.pi*s/self.pitch)
+        return offset
+
+
 class SketchMarkings:
     def __init__(self, town):
         self.paint = []
         self.signal = []
+        self.shaker = None
         root = ET.fromstring(town.to_opendrive())
         roads = {node.get('name'): node for node in root.findall('road')}
         if not all(name in roads for name in ('B', 'I', 'G_in', 'H_gate')):
             return
         white, yellow = carla.Color(2, 2, 2), carla.Color(5, 3, 0)
+        # The original two-way map has no prohibited entrance at either end.
+        one_way = {}
+        for name, ids in (('B',(1,2)), ('I',(-1,-2))):
+            driving = roads[name].findall("lanes/laneSection/*/lane[@type='driving']")
+            if {int(lane.get('id')) for lane in driving} == set(ids):
+                one_way[name] = ids
 
         def lanes(name, distance, ids=(-1, 1)):
             road_id = int(roads[name].get('id'))
@@ -27,36 +115,78 @@ class SketchMarkings:
             return carla.Location(p.x, p.y, p.z + .055)
 
         def centre(name, distance):
-            a, b = lanes(name, distance)
+            ids = one_way.get(name,(-1,1))
+            a, b = lanes(name, distance, ids)
             p = (a.transform.location + b.transform.location) / 2
             return carla.Location(p.x, p.y, p.z + .055)
 
-        for name in ('B', 'I', 'G_in', 'G_plaza', 'H_gate'):
-            if name not in roads or (name == 'G_plaza' and roads[name].find("lanes/laneSection/right/lane[@type='driving']") is None):
-                continue
-            length = float(roads[name].get('length'))
-            for distance in range(0, int(length), 2 if name == 'H_gate' else 7):
-                end = min(distance + (2 if name == 'H_gate' else 3), length-.01)
-                if name == 'H_gate':
-                    self.paint.append((centre(name, distance), centre(name, end), .16, yellow))
-                else:
-                    self.paint.append((centre(name, distance), centre(name, end), .16, white))
-            if name == 'H_gate':
-                for distance in range(30, int(length), 6):
-                    for a, b in zip(lanes(name, distance), lanes(name, min(distance+3, length-.01))):
-                        self.paint.append((point(a, .5), point(b, .5), .16, white))
+        def solid(name, start, end, color, step=1.):
+            # Sample the bends and reuse each endpoint so there are no gaps.
+            a = centre(name, start)
+            for s in np.arange(start+step, end, step):
+                b = centre(name, float(s))
+                self.paint.append((a, b, .16, color))
+                a = b
+            self.paint.append((a, centre(name, end), .16, color))
 
-        stops = [('B', 3), ('I', 3), ('G_in', 2)]
-        stops += [(name, float(roads[name].get('length'))-3) for name in ('B', 'I')]
-        for name, distance in stops:
-            a, b = lanes(name, distance)
-            self.paint.append((point(a, .5), point(b, .5), .38, white))
+        def dashed(name, start=0.):
+            length = float(roads[name].get('length'))
+            for s in range(0, int(length), 7):
+                end = min(s+3, length-.01)
+                if end > start:
+                    self.paint.append((centre(name, max(start,s)), centre(name, end), .16, white))
+
+        # G is driven towards decreasing OpenDRIVE s. Only the Alpha side
+        # of the departure bay connects to the white approach line.
+        stop_s = 2.
+        solid('G_in', stop_s, float(roads['G_in'].get('length'))-.001, white)
+        plaza = roads.get('G_plaza')
+        if plaza is not None and plaza.find("lanes/laneSection/right/lane[@type='driving']") is not None:
+            middle = float(plaza.get('length'))/2
+            self.paint.append((centre('G_plaza', 0.), centre('G_plaza', middle), .16, white))
+            dashed('G_plaza', middle)
+
+        # Include the shoulders. The two lane tangents diverge in the taper,
+        # so use their centres at the same s to get the road's cross-section.
+        a, b = lanes('G_in', stop_s)
+        across = (b.transform.location-a.transform.location).make_unit_vector()
+        stop_width = .38
+
+        def edge(wp, side):
+            shoulder = wp.get_right_lane()
+            width = wp.lane_width/2
+            if shoulder and shoulder.lane_type == carla.LaneType.Shoulder:
+                width += shoulder.lane_width
+            # CARLA extends both end caps by half the stroke width.
+            p = wp.transform.location + across*(side*(width-stop_width/2))
+            return carla.Location(p.x, p.y, p.z+.02)
+
+        self.paint.append((edge(a,-1), edge(b,1), stop_width, white))
+
+        for name in ('B','I'):
+            dashed(name)
+        for name,ids in one_way.items():
+            # B ends at Delta (s=0), I at Alpha (s=length). Keep both
+            # crossed arrows inside the flared exit, clear of the junction.
+            s = 6. if name=='B' else float(roads[name].get('length'))-6.
+            a,b = lanes(name,s,ids)
+            # Align the pair with the road, not the diverging lane tangents.
+            across = (b.transform.location-a.transform.location).make_unit_vector()
+            forward = carla.Vector3D(across.y,-across.x,0.)
+            for lane in (a,b):
+                self.paint.extend(arrow_paint(lane.transform.location,forward,prohibited=True))
+        length = float(roads['H_gate'].get('length'))
+        solid('H_gate', 0., length-.01, yellow, step=2.)
+        for distance in range(30, int(length), 6):
+            for a, b in zip(lanes('H_gate', distance), lanes('H_gate', min(distance+3, length-.01))):
+                self.paint.append((point(a, .5), point(b, .5), .16, white))
+
+        if float(roads['G_in'].get('length')) > 130:
+            self.shaker = FodShaker(lanes('G_in', 14., (1,))[0])
+            self.paint.extend(self.shaker.lines())
 
         # Face inbound traffic at the H end of the plaza.
         _, incoming = lanes('H_gate', 1.)
-        _, stop = lanes('H_gate', 10.)
-        outer = lanes('H_gate', 10., (2,))[0]
-        self.paint.append((point(stop, -.5), point(outer, .5), .38, white))
         t = incoming.transform
         right = t.get_right_vector()
 
