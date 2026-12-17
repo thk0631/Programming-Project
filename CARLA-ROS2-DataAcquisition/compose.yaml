@@ -1,7 +1,7 @@
-name: sketch-town
+name: sketch-town-rgb
 
 x-client: &client
-  image: sketch-town-shuttle:0.9.16
+  image: sketch-town-rgb-shuttle:0.9.16
   pull_policy: never
   platform: linux/amd64
   user: "${SKETCH_UID:-1000}:${SKETCH_GID:-1000}"
@@ -18,7 +18,14 @@ services:
     environment:
       NVIDIA_VISIBLE_DEVICES: "${SKETCH_GPU:-0}"
       NVIDIA_DRIVER_CAPABILITIES: all
-    command: ["bash", "CarlaUE4.sh", "/Game/Carla/Maps/Town01", "-RenderOffScreen", "-quality-level=Low", "-nosound", "-ResX=640", "-ResY=360"]
+    # Modify this disposable container only. The stock shipping build ignores
+    # the map argument and otherwise loads Town10HD before the OpenDRIVE map.
+    command:
+      - bash
+      - -ec
+      - |
+        sed -i 's|/Game/Carla/Maps/Town10HD_Opt.Town10HD_Opt|/Game/Carla/Maps/TestMaps/EmptyMap.EmptyMap|g' CarlaUE4/Config/DefaultEngine.ini
+        exec bash CarlaUE4.sh -RenderOffScreen -quality-level=Low -nosound -ResX=640 -ResY=360 -norhithread
     ports:
       - "127.0.0.1:2000-2002:2000-2002"
     init: true
@@ -38,6 +45,9 @@ services:
       DISPLAY: "${DISPLAY:-}"
       XAUTHORITY: /tmp/.sketch-xauth
       SDL_VIDEO_X11_NOMITSHM: "1"
+      SDL_FRAMEBUFFER_ACCELERATION: "0"
+      SDL_RENDER_DRIVER: software
+      OPENCV_FOR_THREADS_NUM: "2"
     volumes:
       - ./.lab:/app/.lab
       - /tmp/.X11-unix:/tmp/.X11-unix:ro

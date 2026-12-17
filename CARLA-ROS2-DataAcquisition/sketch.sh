@@ -4,16 +4,16 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 usage() {
   cat <<'HELP'
-  ./sketch.sh doctor                   설치 상태 점검
-  ./sketch.sh test                     이미지 빌드 및 오프라인 검사
-  ./sketch.sh landing A2 D2 D4 A4      랜딩, RGB + LiDAR
-  ./sketch.sh station D2 A2 A4         스테이션, RGB + LiDAR
-  ./sketch.sh landing A2 A3 --seed 7   고정 시드
-  ./sketch.sh init                     기존 서버의 지도를 Sketch Town으로 교체
-  ./sketch.sh status                   서버 확인
-  ./sketch.sh stop                     이 프로젝트의 Docker 서버만 종료
-  ./sketch.sh build                    클라이언트 이미지 빌드
-  ./sketch.sh fetch                    서버 다운로드와 클라이언트 빌드 (실행 없음)
+  bash sketch.sh doctor                   설치 상태 점검
+  bash sketch.sh test                     이미지 빌드 및 오프라인 검사
+  bash sketch.sh landing A2 D2 D4 A4      랜딩, RGB + LiDAR + 3인칭 화면
+  bash sketch.sh station D2 A2 A4         스테이션, RGB + LiDAR + 3인칭 화면
+  bash sketch.sh landing A2 A3 --seed 7   고정 시드
+  bash sketch.sh init                     기존 서버의 지도를 Sketch Town으로 교체
+  bash sketch.sh status                   서버 확인
+  bash sketch.sh stop                     이 프로젝트의 Docker 서버만 종료
+  bash sketch.sh build                    클라이언트 이미지 빌드
+  bash sketch.sh fetch                    서버 다운로드와 클라이언트 빌드 (실행 없음)
 HELP
 }
 fail() { printf '%s\n' "$*" >&2; exit 1; }
@@ -30,13 +30,13 @@ case "$cmd" in
       [[ -z ${used[$stop]+x} ]] || fail "중복 목적지 $stop"
       stops+=("$stop"); used[$stop]=1; shift
     done
-    (( ${#stops[@]} )) || fail "방문 순서를 입력하세요. 예) ./sketch.sh $cmd A2 D2 D4 A4"
+    (( ${#stops[@]} )) || fail "방문 순서를 입력하세요. 예) bash sketch.sh $cmd A2 D2 D4 A4"
     ;;
   init|status|test|build|fetch|stop|doctor) (( $# == 0 )) || fail "불필요한 인자가 있습니다." ;;
   *) usage >&2; exit 2 ;;
 esac
 export SKETCH_UID=$(id -u) SKETCH_GID=$(id -g)
-compose() { docker compose --project-name sketch-town --file compose.yaml --profile managed --profile test "$@"; }
+compose() { docker compose --project-name sketch-town-rgb --file compose.yaml --profile managed --profile test "$@"; }
 port_open() { ss -Hlnt 'sport = :2000' | grep -q .; }
 if [[ $cmd = doctor ]]; then
   printf 'OS %s / %s, DISPLAY %s\n' "$(uname -s)" "$(uname -m)" "${DISPLAY:-unset}"
@@ -53,8 +53,8 @@ docker compose version >/dev/null || fail 'Docker Compose 플러그인이 필요
 docker info >/dev/null 2>&1 || fail 'Docker 데몬과 현재 사용자 권한을 확인하세요. DOCKER_KO.md 참조'
 prepare_client() {
   if [[ ${SKETCH_NO_BUILD:-0} == 1 ]]; then
-    docker image inspect sketch-town-shuttle:0.9.16 >/dev/null ||
-      fail '이미지를 먼저 불러오거나 ./sketch.sh build 로 빌드하세요.'
+    docker image inspect sketch-town-rgb-shuttle:0.9.16 >/dev/null ||
+      fail '이미지를 먼저 불러오거나 bash sketch.sh build 로 빌드하세요.'
   else
     compose build shuttle
   fi
@@ -69,6 +69,7 @@ esac
 command -v ss >/dev/null || fail 'iproute2 패키지가 필요합니다.'
 mkdir -p .lab
 if [[ $cmd = landing || $cmd = station ]]; then
+  echo '발표용 모드 · RGB + LiDAR + 3인칭 화면 · 인지용 RGB 4대 켬'
   [[ -n ${DISPLAY:-} ]] || fail '그래픽 데스크톱에서 실행하세요. DISPLAY가 없습니다.'
   command -v xauth >/dev/null || fail 'xauth 패키지가 필요합니다.'
   SKETCH_XAUTH=$(mktemp)
@@ -94,10 +95,12 @@ else
     fail 'NVIDIA 런타임을 설정하거나 기존 CARLA 0.9.16 서버를 먼저 시작하세요.'
   echo 'CARLA 0.9.16 서버를 시작합니다. 첫 다운로드에는 시간이 걸립니다.'
   compose up -d carla
-  mode=prepare
+  echo 'CARLA 서버 응답 대기 중. 준비가 끝나면 자동으로 주행을 시작합니다.'
+  mode=initialize
 fi
 if [[ $cmd = init ]]; then
-  compose run --rm --no-deps -T shuttle prepare
+  if [[ $mode = reuse ]]; then mode=prepare; fi
+  compose run --rm --no-deps -T shuttle "$mode"
   exit
 fi
 log=".lab/sketch-$(date +%Y%m%d-%H%M%S)-$$.log"

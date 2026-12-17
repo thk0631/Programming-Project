@@ -53,9 +53,32 @@ class StartupTests(unittest.TestCase):
         client.get_server_version.side_effect = [RuntimeError(), "0.9.16"]
         self.assertEqual(demo.connect(), (client, client.get_world.return_value))
         sleep.assert_called_once_with(1)
+        self.assertEqual(factory.call_count, 2)
 
     @patch.object(demo.carla, "Client")
     def test_no_response(self, factory):
         factory.return_value.get_server_version.side_effect = RuntimeError()
         with self.assertRaisesRegex(SystemExit, "2000"):
             demo.connect(timeout=0)
+
+    def test_only_preflight_process_connects_before_exec(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder, patch.object(demo,"STATE",Path(folder)), \
+             patch.object(demo,"connect") as connect, patch.object(demo.os,"execv") as launch, \
+             patch("pygame.display.init"), patch("pygame.display.quit"):
+            self.run.return_value.returncode=0
+            demo.main(["prepare","--mode","station","--via","D4"])
+            connect.assert_not_called()
+            self.assertEqual(self.run.call_args.args[0][-2:],["_preflight","prepare"])
+            launch.assert_called_once()
+
+    def test_failed_preflight_never_launches(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder, patch.object(demo,"STATE",Path(folder)), \
+             patch.object(demo.os,"execv") as launch, patch("pygame.display.init"), patch("pygame.display.quit"):
+            self.run.return_value.returncode=1
+            with self.assertRaises(SystemExit):
+                demo.main(["initialize","--mode","station","--via","D4"])
+            launch.assert_not_called()

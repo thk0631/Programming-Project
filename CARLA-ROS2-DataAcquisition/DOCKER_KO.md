@@ -4,6 +4,14 @@
 
 Ubuntu 그래픽 데스크톱에서 **Ctrl + Alt + T**로 터미널을 엽니다. 이 시연은 중대(G)를 출발해 이글루를 순서대로 방문하고 중대로 돌아옵니다. 처음에는 랜딩 A2 → D2 → D4 → A4를 권합니다. 북단과 남단을 모두 통과합니다.
 
+### RGB + LiDAR 배포본 확인
+
+[ZIP 검증용 SHA-256 파일](SketchTown-Docker.zip.sha256)을 ZIP과 같은 폴더에 저장하고 `sha256sum -c SketchTown-Docker.zip.sha256`을 실행하세요. 압축을 푼 후 `SketchTown` 안에서 `sha256sum -c ORIGINAL.sha256`을 실행하면 기준 커밋 `7f899ab`의 주행 코드, 지도와 Dockerfile도 대조할 수 있습니다.
+
+이번 배포본은 점검용 CARLA 연결을 주행 전에 종료합니다. 새 전용 서버는 빈 지도로 시작한 뒤 Sketch Town을 불러옵니다. 첫 실행 시 준비에 몇 분이 걸릴 수 있습니다. 기존 버전이 2000번 포트를 사용 중이라면 기존 전용 서버에서 주행이 끝난 뒤 해당 버전의 폴더에서 `bash sketch.sh stop`으로 정리하세요.
+
+시연한 스테이션 경로를 실행하려면 준비를 마치고 `bash sketch.sh station D4 A2 A3 --seed 7 --require-encounter`를 입력하세요. 돌발상황을 자동으로 배정하려면 `bash sketch.sh station D4 A2 A3`를 사용하세요.
+
 ## 1. 실행 환경과 준비물
 
 | 구분 | 이 배포본에서 사용하는 구성 |
@@ -142,7 +150,7 @@ CARLA_TOWN=Town05_Opt bash tools/start_lane_course.sh
 
 ```bash
 # 인터넷이 되는 준비 PC
-docker image save -o SketchTown-images.tar carlasim/carla:0.9.16 sketch-town-shuttle:0.9.16
+docker image save -o SketchTown-images.tar carlasim/carla:0.9.16 sketch-town-rgb-shuttle:0.9.16
 # 시연 PC의 SketchTown 폴더에서 실행 (TAR를 이곳에 복사한 경우)
 docker image load -i SketchTown-images.tar
 SKETCH_NO_BUILD=1 bash sketch.sh test
